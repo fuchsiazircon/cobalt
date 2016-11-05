@@ -15,74 +15,95 @@
 #ifndef COBALT_ALGORITHMS_ANALYZER_FORCULUS_DECRYPTER_H_
 #define COBALT_ALGORITHMS_ANALYZER_FORCULUS_DECRYPTER_H_
 
+#include <map>
 #include <string>
 #include <utility>
-#include <vector>
 
 #include "./encodings.pb.h"
 #include "./observation.pb.h"
+#include "algorithms/forculus/field_element.h"
 
 namespace cobalt {
 namespace forculus {
 
-// Decrypts a set of Forculus observations with the same ciphertext,
-// if the number of observations exceeds the threshold. This is intended for use
-// on the Cobalt Analyzer.
+// Decrypts a set of Forculus observations with the same ciphertext, if
+// the number of such distinct observations exceeds the threshold. This is
+// intended for use on the Cobalt Analyzer.
 //
-// usage:
-// Construct a ForculusDecrypter with a |config| and |ciphertext|.
-// Then invoke AddPoint() multiple times to add the set of
-// points on the curve associated with the ciphertext. Finally invoke Decrypt().
+// Construct a ForculusDecrypter with a |threshold| and |ciphertext|. The
+// |threshold| must be the same value as was used to produce the ciphertext
+// in the Encrypter. Then invoke AddObservation() multiple times to add
+// Observations that have that same ciphertext and were encrypted with that
+// threshold. (Note that the fact that the observations all have the same
+// ciphertext implies that they were encrypted with the same threshold as
+// each other and that they are associated with the same metric_id, the same
+// metric part name, and the same epoch index.)
+//
+// After adding at least |threshold| distinct points invoke Decrypt().
 class ForculusDecrypter {
  public:
   enum Status {
     kOK = 0,
-    kInvalidInput,
+
+    // Returned from AddObservation() to indicate that the same x-value has
+    // been submitted twice with two different y-values. This indicates that
+    // the set of Observations is inconsistent and can no longer be used.
+    kInconsistentPoints,
+
+    // Indicates that fewer than the threshold number of distinct points have
+    // been added via AddObservation() and therefore Decrypt() may not yet
+    // be invoked.
     kNotEnoughPoints,
+
+    // Returned from AddObservation() if the observation doesn't have the
+    // same ciphertext as was passed to the constructor.
+    kWrongCiphertext,
+
+    // Indicates that decryption failed for an uknown reason. One possible
+    // reason would be if the given observations were in fact encrypted with
+    // a different threshold.
+    kDecryptionFailed
   };
 
-  ForculusDecrypter(const ForculusConfig& config, std::string ciphertext);
+  ForculusDecrypter(uint32_t threshold, std::string ciphertext);
 
-  // Adds a point on the polynomial curve to the set. The threshold
-  // is defined by the |config| passed in to the consturcutor. If at least
-  // |threshold| many different points are added then Decrypt() may be invoked.
-  //
-  // Returns kOK on success or KInvalidInput if either |x| or |y| does not
-  // represent a point in the Forculus field.
-  Status AddPoint(std::string x, std::string y);
+  // Adds an additional observation to the set of observations. If the
+  // observation's (x, y)-value has already been added then it will be ignored.
+  // Returns kInconsistentPoints if the observation has the same x-value as
+  // a previous observation but a different y-value. Returns kWrongCiphertext
+  // if the observation has the wrong ciphertext.
+  Status AddObservation(const ForculusObservation& obs);
 
-  // Decrypts the |ciphertext| that was passed to the consturctor and writes
+  // Returns the number of distinct (x, y) values that have been successfully
+  // added. The Decrypt() method may only be invoked after the size is at
+  // least the |threshold| passed to the constructor.
+  int size();
+
+  // Decrypts the |ciphertext| that was passed to the constructor and writes
   // the plain text to *plain_text_out. Returns kOk on success. If there are
   // not enough points to perform the decryption, returns kNotEnoughPoints.
-  // If the number of points added is strictly greater than the threshold T,
-  // this method will perform a validation check by comparing two different
-  // randomly selected sets of points of size T. If the two different sets do
-  // not yield the same result, the error kInvalidInput is returned.
+  // Returns kDecryptionFailed if the decryption failed for any reason.
+  //
+  // TODO(pseudorandom) What should we do if there are more than threshold
+  // points added. The current behavior is to select an arbitrary set of
+  // size threshold to use for the interpolation. Do you thin we should
+  // perform a cross-consistency check?
   Status Decrypt(std::string *plain_text_out);
 
+  // Returns the ciphertext associated with this Decrypter.
+  const std::string& ciphertext() {
+    return ciphertext_;
+  }
+
  private:
-  // A point on a polynomial curve over the Forculus field.
-  struct Point {
-    // Move Constructor. Moves other's strings into the constructed point.
-    Point(Point&& other)
-        : x(std::move(other.x)), y(std::move(other.y)) {}
-
-    // Construct a ForculusPoint by moving a pair of strings into the
-    // constructed point.
-    Point(std::string&& x_in, std::string&& y_in)
-        : x(std::move(x_in)), y(std::move(y_in)) {}
-
-    std::string x;
-    std::string y;
-  };
-
-  ForculusConfig config_;
+  uint32_t threshold_;
   std::string ciphertext_;
-  std::vector<Point> points_;
+
+  // A map from x-values to y-values.
+  std::map<FieldElement, FieldElement> points_;
 };
 
 }  // namespace forculus
-
 }  // namespace cobalt
 
 #endif  // COBALT_ALGORITHMS_ANALYZER_FORCULUS_DECRYPTER_H_
