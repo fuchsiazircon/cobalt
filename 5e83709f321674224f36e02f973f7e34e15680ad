@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4be1cbe3_253acd87",
+        "filename": "algorithms/analyzer/forculus_decrypter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-08T07:02:28Z",
+      "side": 1,
+      "message": "should this file (and the _encrypter) be in algorithms/forculus?\n\nI understand that the analyzer is the only user in the production system but logically it\u0027s part of forculus, and there could be other users like test code, or workload generators.",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4be1cbe3_45f0b9be",
+        "filename": "algorithms/analyzer/forculus_decrypter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-08T07:02:28Z",
+      "side": 1,
+      "message": "Question: should the threshold be encoded in the cipher-text?  I.e., given a binary blob you can figure out what the threshold was.",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4be1cbe3_65f5b5ad",
+        "filename": "algorithms/encoder/forculus_encrypter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-08T07:02:28Z",
+      "side": 1,
+      "message": "Should the constructor take only a config, and then the various encrypt() calls take the metric and part?\n\nE.g., one client will instantiate a single Encrypter, and use it for all the parts of a metric, and even different metrics, perhaps.\n\nOr is the vision to instantiate one per metric and part?",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4be1cbe3_a5ffbd8a",
+        "filename": "algorithms/forculus/field_element.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-08T07:02:28Z",
+      "side": 1,
+      "message": "General comment: we currently seem to have 3 ways of representing binary data:\n\nstring, vector\u003cbyte\u003e and byte* (see KeyBytes).  What\u0027re the criteria for picking which one to use?",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4be1cbe3_c503e9bb",
+        "filename": "algorithms/forculus/forculus_decrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-08T07:02:28Z",
+      "side": 1,
+      "message": "is the \u003d {0} stylistic to hint that the *entire* nonce is zero-filled?\n\nIt could be misleading as it\u0027s setting only the first byte to 0.  Maybe don\u0027t set it to anything?",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4be1cbe3_85d3a11c",
+        "filename": "algorithms/forculus/forculus_encrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-08T07:02:28Z",
+      "side": 1,
+      "message": "Would a struct make it simpler?\n\nstruct {\n  uint32_t metric_id;\n  uint32_t epoch_index;\n  uint32_t threshold;\n  uint32_t part_name_size;\n  uint32_t plaintext_size;\n  uint8_t data[0];\n};",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4be1cbe3_250badd2",
+        "filename": "algorithms/forculus/forculus_encrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-08T07:02:28Z",
+      "side": 1,
+      "message": "assumes that size_t is homogenous.  Maybe use uint32_t?",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4be1cbe3_050eb1e2",
+        "filename": "algorithms/forculus/forculus_encrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-08T07:02:28Z",
+      "side": 1,
+      "message": "Code assumes homogenous endianness",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
