@@ -44,6 +44,7 @@ add_custom_command(OUTPUT ${SHUFFLER_GEN_PROTO_FILE} ${ANALYZER_GEN_PROTO_FILE}
 # Build shuffler executables
 set(SHUFFLER_BIN "${CMAKE_BINARY_DIR}/shuffler/shuffler")
 add_custom_command(OUTPUT ${SHUFFLER_BIN}
+    COMMAND ${GO_BIN} build storage
     COMMAND ${GO_BIN} build util
     COMMAND ${GO_BIN} build dispatcher
     COMMAND ${GO_BIN} build receiver
@@ -86,10 +87,22 @@ add_custom_command(OUTPUT ${UTIL_TEST_BIN}
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
+# Build storage functional tests
+set(STORE_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/storage/store.go")
+set(MEM_STORE_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/storage/mem_store.go")
+set(STORAGE_TEST_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/storage/mem_store_test.go")
+set(STORAGE_TEST_BIN ${GO_TESTS}/storage_test)
+add_custom_command(OUTPUT ${STORAGE_TEST_BIN}
+    COMMAND ${GO_BIN} test -c -o ${STORAGE_TEST_BIN} ${STORAGE_TEST_SRC} ${STORE_SRC} ${MEM_STORE_SRC}
+    DEPENDS ${STORE_SRC} ${MEM_STORE_SRC} ${STORAGE_TEST_SRC}
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
 # Build shuffler target
 add_custom_target(shuffler_all ALL
     DEPENDS ${SHUFFLER_BIN}
             ${TEST_CLIENT_BIN}
             ${DISPATCHER_TEST_BIN}
             ${UTIL_TEST_BIN}
+	    ${STORAGE_TEST_BIN}
 )
