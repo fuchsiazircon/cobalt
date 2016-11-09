@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb83fb53_6693d6e4",
+        "filename": "observation.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-09T22:41:25Z",
+      "side": 1,
+      "message": "Will things just automagically work if we change the oneof data definition in the future?  I.e., if we add or remove types in the future and we\u0027re running different client / server version combinations?",
+      "revId": "1e38649d24a798b4ef9ff05ae5a108bc43a94f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
