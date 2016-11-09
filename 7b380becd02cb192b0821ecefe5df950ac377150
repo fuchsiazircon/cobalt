@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab9ec77a_d5ea5c86",
+        "filename": "shuffler/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T19:49:33Z",
+      "side": 1,
+      "message": "You should delete all of these lines. That is because \"go build\" on a non-main package does not produce any output. So what you are doing here is compiling the .go files and then discarding the output. Then you are compiling them again with the command below.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "7b380becd02cb192b0821ecefe5df950ac377150",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab9ec77a_9505f47a",
+        "filename": "shuffler/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T19:49:33Z",
+      "side": 1,
+      "message": "\"Installs\" is maybe misleading since it means something specific in go-land.",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 65
+      },
+      "revId": "7b380becd02cb192b0821ecefe5df950ac377150",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab9ec77a_154324b3",
+        "filename": "shuffler/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T19:49:33Z",
+      "side": 1,
+      "message": "You want to have DEPENDS on all of the source files also. Otherwise when you change a source file you won\u0027t recompile. I think currently most of the source files are already depends in other targets in this file so you are getting away with it. But that\u0027s a bit fragile.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "7b380becd02cb192b0821ecefe5df950ac377150",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_952f0656",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T19:49:33Z",
+      "side": 1,
+      "message": "If you\u0027re map keys are pointers then two different ObservationMetadat\u0027s with the same values will be different keys. That is not what you want.",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "7b380becd02cb192b0821ecefe5df950ac377150",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_150eb6e2",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T19:49:33Z",
+      "side": 1,
+      "message": "I thought the plan was to use channels so we could avoid a mutex. If only one goroutine accesses the map at a time you don\u0027t need the mutex.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "7b380becd02cb192b0821ecefe5df950ac377150",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_f5c69257",
+        "filename": "shuffler/src/storage/mem_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T19:49:33Z",
+      "side": 1,
+      "message": "There is no need for this. You only need random bytes anyway.",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 5
+      },
+      "revId": "7b380becd02cb192b0821ecefe5df950ac377150",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_92c71c33",
+        "filename": "shuffler/src/storage/mem_store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T19:49:33Z",
+      "side": 1,
+      "message": "Here and elsewhere use lower-case to name functions that don\u0027t need to be exported from a package.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "7b380becd02cb192b0821ecefe5df950ac377150",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_35ac1ad4",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T19:49:33Z",
+      "side": 1,
+      "message": "Elsewhere you give this the nick-name shufflerpb",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "7b380becd02cb192b0821ecefe5df950ac377150",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_55599e48",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T19:49:33Z",
+      "side": 1,
+      "message": "Will the shuffling be done based on the number of EncryptedMessages corresponding to a given ObservationMetadata? You are not providing a function to returns that count.",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "7b380becd02cb192b0821ecefe5df950ac377150",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_55b51e19",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T19:49:33Z",
+      "side": 1,
+      "message": "Please add a comment somewhere explaining why all of the functions take a Context.",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "7b380becd02cb192b0821ecefe5df950ac377150",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_b57c8a97",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T19:49:33Z",
+      "side": 1,
+      "message": "An ObservationMetadata represents more than a specific metric--it also represents a day_index. It is confusing to claim that they are the same.",
+      "range": {
+        "startLine": 30,
+        "startChar": 23,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "7b380becd02cb192b0821ecefe5df950ac377150",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_9590669a",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T19:49:33Z",
+      "side": 1,
+      "message": "An ObservationMetadata represents more than a metric--it also represents a day_index. In the future it may have more things in it. It is confusing to claim that they are the same by calling this GetMetrics.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 11
+      },
+      "revId": "7b380becd02cb192b0821ecefe5df950ac377150",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_35d3ba62",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T19:49:33Z",
+      "side": 1,
+      "message": "GetMetrics operates on ObservationMetadata but this function isn\u0027t deleting just the ObservationMetadata but also the associated EncryptedMessages. I would rename this to indicate that.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "7b380becd02cb192b0821ecefe5df950ac377150",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
