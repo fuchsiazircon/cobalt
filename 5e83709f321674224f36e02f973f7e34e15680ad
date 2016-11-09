@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "cb83fb53_95a4e6a3",
+        "filename": "algorithms/analyzer/forculus_decrypter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "Ideally, this is an error in the way we manage databases, correct? This should never happen unless there\u0027s a hash table error.",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4be1cbe3_45f0b9be",
         "filename": "algorithms/analyzer/forculus_decrypter.h",
         "patchSetId": 4
@@ -30,6 +47,64 @@
       "writtenOn": "2016-11-08T07:02:28Z",
       "side": 1,
       "message": "Question: should the threshold be encoded in the cipher-text?  I.e., given a binary blob you can figure out what the threshold was.",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_55043ec4",
+        "filename": "algorithms/analyzer/forculus_decrypter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "It will be 4 additional bytes redundancy for every single ciphertext. It is useful for bookkeeping, i.e., later if we\u0027re running an algorithm and we have an orphaned set of ciphertexts without a config file, it will be useful. However, right now there\u0027s nothing fancy you can do with multiple ciphertexts with different thresholds, so it\u0027s less exciting to have (threshold, ciphertext) together.",
+      "parentUuid": "4be1cbe3_45f0b9be",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_d5d82e3c",
+        "filename": "algorithms/analyzer/forculus_decrypter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "That\u0027s a good question. I think we should do a light consistency check, but we should defer that to a later CL. I\u0027ll have to work out some math on how many subsets to choose for what confidence etc. You can reword the todo to me to reflect this.\n\nAnd I see you\u0027re doing some consistency check between (x, y) in forculus_decypter.cc, so that\u0027s good.",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_750142b3",
+        "filename": "algorithms/analyzer/forculus_decrypter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "Small typo",
+      "range": {
+        "startLine": 89,
+        "startChar": 57,
+        "endLine": 89,
+        "endChar": 61
+      },
       "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -53,6 +128,58 @@
     },
     {
       "key": {
+        "uuid": "cb83fb53_1510f66b",
+        "filename": "algorithms/encoder/forculus_encrypter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "I don\u0027t have a preference one way or another. I can see advantages to both.",
+      "parentUuid": "4be1cbe3_65f5b5ad",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_9575c63e",
+        "filename": "algorithms/forculus/field_element.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be sizeof(uint32_t), otherwise it would continue to take the first 64 bits of uint64_t |x|?",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab9ec77a_951a942d",
+        "filename": "algorithms/forculus/field_element.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "In our conversation, you said you had a field of size 2^32? Or was it 2^{32 x 8}. From field_element.cc it appears to the former.\n\nTo avoid bit/byte errors, could you declare it as: \n\nstatic const size_t kDataSize \u003d 256 / 8; or\nstatic const size_t kDataSize \u003d 32 / 8; // if you wanted actually a 32-bit/4-byte field size.",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4be1cbe3_a5ffbd8a",
         "filename": "algorithms/forculus/field_element.h",
         "patchSetId": 4
@@ -70,6 +197,40 @@
     },
     {
       "key": {
+        "uuid": "ab9ec77a_d08eea0d",
+        "filename": "algorithms/forculus/field_element.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "Just curious: any particular reason for this special constructor?",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_d86b8563",
+        "filename": "algorithms/forculus/forculus_decrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "How do you catch x_values that aren\u0027t unique? I don\u0027t believe you\u0027re checking it in polynomial_computations.cc.",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4be1cbe3_c503e9bb",
         "filename": "algorithms/forculus/forculus_decrypter.cc",
         "patchSetId": 4
@@ -81,6 +242,24 @@
       "writtenOn": "2016-11-08T07:02:28Z",
       "side": 1,
       "message": "is the \u003d {0} stylistic to hint that the *entire* nonce is zero-filled?\n\nIt could be misleading as it\u0027s setting only the first byte to 0.  Maybe don\u0027t set it to anything?",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_759ce250",
+        "filename": "algorithms/forculus/forculus_decrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "If you don\u0027t set it to anything what\u0027s the default value assigned to byte/unsigned char at initialization? It needs to be consistent across all implementations. It\u0027s better to explicitly set it to {0x00, 0x00, ...} however the language lets you do it.",
+      "parentUuid": "4be1cbe3_c503e9bb",
       "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -132,6 +311,148 @@
       "writtenOn": "2016-11-08T07:02:28Z",
       "side": 1,
       "message": "Code assumes homogenous endianness",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_f558d212",
+        "filename": "algorithms/forculus/forculus_encrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "In master_key_material.data() we should prepend it with byte constants to avoid namespace collision in applying HMAC.\n\nMy suggestion would be to have a few byte constants in crypto_util for prefixes\n\nkMasterKeyPrefix \u003d 0x00\nkCoefficientsPrefix \u003d 0x01\nkFieldElementPrefix \u003d 0x02\n...\n\nand then prepend it to master_key_material / other material before hashing.\n\nThis might be unnecessary if we use different hashes (slow and fast ones) but it is a good practice nevertheless.",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_7556221c",
+        "filename": "algorithms/forculus/forculus_encrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "PBKDF2 is also not slow. Instead just say \u0027slow hash like HKDF * 1000 or scrypt depending on support\u0027",
+      "range": {
+        "startLine": 77,
+        "startChar": 39,
+        "endLine": 77,
+        "endChar": 45
+      },
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_35373afa",
+        "filename": "algorithms/forculus/forculus_encrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "To Ilya\u0027s point about replacing HMAC with HKDF with several iterations to slow it down, I propose leaving things the way they are for this CL.\n\nIn a subsequent CL, if scrypt or some other slow hash is well supported, we could update this piece of code.",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_95762680",
+        "filename": "algorithms/forculus/forculus_encrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "Just curious, do you want to catch any errors if FieldElement and cipher choices have some mismatch?",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_f8ebe999",
+        "filename": "algorithms/forculus/forculus_encrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "We would also like to eliminate the 2^-128 (if we use the right field size) event that we choose the x value \u003d 0 leaking the secret key.\n\nNote that this is the same probability as just guessing the key out of sheer luck, so it shouldn\u0027t normally happen, but we could choose to enforce it.\n\nSee polynomial_computations.cc for a little more context.\n\nMy suggestions? If the hash function lands in 0, just choose x \u003d 1.",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_9548662b",
+        "filename": "algorithms/forculus/forculus_encrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "Likewise here, do you think it\u0027s useful to catch any mismatch between hash output and field element sizes? There are two casts going on in Forculus encryption:\n\n1. field element \u003c--\u003e key for symmetric cipher\n2. hash output --\u003e field element",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_b8932134",
+        "filename": "algorithms/forculus/polynomial_computations.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "Factoring out product x_i in the Lagrange interpolation formula also requires that x_i !\u003d 0 for all x_i. This is something we could enforce when sampling the x-coordinate just to simplify interpolation computation.\n\nI also realized, for security purposes you cannot have x_i \u003d 0, because that reveals the secret key! This is however the same probability as just guessing the key, because Pr[x_i \u003d 0] is the same as guessing the correct key. Therefore, we need to make it explicit when sampling the x-coordinate.",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_18a34d89",
+        "filename": "algorithms/forculus/polynomial_computations.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T20:02:21Z",
+      "side": 1,
+      "message": "See comment in polynomial_computations.cc\n\nWe also need that x_i !\u003d 0 for all i, because you factor it out of the computation. Perhaps add that to REQUIRES.",
       "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
