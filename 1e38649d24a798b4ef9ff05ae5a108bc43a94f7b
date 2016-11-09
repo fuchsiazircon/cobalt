@@ -16,6 +16,24 @@
       "revId": "1e38649d24a798b4ef9ff05ae5a108bc43a94f7b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_06f8cacb",
+        "filename": "observation.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T22:55:52Z",
+      "side": 1,
+      "message": "Good question. I think the answer is things will just work if we are a little careful.\n\nhttps://developers.google.com/protocol-buffers/docs/proto#backwards-compatibility-issues",
+      "parentUuid": "cb83fb53_6693d6e4",
+      "revId": "1e38649d24a798b4ef9ff05ae5a108bc43a94f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
