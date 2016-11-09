@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "cb83fb53_6168a0a4",
+        "filename": "config/test_files/registered_metrics_contains_duplicate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T23:58:50Z",
+      "side": 1,
+      "message": "Why is value empty? Because you\u0027re just testing for duplicates?",
+      "revId": "1e38649d24a798b4ef9ff05ae5a108bc43a94f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb83fb53_6693d6e4",
         "filename": "observation.proto",
         "patchSetId": 1
@@ -31,6 +48,24 @@
       "side": 1,
       "message": "Good question. I think the answer is things will just work if we are a little careful.\n\nhttps://developers.google.com/protocol-buffers/docs/proto#backwards-compatibility-issues",
       "parentUuid": "cb83fb53_6693d6e4",
+      "revId": "1e38649d24a798b4ef9ff05ae5a108bc43a94f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_21729892",
+        "filename": "observation.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-09T23:58:50Z",
+      "side": 1,
+      "message": "Do we have to remove types? Does it work like protobufs where you just keep adding types?",
+      "parentUuid": "cb83fb53_06f8cacb",
       "revId": "1e38649d24a798b4ef9ff05ae5a108bc43a94f7b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
