@@ -347,6 +347,24 @@
     },
     {
       "key": {
+        "uuid": "cb83fb53_218db8bd",
+        "filename": "algorithms/forculus/field_element.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-09T23:46:15Z",
+      "side": 1,
+      "message": "what if we marry protobufs and just use string for binary data?",
+      "parentUuid": "cb83fb53_86027a6f",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab9ec77a_d08eea0d",
         "filename": "algorithms/forculus/field_element.h",
         "patchSetId": 4
@@ -482,6 +500,24 @@
       "side": 1,
       "message": "This actually initializes the whole array to zero.\nhttp://en.cppreference.com/w/c/language/array_initialization\n\nI added a comment.",
       "parentUuid": "4be1cbe3_c503e9bb",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_41379cf8",
+        "filename": "algorithms/forculus/forculus_decrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-09T23:46:15Z",
+      "side": 1,
+      "message": "Wow had no idea - learned something new - thanks!  I thought you were relying on the static keyword.\n\nLooks like it\u0027s a C thing - not even C++ (or C++11):\n\n\"All array elements that are not initialized explicitly are initialized implicitly the same way as objects that have static storage duration.\"\n\nI guess it only works for 0, but it\u0027s a neat trick.",
+      "parentUuid": "cb83fb53_266ceee4",
       "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
