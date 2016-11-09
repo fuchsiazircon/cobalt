@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb83fb53_46bd72b5",
+        "filename": "algorithms/analyzer/forculus_decrypter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T23:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4be1cbe3_253acd87",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb83fb53_95a4e6a3",
         "filename": "algorithms/analyzer/forculus_decrypter.h",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-09T20:02:21Z",
       "side": 1,
       "message": "Ideally, this is an error in the way we manage databases, correct? This should never happen unless there\u0027s a hash table error.",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_bb431b5e",
+        "filename": "algorithms/analyzer/forculus_decrypter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T23:17:09Z",
+      "side": 1,
+      "message": "OK discussed offline.",
+      "parentUuid": "cb83fb53_95a4e6a3",
       "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -88,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "cb83fb53_fbf763dc",
+        "filename": "algorithms/analyzer/forculus_decrypter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T23:17:09Z",
+      "side": 1,
+      "message": "I moved this conversation into the .cc file.",
+      "parentUuid": "cb83fb53_d5d82e3c",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb83fb53_750142b3",
         "filename": "algorithms/analyzer/forculus_decrypter.h",
         "patchSetId": 4
@@ -99,6 +153,30 @@
       "writtenOn": "2016-11-09T20:02:21Z",
       "side": 1,
       "message": "Small typo",
+      "range": {
+        "startLine": 89,
+        "startChar": 57,
+        "endLine": 89,
+        "endChar": 61
+      },
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_bbf1dbe9",
+        "filename": "algorithms/analyzer/forculus_decrypter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T23:17:09Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "cb83fb53_750142b3",
       "range": {
         "startLine": 89,
         "startChar": 57,
@@ -146,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "cb83fb53_7b65b3ca",
+        "filename": "algorithms/encoder/forculus_encrypter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T23:17:09Z",
+      "side": 1,
+      "message": "No there will be another object in my next CL that keeps a map from (metric_id, metric_part_name,...) to ForculusEncrypter. This object is specifically intended to handle only a homogeneous set of of Observations.",
+      "parentUuid": "4be1cbe3_65f5b5ad",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb83fb53_9575c63e",
         "filename": "algorithms/forculus/field_element.cc",
         "patchSetId": 4
@@ -157,6 +253,24 @@
       "writtenOn": "2016-11-09T20:02:21Z",
       "side": 1,
       "message": "Shouldn\u0027t this be sizeof(uint32_t), otherwise it would continue to take the first 64 bits of uint64_t |x|?",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_c6b2c29c",
+        "filename": "algorithms/forculus/field_element.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T23:17:09Z",
+      "side": 1,
+      "message": "Thanks for catching that. Done.",
+      "parentUuid": "cb83fb53_9575c63e",
       "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -180,6 +294,24 @@
     },
     {
       "key": {
+        "uuid": "cb83fb53_e66b4663",
+        "filename": "algorithms/forculus/field_element.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T23:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab9ec77a_951a942d",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4be1cbe3_a5ffbd8a",
         "filename": "algorithms/forculus/field_element.h",
         "patchSetId": 4
@@ -191,6 +323,24 @@
       "writtenOn": "2016-11-08T07:02:28Z",
       "side": 1,
       "message": "General comment: we currently seem to have 3 ways of representing binary data:\n\nstring, vector\u003cbyte\u003e and byte* (see KeyBytes).  What\u0027re the criteria for picking which one to use?",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_86027a6f",
+        "filename": "algorithms/forculus/field_element.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T23:17:09Z",
+      "side": 1,
+      "message": "The underlying source of this is that protocol buffers use std::string to represent an array of bytes and Boring SSL uses byte*. I wrote a C++ API on top of Boring SSL for use in Cobalt. I wanted this to be easier to use than the Boring SSL/OpenSSL API which is c-like instead of C++ like. I needed some C++ object that owned a buffer of bytes. I chose vector\u003cbyte\u003e for this. That is, I chose vector\u003cbyte\u003e as the way in which the API would give the client back a number of bytes that was not known before the call.\n\nThe purpose of this version of the constructor is for use on the Analyzer. On the Analyzer we have received an array of bytes in a protocol buffer message and so it is std::string and we need to turn that into a FieldElement.\n\nThe purpose of the previous constructor is for use in the Encoder. There we have received some bytes from Cobalt\u0027s C++ wrapper on top of Boring SSL\u0027s HMAC function and we need to turn those bytes into a FieldElement.",
+      "parentUuid": "4be1cbe3_a5ffbd8a",
       "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -214,6 +364,24 @@
     },
     {
       "key": {
+        "uuid": "cb83fb53_a663fe5a",
+        "filename": "algorithms/forculus/field_element.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T23:17:09Z",
+      "side": 1,
+      "message": "Two:\n\n(1) Mathematically it is natural because all field\u0027s have a zero and a one element so it makes sense to have a constructor for those elements.\n\n(2) This constructor won\u0027t be used in production code but it is useful in tests.",
+      "parentUuid": "ab9ec77a_d08eea0d",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb83fb53_d86b8563",
         "filename": "algorithms/forculus/forculus_decrypter.cc",
         "patchSetId": 4
@@ -225,6 +393,24 @@
       "writtenOn": "2016-11-09T20:02:21Z",
       "side": 1,
       "message": "How do you catch x_values that aren\u0027t unique? I don\u0027t believe you\u0027re checking it in polynomial_computations.cc.",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_06d20abb",
+        "filename": "algorithms/forculus/forculus_decrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T23:17:09Z",
+      "side": 1,
+      "message": "The x-values are map keys so they are unique.",
+      "parentUuid": "cb83fb53_d86b8563",
       "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -259,6 +445,42 @@
       "writtenOn": "2016-11-09T20:02:21Z",
       "side": 1,
       "message": "If you don\u0027t set it to anything what\u0027s the default value assigned to byte/unsigned char at initialization? It needs to be consistent across all implementations. It\u0027s better to explicitly set it to {0x00, 0x00, ...} however the language lets you do it.",
+      "parentUuid": "4be1cbe3_c503e9bb",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_069c4ab3",
+        "filename": "algorithms/forculus/forculus_decrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T23:17:09Z",
+      "side": 1,
+      "message": "Yeah C++ doesn\u0027t have a default value. But my syntax does in fact initialize to zero.",
+      "parentUuid": "cb83fb53_759ce250",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_266ceee4",
+        "filename": "algorithms/forculus/forculus_decrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-09T23:17:09Z",
+      "side": 1,
+      "message": "This actually initializes the whole array to zero.\nhttp://en.cppreference.com/w/c/language/array_initialization\n\nI added a comment.",
       "parentUuid": "4be1cbe3_c503e9bb",
       "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
