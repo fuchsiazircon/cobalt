@@ -277,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "cb83fb53_61b660e1",
+        "filename": "algorithms/forculus/field_element.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-10T00:11:11Z",
+      "side": 1,
+      "message": "Addendum: the reason the tests didn\u0027t work I believe is because your prime is 267 smaller than 2^32. So any subtraction less than 267 will work correctly -- leading 32 bits will be zero anyway :) Maybe you want to have a test that checks (say) that 300 - 600 + 900 \u003d 0.",
+      "parentUuid": "cb83fb53_c6b2c29c",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab9ec77a_951a942d",
         "filename": "algorithms/forculus/field_element.h",
         "patchSetId": 4
@@ -400,6 +418,24 @@
     },
     {
       "key": {
+        "uuid": "cb83fb53_413a3c89",
+        "filename": "algorithms/forculus/field_element.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-10T00:11:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb83fb53_a663fe5a",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb83fb53_d86b8563",
         "filename": "algorithms/forculus/forculus_decrypter.cc",
         "patchSetId": 4
@@ -429,6 +465,24 @@
       "side": 1,
       "message": "The x-values are map keys so they are unique.",
       "parentUuid": "cb83fb53_d86b8563",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_21c05836",
+        "filename": "algorithms/forculus/forculus_decrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-10T00:11:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb83fb53_06d20abb",
       "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -518,6 +572,24 @@
       "side": 1,
       "message": "Wow had no idea - learned something new - thanks!  I thought you were relying on the static keyword.\n\nLooks like it\u0027s a C thing - not even C++ (or C++11):\n\n\"All array elements that are not initialized explicitly are initialized implicitly the same way as objects that have static storage duration.\"\n\nI guess it only works for 0, but it\u0027s a neat trick.",
       "parentUuid": "cb83fb53_266ceee4",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_e1aa5070",
+        "filename": "algorithms/forculus/forculus_decrypter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-10T00:11:11Z",
+      "side": 1,
+      "message": "Yup, cool!",
+      "parentUuid": "cb83fb53_41379cf8",
       "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
