@@ -295,6 +295,24 @@
     },
     {
       "key": {
+        "uuid": "cb83fb53_47e6cc6f",
+        "filename": "algorithms/forculus/field_element.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-10T01:36:58Z",
+      "side": 1,
+      "message": "This function is never invoked on a value greater than kLargestPrime. (It would be a bug to do so because I don\u0027t really want to throw away any bits. I just want to do 64 bit calculations using a uint64_t and the mod by kLargestPrime and then call this function to get the bits)\n\nThis whole implementation is a temporary hack and will not remain in production Cobalt code.",
+      "parentUuid": "cb83fb53_61b660e1",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab9ec77a_951a942d",
         "filename": "algorithms/forculus/field_element.h",
         "patchSetId": 4
@@ -377,6 +395,24 @@
       "side": 1,
       "message": "what if we marry protobufs and just use string for binary data?",
       "parentUuid": "cb83fb53_86027a6f",
+      "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_8756f418",
+        "filename": "algorithms/forculus/field_element.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-10T01:36:58Z",
+      "side": 1,
+      "message": "OK. Created https://fuchsia.atlassian.net/browse/CB-22\n\nFWIW when I first created my C++ API I did in fact use std::string but the code reviewer talked me into switching to std::vector\u003cbyte\u003e",
+      "parentUuid": "cb83fb53_218db8bd",
       "revId": "5e83709f321674224f36e02f973f7e34e15680ad",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
