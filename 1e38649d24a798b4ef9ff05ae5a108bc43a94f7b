@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb83fb53_a713f83c",
+        "filename": "config/test_files/registered_metrics_contains_duplicate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-10T02:10:12Z",
+      "side": 1,
+      "message": "Yeah I just don\u0027t need it for the test. An empty structure indicates all the default values are used. So in this case the description is the empty string and the data type is the default value of the enum which is STRING. But the test that consumes this doesn\u0027t care.",
+      "parentUuid": "cb83fb53_6168a0a4",
+      "revId": "1e38649d24a798b4ef9ff05ae5a108bc43a94f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb83fb53_acc75f32",
         "filename": "observation.proto",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2016-11-10T00:15:01Z",
       "side": 1,
       "message": "Seems like ValuePart is used internally by an Encoder to generate the final ObservationPart. Who enforces that these types should match, hoping not the client as the Encoder and Analyzer are responsible for marshalling and unmarshalling, right?",
+      "range": {
+        "startLine": 25,
+        "startChar": 51,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "1e38649d24a798b4ef9ff05ae5a108bc43a94f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_a7f9b8a9",
+        "filename": "observation.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-10T02:10:12Z",
+      "side": 1,
+      "message": "\u003e Seems like ValuePart is used internally by an Encoder to generate\n \u003e the final ObservationPart.\n\nYes. The Encoder will take an ObservationPart and serialize using standard protocol buffer serialization yielding an array of bytes. It will then apply the applicable encoding (Forculus, RAPPOR, etc).\n\n \u003e Who enforces that these types should\n \u003e match, hoping not the client as the Encoder and Analyzer are\n \u003e responsible for marshalling and unmarshalling, right?\n\nThe Encoder will validate the input and return an error if the client submits the wrong type of value for a metric part.",
+      "parentUuid": "cb83fb53_acc75f32",
       "range": {
         "startLine": 25,
         "startChar": 51,
@@ -89,6 +131,24 @@
       "side": 1,
       "message": "Do we have to remove types? Does it work like protobufs where you just keep adding types?",
       "parentUuid": "cb83fb53_06f8cacb",
+      "revId": "1e38649d24a798b4ef9ff05ae5a108bc43a94f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_270e28e3",
+        "filename": "observation.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-10T02:10:12Z",
+      "side": 1,
+      "message": "Right we conceivably would never have to remove a type. We could just deprecate a type if we ever needed to.",
+      "parentUuid": "cb83fb53_21729892",
       "revId": "1e38649d24a798b4ef9ff05ae5a108bc43a94f7b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
