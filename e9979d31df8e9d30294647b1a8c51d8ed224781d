@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb83fb53_e7b7c02d",
+        "filename": "shuffler/src/storage/mem_store_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-10T01:46:15Z",
+      "side": 1,
+      "message": "fix description",
+      "range": {
+        "startLine": 14,
+        "startChar": 34,
+        "endLine": 14,
+        "endChar": 71
+      },
+      "revId": "e9979d31df8e9d30294647b1a8c51d8ed224781d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_07bd240c",
+        "filename": "shuffler/src/storage/mem_store_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-10T01:46:15Z",
+      "side": 1,
+      "message": "getRandomBytes?",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "e9979d31df8e9d30294647b1a8c51d8ed224781d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb83fb53_e7a020e3",
+        "filename": "shuffler/src/storage/mem_store_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-10T01:46:15Z",
+      "side": 1,
+      "message": "why not just have getRandomStr() return a byte slice? You only use getRandomStr() here anyway. In fact why not get rid of getRandomStr() and put its two lines into this function and change the name of this funciton to createRandomEncryptedMsg.",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "e9979d31df8e9d30294647b1a8c51d8ed224781d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
