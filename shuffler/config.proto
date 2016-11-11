@@ -1,0 +1,65 @@
+// Copyright 2016 The Fuchsia Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//    http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package cobalt.shuffler.config;
+
+option go_package = "cobalt";
+
+////////////////////////////////////////////////////////////////////////////
+// Messages that describe the shuffler configuration. A global configuration
+// is provided that is applicable to all metrics.
+////////////////////////////////////////////////////////////////////////////
+
+message Policy {
+  // Specifies Shuffler's dispatch frequency in hours when all the shuffled
+  // metrics get sent to analyzer.
+  // For example: To dispatch a metric every two days, |frequency_in_hours| is
+  // set to "48" hours.
+  uint32 frequency_in_hours = 1;
+
+  // Specifies the probability of dropping random incoming observations from
+  // Encoder clients before being persisted on Shuffler. For example, if
+  // p=0.25 then each observation would have a 25% chance of being dropped.
+  // It should be a value in the range [0.0, 1.0]. A dropped observation will
+  // not count towards the threshold.
+  float p_observation_drop = 2;
+
+  // Shuffler attempts to dispatch all metrics and its associated observations
+  // to analyzer for every |frequency_in_hours| time interval based on the
+  // following criteria:
+  // - If atleast |threshold| number of observations per metric including
+  //   day_index are available for dispatch, then Shuffler sends all these
+  //   observations in a single batch to Analyzer and discards them immediately.
+  // - If |threshold| is not met, then the observations are persisted back in
+  //   the queue until next dispatch attempt.
+  // - Before persisting back to the queue, observations are filtered based on
+  //   |retain_duration_in_days| time duration and are discarded immediately if
+  //   they were persisted more than |retain_duration_in_days| days.
+  uint32 threshold = 3;
+
+  // The URL of the Analyzer.
+  string analyzer_url = 4;
+
+  // Specifies how long observations are retained on Shuffler before being sent
+  // to Analyzer.
+  uint32 retain_duration_in_days = 5;
+}
+
+// Provides configuration parameters for Shuffler. An instance of
+// ShufflerConfig is deserialized from a text file.
+message ShufflerConfig {
+  Policy global_config = 1;
+}
