@@ -1,0 +1,67 @@
+// Copyright 2016 The Fuchsia Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//    http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package cobalt.shuffler.config;
+
+option go_package = "cobalt";
+
+////////////////////////////////////////////////////////////////////////////
+// Messages that describe the shuffler configuration. A global configuration
+// is provided by default that is applicable to all metrics.
+////////////////////////////////////////////////////////////////////////////
+
+message Policy {
+  // Maximum number of entries allowed per each |ObservationBatch|.
+  uint32 max_batch_size = 1;
+
+  // Specifies the dispatch frequency of the shuffled |ObservationBatch|
+  // messages to analyzer in hours.
+  // For example: To dispatch a metric every two days, |frequency_in_hours| is
+  // set to "48" hours.
+  uint32 frequency_in_hours = 3;
+
+  // The probability of dropping random incoming requests from Encoder clients
+  // before being persisted. A probability of 0.25 implies that there is a chance
+  // that the 25th incoming request could be dropped before persisting. A dropped
+  // observation will not count towards the threshold.
+  float p_observation_drop = 4;
+
+  // Shuffler dispatches messages to analyzer based on the following metric
+  // configuration:
+  // 1. Messages are sent after every |frequency_in_hours| time period has elapsed.
+  // 1. Atleast |threshold| number of messages per metric are collected on the
+  //    Shuffler before dispatching.
+  // 2. Atleast |batch_max_size| entries should be present for each
+  //    |ObservationBatch|.
+  // 3. All messages in a given batch are validated against |retain_in_days| time
+  //    duration.
+  uint32 threshold = 5;
+
+  // The URL of the Analyzer.
+  string analyzer_url = 6;
+
+  // Specifies how long the observation is persisted on Shuffler before being
+  // sent to Analyzer.
+  uint32 retain_in_days = 7;
+}
+
+// Contains the list of shuffler configuration for all metrics that are
+// registered in the Cobalt system. An instance of ShufflerConfig is
+// deserialized from a text file.
+message ShufflerConfig {
+  // Global configuration is applicable to all metrics by default.
+  Policy global_config = 1;
+}
