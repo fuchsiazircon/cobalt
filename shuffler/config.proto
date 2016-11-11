@@ -1,0 +1,91 @@
+// Copyright 2016 The Fuchsia Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//    http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package cobalt.shuffler.config;
+
+option go_package = "cobalt";
+
+////////////////////////////////////////////////////////////////////////////
+// Messages that describe the shuffler configuration. A global configuration
+// is provided by default that is applicable to all metrics, if a per metric
+// configuration is missing.
+////////////////////////////////////////////////////////////////////////////
+
+// Specifies how frequently to dispatch the shuffled |ObservationBatch|
+// messages to analyzer.
+enum Frequency {
+  // Dispatches messages to analyzer every hour, set as default.
+  HOURLY = 0;
+  // Dispatches messages to analyzer every 24 hours.
+  DAILY = 1;
+  // Dispatches messages to analyzer weekly once.
+  WEEKLY = 2;
+  // Dispatches messages to analyzer based on a custom policy, like dispatching
+  // every 4 hours or biweekly.
+  CUSTOM = 3;
+}
+
+message Policy {
+  // Maximum number of entries per each |ObservationBatch| to be forwarded to
+  // Analyzer .
+  uint32 batch_volume = 1;
+
+  // Uses HOURLY as the default dispatch frequency.
+  Frequency frequency = 2;
+
+  // Specifies custom frequency in terms of hours for the given metric. This
+  // value is only looked at when the |Frequency| is set to "CUSTOM" mode.
+  // For example: To dispatch a metric biweekly, |duration_in_hours| is set to
+  // value "336".
+  uint32 duration_in_hours = 3;
+
+  // If enabled, Shuffler drops requests randomly per metric to prevent Shuffler
+  // adversaries.
+  bool drop_random_requests = 4;
+
+  // Shuffler dispatches messages to analyzer only when the specified threshold
+  // is met per metric. In case, if threshold is not specified, all saved
+  // messages are dispatched to the analyzer either based on |batch_volume| or
+  // |frequency| interval.
+  uint32 threshold = 5;
+
+  // The URL of the Analyzer handling all metrics or per metric.
+  string analyzer_url = 6;
+}
+
+// Shuffler configuration definition customized per metric.
+message MetricConfig {
+  uint32 customer_id = 1;
+  uint32 project_id = 2;
+  uint32 metric_id = 3;
+
+  // Provides configuration policy and parameters for the specified metric.
+  Policy policy = 4;
+}
+
+// Contains the list of shuffler configuration for all metrics that are
+// registered in the Cobalt system. An instance of ShufflerConfig is
+// deserialized from a text file.
+message ShufflerConfig {
+  // Global configuration is applicable to all metrics by default. If a per
+  // metric configuration is missing, then global configuration parameters are
+  // used for that metric.
+  Policy global_config = 1;
+
+  // MetricConfig is a list of customized configuration parameters specified for
+  // each metric separately.
+  repeated MetricConfig config = 2;
+}
