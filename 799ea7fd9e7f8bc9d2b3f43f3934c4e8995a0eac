@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b91cbcd_be53cef6",
+        "filename": "shuffler/shuffler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-11T19:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bc9f7ea_68725b93",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "799ea7fd9e7f8bc9d2b3f43f3934c4e8995a0eac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b91cbcd_d870b550",
         "filename": "shuffler/shuffler.proto",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-11-11T01:34:08Z",
       "side": 1,
       "message": "Please add comment:\n\"Meta-data for the Observation encrypted in |encrypted_message| or unset if |encrypted_message| does not contain an Observation.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 43
+      },
+      "revId": "799ea7fd9e7f8bc9d2b3f43f3934c4e8995a0eac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b91cbcd_de589a13",
+        "filename": "shuffler/shuffler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-11T19:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b91cbcd_d870b550",
       "range": {
         "startLine": 46,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4b91cbcd_be1bce85",
+        "filename": "shuffler/shuffler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-11T19:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bc9f7ea_a809f311",
+      "range": {
+        "startLine": 49,
+        "startChar": 62,
+        "endLine": 49,
+        "endChar": 71
+      },
+      "revId": "799ea7fd9e7f8bc9d2b3f43f3934c4e8995a0eac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bc9f7ea_e8ec8b13",
         "filename": "shuffler/shuffler.proto",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2016-11-11T01:34:08Z",
       "side": 1,
       "message": "\"The URL of the party to which the contents of this envelope should be forwarded\".\n\nBy the way are you actually planning on storing this value so that you can in fact use it in the dispatcher? In your most recent CL AddObservation() takes an ObservationMetadata and an EncryptedMessage. Neither of these contain the URL.",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 71
+      },
+      "revId": "799ea7fd9e7f8bc9d2b3f43f3934c4e8995a0eac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b91cbcd_deddfa29",
+        "filename": "shuffler/shuffler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-11T19:52:21Z",
+      "side": 1,
+      "message": "Yes, this will be stored in a different config datastore than observations as this will be redundant info to store for every observation request.",
+      "parentUuid": "2bc9f7ea_e8ec8b13",
       "range": {
         "startLine": 57,
         "startChar": 5,
