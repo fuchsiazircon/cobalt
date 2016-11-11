@@ -1,0 +1,80 @@
+// Copyright 2016 The Fuchsia Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//    http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package cobalt.shuffler.config;
+
+option go_package = "cobalt";
+
+////////////////////////////////////////////////////////////////////////////
+// Messages that describe the shuffler configuration. A global configuration
+// is provided by default that is applicable to all metrics, if a per metric
+// configuration is missing.
+////////////////////////////////////////////////////////////////////////////
+
+// A Shuffler Epoch is a contiguous sequence of days used to aggregate and
+// forward observations. Each dispatch event validates the |EpochType| before
+// forwarding to the analyzer.
+enum EpochType {
+  // Each day is a different epoch.
+  DAY = 0;
+  // A week epoch is a seven day period from Sunday to Saturday
+  WEEK = 1;
+  // A month epoch is the set of days in a single month of the Gregorian
+  // calendar
+  MONTH = 2;
+}
+
+message Policy {
+  // Maximum number of entries per each |ObservationBatch| to be forwarded to
+  // Analyzer .
+  uint32 batch_volume = 1;
+
+  // Specifies the dispatch frequency of the shuffled |ObservationBatch|
+  // messages to analyzer in hours.
+  // For example: To dispatch a metric biweekly, |frequency_in_hours| is set to
+  // value "336".
+  uint32 frequency_in_hours = 3;
+
+  // If enabled, Shuffler drops requests randomly.
+  bool drop_random_requests = 4;
+
+  // Shuffler dispatches messages to analyzer based on the following metric 
+  // configuration:
+  // 1. Atleast |threshold| number of messages are collected on the Shuffler
+  //    before dispatching.
+  // 2. Each dispatched batch contains equal count |batch_volume| of messages. 
+  // 3. All messages in a given batch fall under valid |epoch_type| time interval.
+  uint32 threshold = 5;
+
+  // The URL of the Analyzer handling all metrics.
+  string analyzer_url = 6;
+
+  // Epoch type is a time interval for when the message is deemed valid to
+  // send. For example, if epoch_type = WEEK and batch_volume = 1000 then the
+  // criteria for being able to send is that all the msgs should be tagged with
+  // a day_index in the same week, from Sunday to Saturday, otherwise older
+  // messages get dropped from the store and also from being forwarded to the
+  // analyzer.
+  EpochType epoch_type = 7;
+}
+
+// Contains the list of shuffler configuration for all metrics that are
+// registered in the Cobalt system. An instance of ShufflerConfig is
+// deserialized from a text file.
+message ShufflerConfig {
+  // Global configuration is applicable to all metrics by default.
+  Policy global_config = 1;
+}
