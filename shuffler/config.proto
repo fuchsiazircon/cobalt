@@ -1,0 +1,59 @@
+// Copyright 2016 The Fuchsia Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//    http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package cobalt.shuffler.config;
+
+option go_package = "cobalt";
+
+////////////////////////////////////////////////////////////////////////////
+// Messages that describe the shuffler configuration. A global configuration
+// is provided that is applicable to all metrics.
+////////////////////////////////////////////////////////////////////////////
+
+message Policy {
+  // Specifies Shuffler's dispatch frequency in hours when all the shuffled
+  // metrics get sent to analyzer.
+  // For example: To dispatch a metric every two days, |frequency_in_hours| is
+  // set to "48" hours.
+  uint32 frequency_in_hours = 1;
+
+  // Specifies the probability of dropping random incoming observations from
+  // Encoder clients before being persisted on Shuffler. For example, a
+  // probability of 0.25 implies that there is a chance that the 25th incoming
+  // observation could be dropped before persisting. A dropped observation will
+  // not count towards the threshold.
+  float p_observation_drop = 2;
+
+  // Shuffler attempts to dispatch all metrics and its associated observations
+  // to analyzer for every |frequency_in_hours| time interval based on
+  // threshold value.
+  // - If atleast |threshold| number of observations per metric (not including
+  //   day_index) are available for dispatch, then Shuffler sends all these
+  //   observations in a single batch to Analyzer.
+  // - If |threshold| is not met, then the pending observations are dropped by
+  //   the Shuffler.
+  uint32 threshold = 3;
+
+  // The URL of the Analyzer.
+  string analyzer_url = 4;
+}
+
+// Contains the list of shuffler configuration for all metrics that are
+// registered in the Cobalt system. An instance of ShufflerConfig is
+// deserialized from a text file.
+message ShufflerConfig {
+  Policy global_config = 1;
+}
