@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab6b279a_d1b79f2d",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-12T00:49:19Z",
+      "side": 1,
+      "message": "Not sure it\u0027s needed.  Maybe spec out design before implementing?",
+      "revId": "f5ba46beab68778811ab7c51f30975ccab6a6c53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b5ca306_7885d655",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-12T00:49:19Z",
+      "side": 1,
+      "message": "Would simply int hours; be simpler than the whole oneof and custom thing?",
+      "revId": "f5ba46beab68778811ab7c51f30975ccab6a6c53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb935fd8_2d994f04",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-12T00:49:19Z",
+      "side": 1,
+      "message": "What\u0027s the use case?  Maybe spec out the design before we implement this?",
+      "revId": "f5ba46beab68778811ab7c51f30975ccab6a6c53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b773781_c323541d",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-12T00:49:19Z",
+      "side": 1,
+      "message": "what about just Policy global_config?",
+      "revId": "f5ba46beab68778811ab7c51f30975ccab6a6c53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
