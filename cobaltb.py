@@ -28,6 +28,7 @@ import tools.test_runner as test_runner
 
 THIS_DIR = os.path.dirname(__file__)
 OUT_DIR = os.path.abspath(os.path.join(THIS_DIR, 'out'))
+SYSROOT_DIR = "%s/third_party/sysroot" % OUT_DIR
 
 IMAGES = ["analyzer", "shuffler"]
 
@@ -101,8 +102,7 @@ def _test(args):
 # Files and directories in the out directory to NOT delete when doing
 # a partial clean.
 TO_SKIP_ON_PARTIAL_CLEAN = [
-  'CMakeFiles', 'third_party', '.ninja_deps', '.ninja_log', 'CMakeCache.txt',
-  'build.ninja', 'cmake_install.cmake', 'rules.ninja'
+  'third_party'
 ]
 
 def _clean(args):
@@ -287,6 +287,15 @@ def main():
   global _verbose_count
   _verbose_count = args.verbose_count
   _initLogging(_verbose_count)
+
+  # Extend paths to include third-party dependencies
+  os.environ["PATH"] = "%s/bin" % SYSROOT_DIR \
+                       + os.pathsep + os.environ["PATH"]
+
+  os.environ["PATH"] += os.pathsep \
+                        + "%s/gcloud/google-cloud-sdk/bin" % SYSROOT_DIR
+
+  os.environ["LD_LIBRARY_PATH"] = "%s/lib" % SYSROOT_DIR
 
   return args.func(args)
 
