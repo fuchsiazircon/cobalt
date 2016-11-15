@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d0a2cc7b_56f5955f",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-15T19:33:31Z",
+      "side": 1,
+      "message": "Was discussing this same thing in the email thread, let me know if some details were missing here.",
+      "parentUuid": "ab6b279a_d1b79f2d",
+      "revId": "f5ba46beab68778811ab7c51f30975ccab6a6c53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b5ca306_7885d655",
         "filename": "shuffler/config.proto",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-12T00:49:19Z",
       "side": 1,
       "message": "Would simply int hours; be simpler than the whole oneof and custom thing?",
+      "revId": "f5ba46beab68778811ab7c51f30975ccab6a6c53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_96fb0d58",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-15T19:33:31Z",
+      "side": 1,
+      "message": "Hmmm, for most cases I imagine it will be one of the regular options. See the newly updated patchset that removes oneof complication, at the same time keeps the easy frequency options.",
+      "parentUuid": "8b5ca306_7885d655",
       "revId": "f5ba46beab68778811ab7c51f30975ccab6a6c53",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d0a2cc7b_3667b962",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-15T19:33:31Z",
+      "side": 1,
+      "message": "This is Ulfar\u0027s idea. Dropping random requests can help with any security adversaries watching at Shuffler\u0027s traffic.",
+      "parentUuid": "eb935fd8_2d994f04",
+      "revId": "f5ba46beab68778811ab7c51f30975ccab6a6c53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b773781_c323541d",
         "filename": "shuffler/config.proto",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2016-11-12T00:49:19Z",
       "side": 1,
       "message": "what about just Policy global_config?",
+      "revId": "f5ba46beab68778811ab7c51f30975ccab6a6c53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_566cb543",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-15T19:33:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b773781_c323541d",
       "revId": "f5ba46beab68778811ab7c51f30975ccab6a6c53",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
