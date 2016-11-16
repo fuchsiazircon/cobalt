@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0a2cc7b_90353e39",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T23:04:14Z",
+      "side": 1,
+      "message": "This comment is no longer accurate since we are not doing per-metric config.\n\nPlease get rid of all mention of per-metric config and \"by default\" so it is not confusing. \n\nIf you want to not lose track of the idea just add one \"TODO(ukode) Consider a per-metric config override\" inside of Shuffler Config.",
+      "range": {
+        "startLine": 23,
+        "startChar": 61,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "88933504b6412f0dbb37a6c04c904756be2b763d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_9058de74",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T23:04:14Z",
+      "side": 1,
+      "message": "\"forwarded\" is misleading because the Shuffler is forming the ObservationBatch not forwarding it.",
+      "range": {
+        "startLine": 41,
+        "startChar": 65,
+        "endLine": 41,
+        "endChar": 74
+      },
+      "revId": "88933504b6412f0dbb37a6c04c904756be2b763d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_9089beb7",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T23:04:14Z",
+      "side": 1,
+      "message": "\"max_batch_size\"?",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "88933504b6412f0dbb37a6c04c904756be2b763d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_70b76289",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T23:04:14Z",
+      "side": 1,
+      "message": "\"biweekly\" is ambiguous. How about \"every two weeks\".\n\nA more realistic example would be \"every two days.\"",
+      "range": {
+        "startLine": 47,
+        "startChar": 38,
+        "endLine": 47,
+        "endChar": 47
+      },
+      "revId": "88933504b6412f0dbb37a6c04c904756be2b763d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_90ed3e48",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T23:04:14Z",
+      "side": 1,
+      "message": "If we really want this feature I recommend changing this to a float and making it a probability called p_observation_drop.\nAlso please make it clear what this is the probability of. Is it the probability that when an observation arrives from an Encoder client it will be dropped without being persisted? One ramification is does a dropped observation count towards the threshold?",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "88933504b6412f0dbb37a6c04c904756be2b763d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_f0711200",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T23:04:14Z",
+      "side": 1,
+      "message": "trailing whitespace here and elsewere",
+      "range": {
+        "startLine": 54,
+        "startChar": 75,
+        "endLine": 54,
+        "endChar": 76
+      },
+      "revId": "88933504b6412f0dbb37a6c04c904756be2b763d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_f01b528b",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T23:04:14Z",
+      "side": 1,
+      "message": "Is threshold per metric and per day_index?",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "88933504b6412f0dbb37a6c04c904756be2b763d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_b08aba6b",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T23:04:14Z",
+      "side": 1,
+      "message": "I don\u0027t understand this. Why is an equal count important? Also you are describing the criteria for when the shuffler sends. This doesn\u0027t seem to be part of the criteria for when to send but rather a property of how the send looks when it is sent.",
+      "range": {
+        "startLine": 58,
+        "startChar": 30,
+        "endLine": 58,
+        "endChar": 77
+      },
+      "revId": "88933504b6412f0dbb37a6c04c904756be2b763d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_10962e9c",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T23:04:14Z",
+      "side": 1,
+      "message": "I don\u0027t know what you mean by this.\n\nAlso you haven\u0027t mentioned frequency_in_hours.",
+      "range": {
+        "startLine": 59,
+        "startChar": 39,
+        "endLine": 59,
+        "endChar": 81
+      },
+      "revId": "88933504b6412f0dbb37a6c04c904756be2b763d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_306faa17",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T23:04:14Z",
+      "side": 1,
+      "message": "Superfluous words if there is one analyzer.",
+      "range": {
+        "startLine": 62,
+        "startChar": 29,
+        "endLine": 62,
+        "endChar": 50
+      },
+      "revId": "88933504b6412f0dbb37a6c04c904756be2b763d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_10c5ce9c",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T23:04:14Z",
+      "side": 1,
+      "message": "I\u0027m having trouble understanding what you mean and how this relates to frequency_in_hours.",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "88933504b6412f0dbb37a6c04c904756be2b763d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
