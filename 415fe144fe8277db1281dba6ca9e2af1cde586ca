@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0a2cc7b_b42e37be",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T17:11:57Z",
+      "side": 1,
+      "message": "Why did you decide to get rid of the CMake and Ninja intermediate files here? (Maybe that\u0027s fine. Just makes a build after a partial clean take longer.)",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "415fe144fe8277db1281dba6ca9e2af1cde586ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_94fbfb05",
+        "filename": "setup.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T17:11:57Z",
+      "side": 1,
+      "message": "I would prefer if we did not have to run \"setup.sh\" after running \"cobaltb.py clean --full\".\n\nCan we please move sysroot out of the \"out\" directory? How about a top-level folder called \"sysroot\"? (Or some variant)\n\n\nThis will be a tiny bit more work: For example we will have to add an additional entry to .gitignore.",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "415fe144fe8277db1281dba6ca9e2af1cde586ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_342fa7a1",
+        "filename": "setup.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T17:11:57Z",
+      "side": 1,
+      "message": "If next week you add a new  item to the list of things that need to be downloaded or if you change one of the hashes then this test will not be sufficient.\n\nJiri and GClient use a more sophisticated approach involving a stampfile for each downloaded item.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "415fe144fe8277db1281dba6ca9e2af1cde586ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_14362bfa",
+        "filename": "setup.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T17:11:57Z",
+      "side": 1,
+      "message": "This seems weird to me. If gflags and glog are now part of our third_party code repos they should be build just like the other things in there like boringssl.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 75
+      },
+      "revId": "415fe144fe8277db1281dba6ca9e2af1cde586ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
