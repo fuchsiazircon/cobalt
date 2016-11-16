@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0a2cc7b_b7fcf901",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T18:14:40Z",
+      "side": 1,
+      "message": "I would get rid of this enum and just use\nuint32 frequency_in_hours;",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "d01b646ab190e8d472c7c4da8aad9b6926fa7712",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_17e70d65",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T18:14:40Z",
+      "side": 1,
+      "message": "not needed if you follow my suggestion of replacing enum Frequency with an int.",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "d01b646ab190e8d472c7c4da8aad9b6926fa7712",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_572ca5a9",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T18:14:40Z",
+      "side": 1,
+      "message": "This phrase doesn\u0027t mean anything.",
+      "range": {
+        "startLine": 55,
+        "startChar": 61,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "d01b646ab190e8d472c7c4da8aad9b6926fa7712",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_375d6935",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T18:14:40Z",
+      "side": 1,
+      "message": "I thought Ilya was strongly against doing that. Or am I thinking of a different feature?\n\nI don\u0027t like doing this because it will make debugging the system a nightmare.",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "d01b646ab190e8d472c7c4da8aad9b6926fa7712",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_77c9a1b7",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T18:14:40Z",
+      "side": 1,
+      "message": "This is pretty ambiguous. Can you outline exactly what the algorithm is?",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "d01b646ab190e8d472c7c4da8aad9b6926fa7712",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a2cc7b_37ba490a",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-16T18:14:40Z",
+      "side": 1,
+      "message": "Let\u0027s get rid of per-metric config and only have a single global config for the shuffler. Here is why:\n\n(1) Most importantly: It should not be necessary to update all shufflers when a new metric is registered.\n\n(2) Let\u0027s not go crazy with over-designing this for V 0.1 before we really understand what we need. Let\u0027s keep it simple until it is proved that we cannot.",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 20
+      },
+      "revId": "d01b646ab190e8d472c7c4da8aad9b6926fa7712",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
