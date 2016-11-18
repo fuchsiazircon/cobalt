@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_af9f7d9e",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-18T21:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70acc09b_222acfec",
+      "range": {
+        "startLine": 34,
+        "startChar": 57,
+        "endLine": 36,
+        "endChar": 52
+      },
+      "revId": "34e4ce33019989d263cbaf25eeeda6cf89833554",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70acc09b_556e9bdf",
         "filename": "shuffler/config.proto",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_8f6159bd",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-18T21:31:00Z",
+      "side": 1,
+      "message": "(1) is agreed upon, and fixed the wording. (2) is well understood. (3) is still under discussion.",
+      "parentUuid": "70acc09b_556e9bdf",
+      "range": {
+        "startLine": 43,
+        "startChar": 64,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "34e4ce33019989d263cbaf25eeeda6cf89833554",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70acc09b_1510a36f",
         "filename": "shuffler/config.proto",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2016-11-18T01:56:13Z",
       "side": 1,
       "message": "This sentence does not accurately describe the current model.",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 34
+      },
+      "revId": "34e4ce33019989d263cbaf25eeeda6cf89833554",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_8fa4b9eb",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-18T21:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70acc09b_1510a36f",
       "range": {
         "startLine": 54,
         "startChar": 3,
