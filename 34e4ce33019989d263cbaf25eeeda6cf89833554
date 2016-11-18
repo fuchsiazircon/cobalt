@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70acc09b_222acfec",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-18T01:56:13Z",
+      "side": 1,
+      "message": "This sentence is not helpful. There is nothing special about the 25th incoming observation. If p\u003d0.25 then each observation would have a 25% chance of being dropped.\nI would replace this sentence with \"Must be a value in the range [0.0, 1.0)\".",
+      "range": {
+        "startLine": 34,
+        "startChar": 57,
+        "endLine": 36,
+        "endChar": 52
+      },
+      "revId": "34e4ce33019989d263cbaf25eeeda6cf89833554",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70acc09b_556e9bdf",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-18T01:56:13Z",
+      "side": 1,
+      "message": "I had a long conversation with Ilya after the meeting that you had with him this morning. Here is the conclusion we came to. Let me know if you disagree with any of this.\n\n1. The thresholding *does* depend on the day_index. That is if the threshold\u003d1000 then the Shuffler will only send observations from metric_id\u003d17, day_index\u003d4356 if there are at least 1000 of those.\n\n2. The Shuffler discards observations immediately after they are sent to the Analyzer.\n\n3. The Shuffler does *not* discard observations that were not sent to the Analyzer immediately after the dispatcher runs. It only discards observations that have been resident on the Shuffler for some minimum number of days. (For example 4 days). So the Shuffler keeps the timestamp of the time that an Observation arrives at the shuffler. When the dispatcher runs, if an Observation does not get sent to the Analzyer because of thresholding, it only gets deleted if it arrived at the Shuffler at least 4 days (for example) earlier.",
+      "range": {
+        "startLine": 43,
+        "startChar": 64,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "34e4ce33019989d263cbaf25eeeda6cf89833554",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70acc09b_1510a36f",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-18T01:56:13Z",
+      "side": 1,
+      "message": "This sentence does not accurately describe the current model.",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 34
+      },
+      "revId": "34e4ce33019989d263cbaf25eeeda6cf89833554",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
