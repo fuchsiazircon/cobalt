@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9015b4c1_bda57799",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-18T23:52:02Z",
+      "side": 1,
+      "message": "This phrase is awkward. How about:\n\n// Specifies Shuffler\u0027s per-metric dispatch frequency in\n// hours. For example if |frequency_in_hours| is 48 then \n// for each metric, the Shuffler will send Observations\n// for that metric to the Analyzer every two days.\n\nActually I\u0027m not sure what you mean by this setting. Maybe instead you mean:\n\n// Specifies Shuffler\u0027s dispatch frequency in\n// hours. For example if |frequency_in_hours| is 48 then\n// every two days the Shuffler will send Observations\n// to the Analyzer.",
+      "range": {
+        "startLine": 27,
+        "startChar": 54,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "e5c1c0a4d8bb35768da76739792052aead232f12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_f86add5a",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-18T23:52:02Z",
+      "side": 1,
+      "message": "awkward wording",
+      "range": {
+        "startLine": 40,
+        "startChar": 35,
+        "endLine": 40,
+        "endChar": 78
+      },
+      "revId": "e5c1c0a4d8bb35768da76739792052aead232f12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_787f0d1a",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-18T23:52:02Z",
+      "side": 1,
+      "message": "awkward wording",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 61
+      },
+      "revId": "e5c1c0a4d8bb35768da76739792052aead232f12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_7d849f5d",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-18T23:52:02Z",
+      "side": 1,
+      "message": "at least",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "e5c1c0a4d8bb35768da76739792052aead232f12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_f8f53d64",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-18T23:52:02Z",
+      "side": 1,
+      "message": "Here is a suggestion for the comment on this field:\n\nThe minimum number of Observations that must be present in a bucket before the Shuffler will dispatch that bucket to the Analyzer.\n\nA bucket consists of a collection of Observations that all have the same (metric_id, day_index). The Shuffler dispatches Observations to the Analyzer on a per-bucket basis. For each bucket if the size of that bucket is at least |threshold| then the Observations in that bucket will be dispatched to the Analyzer and deleted from the Shuffler.\n\nFor each bucket whose contents are not dispatched to the Analyzer because the bucket size is too small, the Shuffler will delete those Observations from the bucket whose age is at least |disposal_age_days|.",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "e5c1c0a4d8bb35768da76739792052aead232f12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_3d0bc707",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-18T23:52:02Z",
+      "side": 1,
+      "message": "This is not really what you mean to say, is it?\n\nHow about instead:\n\n// An Observation that has not been dispatched to the \n// Analyzer will be discarded after it has been present\n// on the Shuffler for this many days.\nuint32 disposal_age_days \u003d 5;",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "e5c1c0a4d8bb35768da76739792052aead232f12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
