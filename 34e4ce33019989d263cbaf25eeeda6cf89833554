@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_72f28eba",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-18T22:51:19Z",
+      "side": 1,
+      "message": "Decided to go with (3) to account for cases when Shuffler and Encoder run in different timezones, so that this method can give some buffer in batching.",
+      "parentUuid": "9015b4c1_8f6159bd",
+      "range": {
+        "startLine": 43,
+        "startChar": 64,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "34e4ce33019989d263cbaf25eeeda6cf89833554",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70acc09b_1510a36f",
         "filename": "shuffler/config.proto",
         "patchSetId": 8
