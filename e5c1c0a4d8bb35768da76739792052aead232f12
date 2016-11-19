@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_d894b994",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-19T00:24:28Z",
+      "side": 1,
+      "message": "This is not per metric frequency (atleast for now). This is the frequency when Shuffler needs to wake up for dispatching all metrics. Your second para looks good, changed to that.",
+      "parentUuid": "9015b4c1_bda57799",
+      "range": {
+        "startLine": 27,
+        "startChar": 54,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "e5c1c0a4d8bb35768da76739792052aead232f12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9015b4c1_f86add5a",
         "filename": "shuffler/config.proto",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2016-11-18T23:52:02Z",
       "side": 1,
       "message": "awkward wording",
+      "range": {
+        "startLine": 40,
+        "startChar": 35,
+        "endLine": 40,
+        "endChar": 78
+      },
+      "revId": "e5c1c0a4d8bb35768da76739792052aead232f12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_f852ddf7",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-19T00:24:28Z",
+      "side": 1,
+      "message": "Fixed with your phrase. ptal.",
+      "parentUuid": "9015b4c1_f86add5a",
       "range": {
         "startLine": 40,
         "startChar": 35,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_b85c650b",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-19T00:24:28Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "9015b4c1_787f0d1a",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 61
+      },
+      "revId": "e5c1c0a4d8bb35768da76739792052aead232f12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9015b4c1_7d849f5d",
         "filename": "shuffler/config.proto",
         "patchSetId": 10
@@ -82,6 +154,30 @@
       "writtenOn": "2016-11-18T23:52:02Z",
       "side": 1,
       "message": "at least",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "e5c1c0a4d8bb35768da76739792052aead232f12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_9861a1bd",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-19T00:24:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9015b4c1_7d849f5d",
       "range": {
         "startLine": 43,
         "startChar": 10,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_b89fc59e",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-19T00:24:28Z",
+      "side": 1,
+      "message": "Lets not introduce new terminology \"bucket\", reused \"batch\" in place of bucket, and used your wording. Let me know if that is clear.",
+      "parentUuid": "9015b4c1_f8f53d64",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "e5c1c0a4d8bb35768da76739792052aead232f12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9015b4c1_3d0bc707",
         "filename": "shuffler/config.proto",
         "patchSetId": 10
@@ -128,6 +248,30 @@
       "writtenOn": "2016-11-18T23:52:02Z",
       "side": 1,
       "message": "This is not really what you mean to say, is it?\n\nHow about instead:\n\n// An Observation that has not been dispatched to the \n// Analyzer will be discarded after it has been present\n// on the Shuffler for this many days.\nuint32 disposal_age_days \u003d 5;",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "e5c1c0a4d8bb35768da76739792052aead232f12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_38b4f518",
+        "filename": "shuffler/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-19T00:24:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9015b4c1_3d0bc707",
       "range": {
         "startLine": 56,
         "startChar": 5,
