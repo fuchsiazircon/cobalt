@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_c39f2a9e",
+        "filename": "algorithms/forculus/forculus_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-19T01:27:04Z",
+      "side": 1,
+      "message": "I like your idea of just using the hash of the ciphertext. I changed it and added a comment. Doing concatenation would require a string copy of the ciphertext which I\u0027d rather avoid. WDYT?",
+      "parentUuid": "9015b4c1_835b7271",
+      "revId": "b76a6107f4489f1992e182ed85e3ee36a164839c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9015b4c1_d800391f",
         "filename": "algorithms/forculus/forculus_analyzer.h",
         "patchSetId": 1
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_a361d6bc",
+        "filename": "algorithms/forculus/forculus_analyzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-19T01:27:04Z",
+      "side": 1,
+      "message": "The reasons I did not do that are the following:\n\n(1) After crossing the threshold I delete the Decrypter object. Without the Decrypter object there is no way to tell how many unique clients there are.\n\n(2) Because we are possibly analyzing multiple epochs at once, even with the Decrypter object I still could not tell how many unique clients there are. I could only tell how many unique (client, epoch) pairs there are. I could not tell whether a client in one epoch is the same or different from a client in a different epoch.\n\n(3) I didn\u0027t think knowing the number of unique clients was important. If you think it is important let\u0027s file a bug about it and then we\u0027ll have to redesign a little to be able to handle the problem in (2).",
+      "parentUuid": "9015b4c1_d800391f",
+      "revId": "b76a6107f4489f1992e182ed85e3ee36a164839c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9015b4c1_d846f970",
         "filename": "algorithms/forculus/forculus_analyzer.h",
         "patchSetId": 1
@@ -83,6 +119,24 @@
       "writtenOn": "2016-11-19T00:47:31Z",
       "side": 1,
       "message": "What happens if TakeResults() is called twice?",
+      "revId": "b76a6107f4489f1992e182ed85e3ee36a164839c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_2362861c",
+        "filename": "algorithms/forculus/forculus_analyzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-19T01:27:04Z",
+      "side": 1,
+      "message": "The map returned the second time will be empty.",
+      "parentUuid": "9015b4c1_d846f970",
       "revId": "b76a6107f4489f1992e182ed85e3ee36a164839c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
