@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_c3acca3e",
+        "filename": "algorithms/forculus/forculus_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-19T01:01:08Z",
+      "side": 1,
+      "message": "I need a (non-cryptographically-secure) hash function that maps pairs of the form (string, uint32_t) to size_t. The requirement is that collisions are unlikely. (Collisions are permissible in the implementation of a hash map it just reduces efficiency.) This was my solution. Do you have a suggestion for a better solution? \n\nAnother alternative would be this: We could form the concatenation of the bytes of the uint32_t followed by the bytes of the string and then invoke std::hash\u003cstd::string\u003e().",
+      "parentUuid": "9015b4c1_83a6d290",
+      "revId": "b76a6107f4489f1992e182ed85e3ee36a164839c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9015b4c1_d800391f",
         "filename": "algorithms/forculus/forculus_analyzer.h",
         "patchSetId": 1
