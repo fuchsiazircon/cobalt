@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_43369aa3",
+        "filename": "algorithms/forculus/forculus_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-19T01:48:24Z",
+      "side": 1,
+      "message": "We can leave it like that. But I\u0027ll just rope in Ilya via email to verify.",
+      "parentUuid": "9015b4c1_c39f2a9e",
+      "revId": "b76a6107f4489f1992e182ed85e3ee36a164839c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9015b4c1_d800391f",
         "filename": "algorithms/forculus/forculus_analyzer.h",
         "patchSetId": 1
@@ -108,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_a3dc3632",
+        "filename": "algorithms/forculus/forculus_analyzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-19T01:48:24Z",
+      "side": 1,
+      "message": "Those reasons seem good to me. Thinking about it some more, deleting Decrypter after threshold is reached is very useful for good performance, especially if there are thousands of values for low thresholds (as we might anticipate).\n\nMaybe for later versions, we can add this. As this is server-side code, I\u0027m happy punting on advanced features.",
+      "parentUuid": "9015b4c1_a361d6bc",
+      "revId": "b76a6107f4489f1992e182ed85e3ee36a164839c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9015b4c1_d846f970",
         "filename": "algorithms/forculus/forculus_analyzer.h",
         "patchSetId": 1
@@ -137,6 +173,24 @@
       "side": 1,
       "message": "The map returned the second time will be empty.",
       "parentUuid": "9015b4c1_d846f970",
+      "revId": "b76a6107f4489f1992e182ed85e3ee36a164839c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_83f252b7",
+        "filename": "algorithms/forculus/forculus_analyzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-19T01:48:24Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "9015b4c1_2362861c",
       "revId": "b76a6107f4489f1992e182ed85e3ee36a164839c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
