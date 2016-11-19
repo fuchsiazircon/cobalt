@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9015b4c1_83a6d290",
+        "filename": "algorithms/forculus/forculus_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-19T00:47:31Z",
+      "side": 1,
+      "message": "Can you explain this? Why are you XORing two hashes?",
+      "revId": "b76a6107f4489f1992e182ed85e3ee36a164839c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_d800391f",
+        "filename": "algorithms/forculus/forculus_analyzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-19T00:47:31Z",
+      "side": 1,
+      "message": "Would you like to add unique_count as well to ResultInfo? The total number of distinct encoder clients -- assuming clients are well-behaved and using client_secret correctly.",
+      "revId": "b76a6107f4489f1992e182ed85e3ee36a164839c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_d846f970",
+        "filename": "algorithms/forculus/forculus_analyzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-19T00:47:31Z",
+      "side": 1,
+      "message": "What happens if TakeResults() is called twice?",
+      "revId": "b76a6107f4489f1992e182ed85e3ee36a164839c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_e3e46ec6",
+        "filename": "algorithms/forculus/forculus_encrypter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-19T00:47:31Z",
+      "side": 1,
+      "message": "Thanks! Despite being a bit tedious, this would be the right way to achieve separation between various instantiations of forculus.",
+      "revId": "b76a6107f4489f1992e182ed85e3ee36a164839c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
