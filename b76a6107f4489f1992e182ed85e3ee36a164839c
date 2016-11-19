@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_835b7271",
+        "filename": "algorithms/forculus/forculus_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-19T01:06:05Z",
+      "side": 1,
+      "message": "I believe it\u0027s just a bit awkward. I know you don\u0027t need cryptographic collision resistance. Since it really isn\u0027t going to slow things down, a simple concat-then-hash should work.\n\nAnd I\u0027m tempted to say you could just hash the ciphertext instead of ciphertext+epoch because the chances of a collision in ciphertexts across epochs will be very small. However, this is the correct way.",
+      "parentUuid": "9015b4c1_c3acca3e",
+      "revId": "b76a6107f4489f1992e182ed85e3ee36a164839c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9015b4c1_d800391f",
         "filename": "algorithms/forculus/forculus_analyzer.h",
         "patchSetId": 1
