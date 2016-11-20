@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_68d176e6",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-20T05:15:03Z",
+      "side": 1,
+      "message": "I was running into an issue when refactoring where I had to delete the cmake cache.  I think it was when I changed the version of the cmake tool when the cache was populated by an older version of cmake.\n\nI think that typically with clean you want to start with a clean state so that you can even test cmake itself.",
+      "parentUuid": "d0a2cc7b_b42e37be",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "415fe144fe8277db1281dba6ca9e2af1cde586ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0a2cc7b_94fbfb05",
         "filename": "setup.sh",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-11-16T17:11:57Z",
       "side": 1,
       "message": "I would prefer if we did not have to run \"setup.sh\" after running \"cobaltb.py clean --full\".\n\nCan we please move sysroot out of the \"out\" directory? How about a top-level folder called \"sysroot\"? (Or some variant)\n\n\nThis will be a tiny bit more work: For example we will have to add an additional entry to .gitignore.",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "415fe144fe8277db1281dba6ca9e2af1cde586ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_48ceb246",
+        "filename": "setup.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-20T05:15:03Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "d0a2cc7b_94fbfb05",
       "range": {
         "startLine": 22,
         "startChar": 31,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_28cb7e36",
+        "filename": "setup.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-20T05:15:03Z",
+      "side": 1,
+      "message": "I just needed to get something to work in the interim.  The next CL I\u0027ll work on will use jiri and this stuff will go away.",
+      "parentUuid": "d0a2cc7b_342fa7a1",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "415fe144fe8277db1281dba6ca9e2af1cde586ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0a2cc7b_14362bfa",
         "filename": "setup.sh",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2016-11-16T17:11:57Z",
       "side": 1,
       "message": "This seems weird to me. If gflags and glog are now part of our third_party code repos they should be build just like the other things in there like boringssl.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 75
+      },
+      "revId": "415fe144fe8277db1281dba6ca9e2af1cde586ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_080f9aa8",
+        "filename": "setup.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-20T05:15:03Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "d0a2cc7b_14362bfa",
       "range": {
         "startLine": 69,
         "startChar": 4,
