@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9015b4c1_abd3e818",
+        "filename": "algorithms/forculus/forculus_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-21T04:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9015b4c1_d216d531",
+      "revId": "e99db46433a2db2a39751fca6f5a31eaa2b2fe89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9015b4c1_72fe09be",
         "filename": "algorithms/forculus/forculus_analyzer.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-19T11:13:57Z",
       "side": 1,
       "message": "Do we want to expose this to the client or is total_count sufficient?\n\nIf we do expose num_epochs, does it need to be more fine-grained (i.e., include actual epochs)?",
+      "revId": "e99db46433a2db2a39751fca6f5a31eaa2b2fe89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_6bb610dd",
+        "filename": "algorithms/forculus/forculus_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-21T04:45:03Z",
+      "side": 1,
+      "message": "Yeah you\u0027re right to ask this question. I don\u0027t really know what we should expose. But in this case the \"client\" is just the Analyzer so we can tweak this as we understand better what will be useful.",
+      "parentUuid": "9015b4c1_72fe09be",
       "revId": "e99db46433a2db2a39751fca6f5a31eaa2b2fe89",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
