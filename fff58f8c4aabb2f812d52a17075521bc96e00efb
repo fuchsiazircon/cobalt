@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "502fbc70_8d4345b2",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-24T05:19:49Z",
+      "side": 1,
+      "message": "Yes, it\u0027s the only way to override those variables.\n\nOtherwise enable language sets those.  It\u0027s ugly but it\u0027s the only way I could get it work.",
+      "parentUuid": "502fbc70_8d918536",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "fff58f8c4aabb2f812d52a17075521bc96e00efb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "502fbc70_cd8b7d00",
         "filename": "CMakeLists.txt",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2016-11-24T05:07:51Z",
       "side": 1,
       "message": "Could we do download_prebuilt for all of the rest of these things also?",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "revId": "fff58f8c4aabb2f812d52a17075521bc96e00efb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "502fbc70_4d322d50",
+        "filename": "setup.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-24T05:19:49Z",
+      "side": 1,
+      "message": "I suggest we download *all* sysroot?  How do you feel about that?\n\nIt\u0027s a big hammer, I know, but it could be worth it.",
+      "parentUuid": "502fbc70_4dcead46",
       "range": {
         "startLine": 64,
         "startChar": 2,
