@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "502fbc70_6d39b101",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-24T05:47:56Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "502fbc70_8d97c5d7",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "fff58f8c4aabb2f812d52a17075521bc96e00efb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "502fbc70_cd8b7d00",
         "filename": "CMakeLists.txt",
         "patchSetId": 1
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "Not sure I fully understand. Can you please say more about what you mean? Are we saying different things? I was saying that instead of setup.sh building gflags, protobuf, grpc, google APIs etc (all the things that are built by this script) it downloads them using download_prebuilt() just like we do with the build tools. What is the alternative you are proposing?",
       "parentUuid": "502fbc70_4d322d50",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "revId": "fff58f8c4aabb2f812d52a17075521bc96e00efb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "502fbc70_4d3cedf2",
+        "filename": "setup.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-24T05:47:56Z",
+      "side": 1,
+      "message": "We\u0027d tar up sysroot.tgz, upload to google storage, and have setup.sh download and extract sysroot.tgz.\n\nThis particular implementation would be coarse-grained instead of fine-grained.  I.e., sysroot.tgz would include clang, cmake, gcloud, everything.  Instead of downloading individual bits and pieces and extracting those individually.\n\nI think we both agree on binary distributions.  Maybe we\u0027re proposing different granularities, though.",
+      "parentUuid": "502fbc70_2d8979b6",
       "range": {
         "startLine": 64,
         "startChar": 2,
