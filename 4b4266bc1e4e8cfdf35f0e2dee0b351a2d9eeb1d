@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d266fad_825777e8",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-28T19:09:18Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be nice to encapsulate these two into a class called \"Customer\". In the future if the customer specifics change, we don\u0027t have to change the api.",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 51
+      },
+      "revId": "4b4266bc1e4e8cfdf35f0e2dee0b351a2d9eeb1d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d266fad_824e5738",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-28T19:09:18Z",
+      "side": 1,
+      "message": "If clientSecret is associated with teh Customer, it can also belong inside the Customer object.",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "4b4266bc1e4e8cfdf35f0e2dee0b351a2d9eeb1d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d266fad_62a7bba2",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-11-28T19:09:18Z",
+      "side": 1,
+      "message": "How about calling this |in| to be consistent with out.",
+      "range": {
+        "startLine": 113,
+        "startChar": 41,
+        "endLine": 113,
+        "endChar": 46
+      },
+      "revId": "4b4266bc1e4e8cfdf35f0e2dee0b351a2d9eeb1d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
