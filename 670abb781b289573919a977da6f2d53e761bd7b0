@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2d266fad_8702e924",
+        "filename": "analyzer/analyzer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-28T18:05:39Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "2d266fad_c7b221c6",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 28
+      },
+      "revId": "670abb781b289573919a977da6f2d53e761bd7b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d266fad_2ca1bc8a",
         "filename": "analyzer/reporter.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-11-28T17:30:45Z",
       "side": 1,
       "message": "It seems pretty much everything in this file is not intended to be the real final code but rather this file contains temporary hacks that you are playing around with as you better understand what the Analyzer needs to do. Is that right?\n\nIt\u0027s hard for me to review this because I can\u0027t tell which parts you are \"serious\" about.\n\nCan we please do one of two things: Either put a big disclaimer at the top of the file that says that all of this code is a temporary hack or else if some of this code is intended to be real final code please demarcate which code that is.",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 11
+      },
+      "revId": "670abb781b289573919a977da6f2d53e761bd7b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d266fad_e7507d24",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-28T18:05:39Z",
+      "side": 1,
+      "message": "Good point.  I\u0027ll do this from now on.\n\nDone - added a comment.  The entire file is a prototype / proof of concept of how to link pieces.  The entire thing will change as it gets implemented for real.",
+      "parentUuid": "2d266fad_2ca1bc8a",
       "range": {
         "startLine": 45,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2d266fad_27bb150e",
+        "filename": "analyzer/store/store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-28T18:05:39Z",
+      "side": 1,
+      "message": "It\u0027s real for now.  It wasn\u0027t intended as a hack (as reporter.cc was instead).\n\nI also don\u0027t think it\u0027ll be the final version.  I\u0027m aware of streaming but I don\u0027t know what the interface should look like yet.  Whether it should take a lambda, whether it should expose a gRPC clientreader like think.  Or whether it should simply take a max_count parameter and keep the strategy as is.\n\nI was planning to learn more about how the client code would be written before writing a closer-to-final API / crossing that bridge.",
+      "parentUuid": "2d266fad_1105fb31",
+      "range": {
+        "startLine": 41,
+        "startChar": 14,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "670abb781b289573919a977da6f2d53e761bd7b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d266fad_f1115f77",
         "filename": "encoder/client_secret.h",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2016-11-28T17:30:45Z",
       "side": 1,
       "message": "I also found the need to add a copy constructor in my current cl.\nhttps://fuchsia-review.googlesource.com/#/c/15763/7/encoder/client_secret.h\n\nCopy constructors should not be marked explicit.",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "670abb781b289573919a977da6f2d53e761bd7b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d266fad_87fae9c1",
+        "filename": "encoder/client_secret.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-28T18:05:39Z",
+      "side": 1,
+      "message": "removed explicit.  Thanks.",
+      "parentUuid": "2d266fad_f1115f77",
       "range": {
         "startLine": 44,
         "startChar": 11,
