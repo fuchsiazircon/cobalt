@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d266fad_c7b221c6",
+        "filename": "analyzer/analyzer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-28T17:30:45Z",
+      "side": 1,
+      "message": "Can we please separate out the unit tests and the integration tests? The unit tests should all run quickly and not involve any other processes.",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 28
+      },
+      "revId": "670abb781b289573919a977da6f2d53e761bd7b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d266fad_2ca1bc8a",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-28T17:30:45Z",
+      "side": 1,
+      "message": "It seems pretty much everything in this file is not intended to be the real final code but rather this file contains temporary hacks that you are playing around with as you better understand what the Analyzer needs to do. Is that right?\n\nIt\u0027s hard for me to review this because I can\u0027t tell which parts you are \"serious\" about.\n\nCan we please do one of two things: Either put a big disclaimer at the top of the file that says that all of this code is a temporary hack or else if some of this code is intended to be real final code please demarcate which code that is.",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 11
+      },
+      "revId": "670abb781b289573919a977da6f2d53e761bd7b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d266fad_1105fb31",
+        "filename": "analyzer/store/store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-28T17:30:45Z",
+      "side": 1,
+      "message": "Do you intend for this to be the real final API or is this just a temporary hack? As the real final API this strategy is not sufficient I think. The Bigtable API is using streaming RPCs to incrementally return results from the server as you iterate. By exposing only this function a caller doesn\u0027t have any control over running out of memory because there too many rows returned.",
+      "range": {
+        "startLine": 41,
+        "startChar": 14,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "670abb781b289573919a977da6f2d53e761bd7b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d266fad_f1115f77",
+        "filename": "encoder/client_secret.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-28T17:30:45Z",
+      "side": 1,
+      "message": "I also found the need to add a copy constructor in my current cl.\nhttps://fuchsia-review.googlesource.com/#/c/15763/7/encoder/client_secret.h\n\nCopy constructors should not be marked explicit.",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "670abb781b289573919a977da6f2d53e761bd7b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
