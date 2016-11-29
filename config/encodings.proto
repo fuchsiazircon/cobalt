@@ -81,6 +81,18 @@ message RapporConfig {
   float prob_rr = 6;
 }
 
+// A list of categories to be used in Basic RAPPOR for a metric part of
+// type STRING. They must be distinct, non-empty strings.
+message StringCategories {
+  repeated string category = 1;
+}
+
+// A list of categories to be used in Basic RAPPOR for a metric part of
+// type INT. They must be distinct integers.
+message IntCategories {
+  repeated int64 category = 1;
+}
+
 message BasicRapporConfig {
   // All probabilities below must be in the range [0.0, 1.0].
 
@@ -100,9 +112,13 @@ message BasicRapporConfig {
   // For basic RAPPOR the Encoder needs to know the list of categories.
   // The categories are indexed from 0 to n - 1 where n is the number
   // of categories. The index of a category determines its bit position in
-  // the encoding. The categories are listed here in index order.
-  // They must be distinct, non-empty strings.
-  repeated string category= 7;
+  // the encoding. The categories are listed in index order. For encoding
+  // metric parts of type STRING |string_categories| should be used and for
+  // encoding metric parts of type INT |int_categories| should be used.
+  oneof categories {
+    StringCategories string_categories = 7;
+    IntCategories int_categories = 8;
+  }
 }
 
 message EncodingConfig {
