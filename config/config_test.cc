@@ -151,7 +151,8 @@ TEST(EncodingRegistryFromFile, ValidFile) {
 
   // (2, 1, 1) Should be Basic RAPPOR
   encoding_config = registry->Get(2, 1, 1);
-  EXPECT_EQ(3, encoding_config->basic_rappor().category_size());
+  EXPECT_EQ(3,
+      encoding_config->basic_rappor().string_categories().category_size());
 }
 
 // Tests MetricRegistry::FromFile() on a fully valid file.

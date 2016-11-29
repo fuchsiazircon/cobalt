@@ -58,9 +58,11 @@ element {
   basic_rappor {
     prob_0_becomes_1: 0.1
     prob_1_stays_1: 0.9
-    category: "dog"
-    category: "cat"
-    category: "fish"
+    string_categories: {
+      category: "dog"
+      category: "cat"
+      category: "fish"
+    }
   }
 }
 
