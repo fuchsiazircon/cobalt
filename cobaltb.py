@@ -141,6 +141,14 @@ def _gce_build(args):
              ]:
     shutil.copy("%s/%s" % (SYSROOT_DIR, dep), cobalt)
 
+  # Copy configuration files
+  for conf in ["registered_metrics_valid.txt",
+               "registered_encodings_valid.txt",
+               "registered_reports_valid.txt"
+              ]:
+    shutil.copy("%s/config/test_files/%s" % (THIS_DIR, conf),
+                "%s/analyzer/" % OUT_DIR)
+
   # Build all images
   for i in ["cobalt"] + IMAGES:
     # copy over the dockerfile
@@ -171,8 +179,13 @@ def _gce_start(args):
     print("Starting %s" % i)
 
     if (i == "analyzer"):
+      args = ["-table", A_BT_TABLE_NAME,
+              "-metrics", "/etc/cobalt/metrics.txt",
+              "-reports", "/etc/cobalt/reports.txt",
+              "-encodings", "/etc/cobalt/encodings.txt"]
+
       subprocess.check_call(["kubectl", "run", i, "--image=%s/%s" % (GCE_TAG, i),
-                             "--port=8080", "--", "-table", A_BT_TABLE_NAME])
+                             "--port=8080", "--"] + args)
     else:
       subprocess.check_call(["kubectl", "run", i, "--image=%s/%s" % (GCE_TAG, i),
                              "--port=50051"])
