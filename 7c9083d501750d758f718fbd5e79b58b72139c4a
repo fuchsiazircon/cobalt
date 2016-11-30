@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "502fbc70_4db77b88",
+        "filename": "algorithms/forculus/forculus_encrypter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-30T01:27:44Z",
+      "side": 1,
+      "message": "Right we won\u0027t ever use Encrypt() in Cobalt, only EncryptValue(). I considered replacing Encrypt() with EncryptValue() since we never need Encrypt(), but I thought perhaps you would not like that. \n\nMy thinking here is that EncryptValue() is conceptually a layer above Forculus encryption because Forculus encryption itself doesn\u0027t need to know anything about the ValuePart object. So I wanted to keep the implementation of Forculus \"pure\" and thereby let it keep its Encrypt() method (which is used in tests.)\n\nBut I\u0027m open to just deleting the Encrypt() function if you think that is better. (Then I would rename EncryptValue() to Encrypt()).",
+      "parentUuid": "502fbc70_42d4aa00",
+      "range": {
+        "startLine": 91,
+        "startChar": 15,
+        "endLine": 91,
+        "endChar": 50
+      },
+      "revId": "7c9083d501750d758f718fbd5e79b58b72139c4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "502fbc70_2d916731",
         "filename": "algorithms/forculus/forculus_encrypter_test.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-11-30T01:19:47Z",
       "side": 1,
       "message": "Is this because you expect the three serializations to be distinct?",
+      "range": {
+        "startLine": 215,
+        "startChar": 20,
+        "endLine": 215,
+        "endChar": 66
+      },
+      "revId": "7c9083d501750d758f718fbd5e79b58b72139c4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "502fbc70_0dc4a3f6",
+        "filename": "algorithms/forculus/forculus_encrypter_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-11-30T01:27:44Z",
+      "side": 1,
+      "message": "Yes because in the protobuf serialization they need to keep track of the type of the \"Oneof\".",
+      "parentUuid": "502fbc70_2d916731",
       "range": {
         "startLine": 215,
         "startChar": 20,
