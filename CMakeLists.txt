@@ -24,6 +24,8 @@ SET (CMAKE_CXX_COMPILER "clang++")
 
 project(cobalt)
 
+include(ExternalProject)
+
 SET (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -Wall -std=c++11 -stdlib=libstdc++ -fcolor-diagnostics")
 
 enable_language(C)
@@ -72,6 +74,13 @@ set(GO_TESTS "${CMAKE_BINARY_DIR}/go_tests")
 
 file(MAKE_DIRECTORY ${GO_TESTS})
 
+ExternalProject_Add(glog_lib
+                    DOWNLOAD_COMMAND ""
+                    SOURCE_DIR ${CMAKE_SOURCE_DIR}/third_party/glog
+                    CMAKE_ARGS -DCMAKE_INSTALL_PREFIX:PATH=${DIR_SYSROOT}
+                               -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
+                   )
+
 # Project directories
 add_subdirectory(algorithms)
 add_subdirectory(analyzer)
@@ -81,6 +90,5 @@ add_subdirectory(functional_tests)
 add_subdirectory(shuffler)
 add_subdirectory(tools)
 add_subdirectory(third_party/boringssl/src)
-add_subdirectory(third_party/glog)
 add_subdirectory(third_party/googletest)
 add_subdirectory(util)

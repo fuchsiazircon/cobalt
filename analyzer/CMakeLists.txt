@@ -49,6 +49,7 @@ set(PROTO_SRCS ${PROTO_SRCS} ${PROTO_GRPC})
 # Build the analyzer library
 add_library(cobalt_analyzer ${ANALYZER_SRCS} ${PROTO_SRCS} ${COBALT_PROTO_SRCS})
 target_link_libraries(cobalt_analyzer ${ANALYZER_LIBS})
+add_dependencies(cobalt_analyzer glog_lib)
 
 # Build the analyzer executable
 add_executable(analyzer main.cc)
