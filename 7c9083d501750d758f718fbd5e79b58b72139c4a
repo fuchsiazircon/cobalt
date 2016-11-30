@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "502fbc70_42d4aa00",
+        "filename": "algorithms/forculus/forculus_encrypter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-30T01:19:47Z",
+      "side": 1,
+      "message": "One of the types of ValuePart is string_value, right? So do we expect to ever use Encrypt() instead of EncryptValue()?",
+      "range": {
+        "startLine": 91,
+        "startChar": 15,
+        "endLine": 91,
+        "endChar": 50
+      },
+      "revId": "7c9083d501750d758f718fbd5e79b58b72139c4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "502fbc70_2d916731",
+        "filename": "algorithms/forculus/forculus_encrypter_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-30T01:19:47Z",
+      "side": 1,
+      "message": "Is this because you expect the three serializations to be distinct?",
+      "range": {
+        "startLine": 215,
+        "startChar": 20,
+        "endLine": 215,
+        "endChar": 66
+      },
+      "revId": "7c9083d501750d758f718fbd5e79b58b72139c4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
