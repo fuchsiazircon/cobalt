@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d556338_bab54d83",
+        "filename": "shuffler/src/config/config_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-30T23:31:57Z",
+      "side": 1,
+      "message": "Not sure how you intend to use it.  But I\u0027d imagine that a user will use this to serialize a specific config to a file.\n\nI\u0027d also imagine that the user wants access to the global config at *load* time (e.g., if the file doesn\u0027t exist) rather than at *save* time.\n\nMaybe make the default config a global and maybe make initializeconfig just be writeconfig?",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_1a61d94d",
+        "filename": "shuffler/src/config/config_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-30T23:31:57Z",
+      "side": 1,
+      "message": "i\u0027m not sure that returning numBytes is useful.  What did you have in mind?",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_3a0e5dab",
+        "filename": "shuffler/src/config/config_v0.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-30T23:31:57Z",
+      "side": 1,
+      "message": "Have we decided that we\u0027ll batch based on time too (not just volume)?",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_7ac29526",
+        "filename": "shuffler/src/config/config_v0.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-11-30T23:31:57Z",
+      "side": 1,
+      "message": "Why does the shuffler need this?  Envelope has recipient_url.",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
