@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "502fbc70_8d3973ed",
+        "filename": "algorithms/forculus/forculus_encrypter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-30T01:40:25Z",
+      "side": 1,
+      "message": "Thanks, that aligns with my understanding. We should leave Encrypt() for now. I\u0027ve not got a strong opinion one way or another about how \"simple\" we would like to keep our API.",
+      "parentUuid": "502fbc70_4db77b88",
+      "range": {
+        "startLine": 91,
+        "startChar": 15,
+        "endLine": 91,
+        "endChar": 50
+      },
+      "revId": "7c9083d501750d758f718fbd5e79b58b72139c4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "502fbc70_2d916731",
         "filename": "algorithms/forculus/forculus_encrypter_test.cc",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Yes because in the protobuf serialization they need to keep track of the type of the \"Oneof\".",
       "parentUuid": "502fbc70_2d916731",
+      "range": {
+        "startLine": 215,
+        "startChar": 20,
+        "endLine": 215,
+        "endChar": 66
+      },
+      "revId": "7c9083d501750d758f718fbd5e79b58b72139c4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "502fbc70_cd41ab5b",
+        "filename": "algorithms/forculus/forculus_encrypter_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-11-30T01:40:25Z",
+      "side": 1,
+      "message": "Got it, thanks.",
+      "parentUuid": "502fbc70_0dc4a3f6",
       "range": {
         "startLine": 215,
         "startChar": 20,
