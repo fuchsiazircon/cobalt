@@ -15,6 +15,9 @@
 FROM cobalt
 
 COPY analyzer /usr/local/bin/
+COPY registered_encodings_valid.txt /etc/cobalt/encodings.txt
+COPY registered_metrics_valid.txt /etc/cobalt/metrics.txt
+COPY registered_reports_valid.txt /etc/cobalt/reports.txt
 
 ENTRYPOINT ["analyzer"]
 EXPOSE 8080
