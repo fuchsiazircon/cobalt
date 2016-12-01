@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "4d556338_5aacf182",
+        "filename": "shuffler/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T00:59:44Z",
+      "side": 1,
+      "message": "What does \"functional\" mean? We should be writing unit tests.",
+      "range": {
+        "startLine": 114,
+        "startChar": 15,
+        "endLine": 114,
+        "endChar": 25
+      },
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_da6c81b1",
+        "filename": "shuffler/src/config/config_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T00:59:44Z",
+      "side": 1,
+      "message": "You don\u0027t need these underscores.",
+      "range": {
+        "startLine": 30,
+        "startChar": 40,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_bab54d83",
         "filename": "shuffler/src/config/config_util.go",
         "patchSetId": 3
@@ -31,6 +77,24 @@
       "side": 1,
       "message": "Shuffler binary only uses LoadConfig provided a static config file (which will be checkedin and always there). default config always comes from the checked in file.\n\nInitializeConfig is not needed for developer perspective. But its a good tool for checking how the protobuf gets serialized to text. Without this, it took me sometime to figure out the syntax issue [for example:\u003c expected instead of {].",
       "parentUuid": "4d556338_bab54d83",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_e028b8f4",
+        "filename": "shuffler/src/config/config_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T00:59:44Z",
+      "side": 1,
+      "message": "So Go will not parse correctly with braces? That\u0027s too bad.\n\nHow about changing the name of this to something else like WriteConfig.",
+      "parentUuid": "4d556338_9dce83bc",
       "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -84,6 +148,52 @@
       "side": 1,
       "message": "I think that err should be sufficient to determine if things worked out.\n\n \"\u003e 0\" is a single bit of information anyway.",
       "parentUuid": "4d556338_3d0c9721",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_dd2f5be2",
+        "filename": "shuffler/src/config/config_util_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T00:59:44Z",
+      "side": 1,
+      "message": "If your tests are modeled on the similar tests that I wrote then you should not do this particular check here. The reason I created separate test files from the registered files is that I wanted us to be able to change the registered files without having to update the test. Therefore this test should only test that the registered file parses with no error and should not make any assertions about its contents. The test file can be used for making assertions about its contents.\n\nYou  should also explain that the purpose of this test is to validate the registered file.",
+      "range": {
+        "startLine": 114,
+        "startChar": 49,
+        "endLine": 114,
+        "endChar": 51
+      },
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_dabe41b1",
+        "filename": "shuffler/src/config/config_v0.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T00:59:44Z",
+      "side": 1,
+      "message": "Our other config files use braces instead of angle brackets. Do braces work in Go also? It might be better to be consistent.",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 16
+      },
       "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
