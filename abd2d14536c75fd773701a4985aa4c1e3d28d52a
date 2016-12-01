@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d556338_c0b5b482",
+        "filename": "analyzer/analyzer_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T01:56:59Z",
+      "side": 1,
+      "message": "We discussed this before. You are making this human readable only for debugability for now, right? If so please add a TODO comment. I don\u0027t think this long human readable string is the right long-term solution.",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 67
+      },
+      "revId": "abd2d14536c75fd773701a4985aa4c1e3d28d52a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_c04f74d9",
+        "filename": "analyzer/analyzer_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T01:56:59Z",
+      "side": 1,
+      "message": "This comment isn\u0027t accurate any more if you are including receive_time.",
+      "range": {
+        "startLine": 62,
+        "startChar": 30,
+        "endLine": 62,
+        "endChar": 47
+      },
+      "revId": "abd2d14536c75fd773701a4985aa4c1e3d28d52a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_40dfe428",
+        "filename": "analyzer/analyzer_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T01:56:59Z",
+      "side": 1,
+      "message": "UINT32_MAX\n\nhttp://en.cppreference.com/w/cpp/types/integer",
+      "range": {
+        "startLine": 75,
+        "startChar": 44,
+        "endLine": 75,
+        "endChar": 46
+      },
+      "revId": "abd2d14536c75fd773701a4985aa4c1e3d28d52a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_e0bef8b0",
+        "filename": "analyzer/analyzer_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T01:56:59Z",
+      "side": 1,
+      "message": "UINT64_MAX",
+      "range": {
+        "startLine": 76,
+        "startChar": 22,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "abd2d14536c75fd773701a4985aa4c1e3d28d52a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_602f8850",
+        "filename": "config/config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T01:56:59Z",
+      "side": 1,
+      "message": "I don\u0027t love this because you took a private implementation detail and made it part of the public interface to this class template. It would be better I think to instead expose a function that returns an iterator to std::unique_ptr\u003cT\u003e\u003e. The map itself is not that useful to a caller because it is not specified how the keys should be formed.",
+      "range": {
+        "startLine": 65,
+        "startChar": 62,
+        "endLine": 65,
+        "endChar": 65
+      },
+      "revId": "abd2d14536c75fd773701a4985aa4c1e3d28d52a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
