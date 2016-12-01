@@ -117,6 +117,30 @@
       "revId": "de8443d714495a2d8160a9eaf1a95067a3056777",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_a08d1b16",
+        "filename": "config/config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T17:32:14Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "4d556338_4c1a7b89",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "revId": "de8443d714495a2d8160a9eaf1a95067a3056777",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
