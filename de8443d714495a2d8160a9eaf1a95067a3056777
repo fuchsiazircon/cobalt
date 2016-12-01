@@ -45,6 +45,30 @@
       "revId": "de8443d714495a2d8160a9eaf1a95067a3056777",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_eccb8f31",
+        "filename": "config/config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T15:38:08Z",
+      "side": 1,
+      "message": "Made the map typedef private.\n\nthe constructor needs to be public as it\u0027s called by the outer class.",
+      "parentUuid": "4d556338_c6382c32",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "revId": "de8443d714495a2d8160a9eaf1a95067a3056777",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
