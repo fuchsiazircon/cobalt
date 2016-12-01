@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "4d556338_00884c06",
+        "filename": "shuffler/src/config/config_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T00:57:06Z",
+      "side": 1,
+      "message": "I think that err should be sufficient to determine if things worked out.\n\n \"\u003e 0\" is a single bit of information anyway.",
+      "parentUuid": "4d556338_3d0c9721",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_3a0e5dab",
         "filename": "shuffler/src/config/config_v0.txt",
         "patchSetId": 3
@@ -107,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "4d556338_20bd909b",
+        "filename": "shuffler/src/config/config_v0.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T00:57:06Z",
+      "side": 1,
+      "message": "OK - I\u0027m not sure what the conclusion was from Ilya\u0027s e-mail \"Handling meta-data consistently\".  In any even let\u0027s make sure we capture whether time is used in batching in the design doc.  It\u0027d be nice to have a single source of truth.",
+      "parentUuid": "4d556338_dd33dbb0",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_7ac29526",
         "filename": "shuffler/src/config/config_v0.txt",
         "patchSetId": 3
@@ -136,6 +172,24 @@
       "side": 1,
       "message": "Few reasons, whi I moved it here:\n\n1. For v0.1, analyzer is going to be a hosted service, not deployed separately for each metric. Sending the same analyzer url for each request seems redundant and extra bandwidth consumption.\n\n2. Earlier Shuffler\u0027s data was completely anonymous, but now we are revealing metadata and in the future we might be adding per metric configuration for Shuffler. In that case, analyzer_url belongs to per metric config and can be easily updated with the rest of metric params.\n\n3. For mixnet style routing to a different shuffler, the recipient url inside the batch is still used. For all other cases(which is 100% for V0.1) it can be read from this local config.",
       "parentUuid": "4d556338_7ac29526",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_40e1a4b5",
+        "filename": "shuffler/src/config/config_v0.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T00:57:06Z",
+      "side": 1,
+      "message": "Cool.\n\nIt\u0027d be great if you can make it so that GCE still keeps working.  It\u0027s tricky because now you\u0027d have to generate a config file after starting the analyzer (because the IP is only known then).\n\nI suggest you add a command line flag to override the analyzer ip and hook that up in cobaltb.py when the shuffler is started.",
+      "parentUuid": "4d556338_dd1abb30",
       "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
