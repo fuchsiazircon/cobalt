@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4d556338_9dce83bc",
+        "filename": "shuffler/src/config/config_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T00:47:51Z",
+      "side": 1,
+      "message": "Shuffler binary only uses LoadConfig provided a static config file (which will be checkedin and always there). default config always comes from the checked in file.\n\nInitializeConfig is not needed for developer perspective. But its a good tool for checking how the protobuf gets serialized to text. Without this, it took me sometime to figure out the syntax issue [for example:\u003c expected instead of {].",
+      "parentUuid": "4d556338_bab54d83",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_1a61d94d",
         "filename": "shuffler/src/config/config_util.go",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-30T23:31:57Z",
       "side": 1,
       "message": "i\u0027m not sure that returning numBytes is useful.  What did you have in mind?",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_3d0c9721",
+        "filename": "shuffler/src/config/config_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T00:47:51Z",
+      "side": 1,
+      "message": "In successful cases expecting this to be always \u003e 0. extra check, thats all i guess.",
+      "parentUuid": "4d556338_1a61d94d",
       "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4d556338_dd33dbb0",
+        "filename": "shuffler/src/config/config_v0.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T00:47:51Z",
+      "side": 1,
+      "message": "Batched as per threshold and on time. See a detailed discussion on this in this cl:\n\nhttps://fuchsia-review.googlesource.com/#/c/14850/",
+      "parentUuid": "4d556338_3a0e5dab",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_7ac29526",
         "filename": "shuffler/src/config/config_v0.txt",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2016-11-30T23:31:57Z",
       "side": 1,
       "message": "Why does the shuffler need this?  Envelope has recipient_url.",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_dd1abb30",
+        "filename": "shuffler/src/config/config_v0.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T00:47:51Z",
+      "side": 1,
+      "message": "Few reasons, whi I moved it here:\n\n1. For v0.1, analyzer is going to be a hosted service, not deployed separately for each metric. Sending the same analyzer url for each request seems redundant and extra bandwidth consumption.\n\n2. Earlier Shuffler\u0027s data was completely anonymous, but now we are revealing metadata and in the future we might be adding per metric configuration for Shuffler. In that case, analyzer_url belongs to per metric config and can be easily updated with the rest of metric params.\n\n3. For mixnet style routing to a different shuffler, the recipient url inside the batch is still used. For all other cases(which is 100% for V0.1) it can be read from this local config.",
+      "parentUuid": "4d556338_7ac29526",
       "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
