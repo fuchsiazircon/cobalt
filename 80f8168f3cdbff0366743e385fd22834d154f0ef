@@ -356,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "4d556338_e5ff1db7",
+        "filename": "shuffler/src/config/config_v0.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T23:53:31Z",
+      "side": 1,
+      "message": "Ok got it working. It was a serialization issue. I am unmarshaling as bytes instead of TextString. Now it works with braces.",
+      "parentUuid": "4d556338_6aa2ba4c",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_3a0e5dab",
         "filename": "shuffler/src/config/config_v0.txt",
         "patchSetId": 3
