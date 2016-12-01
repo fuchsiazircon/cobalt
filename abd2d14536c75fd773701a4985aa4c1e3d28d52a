@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "4d556338_2661284e",
+        "filename": "analyzer/analyzer_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T03:38:57Z",
+      "side": 1,
+      "message": "I agree we should keep the random. I was just referring to the comment.",
+      "parentUuid": "4d556338_4b438563",
+      "range": {
+        "startLine": 62,
+        "startChar": 30,
+        "endLine": 62,
+        "endChar": 47
+      },
+      "revId": "abd2d14536c75fd773701a4985aa4c1e3d28d52a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_40dfe428",
         "filename": "analyzer/analyzer_service.h",
         "patchSetId": 3
