@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4d556338_ac53572f",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T17:35:52Z",
+      "side": 1,
+      "message": "\u003e But in registered_metrics.txt for example, the single-part metric\n \u003e \"Fuschsia Usage by Hour\" has a part-name of \"hour\".\n \u003e \n \u003e Do we give \"\" a special meaning?  Or should this function lookup\n \u003e the metric, assert a single part, and use that part name?\n\nYes that is exactly what happens in Encoder::Encode(). A single part is asserted and the part name is looked up. I improved the comment.",
+      "parentUuid": "4d556338_6c23ffcc",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_4c2f1bbb",
         "filename": "encoder/encoder.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-12-01T16:42:20Z",
       "side": 1,
       "message": "Could we abstract the encoding schemes and use inheritance?  I.e.,\n\nEncoder\u0026 e \u003d get_encoder(encoder_id);\ne.encode();\n\nOr are they fundamentally different that we need to use this adapter-like approach?\n\nWe\u0027ll encounter this problem again at the decode end.",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_ac81974f",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T17:35:52Z",
+      "side": 1,
+      "message": "If you look at the signatures of the functions EncodeForculus, EncodeRappor and EncodeBasicRappor that are invoked below, you can see that they are the same. So it would be possible to re-organize those three functions so that they are sub-class overrides of a common function parent-class function. Is that what you mean?\n\nI don\u0027t think this would make the code any more readable though. The get_encoder() function that you indicate would still need to contain this switch statement. The three functions are \"helper functions\" and accessing them through subclasses would just make the code longer--I can\u0027t see how it would add clarity. Perhaps I am missing something. Feel free to argue that I am wrong if you think it would make this code more readable.\n\nFurthermore this seems orthogonal to the decode end. I don\u0027t think the way in which these three functions are organized would have any impact on how the decoding on the analyzer is organized. These three functions are implementation details of the Encode() function.",
+      "parentUuid": "4d556338_4c2f1bbb",
       "revId": "4740c2625b873783577b3547351bd03e291983b6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4d556338_ec854f29",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T17:35:52Z",
+      "side": 1,
+      "message": "The wire protocol will not change if we add types. The wire protocol specifies that all values are serialized ValueParts. Suppose in some future version of Cobalt we want to add float_value as a fourth option to ValuePart. We could, for example, update the server to handle float_value and still be perfectly backwards compatible with old clients that don\u0027t know about float_value. This is because protocol buffer serialization guarantees this kind of forward compatability.\n\nYou say you want AddStringPart and AddIntPart to be syntactic sugar around AddBlobPart. But if I correctly understand what you are thinking you will get out of doing that then we actually are already doing the thing that you think would be good. We are taking a typed value from the user and converting it into a blob of bytes on the client. Our method of doing that is to put the value into a ValuePart and then serialize the ValuePart thereby getting a blob of bytes.",
+      "parentUuid": "4d556338_8c2933b6",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_0c87e3a2",
         "filename": "encoder/project_context.h",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2016-12-01T16:42:20Z",
       "side": 1,
       "message": "Can we make this easier to construct?\n\nSomething like uint32_t customer_id, uint32_t project_id, string conf?\n\nThis way the client can load a configuration file, or read from an internal database, and just pass it in.\n\nOr can we hide it from the user all together?  I.e., the library would have an internal mechanism for loading its configuration.  On android it might read a file, on chrome it might use leveldb.",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_ecbeefb0",
+        "filename": "encoder/project_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T17:35:52Z",
+      "side": 1,
+      "message": "Some things to consider:\n\n1. Notice that the metric_registry and encoding_registry are passed in by shared_ptr. What I\u0027m thinking here is that you only need a single instance of these registries in memory on a client device and that instance can be shared among multiple Project instances if a client has multiple projects.\n\n2. As you say, different clients can persist and retrieve the configuration data differently. Perhaps on Chrome the data is stored in a level DB instance and on Android it is read from two files in the same directory and on Fuchsia it is read from two files in two different directories. It is exactly for this reason that the decision about where to get the metric_registry and the encoding_registry is not made *within* this class but rather is made at a higher layer. This class just accepts the metric_registry and the encoding_registry however you managed to get it. Each different client can put their own convenience wrapper on top of this.\n\n3. At any rate I think we still need this constructor. Perhaps we may want additional constructors or factories also as we better understand what is needed.",
+      "parentUuid": "4d556338_0c87e3a2",
       "revId": "4740c2625b873783577b3547351bd03e291983b6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
