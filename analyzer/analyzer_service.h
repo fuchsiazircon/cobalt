@@ -68,6 +68,12 @@ class ObservationKey {
 
   explicit ObservationKey(const ObservationMetadata& metadata);
 
+  // Convert a serialized key back to metadata.
+  //
+  // TODO(bittau): we shouldn't do this.  We should store the metadata in its
+  // original form.
+  static ObservationMetadata MakeMetadata(const std::string& key);
+
   // This will initialize the key and all its parts to the maximum value.
   // Individual parts can subsequently be set using the set_* calls.  This is
   // useful for calculating the upperbound of a range.
