@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "4d556338_e038b331",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T18:05:46Z",
+      "side": 1,
+      "message": "Got it.",
+      "parentUuid": "4d556338_ac53572f",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_4c2f1bbb",
         "filename": "encoder/encoder.cc",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "If you look at the signatures of the functions EncodeForculus, EncodeRappor and EncodeBasicRappor that are invoked below, you can see that they are the same. So it would be possible to re-organize those three functions so that they are sub-class overrides of a common function parent-class function. Is that what you mean?\n\nI don\u0027t think this would make the code any more readable though. The get_encoder() function that you indicate would still need to contain this switch statement. The three functions are \"helper functions\" and accessing them through subclasses would just make the code longer--I can\u0027t see how it would add clarity. Perhaps I am missing something. Feel free to argue that I am wrong if you think it would make this code more readable.\n\nFurthermore this seems orthogonal to the decode end. I don\u0027t think the way in which these three functions are organized would have any impact on how the decoding on the analyzer is organized. These three functions are implementation details of the Encode() function.",
       "parentUuid": "4d556338_4c2f1bbb",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_00616717",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T18:05:46Z",
+      "side": 1,
+      "message": "I was thinking whether the algorithms could share the same base.  Something like:\n\ncobalt/algorithms/encoding_algorithm.h would have an Encoder base class for ForculusEncrypter and RapporEncoder and BasicRapporEncoder.\n\nIt\u0027d have an Encode() method that can be used regardless of the actual algorithm selected.  (There would be no switch statement.)\n\nBut maybe they\u0027re so fundamentally different that it doesn\u0027t work that way and so we need the adapter functions you provide here.  I haven\u0027t given this much thought so I don\u0027t know what the various restrictions are.",
+      "parentUuid": "4d556338_ac81974f",
       "revId": "4740c2625b873783577b3547351bd03e291983b6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "4d556338_a0f7db1a",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T18:05:46Z",
+      "side": 1,
+      "message": "if we change ValuePart to support floats, the wire protocol changes.  I agree that it\u0027d be backwards compatible.  Removing types, which also changes the wire protocol, might not be backward compatible.",
+      "parentUuid": "4d556338_ec854f29",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_0c87e3a2",
         "filename": "encoder/project_context.h",
         "patchSetId": 2
@@ -136,6 +190,24 @@
       "side": 1,
       "message": "Some things to consider:\n\n1. Notice that the metric_registry and encoding_registry are passed in by shared_ptr. What I\u0027m thinking here is that you only need a single instance of these registries in memory on a client device and that instance can be shared among multiple Project instances if a client has multiple projects.\n\n2. As you say, different clients can persist and retrieve the configuration data differently. Perhaps on Chrome the data is stored in a level DB instance and on Android it is read from two files in the same directory and on Fuchsia it is read from two files in two different directories. It is exactly for this reason that the decision about where to get the metric_registry and the encoding_registry is not made *within* this class but rather is made at a higher layer. This class just accepts the metric_registry and the encoding_registry however you managed to get it. Each different client can put their own convenience wrapper on top of this.\n\n3. At any rate I think we still need this constructor. Perhaps we may want additional constructors or factories also as we better understand what is needed.",
       "parentUuid": "4d556338_0c87e3a2",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_4096bf9d",
+        "filename": "encoder/project_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T18:05:46Z",
+      "side": 1,
+      "message": "Yes maybe we\u0027ll have to define some additional stuff.\n\nFor example, it might be more convenient for the client to have to store only a single file rather than two.  The complexity of the split registry is not something the client needs to be exposed to.\n\nFor the scope of this CL I think we\u0027re OK.  I wouldn\u0027t expose this as the highest-level API for the client though.\n\nTo be clear, when I mean client, I mean the end-user linking libcobalt (or whatever it ends up being called) and programming against its APIs.",
+      "parentUuid": "4d556338_ecbeefb0",
       "revId": "4740c2625b873783577b3547351bd03e291983b6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
