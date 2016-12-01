@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d556338_60c78835",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-01T01:12:58Z",
+      "side": 1,
+      "message": "Move it two lines up, so that num_bits_ check immediately follows initialization of categories?",
+      "revId": "4945af6310fca87e48308bb465705254ade1230b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_e001d86c",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-01T01:12:58Z",
+      "side": 1,
+      "message": "Assigning -1 to size_t? Since the return value is an index, it does not need to be size_t, int will do.",
+      "range": {
+        "startLine": 188,
+        "startChar": 13,
+        "endLine": 188,
+        "endChar": 15
+      },
+      "revId": "4945af6310fca87e48308bb465705254ade1230b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_80661c64",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-01T01:12:58Z",
+      "side": 1,
+      "message": "I prefer expressing the same as (num_bits + 7) / 8.",
+      "range": {
+        "startLine": 248,
+        "startChar": 23,
+        "endLine": 248,
+        "endChar": 64
+      },
+      "revId": "4945af6310fca87e48308bb465705254ade1230b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_e0bc386b",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-01T01:12:58Z",
+      "side": 1,
+      "message": "Is this really a string?",
+      "range": {
+        "startLine": 255,
+        "startChar": 2,
+        "endLine": 255,
+        "endChar": 13
+      },
+      "revId": "4945af6310fca87e48308bb465705254ade1230b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
