@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "4d556338_8392a134",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T18:33:50Z",
+      "side": 1,
+      "message": "I see. \n\nYes I did also consider what you are suggesting: Making a common superclass for ForculusEncrypter, RapporEncoder, BasicRapporEncoder. Currently their respective Encode/Encrypt methods are similar but not identical. For example Rappor and Forculus need a client secret but basic rappor does not. Forculus needs a day_index but the other two do not. We could just have all of them take everything and ignore what they don\u0027t need so that we could have a common superclass. I considered this and am open to considering it some more.\n\nInstead the helper functions EncodeForculus, EncodeRappor, EncodeBasicRappor in this file are the adapters that paper over the differences. These three functions have the same signatures and contain the special knowledge about how to invoke the individual encoders and how to understand their return values.\n\nBut no matter how we organize this I don\u0027t see how we ever get rid of the switch statement. How do I go from an integer representing an encoding_config_id to invoking the appropriate algorithm. No object-orientation can get rid of that switch statement.\n\nNow their is a related matter that you may be hinting at: Should we be caching the instances of ForculusEncrypter, RapporEncoder BasicRapporEncoder? That is, should we keep an in-memory map from encoding_config_id to one of these encoders (doing so would require creating a common super-class). This is also something I considered but there is a cost-benefit trade-off and so I decided not to do it yet. I created a bug for us to consider doing this in the future.\nhttps://fuchsia.atlassian.net/browse/CB-25\n\nBut even if there is such a cache you still need a switch statement for handling cache misses.",
+      "parentUuid": "4d556338_00616717",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_8c2933b6",
         "filename": "encoder/encoder.cc",
         "patchSetId": 2
@@ -161,6 +179,24 @@
     },
     {
       "key": {
+        "uuid": "4d556338_039e913d",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T18:33:50Z",
+      "side": 1,
+      "message": "Yes, agreed.",
+      "parentUuid": "4d556338_a0f7db1a",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_0c87e3a2",
         "filename": "encoder/project_context.h",
         "patchSetId": 2
@@ -208,6 +244,24 @@
       "side": 1,
       "message": "Yes maybe we\u0027ll have to define some additional stuff.\n\nFor example, it might be more convenient for the client to have to store only a single file rather than two.  The complexity of the split registry is not something the client needs to be exposed to.\n\nFor the scope of this CL I think we\u0027re OK.  I wouldn\u0027t expose this as the highest-level API for the client though.\n\nTo be clear, when I mean client, I mean the end-user linking libcobalt (or whatever it ends up being called) and programming against its APIs.",
       "parentUuid": "4d556338_ecbeefb0",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_c3a81957",
+        "filename": "encoder/project_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T18:33:50Z",
+      "side": 1,
+      "message": "ok got it.",
+      "parentUuid": "4d556338_4096bf9d",
       "revId": "4740c2625b873783577b3547351bd03e291983b6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
