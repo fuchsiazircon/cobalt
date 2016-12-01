@@ -107,6 +107,23 @@ std::string ObservationKey::MakeKey() {
   return std::string(out);
 }
 
+ObservationMetadata ObservationKey::MakeMetadata(const std::string& key) {
+  uint32_t customer, project, metric, day;
+  uint64_t rx_time, rnd;
+  ObservationMetadata data;
+
+  if (sscanf(key.c_str(), "%u:%u:%u:%u:%lu:%lu",
+             &customer, &project, &metric, &day, &rx_time, &rnd) != 6)
+    return data;
+
+  data.set_customer_id(customer);
+  data.set_project_id(project);
+  data.set_metric_id(metric);
+  data.set_day_index(day);
+
+  return data;
+}
+
 //
 // Main entry point of the analyzer servie.
 //
