@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d556338_d6f295b8",
+        "filename": "analyzer/analyzer_service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T20:06:52Z",
+      "side": 1,
+      "message": "This may not be added based on the above comment.",
+      "range": {
+        "startLine": 110,
+        "startChar": 36,
+        "endLine": 110,
+        "endChar": 48
+      },
+      "revId": "b3f0225d20f57e0a1283a7a192e4d164be27eb62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_96d93d44",
+        "filename": "analyzer/analyzer_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T20:06:52Z",
+      "side": 1,
+      "message": "How about using protobuf serialized into a Text format string directly as the key. Why this extra marshaling and unmarshaling?",
+      "range": {
+        "startLine": 71,
+        "startChar": 38,
+        "endLine": 71,
+        "endChar": 46
+      },
+      "revId": "b3f0225d20f57e0a1283a7a192e4d164be27eb62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_19a1de78",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T20:06:52Z",
+      "side": 1,
+      "message": "In Google3, the variable names are very explicit, like obMetaData. Not sure if we are following the same style.",
+      "range": {
+        "startLine": 181,
+        "startChar": 54,
+        "endLine": 181,
+        "endChar": 58
+      },
+      "revId": "b3f0225d20f57e0a1283a7a192e4d164be27eb62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_5993563d",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T20:06:52Z",
+      "side": 1,
+      "message": "Can this error be because of invalid config - customer and project ids too?",
+      "range": {
+        "startLine": 188,
+        "startChar": 9,
+        "endLine": 188,
+        "endChar": 15
+      },
+      "revId": "b3f0225d20f57e0a1283a7a192e4d164be27eb62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_590eb6ab",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T20:06:52Z",
+      "side": 1,
+      "message": "op is too generic, how about obPart.",
+      "range": {
+        "startLine": 204,
+        "startChar": 29,
+        "endLine": 204,
+        "endChar": 31
+      },
+      "revId": "b3f0225d20f57e0a1283a7a192e4d164be27eb62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_d6a0d588",
+        "filename": "tools/cgen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T20:06:52Z",
+      "side": 1,
+      "message": "Is this tag meant for a TODO?",
+      "range": {
+        "startLine": 187,
+        "startChar": 7,
+        "endLine": 187,
+        "endChar": 10
+      },
+      "revId": "b3f0225d20f57e0a1283a7a192e4d164be27eb62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
