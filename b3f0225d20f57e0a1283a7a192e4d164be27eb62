@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d556338_596876d1",
+        "filename": "analyzer/analyzer_service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T20:28:47Z",
+      "side": 1,
+      "message": "correct",
+      "parentUuid": "4d556338_d6f295b8",
+      "range": {
+        "startLine": 110,
+        "startChar": 36,
+        "endLine": 110,
+        "endChar": 48
+      },
+      "revId": "b3f0225d20f57e0a1283a7a192e4d164be27eb62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_96d93d44",
         "filename": "analyzer/analyzer_service.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-01T20:06:52Z",
       "side": 1,
       "message": "How about using protobuf serialized into a Text format string directly as the key. Why this extra marshaling and unmarshaling?",
+      "range": {
+        "startLine": 71,
+        "startChar": 38,
+        "endLine": 71,
+        "endChar": 46
+      },
+      "revId": "b3f0225d20f57e0a1283a7a192e4d164be27eb62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_b953922f",
+        "filename": "analyzer/analyzer_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T20:28:47Z",
+      "side": 1,
+      "message": "The problem is that the keys need to be in a specific order so that we can range-query.  We lose control if we let protobuf encode stuff.\n\nI think that in practice we\u0027ll encode both the metadata and the observation as a value in the table.  I think we can postpone this work until it becomes more clear what the schema should look like.",
+      "parentUuid": "4d556338_96d93d44",
       "range": {
         "startLine": 71,
         "startChar": 38,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4d556338_d95be63e",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T20:28:47Z",
+      "side": 1,
+      "message": "Yes let\u0027s absolutely follow the Google style.  Please call me out on all these things (especially since I\u0027m new!).\n\nI changed it to metadata.",
+      "parentUuid": "4d556338_19a1de78",
+      "range": {
+        "startLine": 181,
+        "startChar": 54,
+        "endLine": 181,
+        "endChar": 58
+      },
+      "revId": "b3f0225d20f57e0a1283a7a192e4d164be27eb62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_5993563d",
         "filename": "analyzer/reporter.cc",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2016-12-01T20:06:52Z",
       "side": 1,
       "message": "Can this error be because of invalid config - customer and project ids too?",
+      "range": {
+        "startLine": 188,
+        "startChar": 9,
+        "endLine": 188,
+        "endChar": 15
+      },
+      "revId": "b3f0225d20f57e0a1283a7a192e4d164be27eb62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_197f1e80",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T20:28:47Z",
+      "side": 1,
+      "message": "The customer and project IDs will probably exist because they have been registered (that\u0027s how we enter process_observation, based on that).\n\nIt is however possible that the metric is not defined for that customer and project configuration.  I tweaked the error message a little bit.  Let me know if it works.",
+      "parentUuid": "4d556338_5993563d",
       "range": {
         "startLine": 188,
         "startChar": 9,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "4d556338_59beb609",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T20:28:47Z",
+      "side": 1,
+      "message": "changed to part",
+      "parentUuid": "4d556338_590eb6ab",
+      "range": {
+        "startLine": 204,
+        "startChar": 29,
+        "endLine": 204,
+        "endChar": 31
+      },
+      "revId": "b3f0225d20f57e0a1283a7a192e4d164be27eb62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_d6a0d588",
         "filename": "tools/cgen.cc",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2016-12-01T20:06:52Z",
       "side": 1,
       "message": "Is this tag meant for a TODO?",
+      "range": {
+        "startLine": 187,
+        "startChar": 7,
+        "endLine": 187,
+        "endChar": 10
+      },
+      "revId": "b3f0225d20f57e0a1283a7a192e4d164be27eb62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_d9d12662",
+        "filename": "tools/cgen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T20:28:47Z",
+      "side": 1,
+      "message": "XXX is for hacks / asking for attention, not necessarily a TODO.\n\nI guess there\u0027s no equivalent to XXX at google?  (No hacks, yay!)\n\nI rephrased it as a todo.",
+      "parentUuid": "4d556338_d6a0d588",
       "range": {
         "startLine": 187,
         "startChar": 7,
