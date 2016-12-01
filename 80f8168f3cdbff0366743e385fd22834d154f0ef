@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d556338_74ad8181",
+        "filename": "shuffler/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T21:42:40Z",
+      "side": 1,
+      "message": "typo. These are unit tests. Fixed the wording.",
+      "parentUuid": "4d556338_5aacf182",
+      "range": {
+        "startLine": 114,
+        "startChar": 15,
+        "endLine": 114,
+        "endChar": 25
+      },
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_da6c81b1",
         "filename": "shuffler/src/config/config_util.go",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-01T00:59:44Z",
       "side": 1,
       "message": "You don\u0027t need these underscores.",
+      "range": {
+        "startLine": 30,
+        "startChar": 40,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_762e29bd",
+        "filename": "shuffler/src/config/config_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T21:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d556338_da6c81b1",
       "range": {
         "startLine": 30,
         "startChar": 40,
@@ -101,6 +149,24 @@
     },
     {
       "key": {
+        "uuid": "4d556338_f6399901",
+        "filename": "shuffler/src/config/config_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T21:42:40Z",
+      "side": 1,
+      "message": "Done. It doesn\u0027t support braces: https://github.com/golang/protobuf/blob/master/proto/text.go#L242",
+      "parentUuid": "4d556338_e028b8f4",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_1a61d94d",
         "filename": "shuffler/src/config/config_util.go",
         "patchSetId": 3
@@ -154,6 +220,24 @@
     },
     {
       "key": {
+        "uuid": "4d556338_5614c56c",
+        "filename": "shuffler/src/config/config_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T21:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d556338_00884c06",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_dd2f5be2",
         "filename": "shuffler/src/config/config_util_test.go",
         "patchSetId": 3
@@ -177,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "4d556338_96293db6",
+        "filename": "shuffler/src/config/config_util_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T21:42:40Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4d556338_dd2f5be2",
+      "range": {
+        "startLine": 114,
+        "startChar": 49,
+        "endLine": 114,
+        "endChar": 51
+      },
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_dabe41b1",
         "filename": "shuffler/src/config/config_v0.txt",
         "patchSetId": 3
@@ -188,6 +296,30 @@
       "writtenOn": "2016-12-01T00:59:44Z",
       "side": 1,
       "message": "Our other config files use braces instead of angle brackets. Do braces work in Go also? It might be better to be consistent.",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_b6dba1d6",
+        "filename": "shuffler/src/config/config_v0.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T21:42:40Z",
+      "side": 1,
+      "message": "I know. I tried to keep it consistent initially, but Go doesn\u0027t like that syntax, and throws an \"unknown wire format error\". This is what gets used when we serialize protobuf msg to text format: https://github.com/golang/protobuf/blob/master/proto/text.go#L242\n\nI haven\u0027t come across usages of \"{\" in PB files.",
+      "parentUuid": "4d556338_dabe41b1",
       "range": {
         "startLine": 17,
         "startChar": 15,
@@ -253,6 +385,24 @@
     },
     {
       "key": {
+        "uuid": "4d556338_767f49ca",
+        "filename": "shuffler/src/config/config_v0.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T21:42:40Z",
+      "side": 1,
+      "message": "Sure, will update the design doc with the details.",
+      "parentUuid": "4d556338_20bd909b",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_7ac29526",
         "filename": "shuffler/src/config/config_v0.txt",
         "patchSetId": 3
@@ -300,6 +450,24 @@
       "side": 1,
       "message": "Cool.\n\nIt\u0027d be great if you can make it so that GCE still keeps working.  It\u0027s tricky because now you\u0027d have to generate a config file after starting the analyzer (because the IP is only known then).\n\nI suggest you add a command line flag to override the analyzer ip and hook that up in cobaltb.py when the shuffler is started.",
       "parentUuid": "4d556338_dd1abb30",
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_5646859c",
+        "filename": "shuffler/src/config/config_v0.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-01T21:42:40Z",
+      "side": 1,
+      "message": "I agree. It would be tricky. Was thinking of the same to override when the flag has been specified. Will address that in the next cl where I am hooking up the config to the actual dispatcher impl.",
+      "parentUuid": "4d556338_40e1a4b5",
       "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
