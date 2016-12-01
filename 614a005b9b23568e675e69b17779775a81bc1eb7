@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d556338_54579de8",
+        "filename": "analyzer/analyzer_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T22:31:27Z",
+      "side": 1,
+      "message": "Let\u0027s introduce a new protocol buffer message\nOservationData {\n  Observation observation \u003d 1;\n  ObservationMetadata metadata \u003d 2;\n}\n\nThen this can be the value stored in Bigtable.\n\nIf this is only needed on the Analyzer then you can create a new .proto file for it that is only consumed on the analyzer. It is typical at Google to use protocol buffers for this purpose.",
+      "range": {
+        "startLine": 74,
+        "startChar": 14,
+        "endLine": 74,
+        "endChar": 18
+      },
+      "revId": "614a005b9b23568e675e69b17779775a81bc1eb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_aa8df215",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T22:31:27Z",
+      "side": 1,
+      "message": "What we really want to do gets a bit complicated. I think we should probably white board this together some time.\n\nThe issue is that it is possible that the set of Observations you have queried from the database may constitute multiple reporting epochs. A ReportConfig has an aggregation_epoch_type and we need to use that to break the set of observations up into possibly multiple reports based on each Observations day_index.\n\nFurthermore a ReportConfig specifies a ReportVariable which includes a metric part name and so a single report should only be using the ObservationPart with the corresponding name. We can bail on that for now but will eventually need to deal with it.",
+      "range": {
+        "startLine": 174,
+        "startChar": 27,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "revId": "614a005b9b23568e675e69b17779775a81bc1eb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_2f0a9400",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T22:31:27Z",
+      "side": 1,
+      "message": "decoder? analyzer?",
+      "range": {
+        "startLine": 222,
+        "startChar": 18,
+        "endLine": 222,
+        "endChar": 24
+      },
+      "revId": "614a005b9b23568e675e69b17779775a81bc1eb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_af16a431",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T22:31:27Z",
+      "side": 1,
+      "message": "Maybe you know this already, but the actual scheme is a bit more complicated than this. You also need to consider the day_index because each ReportConfig tells you how to aggregate observations based on their day index. It is possible that the set of observations constitutes multiple epochs and therefor multiple reports are required. It gets a bit gnarly I\u0027m afraid.",
+      "range": {
+        "startLine": 263,
+        "startChar": 10,
+        "endLine": 263,
+        "endChar": 24
+      },
+      "revId": "614a005b9b23568e675e69b17779775a81bc1eb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_0f3a30f5",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T22:31:27Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be a member variable. It should just be a local variable in RunReport() because a ForculusAnalyzer is only supposed to be used for a single report. After you call TakeResults you are supposed to throw it away.",
+      "range": {
+        "startLine": 265,
+        "startChar": 37,
+        "endLine": 265,
+        "endChar": 53
+      },
+      "revId": "614a005b9b23568e675e69b17779775a81bc1eb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
