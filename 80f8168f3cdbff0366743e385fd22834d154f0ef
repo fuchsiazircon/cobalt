@@ -332,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "4d556338_6aa2ba4c",
+        "filename": "shuffler/src/config/config_v0.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-01T22:40:38Z",
+      "side": 1,
+      "message": "OK we should see if we can find some consistent representation that can be parsed by both C++ and Go. If not I think we should consider switching to some other format like JSON. It is pretty bad to say that you have to use one syntax for the Encoder and Analyzer and a different syntax for the Shuffler. Let me look into this.",
+      "parentUuid": "4d556338_b6dba1d6",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "80f8168f3cdbff0366743e385fd22834d154f0ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_3a0e5dab",
         "filename": "shuffler/src/config/config_v0.txt",
         "patchSetId": 3
