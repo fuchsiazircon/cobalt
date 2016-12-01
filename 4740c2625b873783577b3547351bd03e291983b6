@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d556338_6c23ffcc",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T16:42:20Z",
+      "side": 1,
+      "message": "But in registered_metrics.txt for example, the single-part metric \"Fuschsia Usage by Hour\" has a part-name of \"hour\".\n\nDo we give \"\" a special meaning?  Or should this function lookup the metric, assert a single part, and use that part name?",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_4c2f1bbb",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T16:42:20Z",
+      "side": 1,
+      "message": "Could we abstract the encoding schemes and use inheritance?  I.e.,\n\nEncoder\u0026 e \u003d get_encoder(encoder_id);\ne.encode();\n\nOr are they fundamentally different that we need to use this adapter-like approach?\n\nWe\u0027ll encounter this problem again at the decode end.",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_8c2933b6",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T16:42:20Z",
+      "side": 1,
+      "message": "Just to confirm where I stand: I think that AddStringPart and AddIntPart should just be syntactic sugar to wrap around AddBlobPart (instead of using .set_string_value or set_int_value).  This way the wire protocol doesn\u0027t change if we add types.",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_0c87e3a2",
+        "filename": "encoder/project_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-01T16:42:20Z",
+      "side": 1,
+      "message": "Can we make this easier to construct?\n\nSomething like uint32_t customer_id, uint32_t project_id, string conf?\n\nThis way the client can load a configuration file, or read from an internal database, and just pass it in.\n\nOr can we hide it from the user all together?  I.e., the library would have an internal mechanism for loading its configuration.  On android it might read a file, on chrome it might use leveldb.",
+      "revId": "4740c2625b873783577b3547351bd03e291983b6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
