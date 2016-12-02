@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "8d159bc1_af8add6a",
+        "filename": "shuffler/src/storage/mem_store_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-02T21:02:15Z",
+      "side": 1,
+      "message": "What if you compare it to the inserted observation to be more strict?\n\nif insertedObInfo !\u003d obInfo {\n...\n}",
+      "revId": "38c31718edd8a7e8d7cefadc0de097337cbae803",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d159bc1_2c371ba1",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 1
