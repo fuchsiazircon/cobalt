@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d159bc1_4cf00fb0",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-02T20:27:30Z",
+      "side": 1,
+      "message": "Memstore is an in-memory implementation of the Store interface.\n\n- \"The MemStore struct\" is unnecessarily wordy.\n\n- \"valid\" has no meaning here.\n\n- You don\u0027t need to re-describe what the Store interface is here. I would move the description about ObservationMetadata being the keys to the store interface.",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 58
+      },
+      "revId": "38c31718edd8a7e8d7cefadc0de097337cbae803",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d159bc1_2c371ba1",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-02T20:27:30Z",
+      "side": 1,
+      "message": "stored in the Shuffler data store. It contains...",
+      "range": {
+        "startLine": 22,
+        "startChar": 32,
+        "endLine": 22,
+        "endChar": 79
+      },
+      "revId": "38c31718edd8a7e8d7cefadc0de097337cbae803",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d159bc1_0c1b3737",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-02T20:27:30Z",
+      "side": 1,
+      "message": "I wonder if propogating a context to a backend data store is actually something that we don\u0027t want the shuffler to do? If one of the jobs of the shuffler is to strip the IP address of the Encoder client perhaps we don\u0027t want to pass this on to a backend data store.",
+      "range": {
+        "startLine": 31,
+        "startChar": 52,
+        "endLine": 31,
+        "endChar": 80
+      },
+      "revId": "38c31718edd8a7e8d7cefadc0de097337cbae803",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d159bc1_0fb329cc",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-02T20:27:30Z",
+      "side": 1,
+      "message": "If you give the parameters names you could write\n\n\"AddObservation inserts |observationInfo| into the data store under the key |metadata|.\"\n\nYou don\u0027t need to redescribe what an ObservationInfo is here. Also the phrasse \"for any given ObservationMetadata\" doesn\u0027t work here.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 76
+      },
+      "revId": "38c31718edd8a7e8d7cefadc0de097337cbae803",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d159bc1_8fdf19f5",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-02T20:27:30Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 39,
+        "startChar": 40,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "38c31718edd8a7e8d7cefadc0de097337cbae803",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
