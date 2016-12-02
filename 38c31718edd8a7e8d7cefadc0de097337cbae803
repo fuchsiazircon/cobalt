@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "8d159bc1_18113106",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-02T23:49:22Z",
+      "side": 1,
+      "message": "Removed context for now. Will add it if needed for cloud data store.",
+      "parentUuid": "8d159bc1_52e66a2b",
+      "range": {
+        "startLine": 31,
+        "startChar": 52,
+        "endLine": 31,
+        "endChar": 80
+      },
+      "revId": "38c31718edd8a7e8d7cefadc0de097337cbae803",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d159bc1_0fb329cc",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 1
