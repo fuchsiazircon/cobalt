@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d159bc1_38899544",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-02T23:47:00Z",
+      "side": 1,
+      "message": "I hear you about the test so keep it as is for now.\n\nI wouldn\u0027t claim just yet that set_current_time() should be part of the public client API.  Let\u0027s not document / let people do this until there\u0027s a need.",
+      "revId": "763ef8f8ca1aced27d20c4a0e6ebd2402c634181",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
