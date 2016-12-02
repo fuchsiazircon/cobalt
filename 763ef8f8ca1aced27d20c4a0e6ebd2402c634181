@@ -34,6 +34,24 @@
       "revId": "763ef8f8ca1aced27d20c4a0e6ebd2402c634181",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d159bc1_83ac926a",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-02T23:56:21Z",
+      "side": 1,
+      "message": "i wouldn\u0027t worry about it now.  let\u0027s wait for the next test-related exposure to crop up and we can figure out how to refactor.",
+      "parentUuid": "8d159bc1_18bff1ae",
+      "revId": "763ef8f8ca1aced27d20c4a0e6ebd2402c634181",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
