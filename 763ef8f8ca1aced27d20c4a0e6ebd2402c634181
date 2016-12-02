@@ -16,6 +16,24 @@
       "revId": "763ef8f8ca1aced27d20c4a0e6ebd2402c634181",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d159bc1_18bff1ae",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-02T23:53:06Z",
+      "side": 1,
+      "message": "Yeah I was torn. I could make it private and add the test as a friend if you think that would be preferable.",
+      "parentUuid": "8d159bc1_38899544",
+      "revId": "763ef8f8ca1aced27d20c4a0e6ebd2402c634181",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
