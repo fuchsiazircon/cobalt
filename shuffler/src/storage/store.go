@@ -19,23 +19,31 @@ import (
 	"context"
 )
 
+// ObservationInfo is the value stored in the Shuffler data layer that contains
+// the sealed encrypted message blob and the timestamp when it was added to the
+// store.
+type ObservationInfo struct {
+	creationTimestamp uint32
+	encryptedMessage  *shufflerpb.EncryptedMessage
+}
+
 // Store is a generic Shuffler data store interface to store and retrieve data
 // from a local in-memory or persistent data store. All the methods take context
 // as an argument, that is propagated to backends for persistent data stores.
 type Store interface {
-	// AddObservation inserts an encrypted message for a given
-	// ObservationMetadata.
-	AddObservation(context.Context, shufflerpb.ObservationMetadata, *shufflerpb.EncryptedMessage) error
+	// AddObservation inserts an ObservationInfo containing a sealed encrypted
+	// message along with creation timestamp for any given ObservationMetadata.
+	AddObservation(context.Context, shufflerpb.ObservationMetadata, *ObservationInfo) error
 
-	// GetObservations retrieves the list of EncryptedMessages from the
+	// GetObservations retrieves the list of ObservationInfos from the
 	// shuffler datastore corresponding to a given ObservationMetadata key.
-	GetObservations(context.Context, shufflerpb.ObservationMetadata) ([]*shufflerpb.EncryptedMessage, error)
+	GetObservations(context.Context, shufflerpb.ObservationMetadata) ([]*ObservationInfo, error)
 
 	// GetKeys returns the list of unique ObservationMetadata keys stored
 	// in shuffler datastore.
 	GetKeys(context.Context) []shufflerpb.ObservationMetadata
 
 	// EraseAll deletes both the ObservationMetadata key and all its
-	// EncryptedMessages.
+	// corresponding ObservationInfos.
 	EraseAll(context.Context, shufflerpb.ObservationMetadata) error
 }

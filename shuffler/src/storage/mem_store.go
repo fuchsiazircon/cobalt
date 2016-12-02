@@ -13,8 +13,9 @@ import (
 // Layer indexed by unique ObservationMetadata key.
 type MemStore struct {
 	// ObservationsMap is a map indexed by ObersvationMetadata to a list of
-	// sealed EncryptedMessages.
-	observationsMap map[shufflerpb.ObservationMetadata][]*shufflerpb.EncryptedMessage
+	// ObservationInfo that contains sealed EncryptedMessages along with creation
+	// timestamp.
+	observationsMap map[shufflerpb.ObservationMetadata][]*ObservationInfo
 
 	// mu is the global mutex that protects all elements of the store
 	mu sync.RWMutex
@@ -23,22 +24,23 @@ type MemStore struct {
 // NewMemStore creates an empty MemStore.
 func NewMemStore() *MemStore {
 	return &MemStore{
-		observationsMap: make(map[shufflerpb.ObservationMetadata][]*shufflerpb.EncryptedMessage),
+		observationsMap: make(map[shufflerpb.ObservationMetadata][]*ObservationInfo),
 	}
 }
 
-// AddObservation inserts an encrypted message for a given ObservationMetadata.
-func (store *MemStore) AddObservation(ctx context.Context, om shufflerpb.ObservationMetadata, em *shufflerpb.EncryptedMessage) error {
+// AddObservation inserts an ObservationInfo containing a sealed encrypted
+// message along with creation timestamp for any given ObservationMetadata.
+func (store *MemStore) AddObservation(ctx context.Context, om shufflerpb.ObservationMetadata, obInfo *ObservationInfo) error {
 	store.mu.Lock()
 	defer store.mu.Unlock()
 
-	store.observationsMap[om] = append(store.observationsMap[om], em)
+	store.observationsMap[om] = append(store.observationsMap[om], obInfo)
 	return nil
 }
 
-// GetObservations retrieves the list of EncryptedMessages from the store
-// corresponding to a given ObservationMetadata key.
-func (store *MemStore) GetObservations(_ context.Context, om shufflerpb.ObservationMetadata) ([]*shufflerpb.EncryptedMessage, error) {
+// GetObservations retrieves the list of ObservationInfos from the
+// shuffler datastore corresponding to a given ObservationMetadata key.
+func (store *MemStore) GetObservations(_ context.Context, om shufflerpb.ObservationMetadata) ([]*ObservationInfo, error) {
 	store.mu.RLock()
 	defer store.mu.RUnlock()
 
@@ -65,7 +67,7 @@ func (store *MemStore) GetKeys(_ context.Context) []shufflerpb.ObservationMetada
 }
 
 // EraseAll deletes both the ObservationMetadata key and all its
-// EncryptedMessages.
+// corresponding ObservationInfos.
 func (store *MemStore) EraseAll(_ context.Context, om shufflerpb.ObservationMetadata) error {
 	store.mu.Lock()
 	defer store.mu.Unlock()
