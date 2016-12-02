@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d556338_1d3541ee",
+        "filename": "analyzer/analyzer_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-02T08:32:24Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "4d556338_54579de8",
+      "range": {
+        "startLine": 74,
+        "startChar": 14,
+        "endLine": 74,
+        "endChar": 18
+      },
+      "revId": "614a005b9b23568e675e69b17779775a81bc1eb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_aa8df215",
         "filename": "analyzer/reporter.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4d556338_7d439d63",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-02T08:32:24Z",
+      "side": 1,
+      "message": "understood.  the intent of this change was a baby step toward loading the config registry and starting to use it, and to not hardcode forculus parameters.\n\nall the issues you mention will be addressed in subsequent revisions.",
+      "parentUuid": "4d556338_aa8df215",
+      "range": {
+        "startLine": 174,
+        "startChar": 27,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "revId": "614a005b9b23568e675e69b17779775a81bc1eb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_2f0a9400",
         "filename": "analyzer/reporter.cc",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2016-12-01T22:31:27Z",
       "side": 1,
       "message": "decoder? analyzer?",
+      "range": {
+        "startLine": 222,
+        "startChar": 18,
+        "endLine": 222,
+        "endChar": 24
+      },
+      "revId": "614a005b9b23568e675e69b17779775a81bc1eb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_5d48597c",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-02T08:32:24Z",
+      "side": 1,
+      "message": "good catch.  fixed.",
+      "parentUuid": "4d556338_2f0a9400",
       "range": {
         "startLine": 222,
         "startChar": 18,
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "4d556338_bd3d35d4",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-02T08:32:24Z",
+      "side": 1,
+      "message": "understood",
+      "parentUuid": "4d556338_2cb3bdcb",
+      "range": {
+        "startLine": 263,
+        "startChar": 10,
+        "endLine": 263,
+        "endChar": 24
+      },
+      "revId": "614a005b9b23568e675e69b17779775a81bc1eb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d556338_0f3a30f5",
         "filename": "analyzer/reporter.cc",
         "patchSetId": 2
@@ -129,6 +225,30 @@
       "writtenOn": "2016-12-01T22:31:27Z",
       "side": 1,
       "message": "I don\u0027t think this should be a member variable. It should just be a local variable in RunReport() because a ForculusAnalyzer is only supposed to be used for a single report. After you call TakeResults you are supposed to throw it away.",
+      "range": {
+        "startLine": 265,
+        "startChar": 37,
+        "endLine": 265,
+        "endChar": 53
+      },
+      "revId": "614a005b9b23568e675e69b17779775a81bc1eb7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d556338_fd568d20",
+        "filename": "analyzer/reporter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-02T08:32:24Z",
+      "side": 1,
+      "message": "Even in the current code one forculusanalyzer is used for a single report.  run_report clears the map prior to calling process_observation() (which fills forculusanalyzers) the those particular forculus analyzer instances are used only once after that.\n\nit\u0027s a matter of style - i\u0027m storing state in members instead of passing it as function arguments.\n\nIn any event, this code will all change.  Likely, I\u0027ll create a smaller class that encapsulates all state needed for a job and execute it.  I\u0027m waiting until I understand what all the state is before I do that.",
+      "parentUuid": "4d556338_0f3a30f5",
       "range": {
         "startLine": 265,
         "startChar": 37,
