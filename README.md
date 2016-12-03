@@ -7,11 +7,9 @@ An extensible, privacy-preserving, user-data analysis pipeline.
   * Currently this repo has only been tested on Goobuntu.
 
 * One-time setup:
-  * This repo uses git modules. After pulling it you must do:
-    * `git submodule init`
-    * `git submodule update`
-  * You must install the following dependencies. Run setup.sh to install all of
-    them:
+  * `cobaltb.py setup`
+  * It will setup the git submodules and will install the following
+    dependencies:
     * clang
     * cmake
     * golang
