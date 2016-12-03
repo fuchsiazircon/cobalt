@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d159bc1_c874e278",
+        "filename": "cobaltb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-03T20:55:53Z",
+      "side": 1,
+      "message": "\"Sets up\"?",
+      "range": {
+        "startLine": 245,
+        "startChar": 10,
+        "endLine": 245,
+        "endChar": 16
+      },
+      "revId": "946102a92a0d132c2042ef9b3cd909ca36e7bed4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d159bc1_a879ae6e",
+        "filename": "setup.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-03T20:55:53Z",
+      "side": 1,
+      "message": "This is serious. Could you use a few more words for the error message explaining what happened please.",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "946102a92a0d132c2042ef9b3cd909ca36e7bed4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d159bc1_888f0a4a",
+        "filename": "setup.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-03T20:55:53Z",
+      "side": 1,
+      "message": "Can you reword a little? It sounds like you are \"extracting the SHA\"",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 33
+      },
+      "revId": "946102a92a0d132c2042ef9b3cd909ca36e7bed4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
