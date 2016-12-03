@@ -54,6 +54,7 @@ ForculusObservation EncryptValue(const ValuePart& value) {
   // Make a config with the given threshold
   ForculusConfig config;
   config.set_threshold(kThreshold);
+  config.set_epoch_type(WEEK);
 
   // Construct an Encrypter.
   ForculusEncrypter encrypter(config, 0, 0, 0, "",
