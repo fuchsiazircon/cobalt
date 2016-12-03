@@ -113,14 +113,22 @@ CalendarDate DayIndexToCalendarDate(uint32_t day_index) {
   return calendar_date;
 }
 
-uint32_t CalendarDateToWeekIndex(const CalendarDate& calendar_date) {
+uint32_t DayIndexToWeekIndex(uint32_t day_index) {
   // Day zero was a Thursday which is 4 days after Sunday.
-  return (CalendarDateToDayIndex(calendar_date) + 4) / 7;
+  return (day_index + 4) / 7;
+}
+
+uint32_t CalendarDateToWeekIndex(const CalendarDate& calendar_date) {
+  return DayIndexToWeekIndex(CalendarDateToDayIndex(calendar_date));
 }
 
 CalendarDate WeekIndexToCalendarDate(uint32_t week_index) {
   // Day zero was a Thursday which is 4 days after Sunday.
   return DayIndexToCalendarDate(week_index * 7 - (week_index > 0 ? 4 : 0));
+}
+
+uint32_t DayIndexToMonthIndex(uint32_t day_index) {
+  return CalendarDateToMonthIndex(DayIndexToCalendarDate(day_index));
 }
 
 uint32_t CalendarDateToMonthIndex(const CalendarDate& calendar_date) {

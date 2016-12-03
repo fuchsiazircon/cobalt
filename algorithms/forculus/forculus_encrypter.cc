@@ -21,6 +21,7 @@
 #include "algorithms/forculus/polynomial_computations.h"
 #include "util/crypto_util/cipher.h"
 #include "util/crypto_util/mac.h"
+#include "util/datetime_util.h"
 
 namespace cobalt {
 namespace forculus {
@@ -153,8 +154,21 @@ ForculusEncrypter::Status ForculusEncrypter::Encrypt(
     return kInvalidConfig;
   }
 
-  // TODO(rudominer) Compute the epoch_index from the day_index
-  uint32_t epoch_index = observation_day_index;
+  // Compute the epoch_index from the day_index
+  uint32_t epoch_index;
+  switch (config_->epoch_type()) {
+    case DAY:
+      epoch_index = observation_day_index;
+      break;
+    case WEEK:
+      epoch_index = util::DayIndexToWeekIndex(observation_day_index);
+      break;
+    case MONTH:
+      epoch_index = util::DayIndexToMonthIndex(observation_day_index);
+      break;
+    default:
+      return kInvalidConfig;
+  }
 
   const uint32_t& threshold = config_->threshold();
 

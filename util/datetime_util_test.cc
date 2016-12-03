@@ -317,6 +317,14 @@ TEST(DatetimeUtilTest, CalendarDateToMonthIndex) {
   EXPECT_EQ(74, CalendarDateToMonthIndex(calendar_date));
 }
 
+TEST(DatetimeUtilTest, DayIndexToMonthIndex) {
+  // This is the day index for Friday Dec 2, 2016
+  static const uint32_t kSomeDayIndex = 17137;
+  // The month index for December, 2016.
+  static const uint32_t kSomeMonthIndex = 563;
+  EXPECT_EQ(kSomeMonthIndex, DayIndexToMonthIndex(kSomeDayIndex));
+}
+
 void doMonthIndexToCalendarDateTest(uint32_t month_index,
     uint32_t expected_month,  uint32_t expected_year) {
   auto calendar_date = MonthIndexToCalendarDate(month_index);

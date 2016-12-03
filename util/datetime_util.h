@@ -96,6 +96,10 @@ uint32_t CalendarDateToDayIndex(const CalendarDate& calendar_date);
 // after January 1, 1970.
 CalendarDate DayIndexToCalendarDate(uint32_t day_index);
 
+// Given a day_index returns the index of the Cobalt week epoch
+// containing that date.
+uint32_t DayIndexToWeekIndex(uint32_t day_index);
+
 // Given a CalendarDate returns the index of the Cobalt week epoch
 // containing that date. If the fields of calendar_date do not make sense as a
 // real day of the calendar (for example if month=13) then the result is
@@ -108,6 +112,10 @@ uint32_t CalendarDateToWeekIndex(const CalendarDate& calendar_date);
 // returned date will be a Sunday. If week_index=0 the returned date will
 // be day zero: Thu 1970-1-1.
 CalendarDate WeekIndexToCalendarDate(uint32_t week_index);
+
+// Given a day_index returns the index of the Cobalt month epoch
+// containing that date.
+uint32_t DayIndexToMonthIndex(uint32_t day_index);
 
 // Given a CalendarDate returns the index of the Cobalt month epoch
 // containing that date. If the fields of
