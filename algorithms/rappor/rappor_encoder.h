@@ -20,6 +20,7 @@
 #include <utility>
 
 #include "./observation.pb.h"
+#include "algorithms/rappor/rappor_config_validator.h"
 #include "config/encodings.pb.h"
 #include "encoder/client_secret.h"
 #include "util/crypto_util/random.h"
@@ -27,7 +28,11 @@
 namespace cobalt {
 namespace rappor {
 
-class RapporConfigValidator;
+namespace testing {
+  // Forward declaration of a test in another namespace is necessary in order
+  // to make the test a friend class.
+  class BasicRapporDeterministicTest;
+}  // namespace testing
 
 enum Status {
   kOK = 0,
@@ -80,7 +85,8 @@ class BasicRapporEncoder {
                 BasicRapporObservation *observation_out);
 
  private:
-  friend class BasicRapporDeterministicTest;
+
+  friend class testing::BasicRapporDeterministicTest;
 
   // Allows Friend classess to set a special RNG for use in tests.
   void SetRandomForTesting(std::unique_ptr<crypto::Random> random) {
