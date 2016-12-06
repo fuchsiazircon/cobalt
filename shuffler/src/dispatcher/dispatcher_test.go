@@ -15,56 +15,52 @@
 package dispatcher
 
 import (
-	"math/rand"
-	"reflect"
 	"testing"
+	"time"
 )
 
-// This is a fake Analyzer object that just caches ciphertexts in the order in
-// which they are received.  This lets us verify the output of a shuffler.
-type MockAnalyzer struct {
-	ciphertexts [][]byte
+func TestReadyToDispatch(t *testing.T) {
+	now := time.Now()
+
+	// Dispatch frequency set to 0, always dispatch!
+	if !readyToDispatch(0, &now) {
+		t.Errorf("No interval specified, dispatch should always happen!")
+	}
+
+	// Dispatch frequency set to 1 hour, dispatch attempt should fail and last
+	// timestamp must not be updated.
+	if readyToDispatch(1, &now) {
+		t.Errorf("Dispatch attempt must fail, as there is one dispatch attempt in the last 1 hour.")
+	}
+
+	// Set the dispatch frequency to 1 hour, and validate that readyToDispatch
+	// returns true as the elapsed time is greater than 1 hour.
+	oneDayAgo := time.Unix(now.Unix()-(60*60*24*1), 0)
+	if !readyToDispatch(1, &oneDayAgo) {
+		t.Errorf("Dispatch attempt must succeed, as the last dispatch attempt happened more than an hour ago.")
+	}
+
+	// Assert that last timestamp has been modified to the current time.
+	if uint32(now.Sub(oneDayAgo).Hours()) != 0 {
+		t.Errorf("Last dispatch timestamp must be updated to current time.")
+	}
+
+	// Dispatch frequency set to 0, always dispatch!
+	if !readyToDispatch(0, &now) {
+		t.Errorf("No interval specified, multiple dispatch events can happen within the same hour!")
+	}
 }
 
-func (a *MockAnalyzer) send(ciphertexts [][]byte) {
-	a.ciphertexts = append(a.ciphertexts, ciphertexts...)
+func TestGetObservationBatchChunk(t *testing.T) {
+
+	/*
+		var obBatch *shufflerpb.ObservationBatch
+		obBatch = getObservationBatchChunk(key *shufflerpb.ObservationMetadata, obInfos []*storage.ObservationInfo, start int, end int)
+	*/
 }
 
-// Create 10 ciphertexts (messages).
-// Add them to the shuffler.
-// Expect that the analyzer receives 10 messages.
-// Expect them to arrive at a different order from how they were inserted into
-// the shuffler.
-func TestBasicShuffler(t *testing.T) {
-	var msgs [][]byte
-	num := 10
-	anal := MockAnalyzer{}
-	shuff := BasicShuffler{analyzer: &anal, batchsize: num}
-
-	// Make test deterministic
-	rand.Seed(1)
-
-	// Create the input messages.
-	for i := 0; i < num; i++ {
-		msgs = append(msgs, []byte{byte(i)})
-	}
-
-	// Send them to the shuffler
-	for _, v := range msgs {
-		shuff.add(Policy{}, v)
-	}
-
-	// Check that all messages were sent
-	if len(anal.ciphertexts) != num {
-		t.Error("Some messages didn't get sent")
-		return
-	}
-
-	// Check that basic shuffling occurred
-	// TODO(bittau) define the acceptance criteria for how good a shuffle is
-	// and assert them.
-	if reflect.DeepEqual(anal.ciphertexts, msgs) {
-		t.Error("No shuffling happened")
-		return
-	}
+func TestUpdateObservations(t *testing.T) {
+	/*
+		err := updateObservations(store storage.Store, key shufflerpb.ObservationMetadata, obInfos []*storage.ObservationInfo, disposalAgeInDays uint32)
+	*/
 }

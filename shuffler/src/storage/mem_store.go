@@ -2,6 +2,7 @@ package storage
 
 import (
 	"fmt"
+	"math/rand"
 	"reflect"
 	"sync"
 
@@ -26,6 +27,23 @@ func NewMemStore() *MemStore {
 	}
 }
 
+// shuffle shuffles the list of ObservationInfos and returns a random ordering
+// of Observations that are sent to the Analyzer.
+func shuffle(obInfos []*ObservationInfo) []*ObservationInfo {
+	numObservations := len(obInfos)
+
+	// Get a random ordering for all messages. We assume that the random
+	// number generator is appropriately seeded.
+	perm := rand.Perm(numObservations)
+
+	shuffledObservations := make([]*ObservationInfo, numObservations)
+	for i, rnd := range perm {
+		shuffledObservations[i] = obInfos[rnd]
+	}
+
+	return shuffledObservations
+}
+
 // AddObservation inserts |observationInfo| into MemStore under the key
 // |metadata|.
 func (store *MemStore) AddObservation(om shufflerpb.ObservationMetadata, obInfo *ObservationInfo) error {
@@ -44,7 +62,8 @@ func (store *MemStore) GetObservations(om shufflerpb.ObservationMetadata) ([]*Ob
 
 	for key, val := range store.observationsMap {
 		if reflect.DeepEqual(key, om) {
-			return val, nil
+			// Shuffle the current batch before returning.
+			return shuffle(val), nil
 		}
 	}
 
@@ -72,4 +91,14 @@ func (store *MemStore) EraseAll(om shufflerpb.ObservationMetadata) error {
 
 	delete(store.observationsMap, om)
 	return nil
+}
+
+// GetObservationsSize returns the count of ObservationInfos for a given
+// |metadata| key.
+func (store *MemStore) GetObservationsSize(om shufflerpb.ObservationMetadata) (int, error) {
+	store.mu.RLock()
+	defer store.mu.RUnlock()
+
+	obInfos, err := store.GetObservations(om)
+	return len(obInfos), err
 }
