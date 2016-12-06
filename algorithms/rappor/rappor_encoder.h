@@ -20,14 +20,13 @@
 #include <utility>
 
 #include "./observation.pb.h"
+#include "algorithms/rappor/rappor_config_validator.h"
 #include "config/encodings.pb.h"
 #include "encoder/client_secret.h"
 #include "util/crypto_util/random.h"
 
 namespace cobalt {
 namespace rappor {
-
-class RapporConfigValidator;
 
 enum Status {
   kOK = 0,
