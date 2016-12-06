@@ -1,0 +1,82 @@
+// Copyright 2016 The Fuchsia Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//    http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+#ifndef COBALT_ALGORITHMS_RAPPOR_BASIC_RAPPOR_ANALYZER_H_
+#define COBALT_ALGORITHMS_RAPPOR_BASIC_RAPPOR_ANALYZER_H_
+
+#include <memory>
+#include <vector>
+
+#include "./observation.pb.h"
+#include "algorithms/rappor/rappor_config_validator.h"
+#include "config/encodings.pb.h"
+
+namespace cobalt {
+namespace rappor {
+
+class BasicRapporAnalyzer {
+ public:
+  // Constructs a BasicRapporAnalyzer for the given config. All of the
+  // observations added via AddObservation() must have been encoded using this
+  // config.
+  explicit BasicRapporAnalyzer(const BasicRapporConfig& config);
+
+  // Adds an additional observation to be analyzed. The observation must have
+  // been encoded using the BasicRapporConfig passed to the constructor.
+  //
+  // Returns true to indicate the observation was added without error and
+  // so num_observations() was incremented or false to indicate there was
+  // an error and so observation_errors() was incremented.
+  bool AddObservation(const BasicRapporObservation& obs);
+
+  // The number of times that AddObservation() was invoked minus the value
+  // observation_errors().
+  size_t num_observations() { return num_observations_; }
+
+  // The number of times that AddObservation() was invoked and the observation
+  // was discarded due to an error. If this number is not zero it indicates
+  // that the Analyzer received data that was not created by a legitimate
+  // Cobalt client. See the error logs for details of the errors.
+  size_t observation_errors() { return observation_errors_; }
+
+  // Gives acces to the raw counts for each category based on the observations
+  // added via AddObservation(). This is mostly useful for tests.
+  const std::vector<size_t>& raw_category_counts() { return category_counts_; }
+
+  struct CategoryResult {
+    ValuePart category;
+    double count_estimate;
+    double std_error;
+  };
+
+  std::vector<CategoryResult> Analyze();
+
+ private:
+  std::unique_ptr<RapporConfigValidator> config_;
+  size_t num_observations_ = 0;
+  size_t observation_errors_ = 0;
+
+  // The raw counts for each category based on the observations added
+  // via AddObservation().
+  std::vector<size_t> category_counts_;
+
+  // The number of bytes used to encode observations. This is a function
+  // of the |config_|.
+  size_t num_encoding_bytes_;
+};
+
+}  // namespace rappor
+}  // namespace cobalt
+
+#endif  // COBALT_ALGORITHMS_RAPPOR_BASIC_RAPPOR_ANALYZER_H_
