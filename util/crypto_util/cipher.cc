@@ -13,11 +13,19 @@
 // limitations under the License.
 
 #include "util/crypto_util/cipher.h"
+#include "util/crypto_util/errors.h"
+#include "util/crypto_util/random.h"
 
+#include <iostream>
 #include <memory>
 #include <vector>
 
 #include "third_party/boringssl/src/include/openssl/aead.h"
+#include "third_party/boringssl/src/include/openssl/bn.h"
+#include "third_party/boringssl/src/include/openssl/digest.h"
+#include "third_party/boringssl/src/include/openssl/ec.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
+#include "third_party/boringssl/src/include/openssl/hkdf.h"
 
 namespace cobalt {
 
@@ -43,6 +51,28 @@ class CipherContext {
 
  private:
   std::unique_ptr<EVP_AEAD_CTX, decltype(&::EVP_AEAD_CTX_cleanup)> impl_;
+};
+
+class PublicCipherContext {
+ public:
+  PublicCipherContext()
+      : impl_(nullptr, ::EVP_PKEY_CTX_free) {}
+
+  EVP_PKEY_CTX* get() {
+    return impl_.get();
+  }
+
+  bool set(EVP_PKEY_CTX *ctx) {
+    impl_.reset(ctx);
+    return (nullptr != ctx);
+  }
+
+  EVP_PKEY* get_pkey() {
+    return EVP_PKEY_CTX_get0_pkey(impl_.get());
+  }
+
+ private:
+  std::unique_ptr<EVP_PKEY_CTX, decltype(&::EVP_PKEY_CTX_free)> impl_;
 };
 
 // SymmetricCipher methods.
@@ -76,6 +106,177 @@ bool SymmetricCipher::decrypt(const byte nonce[NONCE_SIZE], const byte *ctext,
       rtext->size(), nonce, NONCE_SIZE, ctext, ctext_len, NULL, 0);
   rtext->resize(out_len);
   return rc;
+}
+
+// PublicCipher methods.
+
+PublicCipher::PublicCipher() : context_(new PublicCipherContext()),
+                               symm_cipher_(new SymmetricCipher) {}
+
+PublicCipher::~PublicCipher() {}
+
+bool PublicCipher::setPublicKey(const byte public_key[PUBLIC_KEY_SIZE]) {
+
+  EC_KEY *eckey = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);
+  EC_POINT *ecpoint = EC_POINT_new(EC_KEY_get0_group(eckey));
+  EVP_PKEY *pkey = EVP_PKEY_new();
+
+  // Read bytes from public_key into ecpoint
+  if(!EC_POINT_oct2point(EC_KEY_get0_group(eckey), ecpoint,
+                         public_key, PUBLIC_KEY_SIZE, nullptr))
+    return 0;
+
+  // Setup eckey with public key from ecpoint
+  if(!EC_KEY_set_public_key(eckey, ecpoint))
+    return 0;
+
+  // Setup pkey with EC public key eckey
+  if(!EVP_PKEY_set1_EC_KEY(pkey, eckey))
+    return 0;
+
+  return context_->set(EVP_PKEY_CTX_new(pkey, nullptr));
+}
+
+bool PublicCipher::setPrivateKey(const byte private_key[PRIVATE_KEY_SIZE]) {
+  EC_KEY *eckey = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);
+  EVP_PKEY *pkey = EVP_PKEY_new();
+
+  // Read bytes from public_key into BIGNUM object
+  BIGNUM *bn_private_key = BN_bin2bn(private_key, PRIVATE_KEY_SIZE, nullptr);
+
+  if(!EC_KEY_set_private_key(eckey, bn_private_key))
+    return 0;
+
+  // Setup pkey with EC public key eckey
+  if(!EVP_PKEY_set1_EC_KEY(pkey, eckey))
+    return 0;
+
+  return context_->set(EVP_PKEY_CTX_new(pkey, nullptr));
+}
+
+bool PublicCipher::encrypt(const byte *ptext, int ptext_len,
+                           std::vector<byte>* public_key_part,
+                           std::vector<byte>* salt,
+                           std::vector<byte>* nonce,
+                           std::vector<byte>* ctext) {
+
+  Random rand;
+  EC_KEY *eckey = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);
+  byte key[MAX_SYMM_OBJ_LEN];  // To store temp symmetric key derived
+                               // from the two public keys
+  size_t key_len;
+  byte out_key[SYMM_KEY_LEN];  // To store final HKDF-derived key
+
+  // Generate fresh EC key. The public key will be published in
+  // public_key_part and the EC key will be used to generate a symmetric key
+  // that encrypts ptext bytes into ctext
+  if(!EC_KEY_generate_key(eckey))
+    return 0;
+  EC_POINT *ecpoint = EC_POINT_dup(EC_KEY_get0_public_key(eckey),
+                                   EC_KEY_get0_group(eckey));
+
+  // Write EC public key into public_key_part
+  if(EC_POINT_point2oct(EC_KEY_get0_group(eckey), ecpoint,
+                        POINT_CONVERSION_COMPRESSED,
+                        public_key_part->data(),
+                        PUBLIC_KEY_SIZE, nullptr) != PUBLIC_KEY_SIZE)
+    return 0;
+
+  // Generate PKEY object and corresponding PKEY_CTX with EC key
+  EVP_PKEY *pkey2 = EVP_PKEY_new();
+  if(!EVP_PKEY_set1_EC_KEY(pkey2, eckey)) return 0;
+  EVP_PKEY_CTX* pkey2_ctx = EVP_PKEY_CTX_new(pkey2, nullptr);
+
+  // Populate another PKEY object with private key from context_
+  EVP_PKEY *pkey = EVP_PKEY_new();
+  pkey = context_->get_pkey();
+
+  // Use PKEY_CTX object to do key derivation
+  if(!EVP_PKEY_derive_init(pkey2_ctx)) return 0;
+  if(!EVP_PKEY_derive_set_peer(pkey2_ctx, pkey)) return 0;
+  if(!EVP_PKEY_derive(pkey2_ctx, key, &key_len)) return 0;
+  if (MAX_SYMM_OBJ_LEN != key_len) return 0;
+
+  // Fill salt with random bytes
+  rand.RandomBytes(salt->data(), salt->size());
+
+  // Derive out_key by running HKDF with SHA256 and random salt
+  if(!HKDF(out_key, SYMM_KEY_LEN, EVP_sha256(),
+           key, sizeof(key) / sizeof(byte),
+           salt->data(), salt->size(),
+           nullptr, 0))
+    return 0;
+
+  // Choose random nonce for symmetric encryption
+  rand.RandomBytes(nonce->data(), NONCE_LEN);
+
+  // Do symmetric encryption with out_key
+  if(!symm_cipher_->setKey(out_key)) return 0;
+  if(!symm_cipher_->encrypt(nonce->data(), ptext, ptext_len, ctext))
+    return 0;
+
+  EC_POINT_free(ecpoint);
+  EVP_PKEY_free(pkey2);
+  EVP_PKEY_free(pkey);
+
+  // Success
+  return 1;
+}
+
+bool PublicCipher::decrypt(const byte *public_key_part,
+                           int public_key_part_len,
+                           const byte *salt, int salt_len,
+                           const byte nonce[SymmetricCipher::NONCE_SIZE],
+                           const byte *ctext, int ctext_len,
+                           std::vector<byte>* rtext) {
+
+  byte key[MAX_SYMM_OBJ_LEN];  // To store temp symmetric key derived
+                               // from the two public keys
+  size_t key_len;
+  byte out_key[SYMM_KEY_LEN];  // To store final HKDF-derived key
+
+  // Read public_key_part into new EVP_PKEY object
+  EC_KEY *eckey = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);
+  EC_POINT *ecpoint = EC_POINT_new(EC_KEY_get0_group(eckey));
+  EVP_PKEY *pkey_from_public_key_part = EVP_PKEY_new();
+
+  // Read bytes from public_key into ecpoint
+  if(!EC_POINT_oct2point(EC_KEY_get0_group(eckey), ecpoint, public_key_part,
+                         public_key_part_len, nullptr))
+    return 0;
+
+  // Setup eckey with public key from ecpoint
+  if(!EC_KEY_set_public_key(eckey, ecpoint))
+    return 0;
+
+  // Setup pkey_from_public_key_part with EC public key eckey
+  if(!EVP_PKEY_set1_EC_KEY(pkey_from_public_key_part, eckey))
+    return 0;
+
+  // Derive shared key
+  if(!EVP_PKEY_derive_init(context_->get())) return 0;
+  if(!EVP_PKEY_derive_set_peer(context_->get(), pkey_from_public_key_part))
+    return 0;
+
+  // Derive shared key between pkey_from_public_key_part and key in context
+  // returned by impl_->get()
+  if(!EVP_PKEY_derive(context_->get(), key, &key_len)) return 0;
+  if (MAX_SYMM_OBJ_LEN != key_len) return 0;
+
+
+  // Derive out_key by running HKDF with SHA256 and random salt
+  if(!HKDF(out_key, SYMM_KEY_LEN, EVP_sha256(),
+           key, sizeof(key) / sizeof(byte),
+           salt, salt_len,
+           nullptr, 0))
+    return 0;
+
+  // Now decrypt using symm_cipher_ interface
+  if(!symm_cipher_->setKey(out_key)) return 0;
+  if(!symm_cipher_->decrypt(nonce, ctext, ctext_len, rtext)) return 0;
+
+  // Success
+  return 1;
 }
 
 }  // namespace crypto
