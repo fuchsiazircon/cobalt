@@ -25,6 +25,7 @@ namespace cobalt {
 namespace crypto {
 
 class CipherContext;
+class PublicCipherContext;
 
 
 // Provides a C++ interface to an AEAD implementation.
@@ -84,6 +85,32 @@ class SymmetricCipher {
 
  private:
   std::unique_ptr<CipherContext> context_;
+};
+
+class PublicCipher {
+  public:
+   static const size_t PUBLIC_KEY_SIZE = 33;  // One byte extra
+                                              // for X9.62 serialization
+   static const size_t KEY_LEN = 128 / 8;
+
+  PublicCipher();
+  ~PublicCipher();
+
+  bool setPublicKey(const byte public_key_in_bytes[PUBLIC_KEY_SIZE]);
+  bool setPrivateKey(const byte public_key_in_bytes[PUBLIC_KEY_SIZE]);
+  
+  bool encrypt(const byte *ptext, int ptext_len,
+               std::vector<byte>* public_key_part,
+               std::vector<byte>* salt,
+               std::vector<byte>* ctext);
+
+  bool decrypt(const byte *public_key_part, int public_key_part_len,
+               const byte *salt, int salt_len,
+               const byte *ctext, int ctext_len,
+               std::vector<byte>* rtext);
+
+  private:
+  std::unique_ptr<PublicCipherContext> context_;
 };
 
 }  // namespace crypto
