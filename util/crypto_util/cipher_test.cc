@@ -13,6 +13,20 @@
 // limitations under the License.
 
 #include "util/crypto_util/cipher.h"
+#include "util/crypto_util/errors.h"
+
+// Includes for public-key crypto
+#include "third_party/boringssl/src/include/openssl/aead.h"
+#include "third_party/boringssl/src/include/openssl/bio.h"
+#include "third_party/boringssl/src/include/openssl/bn.h"
+#include "third_party/boringssl/src/include/openssl/digest.h"
+#include "third_party/boringssl/src/include/openssl/ec.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
+#include "third_party/boringssl/src/include/openssl/hkdf.h"
+#include "third_party/boringssl/src/include/openssl/rand.h"
+#include "third_party/boringssl/src/include/openssl/rsa.h"
+
+// End of includes for public-key crypto
 
 #include <limits.h>
 #include <string>
@@ -88,6 +102,115 @@ TEST(SymmetricCipherTest, TestManyStrings) {
   }
   doSymmetricCipherTest(&cipher, (const byte*) all_lines.data(),
                            all_lines.size());
+}
+
+TEST(PublicKeyCipherTest, Test) {
+  // Initialize new EC key on curve NIST secp256r1
+  byte key[100];
+  size_t key_len;
+
+  EC_KEY *eckey = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);
+  EC_KEY *eckey2 = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);
+  if(!EC_KEY_generate_key(eckey))
+    std::printf(">>>>>>>>> Error generating fresh key pair.\n");
+
+  EC_POINT *ecpoint = EC_POINT_dup(EC_KEY_get0_public_key(eckey),
+                                   EC_KEY_get0_group(eckey));
+  
+  byte serialized_ec_key[500];
+  size_t len_serialized = EC_POINT_point2oct(EC_KEY_get0_group(eckey),
+                                             ecpoint,
+                                             POINT_CONVERSION_COMPRESSED,
+                                             serialized_ec_key, 100, nullptr);
+  std::printf(">>>>>>>>>> Length: %zd.\n", len_serialized);
+  for (int i = 0; i < len_serialized; i++) {
+    std::printf("%x:", serialized_ec_key[i]);
+  }
+  
+  std::printf("\n");
+
+  if(!EC_KEY_generate_key(eckey2))
+    std::printf(">>>>>>>>> Error generating fresh key pair.\n");
+  
+  // Set EVP public keys with eckey
+  EVP_PKEY *pkey = EVP_PKEY_new();
+  if(!EVP_PKEY_set1_EC_KEY(pkey, eckey)) {
+    std::printf(">>>>>>>>> Error setting EC key into pkey.\n");
+  }
+
+  // Setup public key context with pkey
+  // EVP_PKEY_CTX *ctx = EVP_PKEY_CTX_new_id(EVP_PKEY_EC, nullptr);
+  // EVP_PKEY_CTX_free(ctx);
+  EVP_PKEY_CTX *ctx;
+  ctx = EVP_PKEY_CTX_new(pkey, nullptr);
+
+  EVP_PKEY *pkey2 = EVP_PKEY_new();
+  if(!EVP_PKEY_set1_EC_KEY(pkey2, eckey2))
+    std::printf(">>>>>>>>> Error setting EC key into pkey.\n");
+
+  if(!EVP_PKEY_derive_init(ctx))
+    std::printf(">>>>>>>>> Error initializing key derivation.\n");
+
+  if(!EVP_PKEY_derive_set_peer(ctx, pkey2)) {
+    std::printf(">>>>>>>>> Error setting peer.\n");
+  }
+
+  if(!EVP_PKEY_derive(ctx, key, &key_len))
+    std::printf(">>>>>>>>> Error deriving key.\n");
+
+  std::printf(">>>>>>>>> Key length: %zd\n", key_len);
+  for (int i = 0; i < key_len; i++) {
+    std::printf("%x:", key[i]);
+  }
+  
+  std::printf("\n");
+
+  EVP_PKEY_CTX *ctx2 = EVP_PKEY_CTX_new(pkey2, nullptr);
+
+  if(!EVP_PKEY_derive_init(ctx2))
+    std::printf(">>>>>>>>> Error initializing key derivation.\n");
+
+  if(!EVP_PKEY_derive_set_peer(ctx2, pkey)) {
+    std::printf(">>>>>>>>> Error setting peer.\n");
+    std::cout << GetLastErrorMessage() << std::endl;
+  }
+
+  if(!EVP_PKEY_derive(ctx2, key, &key_len))
+    std::printf(">>>>>>>>> Error deriving key.\n");
+
+  std::printf(">>>>>>>>> Key length: %zd\n", key_len);
+  for (int i = 0; i < key_len; i++) {
+    std::printf("%x:", key[i]);
+  }
+
+  std::printf("\n");
+
+  byte salt[128 / 8];
+  byte out_key[128 / 8];
+  if(!RAND_bytes(salt, sizeof(salt) / sizeof(byte)))
+    std::printf(">>>>>>>> Error generating rand bytes for salt.\n");
+
+  std::string info = "";
+
+  if(!HKDF(out_key, 128 / 8, EVP_sha256(),
+          key, sizeof(key) / sizeof(byte),
+          salt, sizeof(salt) / sizeof(byte),
+          nullptr, 0)) {
+          // reinterpret_cast<const uint8_t*>(info.data()), info.length())) {
+    std::printf(">>>>>>>> Error applying HKDF.\n"); 
+  }
+
+  for (int i = 0; i < 128 / 8; i++) {
+    std::printf("%x:", out_key[i]);
+  }
+
+  std::printf("\n");
+  
+  // Clean up
+  RAND_cleanup();
+  EVP_PKEY_free(pkey);
+  EVP_PKEY_CTX_free(ctx);
+  std::printf(">>>>>>>>> DONE WITH PKEY EXPERIMENTATION >>>>>>>>>>.\n");
 }
 
 }  // namespace crypto
