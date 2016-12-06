@@ -20,10 +20,8 @@ package main
 
 import (
 	"bufio"
-	"cloud.google.com/go/bigtable"
 	"errors"
 	"fmt"
-	"golang.org/x/net/context"
 	"net"
 	"os"
 	"os/exec"
@@ -33,6 +31,9 @@ import (
 	"syscall"
 	"testing"
 	"time"
+
+	"cloud.google.com/go/bigtable"
+	"golang.org/x/net/context"
 )
 
 // This fixture stands up the bigtable emulator.
@@ -171,6 +172,7 @@ func (f *AnalyzerFixture) Close() {
 type ShufflerFixture struct {
 	cmd      *exec.Cmd
 	analyzer *AnalyzerFixture
+	outdir   string
 }
 
 func NewShufflerFixture() (*ShufflerFixture, error) {
@@ -183,10 +185,15 @@ func NewShufflerFixture() (*ShufflerFixture, error) {
 	// Create the Shuffler
 	f := new(ShufflerFixture)
 	f.analyzer = analyzer
+	f.outdir = filepath.Join(filepath.Dir(os.Args[0]), "../../out")
 
 	bin := filepath.Join(f.analyzer.outdir, "shuffler/shuffler")
 
-	f.cmd = exec.Command(bin)
+	shufflerTestConfig := filepath.Join(f.outdir, "config/shuffler_default.conf")
+	f.cmd = exec.Command(bin,
+		"-config_file", shufflerTestConfig,
+		"-batch_size", strconv.Itoa(100),
+		"-logtostderr")
 	f.cmd.Start()
 
 	if !DaemonStarted("127.0.0.1:50051") {
@@ -264,7 +271,7 @@ func TestShufflerProcess(t *testing.T) {
 		return
 	}
 
-	var rows int = 0
+	var rows int
 
 	// The shuffler RPC is async so it could take a while before the data
 	// reaches bigtable.  Try multiple times.
