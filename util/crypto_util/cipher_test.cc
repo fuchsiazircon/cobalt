@@ -12,15 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "util/crypto_util/cipher.h"
-
 #include <limits.h>
 #include <string>
 #include <vector>
 
+#include "third_party/boringssl/src/include/openssl/bn.h"
+#include "third_party/boringssl/src/include/openssl/ec.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
-#include "util/crypto_util/errors.h"
 #include "util/crypto_util/random.h"
+#include "util/crypto_util/cipher.h"
+#include "util/crypto_util/errors.h"
 #include "util/crypto_util/types.h"
 
 namespace cobalt {
@@ -88,6 +90,121 @@ TEST(SymmetricCipherTest, TestManyStrings) {
   }
   doSymmetricCipherTest(&cipher, (const byte*) all_lines.data(),
                            all_lines.size());
+}
+
+// This function is invoked by the HybridCipherTest
+// It encrypts and then decrypts |plain_text| and checks that the
+// recovered text is equal to the plain text.
+void doHybridCipherTest(HybridCipher* hybrid_cipher,
+    const byte *plain_text, int ptext_len,
+    const byte public_key[HybridCipher::PUBLIC_KEY_SIZE],
+    const byte private_key[HybridCipher::PRIVATE_KEY_SIZE]) {
+
+  // Encrypt
+  std::vector<byte> public_key_part(HybridCipher::PUBLIC_KEY_SIZE);
+  std::vector<byte> salt(128 / 8);
+  std::vector<byte> nonce(HybridCipher::NONCE_SIZE);
+  std::vector<byte> cipher_text;
+  EXPECT_TRUE(hybrid_cipher->SetPublicKey(public_key)) << GetLastErrorMessage();
+  EXPECT_TRUE(hybrid_cipher->encrypt(plain_text, ptext_len,
+                                    &public_key_part, &salt, &nonce,
+                                    &cipher_text))
+      << GetLastErrorMessage();
+
+  // Decrypt
+  std::vector<byte> recovered_text;
+  EXPECT_TRUE(hybrid_cipher->SetPrivateKey(private_key))
+      << GetLastErrorMessage();
+  EXPECT_TRUE(hybrid_cipher->decrypt(public_key_part.data(),
+                                    public_key_part.size(),
+                                    salt.data(), salt.size(),
+                                    nonce.data(),
+                                    cipher_text.data(), cipher_text.size(),
+                                    &recovered_text))
+      << GetLastErrorMessage();
+
+  // Compare
+  EXPECT_EQ(std::string((const char*)recovered_text.data(),
+                        recovered_text.size()),
+            std::string((const char*)plain_text));
+
+  // Decrypt with flipped salt
+  salt[0] ^= 0x1;  // flip a bit in the salt
+  EXPECT_FALSE(hybrid_cipher->decrypt(public_key_part.data(),
+                                      public_key_part.size(),
+                                      salt.data(), salt.size(),
+                                      nonce.data(),
+                                      cipher_text.data(), cipher_text.size(),
+                                      &recovered_text))
+      << GetLastErrorMessage();
+
+  // Decrypt with modified public_key_part
+  salt[0] ^= 0x1;  // flip salt bit back
+  public_key_part[2] ^= 0x1;  // flip any bit except in first byte (due to
+                              // X9.62 serialization)
+  EXPECT_FALSE(hybrid_cipher->decrypt(public_key_part.data(),
+                                      public_key_part.size(),
+                                      salt.data(), salt.size(),
+                                      nonce.data(),
+                                      cipher_text.data(), cipher_text.size(),
+                                      &recovered_text))
+      << GetLastErrorMessage();
+}
+
+TEST(HybridCipherTest, Test) {
+  HybridCipher hybrid_cipher;
+  byte kPublicKey[HybridCipher::PUBLIC_KEY_SIZE];
+  byte kPrivateKey[HybridCipher::PRIVATE_KEY_SIZE];
+
+  EC_KEY *eckey = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);
+
+  // Test with five different key pairs
+  // TODO(pseudorandom): Test is flaky. Succeeds with 500 key pairs, fails
+  // with 5000. Investigate.
+  for (int times = 0; times < 5; ++times) {
+    EXPECT_TRUE(EC_KEY_generate_key(eckey)) << GetLastErrorMessage();
+
+    // Set kPublicKey
+    EC_POINT *ecpoint = EC_POINT_dup(EC_KEY_get0_public_key(eckey),
+                                     EC_KEY_get0_group(eckey));
+    EXPECT_TRUE(EC_POINT_point2oct(EC_KEY_get0_group(eckey),
+                                   ecpoint,
+                                   POINT_CONVERSION_COMPRESSED,
+                                   kPublicKey,
+                                   HybridCipher::PUBLIC_KEY_SIZE,
+                                   nullptr)) << GetLastErrorMessage();
+
+    // Set kPrivateKey
+    BIGNUM *bn_private_key = BN_dup(EC_KEY_get0_private_key(eckey));
+    const size_t PKEY_SIZE = HybridCipher::PRIVATE_KEY_SIZE;
+    EXPECT_TRUE(BN_bn2bin(bn_private_key, kPrivateKey) <= PKEY_SIZE);
+
+    // Test once with each line separately.
+    for (int i = 0; i < kNumLines; i++) {
+      doHybridCipherTest(&hybrid_cipher, (const byte*) kLines[i],
+                         strlen(kLines[i]), kPublicKey, kPrivateKey);
+    }
+
+    // Test once with all lines together.
+    std::string all_lines;
+    for (int i = 0; i < kNumLines; i++) {
+      all_lines += kLines[i];
+    }
+    doHybridCipherTest(&hybrid_cipher, (const byte*) all_lines.data(),
+                       all_lines.size(), kPublicKey, kPrivateKey);
+
+    // Test once with a longer string: Repeat string 32 times.
+    for (int i = 0; i < 5; i++) {
+      all_lines += all_lines;
+    }
+    doHybridCipherTest(&hybrid_cipher, (const byte*) all_lines.data(),
+                       all_lines.size(), kPublicKey, kPrivateKey);
+
+    // Free
+    BN_free(bn_private_key);
+    EC_POINT_free(ecpoint);
+  }
+  EC_KEY_free(eckey);
 }
 
 }  // namespace crypto
