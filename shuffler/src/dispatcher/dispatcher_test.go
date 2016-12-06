@@ -15,56 +15,63 @@
 package dispatcher
 
 import (
+	"fmt"
 	"math/rand"
 	"reflect"
+	"strconv"
+	"strings"
 	"testing"
+	"time"
+
+	shufflerpb "cobalt"
+	"storage"
 )
 
-// This is a fake Analyzer object that just caches ciphertexts in the order in
-// which they are received.  This lets us verify the output of a shuffler.
-type MockAnalyzer struct {
-	ciphertexts [][]byte
-}
-
-func (a *MockAnalyzer) send(ciphertexts [][]byte) {
-	a.ciphertexts = append(a.ciphertexts, ciphertexts...)
+// createRandomObservationInfo constructs fake |ObservationInfo| for testing.
+func createRandomObservationInfo(pubKey string) *storage.ObservationInfo {
+	var bytes = make([]byte, 20)
+	rand.Read(bytes)
+	return &storage.ObservationInfo{
+		CreationTimestamp: time.Now(),
+		EncryptedMessage: &shufflerpb.EncryptedMessage{
+			Scheme:     shufflerpb.EncryptedMessage_PK_SCHEME_1,
+			PubKey:     pubKey,
+			Ciphertext: bytes},
+	}
 }
 
 // Create 10 ciphertexts (messages).
-// Add them to the shuffler.
-// Expect that the analyzer receives 10 messages.
 // Expect them to arrive at a different order from how they were inserted into
 // the shuffler.
-func TestBasicShuffler(t *testing.T) {
-	var msgs [][]byte
-	num := 10
-	anal := MockAnalyzer{}
-	shuff := BasicShuffler{analyzer: &anal, batchsize: num}
-
+func TestShuffle(t *testing.T) {
 	// Make test deterministic
 	rand.Seed(1)
 
-	// Create the input messages.
+	num := 10
+
+	// Create the input test ObservationInfos.
+	testObInfos := make([][]*storage.ObservationInfo, 2)
+	// empty list
+	testObInfos[0] = make([]*storage.ObservationInfo, 0)
+	testObInfos[0] = append(testObInfos[0], &storage.ObservationInfo{})
+	// list with 10 items
+	testObInfos[1] = make([]*storage.ObservationInfo, num)
 	for i := 0; i < num; i++ {
-		msgs = append(msgs, []byte{byte(i)})
+		testObInfos[1] = append(testObInfos[1], createRandomObservationInfo(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "-")))
 	}
 
-	// Send them to the shuffler
-	for _, v := range msgs {
-		shuff.add(Policy{}, v)
-	}
+	fmt.Printf("Testing %v:", testObInfos[1][0])
+	for _, testObInfo := range testObInfos {
+		got := shuffle(testObInfo)
 
-	// Check that all messages were sent
-	if len(anal.ciphertexts) != num {
-		t.Error("Some messages didn't get sent")
-		return
-	}
-
-	// Check that basic shuffling occurred
-	// TODO(bittau) define the acceptance criteria for how good a shuffle is
-	// and assert them.
-	if reflect.DeepEqual(anal.ciphertexts, msgs) {
-		t.Error("No shuffling happened")
-		return
+		// Check that basic shuffling occurred
+		// TODO(bittau) define the acceptance criteria for how good a shuffle is
+		// and assert them.
+		fmt.Printf("Testing %v:", testObInfo)
+		if reflect.DeepEqual(got, testObInfo) {
+			if len(testObInfo) != 0 {
+				t.Error("Error in shuffling Observations")
+			}
+		}
 	}
 }

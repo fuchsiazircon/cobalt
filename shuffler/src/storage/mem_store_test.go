@@ -27,8 +27,8 @@ func createRandomObservationInfo(pubKey string) *ObservationInfo {
 	var bytes = make([]byte, 20)
 	rand.Read(bytes)
 	return &ObservationInfo{
-		creationTimestamp: uint32(time.Now().UnixNano()),
-		encryptedMessage: &shufflerpb.EncryptedMessage{
+		CreationTimestamp: time.Now(),
+		EncryptedMessage: &shufflerpb.EncryptedMessage{
 			Scheme:     shufflerpb.EncryptedMessage_PK_SCHEME_1,
 			PubKey:     pubKey,
 			Ciphertext: bytes},

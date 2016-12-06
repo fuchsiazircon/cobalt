@@ -14,14 +14,28 @@
 
 package storage
 
-import shufflerpb "cobalt"
+import (
+	shufflerpb "cobalt"
+	"crypto/rand"
+	"time"
+)
 
 // ObservationInfo is the value stored in the Shuffler data store. It contains
 // the sealed encrypted message blob and the timestamp when it was added to the
 // store.
 type ObservationInfo struct {
-	creationTimestamp uint32
-	encryptedMessage  *shufflerpb.EncryptedMessage
+	CreationTimestamp time.Time
+	EncryptedMessage  *shufflerpb.EncryptedMessage
+}
+
+// MakeObservationInfo constructs ObservationInfo from the |encryptedMessage|.
+func MakeObservationInfo(encryptedMessage *shufflerpb.EncryptedMessage) *ObservationInfo {
+	var bytes = make([]byte, 20)
+	rand.Read(bytes)
+	return &ObservationInfo{
+		CreationTimestamp: time.Now(),
+		EncryptedMessage:  encryptedMessage,
+	}
 }
 
 // Store is a generic Shuffler data store interface to store and retrieve data
