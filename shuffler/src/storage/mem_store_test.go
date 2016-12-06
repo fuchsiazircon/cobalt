@@ -27,8 +27,8 @@ func createRandomObservationInfo(pubKey string) *ObservationInfo {
 	var bytes = make([]byte, 20)
 	rand.Read(bytes)
 	return &ObservationInfo{
-		creationTimestamp: uint32(time.Now().UnixNano()),
-		encryptedMessage: &shufflerpb.EncryptedMessage{
+		CreationTimestamp: time.Now(),
+		EncryptedMessage: &shufflerpb.EncryptedMessage{
 			Scheme:     shufflerpb.EncryptedMessage_PK_SCHEME_1,
 			PubKey:     pubKey,
 			Ciphertext: bytes},
@@ -234,5 +234,35 @@ func TestMemStoreConcurrency(t *testing.T) {
 	// Verify count of saved metrics after concurrent deletion
 	if metrics := store.GetKeys(); len(metrics) != 95 {
 		t.Errorf("got [%d] metrics, expected [95]", len(metrics))
+	}
+}
+
+// TestShuffle validates the shuffling functionality.
+func TestShuffle(t *testing.T) {
+	// Make test deterministic
+	rand.Seed(1)
+
+	num := 10
+	// Create the input test ObservationInfos.
+	testObInfos := make([][]*ObservationInfo, 2)
+	// empty list
+	testObInfos[0] = append(testObInfos[0], &ObservationInfo{})
+	// list with 10 items
+	for i := 0; i < num; i++ {
+		testObInfos[1] = append(testObInfos[1], createRandomObservationInfo(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "-")))
+	}
+
+	for _, testObInfo := range testObInfos {
+		shuffledObInfo := shuffle(testObInfo)
+
+		// Check that basic shuffling occurred
+		// TODO(bittau) define the acceptance criteria for how good a shuffle is
+		// and assert them.
+		if reflect.DeepEqual(shuffledObInfo, testObInfo) {
+			// Skip empty lists
+			if len(testObInfo) >= 1 && testObInfo[0].EncryptedMessage != nil {
+				t.Error("Error in shuffling Observations")
+			}
+		}
 	}
 }
