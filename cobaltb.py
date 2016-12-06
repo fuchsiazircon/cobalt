@@ -208,6 +208,17 @@ def _gce_stop(args):
 
     subprocess.check_call(["kubectl", "delete", "service,deployment", i,])
 
+def setup_env():
+  os.environ["PATH"] = \
+      "%s/bin" % SYSROOT_DIR \
+      + os.pathsep + "%s/gcloud/google-cloud-sdk/bin" % SYSROOT_DIR \
+      + os.pathsep + os.environ["PATH"]
+
+  os.environ["LD_LIBRARY_PATH"] = "%s/lib" % SYSROOT_DIR
+
+  os.environ["GOROOT"] = "%s/golang" % SYSROOT_DIR
+  os.environ["GOPATH"] = "%s/go" % SYSROOT_DIR
+
 def main():
   parser = argparse.ArgumentParser(description='The Cobalt command-line '
       'interface.')
@@ -310,12 +321,7 @@ def main():
   _initLogging(_verbose_count)
 
   # Extend paths to include third-party dependencies
-  os.environ["PATH"] = \
-      "%s/bin" % SYSROOT_DIR \
-      + os.pathsep + "%s/gcloud/google-cloud-sdk/bin" % SYSROOT_DIR \
-      + os.pathsep + os.environ["PATH"]
-
-  os.environ["LD_LIBRARY_PATH"] = "%s/lib" % SYSROOT_DIR
+  setup_env()
 
   return args.func(args)
 
