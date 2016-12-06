@@ -18,6 +18,11 @@
 #include <vector>
 
 #include "third_party/boringssl/src/include/openssl/aead.h"
+#include "third_party/boringssl/src/include/openssl/digest.h"
+#include "third_party/boringssl/src/include/openssl/ec.h"
+#include "third_party/boringssl/src/include/openssl/evp.h"
+#include "third_party/boringssl/src/include/openssl/hkdf.h"
+#include "third_party/boringssl/src/include/openssl/rand.h"
 
 namespace cobalt {
 
@@ -43,6 +48,24 @@ class CipherContext {
 
  private:
   std::unique_ptr<EVP_AEAD_CTX, decltype(&::EVP_AEAD_CTX_cleanup)> impl_;
+};
+
+class PublicCipherContext {
+ public:
+  PublicCipherContext()
+      : impl_(EVP_PKEY_CTX_new_id(EVP_PKEY_EC, nullptr),
+              ::EVP_PKEY_CTX_free) {}
+
+  EVP_PKEY_CTX* get() {
+    return impl_.get();
+  }
+
+  void set(EVP_PKEY_CTX *ctx) {
+    impl_ = std::make_unique<EVP_PKEY_CTX>(ctx);
+  }
+
+ private:
+  std::unique_ptr<EVP_PKEY_CTX, decltype(&::EVP_PKEY_CTX_free)> impl_;
 };
 
 // SymmetricCipher methods.
@@ -76,6 +99,33 @@ bool SymmetricCipher::decrypt(const byte nonce[NONCE_SIZE], const byte *ctext,
       rtext->size(), nonce, NONCE_SIZE, ctext, ctext_len, NULL, 0);
   rtext->resize(out_len);
   return rc;
+}
+
+// PublicCipher methods.
+
+PublicCipher::PublicCipher() : context_(new PublicCipherContext())  {}
+
+PublicCipher::~PublicCipher() {}
+
+bool PublicCipher::setPublicKey(const byte public_key[PUBLIC_KEY_SIZE]) {
+  EC_KEY *eckey = EC_KEY_new_by_curve_name(NID_X9_62_prime256v1);
+  EC_POINT *ecpoint = EC_POINT_new(EC_KEY_get0_group(eckey));
+  EVP_PKEY *pkey = EVP_PKEY_new();
+
+  // Read bytes from public_key into ecpoint
+  if(!EC_POINT_oct2point(EC_KEY_get0_group(eckey), ecpoint,
+                         public_key, PUBLIC_KEY_SIZE, nullptr))
+    return 0;
+
+  // Setup eckey with public key from ecpoint
+  if(!EC_KEY_set_public_key(eckey, ecpoint))
+    return 0;
+
+  // Setup pkey with EC public key eckey
+  if(!EVP_PKEY_set1_EC_KEY(pkey, eckey))
+    return 0;
+
+  context_->set(EVP_PKEY_CTX_new(pkey, nullptr));
 }
 
 }  // namespace crypto
