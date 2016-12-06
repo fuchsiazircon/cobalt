@@ -15,56 +15,91 @@
 package dispatcher
 
 import (
-	"math/rand"
+	"crypto/rand"
 	"reflect"
+	"strconv"
+	"strings"
 	"testing"
+	"time"
+
+	shufflerpb "cobalt"
+	"storage"
 )
 
-// This is a fake Analyzer object that just caches ciphertexts in the order in
-// which they are received.  This lets us verify the output of a shuffler.
-type MockAnalyzer struct {
-	ciphertexts [][]byte
+func TestReadyToDispatch(t *testing.T) {
+	now := time.Now()
+
+	// Dispatch frequency set to 0, always dispatch!
+	if !readyToDispatch(0, &now) {
+		t.Errorf("No interval specified, dispatch should always happen!")
+	}
+
+	// Dispatch frequency set to 1 hour, dispatch attempt should fail and last
+	// timestamp must not be updated.
+	if readyToDispatch(1, &now) {
+		t.Errorf("Dispatch attempt must fail, as there is one dispatch attempt in the last 1 hour.")
+	}
+
+	// Set the dispatch frequency to 1 hour, and validate that readyToDispatch
+	// returns true as the elapsed time is greater than 1 hour.
+	oneDayAgo := time.Unix(now.Unix()-(60*60*24*1), 0)
+	if !readyToDispatch(1, &oneDayAgo) {
+		t.Errorf("Dispatch attempt must succeed, as the last dispatch attempt happened more than an hour ago.")
+	}
+
+	// Assert that last timestamp has been modified to the current time.
+	if uint32(now.Sub(oneDayAgo).Hours()) != 0 {
+		t.Errorf("Last dispatch timestamp must be updated to current time.")
+	}
+
+	// Dispatch frequency set to 0, always dispatch!
+	if !readyToDispatch(0, &now) {
+		t.Errorf("No interval specified, multiple dispatch events can happen within the same hour!")
+	}
 }
 
-func (a *MockAnalyzer) send(ciphertexts [][]byte) {
-	a.ciphertexts = append(a.ciphertexts, ciphertexts...)
+// createRandomObservationInfo constructs fake |ObservationInfo| for testing.
+func createRandomObservationInfo(pubKey string) *storage.ObservationInfo {
+	var bytes = make([]byte, 20)
+	rand.Read(bytes)
+	return &storage.ObservationInfo{
+		CreationTimestamp: time.Now(),
+		EncryptedMessage: &shufflerpb.EncryptedMessage{
+			Scheme:     shufflerpb.EncryptedMessage_PK_SCHEME_1,
+			PubKey:     pubKey,
+			Ciphertext: bytes},
+	}
 }
 
-// Create 10 ciphertexts (messages).
-// Add them to the shuffler.
-// Expect that the analyzer receives 10 messages.
-// Expect them to arrive at a different order from how they were inserted into
-// the shuffler.
-func TestBasicShuffler(t *testing.T) {
-	var msgs [][]byte
-	num := 10
-	anal := MockAnalyzer{}
-	shuff := BasicShuffler{analyzer: &anal, batchsize: num}
-
-	// Make test deterministic
-	rand.Seed(1)
-
-	// Create the input messages.
-	for i := 0; i < num; i++ {
-		msgs = append(msgs, []byte{byte(i)})
+func TestGetObservationBatchChunk(t *testing.T) {
+	key := &shufflerpb.ObservationMetadata{
+		CustomerId: uint32(1),
+		ProjectId:  uint32(11),
+		MetricId:   uint32(111),
+		DayIndex:   uint32(2),
 	}
 
-	// Send them to the shuffler
-	for _, v := range msgs {
-		shuff.add(Policy{}, v)
+	var obInfos []*storage.ObservationInfo
+	for i := 0; i < 10; i++ {
+		obInfos = append(obInfos, createRandomObservationInfo(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "_")))
 	}
 
-	// Check that all messages were sent
-	if len(anal.ciphertexts) != num {
-		t.Error("Some messages didn't get sent")
-		return
+	// Retrieve a chunk of size 5 and assert the starting msg and the size of the
+	// batch returned.
+	chunkSize := 5
+	obBatch := getObservationBatchChunk(key, obInfos, 5, 10)
+	encMsgList := obBatch.EncryptedObservation
+	if len(encMsgList) != chunkSize {
+		t.Errorf("Got chunk of size [%v], expected [%d]", len(encMsgList), chunkSize)
 	}
 
-	// Check that basic shuffling occurred
-	// TODO(bittau) define the acceptance criteria for how good a shuffle is
-	// and assert them.
-	if reflect.DeepEqual(anal.ciphertexts, msgs) {
-		t.Error("No shuffling happened")
-		return
+	if !reflect.DeepEqual(encMsgList[0], obInfos[5].EncryptedMessage) {
+		t.Errorf("Got [%v], expected [%v]", encMsgList[0], obInfos[5].EncryptedMessage)
 	}
+}
+
+func TestUpdateObservations(t *testing.T) {
+	/*
+		err := updateObservations(store storage.Store, key shufflerpb.ObservationMetadata, obInfos []*storage.ObservationInfo, disposalAgeInDays uint32)
+	*/
 }
