@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_00d3c41b",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-07T20:26:36Z",
+      "side": 1,
+      "message": "What was the error you were seeing? Let\u0027s discuss in person.",
+      "parentUuid": "ad833f54_c0593c48",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "8fb4f629587fa2f3a2323a70928a2d6260636e4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_2fb6febb",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 2
