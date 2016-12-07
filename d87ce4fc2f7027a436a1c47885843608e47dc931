@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad833f54_006184bb",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-07T20:26:36Z",
+      "side": 1,
+      "message": "This should probably be fatal, no? You want to exit in this case I would think.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "d87ce4fc2f7027a436a1c47885843608e47dc931",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_801b3435",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-07T20:26:36Z",
+      "side": 1,
+      "message": "This is a bit weird. This is code that is supposed to run on a production server so including a source path is odd. I know you are doing this for convenience for your tests but you should probably think about this instead as what will the layout of the deployment directory look like.",
+      "range": {
+        "startLine": 49,
+        "startChar": 40,
+        "endLine": 49,
+        "endChar": 59
+      },
+      "revId": "d87ce4fc2f7027a436a1c47885843608e47dc931",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_404eac3a",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-07T20:26:36Z",
+      "side": 1,
+      "message": "Fatal?",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 12
+      },
+      "revId": "d87ce4fc2f7027a436a1c47885843608e47dc931",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
