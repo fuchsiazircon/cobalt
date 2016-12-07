@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_0090a49c",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-07T18:18:55Z",
+      "side": 1,
+      "message": "Yep, you are right. I was testing my logic initially for one single envelope.",
+      "parentUuid": "ad833f54_4f4ee284",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 41
+      },
+      "revId": "8fb4f629587fa2f3a2323a70928a2d6260636e4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_af4f4eab",
         "filename": "shuffler/src/shuffler_main.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-07T00:52:23Z",
       "side": 1,
       "message": "can\u0027t you write \"store :\u003d storage.newMemStore()\"?",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "8fb4f629587fa2f3a2323a70928a2d6260636e4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_c0593c48",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-07T18:18:55Z",
+      "side": 1,
+      "message": "No, type conversion between pointer to an interface and the method argument was causing compile time errors.",
+      "parentUuid": "ad833f54_af4f4eab",
       "range": {
         "startLine": 59,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_806334f0",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-07T18:18:55Z",
+      "side": 1,
+      "message": "This is updated in my latest patch.",
+      "parentUuid": "ad833f54_2fb6febb",
+      "range": {
+        "startLine": 27,
+        "startChar": 19,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "8fb4f629587fa2f3a2323a70928a2d6260636e4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_4f026272",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2016-12-07T00:52:23Z",
       "side": 1,
       "message": "huh?",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "8fb4f629587fa2f3a2323a70928a2d6260636e4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_60665003",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-07T18:18:55Z",
+      "side": 1,
+      "message": "typo.. removed it.",
+      "parentUuid": "ad833f54_4f026272",
       "range": {
         "startLine": 33,
         "startChar": 1,
