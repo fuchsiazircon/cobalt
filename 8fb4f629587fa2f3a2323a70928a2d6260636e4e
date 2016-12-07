@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad833f54_4f4ee284",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-07T00:52:23Z",
+      "side": 1,
+      "message": "I expected this to be in a while loop. Currently your dispatcher will persist exactly one envelope and then exit.",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 41
+      },
+      "revId": "8fb4f629587fa2f3a2323a70928a2d6260636e4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_af4f4eab",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-07T00:52:23Z",
+      "side": 1,
+      "message": "can\u0027t you write \"store :\u003d storage.newMemStore()\"?",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "8fb4f629587fa2f3a2323a70928a2d6260636e4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_2fb6febb",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-07T00:52:23Z",
+      "side": 1,
+      "message": "This should probably be of type |Time|",
+      "range": {
+        "startLine": 27,
+        "startChar": 19,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "8fb4f629587fa2f3a2323a70928a2d6260636e4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_4f026272",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-07T00:52:23Z",
+      "side": 1,
+      "message": "huh?",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "8fb4f629587fa2f3a2323a70928a2d6260636e4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
