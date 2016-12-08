@@ -341,6 +341,23 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_dbfda6bf",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-08T18:22:10Z",
+      "side": 1,
+      "message": "Style: typically you don\u0027t specify the \"array size\" in an argument list.  What is really passed is a pointer (const byte* key).  The compiler won\u0027t do any bounds checking whatsoever.  So maybe it\u0027s best to be explicit and mark it as a pointer to avoid any false sense of security.",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_ca6632d3",
         "filename": "util/crypto_util/cipher.h",
         "patchSetId": 9
@@ -352,6 +369,74 @@
       "writtenOn": "2016-12-08T17:23:02Z",
       "side": 1,
       "message": "Who allocates the return vector? Should it be of type unique_ptr?",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_fbee6a03",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-08T18:22:10Z",
+      "side": 1,
+      "message": "You\u0027re mixing how bytes are represented.  In one case they\u0027re a pointer and length pair.  In the other case they\u0027re a vector of bytes.  Pick one.\n\nFor example one can\u0027t even do an \"identity\" operation (encrypt / decrypt) without having to convert between types",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_9b6ddeac",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-08T18:22:10Z",
+      "side": 1,
+      "message": "Use consistent variables names.  Previously ptext and ctext was used.  Now it\u0027s ctext and rtext.",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_fbff4a88",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-08T18:22:10Z",
+      "side": 1,
+      "message": "I\u0027d call it something else because it\u0027s not really a publiccipher.  If it did only ECHDE then, yes.  (In fact that can be factored out if needed.)\n\nMaybe call it CobaltEncryption or something?  The point is that it\u0027s neither symmetric nor public but both, in a custom way.  If there\u0027s a term in the literature (like hybrid encryptino) then just use that.",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_fb42ea0c",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2016-12-08T18:22:10Z",
+      "side": 1,
+      "message": "It\u0027s  little unclear from the types and names what\u0027s an input and output parameter.\n\nFurther, can this be simplified so there\u0027s one input blob and one output blob without the bits and pieces?  I.e., you can format it internally if needed.\n\nAgain there\u0027s mixing of types and it\u0027s unclear why.",
       "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
