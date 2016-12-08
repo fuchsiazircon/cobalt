@@ -1,0 +1,360 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad833f54_6a80661e",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "Change the return type to int? Otherwise, casting must be done explicitly, as per the C++ Style Guide.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 12
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_0a751a72",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 12
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_aa864e32",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "false?",
+      "range": {
+        "startLine": 127,
+        "startChar": 11,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_4a200263",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 131,
+        "startChar": 11,
+        "endLine": 131,
+        "endChar": 12
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_6a25c670",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 135,
+        "startChar": 11,
+        "endLine": 135,
+        "endChar": 12
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_0a2afa40",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 148,
+        "startChar": 11,
+        "endLine": 148,
+        "endChar": 12
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_2a2fbe50",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 152,
+        "endChar": 12
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_0ad99a41",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "Is this cryptographic randomness?",
+      "range": {
+        "startLine": 163,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 14
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_aa116e07",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "check for the NULL return value?",
+      "range": {
+        "startLine": 188,
+        "startChar": 28,
+        "endLine": 188,
+        "endChar": 44
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_4adfa228",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 191,
+        "startChar": 19,
+        "endLine": 191,
+        "endChar": 31
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_7db6f2bc",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "at least one of these keys is going to be private, right?",
+      "range": {
+        "startLine": 234,
+        "startChar": 39,
+        "endLine": 234,
+        "endChar": 58
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_3de14ab7",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "extra line break",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_fddae205",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "given salt",
+      "range": {
+        "startLine": 267,
+        "startChar": 52,
+        "endLine": 267,
+        "endChar": 58
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_1de006af",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "not needed, right?",
+      "range": {
+        "startLine": 269,
+        "startChar": 28,
+        "endLine": 269,
+        "endChar": 42
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_0a5c3a08",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "Are we indeed using AES-256? (Not AES-128)?",
+      "range": {
+        "startLine": 38,
+        "startChar": 33,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_ca6632d3",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-08T17:23:02Z",
+      "side": 1,
+      "message": "Who allocates the return vector? Should it be of type unique_ptr?",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
