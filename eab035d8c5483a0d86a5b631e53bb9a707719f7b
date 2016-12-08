@@ -509,6 +509,30 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_cc7baa2a",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-08T20:36:47Z",
+      "side": 1,
+      "message": "Yes this is just something that came up in a code review with Aaron Green. I wanted me to use AES-256. It\u0027s not something I care about. We can change to AES-128 if you feel strongly about it.",
+      "parentUuid": "ad833f54_b6a7978e",
+      "range": {
+        "startLine": 38,
+        "startChar": 33,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_dbfda6bf",
         "filename": "util/crypto_util/cipher.h",
         "patchSetId": 9
@@ -537,6 +561,24 @@
       "writtenOn": "2016-12-08T18:47:22Z",
       "side": 1,
       "message": "This applies to my code as well, but I was largely following Mitch\u0027s style.",
+      "parentUuid": "ad833f54_dbfda6bf",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_2ce116b7",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-08T20:36:47Z",
+      "side": 1,
+      "message": "Yeah I am aware of the fact that the compiler doesn\u0027t check this and I am also aware of the fact that this style is perhaps a bit unorthodox. I chose to do it because even though it is unorthodox I thought it was suggestive. I added the comment saying that the |key| must have length |KEY_SIZE| specifically because I knew the compiler didn\u0027t check it.\n\nLet\u0027s not change it in this CL and let\u0027s have Ananth follow the same style. We can change it in a clean-up CL if it bothers you.",
       "parentUuid": "ad833f54_dbfda6bf",
       "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
@@ -614,6 +656,24 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_ac398635",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-08T20:36:47Z",
+      "side": 1,
+      "message": "This is existing code that has already been reviewed. Let\u0027s stick with this same interface in this file.\n\nThere is a reason for mixing the styles--it is a flexible and useful combination. The caller already knows the length of the plaintext and the caller can encrypt bytes wherever they live. That\u0027s why the input is a pointer and a length. But the caller does not know the length of the output that\u0027s why he provides a vector that can be resized.",
+      "parentUuid": "ad833f54_fbee6a03",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_9b6ddeac",
         "filename": "util/crypto_util/cipher.h",
         "patchSetId": 9
@@ -643,6 +703,24 @@
       "side": 1,
       "message": "Deferring to Mitch.",
       "parentUuid": "ad833f54_9b6ddeac",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_4cd01ab8",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-08T20:36:47Z",
+      "side": 1,
+      "message": "\"rtext\" means recovered text. It\u0027s fine with me if you want to change the name of \"rtext\" to \"ptext\". If you do, change it everywhere please.",
+      "parentUuid": "ad833f54_5613cbd4",
       "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -684,6 +762,93 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_acdf46c3",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-08T20:36:47Z",
+      "side": 1,
+      "message": "Sure HybridCipher is fine with me.",
+      "parentUuid": "ad833f54_360e47ab",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_8ce84234",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-08T20:36:47Z",
+      "side": 1,
+      "message": "You shouldn\u0027t demand that the vector start off with any particular size because you will resize the vector. If there is some output whose size is know at call time then rather than returning it by pointer to vector it would be better to return it by having the caller give you a pointer to the byte array where the output should be written. See for example the function HMAC in mach.h",
+      "range": {
+        "startLine": 162,
+        "startChar": 48,
+        "endLine": 163,
+        "endChar": 22
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_8c35a2ef",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-08T20:36:47Z",
+      "side": 1,
+      "message": "This comment is confusing since salt is an output. What is the purpose of the phrase \"but between 4 and 32 bytes is adequate for security\"? Is that instructions to the caller or are you telling the caller that you will give him between 4 and 32 bytes or what?",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 168,
+        "endChar": 26
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_ac57461c",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-08T20:36:47Z",
+      "side": 1,
+      "message": "In this case the exact size of the output is known so there is no reason to return it as a pointer to a vector. Return it as a pointer (or express that as an array as in the tag parameter in the HMAC function in mac.h)",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 173,
+        "endChar": 20
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_fb42ea0c",
         "filename": "util/crypto_util/cipher.h",
         "patchSetId": 9
@@ -713,6 +878,24 @@
       "side": 1,
       "message": "Largely trying to keep types aligned with what Mitch did. I can write comments to further flesh out what\u0027s input and output. I was planning to write another CL to serialize inputs and outputs but I am open to doing it in this CL. I think that might involve deciding whether to go with protos or just bytes but I feel that that should be done at a layer above crypto_util/cipher.",
       "parentUuid": "ad833f54_fb42ea0c",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_0cf452d4",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-08T20:36:47Z",
+      "side": 1,
+      "message": "Yeah there is a tension here between trying to be consistent with the rest of this file and the fact that this API is a bit complicated and harder to use than the simple symmetric encrypt() decrypt(). Having a 4-part return value does make it hard to use.\n\nLet\u0027s think of it this way: Will the caller of this function ever do anything with the four return values other than keep them together and send them somewhere together and eventually pass all four of them to the decrypt() function? Will the caller ever need to know any of the individual parts? If the answer is know then I think you don\u0027t need to expose this layer at all.\n\nHow about if this function returns a single byte vector called, for example \"token\". (Just made up that name on the spot)\n\nbool encrypt(const byte *ptext, int ptext_len, std::vector\u003cbyte\u003e* token).\n\nThen decrypt would look like\n\nbool decrypt(const byte *token, int token_len, std::vector\u003cbyte\u003e* rtext)",
+      "parentUuid": "ad833f54_56618b4c",
       "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
