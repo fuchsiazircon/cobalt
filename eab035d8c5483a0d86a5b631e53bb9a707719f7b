@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_db3a8687",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T18:47:22Z",
+      "side": 1,
+      "message": "This is Mitch\u0027s code.",
+      "parentUuid": "ad833f54_6a80661e",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 12
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_0a751a72",
         "filename": "util/crypto_util/cipher.cc",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-08T17:23:02Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 12
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_7b37da9f",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T18:47:22Z",
+      "side": 1,
+      "message": "Likewise.",
+      "parentUuid": "ad833f54_0a751a72",
       "range": {
         "startLine": 108,
         "startChar": 2,
@@ -186,6 +234,30 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_db07e6c8",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T18:47:22Z",
+      "side": 1,
+      "message": "This is a wrapper around Rand_bytes in boringssl (https://commondatastorage.googleapis.com/chromium-boringssl-docs/rand.h.html#RAND_bytes). It should be cryptographically secure. I skimmed the code and it uses OS randomness through ChaCha20 PRG to stretch it.",
+      "parentUuid": "ad833f54_0ad99a41",
+      "range": {
+        "startLine": 163,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 14
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_aa116e07",
         "filename": "util/crypto_util/cipher.cc",
         "patchSetId": 9
@@ -197,6 +269,30 @@
       "writtenOn": "2016-12-08T17:23:02Z",
       "side": 1,
       "message": "check for the NULL return value?",
+      "range": {
+        "startLine": 188,
+        "startChar": 28,
+        "endLine": 188,
+        "endChar": 44
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_bbf302bd",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T18:47:22Z",
+      "side": 1,
+      "message": "They are implicitly checked whenever pkey2_ctx is used subsequently. I could do an explicit check here too if required.",
+      "parentUuid": "ad833f54_aa116e07",
       "range": {
         "startLine": 188,
         "startChar": 28,
@@ -243,6 +339,30 @@
       "writtenOn": "2016-12-08T17:23:02Z",
       "side": 1,
       "message": "at least one of these keys is going to be private, right?",
+      "range": {
+        "startLine": 234,
+        "startChar": 39,
+        "endLine": 234,
+        "endChar": 58
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_dbf046b2",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T18:47:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad833f54_7db6f2bc",
       "range": {
         "startLine": 234,
         "startChar": 39,
@@ -318,6 +438,30 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_d67b3b2a",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T18:47:22Z",
+      "side": 1,
+      "message": "Actually should be key_len returned by EVP_PKEY_derive. Fixed.",
+      "parentUuid": "ad833f54_1de006af",
+      "range": {
+        "startLine": 269,
+        "startChar": 28,
+        "endLine": 269,
+        "endChar": 42
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_0a5c3a08",
         "filename": "util/crypto_util/cipher.h",
         "patchSetId": 9
@@ -329,6 +473,30 @@
       "writtenOn": "2016-12-08T17:23:02Z",
       "side": 1,
       "message": "Are we indeed using AES-256? (Not AES-128)?",
+      "range": {
+        "startLine": 38,
+        "startChar": 33,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_b6a7978e",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T18:47:22Z",
+      "side": 1,
+      "message": "Mitch\u0027s code. We\u0027re using AES256 to avoid having to sell AES128 to the rest of Turquoise, afaik.",
+      "parentUuid": "ad833f54_0a5c3a08",
       "range": {
         "startLine": 38,
         "startChar": 33,
@@ -358,6 +526,24 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_16e0e3ae",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T18:47:22Z",
+      "side": 1,
+      "message": "This applies to my code as well, but I was largely following Mitch\u0027s style.",
+      "parentUuid": "ad833f54_dbfda6bf",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_ca6632d3",
         "filename": "util/crypto_util/cipher.h",
         "patchSetId": 9
@@ -369,6 +555,24 @@
       "writtenOn": "2016-12-08T17:23:02Z",
       "side": 1,
       "message": "Who allocates the return vector? Should it be of type unique_ptr?",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_d6d25bec",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T18:47:22Z",
+      "side": 1,
+      "message": "The caller allocates the return vector.",
+      "parentUuid": "ad833f54_ca6632d3",
       "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -392,6 +596,24 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_f6175fbd",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T18:47:22Z",
+      "side": 1,
+      "message": "Deferring to Mitch.",
+      "parentUuid": "ad833f54_fbee6a03",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_9b6ddeac",
         "filename": "util/crypto_util/cipher.h",
         "patchSetId": 9
@@ -403,6 +625,24 @@
       "writtenOn": "2016-12-08T18:22:10Z",
       "side": 1,
       "message": "Use consistent variables names.  Previously ptext and ctext was used.  Now it\u0027s ctext and rtext.",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_5613cbd4",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T18:47:22Z",
+      "side": 1,
+      "message": "Deferring to Mitch.",
+      "parentUuid": "ad833f54_9b6ddeac",
       "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -426,6 +666,24 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_360e47ab",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T18:47:22Z",
+      "side": 1,
+      "message": "I agree. I can change it to HybridCipher but will wait for some consensus from others before making the change.",
+      "parentUuid": "ad833f54_fbff4a88",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_fb42ea0c",
         "filename": "util/crypto_util/cipher.h",
         "patchSetId": 9
@@ -437,6 +695,24 @@
       "writtenOn": "2016-12-08T18:22:10Z",
       "side": 1,
       "message": "It\u0027s  little unclear from the types and names what\u0027s an input and output parameter.\n\nFurther, can this be simplified so there\u0027s one input blob and one output blob without the bits and pieces?  I.e., you can format it internally if needed.\n\nAgain there\u0027s mixing of types and it\u0027s unclear why.",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_56618b4c",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T18:47:22Z",
+      "side": 1,
+      "message": "Largely trying to keep types aligned with what Mitch did. I can write comments to further flesh out what\u0027s input and output. I was planning to write another CL to serialize inputs and outputs but I am open to doing it in this CL. I think that might involve deciding whether to go with protos or just bytes but I feel that that should be done at a layer above crypto_util/cipher.",
+      "parentUuid": "ad833f54_fb42ea0c",
       "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
