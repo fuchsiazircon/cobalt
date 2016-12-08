@@ -727,6 +727,24 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_8e6d97e2",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T21:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad833f54_4cd01ab8",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_fbff4a88",
         "filename": "util/crypto_util/cipher.h",
         "patchSetId": 9
@@ -780,6 +798,24 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_ae0adbfe",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T21:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad833f54_acdf46c3",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_8ce84234",
         "filename": "util/crypto_util/cipher.h",
         "patchSetId": 9
@@ -791,6 +827,30 @@
       "writtenOn": "2016-12-08T20:36:47Z",
       "side": 1,
       "message": "You shouldn\u0027t demand that the vector start off with any particular size because you will resize the vector. If there is some output whose size is know at call time then rather than returning it by pointer to vector it would be better to return it by having the caller give you a pointer to the byte array where the output should be written. See for example the function HMAC in mach.h",
+      "range": {
+        "startLine": 162,
+        "startChar": 48,
+        "endLine": 163,
+        "endChar": 22
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_b188fe08",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T21:51:14Z",
+      "side": 1,
+      "message": "I\u0027ll use resize(). I think it is cleaner and more explicit.",
+      "parentUuid": "ad833f54_8ce84234",
       "range": {
         "startLine": 162,
         "startChar": 48,
@@ -826,6 +886,30 @@
     },
     {
       "key": {
+        "uuid": "ad833f54_2e002bb4",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T21:51:14Z",
+      "side": 1,
+      "message": "I made it less confusing. I was trying to be be too accommodating. HKDF does not really require a salt but a small nonce is useful to add to technically make security proofs easier and hence give you better security. It\u0027s the same domain separation idea that I talked about in previous CLs with hashes. I\u0027ll just fix it to be 4 bytes to save space, the idea being that arriving at the same g^xy more than 2^32 times is exceedingly unlikely.",
+      "parentUuid": "ad833f54_8c35a2ef",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 168,
+        "endChar": 26
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad833f54_ac57461c",
         "filename": "util/crypto_util/cipher.h",
         "patchSetId": 9
@@ -837,6 +921,30 @@
       "writtenOn": "2016-12-08T20:36:47Z",
       "side": 1,
       "message": "In this case the exact size of the output is known so there is no reason to return it as a pointer to a vector. Return it as a pointer (or express that as an array as in the tag parameter in the HMAC function in mac.h)",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 173,
+        "endChar": 20
+      },
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_b1a1de7a",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T21:51:14Z",
+      "side": 1,
+      "message": "Which mac.h are you referring to? In boringssl?",
+      "parentUuid": "ad833f54_ac57461c",
       "range": {
         "startLine": 170,
         "startChar": 4,
@@ -896,6 +1004,24 @@
       "side": 1,
       "message": "Yeah there is a tension here between trying to be consistent with the rest of this file and the fact that this API is a bit complicated and harder to use than the simple symmetric encrypt() decrypt(). Having a 4-part return value does make it hard to use.\n\nLet\u0027s think of it this way: Will the caller of this function ever do anything with the four return values other than keep them together and send them somewhere together and eventually pass all four of them to the decrypt() function? Will the caller ever need to know any of the individual parts? If the answer is know then I think you don\u0027t need to expose this layer at all.\n\nHow about if this function returns a single byte vector called, for example \"token\". (Just made up that name on the spot)\n\nbool encrypt(const byte *ptext, int ptext_len, std::vector\u003cbyte\u003e* token).\n\nThen decrypt would look like\n\nbool decrypt(const byte *token, int token_len, std::vector\u003cbyte\u003e* rtext)",
       "parentUuid": "ad833f54_56618b4c",
+      "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_11aa2a4e",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-08T21:51:14Z",
+      "side": 1,
+      "message": "I\u0027m keeping it explicit to ensure that if they\u0027re implemented in another language (like Go) there might be different ways to serialize it or work with the different parts. I am happy to keep these as \"internal functions\" and then have an external function that says encrypt_blob and decrypt_blob that takes in and outputs blobs. (In fact, I make a note of it in the CL description.)",
+      "parentUuid": "ad833f54_0cf452d4",
       "revId": "eab035d8c5483a0d86a5b631e53bb9a707719f7b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
