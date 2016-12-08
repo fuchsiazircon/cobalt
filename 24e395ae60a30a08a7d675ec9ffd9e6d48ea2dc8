@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad833f54_f1abe922",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-08T19:48:08Z",
+      "side": 1,
+      "message": "Please fix this for me. It should read \"SymmetricCipher\"",
+      "range": {
+        "startLine": 45,
+        "startChar": 41,
+        "endLine": 45,
+        "endChar": 60
+      },
+      "revId": "24e395ae60a30a08a7d675ec9ffd9e6d48ea2dc8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_d18a65a9",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-08T19:48:08Z",
+      "side": 1,
+      "message": "suggestion: Call this parameter just \"key\" All the other words are obvious from the context.",
+      "range": {
+        "startLine": 143,
+        "startChar": 31,
+        "endLine": 143,
+        "endChar": 50
+      },
+      "revId": "24e395ae60a30a08a7d675ec9ffd9e6d48ea2dc8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_517515ea",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-08T19:48:08Z",
+      "side": 1,
+      "message": "I made a mistake with Google style when I wrote this class. The first letter of a function name should be capitalized. This should be SetPublicKey(). Could you please fix yours and add a TODO(rudominer) for mine.",
+      "range": {
+        "startLine": 143,
+        "startChar": 7,
+        "endLine": 143,
+        "endChar": 8
+      },
+      "revId": "24e395ae60a30a08a7d675ec9ffd9e6d48ea2dc8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_f1f6891e",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-08T19:48:08Z",
+      "side": 1,
+      "message": "Delete extra blank line.",
+      "revId": "24e395ae60a30a08a7d675ec9ffd9e6d48ea2dc8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad833f54_d154a519",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-08T19:48:08Z",
+      "side": 1,
+      "message": "\"key\"?",
+      "range": {
+        "startLine": 154,
+        "startChar": 32,
+        "endLine": 154,
+        "endChar": 52
+      },
+      "revId": "24e395ae60a30a08a7d675ec9ffd9e6d48ea2dc8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
