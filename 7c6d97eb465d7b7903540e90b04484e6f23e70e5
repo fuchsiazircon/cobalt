@@ -68,6 +68,30 @@
       "revId": "7c6d97eb465d7b7903540e90b04484e6f23e70e5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_28cad73e",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-09T17:37:46Z",
+      "side": 1,
+      "message": "Sorry I missed a *. I meant:\n\n\nbool Decrypt(const byte public_key_part[PUBLIC_KEY_LENGTH],\n    const byte salt[SALT_LENGTH],\n    const byte nonce[NONCE_LENGTH],\n    const byte* ctext, int ctext_len,\n    std::vector\u003cbyte\u003e* ptext);",
+      "parentUuid": "3a2b0780_4873e354",
+      "range": {
+        "startLine": 205,
+        "startChar": 19,
+        "endLine": 205,
+        "endChar": 38
+      },
+      "revId": "7c6d97eb465d7b7903540e90b04484e6f23e70e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
