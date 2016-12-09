@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad833f54_d76b3206",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-09T17:35:11Z",
+      "side": 1,
+      "message": "This is something I know nothing about but: Is there some way of phrasing this that is more similar to what you said about the requirement for the public key i.e. \"must be foo Serialized\" for some foo?",
+      "range": {
+        "startLine": 154,
+        "startChar": 56,
+        "endLine": 155,
+        "endChar": 42
+      },
+      "revId": "7c6d97eb465d7b7903540e90b04484e6f23e70e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_3dd69b11",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-09T17:35:11Z",
+      "side": 1,
+      "message": "It sounds like you are saying that public_key_part, salt and nonce all have a fixed length. So what I was saying is don\u0027t use vectors to return something that has a fixed length. Also you didn\u0027t capitalize encrypt. Also if you really want to keep the four out parameters can we please add _out to their names. So change the signature to.\n\nbool Encrypt(const byte *ptext, int ptext_len,\n    byte public_key_part_out[PUBLIC_KEY_SIZE],\n    byte salt_out[SALT_SIZE],\n    byte nonce_out[SymmetricCipher::NONCE_SIZE],\n    std::vector\u003cbyte\u003e* ctext_out);\n\nNotice we are being consistent with the following rules:\n\n- If there is a fixed known length use array notation.\n\n- If there is not a fixed length but the caller knows the length of an input then pass a pointer and a length.\n\n- For an out parameter of unknown length use a vector.",
+      "range": {
+        "startLine": 178,
+        "startChar": 34,
+        "endLine": 178,
+        "endChar": 49
+      },
+      "revId": "7c6d97eb465d7b7903540e90b04484e6f23e70e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_4873e354",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-09T17:35:11Z",
+      "side": 1,
+      "message": "You don\u0027t need the user to provide the lengths when you already know the lengths. Also let\u0027s stick with the convention (Andrea doesn\u0027t like it but let\u0027s be consistent) that fixed length byte arrays are passed using the array notation. Also you didn\u0027t capitalize decrypt. So change the signature to\n\nbool Decrypt(const byte public_key_part[PUBLIC_KEY_LENGTH],\n    const byte salt[SALT_LENGTH],\n    const byte nonce[NONCE_LENGTH],\n    const byte* ctext, int ctext_len,\n    std::vector\u003cbyte\u003e ptext);\n\n(or call the last parameter ptext_out as you wish)",
+      "range": {
+        "startLine": 205,
+        "startChar": 19,
+        "endLine": 205,
+        "endChar": 38
+      },
+      "revId": "7c6d97eb465d7b7903540e90b04484e6f23e70e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
