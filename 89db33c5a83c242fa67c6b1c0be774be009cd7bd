@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "3a2b0780_2250a877",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T17:00:45Z",
+      "side": 1,
+      "message": "How about this:\n\nPut the following inside of the anonymous namespace at the top of cipher.cc and then replace all 4 of the occurrences of \"NID_X9_62_prime256v1\" with \"EC_CURVE\".\n\n// Ananth add comments here describing what this is and\n// what other constants must be changed if this changes.\n#define EC_CURVE NID_X9_62_prime256v1\n\n\nThe advantage of this is that the decision about which curve to use is centralized in one place and you can document what other things depend on that decision.",
+      "parentUuid": "3a2b0780_1f08694a",
+      "range": {
+        "startLine": 117,
+        "startChar": 43,
+        "endLine": 117,
+        "endChar": 63
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a2b0780_ff011d6e",
         "filename": "util/crypto_util/cipher.cc",
         "patchSetId": 12
@@ -695,6 +719,30 @@
       "side": 1,
       "message": "I can change it to something more descriptive but how do I put it in the .cc file? Do you suggest making it a global variable or #define?",
       "parentUuid": "3a2b0780_9c4fc738",
+      "range": {
+        "startLine": 130,
+        "startChar": 22,
+        "endLine": 130,
+        "endChar": 39
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_c2bb24a6",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T17:00:45Z",
+      "side": 1,
+      "message": "You can just move this line to just above line 41 of cipher.cc. so it is inside of the anonymous namespace. Then it becomes a static global constant that can only be accessed from that file and that won\u0027t conflict with any names in any other files. This works because the \"static\" keyword in C++ has multiple meanings both of which do what we want in the two contexts.",
+      "parentUuid": "3a2b0780_9fa6995e",
       "range": {
         "startLine": 130,
         "startChar": 22,
