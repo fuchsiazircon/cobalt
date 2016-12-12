@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "3a2b0780_a2149829",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-12T17:55:30Z",
+      "side": 1,
+      "message": "Done, but I wanted to discuss why not do a static const in the namespace much like the other constants we were discussing in cipher.h?",
+      "parentUuid": "3a2b0780_2250a877",
+      "range": {
+        "startLine": 117,
+        "startChar": 43,
+        "endLine": 117,
+        "endChar": 63
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a2b0780_ff011d6e",
         "filename": "util/crypto_util/cipher.cc",
         "patchSetId": 12
@@ -743,6 +767,30 @@
       "side": 1,
       "message": "You can just move this line to just above line 41 of cipher.cc. so it is inside of the anonymous namespace. Then it becomes a static global constant that can only be accessed from that file and that won\u0027t conflict with any names in any other files. This works because the \"static\" keyword in C++ has multiple meanings both of which do what we want in the two contexts.",
       "parentUuid": "3a2b0780_9fa6995e",
+      "range": {
+        "startLine": 130,
+        "startChar": 22,
+        "endLine": 130,
+        "endChar": 39
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_a21ed878",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-12T17:55:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a2b0780_c2bb24a6",
       "range": {
         "startLine": 130,
         "startChar": 22,
