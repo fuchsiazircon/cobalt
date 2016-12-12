@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3a2b0780_f1cf0c42",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-12T22:19:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a2b0780_96a9dec9",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 61
+      },
+      "revId": "b242c32f1e8e0804ab007454085dfdbdc6cf8d59",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a2b0780_d6ae46ca",
         "filename": "util/crypto_util/cipher.cc",
         "patchSetId": 15
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3a2b0780_43d973dc",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-12T22:19:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a2b0780_d6ae46ca",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 17
+      },
+      "revId": "b242c32f1e8e0804ab007454085dfdbdc6cf8d59",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a2b0780_b65f3a8f",
         "filename": "util/crypto_util/cipher.cc",
         "patchSetId": 15
@@ -59,6 +107,30 @@
       "writtenOn": "2016-12-12T21:21:44Z",
       "side": 1,
       "message": "delete",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 25
+      },
+      "revId": "b242c32f1e8e0804ab007454085dfdbdc6cf8d59",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_f685c22a",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-12T22:19:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a2b0780_b65f3a8f",
       "range": {
         "startLine": 217,
         "startChar": 4,
