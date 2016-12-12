@@ -1,0 +1,533 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a2b0780_7c2d3b5a",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "This include should appear first before any others with a blank line separating it. (As it was before your change.)\n\nThat is because cipher.cc is the implementation of cipher.h.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_5fca713f",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "Since you use this three times could you make a constant for it?",
+      "range": {
+        "startLine": 117,
+        "startChar": 43,
+        "endLine": 117,
+        "endChar": 63
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_ff011d6e",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "Move declaration down to just before the variable is used.",
+      "range": {
+        "startLine": 159,
+        "startChar": 9,
+        "endLine": 159,
+        "endChar": 13
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_7fee4d99",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "You need to check for this being null because EC_KEY_new_by_curve_name() says it might return null.\n\nAlso we should use a unique_ptr here to make sure that free gets called. So you can change this line to:\n\n std::unique_ptr\u003cEC_KEY, decltype(\u0026::EC_KEY_free)\u003e eckey(\n     EC_KEY_new_by_curve_name(NID_X9_62_prime256v1), EC_KEY_free);\n if (!eckey) {\n   return false;\n }\n\n\nThen when you refer to eckey below use eckey.get().",
+      "range": {
+        "startLine": 160,
+        "startChar": 10,
+        "endLine": 160,
+        "endChar": 15
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_3c3e937c",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "Move this declaration down to just before the variable\u0027s first use. Also I suggest you call the variable shared_key or hkdf_key (and similarly with key_len). There are two many keys floating around to call a variable \"key\".",
+      "range": {
+        "startLine": 161,
+        "startChar": 7,
+        "endLine": 161,
+        "endChar": 10
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_1c3bd78b",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "Suggestion: Refer to this in the comment as g^{xy} since you already introduced this idea in the comments in the .h file and you said that you were doing HKDF(g^xy, salt)",
+      "range": {
+        "startLine": 161,
+        "startChar": 44,
+        "endLine": 161,
+        "endChar": 70
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_5c495f30",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "Move this declaration down to just before its first use.",
+      "range": {
+        "startLine": 163,
+        "startChar": 9,
+        "endLine": 163,
+        "endChar": 16
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_7c441b1a",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "Move this declaration down to just before its first use. Also I suggest you change the name of the variable to symm_key or symmetric_key. I believe you took the name \"out_key\" from the signature of HKDF where it is the output relative to that function, but here it is not an output. Also use SymmetricCipher::KEY_SIZE.",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 29
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_bf5f158f",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "I can\u0027t see why you need to do this duplication. I think you should be able to do:\n\nEC_POINT_point2oct(EC_KEY_get0_group(eckey.get()),\n                   EC_KEY_get0_public_key(eckey.get()),\n                   POINT_CONVERSION_COMPRESSED, public_key_part_out,\n                   PUBLIC_KEY_SIZE, nullptr)",
+      "range": {
+        "startLine": 171,
+        "startChar": 22,
+        "endLine": 171,
+        "endChar": 34
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_9f645960",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "Rather than creating  a temporary key and context, pkey2 and pkey2_ctx, it would be simpler and shorter to work directly with the function ECDH_compute_key() which is what EVP_PKEY_derive() ends up doing:\n\n#include \"third_party/boringssl/src/include/openssl/ecdh.h\"\n\nThen in place of lines 182 through 194 you can do:\n\nconst EC_POINT *ec_pub_point \u003d\n    EC_KEY_get0_public_key(EVP_PKEY_get0_EC_KEY(context_-\u003eget_pkey()));\nint computed_key_size \u003d\n    ECDH_compute_key(key, sizeof(key), ec_pub_point, eckey.get(), nullptr);\nif (computed_key_size !\u003d sizeof(key)) {\n  return false;\n}",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 17
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_fc37eb9a",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "According to the Boring SSL documentation \"If |key| is non-NULL then, on entry, |out_key_len| must contain the amount of space at |key|.\" This means that you are supposed to set key_len to MAX_SYMM_OBJ_SIZE before invoking EVP_PKEY_derive().",
+      "range": {
+        "startLine": 193,
+        "startChar": 40,
+        "endLine": 193,
+        "endChar": 47
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_bc23a36f",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "Not sure what salt.size() is. But any way this segment of comment seems to be a high-level mathematical description rather than a description of an API. So I would just say\n\n2. Samples a salt",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 45
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_bc196394",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "sugggestion:\n\nPublishes (public_key_part, salt, nonce, ciphertext) as the hybrid ciphertext, where public_key_part is the X9.62 serialization of g^y.",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 111,
+        "endChar": 49
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_9c28e74c",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "HybridCipher",
+      "range": {
+        "startLine": 122,
+        "startChar": 18,
+        "endLine": 122,
+        "endChar": 33
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_9c4fc738",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "This constant should not be in the .h file. It is an implementation detail and so you should define it in the .cc file. The client of your interface doesn\u0027t need to know about it. Also I don\u0027t understand the name. Why \"MAX\"? Wouldn\u0027t something like EC_GROUP_ELEMENT_SIZE or something make more sense?",
+      "range": {
+        "startLine": 130,
+        "startChar": 22,
+        "endLine": 130,
+        "endChar": 39
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_bc4a8327",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "Delete this as you want to use SymmetricCipher::KEY_SIZE.",
+      "range": {
+        "startLine": 131,
+        "startChar": 22,
+        "endLine": 131,
+        "endChar": 35
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_3c0b334b",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "SetPrivateKey?",
+      "range": {
+        "startLine": 150,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 18
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_1c08774a",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "suggestion: Insert this sentence here:\n\n\"The output is represented in four parts which will be written to |public_key_part_out|, |salt_out|, |nonce_out| and |ctext| respectively.\"",
+      "range": {
+        "startLine": 163,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 4
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_fc148b65",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "Doesn\u0027t reflect current state of code. How about\n\n|public_key_part_out| must point to a buffer of size |PUBLIC_KEY_SIZE|. The X9.62 serialization of g^y will be written there.",
+      "range": {
+        "startLine": 164,
+        "startChar": 5,
+        "endLine": 165,
+        "endChar": 71
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_9c03472b",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "|nonce_out| must point to a buffer of size  SymmetricCipher::NONCE_SIZE. The nonce will be written there.",
+      "range": {
+        "startLine": 170,
+        "startChar": 5,
+        "endLine": 170,
+        "endChar": 73
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_dce8af37",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "suggestion: \"the symmetric ciphertext\"",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 19
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_5cfddff6",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "Is this sentence anticipating a future different signature for Encrypt()? With the current signature of Encrypt() this sentence is confusing. For now I think this sentence should read something like:\n\nAfter invoking HybridCipher::Encrypt() the argument |public_key_part_out| will contain such a value.",
+      "range": {
+        "startLine": 186,
+        "startChar": 43,
+        "endLine": 187,
+        "endChar": 44
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_3cf21327",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T01:59:45Z",
+      "side": 1,
+      "message": "|salt| The salt to be used in the HKDF step in decryption. Must have size |SALT_SIZE|.",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 191,
+        "endChar": 44
+      },
+      "revId": "89db33c5a83c242fa67c6b1c0be774be009cd7bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
