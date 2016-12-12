@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a2b0780_96a9dec9",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T21:21:44Z",
+      "side": 1,
+      "message": "std::unique_ptr\u003cEC_KEY, decltype(\u0026::EC_KEY_free)\u003e eckey(\n      EC_KEY_new_by_curve_name(EC_CURVE_CONSTANT), EC_KEY_free);\n\n  std::unique_ptr\u003cEC_POINT, decltype(\u0026::EC_POINT_free)\u003e ecpoint(\n      EC_POINT_new(EC_KEY_get0_group(eckey.get())), EC_POINT_free);",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 61
+      },
+      "revId": "b242c32f1e8e0804ab007454085dfdbdc6cf8d59",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_d6ae46ca",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T21:21:44Z",
+      "side": 1,
+      "message": "Please use braces here and everywhere",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 17
+      },
+      "revId": "b242c32f1e8e0804ab007454085dfdbdc6cf8d59",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_b65f3a8f",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T21:21:44Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 25
+      },
+      "revId": "b242c32f1e8e0804ab007454085dfdbdc6cf8d59",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
