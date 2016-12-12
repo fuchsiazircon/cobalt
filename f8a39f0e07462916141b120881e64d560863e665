@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a2b0780_e65f4d8e",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T22:42:18Z",
+      "side": 1,
+      "message": "We talked about possibly renaming this?",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 38
+      },
+      "revId": "f8a39f0e07462916141b120881e64d560863e665",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_a64025a6",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T22:42:18Z",
+      "side": 1,
+      "message": "I\u0027d call this get_key()",
+      "range": {
+        "startLine": 77,
+        "startChar": 12,
+        "endLine": 77,
+        "endChar": 15
+      },
+      "revId": "f8a39f0e07462916141b120881e64d560863e665",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_e6462dc4",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T22:42:18Z",
+      "side": 1,
+      "message": "Now that this is not a context I\u0027d get rid of the _impl and call this variable just evp_pkey_ or maybe even key_.",
+      "range": {
+        "startLine": 78,
+        "startChar": 19,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "f8a39f0e07462916141b120881e64d560863e665",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_66d6bde0",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T22:42:18Z",
+      "side": 1,
+      "message": "Its true that the pointer will be owned by context_ after line 155 executes but 155 hasn\u0027t executed yet and in the mean time this pointer is not owned by anything and so if you return on line 136 you have a memory leak.\n\nSuggestion:\n\nReplace HybridContext::set() with a new function HybridContext::ResetKey() which wraps a call the EVP_PKEY_new() in a call to evp_pkey_impl_.reset().\n\nThen replace all occurrences of pkey below with context_-\u003eget() [which you should probably rename to context_-\u003eget_key()].",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 64
+      },
+      "revId": "f8a39f0e07462916141b120881e64d560863e665",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_a61705bc",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-12T22:42:18Z",
+      "side": 1,
+      "message": "Same situation as with SetPublicKey()",
+      "range": {
+        "startLine": 167,
+        "startChar": 39,
+        "endLine": 167,
+        "endChar": 64
+      },
+      "revId": "f8a39f0e07462916141b120881e64d560863e665",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
