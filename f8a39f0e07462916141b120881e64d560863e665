@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3a2b0780_190d1e1b",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-13T00:16:52Z",
+      "side": 1,
+      "message": "Sorry, I just moved it and didn\u0027t rename it. Changed it to GROUP_ELEMENT_SIZE because I think of this as a group element rather than a shared key (I guess it\u0027s technically a key, just not over a bitstring).",
+      "parentUuid": "3a2b0780_e65f4d8e",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 38
+      },
+      "revId": "f8a39f0e07462916141b120881e64d560863e665",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a2b0780_a64025a6",
         "filename": "util/crypto_util/cipher.cc",
         "patchSetId": 16
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-12T22:42:18Z",
       "side": 1,
       "message": "I\u0027d call this get_key()",
+      "range": {
+        "startLine": 77,
+        "startChar": 12,
+        "endLine": 77,
+        "endChar": 15
+      },
+      "revId": "f8a39f0e07462916141b120881e64d560863e665",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_b97dea5b",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-13T00:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a2b0780_a64025a6",
       "range": {
         "startLine": 77,
         "startChar": 12,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3a2b0780_79778278",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-13T00:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a2b0780_e6462dc4",
+      "range": {
+        "startLine": 78,
+        "startChar": 19,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "f8a39f0e07462916141b120881e64d560863e665",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a2b0780_66d6bde0",
         "filename": "util/crypto_util/cipher.cc",
         "patchSetId": 16
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "3a2b0780_dc454491",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-13T00:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a2b0780_66d6bde0",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 64
+      },
+      "revId": "f8a39f0e07462916141b120881e64d560863e665",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a2b0780_a61705bc",
         "filename": "util/crypto_util/cipher.cc",
         "patchSetId": 16
@@ -105,6 +201,30 @@
       "writtenOn": "2016-12-12T22:42:18Z",
       "side": 1,
       "message": "Same situation as with SetPublicKey()",
+      "range": {
+        "startLine": 167,
+        "startChar": 39,
+        "endLine": 167,
+        "endChar": 64
+      },
+      "revId": "f8a39f0e07462916141b120881e64d560863e665",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2b0780_bc4a789e",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-13T00:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a2b0780_a61705bc",
       "range": {
         "startLine": 167,
         "startChar": 39,
