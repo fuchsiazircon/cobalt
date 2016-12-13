@@ -23,7 +23,10 @@ namespace crypto {
 
 std::string GetLastErrorMessage() {
   char buf[256];
-  ERR_error_string_n(ERR_peek_last_error(), &buf[0], 256);
+  const char* file=nullptr;
+  int line = 0;
+  ERR_error_string_n(ERR_peek_last_error_line(&file, &line), &buf[0], 256);
+  //free((void*)file);
   return std::string(buf);
 }
 

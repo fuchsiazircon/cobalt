@@ -92,7 +92,7 @@ def _build(args):
   ensureDir(OUT_DIR)
   savedir = os.getcwd()
   os.chdir(OUT_DIR)
-  subprocess.check_call(['cmake', '-G', 'Ninja','..'])
+  subprocess.check_call(['cmake', '-G', 'Ninja', '-DFUZZ=1', '..'])
   subprocess.check_call(['ninja'])
   os.chdir(savedir)
 
