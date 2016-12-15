@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da6aeb2c_0d1eded6",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-15T19:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da6aeb2c_c18c978d",
+      "range": {
+        "startLine": 59,
+        "startChar": 42,
+        "endLine": 59,
+        "endChar": 72
+      },
+      "revId": "a775363eda4f02fd514a6da9418292d20a3c477e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da6aeb2c_81929fa4",
         "filename": "shuffler/src/storage/mem_store.go",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-15T07:19:55Z",
       "side": 1,
       "message": "Instead of iterating over the map in order to find the key you should use the fact that a map has the capability to lookup a key. In order to do that you need to change your map so that the keys can be compared with the \u003d operator. I suggest you change your map so the keys are strings. Then create a function that, given an ObservationMetadata gives you a key. As a first cut let\u0027s just\nuse the proto.CompactTextString() function to get a key string. But add\na TODO to change this to a more efficient string later.\n\nfunc key(om *shufflerpb.ObservationMetadata) string {\n  // TODO(ukode) Change to a more efficient implementation that gives\n  // shorter keys.\n  return proto.CompactTextString(om)\n}\n\nThen you can change this function to\n\nfunc (store *MemStore) GetObservations(om *shufflerpb.ObservationMetadata) ([]*ObservationInfo, error) {\n\tstore.mu.RLock()\n\tdefer store.mu.RUnlock()\n\tobInfos, present :\u003d store.observationsMap[key(om)]\n\tif !present {\n\t\treturn nil, fmt.Errorf(\"Metric %v doesn\u0027t exist in data store.\", om)\n\t}\n\treturn shuffle(obInfos), nil\n}",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 4
+      },
+      "revId": "a775363eda4f02fd514a6da9418292d20a3c477e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6aeb2c_f7e951fd",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-15T19:19:44Z",
+      "side": 1,
+      "message": "In earlier cl, we are using a DeepEqual to compare the keys, but then you will end up looping it through the entire map. \n\n https://fuchsia-review.googlesource.com/#/c/14476/2/shuffler/src/storage/mem_store.go@17\n\nWill change the key to a string.",
+      "parentUuid": "da6aeb2c_81929fa4",
       "range": {
         "startLine": 63,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "da6aeb2c_b75b5910",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-15T19:19:44Z",
+      "side": 1,
+      "message": "Yes, if wrote already shuffles, there is no need to shuffle here. WIll add a TODO here, although that will not happen for this map based store. We might do that for leveldb type databases.",
+      "parentUuid": "da6aeb2c_610a0304",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "a775363eda4f02fd514a6da9418292d20a3c477e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da6aeb2c_61af63c7",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 10
@@ -82,6 +154,30 @@
       "writtenOn": "2016-12-15T07:19:55Z",
       "side": 1,
       "message": "Make this parameter a pointer to avoid a copy.",
+      "range": {
+        "startLine": 48,
+        "startChar": 25,
+        "endLine": 48,
+        "endChar": 55
+      },
+      "revId": "a775363eda4f02fd514a6da9418292d20a3c477e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6aeb2c_570a2503",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-15T19:19:44Z",
+      "side": 1,
+      "message": "I had it as a pointer initially in this cl:\nhttps://fuchsia-review.googlesource.com/#/c/14476/2/shuffler/src/storage/mem_store.go@17\n\nWill change it back.",
+      "parentUuid": "da6aeb2c_61af63c7",
       "range": {
         "startLine": 48,
         "startChar": 25,
@@ -140,6 +236,54 @@
     },
     {
       "key": {
+        "uuid": "da6aeb2c_adeeaa95",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-15T19:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da6aeb2c_01594f76",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "a775363eda4f02fd514a6da9418292d20a3c477e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6aeb2c_6df4b266",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-15T19:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da6aeb2c_21000be2",
+      "range": {
+        "startLine": 56,
+        "startChar": 30,
+        "endLine": 56,
+        "endChar": 60
+      },
+      "revId": "a775363eda4f02fd514a6da9418292d20a3c477e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da6aeb2c_410d071a",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 10
@@ -151,6 +295,30 @@
       "writtenOn": "2016-12-15T07:19:55Z",
       "side": 1,
       "message": "Make this parameter a pointer to avoid a copy.",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 48
+      },
+      "revId": "a775363eda4f02fd514a6da9418292d20a3c477e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da6aeb2c_2d02ba72",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2016-12-15T19:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da6aeb2c_410d071a",
       "range": {
         "startLine": 64,
         "startChar": 19,
