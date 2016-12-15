@@ -122,7 +122,7 @@ bool SymmetricCipher::Decrypt(const byte nonce[NONCE_SIZE], const byte *ctext,
 }
 
 // HybridCipher methods.
-
+// TODO(aarongreen) Please review below...
 HybridCipher::HybridCipher() : context_(new HybridCipherContext()),
                                symm_cipher_(new SymmetricCipher) {}
 

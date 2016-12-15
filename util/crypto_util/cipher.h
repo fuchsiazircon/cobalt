@@ -123,6 +123,7 @@ class SymmetricCipher {
 //
 // TODO(pseudorandom): Can we eliminate salt and save space without
 // compromising security?
+// TODO(aarongreen) Please review.
 class HybridCipher {
  public:
   static const size_t PUBLIC_KEY_SIZE    = 33;  // One byte extra
