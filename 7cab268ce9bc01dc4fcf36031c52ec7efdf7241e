@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7a50a83_a19cc954",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-20T19:53:43Z",
+      "side": 1,
+      "message": "Swap?",
+      "range": {
+        "startLine": 97,
+        "startChar": 20,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "7cab268ce9bc01dc4fcf36031c52ec7efdf7241e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_44772341",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-20T19:53:43Z",
+      "side": 1,
+      "message": "\")/abs\" -\u003e ) / abs\"",
+      "range": {
+        "startLine": 102,
+        "startChar": 61,
+        "endLine": 102,
+        "endChar": 63
+      },
+      "revId": "7cab268ce9bc01dc4fcf36031c52ec7efdf7241e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_61f491af",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-20T19:53:43Z",
+      "side": 1,
+      "message": "access",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "7cab268ce9bc01dc4fcf36031c52ec7efdf7241e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_01059dc3",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-20T19:53:43Z",
+      "side": 1,
+      "message": "Do we really need to expose it via the main interface? Would it be possible to make a test class a friend?",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 79
+      },
+      "revId": "7cab268ce9bc01dc4fcf36031c52ec7efdf7241e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_e4088f95",
+        "filename": "algorithms/rappor/basic_rappor_analyzer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-20T19:53:43Z",
+      "side": 1,
+      "message": "What about comparing actual estimates (via chi-squared test) and checking std_error against our formulas?",
+      "revId": "7cab268ce9bc01dc4fcf36031c52ec7efdf7241e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
