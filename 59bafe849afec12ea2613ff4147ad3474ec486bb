@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7a50a83_603ebdeb",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-21T19:13:23Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 42,
+        "startChar": 42,
+        "endLine": 42,
+        "endChar": 52
+      },
+      "revId": "59bafe849afec12ea2613ff4147ad3474ec486bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_8022d9b9",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-21T19:13:23Z",
+      "side": 1,
+      "message": "FYI. This is how it\u0027s done currently in RAPPOR afaik. https://cs.corp.google.com/piper///depot/google3/analysis/uma/dashboards/rappor/countbits.lua",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "59bafe849afec12ea2613ff4147ad3474ec486bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_c093f1a9",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-21T19:13:23Z",
+      "side": 1,
+      "message": "Why not check to see q\u003ep in RapporConfigValidator?",
+      "revId": "59bafe849afec12ea2613ff4147ad3474ec486bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_40206110",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-21T19:13:23Z",
+      "side": 1,
+      "message": "Can you elaborate? Will DP release parameters be separate or part of the config? I would imagine the former.",
+      "revId": "59bafe849afec12ea2613ff4147ad3474ec486bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_60b1dd90",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-21T19:13:23Z",
+      "side": 1,
+      "message": "I wonder if we want to return more than just category results. For example, if we\u0027re not doing BasicRAPPOR then we would have residuals, some population assigned to OTHER, etc.",
+      "revId": "59bafe849afec12ea2613ff4147ad3474ec486bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
