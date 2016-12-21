@@ -222,6 +222,24 @@
       "revId": "7cab268ce9bc01dc4fcf36031c52ec7efdf7241e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_53b7d9d6",
+        "filename": "algorithms/rappor/basic_rappor_analyzer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-21T20:03:58Z",
+      "side": 1,
+      "message": "OK I have thought about this some more and I changed my strategy here. This is what I do now:\n\nFirstly there is no point focusing on more than one category (i.e. more than one bit) at a time.\n\nI create an experiment that does basic RAPPOR with 1000 observations containing y true ones and 1-y true zeroes, for various values of y and various values of p and q.\n\nI then repeat this experiment 100 times and compute the average point estimate and the average actually observed standard deviation.\n\nI then check that the average point estimate is close to y and that the average actually observed standard deviation is close to the reported std_error. For this latter I use a Chi-Squared test.\n\nptal.",
+      "parentUuid": "f7a50a83_eafff139",
+      "revId": "7cab268ce9bc01dc4fcf36031c52ec7efdf7241e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
