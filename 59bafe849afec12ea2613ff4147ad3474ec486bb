@@ -198,6 +198,24 @@
       "revId": "59bafe849afec12ea2613ff4147ad3474ec486bb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_b6af1b7c",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2016-12-21T21:19:26Z",
+      "side": 1,
+      "message": "Nothing right now regarding Basic RAPPOR but it makes sense to have a more standard \"debug info\" interface at a higher layer.",
+      "parentUuid": "f7a50a83_36524b84",
+      "revId": "59bafe849afec12ea2613ff4147ad3474ec486bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
