@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f7a50a83_5f812c98",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-21T03:03:37Z",
+      "side": 1,
+      "message": "Yes we are moving the strings out of the config_ object rather than copying the strings. I added a comment. I also added a comment to the header of the Analyze() function stating that after it is invoked the BasicRapporAnalyzer object should be discarded as it is no longer in a valid state.",
+      "parentUuid": "f7a50a83_a19cc954",
+      "range": {
+        "startLine": 97,
+        "startChar": 20,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "7cab268ce9bc01dc4fcf36031c52ec7efdf7241e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7a50a83_44772341",
         "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-20T19:53:43Z",
       "side": 1,
       "message": "\")/abs\" -\u003e ) / abs\"",
+      "range": {
+        "startLine": 102,
+        "startChar": 61,
+        "endLine": 102,
+        "endChar": 63
+      },
+      "revId": "7cab268ce9bc01dc4fcf36031c52ec7efdf7241e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_3fdd50fc",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-21T03:03:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a50a83_44772341",
       "range": {
         "startLine": 102,
         "startChar": 61,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f7a50a83_04b7ebd7",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-21T03:03:37Z",
+      "side": 1,
+      "message": "Done Thanks. FYI I have now figured out how to enable spell-check in Sublime Text so hopefully I can avoid these misspellings in the future.",
+      "parentUuid": "f7a50a83_61f491af",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "7cab268ce9bc01dc4fcf36031c52ec7efdf7241e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7a50a83_01059dc3",
         "filename": "algorithms/rappor/basic_rappor_analyzer.h",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f7a50a83_24a9c775",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-21T03:03:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a50a83_01059dc3",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 79
+      },
+      "revId": "7cab268ce9bc01dc4fcf36031c52ec7efdf7241e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7a50a83_e4088f95",
         "filename": "algorithms/rappor/basic_rappor_analyzer_test.cc",
         "patchSetId": 1
@@ -105,6 +201,24 @@
       "writtenOn": "2016-12-20T19:53:43Z",
       "side": 1,
       "message": "What about comparing actual estimates (via chi-squared test) and checking std_error against our formulas?",
+      "revId": "7cab268ce9bc01dc4fcf36031c52ec7efdf7241e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_eafff139",
+        "filename": "algorithms/rappor/basic_rappor_analyzer_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-21T03:03:37Z",
+      "side": 1,
+      "message": "I\u0027m not sure exactly what you had in mind here. I don\u0027t understand how you want me to both use a chi-squared test and also compare something against std_error.\n\nCheck out what I have done and let me know how you think I should change it: I created an experiment in which I execute Basic RAPPOR with 1000 observations and 8 categories. For each of the 8 categories I check whether or not the true count is within the produced 95% confidence interval of the count estimate. If not I increment a miss-count for that category.\n\nI then repeat that whole experiment 100 times and accumulate the miss-counts for each of the 8 categories. I then check the accumulated miss counts. It turns out that one of them is equal to 10 so I have written the test to check that they are all less than or equal to 10.",
+      "parentUuid": "f7a50a83_e4088f95",
       "revId": "7cab268ce9bc01dc4fcf36031c52ec7efdf7241e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
