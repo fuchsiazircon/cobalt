@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f7a50a83_961bffe6",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-21T20:20:34Z",
+      "side": 1,
+      "message": "Thanks. So much for my claim to Ilya I would not have any more spelling errors.",
+      "parentUuid": "f7a50a83_603ebdeb",
+      "range": {
+        "startLine": 42,
+        "startChar": 42,
+        "endLine": 42,
+        "endChar": 52
+      },
+      "revId": "59bafe849afec12ea2613ff4147ad3474ec486bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7a50a83_8022d9b9",
         "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-21T19:13:23Z",
       "side": 1,
       "message": "FYI. This is how it\u0027s done currently in RAPPOR afaik. https://cs.corp.google.com/piper///depot/google3/analysis/uma/dashboards/rappor/countbits.lua",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "59bafe849afec12ea2613ff4147ad3474ec486bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_d61177ca",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-21T20:20:34Z",
+      "side": 1,
+      "message": "I see. That uses Lua. My comment was about how to optimize a purely in-memory implementation. I am tracking the possibility of Cobalt using MapReduce here\nhttps://fuchsia.atlassian.net/browse/CB-30?filter\u003d10702",
+      "parentUuid": "f7a50a83_8022d9b9",
       "range": {
         "startLine": 54,
         "startChar": 5,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "f7a50a83_5606e789",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-21T20:20:34Z",
+      "side": 1,
+      "message": "OK. Created\nhttps://fuchsia.atlassian.net/browse/CB-30?filter\u003d10702\n\nI\u0027ll do that in a follow-up cl.",
+      "parentUuid": "f7a50a83_c093f1a9",
+      "revId": "59bafe849afec12ea2613ff4147ad3474ec486bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7a50a83_40206110",
         "filename": "algorithms/rappor/basic_rappor_analyzer.h",
         "patchSetId": 2
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "f7a50a83_b6471bc1",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-21T20:20:34Z",
+      "side": 1,
+      "message": "Yes I meant an additional parameter for the DP release parameters.",
+      "parentUuid": "f7a50a83_40206110",
+      "revId": "59bafe849afec12ea2613ff4147ad3474ec486bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7a50a83_60b1dd90",
         "filename": "algorithms/rappor/basic_rappor_analyzer.h",
         "patchSetId": 2
@@ -93,6 +177,24 @@
       "writtenOn": "2016-12-21T19:13:23Z",
       "side": 1,
       "message": "I wonder if we want to return more than just category results. For example, if we\u0027re not doing BasicRAPPOR then we would have residuals, some population assigned to OTHER, etc.",
+      "revId": "59bafe849afec12ea2613ff4147ad3474ec486bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_36524b84",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2016-12-21T20:20:34Z",
+      "side": 1,
+      "message": "OK but this CL is just Basic RAPPOR. Can you think of anything else I should be returning here?",
+      "parentUuid": "f7a50a83_60b1dd90",
       "revId": "59bafe849afec12ea2613ff4147ad3474ec486bb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
