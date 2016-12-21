@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7a50a83_3116d510",
+        "filename": "algorithms/rappor/basic_rappor_analyzer_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-21T22:26:11Z",
+      "side": 1,
+      "message": "latter (spellchecker does not always help ;-)",
+      "range": {
+        "startLine": 234,
+        "startChar": 41,
+        "endLine": 234,
+        "endChar": 47
+      },
+      "revId": "6bd8ad035ff7d582f6109c9f6e46b0dbcd12647b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_113639a1",
+        "filename": "algorithms/rappor/basic_rappor_analyzer_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-21T22:26:11Z",
+      "side": 1,
+      "message": "Make it a constant (as it is used multiple times in the code below)?",
+      "range": {
+        "startLine": 249,
+        "startChar": 32,
+        "endLine": 249,
+        "endChar": 35
+      },
+      "revId": "6bd8ad035ff7d582f6109c9f6e46b0dbcd12647b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_ace34ec0",
+        "filename": "algorithms/rappor/basic_rappor_analyzer_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-21T22:26:11Z",
+      "side": 1,
+      "message": "This is not the right test to apply (why 100 degrees of freedom, for example?).",
+      "range": {
+        "startLine": 265,
+        "startChar": 31,
+        "endLine": 266,
+        "endChar": 37
+      },
+      "revId": "6bd8ad035ff7d582f6109c9f6e46b0dbcd12647b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_2c20be0f",
+        "filename": "algorithms/rappor/basic_rappor_analyzer_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-21T22:26:11Z",
+      "side": 1,
+      "message": "Can we make p + q even larger? Say, p \u003d .5 and q \u003d .9?",
+      "range": {
+        "startLine": 508,
+        "startChar": 49,
+        "endLine": 508,
+        "endChar": 62
+      },
+      "revId": "6bd8ad035ff7d582f6109c9f6e46b0dbcd12647b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_acf58e64",
+        "filename": "algorithms/rappor/basic_rappor_analyzer_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-21T22:26:11Z",
+      "side": 1,
+      "message": "Can we make p + q even smaller? Say, p \u003d .05, q \u003d .5?",
+      "range": {
+        "startLine": 532,
+        "startChar": 48,
+        "endLine": 532,
+        "endChar": 62
+      },
+      "revId": "6bd8ad035ff7d582f6109c9f6e46b0dbcd12647b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_4cd41ad6",
+        "filename": "algorithms/rappor/basic_rappor_analyzer_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2016-12-21T22:26:11Z",
+      "side": 1,
+      "message": "Should we also test other combinations, where p + q \u003c\u003e 1?",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 39
+      },
+      "revId": "6bd8ad035ff7d582f6109c9f6e46b0dbcd12647b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
