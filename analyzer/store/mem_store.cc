@@ -18,51 +18,84 @@
 
 namespace cobalt {
 namespace analyzer {
+namespace store {
 
-MemStoreSingleton& MemStoreSingleton::instance() {
+typedef std::map<std::string, std::map<std::string, std::string>> ImplMapType;
+
+MemStoreSingleton& MemStoreSingleton::Instance() {
   static MemStoreSingleton singleton;
 
   return singleton;
 }
 
-int MemStoreSingleton::put(const std::string& key, const std::string& val) {
-  data_[key] = val;
-
-  VLOG(1) << "put: " << to_string(key, val);
-
-  return 0;
+Status MemStoreSingleton::WriteRow(Table table, std::string row_key,
+                                   std::vector<std::string> column_names,
+                                   std::vector<std::string> column_values) {
+  ImplMapType& rows =
+      (table == kObservations ? observation_rows_ : report_rows_);
+  if (column_names.size() != column_values.size()) {
+    return kInvalidArguments;
+  }
+  rows[row_key].clear();
+  for (int i = 0; i < column_names.size(); i++) {
+    rows[row_key][column_names[i]] = column_values[i];
+  }
+  return kOK;
 }
 
-int MemStoreSingleton::get(const std::string& key, std::string* out) {
-  auto i = data_.find(key);
-
-  if (i == data_.end())
-    return -1;
-
-  *out = i->second;
-
-  return 0;
-}
-
-std::string MemStoreSingleton::to_string(const std::string& key,
-                                         const std::string& val) {
-  std::ostringstream oss;
-
-  oss << "Key [" << key << "]";
-  oss << " Val sz " << val.size() << " [";
-
-  for (int i = 0; i < val.size(); i++) {
-    char tmp[3];
-
-    snprintf(tmp, sizeof(tmp), "%.2x", val[i]);
-
-    oss << tmp << " ";
+Store::ReadResponse MemStoreSingleton::ReadRows(
+    Table table, std::string start_row_key, bool inclusive,
+    std::string limit_row_key, std::vector<std::string> columns,
+    size_t max_rows) {
+  if (max_rows == 0 || max_rows > 100) {
+    max_rows = 100;
   }
 
-  oss << "]";
+  ImplMapType& rows =
+      (table == kObservations ? observation_rows_ : report_rows_);
 
-  return oss.str();
+  // Find the first row of the range (inclusive or exclusive)
+  ImplMapType::iterator start_iterator;
+  if (inclusive) {
+    start_iterator = rows.lower_bound(start_row_key);
+  } else {
+    start_iterator = rows.upper_bound(start_row_key);
+  }
+
+  // Find the least row greater than or equal to limit_row_key.
+  ImplMapType::iterator limit_iterator = rows.lower_bound(limit_row_key);
+
+  ReadResponse read_response;
+  read_response.more_available = false;
+
+  // Iterate through the rows of the range.
+  for (ImplMapType::iterator row_iterator = start_iterator;
+       row_iterator != limit_iterator; row_iterator++) {
+    if (read_response.rows.size() == max_rows) {
+      read_response.more_available = true;
+      break;
+    }
+    // For each row add a row to read_response.
+    read_response.rows.emplace_back();
+    // Our map key is the row key.
+    read_response.rows.back().key = row_iterator->first;
+    // Our map value is a map of column-name to column-value.
+    auto& column_values = read_response.rows.back().column_values;
+    // Iterate through this sub-map.
+    for (const auto& pair : row_iterator->second) {
+      // For each element of the sub-map add a ColumnValue to column_values.
+      column_values.emplace_back();
+      // Our sub-map keys are the column names.
+      column_values.back().name = pair.first;
+      // Our sub-map values are the column values.
+      column_values.back().value = pair.second;
+    }
+  }
+
+  read_response.status = kOK;
+  return read_response;
 }
 
+}  // namespace store
 }  // namespace analyzer
 }  // namespace cobalt

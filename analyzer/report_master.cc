@@ -40,6 +40,10 @@ using cobalt::config::ReportRegistry;
 namespace cobalt {
 namespace analyzer {
 
+using store::MakeStore;
+using store::ObservationStore;
+using store::Store;
+
 DEFINE_string(metrics, "", "Metrics definition file");
 DEFINE_string(reports, "", "Reports definition file");
 DEFINE_string(encodings, "", "Encodings definition file");
@@ -63,7 +67,8 @@ class ReportMaster {
       : metrics_(new MetricRegistry),
         reports_(new ReportRegistry),
         encodings_(new EncodingRegistry),
-        store_(store) {}
+        store_(store),
+        observation_store_(new ObservationStore(store)) {}
 
   void Start() {
     load_configuration();
@@ -104,8 +109,8 @@ class ReportMaster {
   void run_reports() {
     LOG(INFO) << "Report cycle";
 
-    std::unique_ptr<ReportGenerator> report_generator(
-        new ReportGenerator(metrics_, reports_, encodings_, store_));
+    std::unique_ptr<ReportGenerator> report_generator(new ReportGenerator(
+        metrics_, reports_, encodings_, observation_store_));
 
     for (const ReportConfig& config : *reports_) {
       report_generator->GenerateReport(config);
@@ -116,6 +121,7 @@ class ReportMaster {
   std::shared_ptr<ReportRegistry> reports_;
   std::shared_ptr<EncodingRegistry> encodings_;
   std::shared_ptr<Store> store_;
+  std::shared_ptr<ObservationStore> observation_store_;
 };
 
 void report_master_main() {
