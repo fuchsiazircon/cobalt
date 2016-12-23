@@ -101,8 +101,10 @@ def _lint(args):
   golint.main()
 
 def _test(args):
-  test_runner.run_all_tests(['gtests'])
-  test_runner.run_all_tests(['go_tests'])
+  if args.mode == 'All':
+    test_runner.run_all_tests(['gtests'])
+    test_runner.run_all_tests(['go_tests'])
+  test_runner.run_all_tests(['gtests_integration'], bigtable_emulator=True)
 
 # Files and directories in the out directory to NOT delete when doing
 # a partial clean.
@@ -256,6 +258,9 @@ def main():
   sub_parser = subparsers.add_parser('test', parents=[parent_parser],
     help='Runs Cobalt tests. You must build first.')
   sub_parser.set_defaults(func=_test)
+  sub_parser.add_argument('--mode',
+      help='Options are "All" (the default), "Integration"',
+      default='All')
 
   sub_parser = subparsers.add_parser('clean', parents=[parent_parser],
     help='Deletes some or all of the build products.')
@@ -313,6 +318,8 @@ def main():
   os.environ["PATH"] = \
       "%s/bin" % SYSROOT_DIR \
       + os.pathsep + "%s/gcloud/google-cloud-sdk/bin" % SYSROOT_DIR \
+      + os.pathsep + \
+      "%s/gcloud/google-cloud-sdk/platform/bigtable-emulator" % SYSROOT_DIR \
       + os.pathsep + os.environ["PATH"]
 
   os.environ["LD_LIBRARY_PATH"] = "%s/lib" % SYSROOT_DIR

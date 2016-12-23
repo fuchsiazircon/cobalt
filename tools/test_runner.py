@@ -26,7 +26,11 @@ SRC_ROOT_DIR = os.path.join(THIS_DIR, os.pardir)
 
 _logger = logging.getLogger()
 
-def run_all_tests(dirs):
+def start_bigtable_emulator():
+  print "Starting the Cloud Bigtable Emulator on port 9000..."
+  return subprocess.Popen(['cbtemulator'])
+
+def run_all_tests(dirs, bigtable_emulator=False):
   tdir = os.path.abspath(os.path.join(SRC_ROOT_DIR, 'out', *dirs))
 
   if not os.path.exists(tdir):
@@ -35,10 +39,17 @@ def run_all_tests(dirs):
     print "Run 'cobaltb.py build' first."
     return
   print "Running all tests in %s " % tdir
+  bt_emulator_process = None
+  if bigtable_emulator:
+    bt_emulator_process = start_bigtable_emulator()
   for test_executable in os.listdir(tdir):
     print "Running %s..." % test_executable
     path = os.path.abspath(os.path.join(tdir, test_executable))
-    subprocess.check_call([path, '--logtostderr=1'], shell=True)
+    subprocess.call([path, '--logtostderr=1'], shell=True)
     print "DONE!"
+  if bt_emulator_process is not None:
+    print "Killing Cloud Bigtable Emulator"
+    bt_emulator_process.terminate()
+    bt_emulator_process.kill()
 
 
