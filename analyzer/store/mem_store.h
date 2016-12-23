@@ -45,8 +45,10 @@ class MemStoreSingleton {
 // instances.
 class MemStore : public Store {
  public:
-  int put(const std::string& key, const std::string& val) override {
-    return MemStoreSingleton::instance().put(key, val);
+  Status WriteRow(Table table, std::string row_key,
+                  std::vector<std::string> column_names,
+                  std::vector<std::string> column_values) override {
+    return kOK;
   }
 
   int get(const std::string& key, std::string* out) override {

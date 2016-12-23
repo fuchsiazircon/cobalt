@@ -18,17 +18,56 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace cobalt {
 namespace analyzer {
 
+enum Status {
+  kOK = 0,
+  kInvalidArguments,
+  kOperationFailed
+};
+
 // Interface to a key value store.
 class Store {
  public:
+  enum Table {
+    kObservations,
+    kReports
+  };
+
   virtual ~Store() = 0;
 
-  // Returns 0 on success.
-  virtual int put(const std::string& key, const std::string& val) = 0;
+  virtual Status WriteRow(Table table, std::string row_key,
+                       std::vector<std::string> column_names,
+                       std::vector<std::string> column_values) = 0;
+
+  struct ColumnValue {
+    std::string name;
+    std::string value;
+  }
+
+  struct Row {
+    std::string key;
+    std::vector<ColumnValue> column_values;
+  };
+
+  // The return value from QueryObservations.
+  struct ReadResponse {
+    // status will be kOK on success or an error status on failure.
+    // If there was an error then the other fields of QueryResponse
+    // should be ignored.
+    Status status;
+
+    // If status is kOK then this is the list of rows.
+    std::vector<Row> rows;
+  };
+
+  virtual ReadResponse ReadRows(Table table, std::string start_row_key,
+                                std::string limit_row_key,
+                                std::vector<std::string> columns,
+                                size_t max_rows) = 0;
 
   // Returns 0 on success.
   virtual int get(const std::string& key, std::string* out) = 0;
@@ -43,8 +82,7 @@ class Store {
   //
   // Returns 0 on success
   virtual int get_range(const std::string& start, const std::string& end,
-                        std::map<std::string, std::string>* out)
-                        = 0;
+                        std::map<std::string, std::string>* out) = 0;
 };
 
 // This is a factory method that'll create a Store based on command line flags.

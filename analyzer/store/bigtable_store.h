@@ -40,7 +40,10 @@ class BigtableStore : public Store {
   // Returns non-zero on error.
   int initialize(bool init_schema);
 
-  int put(const std::string& key, const std::string& val) override;
+  Status WriteRow(Table table, std::string row_key,
+                  std::vector<std::string> column_names,
+                  std::vector<std::string> column_values) override;
+
   int get(const std::string& key, std::string* out) override;
 
   int get_range(const std::string& start, const std::string& end,
@@ -49,8 +52,9 @@ class BigtableStore : public Store {
  private:
   int setup_connection();
   int init_schema();
+  std::string TableName(Store::Table table);
 
-  std::unique_ptr<google::bigtable::v2::Bigtable::Stub> data_;
+  std::unique_ptr<google::bigtable::v2::Bigtable::Stub> bt_;
   std::unique_ptr<google::bigtable::admin::v2::BigtableTableAdmin::Stub> admin_;
   std::string table_name_;
 };

@@ -55,19 +55,10 @@ ReportGenerator::ReportGenerator(std::shared_ptr<MetricRegistry> metrics,
 void ReportGenerator::GenerateReport(const ReportConfig& config) {
   LOG(INFO) << "Running report " << config.name();
 
-  // Read the part of the DB pertinent to this report.
-  ObservationKey keys[2];  // start, end keys.
-
-  keys[1].set_max();
-
-  for (ObservationKey& key : keys) {
-    key.set_customer(config.customer_id());
-    key.set_project(config.project_id());
-    key.set_metric(config.metric_id());
-  }
 
   std::map<std::string, std::string> db;
-  int rc = store_->get_range(keys[0].MakeKey(), keys[1].MakeKey(), &db);
+  // TODO(rudominer) Fix this.
+  int rc = store_->get_range("", "", &db);
 
   if (rc != 0) {
     LOG(ERROR) << "get_range() error: " << rc;
