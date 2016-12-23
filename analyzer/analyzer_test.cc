@@ -76,7 +76,7 @@ TEST_F(AnalyzerFunctionalTest, TestGRPC) {
   EncryptedMessage* encrypted_observation = req.add_encrypted_observation();
   encrypted_observation->set_ciphertext("hello");
 
-  Status status = analyzer->AddObservations(&context, req, &resp);
+  grpc::Status status = analyzer->AddObservations(&context, req, &resp);
   ASSERT_TRUE(status.ok());
 
   // Check that an item got inserted into the store
