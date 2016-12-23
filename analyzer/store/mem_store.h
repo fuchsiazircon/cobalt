@@ -17,48 +17,67 @@
 
 #include <map>
 #include <string>
+#include <vector>
 
 #include "analyzer/store/store.h"
 
 namespace cobalt {
 namespace analyzer {
+namespace store {
 
-// A singleton in-memory key value store using std::map.
-class MemStoreSingleton {
+// An in-memory implementation of Store.
+class MemStoreSingleton : public Store {
  public:
-  static MemStoreSingleton& instance();
-  int put(const std::string& key, const std::string& val);
-  int get(const std::string& key, std::string* out);
+  static MemStoreSingleton& Instance();
+
+  Status WriteRow(Table table, std::string row_key,
+                  std::vector<std::string> column_names,
+                  std::vector<std::string> column_values) override;
+
+  ReadResponse ReadRows(Table table, std::string start_row_key, bool inclusive,
+                        std::string limit_row_key,
+                        std::vector<std::string> columns,
+                        size_t max_rows) override;
+
+  // Deletes all data from the store.
+  void Clear() {
+    observation_rows_.clear();
+    report_rows_.clear();
+  }
 
  private:
   MemStoreSingleton() {}
 
-  // Used for debugging.  Will return a formatted version of the key and value.
-  std::string to_string(const std::string& key, const std::string& val);
-
-  std::map<std::string, std::string> data_;
-
-  friend class AnalyzerFunctionalTest;
+  std::map<std::string, std::map<std::string, std::string>> observation_rows_,
+      report_rows_;
 };
 
-// An in-memory store.  The backing store is a singleton shared by all MemStore
-// instances.
+// An in-memory implementation of Store. The backing store is a singleton shared
+// by all MemStore instances.
 class MemStore : public Store {
  public:
-  int put(const std::string& key, const std::string& val) override {
-    return MemStoreSingleton::instance().put(key, val);
+  Status WriteRow(Table table, std::string row_key,
+                  std::vector<std::string> column_names,
+                  std::vector<std::string> column_values) override {
+    return MemStoreSingleton::Instance().WriteRow(table, row_key, column_names,
+                                                  column_values);
   }
 
-  int get(const std::string& key, std::string* out) override {
-    return MemStoreSingleton::instance().get(key, out);
+  ReadResponse ReadRows(Table table, std::string start_row_key, bool inclusive,
+                        std::string limit_row_key,
+                        std::vector<std::string> columns,
+                        size_t max_rows) override {
+    return MemStoreSingleton::Instance().ReadRows(
+        table, start_row_key, inclusive, limit_row_key, columns, max_rows);
   }
 
-  int get_range(const std::string& start, const std::string& end,
-                std::map<std::string, std::string>* out) override {
-    return -1;  // TODO(bittau): implement this.
+  // Deletes all data from the store.
+  void Clear() {
+    MemStoreSingleton::Instance().Clear();
   }
 };
 
+}  // namespace store
 }  // namespace analyzer
 }  // namespace cobalt
 

@@ -21,6 +21,7 @@
 
 namespace cobalt {
 namespace analyzer {
+namespace store {
 
 DEFINE_string(table, "",
   "Bigtable table name."
@@ -44,5 +45,6 @@ std::unique_ptr<Store> MakeStore(bool init_schema) {
   return std::unique_ptr<Store>(store);
 }
 
+}  // namespace store
 }  // namespace analyzer
 }  // namespace cobalt
