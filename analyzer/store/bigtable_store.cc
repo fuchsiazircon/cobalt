@@ -17,8 +17,11 @@
 #include <glog/logging.h>
 #include <google/bigtable/v2/data.pb.h>
 
+#include <algorithm>
 #include <map>
 #include <string>
+#include <utility>
+#include <vector>
 
 using google::bigtable::v2::Bigtable;
 using google::bigtable::v2::MutateRowRequest;
@@ -33,165 +36,189 @@ using google::bigtable::admin::v2::BigtableTableAdmin;
 using google::bigtable::admin::v2::ColumnFamily;
 using google::bigtable::admin::v2::CreateTableRequest;
 using google::bigtable::admin::v2::GetTableRequest;
-using google::bigtable::admin::v2::Table;
 using grpc::ClientContext;
 using grpc::ClientReader;
-using grpc::Status;
+
+typedef google::bigtable::admin::v2::Table BtTable;
 
 namespace cobalt {
 namespace analyzer {
+namespace store {
+
+namespace {
+static const char kColumnFamilyName[] = "data";
+
+// Don't request more than this many rows in a single read.
+static const size_t kMaxRows = 100;
+}  // namespace
 
 BigtableStore::BigtableStore(const std::string& table_name)
     : table_name_(table_name) {}
 
+BigtableStore::BigtableStore(std::string table_name,
+                             std::shared_ptr<grpc::Channel> grpc_channel)
+    : table_name_(std::move(table_name)) {
+  bt_ = Bigtable::NewStub(grpc_channel);
+}
+
 int BigtableStore::initialize(bool should_init_schema) {
-  int rc;
-
-  if ((rc = setup_connection()))
-    return rc;
-
-  if (should_init_schema && (rc = init_schema()))
-    return rc;
-
+  // TODO(rudominer)
   return 0;
 }
 
-// Connects to bigtable or the emulator.
-int BigtableStore::setup_connection() {
-  std::shared_ptr<grpc::ChannelCredentials> creds;
-  const char* host_data = "bigtable.googleapis.com";
-  const char* host_admin = "bigtableadmin.googleapis.com";
+std::string BigtableStore::TableName(DataStore::Table table) {
+  switch (table) {
+    case kObservations:
+      return table_name_;
 
-  // Check to see if we're running on the emulator.
-  const char* emulator = getenv("BIGTABLE_EMULATOR_HOST");
+    case kReports:
+      return ("TODO(rudominer) Need to support multiple table names.");
 
-  if (emulator) {
-    LOG(INFO) << "Using the Bigtable emulator";
-    host_data = host_admin = emulator;
-    creds = grpc::InsecureChannelCredentials();
-  } else {
-    // GOOGLE_APPLICATION_CREDENTIALS must be set or you'll hit asserts when
-    // running locally and target Bigtable on Google Cloud.
-    creds = grpc::GoogleDefaultCredentials();
+    default:
+      CHECK(false) << "unexpected table: " << table;
   }
-
-  data_ = Bigtable::NewStub(grpc::CreateChannel(host_data, creds));
-  admin_ = BigtableTableAdmin::NewStub(grpc::CreateChannel(host_admin, creds));
-
-  return 0;
 }
 
-// Sets up tables if they do not exist.
-int BigtableStore::init_schema() {
-  ClientContext get_ctx;
-
-  GetTableRequest get_req;
-  Table get_resp;
-  get_req.set_name(table_name_);
-
-  // if the table exists, do nothing
-  Status get_s = admin_->GetTable(&get_ctx, get_req, &get_resp);
-  if (get_s.ok())
-    return 0;
-
-  // otherwise, create the table
-  LOG(INFO) << "Couldn't find table: " << get_s.error_message();
-  LOG(INFO) << "Creating the observations table.";
-
-  CreateTableRequest create_req;
-  Table create_resp;
-
-  // figure out the parent and table_id
-  const char *table_name = table_name_.c_str();
-  const char *p = strstr(table_name, "/tables/");
-
-  if (!p) {
-    LOG(ERROR) << "Bad table name: " << table_name_;
-    return -1;
-  }
-
-  std::string parent(table_name, p - table_name);
-  std::string table_id(p + 8);
-
-  create_req.set_parent(parent);
-  create_req.set_table_id(table_id);
-
-  // setup columns.
-  Table* create_req_tab = create_req.mutable_table();
-  (*create_req_tab->mutable_column_families())["data"] = ColumnFamily();
-
-  // do request.
-  ClientContext create_ctx;
-  Status create_s = admin_->CreateTable(&create_ctx, create_req, &create_resp);
-
-  if (!create_s.ok()) {
-    LOG(ERROR) << "Can't create table: " << create_s.error_message();
-    return -1;
-  }
-
-  return 0;
-}
-
-int BigtableStore::put(const std::string& key, const std::string& val) {
-  ClientContext context;
+Status BigtableStore::WriteRow(DataStore::Table table, DataStore::Row row) {
   MutateRowRequest req;
-  MutateRowResponse resp;
+  req.set_table_name(TableName(table));
+  req.mutable_row_key()->swap(row.key);
 
-  req.set_table_name(table_name_);
-  req.set_row_key(key);
-
-  Mutation_SetCell* cell = req.add_mutations()->mutable_set_cell();
-  cell->set_family_name("data");
-  cell->set_value(val);
-
-  Status s = data_->MutateRow(&context, req, &resp);
-
-  if (!s.ok()) {
-    LOG(ERROR) << "Put failed: " << s.error_message();
-    return -1;
+  for (auto it = row.column_values.begin(); it != row.column_values.end();
+       it++) {
+    Mutation_SetCell* cell = req.add_mutations()->mutable_set_cell();
+    cell->set_family_name(kColumnFamilyName);
+    // Note how we copy the map key but swap the map value. It is not possible
+    // to swap a map key.
+    cell->set_column_qualifier(it->first);
+    cell->mutable_value()->swap(it->second);
   }
 
-  return 0;
-}
-
-int BigtableStore::get(const std::string& key, std::string* out) {
-  return -1;
-}
-
-int BigtableStore::get_range(const std::string& start, const std::string& end,
-                             std::map<std::string, std::string>* out) {
   ClientContext context;
+  MutateRowResponse resp;
+  grpc::Status status = bt_->MutateRow(&context, req, &resp);
+
+  if (!status.ok()) {
+    // TODO(rudominer) Consider doing a retry here. Consider if this
+    // method should be asynchronous.
+    LOG(ERROR) << "Error during WriteRow: " << status.error_message();
+    return kOperationFailed;
+  }
+
+  return kOK;
+}
+
+BigtableStore::ReadResponse BigtableStore::ReadRows(
+    Table table, std::string start_row_key, bool inclusive,
+    std::string limit_row_key, std::vector<std::string> column_names,
+    size_t max_rows) {
   ReadRowsRequest req;
+  req.set_table_name(TableName(table));
+
+  RowSet* rowset = req.mutable_rows();
+  RowRange* row_range = rowset->add_row_ranges();
+
+  if (inclusive) {
+    row_range->set_start_key_closed(start_row_key);
+  } else {
+    row_range->set_start_key_open(start_row_key);
+  }
+  // TODO(rudominer) Handle limit_row_key = ""
+  row_range->set_end_key_open(limit_row_key);
+
+  if (!column_names.empty()) {
+    std::string column_filter;
+    bool first = true;
+    for (auto& column_name : column_names) {
+      if (!first) {
+        column_filter += "|";
+      }
+      column_filter += column_name;
+      first = false;
+    }
+    req.mutable_filter()->mutable_column_qualifier_regex_filter()->swap(
+        column_filter);
+  }
+
+  if (max_rows == 0 || max_rows > kMaxRows) {
+    max_rows = kMaxRows;
+  }
+  req.set_rows_limit(max_rows + 1);
+
+  ClientContext context;
+  auto reader(bt_->ReadRows(&context, req));
+
+  ReadResponse read_response;
+  read_response.more_available = false;
+
   ReadRowsResponse resp;
-
-  req.set_table_name(table_name_);
-
-  RowSet* rs = req.mutable_rows();
-  RowRange* rr = rs->add_row_ranges();
-
-  if (start != "")
-    rr->set_start_key_closed(start);
-
-  if (end != "")
-    rr->set_end_key_closed(end);
-
-  auto reader(data_->ReadRows(&context, req));
-
-  while (reader->Read(&resp)) {
-    for (const ReadRowsResponse_CellChunk& chunk : resp.chunks()) {
-      (*out)[chunk.row_key()] = chunk.value();
+  size_t num_complete_rows_read = 0;
+  std::string last_written_column_name = "";
+  bool done = false;
+  while (reader->Read(&resp) && !done) {
+    for (const auto& chunk : resp.chunks()) {
+      if (num_complete_rows_read == max_rows) {
+        read_response.more_available = true;
+        done = true;
+        break;
+      }
+      if (read_response.rows.empty() ||
+          read_response.rows.back().key != chunk.row_key()) {
+        read_response.rows.emplace_back();
+        read_response.rows.back().key = chunk.row_key();
+        last_written_column_name = "";
+      }
+      auto& row = read_response.rows.back();
+      std::string& column_name = last_written_column_name;
+      if (!chunk.has_qualifier()) {
+        DCHECK(!last_written_column_name.empty());
+      } else {
+        column_name = chunk.qualifier().value();
+        last_written_column_name = column_name;
+      }
+      row.column_values[column_name] =
+          row.column_values[column_name] + chunk.value();
+      if (chunk.commit_row()) {
+        num_complete_rows_read++;
+      }
+      // TODO(rudominer) Handle chunk.reset_row().
     }
   }
 
-  Status s = reader->Finish();
+  grpc::Status status = reader->Finish();
 
-  if (!s.ok()) {
-    LOG(ERROR) << "get_range failed: " << s.error_message();
-    return -1;
+  if (!status.ok()) {
+    // TODO(rudominer) Consider doing a retry here. Consider if this
+    // method should be asynchronous.
+    LOG(ERROR) << "Error during ReadRows: " << status.error_message();
+    read_response.status = kOperationFailed;
+    return read_response;
   }
 
-  return 0;
+  read_response.status = kOK;
+  return read_response;
 }
 
+Status BigtableStore::DeleteRow(Table table, std::string row_key) {
+  MutateRowRequest req;
+  req.set_table_name(TableName(table));
+  req.mutable_row_key()->swap(row_key);
+  req.add_mutations()->mutable_delete_from_row();
+
+  ClientContext context;
+  MutateRowResponse resp;
+  grpc::Status status = bt_->MutateRow(&context, req, &resp);
+
+  if (!status.ok()) {
+    // TODO(rudominer) Consider doing a retry here. Consider if this
+    // method should be asynchronous.
+    LOG(ERROR) << "Error during DeleteRow: " << status.error_message();
+    return kOperationFailed;
+  }
+
+  return kOK;
+}
+
+}  // namespace store
 }  // namespace analyzer
 }  // namespace cobalt
