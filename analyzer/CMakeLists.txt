@@ -18,6 +18,7 @@ set(ANALYZER_SRCS
     report_master.cc
     store/bigtable_store.cc
     store/mem_store.cc
+    store/observation_store.cc
     store/store.cc
     )
 
