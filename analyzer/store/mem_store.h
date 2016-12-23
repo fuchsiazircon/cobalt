@@ -17,13 +17,14 @@
 
 #include <map>
 #include <string>
+#include <vector>
 
 #include "analyzer/store/store.h"
 
 namespace cobalt {
 namespace analyzer {
 
-// A singleton in-memory key value store using std::map.
+// An in-memory implementation of Store.
 class MemStoreSingleton {
  public:
   static MemStoreSingleton& instance();
@@ -41,21 +42,23 @@ class MemStoreSingleton {
   friend class AnalyzerFunctionalTest;
 };
 
-// An in-memory store.  The backing store is a singleton shared by all MemStore
+// An in-memory store. The backing store is a singleton shared by all MemStore
 // instances.
 class MemStore : public Store {
  public:
-  int put(const std::string& key, const std::string& val) override {
-    return MemStoreSingleton::instance().put(key, val);
+  Status WriteRow(Table table, std::string row_key,
+                  std::vector<std::string> column_names,
+                  std::vector<std::string> column_values) override {
+    // TODO(rudominer) Implement this.
+    return kOK;
   }
 
-  int get(const std::string& key, std::string* out) override {
-    return MemStoreSingleton::instance().get(key, out);
-  }
-
-  int get_range(const std::string& start, const std::string& end,
-                std::map<std::string, std::string>* out) override {
-    return -1;  // TODO(bittau): implement this.
+  ReadResponse ReadRows(Table table, std::string start_row_key, bool inclusive,
+                        std::string limit_row_key,
+                        std::vector<std::string> columns,
+                        size_t max_rows) override {
+    // TODO(rudominer) Implement this.
+    return ReadResponse();
   }
 };
 
