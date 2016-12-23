@@ -31,6 +31,7 @@ enable_language(CXX)
 
 SET (DIR_GTESTS "${CMAKE_BINARY_DIR}/gtests")
 SET (DIR_SYSROOT "${CMAKE_SOURCE_DIR}/sysroot")
+SET (DIR_GTESTS_INTEGRATION "${CMAKE_BINARY_DIR}/gtests_integration")
 
 # Note - we specify the exact library version because dev environments have
 # protobuf.so.8 (v2) preinstalled in a higher priority search path.  Instead we

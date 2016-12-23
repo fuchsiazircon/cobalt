@@ -20,6 +20,36 @@ namespace store {
 
 DataStore::~DataStore() {}
 
+Status DataStore::DeleteRows(DataStore::Table table, std::string start_row_key,
+                             bool inclusive, std::string limit_row_key) {
+  bool more_available = false;
+  std::string interval_start_row = std::move(start_row_key);
+  do {
+    std::vector<std::string> column_names;
+    ReadResponse read_response =
+        ReadRows(table, std::move(interval_start_row), inclusive,
+                 std::move(limit_row_key), column_names, 0);
+    if (read_response.status != kOK) {
+      return read_response.status;
+    }
+    if (read_response.rows.empty()) {
+      return kOK;
+    }
+    // Copy the last row key now to be the interval_start_row for next time
+    // through the loop. Later we will move the string so we need to copy it
+    // now.
+    interval_start_row = read_response.rows.back().key;
+    for (auto& row : read_response.rows) {
+      Status status = DeleteRow(table, std::move(row.key));
+      if (status != kOK) {
+        return status;
+      }
+    }
+    more_available = read_response.more_available;
+  } while (more_available);
+  return kOK;
+}
+
 }  // namespace store
 }  // namespace analyzer
 }  // namespace cobalt
