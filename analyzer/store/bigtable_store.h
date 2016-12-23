@@ -15,18 +15,20 @@
 #ifndef COBALT_ANALYZER_STORE_BIGTABLE_STORE_H_
 #define COBALT_ANALYZER_STORE_BIGTABLE_STORE_H_
 
-#include <google/bigtable/v2/bigtable.grpc.pb.h>
 #include <google/bigtable/admin/v2/bigtable_table_admin.grpc.pb.h>
+#include <google/bigtable/v2/bigtable.grpc.pb.h>
 #include <grpc++/grpc++.h>
 
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "analyzer/store/store.h"
 
 namespace cobalt {
 namespace analyzer {
+namespace store {
 
 // A key value store implemented on Google Cloud Bigtable
 class BigtableStore : public Store {
@@ -40,21 +42,26 @@ class BigtableStore : public Store {
   // Returns non-zero on error.
   int initialize(bool init_schema);
 
-  int put(const std::string& key, const std::string& val) override;
-  int get(const std::string& key, std::string* out) override;
+  Status WriteRow(Table table, std::string row_key,
+                  std::vector<std::string> column_names,
+                  std::vector<std::string> column_values) override;
 
-  int get_range(const std::string& start, const std::string& end,
-                std::map<std::string, std::string>* out) override;
+  ReadResponse ReadRows(Table table, std::string start_row_key, bool inclusive,
+                        std::string limit_row_key,
+                        std::vector<std::string> columns,
+                        size_t max_rows) override;
 
  private:
   int setup_connection();
   int init_schema();
+  std::string TableName(Store::Table table);
 
-  std::unique_ptr<google::bigtable::v2::Bigtable::Stub> data_;
+  std::unique_ptr<google::bigtable::v2::Bigtable::Stub> bt_;
   std::unique_ptr<google::bigtable::admin::v2::BigtableTableAdmin::Stub> admin_;
   std::string table_name_;
 };
 
+}  // namespace store
 }  // namespace analyzer
 }  // namespace cobalt
 
