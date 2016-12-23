@@ -17,6 +17,7 @@
 
 #include <map>
 #include <string>
+#include <vector>
 
 #include "analyzer/store/store.h"
 
@@ -45,17 +46,19 @@ class MemStoreSingleton {
 // instances.
 class MemStore : public Store {
  public:
-  int put(const std::string& key, const std::string& val) override {
-    return MemStoreSingleton::instance().put(key, val);
+  Status WriteRow(Table table, std::string row_key,
+                  std::vector<std::string> column_names,
+                  std::vector<std::string> column_values) override {
+    // TODO(rudominer) Implement this.
+    return kOK;
   }
 
-  int get(const std::string& key, std::string* out) override {
-    return MemStoreSingleton::instance().get(key, out);
-  }
-
-  int get_range(const std::string& start, const std::string& end,
-                std::map<std::string, std::string>* out) override {
-    return -1;  // TODO(bittau): implement this.
+  ReadResponse ReadRows(Table table, std::string start_row_key, bool inclusive,
+                        std::string limit_row_key,
+                        std::vector<std::string> columns,
+                        size_t max_rows) override {
+    // TODO(rudominer) Implement this.
+    return ReadResponse();
   }
 };
 
