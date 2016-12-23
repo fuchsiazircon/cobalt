@@ -18,17 +18,31 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace cobalt {
 namespace analyzer {
 
+enum Status {
+  kOK = 0,
+  kInvalidArguments,
+  kOperationFailed
+};
+
 // Interface to a key value store.
 class Store {
  public:
+  enum Table {
+    kObservations,
+    kReports
+  };
+
   virtual ~Store() = 0;
 
   // Returns 0 on success.
-  virtual int put(const std::string& key, const std::string& val) = 0;
+  virtual Status WriteRow(Table table, std::string row_key,
+                       std::vector<std::string> column_names,
+                       std::vector<std::string> column_values) = 0;
 
   // Returns 0 on success.
   virtual int get(const std::string& key, std::string* out) = 0;
@@ -43,8 +57,7 @@ class Store {
   //
   // Returns 0 on success
   virtual int get_range(const std::string& start, const std::string& end,
-                        std::map<std::string, std::string>* out)
-                        = 0;
+                        std::map<std::string, std::string>* out) = 0;
 };
 
 // This is a factory method that'll create a Store based on command line flags.

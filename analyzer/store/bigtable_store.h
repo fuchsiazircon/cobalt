@@ -40,7 +40,10 @@ class BigtableStore : public Store {
   // Returns non-zero on error.
   int initialize(bool init_schema);
 
-  int put(const std::string& key, const std::string& val) override;
+  Status WriteRow(Table table, std::string row_key,
+                  std::vector<std::string> column_names,
+                  std::vector<std::string> column_values) override;
+
   int get(const std::string& key, std::string* out) override;
 
   int get_range(const std::string& start, const std::string& end,
