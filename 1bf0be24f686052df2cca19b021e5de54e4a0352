@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7a50a83_6eed3545",
+        "filename": "infra/recipes/cobalt.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2016-12-24T04:43:54Z",
+      "side": 1,
+      "message": "You\u0027ll also need the GenTests method.",
+      "revId": "1bf0be24f686052df2cca19b021e5de54e4a0352",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_8eeaf12b",
+        "filename": "infra/recipes/cobalt.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2016-12-24T04:43:54Z",
+      "side": 1,
+      "message": "nit: 2 empty lines here according to Google Python Style Guide",
+      "revId": "1bf0be24f686052df2cca19b021e5de54e4a0352",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_2e197d91",
+        "filename": "infra/recipes/cobalt.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2016-12-24T04:43:54Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "1bf0be24f686052df2cca19b021e5de54e4a0352",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
