@@ -16,6 +16,29 @@
       "revId": "5f0622a76b7d9e24ae36d0aefe6f72c91d8d86a8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7a50a83_b555b13b",
+        "filename": "infra/recipes/cobalt.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5395
+      },
+      "writtenOn": "2016-12-27T23:36:01Z",
+      "side": 1,
+      "message": "Also add a test case for CQ so that we get 100% coverage. You\u0027ll want a test case that passes in something for the patch_gerrit_url and gerrit_project properties, like so: https://fuchsia.googlesource.com/modules/+/master/infra/recipes/modules.py#63",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "5f0622a76b7d9e24ae36d0aefe6f72c91d8d86a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
