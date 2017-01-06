@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b7b632e5_6089ffb4",
+        "filename": "analyzer/store/data_store.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-06T21:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3777a248_2e32874d",
+      "range": {
+        "startLine": 109,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 14
+      },
+      "revId": "575ea6df3b89bdd79df90d448648309fb718ee36",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3777a248_8ea93b30",
         "filename": "analyzer/store/data_store.h",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b7b632e5_808613a5",
+        "filename": "analyzer/store/data_store.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-06T21:56:22Z",
+      "side": 1,
+      "message": "As discussed offline, the client of this code will pass in a row_key with inclusive\u003dtrue for the first page of results.",
+      "parentUuid": "3777a248_8ea93b30",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 57
+      },
+      "revId": "575ea6df3b89bdd79df90d448648309fb718ee36",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7b632e5_5db30831",
         "filename": "analyzer/store/data_store.h",
         "patchSetId": 4
@@ -59,6 +107,24 @@
       "writtenOn": "2017-01-06T21:19:28Z",
       "side": 1,
       "message": "interpretted -\u003e interpreted",
+      "revId": "575ea6df3b89bdd79df90d448648309fb718ee36",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b632e5_c049ebab",
+        "filename": "analyzer/store/data_store.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-06T21:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7b632e5_5db30831",
       "revId": "575ea6df3b89bdd79df90d448648309fb718ee36",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
