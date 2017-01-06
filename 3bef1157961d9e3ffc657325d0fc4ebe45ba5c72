@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b7b632e5_65b67424",
+        "filename": "analyzer/store/data_store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-06T18:53:32Z",
+      "side": 1,
+      "message": "Well this interface exposes no notion of creating tables so I\u0027d rather not give the impression that an arbitrary table name can be used. For the BigTable implementation the mapping to an actual BigTable table name will be an implementation detail. The idea here is just to specify which of a set of pre-defined tables you want to use. The parameter |table| in the methods will be used only in a switch statement so an Enum seems good to me.",
+      "parentUuid": "b7b632e5_ca93cfa9",
+      "revId": "3bef1157961d9e3ffc657325d0fc4ebe45ba5c72",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7b632e5_ea9893c6",
         "filename": "analyzer/store/data_store.h",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b7b632e5_a57ecc7d",
+        "filename": "analyzer/store/data_store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-06T18:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7b632e5_ea9893c6",
+      "revId": "3bef1157961d9e3ffc657325d0fc4ebe45ba5c72",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7b632e5_eac17394",
         "filename": "analyzer/store/data_store.h",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2017-01-06T18:09:00Z",
       "side": 1,
       "message": "How do you read all rows?  Does the empty limit_row_key have a special meaning or achieve that?",
+      "revId": "3bef1157961d9e3ffc657325d0fc4ebe45ba5c72",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b632e5_a5b08c24",
+        "filename": "analyzer/store/data_store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-06T18:53:32Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "b7b632e5_eac17394",
       "revId": "3bef1157961d9e3ffc657325d0fc4ebe45ba5c72",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
