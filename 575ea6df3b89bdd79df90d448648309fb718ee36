@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "3777a248_2e32874d",
+        "filename": "analyzer/store/data_store.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-01-06T21:46:41Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 109,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 14
+      },
+      "revId": "575ea6df3b89bdd79df90d448648309fb718ee36",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3777a248_8ea93b30",
+        "filename": "analyzer/store/data_store.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-01-06T21:46:41Z",
+      "side": 1,
+      "message": "If the only pattern where you expect start_row_key to be specified is when the caller got a ReadResponse with more_available specified, consider making this an opaque continuation token to accommodate a wider range of underlying storage systems.",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 57
+      },
+      "revId": "575ea6df3b89bdd79df90d448648309fb718ee36",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7b632e5_5db30831",
         "filename": "analyzer/store/data_store.h",
         "patchSetId": 4
