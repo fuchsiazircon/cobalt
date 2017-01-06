@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7b632e5_5db30831",
+        "filename": "analyzer/store/data_store.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2017-01-06T21:19:28Z",
+      "side": 1,
+      "message": "interpretted -\u003e interpreted",
+      "revId": "575ea6df3b89bdd79df90d448648309fb718ee36",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
