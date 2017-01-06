@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7b632e5_ca93cfa9",
+        "filename": "analyzer/store/data_store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2017-01-06T18:09:00Z",
+      "side": 1,
+      "message": "Should this just be a string of the table name?",
+      "revId": "3bef1157961d9e3ffc657325d0fc4ebe45ba5c72",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b632e5_ea9893c6",
+        "filename": "analyzer/store/data_store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2017-01-06T18:09:00Z",
+      "side": 1,
+      "message": "take a vector of columnvalue instead of the split arguments?",
+      "revId": "3bef1157961d9e3ffc657325d0fc4ebe45ba5c72",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b632e5_eac17394",
+        "filename": "analyzer/store/data_store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2017-01-06T18:09:00Z",
+      "side": 1,
+      "message": "How do you read all rows?  Does the empty limit_row_key have a special meaning or achieve that?",
+      "revId": "3bef1157961d9e3ffc657325d0fc4ebe45ba5c72",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
