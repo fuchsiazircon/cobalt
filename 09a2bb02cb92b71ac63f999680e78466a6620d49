@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b7b632e5_24147429",
+        "filename": "analyzer/store/observation_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-07T20:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7b632e5_c481f84f",
+      "revId": "09a2bb02cb92b71ac63f999680e78466a6620d49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7b632e5_845e202d",
         "filename": "analyzer/store/observation_store.h",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-01-07T18:15:07Z",
       "side": 1,
       "message": "Consider defining a type for the key as it\u0027ll probably be used in many places and may change, e.g.,:\n\nstruct MetricKey {\nuint32_t customer_id;\nuint32_t project_id;\nuint32_t metric_id;\n}",
+      "revId": "09a2bb02cb92b71ac63f999680e78466a6620d49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b632e5_c40c9820",
+        "filename": "analyzer/store/observation_store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-07T20:07:28Z",
+      "side": 1,
+      "message": "This is a good idea but it should be done once broadly for all of our C++ code instead of just for this file. I have created a bug:\nhttps://fuchsia.atlassian.net/browse/CB-32",
+      "parentUuid": "b7b632e5_845e202d",
       "revId": "09a2bb02cb92b71ac63f999680e78466a6620d49",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b7b632e5_c4e57820",
+        "filename": "analyzer/store/observation_store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-07T20:07:28Z",
+      "side": 1,
+      "message": "more_available doesn\u0027t work here because the granularity of the interface is not enough to specify individual rows. In other words if I\u0027m a client of this interface and I\u0027m told only that there are more available, I have no way of indicating from where to start for the next query. That is what the pagination_token gives me. \n\nIf you look at the do-while loop on lines 151-162 of observation_store_test.cc you can see how I expect this interface to be used, namely in a loop while !pagination_token.empty().\n\nBut your remark about it be confusing what happens if pagination_token is inconsistent with the rest of the arguments is a good observation. The answer is that if pagination_token is inconsistent with the rest of the arguments then kInvalidArguments is returned. I have added some comments clarifying all of this and also added a check in the code for it and also added a test for it.",
+      "parentUuid": "b7b632e5_a45b243c",
+      "revId": "09a2bb02cb92b71ac63f999680e78466a6620d49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7b632e5_0494d091",
         "filename": "analyzer/store/observation_store_internal.h",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2017-01-07T18:15:07Z",
       "side": 1,
       "message": "fold in observation_store.h as private?  Maybe make test a friend?",
+      "revId": "09a2bb02cb92b71ac63f999680e78466a6620d49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b632e5_84b9c013",
+        "filename": "analyzer/store/observation_store_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-07T20:07:28Z",
+      "side": 1,
+      "message": "I am following a technique suggested here\nhttps://github.com/google/googletest/blob/master/googletest/docs/AdvancedGuide.md#static-functions\n\nI considered making these private functions but it feels wrong to pollute observation_store.h with implementation details just to allow for testability.",
+      "parentUuid": "b7b632e5_0494d091",
       "revId": "09a2bb02cb92b71ac63f999680e78466a6620d49",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
