@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7b632e5_c481f84f",
+        "filename": "analyzer/store/observation_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2017-01-07T18:15:07Z",
+      "side": 1,
+      "message": "CHECK(row_key.length() \u003e 33) or something",
+      "revId": "09a2bb02cb92b71ac63f999680e78466a6620d49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b632e5_845e202d",
+        "filename": "analyzer/store/observation_store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2017-01-07T18:15:07Z",
+      "side": 1,
+      "message": "Consider defining a type for the key as it\u0027ll probably be used in many places and may change, e.g.,:\n\nstruct MetricKey {\nuint32_t customer_id;\nuint32_t project_id;\nuint32_t metric_id;\n}",
+      "revId": "09a2bb02cb92b71ac63f999680e78466a6620d49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b632e5_a45b243c",
+        "filename": "analyzer/store/observation_store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2017-01-07T18:15:07Z",
+      "side": 1,
+      "message": "Get rid of pagination_token and use a more_available-like variable to be consistent with the lower-level store design?\n\nIn particular it\u0027s confusing what the semantics of start / end day index (or in fact the metric id etc) are when a pagination token is present.",
+      "revId": "09a2bb02cb92b71ac63f999680e78466a6620d49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b632e5_0494d091",
+        "filename": "analyzer/store/observation_store_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 8610
+      },
+      "writtenOn": "2017-01-07T18:15:07Z",
+      "side": 1,
+      "message": "fold in observation_store.h as private?  Maybe make test a friend?",
+      "revId": "09a2bb02cb92b71ac63f999680e78466a6620d49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
