@@ -15,14 +15,14 @@
 #ifndef COBALT_ANALYZER_REPORT_MASTER_H_
 #define COBALT_ANALYZER_REPORT_MASTER_H_
 
+#include <atomic>
+
 namespace cobalt {
 namespace analyzer {
 
 // This is the main method for the report master.  This call blocks
-// forever.  Currently it is not folded into main() because we run both the
-// analyzer_service and the report master in a single process and each have
-// their own "main()".
-void report_master_main();
+// until |shut_down| is set to true.
+void report_master_main(std::atomic<bool>* shut_down);
 
 }  // namespace analyzer
 }  // namespace cobalt
