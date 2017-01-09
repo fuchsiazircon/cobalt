@@ -35,7 +35,6 @@
 #include "config/encoding_config.h"
 #include "./observation.pb.h"
 
-using cobalt::analyzer::kAnalyzerPort;
 using cobalt::analyzer::Analyzer;
 using cobalt::analyzer::ObservationBatch;
 using cobalt::config::EncodingRegistry;
@@ -52,10 +51,8 @@ using google::protobuf::Empty;
 namespace cobalt {
 namespace cgen {
 
-const int kShufflerPort = 50051;
-
-DEFINE_string(analyzer, "", "Analyzer IP");
-DEFINE_string(shuffler, "", "Shuffler IP");
+DEFINE_string(analyzer_uri, "", "The URI of the Analyzer");
+DEFINE_string(shuffler_uri, "", "The URI of the Shuffler");
 DEFINE_int32(num_rpcs, 1, "Number of RPCs to send");
 DEFINE_int32(num_observations, 1, "Number of Observations to generate");
 DEFINE_uint32(customer, 1, "Customer ID");
@@ -159,10 +156,11 @@ class CGen {
   void start() {
     generate_observations();
 
-    if (FLAGS_shuffler != "")
+    if (!FLAGS_shuffler_uri.empty() && !FLAGS_analyzer_uri.empty()) {
       send_shuffler();
-    else if (FLAGS_analyzer != "")
+    } else if (!FLAGS_analyzer_uri.empty()) {
       send_analyzer();
+    }
   }
 
  private:
@@ -236,13 +234,9 @@ class CGen {
 
   // Send observations to the analyzer.
   void send_analyzer() {
-    // connect to the analyzer
-    char dst[1024];
-
-    snprintf(dst, sizeof(dst), "%s:%d", FLAGS_analyzer.c_str(), kAnalyzerPort);
-
-    std::shared_ptr<Channel> chan =
-        grpc::CreateChannel(dst, grpc::InsecureChannelCredentials());
+    CHECK(!FLAGS_analyzer_uri.empty());
+    std::shared_ptr<Channel> chan = grpc::CreateChannel(
+        FLAGS_analyzer_uri, grpc::InsecureChannelCredentials());
 
     std::unique_ptr<Analyzer::Stub> analyzer(Analyzer::NewStub(chan));
 
@@ -279,17 +273,13 @@ class CGen {
   }
 
   void send_shuffler() {
-    char dst[1024];
+    CHECK(!FLAGS_analyzer_uri.empty());
+    CHECK(!FLAGS_shuffler_uri.empty());
 
-    snprintf(dst, sizeof(dst), "%s:%d", FLAGS_shuffler.c_str(), kShufflerPort);
-
-    std::shared_ptr<Channel> chan =
-        grpc::CreateChannel(dst, grpc::InsecureChannelCredentials());
+    std::shared_ptr<Channel> chan = grpc::CreateChannel(
+        FLAGS_shuffler_uri, grpc::InsecureChannelCredentials());
 
     std::unique_ptr<Shuffler::Stub> shuffler(Shuffler::NewStub(chan));
-
-    // Build analyzer URL.
-    snprintf(dst, sizeof(dst), "%s:%d", FLAGS_analyzer.c_str(), kAnalyzerPort);
 
     // Build the messages to send to the shuffler.
     std::vector<EncryptedMessage> messages;
@@ -303,7 +293,7 @@ class CGen {
       envelope.set_allocated_encrypted_message(
           new EncryptedMessage(observation.encrypted));
 
-      envelope.set_recipient_url(dst);
+      envelope.set_recipient_url(FLAGS_analyzer_uri);
 
       // Encrypt the envelope.
       std::string cleartext, encrypted;

@@ -27,8 +27,8 @@
 
 #include "algorithms/forculus/forculus_analyzer.h"
 #include "analyzer/report_generator.h"
-#include "analyzer/schema.pb.h"
-#include "analyzer/store/store.h"
+#include "analyzer/store/bigtable_store.h"
+#include "analyzer/store/data_store.h"
 #include "config/encoding_config.h"
 #include "config/metric_config.h"
 #include "config/report_config.h"
@@ -39,6 +39,9 @@ using cobalt::config::ReportRegistry;
 
 namespace cobalt {
 namespace analyzer {
+
+using store::ObservationStore;
+using store::DataStore;
 
 DEFINE_string(metrics, "", "Metrics definition file");
 DEFINE_string(reports, "", "Reports definition file");
@@ -59,16 +62,17 @@ DEFINE_string(encodings, "", "Encodings definition file");
 //
 class ReportMaster {
  public:
-  explicit ReportMaster(std::shared_ptr<Store> store)
+  explicit ReportMaster(std::shared_ptr<DataStore> store)
       : metrics_(new MetricRegistry),
         reports_(new ReportRegistry),
         encodings_(new EncodingRegistry),
-        store_(store) {}
+        store_(store),
+        observation_store_(new ObservationStore(store)) {}
 
-  void Start() {
+  void Start(std::atomic<bool>* shut_down) {
     load_configuration();
 
-    while (1) {
+    while (!(*shut_down)) {
       run_reports();
       sleep(10);
     }
@@ -104,8 +108,8 @@ class ReportMaster {
   void run_reports() {
     LOG(INFO) << "Report cycle";
 
-    std::unique_ptr<ReportGenerator> report_generator(
-        new ReportGenerator(metrics_, reports_, encodings_, store_));
+    std::unique_ptr<ReportGenerator> report_generator(new ReportGenerator(
+        metrics_, reports_, encodings_, observation_store_));
 
     for (const ReportConfig& config : *reports_) {
       report_generator->GenerateReport(config);
@@ -115,14 +119,15 @@ class ReportMaster {
   std::shared_ptr<MetricRegistry> metrics_;
   std::shared_ptr<ReportRegistry> reports_;
   std::shared_ptr<EncodingRegistry> encodings_;
-  std::shared_ptr<Store> store_;
+  std::shared_ptr<DataStore> store_;
+  std::shared_ptr<ObservationStore> observation_store_;
 };
 
-void report_master_main() {
+void report_master_main(std::atomic<bool>* shut_down) {
   LOG(INFO) << "Starting report_master";
 
-  ReportMaster report_master(MakeStore(false));
-  report_master.Start();
+  ReportMaster report_master(store::BigtableStore::CreateFromFlagsOrDie());
+  report_master.Start(shut_down);
 }
 
 }  // namespace analyzer
