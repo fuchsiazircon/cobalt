@@ -56,11 +56,15 @@ class DataStore {
 
   // The different tables that are controlled by this data store.
   enum Table {
-    // The Observations table.
+    // The Observations table holds the Observations received from the Shuffler.
     kObservations,
 
-    // The Reports table.
-    kReports
+    // The Report Progress table holds information about which reports have
+    // been run and their progress.
+    kReportProgress,
+
+    // The ReportRows table holds the actual rows of reports.
+    kReportRows,
   };
 
   virtual ~DataStore() = 0;

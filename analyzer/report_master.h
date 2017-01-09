@@ -20,6 +20,13 @@
 namespace cobalt {
 namespace analyzer {
 
+class ReportMaster {
+
+private:
+  std::shared_ptr<store::ObservationStore> observation_store;
+  // std::shared_ptr<store::ReportStore> report_store;
+};
+
 // This function is the main function for the ReportMaster's thread. In the
 // future the ReportMaster will be a separate process and this will be
 // replaced by the process's main. This call blocks until |shut_down| is set
