@@ -64,27 +64,20 @@ func (s *shufflerServer) Process(ctx context.Context,
 		return nil, fmt.Errorf("Error in unmarshalling ciphertext: %v", err)
 	}
 
-	// Check the recipient first. If the request is intended for another Shuffler
-	// do not open the envelope and route it to the next Shuffler directly using
-	// a forwarder thread.
-	if envelope.RecipientUrl != "" {
-		// TODO(ukode): Forward the request to the next Shuffler in chain for
-		// further processing. This will be implemented by queueing the request in
-		// a channel that the forwarder can consume and dispatch to the next
-		// Shuffler |envelope.RecipientUrl|.
-	}
+	for _, batch := range envelope.GetBatch() {
+		for _, encrypted_observaion := range batch.GetEncryptedObservation() {
+			if encrypted_observaion == nil {
+				return nil, fmt.Errorf("Received empty encrypted message for key [%v]", batch.GetMetaData())
+			}
 
-	encryptedMessageBlob := envelope.GetEncryptedMessage()
-	if encryptedMessageBlob == nil {
-		return nil, fmt.Errorf("Received empty encrypted message for key [%v]", envelope.GetObservationMetaData())
-	}
-
-	// Extract the Observation from the sealed envelope, save it in Shuffler data
-	// store for dispatcher to consume and forward to Analyzer based on some
-	// dispatch criteria. The data store shuffles the order of the Observation
-	// before persisting.
-	if err := store.AddObservation(envelope.GetObservationMetaData(), storage.MakeObservationInfo(encryptedMessageBlob)); err != nil {
-		return nil, fmt.Errorf("Error in saving observation: %v", envelope.GetObservationMetaData())
+			// Extract the Observation from the sealed envelope, save it in Shuffler data
+			// store for dispatcher to consume and forward to Analyzer based on some
+			// dispatch criteria. The data store shuffles the order of the Observation
+			// before persisting.
+			if err := store.AddObservation(batch.GetMetaData(), storage.MakeObservationInfo(encrypted_observaion)); err != nil {
+				return nil, fmt.Errorf("Error in saving observation: %v", batch.GetMetaData())
+			}
+		}
 	}
 
 	glog.V(2).Infoln("Process() done, returning OK.")

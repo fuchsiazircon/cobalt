@@ -34,7 +34,6 @@ set_source_files_properties(${COBALT_PROTO_SRCS} PROPERTIES GENERATED TRUE)
 set_source_files_properties(${CONFIG_PROTO_SRCS} PROPERTIES GENERATED TRUE)
 
 protobuf_generate_cpp(PROTO_SRCS PROTO_HDRS analyzer.proto)
-protobuf_generate_cpp(PROTO_SCHEMA_SRCS PROTO_SCHEMA_HDRS schema.proto)
 
 # generate the gRPC service.  CMake doesn't support it by default.
 set(PROTO_GRPC "${CMAKE_CURRENT_BINARY_DIR}/analyzer.grpc.pb.cc")

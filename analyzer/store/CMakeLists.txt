@@ -17,12 +17,11 @@ set_source_files_properties(${CONFIG_PROTO_SRCS} PROPERTIES GENERATED TRUE)
 
 # Build the analyzer store library
 add_library(analyzer_store
-            bigtable_store_old.cc
+            bigtable_admin.cc
+            bigtable_store.cc
             data_store.cc
-            mem_store.cc
             memory_store.cc
             observation_store.cc
-            store.cc
             ${PROTO_SRCS} ${COBALT_PROTO_SRCS})
 
 target_link_libraries(analyzer_store
@@ -32,9 +31,18 @@ target_link_libraries(analyzer_store
                       googleapis
                       ${PROTOBUF_LIBRARY})
 
-# Build the test
+# Build the tests
 add_executable(analyzer_store_tests
                memory_store_test.cc observation_store_test.cc)
 target_link_libraries(analyzer_store_tests gtest gtest_main analyzer_store)
 set_target_properties(analyzer_store_tests PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS})
+
+# Versions of some of our tests that expect the existence of the
+# Bigtable Emulator process to be running.
+add_executable(bigtable_emulator_tests
+               bigtable_store_emulator_test.cc
+               observation_store_emulator_test.cc)
+target_link_libraries(bigtable_emulator_tests gtest gtest_main cobalt_analyzer)
+set_target_properties(bigtable_emulator_tests PROPERTIES
+                      RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS_BT_EMULATOR})
