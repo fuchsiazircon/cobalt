@@ -44,20 +44,21 @@ namespace internal {
 
 // Returns the row key that encapsulates the given data.
 std::string RowKey(uint32_t customer_id, uint32_t project_id,
-                   uint32_t metric_id, uint32_t day_index, int64_t time,
+                   uint32_t metric_id, uint32_t day_index, int32_t time_millis,
                    uint32_t random) {
-  // We write five ten-digit numbers, plus one twenty-digit number plus five
-  // columns. The string has size 76 to accommodate a trailing null character.
-  std::string out(76, 0);
+  // We write six ten-digit numbers plus five colons. The string has size
+  // 66 to accommodate a trailing null character.
+  std::string out(66, 0);
 
   // TODO(bittau, rudominer): the key should be binary (e.g., a big-endian
   // encoding of the struct representing the key).  Right now it's human
   // readable for easy debugging.
-  std::snprintf(&out[0], out.size(), "%.10u:%.10u:%.10u:%.10u:%.20lu:%.10u",
-                customer_id, project_id, metric_id, day_index, time, random);
+  std::snprintf(&out[0], out.size(), "%.10u:%.10u:%.10u:%.10u:%.10u:%.10u",
+                customer_id, project_id, metric_id, day_index, time_millis,
+                random);
 
   // Discard the trailing null character.
-  out.resize(75);
+  out.resize(65);
 
   return out;
 }
@@ -99,9 +100,9 @@ std::string GenerateNewRowKey(uint32_t customer_id, uint32_t project_id,
                               uint32_t metric_id, uint32_t day_index) {
   struct timeval tv;
   gettimeofday(&tv, NULL);
-  int64_t current_time = tv.tv_sec * 1000000UL + tv.tv_usec;
+  uint32_t current_time_millis = tv.tv_sec * 1000UL + tv.tv_usec / 1000;
   cobalt::crypto::Random rand;
-  int32_t random = rand.RandomUint64();
+  int32_t random = rand.RandomUint32();
   return RowKey(customer_id, project_id, metric_id, day_index, current_time,
                 random);
 }

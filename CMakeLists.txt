@@ -31,6 +31,8 @@ enable_language(CXX)
 
 SET (DIR_GTESTS "${CMAKE_BINARY_DIR}/gtests")
 SET (DIR_SYSROOT "${CMAKE_SOURCE_DIR}/sysroot")
+SET (DIR_GTESTS_BT_EMULATOR "${CMAKE_BINARY_DIR}/gtests_btemulator")
+SET (DIR_END_TO_END_TESTS "${CMAKE_BINARY_DIR}/e2e_tests")
 
 # Note - we specify the exact library version because dev environments have
 # protobuf.so.8 (v2) preinstalled in a higher priority search path.  Instead we
@@ -54,14 +56,14 @@ include_directories(${DIR_SYSROOT}/include)
 # Defines a command to run protoc on the top-level .proto files.
 find_package(Protobuf REQUIRED QUIET)
 protobuf_generate_cpp(COBALT_PROTO_SRCS COBALT_PROTO_HDRS
-                      encrypted_message.proto observation.proto)
+                      encrypted_message.proto observation.proto report.proto)
 
 # Defines the output of the command that runs protoc on the .proto files located
 # in the config directory.
 set(CONFIG_PROTO_SRCS
     "${CMAKE_BINARY_DIR}/config/encodings.pb.cc"
     "${CMAKE_BINARY_DIR}/config/metrics.pb.cc"
-    "${CMAKE_BINARY_DIR}/config/reports.pb.cc")
+    "${CMAKE_BINARY_DIR}/config/report_configs.pb.cc")
 
 # Runs protoc proactively on the proto files in the top-level and config dirs.
 add_custom_target(build_protos
@@ -79,7 +81,7 @@ add_subdirectory(algorithms)
 add_subdirectory(analyzer)
 add_subdirectory(config)
 add_subdirectory(encoder)
-add_subdirectory(functional_tests)
+add_subdirectory(end_to_end_tests)
 add_subdirectory(shuffler)
 add_subdirectory(tools)
 add_subdirectory(third_party/boringssl/src)
