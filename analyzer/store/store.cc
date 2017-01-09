@@ -12,15 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "analyzer/store/store.h"
+
 #include <gflags/gflags.h>
 #include <glog/logging.h>
 
 #include "analyzer/store/bigtable_store.h"
-#include "analyzer/store/mem_store.h"
-#include "analyzer/store/store.h"
+#include "analyzer/store/data_store.h"
+#include "analyzer/store/memory_store.h"
 
 namespace cobalt {
 namespace analyzer {
+namespace store {
 
 DEFINE_string(table, "",
   "Bigtable table name."
@@ -29,11 +32,9 @@ DEFINE_string(table, "",
 
 DEFINE_bool(memstore, false, "Use an in-memory datastore instead of Bigtable");
 
-Store::~Store() {}
-
-std::unique_ptr<Store> MakeStore(bool init_schema) {
+std::unique_ptr<DataStore> MakeStore(bool init_schema) {
   if (FLAGS_memstore)
-    return std::unique_ptr<Store>(new MemStore);
+    return std::unique_ptr<DataStore>(new MemoryStore);
 
   // Otherwise, it's bigtable.
   BigtableStore* store = new BigtableStore(FLAGS_table);
@@ -41,8 +42,9 @@ std::unique_ptr<Store> MakeStore(bool init_schema) {
   if (store->initialize(init_schema) < 0)
     LOG(FATAL) << "Cannot initialzie Bigtable";
 
-  return std::unique_ptr<Store>(store);
+  return std::unique_ptr<DataStore>(store);
 }
 
+}  // namespace store
 }  // namespace analyzer
 }  // namespace cobalt

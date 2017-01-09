@@ -19,7 +19,6 @@ set_source_files_properties(${CONFIG_PROTO_SRCS} PROPERTIES GENERATED TRUE)
 add_library(analyzer_store
             bigtable_store.cc
             data_store.cc
-            mem_store.cc
             memory_store.cc
             observation_store.cc
             store.cc
@@ -32,9 +31,14 @@ target_link_libraries(analyzer_store
                       googleapis
                       ${PROTOBUF_LIBRARY})
 
-# Build the test
+# Build the tests
 add_executable(analyzer_store_tests
                memory_store_test.cc observation_store_test.cc)
 target_link_libraries(analyzer_store_tests gtest gtest_main analyzer_store)
 set_target_properties(analyzer_store_tests PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS})
+
+add_executable(bigtable_store_emulator_test  bigtable_store_emulator_test.cc)
+target_link_libraries(bigtable_store_emulator_test gtest gtest_main cobalt_analyzer)
+set_target_properties(bigtable_store_emulator_test PROPERTIES
+                      RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS_BT_EMULATOR})
