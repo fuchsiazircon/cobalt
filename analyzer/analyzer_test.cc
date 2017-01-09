@@ -12,12 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <string>
 #include <map>
+#include <string>
 
 #include "analyzer/analyzer_service.h"
-#include "analyzer/schema.pb.h"
-#include "analyzer/store/mem_store.h"
+#include "analyzer/store/bigtable_store.h"
+#include "analyzer/store/memory_store.h"
 
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
 
@@ -25,24 +25,29 @@ using google::protobuf::Empty;
 using grpc::Channel;
 using grpc::ClientContext;
 using grpc::Status;
-using cobalt::analyzer::schema::ObservationValue;
 
 namespace cobalt {
 namespace analyzer {
+
+using store::MemoryStore;
+using store::MemoryStoreSingleton;
+using store::DataStore;
+using store::ObservationStore;
+
+const int kAnalyzerPort = 8080;
 
 // Fixture to start and stop the analyzer
 class AnalyzerFunctionalTest : public ::testing::Test {
  public:
   AnalyzerFunctionalTest()
-      : analyzer_(std::unique_ptr<Store>(new MemStore)) {}
-
-  // Raw data backed in the in-memory store
-  std::map<std::string, std::string>& store_data() {
-    return MemStoreSingleton::instance().data_;
-  }
+      : data_store_(new MemoryStore()),
+        observation_store_(new ObservationStore(data_store_)),
+        analyzer_(data_store_, kAnalyzerPort,
+                  grpc::InsecureServerCredentials()) {}
 
  protected:
   virtual void SetUp() {
+    data_store_->DeleteAllRows(store::DataStore::kObservations);
     analyzer_.Start();
   }
 
@@ -51,7 +56,8 @@ class AnalyzerFunctionalTest : public ::testing::Test {
     analyzer_.Wait();
   }
 
-  MemStore store_;
+  std::shared_ptr<DataStore> data_store_;
+  std::shared_ptr<ObservationStore> observation_store_;
   AnalyzerServiceImpl analyzer_;
 };
 
@@ -68,34 +74,58 @@ TEST_F(AnalyzerFunctionalTest, TestGRPC) {
 
   std::unique_ptr<Analyzer::Stub> analyzer(Analyzer::NewStub(chan));
 
+  static const uint32_t kCustomerId = 1;
+  static const uint32_t kProjectId = 1;
+  static const uint32_t kMetricId = 1;
+  static const char kPartName[] = "part1";
+
+  // Build an Observation.
+  ObservationPart observation_part;
+  observation_part.set_encoding_config_id(12345);
+  Observation observation;
+  (*observation.mutable_parts())[kPartName] = std::move(observation_part);
+
+  // Serialize the observation.
+  std::string serialized_observation;
+  EXPECT_TRUE(observation.SerializeToString(&serialized_observation));
+
+  // Build an ObservationBatch to hold the Observation.
+  ObservationBatch observation_batch;
+  ObservationMetadata* meta_data = observation_batch.mutable_meta_data();
+  meta_data->set_customer_id(kCustomerId);
+  meta_data->set_project_id(kProjectId);
+  meta_data->set_metric_id(kMetricId);
+  meta_data->set_day_index(1);
+  EncryptedMessage* encrypted_observation =
+      observation_batch.add_encrypted_observation();
+  encrypted_observation->mutable_ciphertext()->swap(serialized_observation);
+
   // Execute the RPC
-  ObservationBatch req;
   Empty resp;
-
-  EncryptedMessage* encrypted_observation = req.add_encrypted_observation();
-  encrypted_observation->set_ciphertext("hello");
-
-  Status status = analyzer->AddObservations(&context, req, &resp);
+  grpc::Status status =
+      analyzer->AddObservations(&context, observation_batch, &resp);
   ASSERT_TRUE(status.ok());
 
-  // Check that an item got inserted into the store
-  ASSERT_EQ(store_data().size(), 1);
+  // Query the ObservationStore
+  std::vector<std::string> parts;
+  auto query_response = observation_store_->QueryObservations(
+      kCustomerId, kProjectId, kMetricId, 0, UINT32_MAX, parts, UINT32_MAX, "");
+  ASSERT_EQ(store::kOK, query_response.status);
 
-  // Grab the item that got inserted
-  std::string key = store_data().begin()->first;
-  std::string val;
+  // There should be one Observation in the response.
+  ASSERT_EQ(1, query_response.results.size());
 
-  ASSERT_EQ(store_.get(key, &val), 0);
+  // It should have day_index = 1;
+  ASSERT_EQ(1, query_response.results[0].day_index);
 
-  // check that the item matches the observation
-  std::string serialized_entry;
+  // It should have one part
+  ASSERT_EQ(1, query_response.results[0].observation.parts().size());
 
-  ObservationValue entry;
-  entry.set_allocated_metadata(new ObservationMetadata());
-  entry.set_allocated_observation(new EncryptedMessage(*encrypted_observation));
-  entry.SerializeToString(&serialized_entry);
-
-  ASSERT_EQ(val, serialized_entry);
+  // That part should have the correct encoding_config_id
+  ASSERT_EQ(12345, query_response.results[0]
+                       .observation.parts()
+                       .at("part1")
+                       .encoding_config_id());
 }
 
 }  // namespace analyzer
