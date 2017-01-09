@@ -1,4 +1,4 @@
-// Copyright 2016 The Fuchsia Authors
+// Copyright 2017 The Fuchsia Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,16 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// This is the schema used by the Analzyer.
+#include "analyzer/store/bigtable_emulator_helper.h"
+#include "analyzer/store/data_store_test.h"
+#include "third_party/googletest/googletest/include/gtest/gtest.h"
 
-syntax = "proto3";
+namespace cobalt {
+namespace analyzer {
+namespace store {
 
-import "encrypted_message.proto";
+// We instantiate DataStoreTest using the BigtableStore
+// as the underlying DataStore.
 
-package cobalt.analyzer.schema;
+INSTANTIATE_TYPED_TEST_CASE_P(BigtableStoreEmulatorTest, DataStoreTest,
+                              BigtableStoreEmulatorFactory);
 
-// The values in the Observations table.
-message ObservationValue {
-  ObservationMetadata metadata = 1;
-  EncryptedMessage observation = 2;
-}
+}  // namespace store
+}  // namespace analyzer
+}  // namespace cobalt

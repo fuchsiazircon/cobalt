@@ -96,7 +96,6 @@ DataStore::ReadResponse MemoryStoreSingleton::ReadRows(
     }
   }
 
-  read_response.status = kOK;
   return read_response;
 }
 
