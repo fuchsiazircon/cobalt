@@ -35,7 +35,6 @@
 #include "config/encoding_config.h"
 #include "./observation.pb.h"
 
-using cobalt::analyzer::kAnalyzerPort;
 using cobalt::analyzer::Analyzer;
 using cobalt::analyzer::ObservationBatch;
 using cobalt::config::EncodingRegistry;
@@ -239,7 +238,9 @@ class CGen {
     // connect to the analyzer
     char dst[1024];
 
-    snprintf(dst, sizeof(dst), "%s:%d", FLAGS_analyzer.c_str(), kAnalyzerPort);
+    // TODO(rudominer) Need a way of getting cgen the port.
+    int port = 0;
+    snprintf(dst, sizeof(dst), "%s:%d", FLAGS_analyzer.c_str(), port);
 
     std::shared_ptr<Channel> chan =
         grpc::CreateChannel(dst, grpc::InsecureChannelCredentials());
@@ -288,8 +289,11 @@ class CGen {
 
     std::unique_ptr<Shuffler::Stub> shuffler(Shuffler::NewStub(chan));
 
+    // TODO(rudominer) Need a way of getting cgen the port.
+    int port = 0;
+
     // Build analyzer URL.
-    snprintf(dst, sizeof(dst), "%s:%d", FLAGS_analyzer.c_str(), kAnalyzerPort);
+    snprintf(dst, sizeof(dst), "%s:%d", FLAGS_analyzer.c_str(), port);
 
     // Build the messages to send to the shuffler.
     std::vector<EncryptedMessage> messages;

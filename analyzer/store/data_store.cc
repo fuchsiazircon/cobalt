@@ -24,8 +24,6 @@ DataStore::~DataStore() {}
 
 Status DataStore::DeleteRows(DataStore::Table table, std::string start_row_key,
                              bool inclusive, std::string limit_row_key) {
-  std::string interval_start_row = std::move(start_row_key);
-  ReadResponse read_response;
   do {
     // We specify a single empty column name. This is a trick that will cause
     // ReadRows to return a ReadResponse that contains no columns. If we
