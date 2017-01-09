@@ -17,14 +17,14 @@
 
 #include "analyzer/analyzer_service.h"
 
-#include <sys/time.h>
 #include <glog/logging.h>
 
 #include <string>
 
+#include "./observation.pb.h"
 #include "analyzer/schema.pb.h"
-#include "analyzer/store/store.h"
-#include "util/crypto_util/random.h"
+#include "analyzer/store/bigtable_store.h"
+#include "analyzer/store/data_store.h"
 
 using cobalt::analyzer::schema::ObservationValue;
 using google::protobuf::Empty;
@@ -36,25 +36,17 @@ using grpc::Status;
 namespace cobalt {
 namespace analyzer {
 
-Status AnalyzerServiceImpl::AddObservations(ServerContext* context,
-                                            const ObservationBatch* request,
-                                            Empty* response) {
+
+grpc::Status AnalyzerServiceImpl::AddObservations(
+    ServerContext* context, const ObservationBatch* request, Empty* response) {
   // Add a row for every observation
   for (const EncryptedMessage& em : request->encrypted_observation()) {
-    ObservationKey obs_key(request->meta_data());
-    std::string key = obs_key.MakeKey();
-    std::string val;
-
-    ObservationValue value;
-    value.set_allocated_metadata(new ObservationMetadata(request->meta_data()));
-    value.set_allocated_observation(new EncryptedMessage(em));
-
-    value.SerializeToString(&val);
-
-    store_->put(key, val);
+    Observation observation;
+    // TODO(rudominer) Deserialze the observation from the EncryptedMessage.
+    observation_store_->AddObservation(request->meta_data(), observation);
   }
 
-  return Status::OK;
+  return grpc::Status::OK;
 }
 
 void AnalyzerServiceImpl::Start() {
@@ -78,46 +70,12 @@ void AnalyzerServiceImpl::Wait() {
 }
 
 //
-// ObservationKey implementation
-//
-ObservationKey::ObservationKey(const ObservationMetadata& meta) {
-  customer_ = meta.customer_id();
-  project_ = meta.project_id();
-  metric_ = meta.metric_id();
-  day_ = meta.day_index();
-
-  struct timeval tv;
-  gettimeofday(&tv, NULL);
-  rx_time_ = tv.tv_sec * 1000000UL + tv.tv_usec;
-
-  cobalt::crypto::Random random;
-  rnd_ = random.RandomUint64();
-}
-
-std::string ObservationKey::MakeKey() {
-  char out[128];
-
-  // TODO(bittau): the key should be binary (e.g., a big-endian encoding of the
-  // struct representing the key).  Right now it's human readable for easy
-  // debugging.
-  snprintf(out, sizeof(out), "%.10u:%.10u:%.10u:%.10u:%.20lu:%.20lu",
-           customer_,
-           project_,
-           metric_,
-           day_,
-           rx_time_,
-           rnd_);
-
-  return std::string(out);
-}
-
-//
 // Main entry point of the analyzer servie.
 //
 void analyzer_service_main() {
   LOG(INFO) << "Starting Analyzer service";
 
-  AnalyzerServiceImpl analyzer(MakeStore(true));
+  AnalyzerServiceImpl analyzer(store::BigtableStore::CreateFromFlagsOrDie());
   analyzer.Start();
   analyzer.Wait();
 }
