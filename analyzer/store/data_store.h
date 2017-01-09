@@ -52,13 +52,19 @@ enum Status {
 // The rows are ordered lexicographically by row_key.
 class DataStore {
  public:
+   static std::shared_ptr<DataStore> CreateFromFlagsOrDie();
+
   // The different tables that are controlled by this data store.
   enum Table {
     // The Observations table.
     kObservations,
 
-    // The Reports table.
-    kReports
+    // The Report Progress table holds information about which reports have
+    // been run and their progress.
+    kReportProgress,
+
+    // The ReportRows table holds the actual rows of reports.
+    kReportRows,
   };
 
   virtual ~DataStore() = 0;
