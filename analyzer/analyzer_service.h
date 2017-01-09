@@ -62,7 +62,7 @@ class AnalyzerServiceImpl final : public Analyzer::Service {
   // if this succeeds or an error Status containing an appropriate error
   // message otherwise.
   grpc::Status ParseEncryptedObservation(Observation* observation,
-                                 const EncryptedMessage& em);
+                                         const EncryptedMessage& em);
 
   std::shared_ptr<store::ObservationStore> observation_store_;
   int port_;
