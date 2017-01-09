@@ -15,46 +15,52 @@
 #ifndef COBALT_ANALYZER_STORE_BIGTABLE_STORE_H_
 #define COBALT_ANALYZER_STORE_BIGTABLE_STORE_H_
 
-#include <google/bigtable/v2/bigtable.grpc.pb.h>
 #include <google/bigtable/admin/v2/bigtable_table_admin.grpc.pb.h>
+#include <google/bigtable/v2/bigtable.grpc.pb.h>
 #include <grpc++/grpc++.h>
 
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
-#include "analyzer/store/store.h"
+#include "analyzer/store/data_store.h"
 
 namespace cobalt {
 namespace analyzer {
+namespace store {
 
 // A key value store implemented on Google Cloud Bigtable
-class BigtableStore : public Store {
+class BigtableStore : public DataStore {
  public:
-  // table_name format:
-  //   "projects/PROJECT_NAME/instances/INSTANCE_NAME/tables/TABLE_NAME"
-  explicit BigtableStore(const std::string& table_name);
+  // Creates and returns an instance of BigtableStore using the well-known
+  // URI of Google Cloud Bigtable, credentials for for the Cobalt service
+  // account read from the file name in the environment variable
+  // GOOGLE_APPLICATION_CREDENTIALS, and the project and instance
+  // names read from flags.
+  static std::shared_ptr<BigtableStore> CreateFromFlagsOrDie();
 
-  // Call prior to put/get.  Sets up needed state for connecting to bigtable.
-  // init_schema: whether or not to create tables.
-  // Returns non-zero on error.
-  int initialize(bool init_schema);
+  BigtableStore(std::string uri,
+                std::shared_ptr<grpc::ChannelCredentials> credentials,
+                std::string project_name, std::string instance_name);
 
-  int put(const std::string& key, const std::string& val) override;
-  int get(const std::string& key, std::string* out) override;
+  Status WriteRow(Table table, DataStore::Row row) override;
 
-  int get_range(const std::string& start, const std::string& end,
-                std::map<std::string, std::string>* out) override;
+  ReadResponse ReadRows(Table table, std::string start_row_key, bool inclusive,
+                        std::string limit_row_key,
+                        std::vector<std::string> column_names,
+                        size_t max_rows) override;
+
+  Status DeleteRow(Table table, std::string row_key) override;
 
  private:
-  int setup_connection();
-  int init_schema();
+  std::string TableName(DataStore::Table table);
 
-  std::unique_ptr<google::bigtable::v2::Bigtable::Stub> data_;
-  std::unique_ptr<google::bigtable::admin::v2::BigtableTableAdmin::Stub> admin_;
-  std::string table_name_;
+  std::unique_ptr<google::bigtable::v2::Bigtable::Stub> stub_;
+  std::string observations_table_name_, reports_table_name_;
 };
 
+}  // namespace store
 }  // namespace analyzer
 }  // namespace cobalt
 
