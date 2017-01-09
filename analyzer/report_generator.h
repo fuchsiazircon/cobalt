@@ -21,7 +21,7 @@
 #include "./encrypted_message.pb.h"
 #include "./observation.pb.h"
 #include "algorithms/forculus/forculus_analyzer.h"
-#include "analyzer/store/store.h"
+#include "analyzer/store/observation_store.h"
 #include "config/encoding_config.h"
 #include "config/metric_config.h"
 #include "config/report_config.h"
@@ -29,31 +29,35 @@
 namespace cobalt {
 namespace analyzer {
 
+// In the future we expect the ReportGenerator to be a separate process that
+// communicates via gRPC with the ReportMaster. For Cobalt V0.1 it is
+// a class that is invoked directly by the ReportMaster.
 class ReportGenerator {
  public:
-  explicit ReportGenerator(std::shared_ptr<config::MetricRegistry> metrics,
-                           std::shared_ptr<config::ReportRegistry> reports,
-                           std::shared_ptr<config::EncodingRegistry> encodings,
-                           std::shared_ptr<Store> store);
+  ReportGenerator(std::shared_ptr<config::MetricRegistry> metrics,
+                  std::shared_ptr<config::EncodingRegistry> encodings,
+                  stdd::shared_ptr<store::ObservationStore> observation_store,
+                  std::shared_ptr<store::ReportStore> report_store);
 
-  void GenerateReport(const ReportConfig& config);
+  // Generates an instance of the report with the given |config| for the
+  // interval of days from |start_day| to |end_day|. This method does not
+  // consider the date on which it is invoked and does not consider the
+  // |aggregation_epoch_type| or |report_delay_days| fields of the
+  // ReportConfig. It is the responsibility of the ReportMaster to schedule
+  // periodic invocations of this method at appropriate times and with
+  // appropriate |start_day| and |end_day| values.
+  //
+  // This method will read the appropriate set of Observations from the
+  // ObservationStore, peform one or several analyses on the Observations,
+  // and write the resulting report to the ReportStore.
+  void GenerateReport(const ReportId& config);
 
  private:
-  void ProcessObservation(const ReportConfig& config,
-                          const ObservationMetadata& metadata,
-                          const Observation& observation);
 
   std::shared_ptr<config::MetricRegistry> metrics_;
-  std::shared_ptr<config::ReportRegistry> reports_;
   std::shared_ptr<config::EncodingRegistry> encodings_;
-  std::shared_ptr<Store> store_;
-
-  // Reports are run serially per (customer, project, metric) triple.  Each
-  // observation though can be encoded using different encodings.  We keep track
-  // of all these encodings here.
-  // key: id of encoding ; value: analyzer.
-  // For now, only forculus is supported.
-  std::map<uint32_t, std::unique_ptr<forculus::ForculusAnalyzer>> analyzers_;
+  std::shared_ptr<store::ObservationStore> observation_store_;
+  std::shared_ptr<store::ReportStore> report_store_;
 };
 
 }  // namespace analyzer
