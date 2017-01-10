@@ -104,7 +104,7 @@ class DataStore {
     // is possible that more_available = true even if rows.size() < max_rows.
     // In other words fewer than max_rows might be returned even if there are
     // more rows available.
-    bool more_available;
+    bool more_available = false;
   };
 
   // Read a range of rows from the store.
@@ -126,6 +126,26 @@ class DataStore {
                                 bool inclusive, std::string limit_row_key,
                                 std::vector<std::string> column_names,
                                 size_t max_rows) = 0;
+
+  // Deletes the given row from the given table, if it exists.
+  virtual Status DeleteRow(Table table, std::string row_key) = 0;
+
+  // Deletes a range of rows from the store.
+  // table: Which table to delete from.
+  // start_row_key: The start of the interval to be deleted.
+  // inclusive: Whether or not the interval to be deleted includes the
+  //            |start_row_key|.
+  // limit_row_key: The *exclusive* end of the interval to be deleted. That is,
+  //                interval does not include |limit_row_key|.
+  //                If |limit_row_key| is empty it is interpreted as the
+  //                infinite row key.
+  virtual Status DeleteRows(Table table, std::string start_row_key,
+                            bool inclusive, std::string limit_row_key);
+
+  // Deletes all of the rows of the given table.
+  virtual Status DeleteAllRows(Table table) {
+    return DeleteRows(table, "", true, "");
+  }
 };
 
 }  // namespace store
