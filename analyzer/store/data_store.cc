@@ -14,11 +14,48 @@
 
 #include "analyzer/store/data_store.h"
 
+#include <glog/logging.h>
+
 namespace cobalt {
 namespace analyzer {
 namespace store {
 
 DataStore::~DataStore() {}
+
+Status DataStore::DeleteRows(DataStore::Table table, std::string start_row_key,
+                             bool inclusive, std::string limit_row_key) {
+  bool more_available = false;
+  std::string interval_start_row = std::move(start_row_key);
+  do {
+    // We specify a single empty column name. This is a trick that will cause
+    // ReadRows to return a ReadResponse that contains no columns. If we
+    // instead specified the empty vector then the ReadResponse would contain
+    // all columns.
+    std::vector<std::string> column_names = {""};
+    ReadResponse read_response =
+        ReadRows(table, std::move(interval_start_row), inclusive,
+                 std::move(limit_row_key), column_names, 1000);
+    if (read_response.status != kOK) {
+      return read_response.status;
+    }
+    more_available = read_response.more_available;
+    if (read_response.rows.empty()) {
+      DCHECK(!more_available);
+      return kOK;
+    }
+    // Copy the last row key now to be the interval_start_row for next time
+    // through the loop. Later we will move the string so we need to copy it
+    // now.
+    interval_start_row = read_response.rows.back().key;
+    for (auto& row : read_response.rows) {
+      Status status = DeleteRow(table, std::move(row.key));
+      if (status != kOK) {
+        return status;
+      }
+    }
+  } while (more_available);
+  return kOK;
+}
 
 }  // namespace store
 }  // namespace analyzer
