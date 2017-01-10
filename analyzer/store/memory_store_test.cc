@@ -69,6 +69,17 @@ void AddRows(int num_columns, int num_rows) {
   }
 }
 
+void CheckNumRows(int expected_num_rows) {
+  std::vector<std::string> column_names;
+
+  DataStore::ReadResponse read_response =
+      mem_store.ReadRows(DataStore::kObservations, RowKeyString(0), true, "",
+                            column_names, UINT32_MAX);
+
+  EXPECT_EQ(kOK, read_response.status);
+  EXPECT_EQ(expected_num_rows, read_response.rows.size());
+}
+
 // set limit_row = -1 to indicate an unbounded range.
 void ReadRowsAndCheck(int num_columns, int start_row, bool inclusive,
                       int limit_row, int max_rows, int expected_num_rows,
@@ -168,6 +179,33 @@ TEST(MemoryStoreTest, UnboundedRange) {
   // Read rows (950, infinity) with max_rows not specified. Expect 49 rows with
   // no more  available.
   ReadRowsAndCheck(3, 950, false, -1, 0, 49, false);
+}
+
+// Tests deleting ranges of rows.
+TEST(MemoryStoreTest, DeleteRanges) {
+  // Initially there should be no rows.
+  CheckNumRows(0);
+
+  // Add 1000 rows of 1 column each.
+  AddRows(1, 1000);
+  // Now there should be 1000 rows.
+  CheckNumRows(1000);
+
+  // Delete rows [100, 200)
+  DeleteRows(100, true, 200);
+  CheckNumRows(900);
+
+  // Delete rows (500, 700)
+  DeleteRows(500, false, 700);
+  CheckNumRows(701);
+
+  // Delete rows [0, 1)
+  DeleteRows(0, true, 1);
+  CheckNumRows(700);
+
+  // Delete rows [0, 10000)
+  DeleteRows(0, true, 10000);
+  CheckNumRows(0);
 }
 
 }  // namespace store
