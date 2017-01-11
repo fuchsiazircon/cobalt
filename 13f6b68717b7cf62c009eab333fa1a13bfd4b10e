@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a3d9950f_b7ede742",
+        "filename": "analyzer/store/data_store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-11T20:52:43Z",
+      "side": 1,
+      "message": "Thanks for catching this. I added a comment to the interface and a DCHECK here.",
+      "parentUuid": "b7b632e5_cefad8ff",
+      "revId": "13f6b68717b7cf62c009eab333fa1a13bfd4b10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7b632e5_ee787ca0",
         "filename": "analyzer/store/data_store.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a3d9950f_779a1fb7",
+        "filename": "analyzer/store/data_store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-11T20:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7b632e5_ee787ca0",
+      "revId": "13f6b68717b7cf62c009eab333fa1a13bfd4b10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7b632e5_6e646cfa",
         "filename": "analyzer/store/data_store_test.h",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2017-01-11T00:54:22Z",
       "side": 1,
       "message": "Shouldn\u0027t this be a C++-style comment?",
+      "revId": "13f6b68717b7cf62c009eab333fa1a13bfd4b10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3d9950f_041e062d",
+        "filename": "analyzer/store/data_store_test.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-11T20:52:43Z",
+      "side": 1,
+      "message": "Yes. But this is now deleted from this CL. Will fix in the following CL.",
+      "parentUuid": "b7b632e5_6e646cfa",
       "revId": "13f6b68717b7cf62c009eab333fa1a13bfd4b10e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
