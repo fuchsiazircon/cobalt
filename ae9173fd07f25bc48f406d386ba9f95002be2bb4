@@ -16,6 +16,24 @@
       "revId": "ae9173fd07f25bc48f406d386ba9f95002be2bb4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3d9950f_9a324ac6",
+        "filename": "analyzer/store/memory_store_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-11T21:41:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3d9950f_fac6f699",
+      "revId": "ae9173fd07f25bc48f406d386ba9f95002be2bb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
