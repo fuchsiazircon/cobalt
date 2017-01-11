@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3d9950f_4a37374e",
+        "filename": "analyzer/store/memory_store.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-11T18:54:06Z",
+      "side": 1,
+      "message": "Can you add a comment explaining why you\u0027re overriding this and DeleteAllRows() from the default impl?  If MemoryStore is just used for testing, presumably you don\u0027t need a performance improvement, so the default impl would do?",
+      "revId": "52db106496de69896e07116bb0964752dabaf449",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
