@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3d9950f_fac6f699",
+        "filename": "analyzer/store/memory_store_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-11T21:34:16Z",
+      "side": 1,
+      "message": "Nit: add space around \"\u003d\" to match comments above. :-)",
+      "revId": "ae9173fd07f25bc48f406d386ba9f95002be2bb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
