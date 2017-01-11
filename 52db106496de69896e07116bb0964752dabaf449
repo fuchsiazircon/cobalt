@@ -70,6 +70,24 @@
       "revId": "52db106496de69896e07116bb0964752dabaf449",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3d9950f_90054933",
+        "filename": "analyzer/store/memory_store.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-11T22:49:57Z",
+      "side": 1,
+      "message": "OK I deleted it. I added that change to the current CL your are reviewing. Hope that is ok with you.",
+      "parentUuid": "a3d9950f_8dce9665",
+      "revId": "52db106496de69896e07116bb0964752dabaf449",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
