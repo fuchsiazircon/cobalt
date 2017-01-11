@@ -34,6 +34,24 @@
       "revId": "52db106496de69896e07116bb0964752dabaf449",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3d9950f_8d069604",
+        "filename": "analyzer/store/memory_store.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-11T22:16:38Z",
+      "side": 1,
+      "message": "Oh I\u0027m sorry I totally missed this comment of yours. You are right that MemoryStore is probably just for testing and if that were true then performance would not matter. I guess I was thinking that somebody might try to use it for more than a test some day and since it was already virtual and std::map has a clear function I might as well just call it.\n\nI don\u0027t feel strongly either way about this and am willing to do what you suggest. Do you think I should change it or leave it and add a comment?",
+      "parentUuid": "a3d9950f_4a37374e",
+      "revId": "52db106496de69896e07116bb0964752dabaf449",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
