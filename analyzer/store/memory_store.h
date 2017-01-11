@@ -40,11 +40,6 @@ class MemoryStoreSingleton : public DataStore {
 
   Status DeleteRow(Table table, std::string row_key) override;
 
-  Status DeleteRows(Table table, std::string start_row_key, bool inclusive,
-                    std::string limit_row_key) override;
-
-  Status DeleteAllRows(Table table) override;
-
  private:
   MemoryStoreSingleton() {}
 
@@ -70,16 +65,6 @@ class MemoryStore : public DataStore {
 
   Status DeleteRow(Table table, std::string row_key) override {
     return MemoryStoreSingleton::Instance().DeleteRow(table, row_key);
-  }
-
-  Status DeleteRows(Table table, std::string start_row_key, bool inclusive,
-                    std::string limit_row_key) override {
-    return MemoryStoreSingleton::Instance().DeleteRows(
-        table, start_row_key, inclusive, limit_row_key);
-  }
-
-  Status DeleteAllRows(Table table) override {
-    return MemoryStoreSingleton::Instance().DeleteAllRows(table);
   }
 };
 
