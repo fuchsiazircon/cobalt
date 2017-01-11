@@ -52,6 +52,24 @@
       "revId": "52db106496de69896e07116bb0964752dabaf449",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3d9950f_8dce9665",
+        "filename": "analyzer/store/memory_store.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-11T22:27:03Z",
+      "side": 1,
+      "message": "Some advantages of deleting it would be:\n\n* Less code.\n* The default implementations would get tested when testing against MemoryStore.  I think currently they\u0027re not covered by tests?\n\nIt\u0027s your call, though.",
+      "parentUuid": "a3d9950f_8d069604",
+      "revId": "52db106496de69896e07116bb0964752dabaf449",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
