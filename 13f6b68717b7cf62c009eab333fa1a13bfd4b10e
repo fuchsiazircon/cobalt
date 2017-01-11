@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7b632e5_cefad8ff",
+        "filename": "analyzer/store/data_store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-11T00:54:22Z",
+      "side": 1,
+      "message": "Is \u0027rows\u0027 meant to be required to be non-empty if there are rows to read?  I couldn\u0027t find a comment about that in data_store.h.  It might be worth adding a comment about that in a separate change.",
+      "revId": "13f6b68717b7cf62c009eab333fa1a13bfd4b10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b632e5_ee787ca0",
+        "filename": "analyzer/store/data_store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-11T00:54:22Z",
+      "side": 1,
+      "message": "Nit: I\u0027d be inclined to do\n\nfor (;;) {\n  ...\n  if (!read_response.more_available)\n    break;\n}\n\nsince you don\u0027t need the variable, but it\u0027s up to you.",
+      "revId": "13f6b68717b7cf62c009eab333fa1a13bfd4b10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b632e5_6e646cfa",
+        "filename": "analyzer/store/data_store_test.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-11T00:54:22Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a C++-style comment?",
+      "revId": "13f6b68717b7cf62c009eab333fa1a13bfd4b10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
