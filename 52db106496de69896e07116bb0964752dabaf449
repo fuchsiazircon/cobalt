@@ -16,6 +16,24 @@
       "revId": "52db106496de69896e07116bb0964752dabaf449",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3d9950f_ed51621c",
+        "filename": "analyzer/store/memory_store.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-11T22:11:29Z",
+      "side": 1,
+      "message": "I think you missed this comment...",
+      "parentUuid": "a3d9950f_4a37374e",
+      "revId": "52db106496de69896e07116bb0964752dabaf449",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
