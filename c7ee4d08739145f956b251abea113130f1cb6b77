@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3d9950f_82e73c23",
+        "filename": "analyzer/store/data_store_test.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-12T02:52:59Z",
+      "side": 1,
+      "message": "Typo: \"method\"",
+      "range": {
+        "startLine": 76,
+        "startChar": 59,
+        "endLine": 76,
+        "endChar": 64
+      },
+      "revId": "c7ee4d08739145f956b251abea113130f1cb6b77",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3d9950f_2273f091",
+        "filename": "analyzer/store/data_store_test.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-12T02:52:59Z",
+      "side": 1,
+      "message": "Nit: maybe carry the comment across from the original?",
+      "revId": "c7ee4d08739145f956b251abea113130f1cb6b77",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3d9950f_023fcc83",
+        "filename": "analyzer/store/memory_store_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-12T02:52:59Z",
+      "side": 1,
+      "message": "This can just be \"return new MemoryStore();\", can\u0027t it?",
+      "revId": "c7ee4d08739145f956b251abea113130f1cb6b77",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3d9950f_e22ac848",
+        "filename": "analyzer/store/observation_store_abstract_test.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-12T02:52:59Z",
+      "side": 1,
+      "message": "\"of DataStore\"?",
+      "range": {
+        "startLine": 32,
+        "startChar": 62,
+        "endLine": 32,
+        "endChar": 71
+      },
+      "revId": "c7ee4d08739145f956b251abea113130f1cb6b77",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3d9950f_42f394b7",
+        "filename": "analyzer/store/observation_store_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-12T02:52:59Z",
+      "side": 1,
+      "message": "This duplicates what\u0027s in the other file.  You could put it in data_store_test.h instead?",
+      "revId": "c7ee4d08739145f956b251abea113130f1cb6b77",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
