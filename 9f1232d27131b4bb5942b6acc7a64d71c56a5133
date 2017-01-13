@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e39b8d7a_a6e97e68",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-01-13T20:30:26Z",
+      "side": 1,
+      "message": "Should this be True \u0026 False rather than 0 and 1? That could simplify this code a fair amount.",
+      "revId": "9f1232d27131b4bb5942b6acc7a64d71c56a5133",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_264bce98",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-01-13T20:30:26Z",
+      "side": 1,
+      "message": "would it make sense to have a mapping of filter arguments to tests?\nFILTERS \u003d {\n  \u0027all\u0027: [\u0027gtests, \u0027go_tests\u0027, \u0027gtests_btemulator\u0027],\n  \u0027gtests\u0027: [\u0027gtests\u0027],\n  \u0027nogtests\u0027: [\u0027go_tests\u0027],\n...\n}\n\nThen you could just call:\n  test_runner.run_all_tests(FILTERS[args.tests])\nrather than having the individual if statements.",
+      "revId": "9f1232d27131b4bb5942b6acc7a64d71c56a5133",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_a645fe77",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-01-13T20:30:26Z",
+      "side": 1,
+      "message": "if you pass choices\u003d[\u0027list\u0027, \u0027of\u0027, \u0027options\u0027] then argparse will check that the user passed a valid option and also include the list in the --help output. you can pass default\u003d\u0027all\u0027 to specify the default.",
+      "revId": "9f1232d27131b4bb5942b6acc7a64d71c56a5133",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
