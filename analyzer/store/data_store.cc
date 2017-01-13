@@ -33,7 +33,7 @@ Status DataStore::DeleteRows(DataStore::Table table, std::string start_row_key,
     // all columns.
     std::vector<std::string> column_names = {""};
     read_response = ReadRows(table, std::move(interval_start_row), inclusive,
-                             std::move(limit_row_key), column_names, 1000);
+                             limit_row_key, column_names, 1000);
     if (read_response.status != kOK) {
       return read_response.status;
     }
