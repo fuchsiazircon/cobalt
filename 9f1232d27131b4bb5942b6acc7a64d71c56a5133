@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e39b8d7a_27382840",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-13T22:53:55Z",
+      "side": 1,
+      "message": "I switched to booleans in the inner loop but I want to return 0 or 1 because it will be the return value from the process.",
+      "parentUuid": "e39b8d7a_a6e97e68",
+      "revId": "9f1232d27131b4bb5942b6acc7a64d71c56a5133",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e39b8d7a_264bce98",
         "filename": "cobaltb.py",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e39b8d7a_e74e20d1",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-13T22:53:55Z",
+      "side": 1,
+      "message": "Yes much better thanks. Also check out what I did with the \u0027no\u0027 prefix.",
+      "parentUuid": "e39b8d7a_264bce98",
+      "revId": "9f1232d27131b4bb5942b6acc7a64d71c56a5133",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e39b8d7a_a645fe77",
         "filename": "cobaltb.py",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2017-01-13T20:30:26Z",
       "side": 1,
       "message": "if you pass choices\u003d[\u0027list\u0027, \u0027of\u0027, \u0027options\u0027] then argparse will check that the user passed a valid option and also include the list in the --help output. you can pass default\u003d\u0027all\u0027 to specify the default.",
+      "revId": "9f1232d27131b4bb5942b6acc7a64d71c56a5133",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_c1b90cd9",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-13T22:53:55Z",
+      "side": 1,
+      "message": "Cool. Thank you!",
+      "parentUuid": "e39b8d7a_a645fe77",
       "revId": "9f1232d27131b4bb5942b6acc7a64d71c56a5133",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
