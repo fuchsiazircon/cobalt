@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e39b8d7a_67aa3077",
+        "filename": "cobaltb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2017-01-13T23:32:04Z",
+      "side": 1,
+      "message": "Looks awesome. If you make the FILTER_MAP values sets eg: set([\u0027gtests\u0027, \u0027go_tests\u0027... then you could use set operations here:\n  test_dirs \u003d FILTER_MAP[\u0027all\u0027] - FILTER_MAP[args.test[2:]]\nbut that\u0027s definitely not necessary and perhaps less clear.",
+      "revId": "83f4801fc7b78e108dadf5c10c61bbe32398197a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
