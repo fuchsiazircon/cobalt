@@ -100,9 +100,31 @@ def _lint(args):
   cpplint.main()
   golint.main()
 
+# Returns 0 if all tests return 0, otherwise returns 1.
 def _test(args):
-  test_runner.run_all_tests(['gtests'])
-  test_runner.run_all_tests(['go_tests'])
+  FILTERS = ['all', 'gtests', 'nogtests', 'gotests', 'nogotests', 'btemulator',
+             'nobtemulator']
+  if args.tests and args.tests not in FILTERS:
+    print ("Unrecognized value for argument --tests: '%s'.\n"
+           "Alllowed values are: %s." % (args.tests, FILTERS))
+    return 1
+  return_code = 0
+  if args.tests in ['all', 'gtests', 'nogotests', 'nobtemulator']:
+    if test_runner.run_all_tests(['gtests']) != 0:
+      return_code = 1
+  if args.tests in ['all', 'gotests', 'nogtests', 'nobtemulator']:
+    if test_runner.run_all_tests(['go_tests']) != 0:
+      return_code = 1
+  if args.tests in ['all', 'btemulator', 'nogtests', 'nogotests']:
+    if test_runner.run_all_tests(['gtests_btemulator'],
+        bigtable_emulator=True) != 0:
+      return_code = 1
+  print
+  if return_code == 0:
+    print '******************* ALL TESTS PASSED *******************'
+  else:
+    print '******************* SOME TESTS FAILED *******************'
+  return return_code
 
 # Files and directories in the out directory to NOT delete when doing
 # a partial clean.
@@ -256,6 +278,10 @@ def main():
   sub_parser = subparsers.add_parser('test', parents=[parent_parser],
     help='Runs Cobalt tests. You must build first.')
   sub_parser.set_defaults(func=_test)
+  sub_parser.add_argument('--tests',
+      help='Options are "all" (the default), "gtests" "nogtests" "gotests" '
+           '"nogotests" "btemulator" "nobtemulator"',
+      default='all')
 
   sub_parser = subparsers.add_parser('clean', parents=[parent_parser],
     help='Deletes some or all of the build products.')
