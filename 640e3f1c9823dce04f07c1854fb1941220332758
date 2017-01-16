@@ -1,0 +1,192 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e39b8d7a_a36962a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-16T23:11:46Z",
+      "side": 1,
+      "message": "Grammar nit: \".)\" instead. :-)",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_c36e66a8",
+        "filename": "analyzer/store/bigtable_admin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-16T23:11:46Z",
+      "side": 1,
+      "message": "Grammar nit: \"Set up\" (verb) rather than \"Setup\" (noun)",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 10
+      },
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_237d725b",
+        "filename": "analyzer/store/bigtable_admin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-16T23:11:46Z",
+      "side": 1,
+      "message": "Can you comment on why there are two checks for the \"already exists\" case?  Is this handling known conditions (e.g. different versions of the service), or speculative?",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_437a7663",
+        "filename": "analyzer/store/bigtable_emulator_helper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-16T23:11:46Z",
+      "side": 1,
+      "message": "Note that this variable isn\u0027t a constant.  To be a constant, this should be \"static const char* const kTestProject \u003d ...\".",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_63869a40",
+        "filename": "analyzer/store/bigtable_names.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-16T23:11:46Z",
+      "side": 1,
+      "message": "Ditto about const",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_c3858630",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-16T23:11:46Z",
+      "side": 1,
+      "message": "Can this be \"for (auto it : row.column_values)\"?",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_23949261",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-16T23:11:46Z",
+      "side": 1,
+      "message": "Is there a check somewhere that column names can\u0027t contain any regex-special characters?  Or is that documented somewhere?",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_632dba66",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-16T23:11:46Z",
+      "side": 1,
+      "message": "I think this is unnecessary since you changed the class to do that?\n\nOtherwise, I\u0027d suggest putting it next to the declaration of read_response for readability.",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_031eae2c",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-16T23:11:46Z",
+      "side": 1,
+      "message": "Checking \u0027done\u0027 after calling reader-\u003eRead() seems odd; I don\u0027t understand the reason for that.\n\nCan you give me a pointer to documentation for this Bigtable interface, please?\n\nI found this, but I can\u0027t see a Read() method there:\nhttps://cloud.google.com/bigtable/docs/reference/data/rpc/google.bigtable.v2",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_838b7e45",
+        "filename": "analyzer/store/bigtable_store.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-16T23:11:46Z",
+      "side": 1,
+      "message": "Nit: 2017 (since this is a newly-added file)",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
