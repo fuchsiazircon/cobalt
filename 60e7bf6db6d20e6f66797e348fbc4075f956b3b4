@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e39b8d7a_35ca04fd",
+        "filename": "shuffler/shuffler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-17T19:06:58Z",
+      "side": 1,
+      "message": "This change would break shuffler. Earlier, we decided to report ShufflerResponse status. Whats changed?",
+      "range": {
+        "startLine": 30,
+        "startChar": 48,
+        "endLine": 30,
+        "endChar": 56
+      },
+      "revId": "60e7bf6db6d20e6f66797e348fbc4075f956b3b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
