@@ -22,6 +22,30 @@
       "revId": "60e7bf6db6d20e6f66797e348fbc4075f956b3b4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_950bb00c",
+        "filename": "shuffler/shuffler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-17T19:20:27Z",
+      "side": 1,
+      "message": "GRPC allows you to return a Status independently of the response object. So if the only thing you need to return is a Status then using google.protobuf.Empty is sufficient. This is what the Analyzer does for example.\n\nIf you recall, Usha, you tried to use google.protobuf.Empty yourself but were not able to because you ran into trouble with the compilation. So making this change was something that has been on our plate for a while.\n\nWith regard to your comment that this would break the shuffler--I assume you mean it won\u0027t compile. I mentioned that in my comment to the reviewers. This CL needs to have a few more changes added to it in order to preserve compilation. I just don\u0027t want to burden a large group with those changes so my plan is to have everybody look at just the proto files and when that is settled then I will remove most people and add the other changes necessary for compilation. I can send that review to you if you would like.",
+      "parentUuid": "e39b8d7a_35ca04fd",
+      "range": {
+        "startLine": 30,
+        "startChar": 48,
+        "endLine": 30,
+        "endChar": 56
+      },
+      "revId": "60e7bf6db6d20e6f66797e348fbc4075f956b3b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
