@@ -46,6 +46,30 @@
       "revId": "60e7bf6db6d20e6f66797e348fbc4075f956b3b4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43aa999c_c6d2b80a",
+        "filename": "shuffler/shuffler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-17T22:48:47Z",
+      "side": 1,
+      "message": "Thanks Mitch, that sounds fine. \n\nYes, pls include me in the new cl with the reviewed changes.",
+      "parentUuid": "e39b8d7a_950bb00c",
+      "range": {
+        "startLine": 30,
+        "startChar": 48,
+        "endLine": 30,
+        "endChar": 56
+      },
+      "revId": "60e7bf6db6d20e6f66797e348fbc4075f956b3b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
