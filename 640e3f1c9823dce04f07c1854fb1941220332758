@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e39b8d7a_c9e92789",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-17T06:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e39b8d7a_a36962a2",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e39b8d7a_c36e66a8",
         "filename": "analyzer/store/bigtable_admin.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-01-16T23:11:46Z",
       "side": 1,
       "message": "Grammar nit: \"Set up\" (verb) rather than \"Setup\" (noun)",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 10
+      },
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_294f13cf",
+        "filename": "analyzer/store/bigtable_admin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-17T06:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e39b8d7a_c36e66a8",
       "range": {
         "startLine": 76,
         "startChar": 5,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "e39b8d7a_494c57d8",
+        "filename": "analyzer/store/bigtable_admin.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-17T06:43:12Z",
+      "side": 1,
+      "message": "I added a comment. It is because the Bigtable Emulator returns the wrong error code.",
+      "parentUuid": "e39b8d7a_237d725b",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e39b8d7a_437a7663",
         "filename": "analyzer/store/bigtable_emulator_helper.h",
         "patchSetId": 2
@@ -76,6 +142,24 @@
       "writtenOn": "2017-01-16T23:11:46Z",
       "side": 1,
       "message": "Note that this variable isn\u0027t a constant.  To be a constant, this should be \"static const char* const kTestProject \u003d ...\".",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_c95a0762",
+        "filename": "analyzer/store/bigtable_emulator_helper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-17T06:43:12Z",
+      "side": 1,
+      "message": "Thanks. I changed to a const char[].",
+      "parentUuid": "e39b8d7a_437a7663",
       "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "e39b8d7a_e95eeb54",
+        "filename": "analyzer/store/bigtable_names.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-17T06:43:12Z",
+      "side": 1,
+      "message": "Changed to a const char[]",
+      "parentUuid": "e39b8d7a_63869a40",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e39b8d7a_c3858630",
         "filename": "analyzer/store/bigtable_store.cc",
         "patchSetId": 2
@@ -110,6 +212,24 @@
       "writtenOn": "2017-01-16T23:11:46Z",
       "side": 1,
       "message": "Can this be \"for (auto it : row.column_values)\"?",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_a92ce3d1",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-17T06:43:12Z",
+      "side": 1,
+      "message": "Yes thanks done. Except note that (in case you didn\u0027t know this) that doesn\u0027t given you an iterator but rather a value. For that reason it is important to write \"auto\u0026\" so that the iteration is not copying the values but rather returning references.",
+      "parentUuid": "e39b8d7a_c3858630",
       "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "e39b8d7a_693e7bdf",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-17T06:43:12Z",
+      "side": 1,
+      "message": "Good catch, thanks. I now quote each column name so that it is not interpreted as a regex.",
+      "parentUuid": "e39b8d7a_23949261",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e39b8d7a_632dba66",
         "filename": "analyzer/store/bigtable_store.cc",
         "patchSetId": 2
@@ -144,6 +282,24 @@
       "writtenOn": "2017-01-16T23:11:46Z",
       "side": 1,
       "message": "I think this is unnecessary since you changed the class to do that?\n\nOtherwise, I\u0027d suggest putting it next to the declaration of read_response for readability.",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_c93da7df",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-17T06:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e39b8d7a_632dba66",
       "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -167,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "e39b8d7a_c9c20787",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-17T06:43:12Z",
+      "side": 1,
+      "message": "Yeah the documentation is pretty disappointing. The Read function comes from the fact that Bigtable is using the Server Streaming feature of GRPC. So when I call ReadRows() the returned value is a GRPC ServerReader. You can see the documentation for ServerReader here:\nhttp://www.grpc.io/grpc/cpp/classgrpc_1_1_server_reader.html#a8bd737fbe8d5094fbcf40c45dc7723e0\n\nThe documentation says \"Returns false when there will be no more incoming messages, either because the other side has called WritesDone() or the stream has failed (or been cancelled).\"\n\nI have added a comment. Let me know if it is understandable now.",
+      "parentUuid": "e39b8d7a_031eae2c",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e39b8d7a_838b7e45",
         "filename": "analyzer/store/bigtable_store.h",
         "patchSetId": 2
@@ -178,6 +352,30 @@
       "writtenOn": "2017-01-16T23:11:46Z",
       "side": 1,
       "message": "Nit: 2017 (since this is a newly-added file)",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e39b8d7a_095c0f5b",
+        "filename": "analyzer/store/bigtable_store.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-17T06:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e39b8d7a_838b7e45",
       "range": {
         "startLine": 1,
         "startChar": 13,
