@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "036b4132_3dce7f67",
+        "filename": "tools/test_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-17T22:55:37Z",
+      "side": 1,
+      "message": "nit:maybe make this a generic comment.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "9a527c3db9f0b80c7175d625e8726aabc1ff533f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3e70d23_1b7807d9",
+        "filename": "tools/test_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-17T22:55:37Z",
+      "side": 1,
+      "message": "If a different port is specified in flags, its not reflected here.",
+      "range": {
+        "startLine": 33,
+        "startChar": 54,
+        "endLine": 33,
+        "endChar": 58
+      },
+      "revId": "9a527c3db9f0b80c7175d625e8726aabc1ff533f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
