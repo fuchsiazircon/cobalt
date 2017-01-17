@@ -341,6 +341,23 @@
     },
     {
       "key": {
+        "uuid": "434619f3_7d2917ed",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-17T21:01:02Z",
+      "side": 1,
+      "message": "OK.\n\nI think you could do \"!done \u0026\u0026 reader-\u003eRead(\u0026resp)\" rather than \"reader-\u003eRead(\u0026resp) \u0026\u0026 !done\", couldn\u0027t you?",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e39b8d7a_838b7e45",
         "filename": "analyzer/store/bigtable_store.h",
         "patchSetId": 2
