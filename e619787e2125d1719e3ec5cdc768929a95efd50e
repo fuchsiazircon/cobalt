@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "434619f3_3d994f5a",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-17T21:01:02Z",
+      "side": 1,
+      "message": "What happens if the column name contains \"\\\\E\"? :-\u003e",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "434619f3_bd5f9f81",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-17T21:01:02Z",
+      "side": 1,
+      "message": "Can you use the type name here instead of \u0027auto\u0027?  That would make it easier to match this up with the docs.",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "434619f3_1d17b36f",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-17T21:01:02Z",
+      "side": 1,
+      "message": "This check would be better placed immediately after \"num_complete_rows_read++\" (especially since max_rows can\u0027t be 0).  That can save doing an unnecessary Read() call.",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "434619f3_dd162b68",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-17T21:01:02Z",
+      "side": 1,
+      "message": "How about a comment: \"When we get a different row key, start a new row.\"",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "434619f3_9d3743fe",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-17T21:01:02Z",
+      "side": 1,
+      "message": "Maybe CHECK instead of DCHECK, since this is validating what we receive from a different machine?",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "434619f3_9d6e63d8",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-17T21:01:02Z",
+      "side": 1,
+      "message": "Given that column_name is a reference, isn\u0027t this equivalent to \"last_written_column_name \u003d chunk.qualifier().value()\"?",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "434619f3_7d9597cd",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-17T21:01:02Z",
+      "side": 1,
+      "message": "Why not use \"+\u003d\" here?",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "434619f3_bd30ff25",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-17T21:01:02Z",
+      "side": 1,
+      "message": "Should there be a CHECK that reset_row isn\u0027t set?",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
