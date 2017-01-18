@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a35c3506_7be15b7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T16:43:55Z",
+      "side": 1,
+      "message": "conform",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 10
+      },
+      "revId": "e83a866a6cb3d0caba1f681793572760fd3a02b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_bb04d335",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T16:43:55Z",
+      "side": 1,
+      "message": "A better way to do this is to declare hkdf_input to be a byte vector and use memcpy. See the function DeriveMasterKey in algorithms/forculus/forculus_encrypter.cc",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 24
+      },
+      "revId": "e83a866a6cb3d0caba1f681793572760fd3a02b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_3b5c435b",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T16:43:55Z",
+      "side": 1,
+      "message": "Weird indentation. Can you please run\n./cobaltb.py lint and see if it complains.\n\nTo continue a line either indent 4 or line up with previous line.",
+      "range": {
+        "startLine": 235,
+        "startChar": 27,
+        "endLine": 235,
+        "endChar": 28
+      },
+      "revId": "e83a866a6cb3d0caba1f681793572760fd3a02b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_7bca3bfe",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T16:43:55Z",
+      "side": 1,
+      "message": "static const byte kZeroNonce[SymmetricCipher::NONCE_SIZE]",
+      "range": {
+        "startLine": 320,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 41
+      },
+      "revId": "e83a866a6cb3d0caba1f681793572760fd3a02b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_bbda13cb",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T16:43:55Z",
+      "side": 1,
+      "message": "You could also just write {0} instead of {0x00} if you want.",
+      "range": {
+        "startLine": 320,
+        "startChar": 44,
+        "endLine": 320,
+        "endChar": 50
+      },
+      "revId": "e83a866a6cb3d0caba1f681793572760fd3a02b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
