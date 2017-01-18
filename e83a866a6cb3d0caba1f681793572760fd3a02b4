@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "a35c3506_3e0c31f1",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-18T18:20:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35c3506_3b5c435b",
+      "range": {
+        "startLine": 235,
+        "startChar": 27,
+        "endLine": 235,
+        "endChar": 28
+      },
+      "revId": "e83a866a6cb3d0caba1f681793572760fd3a02b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a35c3506_7bca3bfe",
         "filename": "util/crypto_util/cipher.cc",
         "patchSetId": 1
@@ -110,6 +134,54 @@
         "startChar": 44,
         "endLine": 320,
         "endChar": 50
+      },
+      "revId": "e83a866a6cb3d0caba1f681793572760fd3a02b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_9ee1bde4",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-18T18:20:04Z",
+      "side": 1,
+      "message": "Ack. Just thought to be explicit.",
+      "parentUuid": "a35c3506_bbda13cb",
+      "range": {
+        "startLine": 320,
+        "startChar": 44,
+        "endLine": 320,
+        "endChar": 50
+      },
+      "revId": "e83a866a6cb3d0caba1f681793572760fd3a02b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_bee681f7",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-18T18:20:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35c3506_7bca3bfe",
+      "range": {
+        "startLine": 320,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 41
       },
       "revId": "e83a866a6cb3d0caba1f681793572760fd3a02b4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
