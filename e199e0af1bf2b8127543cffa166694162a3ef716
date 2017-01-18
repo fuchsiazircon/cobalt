@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a35c3506_e1bcdc1c",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T18:43:46Z",
+      "side": 1,
+      "message": "lint doesn\u0027t complain about this? I mean indent 4 from the start of the line.",
+      "range": {
+        "startLine": 291,
+        "startChar": 26,
+        "endLine": 291,
+        "endChar": 32
+      },
+      "revId": "e199e0af1bf2b8127543cffa166694162a3ef716",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_a1ff44f0",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T18:43:46Z",
+      "side": 1,
+      "message": "If you move this line to the top of the file inside of the anonymous namespace then you can just have one in this file instead of two. I believe the way it is now the compiler might actually embed two constants in the binary. After moving it the \"static\" keyword will be redundant. (I know I told you to put it here but I missed the fact that there were two of them--one for encrypt and one for decrypt.)",
+      "range": {
+        "startLine": 313,
+        "startChar": 2,
+        "endLine": 313,
+        "endChar": 72
+      },
+      "revId": "e199e0af1bf2b8127543cffa166694162a3ef716",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
