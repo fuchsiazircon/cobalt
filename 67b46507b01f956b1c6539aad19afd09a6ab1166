@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a35c3506_01c47021",
+        "filename": "analyzer/store/bigtable_admin.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-18T18:40:20Z",
+      "side": 1,
+      "message": "Style nit: Aren\u0027t standard library #includes supposed to come first?  See https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes.",
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_21989408",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-18T18:40:20Z",
+      "side": 1,
+      "message": "You could put this comment on \"req.set_rows_limit(max_rows + 1);\" above instead.",
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_41f1081e",
+        "filename": "analyzer/store/data_store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-18T18:40:20Z",
+      "side": 1,
+      "message": "I noticed you removed the std::move() from this -- a bug fix, presumably, given that this is in a loop.  Can you mention this fix in the commit message?",
+      "range": {
+        "startLine": 32,
+        "startChar": 29,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_a164a4fa",
+        "filename": "util/crypto_util/base64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-18T18:40:20Z",
+      "side": 1,
+      "message": "I think you can write \u0026(x)[0] rather than \u0026((x)[0]).  Or instead, \"decoded_out-\u003edata()\".",
+      "range": {
+        "startLine": 82,
+        "startChar": 48,
+        "endLine": 82,
+        "endChar": 68
+      },
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_9efa9d98",
+        "filename": "util/crypto_util/base64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-18T18:40:20Z",
+      "side": 1,
+      "message": "To be stricter, you could also check that \"+\" doesn\u0027t appear in the input using memchr().",
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_412828a2",
+        "filename": "util/crypto_util/base64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-18T18:40:20Z",
+      "side": 1,
+      "message": "Base64 -\u003e Base64Decode",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 9
+      },
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_7ed30942",
+        "filename": "util/crypto_util/base64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-18T18:40:20Z",
+      "side": 1,
+      "message": "I notice you\u0027re not checking these return values.",
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_beff6187",
+        "filename": "util/crypto_util/base64_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-18T18:40:20Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
