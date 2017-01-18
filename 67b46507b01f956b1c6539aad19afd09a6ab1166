@@ -243,6 +243,24 @@
     },
     {
       "key": {
+        "uuid": "a35c3506_12991cbe",
+        "filename": "util/crypto_util/base64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T20:25:52Z",
+      "side": 1,
+      "message": "OK you\u0027re right. I\u0027ll change it in anther CL. Thanks.",
+      "parentUuid": "a35c3506_a71834a6",
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a35c3506_412828a2",
         "filename": "util/crypto_util/base64.h",
         "patchSetId": 6
