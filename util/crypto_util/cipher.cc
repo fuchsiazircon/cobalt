@@ -193,7 +193,6 @@ bool HybridCipher::set_private_key(const byte private_key[PRIVATE_KEY_SIZE]) {
 bool HybridCipher::Encrypt(const byte *ptext, int ptext_len,
                            byte public_key_part_out[PUBLIC_KEY_SIZE],
                            byte salt_out[SALT_SIZE],
-                           byte nonce_out[NONCE_SIZE],
                            std::vector<byte>* ctext) {
   std::unique_ptr<EC_KEY, decltype(&::EC_KEY_free)> eckey(
       EC_KEY_new_by_curve_name(EC_CURVE_CONSTANT), EC_KEY_free);
@@ -232,23 +231,29 @@ bool HybridCipher::Encrypt(const byte *ptext, int ptext_len,
 
   // Derive hkdf_derived_key by running HKDF with SHA256 and random salt
   byte hkdf_derived_key[SymmetricCipher::KEY_SIZE];
+  std::string hkdf_input = std::string(
+                            reinterpret_cast<char const*>(public_key_part_out),
+                            PUBLIC_KEY_SIZE) +
+                           std::string(
+                            reinterpret_cast<char const*>(shared_key),
+                            shared_key_len);
   if (!HKDF(hkdf_derived_key, SymmetricCipher::KEY_SIZE, EVP_sha256(),
-           shared_key, shared_key_len,
-           salt_out, SALT_SIZE,
-           nullptr, 0)) {
+            reinterpret_cast<byte const*>(hkdf_input.c_str()),
+            hkdf_input.length(),
+            salt_out, SALT_SIZE,
+            nullptr, 0)) {
     return false;
   }
 
-  // Choose random nonce for symmetric encryption
-  // TODO(pseudorandom): Verify crypto math and then set nonce to all zeroes
-  // whenever using AES-GCM in hybrid mode
-  rand.RandomBytes(nonce_out, NONCE_SIZE);
+  // For hybrid mode, we can fix the nonce to all zeroes without losing
+  // security. See: https://goto.google.com/aes-gcm-zero-nonce-security
+  byte nonce[SymmetricCipher::NONCE_SIZE] = {0x00};
 
   // Do symmetric encryption with hkdf_derived_key
   if (!symm_cipher_->set_key(hkdf_derived_key)) {
     return false;
   }
-  if (!symm_cipher_->Encrypt(nonce_out, ptext, ptext_len, ctext)) {
+  if (!symm_cipher_->Encrypt(nonce, ptext, ptext_len, ctext)) {
     return false;
   }
 
@@ -258,7 +263,6 @@ bool HybridCipher::Encrypt(const byte *ptext, int ptext_len,
 
 bool HybridCipher::Decrypt(const byte public_key_part[PUBLIC_KEY_SIZE],
                            const byte salt[SALT_SIZE],
-                           const byte nonce[NONCE_SIZE],
                            const byte *ctext, int ctext_len,
                            std::vector<byte>* ptext) {
   // Read public_key_part into new EVP_PKEY object
@@ -293,10 +297,17 @@ bool HybridCipher::Decrypt(const byte public_key_part[PUBLIC_KEY_SIZE],
 
   // Derive hkdf_derived_key by running HKDF with SHA256 and given salt
   byte hkdf_derived_key[SymmetricCipher::KEY_SIZE];
+  std::string hkdf_input = std::string(
+                            reinterpret_cast<char const*>(public_key_part),
+                            PUBLIC_KEY_SIZE) +
+                           std::string(
+                            reinterpret_cast<char const*>(shared_key),
+                            shared_key_len);
   if (!HKDF(hkdf_derived_key, SymmetricCipher::KEY_SIZE, EVP_sha256(),
-           shared_key, shared_key_len,
-           salt, SALT_SIZE,
-           nullptr, 0)) {
+            reinterpret_cast<byte const*>(hkdf_input.c_str()),
+            hkdf_input.length(),
+            salt, SALT_SIZE,
+            nullptr, 0)) {
     return false;
   }
 
@@ -304,6 +315,10 @@ bool HybridCipher::Decrypt(const byte public_key_part[PUBLIC_KEY_SIZE],
   if (!symm_cipher_->set_key(hkdf_derived_key)) {
     return false;
   }
+  // For hybrid mode, we can fix the nonce to all zeroes without losing
+  // security. See: https://goto.google.com/aes-gcm-zero-nonce-security
+  byte nonce[SymmetricCipher::NONCE_SIZE] = {0x00};
+
   if (!symm_cipher_->Decrypt(nonce, ctext, ctext_len, ptext)) {
     return false;
   }
