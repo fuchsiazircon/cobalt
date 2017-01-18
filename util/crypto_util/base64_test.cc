@@ -48,6 +48,14 @@ TEST(Base64Test, RegexEncode) {
   std::string decoded;
   EXPECT_TRUE(RegexDecode(encoded, &decoded));
   EXPECT_EQ(data_str, decoded);
+
+  // Expect the decoding to fail if the input string contain a '+'
+  encoded = "AAECAwQFBv/+/fz7_g==";
+  EXPECT_FALSE(RegexDecode(encoded, &decoded));
+
+  // Expect the decoding to fail if the input string contain an '&'
+  encoded = "AAECAwQFBv/&/fz7_g==";
+  EXPECT_FALSE(RegexDecode(encoded, &decoded));
 }
 
 }  // namespace crypto
