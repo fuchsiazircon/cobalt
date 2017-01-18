@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a35c3506_e14dbc31",
+        "filename": "analyzer/store/bigtable_admin.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T19:35:08Z",
+      "side": 1,
+      "message": "The linter waned the bigtable includes above to come first because they are in angle brackets so it thought they were c system header files. I mistakenly thought I had to use angle brackets for those because they are found relative to my \"sysroot\" folder rather than relative to my project root folder. But it turns out I was wrong about that. I can replace the angle brackets with quotes and move them down below the C++ system headers.",
+      "parentUuid": "a35c3506_01c47021",
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a35c3506_21989408",
         "filename": "analyzer/store/bigtable_store.cc",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a35c3506_ec8773f6",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T19:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35c3506_21989408",
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a35c3506_41f1081e",
         "filename": "analyzer/store/data_store.cc",
         "patchSetId": 6
@@ -47,6 +83,30 @@
       "writtenOn": "2017-01-18T18:40:20Z",
       "side": 1,
       "message": "I noticed you removed the std::move() from this -- a bug fix, presumably, given that this is in a loop.  Can you mention this fix in the commit message?",
+      "range": {
+        "startLine": 32,
+        "startChar": 29,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_acb49bc4",
+        "filename": "analyzer/store/data_store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T19:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35c3506_41f1081e",
       "range": {
         "startLine": 32,
         "startChar": 29,
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "a35c3506_eccf7307",
+        "filename": "util/crypto_util/base64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T19:35:08Z",
+      "side": 1,
+      "message": "Did the first. -\u003edata() doesn\u0027t work because until C++ 17 -\u003edata() returns a const.",
+      "parentUuid": "a35c3506_a164a4fa",
+      "range": {
+        "startLine": 82,
+        "startChar": 48,
+        "endLine": 82,
+        "endChar": 68
+      },
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a35c3506_9efa9d98",
         "filename": "util/crypto_util/base64.cc",
         "patchSetId": 6
@@ -93,6 +177,24 @@
       "writtenOn": "2017-01-18T18:40:20Z",
       "side": 1,
       "message": "To be stricter, you could also check that \"+\" doesn\u0027t appear in the input using memchr().",
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_2cf40b0f",
+        "filename": "util/crypto_util/base64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T19:35:08Z",
+      "side": 1,
+      "message": "I think I would prefer not to. At this layer of the code we don\u0027t do many checks. The client of this layer is expected to use the API correctly. One practical matter is that I don\u0027t include logging at this layer and so even CHECK is not available to me. So I\u0027m not sure what I should do if I see a \u0027+\u0027.",
+      "parentUuid": "a35c3506_9efa9d98",
       "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "a35c3506_2c9a4b92",
+        "filename": "util/crypto_util/base64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T19:35:08Z",
+      "side": 1,
+      "message": "Actually this comment does not start with the name of the function. This comment omits the subject which is implicitly the function on which the comment resides. The \"Base64\" is supposed to be part of the verb.",
+      "parentUuid": "a35c3506_412828a2",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 9
+      },
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a35c3506_7ed30942",
         "filename": "util/crypto_util/base64.h",
         "patchSetId": 6
@@ -139,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "a35c3506_2cf6cba8",
+        "filename": "util/crypto_util/base64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T19:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35c3506_7ed30942",
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a35c3506_beff6187",
         "filename": "util/crypto_util/base64_test.cc",
         "patchSetId": 6
@@ -150,6 +294,30 @@
       "writtenOn": "2017-01-18T18:40:20Z",
       "side": 1,
       "message": "Typo",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_0cd82729",
+        "filename": "util/crypto_util/base64_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T19:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35c3506_beff6187",
       "range": {
         "startLine": 38,
         "startChar": 13,
