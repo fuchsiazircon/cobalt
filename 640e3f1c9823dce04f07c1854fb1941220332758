@@ -358,6 +358,24 @@
     },
     {
       "key": {
+        "uuid": "23b3e516_05b098e6",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T17:25:27Z",
+      "side": 1,
+      "message": "Good point, thanks. Done.",
+      "parentUuid": "434619f3_7d2917ed",
+      "revId": "640e3f1c9823dce04f07c1854fb1941220332758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e39b8d7a_838b7e45",
         "filename": "analyzer/store/bigtable_store.h",
         "patchSetId": 2
