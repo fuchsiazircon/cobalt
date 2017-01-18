@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a35c3506_be6be159",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T17:25:27Z",
+      "side": 1,
+      "message": "You are right, this won\u0027t work.\nI changed strategies. Now I encode each string before allow it to be used as a column name when I write and I decode it when I read. The encoding is a modification of Base64 encoding that uses an \"_\" instead of a \"+\".",
+      "parentUuid": "434619f3_3d994f5a",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "434619f3_bd5f9f81",
         "filename": "analyzer/store/bigtable_store.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2017-01-17T21:01:02Z",
       "side": 1,
       "message": "Can you use the type name here instead of \u0027auto\u0027?  That would make it easier to match this up with the docs.",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a39fd578_89460181",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T17:25:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "434619f3_bd5f9f81",
       "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "63adddb0_a7844833",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T17:25:27Z",
+      "side": 1,
+      "message": "I changed this around a little. I got rid of the variable done. It turns out it is necessary to finish the read or else the cal to reader-\u003eFinish() hangs. My strategy for setting the value of |more_available| is to request one line more than the user requested and see if Bigtable returns it to me. \nSo there is always at most one extra line to read. What I do know is read all of the lines returned from Bigtable but not process the last one.",
+      "parentUuid": "434619f3_1d17b36f",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "434619f3_dd162b68",
         "filename": "analyzer/store/bigtable_store.cc",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2017-01-17T21:01:02Z",
       "side": 1,
       "message": "How about a comment: \"When we get a different row key, start a new row.\"",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "236e8540_b85b6163",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T17:25:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "434619f3_dd162b68",
       "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "23b3e516_b05fe081",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T17:25:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "434619f3_9d3743fe",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "434619f3_9d6e63d8",
         "filename": "analyzer/store/bigtable_store.cc",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2017-01-17T21:01:02Z",
       "side": 1,
       "message": "Given that column_name is a reference, isn\u0027t this equivalent to \"last_written_column_name \u003d chunk.qualifier().value()\"?",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "236e8540_389131a7",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T17:25:27Z",
+      "side": 1,
+      "message": "Thanks Mark. I was making a stupid mistake here and treating a reference as if it could be reassigned. It happened to still give correct logic by accident. I have reformulated this: I got rid of the reference and renamed last_written_column to current_column and I added some comments.",
+      "parentUuid": "434619f3_9d6e63d8",
       "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "23b3e516_106574f5",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T17:25:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "434619f3_7d9597cd",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "434619f3_bd30ff25",
         "filename": "analyzer/store/bigtable_store.cc",
         "patchSetId": 3
@@ -132,6 +258,24 @@
       "writtenOn": "2017-01-17T21:01:02Z",
       "side": 1,
       "message": "Should there be a CHECK that reset_row isn\u0027t set?",
+      "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "036b4132_38ef6d90",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-18T17:25:27Z",
+      "side": 1,
+      "message": "Why a CHECK? It can actually happen, can\u0027t it. I just thought I would punt on handling that case for now, write a TODO, and circle back. Do you mean put in a temporary CHECK until I handle the TODO? I did that.",
+      "parentUuid": "434619f3_bd30ff25",
       "revId": "e619787e2125d1719e3ec5cdc768929a95efd50e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
