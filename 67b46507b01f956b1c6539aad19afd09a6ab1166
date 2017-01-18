@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a35c3506_87ca50fb",
+        "filename": "util/crypto_util/base64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-18T19:47:51Z",
+      "side": 1,
+      "message": "OK, I see.",
+      "parentUuid": "a35c3506_eccf7307",
+      "range": {
+        "startLine": 82,
+        "startChar": 48,
+        "endLine": 82,
+        "endChar": 68
+      },
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a35c3506_9efa9d98",
         "filename": "util/crypto_util/base64.cc",
         "patchSetId": 6
@@ -195,6 +219,24 @@
       "side": 1,
       "message": "I think I would prefer not to. At this layer of the code we don\u0027t do many checks. The client of this layer is expected to use the API correctly. One practical matter is that I don\u0027t include logging at this layer and so even CHECK is not available to me. So I\u0027m not sure what I should do if I see a \u0027+\u0027.",
       "parentUuid": "a35c3506_9efa9d98",
+      "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_a71834a6",
+        "filename": "util/crypto_util/base64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-18T19:47:51Z",
+      "side": 1,
+      "message": "You could return false if the input contains \"+\".\n\nPresumably you wouldn\u0027t want the caller to check, since then the caller would need to know the details of the encoding.\n\nThe idea behind checking is to distrust the BigTable store (rather than to distrust the caller), since that\u0027s a separate system which Cobalt doesn\u0027t control.",
+      "parentUuid": "a35c3506_2cf40b0f",
       "revId": "67b46507b01f956b1c6539aad19afd09a6ab1166",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
