@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a35c3506_ed2bedb7",
+        "filename": "util/crypto_util/base64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-18T20:52:13Z",
+      "side": 1,
+      "message": "Nit: string::npos rather than -1?",
+      "revId": "03c909fb5a74680c25e8b09299a600d4037685a6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_ed9dadfb",
+        "filename": "util/crypto_util/base64_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-18T20:52:13Z",
+      "side": 1,
+      "message": "Can you add: ...since we are using \"_\" instead of \"+\" in our regex-friendly version of the encoding.",
+      "revId": "03c909fb5a74680c25e8b09299a600d4037685a6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35c3506_4d95b9cd",
+        "filename": "util/crypto_util/base64_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-01-18T20:52:13Z",
+      "side": 1,
+      "message": "Can you add: ...since \"\u0026\" is not used in Base64 encoding.",
+      "revId": "03c909fb5a74680c25e8b09299a600d4037685a6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
