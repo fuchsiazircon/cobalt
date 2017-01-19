@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "284ae270_0116ddc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-19T04:51:00Z",
+      "side": 1,
+      "message": "I never noticed that before. Since you brought it up I went\nahead and made the lines shorter. But I\u0027m not aware of\nany reason its important that they be that short.",
+      "parentUuid": "284ae270_0e204c69",
+      "revId": "c5e6771359248b06d210fc5b9145fd250d59e978",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284ae270_8efafc96",
         "filename": "encoder/envelope_maker.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "284ae270_41d175ad",
+        "filename": "encoder/envelope_maker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-19T04:51:00Z",
+      "side": 1,
+      "message": "Yes that\u0027s right. I could also have written\n\n(*(encrypted_message-\u003emutable_ciphertext())) \u003d std::move(ciphertext)\n\nbut I thought this was easier to read.",
+      "parentUuid": "284ae270_8efafc96",
+      "revId": "c5e6771359248b06d210fc5b9145fd250d59e978",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284ae270_ce291455",
         "filename": "encoder/envelope_maker.h",
         "patchSetId": 2
@@ -47,6 +83,30 @@
       "writtenOn": "2017-01-19T03:43:39Z",
       "side": 1,
       "message": "Why not automatically clear after calling MakeEncryptedEnvelope()? If you call MakeEncryptedEnvelope twice, what happens?",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "c5e6771359248b06d210fc5b9145fd250d59e978",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_61b351ad",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-19T04:51:00Z",
+      "side": 1,
+      "message": "Currently if you call MakeEncryptedEnvelope() twice you get the same EncryptedMessage() twice.\n\nI considered the idea that you are suggesting, namely invoking EncryptedMessage() results in doing a Clear(). In that case invoking MakeEncryptedEnvelope() the second time would result in an empty Envelope.\n\nI\u0027m open to doing it either way. They both have the potential to be surprising in different ways. Which do you prefer?",
+      "parentUuid": "284ae270_ce291455",
       "range": {
         "startLine": 46,
         "startChar": 5,
