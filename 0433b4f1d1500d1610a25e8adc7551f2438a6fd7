@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "284ae270_beca8922",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-19T00:33:50Z",
+      "side": 0,
+      "message": "Is it worth keeping these comments as a note for the future work?",
+      "range": {
+        "startLine": 71,
+        "startChar": 18,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "0433b4f1d1500d1610a25e8adc7551f2438a6fd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

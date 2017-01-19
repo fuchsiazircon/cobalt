@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "284ae270_dea42590",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-19T00:33:50Z",
+      "side": 1,
+      "message": "nit: typo for observation.",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 26
+      },
+      "revId": "7fbe1aafb21e1a5bcf1cc4e35def60ca6abe4891",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
