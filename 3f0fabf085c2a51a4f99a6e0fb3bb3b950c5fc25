@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "284ae270_6570f246",
+        "filename": "analyzer/analyzer_service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-19T22:09:08Z",
+      "side": 1,
+      "message": "How about a CHECK here for observation !\u003d null before proceeding or validating the return from ParseEncryptedMessage().",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 29
+      },
+      "revId": "3f0fabf085c2a51a4f99a6e0fb3bb3b950c5fc25",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_6a4fa129",
+        "filename": "analyzer/analyzer_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-19T22:09:08Z",
+      "side": 1,
+      "message": "These server credentials refer to a public key or some other form. Could you pls adda comment to clarify this.",
+      "range": {
+        "startLine": 39,
+        "startChar": 47,
+        "endLine": 39,
+        "endChar": 65
+      },
+      "revId": "3f0fabf085c2a51a4f99a6e0fb3bb3b950c5fc25",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_8ae89dc5",
+        "filename": "analyzer/analyzer_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-19T22:09:08Z",
+      "side": 1,
+      "message": "Add a comment here as well. This method returns false when the observation cannot be decrypted and parsed?\n\nMaybe returning different error codes to the caller could be helpful for debugging.",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "3f0fabf085c2a51a4f99a6e0fb3bb3b950c5fc25",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
