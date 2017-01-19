@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "284ae270_e5674228",
+        "filename": "analyzer/analyzer_service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-19T22:50:29Z",
+      "side": 1,
+      "message": "Great idea thanks. Done.",
+      "parentUuid": "284ae270_6570f246",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 29
+      },
+      "revId": "3f0fabf085c2a51a4f99a6e0fb3bb3b950c5fc25",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284ae270_6a4fa129",
         "filename": "analyzer/analyzer_service.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "284ae270_85b64ee3",
+        "filename": "analyzer/analyzer_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-19T22:50:29Z",
+      "side": 1,
+      "message": "I added a comment. ServerCredentials is a notion from GRPC that abstracts SLL credentials.\nSee the implementation of CreateFromFlagsOrDie in analyzer_service.cc. There are two implementations of ServerCredentials: SSL and Insecure.",
+      "parentUuid": "284ae270_6a4fa129",
+      "range": {
+        "startLine": 39,
+        "startChar": 47,
+        "endLine": 39,
+        "endChar": 65
+      },
+      "revId": "3f0fabf085c2a51a4f99a6e0fb3bb3b950c5fc25",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284ae270_8ae89dc5",
         "filename": "analyzer/analyzer_service.h",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-01-19T22:09:08Z",
       "side": 1,
       "message": "Add a comment here as well. This method returns false when the observation cannot be decrypted and parsed?\n\nMaybe returning different error codes to the caller could be helpful for debugging.",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "3f0fabf085c2a51a4f99a6e0fb3bb3b950c5fc25",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_e57bc264",
+        "filename": "analyzer/analyzer_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-19T22:50:29Z",
+      "side": 1,
+      "message": "OK good idea. I now return a Status object with an error message.",
+      "parentUuid": "284ae270_8ae89dc5",
       "range": {
         "startLine": 57,
         "startChar": 7,
