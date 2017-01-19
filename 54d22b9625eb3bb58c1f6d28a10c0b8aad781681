@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "284ae270_3d41eea1",
+        "filename": "end_to_end_tests/src/cobalt_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-19T23:46:22Z",
+      "side": 1,
+      "message": "The previous ones are as specified in the prod GKE instance. The test stuff could work locally but if we want to run cgen against a prod GKE instance this might fail.",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "54d22b9625eb3bb58c1f6d28a10c0b8aad781681",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
