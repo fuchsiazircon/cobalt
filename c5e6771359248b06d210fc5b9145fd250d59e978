@@ -202,6 +202,30 @@
     },
     {
       "key": {
+        "uuid": "284ae270_d0c7621b",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-19T22:53:18Z",
+      "side": 1,
+      "message": "This is a reasonable question and I\u0027m not sure of the answer yet. Let me leave this as is for now and we can change as we understand it better. I am considering replacing arrays of bytes with strings everywhere in Cobalt since GRPC uses strings to represent byte arrays.",
+      "parentUuid": "284ae270_358eaf14",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 27
+      },
+      "revId": "c5e6771359248b06d210fc5b9145fd250d59e978",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284ae270_d59cfb4b",
         "filename": "encoder/envelope_maker.h",
         "patchSetId": 2
