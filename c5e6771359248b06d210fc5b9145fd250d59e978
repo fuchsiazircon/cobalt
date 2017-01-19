@@ -176,6 +176,52 @@
       "revId": "c5e6771359248b06d210fc5b9145fd250d59e978",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_358eaf14",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-19T17:27:53Z",
+      "side": 1,
+      "message": "Should the public key be represented as bytes array instead of string?",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 27
+      },
+      "revId": "c5e6771359248b06d210fc5b9145fd250d59e978",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_d59cfb4b",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-19T17:27:53Z",
+      "side": 1,
+      "message": "same as above bytes vs string.",
+      "range": {
+        "startLine": 51,
+        "startChar": 28,
+        "endLine": 51,
+        "endChar": 47
+      },
+      "revId": "c5e6771359248b06d210fc5b9145fd250d59e978",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
