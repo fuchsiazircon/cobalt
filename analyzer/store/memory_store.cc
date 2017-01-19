@@ -41,7 +41,7 @@ Status MemoryStoreSingleton::WriteRow(Table table, Row row) {
 DataStore::ReadResponse MemoryStoreSingleton::ReadRows(
     Table table, std::string start_row_key, bool inclusive,
     std::string limit_row_key, const std::vector<std::string>& column_names,
-    size_t max_rows) {
+    size_t max_rows, bool strip_values) {
   ReadResponse read_response;
   read_response.status = kOK;
   if (max_rows == 0) {
@@ -91,7 +91,7 @@ DataStore::ReadResponse MemoryStoreSingleton::ReadRows(
       if (requested_column_names.empty() ||
           requested_column_names.find(pair.first) !=
               requested_column_names.end()) {
-        column_values[pair.first] = pair.second;
+        column_values[pair.first] = (strip_values ? "" : pair.second);
       }
     }
   }

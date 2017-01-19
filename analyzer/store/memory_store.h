@@ -36,7 +36,7 @@ class MemoryStoreSingleton : public DataStore {
   ReadResponse ReadRows(Table table, std::string start_row_key, bool inclusive,
                         std::string limit_row_key,
                         const std::vector<std::string>& column_names,
-                        size_t max_rows) override;
+                        size_t max_rows, bool strip_values) override;
 
   Status DeleteRow(Table table, std::string row_key) override;
 
@@ -63,9 +63,10 @@ class MemoryStore : public DataStore {
   ReadResponse ReadRows(Table table, std::string start_row_key, bool inclusive,
                         std::string limit_row_key,
                         const std::vector<std::string>& column_names,
-                        size_t max_rows) override {
+                        size_t max_rows, bool strip_values) override {
     return MemoryStoreSingleton::Instance().ReadRows(
-        table, start_row_key, inclusive, limit_row_key, column_names, max_rows);
+        table, start_row_key, inclusive, limit_row_key, column_names, max_rows,
+        strip_values);
   }
 
   Status DeleteRow(Table table, std::string row_key) override {

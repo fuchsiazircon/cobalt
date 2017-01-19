@@ -163,9 +163,10 @@ ObservationStore::QueryResponse ObservationStore::QueryObservations(
     return query_response;
   }
 
+  const bool strip_values = false;
   DataStore::ReadResponse read_response = store_->ReadRows(
       DataStore::kObservations, std::move(start_row), inclusive,
-      std::move(limit_row), std::move(parts), max_results);
+      std::move(limit_row), std::move(parts), max_results, strip_values);
 
   query_response.status = read_response.status;
   if (query_response.status != kOK) {

@@ -41,6 +41,8 @@ namespace cobalt {
 namespace analyzer {
 namespace store {
 
+static const int kFullNumColumns = 3;
+
 // Generates a row key string based on the given |index|.
 std::string RowKeyString(uint32_t index) {
   std::string out(14, 0);
@@ -98,8 +100,8 @@ class DataStoreTest : public ::testing::Test {
   //
   // Set limit_row = -1 to indicate an unbounded range.
   void ReadRowsAndCheck(int num_columns, int start_row, bool inclusive,
-                        int limit_row, int max_rows, int expected_num_rows,
-                        bool expect_more_available);
+                        int limit_row, int max_rows, bool strip_values,
+                        int expected_num_rows, bool expect_more_available);
 
   void DeleteRows(int start_row, bool inclusive, int limit_row);
 
@@ -123,10 +125,10 @@ void DataStoreTest<StoreFactoryClass>::AddRows(int num_columns, int num_rows) {
 template <class StoreFactoryClass>
 void DataStoreTest<StoreFactoryClass>::CheckNumRows(int expected_num_rows) {
   std::vector<std::string> column_names;
-
+  const bool strip_values = true;
   DataStore::ReadResponse read_response =
       data_store_->ReadRows(DataStore::kObservations, RowKeyString(0), true, "",
-                            column_names, UINT32_MAX);
+                            column_names, UINT32_MAX, strip_values);
 
   EXPECT_EQ(kOK, read_response.status);
   EXPECT_EQ(expected_num_rows, read_response.rows.size());
@@ -135,8 +137,9 @@ void DataStoreTest<StoreFactoryClass>::CheckNumRows(int expected_num_rows) {
 template <class StoreFactoryClass>
 void DataStoreTest<StoreFactoryClass>::ReadRowsAndCheck(
     int num_columns, int start_row, bool inclusive, int limit_row, int max_rows,
-    int expected_num_rows, bool expect_more_available) {
+    bool strip_values, int expected_num_rows, bool expect_more_available) {
   std::vector<std::string> column_names = MakeColumnNames(num_columns);
+  int expected_num_columns = (num_columns == 0 ? kFullNumColumns : num_columns);
 
   std::string limit_row_key;
   if (limit_row < 0) {
@@ -144,18 +147,21 @@ void DataStoreTest<StoreFactoryClass>::ReadRowsAndCheck(
   } else {
     limit_row_key = RowKeyString(limit_row);
   }
-  DataStore::ReadResponse read_response =
-      data_store_->ReadRows(DataStore::kObservations, RowKeyString(start_row),
-                            inclusive, limit_row_key, column_names, max_rows);
+  DataStore::ReadResponse read_response = data_store_->ReadRows(
+      DataStore::kObservations, RowKeyString(start_row), inclusive,
+      limit_row_key, column_names, max_rows, strip_values);
 
   EXPECT_EQ(kOK, read_response.status);
   EXPECT_EQ(expected_num_rows, read_response.rows.size());
   int row_index = (inclusive ? start_row : start_row + 1);
   for (const DataStore::Row& row : read_response.rows) {
     EXPECT_EQ(RowKeyString(row_index), row.key);
-    EXPECT_EQ(num_columns, row.column_values.size());
-    for (int column_index = 0; column_index < num_columns; column_index++) {
-      EXPECT_EQ(ValueString(row_index, column_index),
+    EXPECT_EQ(expected_num_columns, row.column_values.size());
+    for (int column_index = 0; column_index < expected_num_columns;
+         column_index++) {
+      std::string expected_value =
+          (strip_values ? "" : ValueString(row_index, column_index));
+      EXPECT_EQ(expected_value,
                 row.column_values.at(ColumnNameString(column_index)));
     }
     row_index++;
@@ -183,105 +189,131 @@ TYPED_TEST_CASE_P(DataStoreTest);
 
 TYPED_TEST_P(DataStoreTest, WriteAndReadRows) {
   // Add 1000 rows of 3 columns each.
-  this->AddRows(3, 1000);
+  this->AddRows(kFullNumColumns, 1000);
 
   // Read rows [100, 175) with max_rows = 50. Expect 50 rows with more
   // available.
   size_t max_rows = 50;
   size_t expected_rows = 50;
-  this->ReadRowsAndCheck(3, 100, true, 175, max_rows, expected_rows, true);
+  bool strip_values = false;
+  bool expect_more_available = true;
+  this->ReadRowsAndCheck(kFullNumColumns, 100, true, 175, max_rows,
+                         strip_values, expected_rows, expect_more_available);
 
   // Read rows (100, 175) with max_rows = 50. Expect 50 rows with more
   // available.
-  this->ReadRowsAndCheck(3, 100, false, 175, max_rows, expected_rows, true);
+  this->ReadRowsAndCheck(kFullNumColumns, 100, false, 175, max_rows,
+                         strip_values, expected_rows, expect_more_available);
 
   // Read rows [100, 175) with max_rows = 80. Expect 75 rows with no more
   // available.
   max_rows = 80;
   expected_rows = 75;
-  this->ReadRowsAndCheck(3, 100, true, 175, max_rows, expected_rows, false);
+  expect_more_available = false;
+  this->ReadRowsAndCheck(kFullNumColumns, 100, true, 175, max_rows,
+                         strip_values, expected_rows, expect_more_available);
 
   // Read rows (100, 175) with max_rows = 80. Expect 74 rows with no more
   // available.
   max_rows = 80;
   expected_rows = 74;
-  this->ReadRowsAndCheck(3, 100, false, 175, max_rows, expected_rows, false);
+  this->ReadRowsAndCheck(kFullNumColumns, 100, false, 175, max_rows,
+                         strip_values, expected_rows, expect_more_available);
 
   // Read rows [100, 300) with max_rows = 100. Expect 100 rows with
   // more  available.
   max_rows = 100;
   expected_rows = 100;
-  this->ReadRowsAndCheck(3, 100, true, 300, max_rows, expected_rows, true);
+  expect_more_available = true;
+  this->ReadRowsAndCheck(kFullNumColumns, 100, true, 300, max_rows,
+                         strip_values, expected_rows, expect_more_available);
 
   // Read rows (100, 300) with max_rows = 100. Expect 100 rows with
   // more  available.
-  this->ReadRowsAndCheck(3, 100, false, 300, max_rows, expected_rows, true);
+  this->ReadRowsAndCheck(kFullNumColumns, 100, false, 300, max_rows,
+                         strip_values, expected_rows, expect_more_available);
 
   // Read rows [0, 0) with max_rows = 100. Expect 0 rows with
   // more no available.
   max_rows = 100;
   expected_rows = 0;
-  this->ReadRowsAndCheck(3, 0, true, 0, max_rows, expected_rows, false);
+  expect_more_available = false;
+  this->ReadRowsAndCheck(kFullNumColumns, 0, true, 0, max_rows, strip_values,
+                         expected_rows, expect_more_available);
 
   // Read rows [0, 1) with max_rows = 100. Expect 1 row with
   // more no available.
   max_rows = 100;
   expected_rows = 1;
-  this->ReadRowsAndCheck(3, 0, true, 1, max_rows, expected_rows, false);
+  this->ReadRowsAndCheck(kFullNumColumns, 0, true, 1, max_rows, strip_values,
+                         expected_rows, expect_more_available);
 }
 
 // Tests reading an unbounded range.
 TYPED_TEST_P(DataStoreTest, UnboundedRange) {
   // Add 1000 rows of 3 columns each.
-  this->AddRows(3, 1000);
+  this->AddRows(kFullNumColumns, 1000);
 
   // Read rows [100, infinity) with max_rows = 50. Expect 50 rows with more
   // available.
   size_t max_rows = 50;
   size_t expected_rows = 50;
-  this->ReadRowsAndCheck(3, 100, true, -1, max_rows, expected_rows, true);
+  bool expect_more_available = true;
+  bool strip_values = false;
+  this->ReadRowsAndCheck(kFullNumColumns, 100, true, -1, max_rows, strip_values,
+                         expected_rows, expect_more_available);
 
   // Read rows (100, infinity) with max_rows = 50. Expect 50 rows with more
   // available.
-  this->ReadRowsAndCheck(3, 100, false, -1, max_rows, expected_rows, true);
+  this->ReadRowsAndCheck(kFullNumColumns, 100, false, -1, max_rows,
+                         strip_values, expected_rows, expect_more_available);
 
   // Read rows [100, infinity) with max_rows = 100. Expect 100 rows with
   // more  available.
   max_rows = 100;
   expected_rows = 100;
-  this->ReadRowsAndCheck(3, 100, true, -1, max_rows, expected_rows, true);
+  this->ReadRowsAndCheck(kFullNumColumns, 100, true, -1, max_rows, strip_values,
+                         expected_rows, expect_more_available);
 
   // Read rows (100, infinity) with max_rows = 100. Expect 100 rows with
   // more  available.
-  this->ReadRowsAndCheck(3, 100, false, -1, max_rows, expected_rows, true);
+  this->ReadRowsAndCheck(kFullNumColumns, 100, false, -1, max_rows,
+                         strip_values, expected_rows, expect_more_available);
 
   // Read rows [950, infinity) with max_rows = 100. Expect 50 rows with
   // no more  available.
   expected_rows = 50;
-  this->ReadRowsAndCheck(3, 950, true, -1, max_rows, expected_rows, false);
+  expect_more_available = false;
+  this->ReadRowsAndCheck(kFullNumColumns, 950, true, -1, max_rows, strip_values,
+                         expected_rows, expect_more_available);
 
   // Read rows (950, infinity) with max_rows = 100 Expect 49 rows with
   // no more  available.
   expected_rows = 49;
-  this->ReadRowsAndCheck(3, 950, false, -1, max_rows, expected_rows, false);
+  this->ReadRowsAndCheck(kFullNumColumns, 950, false, -1, max_rows,
+                         strip_values, expected_rows, expect_more_available);
 
   // Read rows [0, infinity) with max_rows = 10,000. Expect 1,000 rows with
   // no more  available.
   max_rows = 10000;
   expected_rows = 1000;
-  this->ReadRowsAndCheck(3, 0, true, -1, max_rows, expected_rows, false);
+  this->ReadRowsAndCheck(kFullNumColumns, 0, true, -1, max_rows, strip_values,
+                         expected_rows, expect_more_available);
 
   // Read rows [0, infinity) with max_rows = 1,000, Expect 1,000 rows with
   // no more  available.
   max_rows = 1000;
   expected_rows = 1000;
-  this->ReadRowsAndCheck(3, 0, true, -1, max_rows, expected_rows, false);
+  this->ReadRowsAndCheck(kFullNumColumns, 0, true, -1, max_rows, strip_values,
+                         expected_rows, expect_more_available);
 
   // Read rows [0, infinity) with max_rows = 999, Expect 999 rows with
   // more  available.
   max_rows = 999;
   expected_rows = 999;
-  this->ReadRowsAndCheck(3, 0, true, -1, max_rows, expected_rows, true);
+  expect_more_available = true;
+  this->ReadRowsAndCheck(kFullNumColumns, 0, true, -1, max_rows, strip_values,
+                         expected_rows, expect_more_available);
 }
 
 // Tests deleting ranges of rows.
@@ -311,8 +343,57 @@ TYPED_TEST_P(DataStoreTest, DeleteRanges) {
   this->CheckNumRows(0);
 }
 
+// Tests the use of the argument strip_values.
+TYPED_TEST_P(DataStoreTest, StripValues) {
+  // Add 10 rows of 3 column each.
+  this->AddRows(kFullNumColumns, 10);
+
+  // Read all columns from rows {3, 4, 5} with strip_values = true.
+  size_t max_rows = UINT32_MAX;
+  size_t expected_rows = 3;
+  bool expect_more_available = false;
+  bool strip_values = true;
+  this->ReadRowsAndCheck(0, 3, true, 6, max_rows, strip_values, expected_rows,
+                         expect_more_available);
+
+  // Read all columns from rows {3, 4, 5} with strip_values = false.
+  strip_values = true;
+  this->ReadRowsAndCheck(0, 3, true, 6, max_rows, strip_values, expected_rows,
+                         expect_more_available);
+
+  // Read 1 column from rows {3, 4, 5} with strip_values = true.
+  strip_values = true;
+  this->ReadRowsAndCheck(1, 3, true, 6, max_rows, strip_values, expected_rows,
+                         expect_more_available);
+
+  // Read 1 column from rows {3, 4, 5} with strip_values = false.
+  strip_values = false;
+  this->ReadRowsAndCheck(1, 3, true, 6, max_rows, strip_values, expected_rows,
+                         expect_more_available);
+
+  // Read 2 column from rows {3, 4, 5} with strip_values = true.
+  strip_values = true;
+  this->ReadRowsAndCheck(2, 3, true, 6, max_rows, strip_values, expected_rows,
+                         expect_more_available);
+
+  // Read 2 column from rows {3, 4, 5} with strip_values = false.
+  strip_values = false;
+  this->ReadRowsAndCheck(2, 3, true, 6, max_rows, strip_values, expected_rows,
+                         expect_more_available);
+
+  // Read 3 column from rows {3, 4, 5} with strip_values = true.
+  strip_values = true;
+  this->ReadRowsAndCheck(3, 3, true, 6, max_rows, strip_values, expected_rows,
+                         expect_more_available);
+
+  // Read 3 column from rows {3, 4, 5} with strip_values = false.
+  strip_values = false;
+  this->ReadRowsAndCheck(3, 3, true, 6, max_rows, strip_values, expected_rows,
+                         expect_more_available);
+}
+
 REGISTER_TYPED_TEST_CASE_P(DataStoreTest, WriteAndReadRows, UnboundedRange,
-                           DeleteRanges);
+                           DeleteRanges, StripValues);
 
 }  // namespace store
 }  // namespace analyzer

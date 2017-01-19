@@ -109,25 +109,37 @@ class DataStore {
     bool more_available = false;
   };
 
-  // Read a range of rows from the store.
+  // Reads a range of rows from the store.
+  //
   // table: Which table to read from.
+  //
   // start_row_key: The start of the interval to be read.
+  //
   // inclusive: Whether or not the interval to be read includes the
   //            |start_row_key|.
+  //
   // limit_row_key: The *exclusive* end of the interval to be read. That is,
-  //                interval does not include |limit_row_key|.
-  //                If |limit_row_key| is empty it is interpreted as the
-  //                infinite row key.
+  //     interval does not include |limit_row_key|. If |limit_row_key| is empty
+  //     it is interpreted as the infinite row key.
+  //
   // column_names: If non-empty then the read will only return data from the
-  //               columns with the specified names. Otherwise there will be no
-  //               restriction.
-  // max_rows: At most |max_rows| rows will be returned. The number of
-  //           returned rows may be less than max_rows for several reasons.
-  //           Must be positive or kInvalidArguments will be returned.
+  //     columns with the specified names. Otherwise there will be no
+  //     restriction.
+  //
+  // max_rows: At most |max_rows| rows will be returned. The number of returned
+  //    rows may be less than max_rows for several reasons. Must be positive or
+  //    kInvalidArguments will be returned.
+  //
+  // strip_values: If this is set to true then all values in the |column_values|
+  //     field of each |Row| of the returned |ReadResponse| will be set to
+  //     the empty string. With server-side support for this feature in some
+  //     implementations of the DataStore interface, this provides a more
+  //     efficient way to query for the existince of column values without
+  //     retrieving their contents.
   virtual ReadResponse ReadRows(Table table, std::string start_row_key,
                                 bool inclusive, std::string limit_row_key,
                                 const std::vector<std::string>& column_names,
-                                size_t max_rows) = 0;
+                                size_t max_rows, bool strip_values) = 0;
 
   // Deletes the given row from the given table, if it exists.
   virtual Status DeleteRow(Table table, std::string row_key) = 0;

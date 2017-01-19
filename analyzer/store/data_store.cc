@@ -25,11 +25,15 @@ DataStore::~DataStore() {}
 Status DataStore::DeleteRows(DataStore::Table table, std::string start_row_key,
                              bool inclusive, std::string limit_row_key) {
   std::string interval_start_row = std::move(start_row_key);
+  std::vector<std::string> column_names;
+  // We iteratively query for row keys in batches of 1000 and then delete the
+  // rows with the keys we find. We set strip_values = true to indicate we
+  // only need the row keys with no values.
+  const bool strip_values = true;
   ReadResponse read_response;
   do {
-    std::vector<std::string> column_names;
     read_response = ReadRows(table, std::move(interval_start_row), inclusive,
-                             limit_row_key, column_names, 1000);
+                             limit_row_key, column_names, 1000, strip_values);
     if (read_response.status != kOK) {
       return read_response.status;
     }

@@ -35,6 +35,7 @@ using google::bigtable::v2::Mutation_SetCell;
 using google::bigtable::v2::ReadRowsRequest;
 using google::bigtable::v2::ReadRowsResponse;
 using google::bigtable::v2::ReadRowsResponse_CellChunk;
+using google::bigtable::v2::RowFilter_Chain;
 using google::bigtable::v2::RowRange;
 using google::bigtable::v2::RowSet;
 using grpc::ClientContext;
@@ -143,7 +144,7 @@ Status BigtableStore::WriteRow(DataStore::Table table, DataStore::Row row) {
 BigtableStore::ReadResponse BigtableStore::ReadRows(
     Table table, std::string start_row_key, bool inclusive,
     std::string limit_row_key, const std::vector<std::string>& column_names,
-    size_t max_rows) {
+    size_t max_rows, bool strip_values) {
   ReadResponse read_response;
   read_response.status = kOK;
   if (max_rows == 0) {
@@ -167,6 +168,14 @@ BigtableStore::ReadResponse BigtableStore::ReadRows(
     row_range->mutable_end_key_open()->swap(limit_row_key);
   }
 
+  // we will add up to two filters: one for column names and the other
+  // to strip values.
+  RowFilter_Chain* filter_chain = nullptr;
+  if (!column_names.empty() || strip_values) {
+    filter_chain = req.mutable_filter()->mutable_chain();
+  }
+
+  // Add a column_name filter if we are asked to.
   if (!column_names.empty()) {
     std::string column_filter;
     bool first = true;
@@ -184,8 +193,15 @@ BigtableStore::ReadResponse BigtableStore::ReadRows(
       column_filter += encoded_column_name;
       first = false;
     }
-    req.mutable_filter()->mutable_column_qualifier_regex_filter()->swap(
+    CHECK(filter_chain);
+    filter_chain->add_filters()->mutable_column_qualifier_regex_filter()->swap(
         column_filter);
+  }
+
+  // Add a strip value filter if we are asked to.
+  if (strip_values) {
+    CHECK(filter_chain);
+    filter_chain->add_filters()->set_strip_value_transformer(true);
   }
 
   // We request one more row than we really want in order to be able
