@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "284ae270_e108614e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-19T04:57:27Z",
+      "side": 1,
+      "message": "That\u0027s fine, but I saw that somewhere while committing and noticed a red line just now while trying to read the commit msg :)",
+      "parentUuid": "284ae270_0116ddc5",
+      "revId": "c5e6771359248b06d210fc5b9145fd250d59e978",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284ae270_8efafc96",
         "filename": "encoder/envelope_maker.cc",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Yes that\u0027s right. I could also have written\n\n(*(encrypted_message-\u003emutable_ciphertext())) \u003d std::move(ciphertext)\n\nbut I thought this was easier to read.",
       "parentUuid": "284ae270_8efafc96",
+      "revId": "c5e6771359248b06d210fc5b9145fd250d59e978",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_41fbb502",
+        "filename": "encoder/envelope_maker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-19T04:57:27Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "284ae270_41d175ad",
       "revId": "c5e6771359248b06d210fc5b9145fd250d59e978",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -107,6 +143,30 @@
       "side": 1,
       "message": "Currently if you call MakeEncryptedEnvelope() twice you get the same EncryptedMessage() twice.\n\nI considered the idea that you are suggesting, namely invoking EncryptedMessage() results in doing a Clear(). In that case invoking MakeEncryptedEnvelope() the second time would result in an empty Envelope.\n\nI\u0027m open to doing it either way. They both have the potential to be surprising in different ways. Which do you prefer?",
       "parentUuid": "284ae270_ce291455",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "c5e6771359248b06d210fc5b9145fd250d59e978",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_a1eb892a",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-19T04:57:27Z",
+      "side": 1,
+      "message": "No, this is fine and more explicit. And some sort of idempotence is a good property to have I guess.",
+      "parentUuid": "284ae270_61b351ad",
       "range": {
         "startLine": 46,
         "startChar": 5,
