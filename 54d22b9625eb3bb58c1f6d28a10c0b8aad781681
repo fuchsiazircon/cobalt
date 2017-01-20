@@ -22,6 +22,30 @@
       "revId": "54d22b9625eb3bb58c1f6d28a10c0b8aad781681",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_401de12d",
+        "filename": "end_to_end_tests/src/cobalt_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-20T00:24:08Z",
+      "side": 1,
+      "message": "I\u0027 not sure what you mean. This code explicitly starts an emulator instance. It does not interact with the Cloud Bigtable instance.",
+      "parentUuid": "284ae270_3d41eea1",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "54d22b9625eb3bb58c1f6d28a10c0b8aad781681",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
