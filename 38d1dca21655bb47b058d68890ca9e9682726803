@@ -46,6 +46,30 @@
       "revId": "38d1dca21655bb47b058d68890ca9e9682726803",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_266e52a6",
+        "filename": "analyzer/store/observation_store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-23T23:49:51Z",
+      "side": 1,
+      "message": "Ack. Sorry I lost the history on this. Why is this randomness needed in the first place? Is it to anonymize the time at which the messages arrive from Shuffler?",
+      "parentUuid": "284ae270_3b9aeb00",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 11
+      },
+      "revId": "38d1dca21655bb47b058d68890ca9e9682726803",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
