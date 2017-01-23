@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "284ae270_5bd6c7ff",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-23T23:42:05Z",
+      "side": 1,
+      "message": "Yes that is there further down in the text.",
+      "parentUuid": "284ae270_40f6d61a",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "40ca7d7aa7a7cee90c9838f5008bba3090fe8f7f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284ae270_a0a90a22",
         "filename": "README.md",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "284ae270_e61b9ae7",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-23T23:42:05Z",
+      "side": 1,
+      "message": "I made some of the longest lines shorter. According to the style guide\nhttps://github.com/google/styleguide/blob/gh-pages/docguide/style.md\n\n\"Obey projects\u0027 character line limit wherever possible. Long URLs and tables are the usual suspects when breaking the rule. (Headings also can\u0027t be wrapped, but we encourage keeping them short). Otherwise, wrap your text:\"\n\nSince our project includes Go code I say we can get away with not have a line limit. So lets use Go\u0027s philosophy of breaking lines when they seem too long but not have a fixed limit.",
+      "parentUuid": "284ae270_a0a90a22",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "40ca7d7aa7a7cee90c9838f5008bba3090fe8f7f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284ae270_e03ca2fe",
         "filename": "README.md",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2017-01-23T23:13:19Z",
       "side": 1,
       "message": "We talk about GOOGLE_APLICATION_CREDENTIALS multiple times in this file (like down below under ##GCE authentication). Maybe we can refer to that section where-ever these credentials are needed instead of updating at every place.",
+      "range": {
+        "startLine": 47,
+        "startChar": 44,
+        "endLine": 47,
+        "endChar": 74
+      },
+      "revId": "40ca7d7aa7a7cee90c9838f5008bba3090fe8f7f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_a6a92222",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-23T23:42:05Z",
+      "side": 1,
+      "message": "OK thanks for telling me. I didn\u0027t see that section down there. I believe that actually what it says about gce start and gce stop should be wrong. It shouldn\u0027t really be necessary to specify GOOGLE_APPLICATION_CREDENTIALS to make that work. The reason we need to specify it here is because of https://github.com/grpc/grpc/issues/7131. I am currently in conversation with the gRPC team and it seems that this bug will be fixed in release 1.1 which is coming out soon. So this should change soon.\n\nAlso notice  that the text here is informational. The user is not supposed to do anything with the environment variable. It is just informing the reader that cobaltb.py is setting this environment variable.\n\nI hope that after the bug mentioned above is fixed we should not have to deal directly with this environment variable.\n\nIn summary I\u0027d rather not change the text about this environment variable today as it will change in ways I don\u0027t fully know in the near future.",
+      "parentUuid": "284ae270_e03ca2fe",
       "range": {
         "startLine": 47,
         "startChar": 44,
