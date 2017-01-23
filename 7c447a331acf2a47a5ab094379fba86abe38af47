@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "284ae270_8cb64f3b",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-23T22:03:59Z",
+      "side": 1,
+      "message": "I guess they\u0027re the same, because I have an assert a few lines above that asserts that shared_key_len \u003d GROUP_ELEMENT_SIZE. Will update it for clarity.",
+      "parentUuid": "284ae270_cce0c779",
+      "range": {
+        "startLine": 240,
+        "startChar": 49,
+        "endLine": 240,
+        "endChar": 63
+      },
+      "revId": "7c447a331acf2a47a5ab094379fba86abe38af47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284ae270_8c808f9a",
         "filename": "util/crypto_util/cipher.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-01-23T21:52:54Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 242,
+        "startChar": 63,
+        "endLine": 242,
+        "endChar": 77
+      },
+      "revId": "7c447a331acf2a47a5ab094379fba86abe38af47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_8c9f6fa3",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-23T22:03:59Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "284ae270_8c808f9a",
       "range": {
         "startLine": 242,
         "startChar": 63,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "284ae270_2cb07b33",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-23T22:03:59Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "284ae270_6cfc33fa",
+      "range": {
+        "startLine": 300,
+        "startChar": 49,
+        "endLine": 300,
+        "endChar": 63
+      },
+      "revId": "7c447a331acf2a47a5ab094379fba86abe38af47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284ae270_e6872168",
         "filename": "util/crypto_util/cipher.h",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2017-01-23T21:52:54Z",
       "side": 1,
       "message": "Is it used anywhere? In the cipher.cpp file it uses the SymmetricCipher::KEY_SIZE field instead.",
+      "range": {
+        "startLine": 137,
+        "startChar": 22,
+        "endLine": 137,
+        "endChar": 38
+      },
+      "revId": "7c447a331acf2a47a5ab094379fba86abe38af47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_6c6f93d5",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-23T22:03:59Z",
+      "side": 1,
+      "message": "PRIVATE_KEY_SIZE is being used in HybridCipher::set_private_key. This is the private key corresponding to the public-key system (stores the exponent in a randomly generated curve point).",
+      "parentUuid": "284ae270_e6872168",
       "range": {
         "startLine": 137,
         "startChar": 22,
