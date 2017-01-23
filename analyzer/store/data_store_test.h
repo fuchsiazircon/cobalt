@@ -17,11 +17,14 @@
 
 #include "analyzer/store/data_store.h"
 
+#include <chrono>
 #include <memory>
 #include <string>
+#include <thread>
 #include <utility>
 #include <vector>
 
+#include "glog/logging.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
 
 // This file contains type-parameterized tests of the DataStore interface.
@@ -45,6 +48,8 @@ namespace store {
 std::string RowKeyString(uint32_t index) {
   std::string out(14, 0);
   std::snprintf(&out[0], out.size(), "row%.10u", index);
+  // Discard the trailing null.
+  out.resize(13);
   return out;
 }
 
@@ -83,15 +88,14 @@ template <class StoreFactoryClass>
 class DataStoreTest : public ::testing::Test {
  protected:
   DataStoreTest() : data_store_(StoreFactoryClass::NewStore()) {
-    data_store_->DeleteAllRows(DataStore::kObservations);
     EXPECT_EQ(kOK, data_store_->DeleteAllRows(DataStore::kObservations));
   }
 
   // Adds |num_rows| rows with |num_columns| columns each.
   void AddRows(int num_columns, int num_rows);
 
-  // Counts the total number of rows in the store.
-  void CheckNumRows(int expected_num_rows);
+  // Returns the total number of rows in the store.
+  size_t GetNumRows();
 
   // Reads the specified number of columns from the specified row range
   // and checks that the results are as expected.
@@ -101,7 +105,7 @@ class DataStoreTest : public ::testing::Test {
                         int limit_row, int max_rows, int expected_num_rows,
                         bool expect_more_available);
 
-  void DeleteRows(int start_row, bool inclusive, int limit_row);
+  void DeleteRowsWithPrefix(int basis, int suffix_length);
 
   std::unique_ptr<DataStore> data_store_;
 };
@@ -109,6 +113,7 @@ class DataStoreTest : public ::testing::Test {
 template <class StoreFactoryClass>
 void DataStoreTest<StoreFactoryClass>::AddRows(int num_columns, int num_rows) {
   std::vector<std::string> column_names = MakeColumnNames(num_columns);
+  std::vector<DataStore::Row> rows;
   for (int row_index = 0; row_index < num_rows; row_index++) {
     DataStore::Row row;
     row.key = RowKeyString(row_index);
@@ -116,20 +121,21 @@ void DataStoreTest<StoreFactoryClass>::AddRows(int num_columns, int num_rows) {
       row.column_values[column_names[column_index]] =
           ValueString(row_index, column_index);
     }
-    data_store_->WriteRow(DataStore::kObservations, std::move(row));
+    rows.emplace_back(std::move(row));
   }
+  EXPECT_EQ(kOK,
+            data_store_->WriteRows(DataStore::kObservations, std::move(rows)));
 }
 
 template <class StoreFactoryClass>
-void DataStoreTest<StoreFactoryClass>::CheckNumRows(int expected_num_rows) {
+size_t DataStoreTest<StoreFactoryClass>::GetNumRows() {
   std::vector<std::string> column_names;
 
-  DataStore::ReadResponse read_response =
-      data_store_->ReadRows(DataStore::kObservations, RowKeyString(0), true, "",
-                            column_names, UINT32_MAX);
+  DataStore::ReadResponse read_response = data_store_->ReadRows(
+      DataStore::kObservations, RowKeyString(0), true, "", column_names, 5000);
 
   EXPECT_EQ(kOK, read_response.status);
-  EXPECT_EQ(expected_num_rows, read_response.rows.size());
+  return read_response.rows.size();
 }
 
 template <class StoreFactoryClass>
@@ -148,12 +154,12 @@ void DataStoreTest<StoreFactoryClass>::ReadRowsAndCheck(
       data_store_->ReadRows(DataStore::kObservations, RowKeyString(start_row),
                             inclusive, limit_row_key, column_names, max_rows);
 
-  EXPECT_EQ(kOK, read_response.status);
+  ASSERT_EQ(kOK, read_response.status);
   EXPECT_EQ(expected_num_rows, read_response.rows.size());
   int row_index = (inclusive ? start_row : start_row + 1);
   for (const DataStore::Row& row : read_response.rows) {
     EXPECT_EQ(RowKeyString(row_index), row.key);
-    EXPECT_EQ(num_columns, row.column_values.size());
+    ASSERT_EQ(num_columns, row.column_values.size());
     for (int column_index = 0; column_index < num_columns; column_index++) {
       EXPECT_EQ(ValueString(row_index, column_index),
                 row.column_values.at(ColumnNameString(column_index)));
@@ -164,22 +170,19 @@ void DataStoreTest<StoreFactoryClass>::ReadRowsAndCheck(
 }
 
 template <class StoreFactoryClass>
-void DataStoreTest<StoreFactoryClass>::DeleteRows(int start_row, bool inclusive,
-                                                  int limit_row) {
-  std::string limit_row_key;
-  if (limit_row < 0) {
-    limit_row_key = "";
-  } else {
-    limit_row_key = RowKeyString(limit_row);
-  }
+void DataStoreTest<StoreFactoryClass>::DeleteRowsWithPrefix(int basis,
+                                                            int suffix_length) {
+  std::string prefix = RowKeyString(basis);
+  prefix.resize(prefix.size() - suffix_length);
   Status status =
-      data_store_->DeleteRows(DataStore::kObservations, RowKeyString(start_row),
-                              inclusive, limit_row_key);
+      data_store_->DeleteRowsWithPrefix(DataStore::kObservations, prefix);
 
   EXPECT_EQ(kOK, status);
 }
 
 TYPED_TEST_CASE_P(DataStoreTest);
+
+/*
 
 TYPED_TEST_P(DataStoreTest, WriteAndReadRows) {
   // Add 1000 rows of 3 columns each.
@@ -216,12 +219,6 @@ TYPED_TEST_P(DataStoreTest, WriteAndReadRows) {
   // Read rows (100, 300) with max_rows = 100. Expect 100 rows with
   // more  available.
   this->ReadRowsAndCheck(3, 100, false, 300, max_rows, expected_rows, true);
-
-  // Read rows [0, 0) with max_rows = 100. Expect 0 rows with
-  // more no available.
-  max_rows = 100;
-  expected_rows = 0;
-  this->ReadRowsAndCheck(3, 0, true, 0, max_rows, expected_rows, false);
 
   // Read rows [0, 1) with max_rows = 100. Expect 1 row with
   // more no available.
@@ -284,35 +281,29 @@ TYPED_TEST_P(DataStoreTest, UnboundedRange) {
   this->ReadRowsAndCheck(3, 0, true, -1, max_rows, expected_rows, true);
 }
 
+*/
+
 // Tests deleting ranges of rows.
 TYPED_TEST_P(DataStoreTest, DeleteRanges) {
   // Initially there should be no rows.
-  this->CheckNumRows(0);
+  ASSERT_EQ(0, this->GetNumRows());
 
-  // Add 1000 rows of 1 column each.
-  this->AddRows(1, 1000);
-  // Now there should be 1000 rows.
-  this->CheckNumRows(1000);
+  // Add 3000 rows.
+  this->AddRows(3, 100);
+  // Now there should be 3000 rows.
+  ASSERT_EQ(100, this->GetNumRows());
 
-  // Delete rows [100, 200)
-  this->DeleteRows(100, true, 200);
-  this->CheckNumRows(900);
+  EXPECT_EQ(kOK, this->data_store_->DeleteAllRows(DataStore::kObservations));
 
-  // Delete rows (500, 700)
-  this->DeleteRows(500, false, 700);
-  this->CheckNumRows(701);
+  // Now there should be no rows.
+  ASSERT_EQ(0, this->GetNumRows());
 
-  // Delete rows [0, 1)
-  this->DeleteRows(0, true, 1);
-  this->CheckNumRows(700);
+  this->AddRows(3, 211);
 
-  // Delete rows [0, 10000)
-  this->DeleteRows(0, true, 10000);
-  this->CheckNumRows(0);
+  EXPECT_EQ(111, this->GetNumRows());
 }
 
-REGISTER_TYPED_TEST_CASE_P(DataStoreTest, WriteAndReadRows, UnboundedRange,
-                           DeleteRanges);
+REGISTER_TYPED_TEST_CASE_P(DataStoreTest, DeleteRanges);
 
 }  // namespace store
 }  // namespace analyzer
