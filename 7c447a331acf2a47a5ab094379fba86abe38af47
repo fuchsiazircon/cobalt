@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "284ae270_cce0c779",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-01-23T21:52:54Z",
+      "side": 1,
+      "message": "GROUP_ELEMENT_SIZE? (Better as it is similar to PUBLIC_KEY_SIZE.)",
+      "range": {
+        "startLine": 240,
+        "startChar": 49,
+        "endLine": 240,
+        "endChar": 63
+      },
+      "revId": "7c447a331acf2a47a5ab094379fba86abe38af47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_8c808f9a",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-01-23T21:52:54Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 242,
+        "startChar": 63,
+        "endLine": 242,
+        "endChar": 77
+      },
+      "revId": "7c447a331acf2a47a5ab094379fba86abe38af47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_6cfc33fa",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-01-23T21:52:54Z",
+      "side": 1,
+      "message": "same as before",
+      "range": {
+        "startLine": 300,
+        "startChar": 49,
+        "endLine": 300,
+        "endChar": 63
+      },
+      "revId": "7c447a331acf2a47a5ab094379fba86abe38af47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_e6872168",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-01-23T21:52:54Z",
+      "side": 1,
+      "message": "Is it used anywhere? In the cipher.cpp file it uses the SymmetricCipher::KEY_SIZE field instead.",
+      "range": {
+        "startLine": 137,
+        "startChar": 22,
+        "endLine": 137,
+        "endChar": 38
+      },
+      "revId": "7c447a331acf2a47a5ab094379fba86abe38af47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
