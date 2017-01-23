@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "284ae270_95b52eda",
+        "filename": "analyzer/store/observation_store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-23T22:58:02Z",
+      "side": 1,
+      "message": "Wouldn\u0027t the row.key be the same for all rows for a common set of metadata?",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 11
+      },
+      "revId": "38d1dca21655bb47b058d68890ca9e9682726803",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
