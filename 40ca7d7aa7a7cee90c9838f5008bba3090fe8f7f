@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "284ae270_40f6d61a",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-23T23:13:19Z",
+      "side": 1,
+      "message": "Can you also add the sample cmd on how to invoke these such as:\n`./cobaltb.py test --tests\u003d....`",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "40ca7d7aa7a7cee90c9838f5008bba3090fe8f7f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_a0a90a22",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-23T23:13:19Z",
+      "side": 1,
+      "message": "nit: Here some of these lines are extending more than 100 chars. Not sure what guideline we are following for README\u0027s, just wanted to clarify.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "40ca7d7aa7a7cee90c9838f5008bba3090fe8f7f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_e03ca2fe",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-23T23:13:19Z",
+      "side": 1,
+      "message": "We talk about GOOGLE_APLICATION_CREDENTIALS multiple times in this file (like down below under ##GCE authentication). Maybe we can refer to that section where-ever these credentials are needed instead of updating at every place.",
+      "range": {
+        "startLine": 47,
+        "startChar": 44,
+        "endLine": 47,
+        "endChar": 74
+      },
+      "revId": "40ca7d7aa7a7cee90c9838f5008bba3090fe8f7f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
