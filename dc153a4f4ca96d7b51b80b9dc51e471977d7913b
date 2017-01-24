@@ -209,6 +209,29 @@
     },
     {
       "key": {
+        "uuid": "309597fd_4fbe2e55",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T22:22:16Z",
+      "side": 1,
+      "message": "The unique ID will be used for several purposes:\n\n- One will be able to query for the Metadata given the id as in the function:\n\nReportMetadata QueryReportMetadata(ReportId id);\n\n- One will be able to query for the rows of the report itself given\nthe ID\n\n- One will be able to delete the report given the ID\n\n- One will be able to query for the set of all reports that exist for a given ReportConfig over a given timespan and the output will be a list of ReportIDs.\n\nAs to why 32 bits: There is nothing special. I thought that was enough to ensure uniqueness. When a report is generated I will capture the time in milliseconds and then generate a random 32-bit number.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4982d261_d1dd6053",
         "filename": "analyzer/report.proto",
         "patchSetId": 3
@@ -370,6 +393,29 @@
     },
     {
       "key": {
+        "uuid": "51f7f7e5_62e10177",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T22:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8ae877e_3281fd49",
         "filename": "analyzer/report.proto",
         "patchSetId": 3
@@ -473,6 +519,29 @@
       "writtenOn": "2017-01-24T20:51:54Z",
       "side": 1,
       "message": "The simplest way would be to have repeated ValuePart. However, we could talk to Ilya too and figure out something. Then the representation will require some \"flattening\" convention that we can agree upon. I don\u0027t think protos have any inherent way of reporting higher dimensional data (lists of lists of ... for some bounded arbitrary depth)",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 17
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61e8cd11_302462e3",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T22:22:16Z",
+      "side": 1,
+      "message": "The only case we are planning to support in V0.1 is the \"city-and-rating\" case. That is, a correlation between a String RAPPOR part and a basic RAPPOR part where the basic RAPPOR part is an integer. The report shows the average value of the integer part for each string part.\n\nI have changed ReportRow to be able to handle this case. Let\u0027s revisit this for Cobalt v0.2 (or whatever we call the next version) when we generalize the functionality.",
       "range": {
         "startLine": 78,
         "startChar": 8,
