@@ -186,6 +186,29 @@
     },
     {
       "key": {
+        "uuid": "b6ed3f8e_2831b955",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-24T20:51:54Z",
+      "side": 1,
+      "message": "I can understand that. My question was what do you do with a unique ID? And how do you choose 32 bits? Why not 8 or 64?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4982d261_d1dd6053",
         "filename": "analyzer/report.proto",
         "patchSetId": 3
@@ -324,6 +347,29 @@
     },
     {
       "key": {
+        "uuid": "7cf584ff_d52506a5",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-24T20:51:54Z",
+      "side": 1,
+      "message": "I mean, it\u0027s just a bool, so no big deal, but maybe add a little documentation to note that this is how we expect to use it?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8ae877e_3281fd49",
         "filename": "analyzer/report.proto",
         "patchSetId": 3
@@ -404,6 +450,29 @@
       "writtenOn": "2017-01-24T20:23:18Z",
       "side": 1,
       "message": "No I want to support correlations now but I forgot about it. I could use your help here. Can you help me design what ReportRow should look like to support correlations?",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 17
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e27a7ce_03105c6e",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-24T20:51:54Z",
+      "side": 1,
+      "message": "The simplest way would be to have repeated ValuePart. However, we could talk to Ilya too and figure out something. Then the representation will require some \"flattening\" convention that we can agree upon. I don\u0027t think protos have any inherent way of reporting higher dimensional data (lists of lists of ... for some bounded arbitrary depth)",
       "range": {
         "startLine": 78,
         "startChar": 8,
