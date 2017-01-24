@@ -163,6 +163,29 @@
     },
     {
       "key": {
+        "uuid": "e16e6797_5e6a650a",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-24T23:26:05Z",
+      "side": 1,
+      "message": "Two variables assumption -- fine.\n\nI\u0027m okay with the bug, but to assume that correlation analysis means correlation with a set of integers after which we average automatically also doesn\u0027t seem descriptive to me. That might be the thinking when reading the comment with the Co prototype from August in mind, but if you read it without that context, I would imagine it\u0027s the \"full\" 2-D correlation and not a statistic on one of the variables grouped by the other variable, correct?\n\nI was thinking of average, min, max, median, and other simple statistics as something we can apply in the presentation layer to the data with the \"raw\" data still there underneath. \n\nThoughts?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96cdafdf_e229159e",
         "filename": "analyzer/report.proto",
         "patchSetId": 6
