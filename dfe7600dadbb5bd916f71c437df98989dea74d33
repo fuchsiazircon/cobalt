@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "965bf0fa_4cbe875f",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-24T22:34:19Z",
+      "side": 1,
+      "message": "Hmm. I\u0027m not a fan Mitch. This feels a little too specific to the demo prototype. For example, with multiple value parts, we could have then a very trivial \"average\" step when displaying the data and store the raw data (i.e., City, estimates for rating 1, rating 2, ... ) for future analysis. Thoughts?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
