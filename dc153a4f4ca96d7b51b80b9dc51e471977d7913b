@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "976b6b10_bd72faf7",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T20:23:18Z",
+      "side": 1,
+      "message": "I added a comment. Look at the definition of ReportConfig in config/report_configs.proto. The short answer is a report is for a particluar metric, yes.",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1e00e30_0f885367",
         "filename": "analyzer/report.proto",
         "patchSetId": 3
@@ -36,6 +59,29 @@
       "writtenOn": "2017-01-24T19:27:39Z",
       "side": 1,
       "message": "I thought customer_id and project_id were encapsulated inside metric protomessage. Can we reuse that. Otherwise, for some reason if the metric proto includes new fields for identifying a metric, we need to change it in every place.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81d5e4c4_cafe94e4",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T20:23:18Z",
+      "side": 1,
+      "message": "You should think of the identifiers for all of our objects as having three parts: (customer_id, project_id, id).\n\nAnother way of thinking of it is that all of our object identifiers are 32*3 \u003d 96 bits long where the first 32 bits specifies the customer, the second 32 bits specifies the project and the final 32 bits specifies the object within the project.\n\nThis scheme is used for all of the following kinds of objects:\nMetric, EncodingConfig, ReportConfig.\n\nWhat we need here in this current position is the identifier for a ReportConfig (we are trying to say which ReportConfig a Report is for). So we need to specify the ReportConfig\u0027s three-part ID.",
       "range": {
         "startLine": 30,
         "startChar": 2,
@@ -71,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "2a5f6e6c_99bc56bf",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T20:23:18Z",
+      "side": 1,
+      "message": "Previously I had start_timestamp_millis in the ReportMetadata message next to finish_timestamp_millis. (You can see that in an earlier patchset.)\n\nThe reason I moved it to here has to do with the Bigtable shcema. I want to be able to do two kinds of queries:\n(a) lookup the list of reports for a given ReportConfig over a specified interval of time. For this I need to have start_timestamp_millis as part of the row key.\n\n(b) lookup the ReportMetadata corresponding to a given ReportId.\n\nIf I do not include the start_timestamp_millis in the ReportId then I am forced to have two tables:\nOne table that does not have start_timestamp_millis as part of the row_key to service (b) and one that does have start_timestamp_millis as part of the row key to service (a).\n\nI don\u0027t need finish_timestamp_millis as part of the ID and so there is no need to make the row keys 32 bits longer by including it.",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c1b08e9_e8b1846d",
         "filename": "analyzer/report.proto",
         "patchSetId": 3
@@ -94,6 +163,29 @@
     },
     {
       "key": {
+        "uuid": "f1aef785_abe8ba4f",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T20:23:18Z",
+      "side": 1,
+      "message": "I just need each report to have a unique ID. I can\u0027t count on two different reports for the same ReportConfig not starting at the same millisecond.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4982d261_d1dd6053",
         "filename": "analyzer/report.proto",
         "patchSetId": 3
@@ -105,6 +197,29 @@
       "writtenOn": "2017-01-24T19:27:39Z",
       "side": 1,
       "message": "IMO, both the timestamps (start and finish) should belong in the same message ReportMetadata.",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6448143_1d62e946",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T20:23:18Z",
+      "side": 1,
+      "message": "Yes I initially had it that way. See my response above about why I moved start_timestamp_millis into the ID.",
       "range": {
         "startLine": 62,
         "startChar": 9,
@@ -163,6 +278,52 @@
     },
     {
       "key": {
+        "uuid": "24813f32_a78e6a9f",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T20:23:18Z",
+      "side": 1,
+      "message": "See my answer to Ananth above.",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 16
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5a798e0_372cf23a",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T20:23:18Z",
+      "side": 1,
+      "message": "I want to support the ability to do the query: Show me all the reports for ReportConfig x that ran between last Tuesday and last Friday. So suppose you do that query and the list of reports and you get back has five reports. I just thought it might be nice to be able to see that reports 1, 2, 4, 5 were run because of the regular daily reporting but report 3 was run because User y specifically requested it.\n\nI don\u0027t feel strongly about this. If you don\u0027t like it we can nix it.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8ae877e_3281fd49",
         "filename": "analyzer/report.proto",
         "patchSetId": 3
@@ -174,6 +335,29 @@
       "writtenOn": "2017-01-24T19:27:39Z",
       "side": 1,
       "message": "Not sure if we need this buffer again if we are already keeping track of Status.",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4d7e98b_a80ccb96",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T20:23:18Z",
+      "side": 1,
+      "message": "Status is just an enum. Here are two use cases I could think of:\n\n(1) If |requested| \u003d true meaning that some user specifically asked for this report then this field could say which user it was.\n\n(2) If status\u003dTERMINATED this field could give an error message.\n\nI just thought it might be nice to have a place for \"the system\" to leave an arbitrary message within a report.\n\nI don\u0027t feel that strongly about this field. If people don\u0027t like it we can nix it.",
       "range": {
         "startLine": 74,
         "startChar": 9,
@@ -209,6 +393,29 @@
     },
     {
       "key": {
+        "uuid": "1cfa7f1a_3e1083f2",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T20:23:18Z",
+      "side": 1,
+      "message": "No I want to support correlations now but I forgot about it. I could use your help here. Can you help me design what ReportRow should look like to support correlations?",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 17
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87e03add_19b7c42b",
         "filename": "analyzer/report.proto",
         "patchSetId": 3
@@ -220,6 +427,29 @@
       "writtenOn": "2017-01-24T19:27:39Z",
       "side": 1,
       "message": "So, are reports implemented as pages consisting of several rows. How are pages divided - is it per day_index or some other criteria? Or is it just chunks of the generated data sets? Would the pages be correlated to the underlying database schema or just used for visualization purpose?",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e67973b4_c6353daa",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T20:23:18Z",
+      "side": 1,
+      "message": "I added a comment. The point of pages is just to be able to query for or transmit a big report that has too many rows to return at once.",
       "range": {
         "startLine": 84,
         "startChar": 15,
