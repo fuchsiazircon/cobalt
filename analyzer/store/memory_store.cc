@@ -22,7 +22,19 @@ namespace cobalt {
 namespace analyzer {
 namespace store {
 
-typedef std::map<std::string, std::map<std::string, std::string>> ImplMapType;
+MemoryStoreSingleton::ImplMapType& MemoryStoreSingleton::GetRows(
+    Table which_table) {
+  switch (which_table) {
+    case kObservations:
+      return observation_rows_;
+    case kReportMetadata:
+      return report_metadata_rows_;
+    case kReportRows:
+      return report_rows_rows_;
+    default:
+      CHECK(false) << "Unrecognized table" << which_table;
+  }
+}
 
 MemoryStoreSingleton& MemoryStoreSingleton::Instance() {
   static MemoryStoreSingleton singleton;
@@ -31,8 +43,7 @@ MemoryStoreSingleton& MemoryStoreSingleton::Instance() {
 }
 
 Status MemoryStoreSingleton::WriteRow(Table table, Row row) {
-  ImplMapType& rows =
-      (table == kObservations ? observation_rows_ : report_rows_);
+  auto& rows = GetRows(table);
   rows[row.key].clear();
   rows[row.key] = std::move(row.column_values);
   return kOK;
@@ -51,6 +62,37 @@ Status MemoryStoreSingleton::WriteRows(Table table, std::vector<Row> rows) {
   return kOK;
 }
 
+Status MemoryStoreSingleton::ReadRow(
+    Table table, const std::vector<std::string>& column_names, Row* row) {
+  if (row == nullptr) {
+    return kInvalidArguments;
+  }
+
+  auto& rows = GetRows(table);
+  auto iter = rows.find(row->key);
+  if (iter == rows.end()) {
+    LOG(ERROR) << row->key << " Not found in table " << table;
+    return kNotFound;
+  }
+
+  // Make a set of the requested column_names
+  std::set<std::string> requested_column_names(column_names.begin(),
+                                               column_names.end());
+
+  // iter->second is a map of column-name to column-value.
+  // Iterate through this sub-map.
+  for (const auto& pair : iter->second) {
+    // For each element of the sub-map add a ColumnValue to column_values.
+    if (requested_column_names.empty() ||
+        requested_column_names.find(pair.first) !=
+            requested_column_names.end()) {
+      row->column_values[pair.first] = pair.second;
+    }
+  }
+
+  return kOK;
+}
+
 DataStore::ReadResponse MemoryStoreSingleton::ReadRows(
     Table table, std::string start_row_key, bool inclusive,
     std::string limit_row_key, const std::vector<std::string>& column_names,
@@ -62,8 +104,7 @@ DataStore::ReadResponse MemoryStoreSingleton::ReadRows(
     return read_response;
   }
 
-  ImplMapType& rows =
-      (table == kObservations ? observation_rows_ : report_rows_);
+  auto& rows = GetRows(table);
 
   // Find the first row of the range (inclusive or exclusive)
   ImplMapType::iterator start_iterator;
@@ -114,9 +155,7 @@ DataStore::ReadResponse MemoryStoreSingleton::ReadRows(
 }
 
 Status MemoryStoreSingleton::DeleteRow(Table table, std::string row_key) {
-  ImplMapType& rows =
-      (table == kObservations ? observation_rows_ : report_rows_);
-  rows.erase(row_key);
+  GetRows(table).erase(row_key);
   return kOK;
 }
 
@@ -126,8 +165,7 @@ Status MemoryStoreSingleton::DeleteRowsWithPrefix(Table table,
     return kInvalidArguments;
   }
 
-  ImplMapType& rows =
-      (table == kObservations ? observation_rows_ : report_rows_);
+  auto& rows = GetRows(table);
 
   // Find the first row of the range.
   auto start_iterator = rows.lower_bound(row_key_prefix);
@@ -142,9 +180,7 @@ Status MemoryStoreSingleton::DeleteRowsWithPrefix(Table table,
 }
 
 Status MemoryStoreSingleton::DeleteAllRows(Table table) {
-  ImplMapType& rows =
-      (table == kObservations ? observation_rows_ : report_rows_);
-  rows.clear();
+  GetRows(table).clear();
   return kOK;
 }
 
