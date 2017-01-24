@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c1b08e9_e8b1846d",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-24T18:49:12Z",
+      "side": 1,
+      "message": "Is this for indexing purposes? For database lookup? For display?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2886321b_2aa931d6",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-24T18:49:12Z",
+      "side": 1,
+      "message": "This is interesting. Do you anticipate any need in the future to distinguish special reports and regular reports?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0041e3e_8d105fbe",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-24T18:49:12Z",
+      "side": 1,
+      "message": "Support for correlations? Or will we keep that pending for the next release that supports correlations?",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 17
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
