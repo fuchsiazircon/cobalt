@@ -140,6 +140,29 @@
     },
     {
       "key": {
+        "uuid": "10af4f2e_19ac297d",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T23:22:09Z",
+      "side": 1,
+      "message": "I see. Well the current situation is that we don\u0027t have any way of expressing those options in the ReportConfig proto message.\n\nhttps://fuchsia.googlesource.com/cobalt/+/master/config/report_configs.proto\n\nIf you look at the comment on the |variable| field it says\n\n// This field must contain either one or two values which specify the parts\n// of the Metric to include in the report. If there is a single value that\n// indicates a univariate analysis of the specified variable.\n// If there are two values that specifies a Correlation Analysis between\n// the two variables.\n\nSo firstly there is the comment that claims there can be at most two variables. We can change that to read any number of variables if you want.\n\nBut another problem is that currently there is no way to even express that you want average vs max vs min.\n\nHere is my proposal: For this CL let\u0027s leave it as it is now because that corresponds to what we have currently in report_configs.proto.\n\nBut I have filed a bug for us to design a way to extend this:\n\nhttps://fuchsia.atlassian.net/issues/?filter\u003d10702",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96cdafdf_e229159e",
         "filename": "analyzer/report.proto",
         "patchSetId": 6
