@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "cc624e35_d407453f",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-01-24T23:14:00Z",
+      "side": 1,
+      "message": "I suggest renaming this to start_timestamp_ms.",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e8fee7b_03372cee",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-01-24T23:14:00Z",
+      "side": 1,
+      "message": "Where is it used? (I assume there would be a Report message type, which would be ReportMetadata + multiple ReportRow, but I don\u0027t see it here.)",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d9b48ef_c30259aa",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-01-24T23:14:00Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 67,
+        "startChar": 9,
+        "endLine": 67,
+        "endChar": 32
+      },
+      "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "965bf0fa_4cbe875f",
         "filename": "analyzer/report.proto",
         "patchSetId": 6
@@ -64,6 +133,29 @@
         "startChar": 0,
         "endLine": 102,
         "endChar": 33
+      },
+      "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96cdafdf_e229159e",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-01-24T23:14:00Z",
+      "side": 1,
+      "message": "Do we need it here? Why not have just a collection of ReportRows?",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 18
       },
       "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
