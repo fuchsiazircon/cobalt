@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "66691be6_56698d77",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-24T19:27:39Z",
+      "side": 1,
+      "message": "Is the report generated per metric or group of metrics or per customer/project? Can you clarify this in the comments.",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1e00e30_0f885367",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-24T19:27:39Z",
+      "side": 1,
+      "message": "I thought customer_id and project_id were encapsulated inside metric protomessage. Can we reuse that. Otherwise, for some reason if the metric proto includes new fields for identifying a metric, we need to change it in every place.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b4dd88b_c8b8b603",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-24T19:27:39Z",
+      "side": 1,
+      "message": "Would it be nice to have the end time or report-duration as well to see or benchmark how long the report generation takes in practice for different data sets.",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c1b08e9_e8b1846d",
         "filename": "analyzer/report.proto",
         "patchSetId": 3
@@ -18,6 +87,29 @@
         "startChar": 0,
         "endLine": 40,
         "endChar": 20
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4982d261_d1dd6053",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-24T19:27:39Z",
+      "side": 1,
+      "message": "IMO, both the timestamps (start and finish) should belong in the same message ReportMetadata.",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 32
       },
       "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
@@ -48,6 +140,52 @@
     },
     {
       "key": {
+        "uuid": "92781b9a_1a757678",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-24T19:27:39Z",
+      "side": 1,
+      "message": "Not sure in what circumstances this would be useful unless we are doing log analysis on reports.",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 16
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ae877e_3281fd49",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-24T19:27:39Z",
+      "side": 1,
+      "message": "Not sure if we need this buffer again if we are already keeping track of Status.",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0041e3e_8d105fbe",
         "filename": "analyzer/report.proto",
         "patchSetId": 3
@@ -64,6 +202,29 @@
         "startChar": 8,
         "endLine": 78,
         "endChar": 17
+      },
+      "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87e03add_19b7c42b",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-24T19:27:39Z",
+      "side": 1,
+      "message": "So, are reports implemented as pages consisting of several rows. How are pages divided - is it per day_index or some other criteria? Or is it just chunks of the generated data sets? Would the pages be correlated to the underlying database schema or just used for visualization purpose?",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 21
       },
       "revId": "dc153a4f4ca96d7b51b80b9dc51e471977d7913b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
