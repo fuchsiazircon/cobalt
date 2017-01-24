@@ -33,6 +33,15 @@ enum Status {
   // The operation was not attempted because the arguments are invalid.
   kInvalidArguments,
 
+  // The requested item was not found.
+  kNotFound,
+
+  // The item being created already exists.
+  kAlreadyExists,
+
+  // The operation requires a pre-condition which is not true.
+  kPreconditionFailed,
+
   // The operation was attempted but failed for an unspecified reason. More
   // information may be found in the log file.
   kOperationFailed
@@ -56,11 +65,14 @@ class DataStore {
 
   // The different tables that are controlled by this data store.
   enum Table {
-    // The Observations table.
+    // The Observations table holds the Observations received from the Shuffler.
     kObservations,
 
-    // The Reports table.
-    kReports
+    // The ReportMetadata table holds metadata about reports.
+    kReportMetadata,
+
+    // The ReportRows table holds the actual rows of reports.
+    kReportRows,
   };
 
   virtual ~DataStore() = 0;
@@ -97,6 +109,25 @@ class DataStore {
   //
   // Returns kOK on success or an error status on failure.
   virtual Status WriteRows(Table table, std::vector<Row> rows) = 0;
+
+  // Reads the row with the given key from the store, if there is one.
+  //
+  // table: Which table to read from.
+  //
+  // column_names: If non-empty then the read will only return data from the
+  //     columns with the specified names. Otherwise there will be no
+  //     restriction.
+  //
+  // row: is both input and output. On input only the |key| field will be
+  //     inspected and the |column_values| will be cleared. The row with the
+  //     given |key| will be fetched from the datastore.
+  //
+  // Returns kOK on success, kNotFound if there is no such row,
+  // kInvalidArgument if |row| is nullptr, and kOperationFailed if there was
+  // any other unexpected problem.
+  virtual Status ReadRow(Table table,
+                         const std::vector<std::string>& column_names,
+                         Row* row) = 0;
 
   // A ReadResponse is returned from the ReadRows() method.
   struct ReadResponse {
@@ -139,8 +170,8 @@ class DataStore {
   //     restriction.
   //
   // max_rows: At most |max_rows| rows will be returned. The number of
-  //    returned rows may be less than max_rows for several reasons. Must be
-  //    positive or kInvalidArguments will be returned.
+  //     returned rows may be less than max_rows for several reasons.
+  //     Must be positive or kInvalidArguments will be returned.
   virtual ReadResponse ReadRows(Table table, std::string start_row_key,
                                 bool inclusive, std::string limit_row_key,
                                 const std::vector<std::string>& column_names,
