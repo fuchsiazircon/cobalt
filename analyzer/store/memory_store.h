@@ -35,6 +35,9 @@ class MemoryStoreSingleton : public DataStore {
 
   Status WriteRows(Table table, std::vector<Row> rows) override;
 
+  Status ReadRow(Table table, const std::vector<std::string>& column_names,
+                 Row* row) override;
+
   ReadResponse ReadRows(Table table, std::string start_row_key, bool inclusive,
                         std::string limit_row_key,
                         const std::vector<std::string>& column_names,
@@ -47,10 +50,14 @@ class MemoryStoreSingleton : public DataStore {
   Status DeleteAllRows(Table table) override;
 
  private:
+  typedef std::map<std::string, std::map<std::string, std::string>> ImplMapType;
+
   MemoryStoreSingleton() {}
 
+  ImplMapType& GetRows(Table which_table);
+
   std::map<std::string, std::map<std::string, std::string>> observation_rows_,
-      report_rows_;
+      report_metadata_rows_, report_rows_rows_;
 };
 
 // An in-memory implementation of DataStore. The backing store is a singleton
@@ -63,6 +70,11 @@ class MemoryStore : public DataStore {
 
   Status WriteRows(Table table, std::vector<Row> rows) override {
     return MemoryStoreSingleton::Instance().WriteRows(table, std::move(rows));
+  }
+
+  Status ReadRow(Table table, const std::vector<std::string>& column_names,
+                 Row* row) override {
+    return MemoryStoreSingleton::Instance().ReadRow(table, column_names, row);
   }
 
   ReadResponse ReadRows(Table table, std::string start_row_key, bool inclusive,
