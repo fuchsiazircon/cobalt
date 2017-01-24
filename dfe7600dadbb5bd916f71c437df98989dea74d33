@@ -45,6 +45,29 @@
       "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84379bc5_4999be7b",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-01-24T23:08:51Z",
+      "side": 1,
+      "message": "OK, agreed.\n\nI don\u0027t think is suffices because it assumes that we\u0027re only computing averages. We could be interested in many things across the integers (such as distribution of ratings for example, not just the average). I am not sure if this would capture that.\n\nYes, I would read correlation between String RAPPOR and integer RAPPOR as publishing something like:\n\n(string1, int1 %, int2 %, ...). As we discussed in the prototype, this is the most straightforward way (afaik) of implementing average ratings but we could do more with it -- as a simple extension, max or median rating.\n\nThoughts?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
