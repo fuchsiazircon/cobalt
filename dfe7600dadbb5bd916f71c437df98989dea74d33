@@ -22,6 +22,29 @@
       "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f19b5c72_953396b2",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-24T22:53:57Z",
+      "side": 1,
+      "message": "Actually we\u0027ve specified for a while now that in V0.1 we would handle exactly one type of correlation analysis:\n\nA correlation between a primary String RAPPOR part and a secondary integer basic RAPPOR part.\n\nSo this is sufficient for that purpose.\n\nI\u0027m happy to broaden the goal for V0.1 but then you need to specify what the goal is. Are you saying it is a correlation between one primary String RAPPOR part and several integer basic RAPPOR parts?\n\nIf that is the goal then I would change this field to repeated.\n\nIf the goal is something even more broad than I will need you to specify what it is.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
