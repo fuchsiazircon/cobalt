@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28f9028e_723650bd",
+        "filename": "analyzer/store/bigtable_admin.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-01-24T01:42:01Z",
+      "side": 1,
+      "message": "typo: for for",
+      "range": {
+        "startLine": 36,
+        "startChar": 47,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "597ee830202c7999f58d0379908b3f4d5dce7c0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
