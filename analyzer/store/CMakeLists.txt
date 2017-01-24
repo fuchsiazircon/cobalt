@@ -24,7 +24,9 @@ add_library(analyzer_store
             data_store.cc
             memory_store.cc
             observation_store.cc
-            ${PROTO_SRCS} ${COBALT_PROTO_SRCS})
+            report_store.cc
+            ${COBALT_PROTO_SRCS})
+
 
 target_link_libraries(analyzer_store
                       cobalt_crypto
@@ -35,7 +37,7 @@ target_link_libraries(analyzer_store
 
 # Build the tests
 add_executable(analyzer_store_tests
-               memory_store_test.cc observation_store_test.cc)
+               memory_store_test.cc observation_store_test.cc report_store_test.cc)
 target_link_libraries(analyzer_store_tests gtest gtest_main analyzer_store)
 set_target_properties(analyzer_store_tests PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS})
@@ -56,4 +58,3 @@ add_executable(bigtable_cloud_tests
 target_link_libraries(bigtable_cloud_tests gtest gtest_main cobalt_analyzer)
 set_target_properties(bigtable_cloud_tests PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS_CLOUD_BT})
-
