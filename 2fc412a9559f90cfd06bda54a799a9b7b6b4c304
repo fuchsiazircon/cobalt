@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "87bfb60d_0a8332ac",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T21:21:52Z",
+      "side": 1,
+      "message": "Usha and I discussed this offline. For now we are hard-coding the fact that Cobalt knows how to analyze at most 2 variables.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db98826f_7683de7d",
         "filename": "report.proto",
         "patchSetId": 8
@@ -36,6 +59,29 @@
       "writtenOn": "2017-01-25T18:57:40Z",
       "side": 1,
       "message": "Can\u0027t we use the timestamp as the unique random identifier, why one more?",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00d28bbe_5f1730e9",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T21:21:52Z",
+      "side": 1,
+      "message": "You can\u0027t really assume that two different timestamps will be unique.",
       "range": {
         "startLine": 59,
         "startChar": 14,
@@ -71,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "b41356a4_3b0db67b",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T21:21:52Z",
+      "side": 1,
+      "message": "Done",
+      "range": {
+        "startLine": 65,
+        "startChar": 43,
+        "endLine": 65,
+        "endChar": 46
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95589bac_f1f00e90",
         "filename": "report.proto",
         "patchSetId": 8
@@ -82,6 +151,29 @@
       "writtenOn": "2017-01-25T18:57:40Z",
       "side": 1,
       "message": "How about calling this \"info\" or \"comments\".",
+      "range": {
+        "startLine": 103,
+        "startChar": 9,
+        "endLine": 103,
+        "endChar": 17
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57954da1_1c7291fc",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T21:21:52Z",
+      "side": 1,
+      "message": "changed to info_message.",
       "range": {
         "startLine": 103,
         "startChar": 9,
@@ -117,6 +209,29 @@
     },
     {
       "key": {
+        "uuid": "d3d23807_55335d33",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T21:21:52Z",
+      "side": 1,
+      "message": "As discussed offline we are hard-coding two variables for now.",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 11
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2614ace0_30a54202",
         "filename": "report.proto",
         "patchSetId": 8
@@ -128,6 +243,29 @@
       "writtenOn": "2017-01-25T18:57:40Z",
       "side": 1,
       "message": "maybe a small comment here what count_estimate refers to?",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 22
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bf373c1_22135194",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T21:21:52Z",
+      "side": 1,
+      "message": "Done",
       "range": {
         "startLine": 113,
         "startChar": 8,
@@ -163,6 +301,29 @@
     },
     {
       "key": {
+        "uuid": "9949a2bd_9b6fb130",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T21:21:52Z",
+      "side": 1,
+      "message": "Added comment.",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 17
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "733662ec_38019412",
         "filename": "report.proto",
         "patchSetId": 8
@@ -174,6 +335,29 @@
       "writtenOn": "2017-01-25T18:57:40Z",
       "side": 1,
       "message": "Doesn\u0027t Report contain a reportID?",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 14
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e12c801_a7b95ba4",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T21:21:52Z",
+      "side": 1,
+      "message": "Not necessary. You known which report you asked for so there is no reason to tell you which report it is.",
       "range": {
         "startLine": 117,
         "startChar": 8,
