@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e887f833_b36fa0d3",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-25T18:57:40Z",
+      "side": 1,
+      "message": "How about making these options SOLO or JOINT and add a separate param that lists the names of the variables that are being analyzed like a comma separated string.\n\nThis doesn\u0027t seem scalable in the future, if we add one more variable to the correlation analysis.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db98826f_7683de7d",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-25T18:57:40Z",
+      "side": 1,
+      "message": "Can\u0027t we use the timestamp as the unique random identifier, why one more?",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2228907_13b69543",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-25T18:57:40Z",
+      "side": 1,
+      "message": "typo: are",
+      "range": {
+        "startLine": 65,
+        "startChar": 43,
+        "endLine": 65,
+        "endChar": 46
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95589bac_f1f00e90",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-25T18:57:40Z",
+      "side": 1,
+      "message": "How about calling this \"info\" or \"comments\".",
+      "range": {
+        "startLine": 103,
+        "startChar": 9,
+        "endLine": 103,
+        "endChar": 17
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca1426b1_59701adc",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-25T18:57:40Z",
+      "side": 1,
+      "message": "how about repeated ValuePart value?",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 11
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2614ace0_30a54202",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-25T18:57:40Z",
+      "side": 1,
+      "message": "maybe a small comment here what count_estimate refers to?",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 22
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "260c0275_96440c2e",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-25T18:57:40Z",
+      "side": 1,
+      "message": "Is this an error code, if so maybe better to call it as std_error_code. And why is this a float?",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 17
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "733662ec_38019412",
+        "filename": "report.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-25T18:57:40Z",
+      "side": 1,
+      "message": "Doesn\u0027t Report contain a reportID?",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 14
+      },
+      "revId": "2fc412a9559f90cfd06bda54a799a9b7b6b4c304",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
