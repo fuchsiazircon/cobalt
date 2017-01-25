@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3578d998_272e16b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T22:03:19Z",
+      "side": 1,
+      "message": "The first line of your CL description should be a succinct\ndescription of the CL with a blank line below it.\n\nDon\u0027t start with \"This cl\" it is redundant.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 70
+      },
+      "revId": "6c50e237e13d43acf85ecc16df99f51334719952",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f13e3e5_5ceefd92",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T22:03:19Z",
+      "side": 1,
+      "message": "why have you made this a global variable?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 3
+      },
+      "revId": "6c50e237e13d43acf85ecc16df99f51334719952",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aedac351_8d7747fe",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T22:03:19Z",
+      "side": 1,
+      "message": "actually because you used :\u003d here you are not using your global variable.",
+      "range": {
+        "startLine": 91,
+        "startChar": 13,
+        "endLine": 91,
+        "endChar": 16
+      },
+      "revId": "6c50e237e13d43acf85ecc16df99f51334719952",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
