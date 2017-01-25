@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "2ced7e1e_0aff8313",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T01:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e8fee7b_03372cee",
         "filename": "analyzer/report.proto",
         "patchSetId": 6
@@ -48,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "e86f4d28_925a8c49",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T01:42:59Z",
+      "side": 1,
+      "message": "I don\u0027t think we will need that. See the ReportStore interface:\n\nhttps://fuchsia-review.googlesource.com/#/c/19128/1/analyzer/store/report_store.h\n\n\nNow keep in mind that this is an *internal* inteface--that is not the interface I expect to expose to clients. It is only for the operation of the Analyzer. However I expect to expose something with a similar spirit to clients.\n\nSo the idea is you can do a few kinds of queries:\n\n(1) You can query for all of the reports for a given ReportConfig over a range of dates. This will give you back the ReportIDs and ReportMetadata for each report.\n\n(2) Given a ReportId you can query for the ReportMetadata for that report.\n\n(3) Given a ReportId you can query for the rows of that report. This query returns the rows in a sequence of ReportPages. For small reports the whole report will fit in a single ReportPage. For larger reports one will need to receive multiple ReportPages. One does not need to receive the ReportMetadata with each recieved ReportPage.\n\nKeep in mind that this is just an *interface*. This interface may be used to present reports to actual customers in a variety of ways. It may be used by some code to build visualizations. It may be used by some code to build CSV files that contain the metadata and all of the rows.",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d9b48ef_c30259aa",
         "filename": "analyzer/report.proto",
         "patchSetId": 6
@@ -59,6 +105,29 @@
       "writtenOn": "2017-01-24T23:14:00Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 67,
+        "startChar": 9,
+        "endLine": 67,
+        "endChar": 32
+      },
+      "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2cd39c7f_7496a8e5",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T01:42:59Z",
+      "side": 1,
+      "message": "Done",
       "range": {
         "startLine": 67,
         "startChar": 9,
@@ -186,6 +255,29 @@
     },
     {
       "key": {
+        "uuid": "7c533317_b992691b",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T01:42:59Z",
+      "side": 1,
+      "message": "OK I changed this as we discussed in person.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96cdafdf_e229159e",
         "filename": "analyzer/report.proto",
         "patchSetId": 6
@@ -197,6 +289,29 @@
       "writtenOn": "2017-01-24T23:14:00Z",
       "side": 1,
       "message": "Do we need it here? Why not have just a collection of ReportRows?",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 18
+      },
+      "revId": "dfe7600dadbb5bd916f71c437df98989dea74d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd0e43ce_a1781d12",
+        "filename": "analyzer/report.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-25T01:42:59Z",
+      "side": 1,
+      "message": "As we discussed in person, I have changed this to Report instead of ReportPage.",
       "range": {
         "startLine": 108,
         "startChar": 8,
