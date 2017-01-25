@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "54c34cb0_0015b07e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-25T23:01:58Z",
+      "side": 1,
+      "message": "Done",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 70
+      },
+      "revId": "6c50e237e13d43acf85ecc16df99f51334719952",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f13e3e5_5ceefd92",
         "filename": "shuffler/src/receiver/receiver_test.go",
         "patchSetId": 2
@@ -48,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "231f0d0d_0875445e",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-25T23:01:58Z",
+      "side": 1,
+      "message": "Earlier I was anticipating to write multiple tests for each requesttype, Later I clubbed them to a single test that iterates over different test datasets. Forgot to remove this global variable. Fixed it in the latest patch.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 3
+      },
+      "revId": "6c50e237e13d43acf85ecc16df99f51334719952",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aedac351_8d7747fe",
         "filename": "shuffler/src/receiver/receiver_test.go",
         "patchSetId": 2
@@ -59,6 +105,29 @@
       "writtenOn": "2017-01-25T22:03:19Z",
       "side": 1,
       "message": "actually because you used :\u003d here you are not using your global variable.",
+      "range": {
+        "startLine": 91,
+        "startChar": 13,
+        "endLine": 91,
+        "endChar": 16
+      },
+      "revId": "6c50e237e13d43acf85ecc16df99f51334719952",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a06c3f71_cc009054",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-25T23:01:58Z",
+      "side": 1,
+      "message": "Done",
       "range": {
         "startLine": 91,
         "startChar": 13,
