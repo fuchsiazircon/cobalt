@@ -24,7 +24,7 @@ namespace store {
 // BigtableStore connected to the real Cloud Bigtable as the underlying
 // DataStore. See notes in bigtable_cloud_helper.h
 
-INSTANTIATE_TYPED_TEST_CASE_P(ObservationStoreEmulatorTest,
+INSTANTIATE_TYPED_TEST_CASE_P(ObservationStoreCloudTest,
                               ObservationStoreAbstractTest,
                               BigtableStoreCloudFactory);
 
