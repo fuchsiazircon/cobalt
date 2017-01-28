@@ -1,0 +1,209 @@
+// Copyright 2017 The Fuchsia Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//    http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package storage
+
+import (
+	shufflerpb "cobalt"
+	"fmt"
+	"runtime"
+	"sync"
+
+	"github.com/golang/protobuf/proto"
+	"github.com/syndtr/goleveldb/leveldb"
+	"github.com/syndtr/goleveldb/leveldb/util"
+)
+
+var maxRows = uint64(1000)
+
+// LevelDBStore is an persistent store implementation of the Store interface.
+type LevelDBStore struct {
+	// Observation database consisting of ObservationInfos as values for each
+	// rowkey (|ObservationMetadata|+<random_identifier>).
+	db *leveldb.DB
+
+	// Buckets is an in-memory map that contains list of all active keys and
+	// a count of ObservationVals stored for each key. Each key is a string
+	// representation of |ObservationMetadata|.
+	buckets map[string]uint64
+
+	// mu is the global mutex that protects all elements of |buckets| in-memory
+	// map.
+	mu sync.RWMutex
+
+	// Max# of rows supported per keyPrefix.
+	maxSize uint64
+}
+
+// NewPersistentStore returns an implementation of store using LevelDB
+// (https://github.com/google/leveldb).
+func NewPersistentStore(dbFilePath string) (*LevelDBStore, error) {
+	if dbFilePath == "" {
+		return nil, fmt.Errorf("Pls  specify a valid filepath for storeDB [%v]", dbFilePath)
+	}
+	db, err := leveldb.OpenFile(dbFilePath, nil)
+	if err != nil {
+		defer db.Close()
+		return nil, err
+	}
+
+	store := &LevelDBStore{
+		db:      db,
+		buckets: make(map[string]uint64),
+		maxSize: maxRows,
+	}
+	if err := store.initialize(); err != nil {
+		return nil, err
+	}
+
+	return store, nil
+}
+
+// initialize populates in-memory metadata_db map by parsing rows from existing
+// leveldb store.
+func (store *LevelDBStore) initialize() error {
+	iter := store.db.NewIterator(nil, nil)
+	for iter.Next() {
+		store.buckets[ExtractBKey(string(iter.Key()))]++
+	}
+	iter.Release()
+	if err := iter.Error(); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+// Close method closes the database files and unlocks any resources used by
+// leveldb.
+func (store *LevelDBStore) Close() error {
+	if store.db != nil {
+		if err := store.db.Close(); err != nil {
+			return err
+		}
+		store.db = nil
+	}
+	runtime.GC()
+	return nil
+}
+
+// AddObservation inserts |observationInfo| into LevelDBStore for a unique key
+// derived from PKey(|ObservationMetadata|).
+func (store *LevelDBStore) AddObservation(om *shufflerpb.ObservationMetadata, value *shufflerpb.ObservationVal) error {
+	if om == nil {
+		return fmt.Errorf("Invalid key: %v", *om)
+	}
+
+	if value == nil {
+		return fmt.Errorf("Invalid value: %v", *value)
+	}
+
+	randKey, err := PKey(om)
+	if err != nil {
+		return err
+	}
+	val := []byte(proto.CompactTextString(value))
+	if err := store.db.Put([]byte(randKey), val, nil); err != nil {
+		return err
+	}
+
+	// increment the counter
+	store.mu.Lock()
+	defer store.mu.Unlock()
+	store.buckets[BKey(om)]++
+
+	return nil
+}
+
+// GetObservations retrieves the list of ObservationVals from LevelDBStore
+// for the given |metadata| key.
+func (store *LevelDBStore) GetObservations(om *shufflerpb.ObservationMetadata) ([]*shufflerpb.ObservationVal, error) {
+	if om == nil {
+		return nil, fmt.Errorf("Invalid key [%v]", *om)
+	}
+
+	iter := store.db.NewIterator(util.BytesPrefix([]byte(BKey(om))), nil)
+	var obVals []*shufflerpb.ObservationVal
+	obVal := &shufflerpb.ObservationVal{}
+	for iter.Next() {
+		if err := proto.UnmarshalText(string(iter.Value()), obVal); err != nil {
+			return nil, err
+		}
+		obVals = append(obVals, obVal)
+	}
+	iter.Release()
+	if err := iter.Error(); err != nil {
+		return nil, err
+	}
+
+	return obVals, nil
+}
+
+// GetKeys returns the list of unique ObservationMetadata keys stored in
+// LevelDBStore.
+func (store *LevelDBStore) GetKeys() ([]*shufflerpb.ObservationMetadata, error) {
+	store.mu.RLock()
+	defer store.mu.RUnlock()
+
+	keys := []*shufflerpb.ObservationMetadata{}
+	for bKey := range store.buckets {
+		om, err := UnmarshalBKey(bKey)
+		if err != nil {
+			return nil, err
+		}
+		keys = append(keys, om)
+	}
+	return keys, nil
+}
+
+// EraseAll deletes both the |metadata| key and all it's ObservationVals from
+// LevelDBStore.
+func (store *LevelDBStore) EraseAll(om *shufflerpb.ObservationMetadata) error {
+	// cleanup all rows from db that have the same keyPrefix for |om|.
+	keyPrefix := []byte(BKey(om))
+	batch := new(leveldb.Batch)
+	iter := store.db.NewIterator(util.BytesPrefix(keyPrefix), nil)
+	for iter.Next() {
+		batch.Delete(iter.Key())
+	}
+	iter.Release()
+	if err := iter.Error(); err != nil {
+		return err
+	}
+	if err := store.db.Write(batch, nil); err != nil {
+		return err
+	}
+
+	// update buckets map for the deleted key
+	store.mu.Lock()
+	defer store.mu.Unlock()
+	delete(store.buckets, string(keyPrefix))
+	return nil
+}
+
+// GetNumObservations returns the total_count of observations for a given key.
+func (store *LevelDBStore) GetNumObservations(om *shufflerpb.ObservationMetadata) (int, error) {
+	if om == nil {
+		return 0, fmt.Errorf("Invalid key: [%v]", *om)
+	}
+
+	store.mu.RLock()
+	defer store.mu.RUnlock()
+	count, present := store.buckets[BKey(om)]
+	if !present {
+		return 0, fmt.Errorf("Key not found: [%v]", *om)
+	}
+
+	return int(count), nil
+}
