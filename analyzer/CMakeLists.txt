@@ -15,6 +15,7 @@
 add_subdirectory(store)
 
 set(ANALYZER_SRCS
+    analysis_coordinator.cc
     analyzer_service.cc
     report_generator.cc
     report_master.cc

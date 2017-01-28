@@ -25,7 +25,7 @@ namespace store {
 // DataStore. It is assumed that the Bigtable Emulator is running on localhost
 // at the default port (9000).
 
-INSTANTIATE_TYPED_TEST_CASE_P(ObservationStoreEmulatorTest,
+INSTANTIATE_TYPED_TEST_CASE_P(ObservationStoreCloudTest,
                               ObservationStoreAbstractTest,
                               BigtableStoreEmulatorFactory);
 
