@@ -59,20 +59,20 @@ func TestReadyToDispatch(t *testing.T) {
 	}
 }
 
-// createRandomObservationInfo constructs fake |ObservationInfo| for testing.
-func createRandomObservationInfo(pubKey string, ts time.Time) *storage.ObservationInfo {
+// createRandomObservationVal constructs fake |ObservationVal| for testing.
+func createRandomObservationVal(pubKey string, dayIndex uint32) *shufflerpb.ObservationVal {
 	var bytes = make([]byte, 20)
 	rand.Read(bytes)
-	return &storage.ObservationInfo{
-		CreationTimestamp: ts,
-		EncryptedMessage: &shufflerpb.EncryptedMessage{
+	return &shufflerpb.ObservationVal{
+		ArrivalDayIndex: dayIndex,
+		EncryptedObservation: &shufflerpb.EncryptedMessage{
 			Scheme:     shufflerpb.EncryptedMessage_PK_SCHEME_1,
 			PubKey:     pubKey,
 			Ciphertext: bytes},
 	}
 }
 
-func createTestStore(numObservations int) (storage.Store, *shufflerpb.ObservationMetadata, []*storage.ObservationInfo) {
+func createTestStore(numObservations int) (storage.Store, *shufflerpb.ObservationMetadata, []*shufflerpb.ObservationVal) {
 	store := storage.NewMemStore()
 
 	// Add same observations
@@ -83,33 +83,31 @@ func createTestStore(numObservations int) (storage.Store, *shufflerpb.Observatio
 		DayIndex:   uint32(3),
 	}
 
-	now := time.Now()
-
-	var obInfos []*storage.ObservationInfo
+	var obVals []*shufflerpb.ObservationVal
 	num := int(numObservations / 3)
 
 	//create 10 with current time
 	for i := 0; i < num; i++ {
-		obInfos = append(obInfos, createRandomObservationInfo(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "_"), now))
+		obVals = append(obVals, createRandomObservationVal(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "_"), storage.GetDayIndexUtc()))
 	}
 
-	//create 10 with 3 days ago as the creation timestamp
+	//create 10 with day index as 17200
 	for i := 0; i < num; i++ {
-		obInfos = append(obInfos, createRandomObservationInfo(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "_"), time.Unix(now.Unix()-(60*60*24*3), 0)))
+		obVals = append(obVals, createRandomObservationVal(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "_"), 17200))
 	}
 
-	//create 10 with 1 day ago as the creation timestamp
+	//create 10 with day index as 17203
 	for i := 0; i < num; i++ {
-		obInfos = append(obInfos, createRandomObservationInfo(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "_"), time.Unix(now.Unix()-(60*60*24*1), 0)))
+		obVals = append(obVals, createRandomObservationVal(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "_"), 17203))
 	}
 
-	for _, obInfo := range obInfos {
+	for _, obInfo := range obVals {
 		if err := store.AddObservation(key, obInfo); err != nil {
 			fmt.Printf("got error %v, expected AddObservation to be a success", err)
 		}
 	}
 
-	return store, key, obInfos
+	return store, key, obVals
 }
 
 func TestGetObservationBatchChunk(t *testing.T) {
@@ -120,48 +118,49 @@ func TestGetObservationBatchChunk(t *testing.T) {
 		DayIndex:   uint32(2),
 	}
 
-	var obInfos []*storage.ObservationInfo
+	var obVals []*shufflerpb.ObservationVal
 	for i := 0; i < 30; i++ {
-		obInfos = append(obInfos, createRandomObservationInfo(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "_"), time.Now()))
+		obVals = append(obVals, createRandomObservationVal(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "_"), storage.GetDayIndexUtc()))
 	}
 
 	// Retrieve a chunk of size 5 and assert the starting msg and the size of the
 	// batch returned.
 	chunkSize := 5
-	obBatch := getObservationBatchChunk(key, obInfos, 5, 10)
+	obBatch := getObservationBatchChunk(key, obVals, 5, 10)
 	encMsgList := obBatch.EncryptedObservation
 	if len(encMsgList) != chunkSize {
 		t.Errorf("Got chunk of size [%v], expected [%d]", len(encMsgList), chunkSize)
 	}
 
-	if !reflect.DeepEqual(encMsgList[0], obInfos[5].EncryptedMessage) {
-		t.Errorf("Got [%v], expected [%v]", encMsgList[0], obInfos[5].EncryptedMessage)
+	if !reflect.DeepEqual(encMsgList[0], obVals[5].EncryptedObservation) {
+		t.Errorf("Got [%v], expected [%v]", encMsgList[0], obVals[5].EncryptedObservation)
 	}
 }
 
 func TestUpdateObservations(t *testing.T) {
-	store, key, obInfos := createTestStore(30)
+	store, key, obVals := createTestStore(30)
 
-	var obInfosLen int
+	var obValsLen int
 	var err error
-	if obInfosLen, err = store.GetNumObservations(key); err != nil {
+	if obValsLen, err = store.GetNumObservations(key); err != nil {
 		t.Errorf("got error [%v], expected multiple observations", err)
 	} else {
-		if obInfosLen <= 1 {
-			t.Errorf("got [%d] ObservationInfos, expected more than one ObservationInfo per metric", obInfosLen)
+		if obValsLen <= 1 {
+			t.Errorf("got [%d] ObservationVals, expected more than one ObservationVal per metric", obValsLen)
 		}
 	}
 
-	err = updateObservations(store, key, obInfos, uint32(2))
+	// dispose off any older messages
+	err = updateObservations(store, key, obVals, uint32(1))
 	if err != nil {
 		t.Errorf("Expected successful update, got error [%v]", err)
 	}
 
-	if obInfosLen, err = store.GetNumObservations(key); err != nil {
+	if obValsLen, err = store.GetNumObservations(key); err != nil {
 		t.Errorf("got error [%v], expected 20 observations", err)
 	} else {
-		if obInfosLen != 20 {
-			t.Errorf("got [%d] ObservationInfos, expected 20 filtered ObservationInfos after disposing 10 observations", obInfosLen)
+		if obValsLen != 10 {
+			t.Errorf("got [%d] ObservationVals, expected 10 filtered ObservationVals after disposing 20 stale observations", obValsLen)
 		}
 	}
 }
@@ -187,7 +186,7 @@ func TestDispatch(t *testing.T) {
 		PObservationDrop: 0.0,
 		Threshold:        0,
 		AnalyzerUrl:      "localhost",
-		DisposalAgeDays:  100,
+		DisposalAgeDays:  9999999,
 	}
 
 	// Test dispatch for different batch sizes
@@ -196,9 +195,9 @@ func TestDispatch(t *testing.T) {
 
 	for _, batchSize := range []int{1, 15, 30, 100} {
 		// Generate test store with |num| entries
-		store, key, obInfos := createTestStore(num)
-		if len(obInfos) != num {
-			t.Errorf("BatchSize: [%d], got observations [%v], expected [%v]", batchSize, len(obInfos), num)
+		store, key, obVals := createTestStore(num)
+		if len(obVals) != num {
+			t.Errorf("BatchSize: [%d], got observations [%v], expected [%v]", batchSize, len(obVals), num)
 		}
 
 		dispatchInternal(testConfig, store, batchSize, &analyzer)
@@ -220,8 +219,8 @@ func TestDispatch(t *testing.T) {
 			t.Errorf("BatchSize: [%d], expected all observations to be sent at once, got [%d], want [1]", batchSize, analyzer.numSent)
 		}
 		// make sure that all sent msgs are deleted from the Shuffler datastore
-		if obInfosLen, err := store.GetNumObservations(key); err == nil || obInfosLen > 0 {
-			t.Errorf("BatchSize: [%d], got error [%v] and bucketSize [%d], expected empty observations in the store", batchSize, err, obInfosLen)
+		if obValsLen, err := store.GetNumObservations(key); err == nil || obValsLen > 0 {
+			t.Errorf("BatchSize: [%d], got error [%v] and bucketSize [%d], expected empty observations in the store", batchSize, err, obValsLen)
 		}
 		analyzer.numSent = 0
 		analyzer.obBatch = nil
@@ -232,9 +231,9 @@ func TestDispatch(t *testing.T) {
 	for _, threshold := range []int{1, 10, 30, 100} {
 		testConfig.GlobalConfig.Threshold = uint32(threshold)
 		// Generate test store with |num| entries
-		store, key, obInfos := createTestStore(num)
-		if len(obInfos) != num {
-			t.Errorf("Threshold: [%d], got observations [%v], expected [%v]", threshold, len(obInfos), num)
+		store, key, obVals := createTestStore(num)
+		if len(obVals) != num {
+			t.Errorf("Threshold: [%d], got observations [%v], expected [%v]", threshold, len(obVals), num)
 		}
 
 		dispatchInternal(testConfig, store, batchSize, &analyzer)
@@ -250,8 +249,8 @@ func TestDispatch(t *testing.T) {
 			}
 
 			// make sure that all sent msgs are deleted from the Shuffler datastore
-			if obInfosLen, err := store.GetNumObservations(key); err == nil || obInfosLen > 0 {
-				t.Errorf("Threshold: [%d], got error [%v] and bucketSize [%d], expected empty observations in the store", threshold, err, obInfosLen)
+			if obValsLen, err := store.GetNumObservations(key); err == nil || obValsLen > 0 {
+				t.Errorf("Threshold: [%d], got error [%v] and bucketSize [%d], expected empty observations in the store", threshold, err, obValsLen)
 			}
 		}
 		analyzer.numSent = 0
