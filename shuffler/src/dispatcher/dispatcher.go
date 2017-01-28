@@ -95,7 +95,12 @@ func dispatchInternal(config *shufflerpb.ShufflerConfig, store storage.Store, ba
 
 	// Send ObservationBatch per key separately to Analyzer
 	glog.V(2).Infoln("Start dispatching...")
-	for _, key := range store.GetKeys() {
+	keys, err := store.GetKeys()
+	if err != nil {
+		glog.V(2).Infoln("Error retrieving keys from Shuffler store: [%v]", err)
+		return
+	}
+	for _, key := range keys {
 		// Get list of Observations for each key.
 		bucketSize, err := store.GetNumObservations(key)
 		glog.V(2).Infoln("Bucket size from store: [%d]", bucketSize)
@@ -108,7 +113,7 @@ func dispatchInternal(config *shufflerpb.ShufflerConfig, store storage.Store, ba
 		if uint32(bucketSize) >= config.GetGlobalConfig().Threshold {
 			// Send the shuffled bucket to Analyzer in chunks. If the bucket is too
 			// big, send it in multiple chunks of size |batchSize|.
-			obInfos, err := store.GetObservations(key)
+			obVals, err := store.GetObservations(key)
 			glog.V(2).Infoln("Threshold met, processing further...")
 			if err != nil {
 				glog.V(2).Infoln(fmt.Sprintf("GetObservation call failed for key: %v with error: %v", key, err))
@@ -125,7 +130,7 @@ func dispatchInternal(config *shufflerpb.ShufflerConfig, store storage.Store, ba
 					end = bucketSize
 				}
 				glog.V(2).Infoln("Sending observations to Analyzer in chunks, batch [%d] in progress...", batchID)
-				err = analyzer.send(getObservationBatchChunk(key, obInfos, i, end))
+				err = analyzer.send(getObservationBatchChunk(key, obVals, i, end))
 				if err != nil {
 					// TODO(ukode): Add retry behaviour for 3 or more attempts or use
 					// exponential backoff for errors relating to network issues.
@@ -144,13 +149,13 @@ func dispatchInternal(config *shufflerpb.ShufflerConfig, store storage.Store, ba
 			// if any messages are in the queue for more than the allowed duration
 			// |disposal_age_days|. If found, discard them, otherwise queue it back
 			// in the store for the next dispatch event.
-			obInfos, err := store.GetObservations(key)
+			obVals, err := store.GetObservations(key)
 			if err != nil {
 				glog.V(2).Infoln(fmt.Sprintf("GetObservation call failed for key: %v with error: %v", key, err))
 				return
 			}
 
-			err = updateObservations(store, key, obInfos, config.GetGlobalConfig().DisposalAgeDays)
+			err = updateObservations(store, key, obVals, config.GetGlobalConfig().DisposalAgeDays)
 			if err != nil {
 				glog.V(2).Infoln(fmt.Sprintf("Error in filtering Observations for key [%v]: %v", key, err))
 				return
@@ -181,10 +186,10 @@ func readyToDispatch(frequencyInHours uint32, lastTime *time.Time) bool {
 
 // getObservationBatchChunk returns the chunk of Observations starting from
 // index |start| to index |end| from the given list.
-func getObservationBatchChunk(key *shufflerpb.ObservationMetadata, obInfos []*storage.ObservationInfo, start int, end int) *shufflerpb.ObservationBatch {
+func getObservationBatchChunk(key *shufflerpb.ObservationMetadata, obVals []*shufflerpb.ObservationVal, start int, end int) *shufflerpb.ObservationBatch {
 	var encryptedMessages []*shufflerpb.EncryptedMessage
 	for i := start; i < end; i++ {
-		encryptedMessages = append(encryptedMessages, obInfos[i].EncryptedMessage)
+		encryptedMessages = append(encryptedMessages, obVals[i].EncryptedObservation)
 	}
 
 	return &shufflerpb.ObservationBatch{
@@ -195,20 +200,20 @@ func getObservationBatchChunk(key *shufflerpb.ObservationMetadata, obInfos []*st
 
 // updateObservations resets the Observations list based on the age of the
 // Observation, and persists the valid ones back to the dispatch queue.
-func updateObservations(store storage.Store, key *shufflerpb.ObservationMetadata, obInfos []*storage.ObservationInfo, disposalAgeInDays uint32) error {
-	now := time.Now()
-	var filteredObInfos []*storage.ObservationInfo
-	for _, obInfo := range obInfos {
-		if uint32(now.Sub(obInfo.CreationTimestamp).Hours()) < disposalAgeInDays*24 {
-			filteredObInfos = append(filteredObInfos, obInfo)
+func updateObservations(store storage.Store, key *shufflerpb.ObservationMetadata, obVals []*shufflerpb.ObservationVal, disposalAgeInDays uint32) error {
+	currentDayIndex := storage.GetDayIndexUtc(time.Now())
+	var filteredObVals []*shufflerpb.ObservationVal
+	for _, obVal := range obVals {
+		if (obVal.ArrivalDayIndex - currentDayIndex) < disposalAgeInDays {
+			filteredObVals = append(filteredObVals, obVal)
 		}
 	}
 	// TODO(ukode): Add an optimized version for filtering Observations.
 	if err := store.EraseAll(key); err != nil {
 		return fmt.Errorf("Error in removing unfiltered observations: %v", key)
 	}
-	for _, filteredObInfo := range filteredObInfos {
-		if err := store.AddObservation(key, filteredObInfo); err != nil {
+	for _, filteredObVal := range filteredObVals {
+		if err := store.AddObservation(key, filteredObVal); err != nil {
 			return fmt.Errorf("Error in saving filtered observations: %v", key)
 		}
 	}
