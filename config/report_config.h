@@ -46,8 +46,8 @@ class ReportRegistry {
                google::protobuf::io::ErrorCollector* error_collector);
 
   // Populates a new instance of ReportRegistry by reading and parsing the
-  // specified string. Returns a pair consisting of a pointer to the result and a
-  // Status.
+  // specified string. Returns a pair consisting of a pointer to the result and
+  //  a Status.
   //
   // If the operation is successful then the status is kOK. Otherwise the
   // Status indicates the error.
