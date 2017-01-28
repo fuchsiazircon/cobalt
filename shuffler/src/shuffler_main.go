@@ -16,6 +16,7 @@ package main
 
 import (
 	"flag"
+	"path/filepath"
 
 	"github.com/golang/glog"
 
@@ -26,12 +27,15 @@ import (
 )
 
 var (
-	tls        = flag.Bool("tls", false, "Connection uses TLS if true, else plain TCP")
-	certFile   = flag.String("cert_file", "", "The TLS cert file")
-	keyFile    = flag.String("key_file", "", "The TLS key file")
-	port       = flag.Int("port", 50051, "The server port")
-	configFile = flag.String("config_file", "", "The Shuffler config file")
-	batchSize  = flag.Int("batch_size", 100, "The size of ObservationBatch to be sent to Analyzer")
+	tls         = flag.Bool("tls", false, "Connection uses TLS if true, else plain TCP")
+	certFile    = flag.String("cert_file", "", "The TLS cert file")
+	keyFile     = flag.String("key_file", "", "The TLS key file")
+	port        = flag.Int("port", 50051, "The server port")
+	configFile  = flag.String("config_file", "", "The Shuffler config file")
+	batchSize   = flag.Int("batch_size", 100, "The size of ObservationBatch to be sent to Analyzer")
+	useMemStore = flag.Bool("use_mem_store", false, "Shuffler uses in memory store if true, else persistent store")
+	//TODO(ukode): Need to change defaults once a permanent location is in place.
+	dbDir = flag.String("db_dir", "/tmp", "Path to the Shuffler local datastore")
 )
 
 func main() {
@@ -46,11 +50,20 @@ func main() {
 
 	config, err := config.LoadConfig(*configFile)
 	if err != nil {
-		glog.Fatal("Error loading shuffler config file [", *configFile, "]: ", err)
+		glog.Fatal("Error loading shuffler config file: [", *configFile, "]: ", err)
 	}
 
 	// Initialize Shuffler data store
-	store := storage.NewMemStore()
+	var store storage.Store
+	if *useMemStore {
+		store = storage.NewMemStore()
+	} else {
+		observationsDBpath := filepath.Join(*dbDir, "observations_db")
+		metadataDBpath := filepath.Join(*dbDir, "metadata_db")
+		if store, err = storage.NewPersistentStore(observationsDBpath, metadataDBpath); err != nil {
+			glog.Fatal("Error initializing shuffler datastore: [", *dbDir, "]: ", err)
+		}
+	}
 
 	// Start dispatcher and keep polling for dispatch events
 	go dispatcher.Dispatch(config, store, *batchSize, &dispatcher.GrpcAnalyzer{
