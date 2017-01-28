@@ -14,27 +14,19 @@
 
 package storage
 
-import (
-	shufflerpb "cobalt"
-	"time"
-)
+import shufflerpb "cobalt"
 
-// ObservationInfo is the value stored in the Shuffler data store. It contains
-// the sealed encrypted message blob and the timestamp when it was added to the
-// store.
-type ObservationInfo struct {
-	CreationTimestamp time.Time
-	EncryptedMessage  *shufflerpb.EncryptedMessage
-}
-
-// MakeObservationInfo constructs ObservationInfo from the |encryptedMessage|.
-func MakeObservationInfo(encryptedMessage *shufflerpb.EncryptedMessage) *ObservationInfo {
+// GetStoreValue returns an |ObservationVal| object that contains the sealed
+// encrypted observation |EncryptedMessage| and the UNIX epoch timestamp
+// calculated in days from "" to track the age of the encrypted observation
+// stored inside the Shuffler database layer.
+func GetStoreValue(encryptedMessage *shufflerpb.EncryptedMessage) *shufflerpb.ObservationVal {
 	if encryptedMessage == nil {
 		return nil
 	}
-	return &ObservationInfo{
-		CreationTimestamp: time.Now(),
-		EncryptedMessage:  encryptedMessage,
+	return &shufflerpb.ObservationVal{
+		DayIndex:             7, // TODO: generate day_index
+		EncryptedObservation: encryptedMessage,
 	}
 }
 
@@ -45,11 +37,11 @@ func MakeObservationInfo(encryptedMessage *shufflerpb.EncryptedMessage) *Observa
 type Store interface {
 	// AddObservation inserts |observationInfo| into the data store under the key
 	// |metadata|.
-	AddObservation(metadata *shufflerpb.ObservationMetadata, observationInfo *ObservationInfo) error
+	AddObservation(metadata *shufflerpb.ObservationMetadata, value *shufflerpb.ObservationVal) error
 
 	// GetObservations retrieves the shuffled list of ObservationInfos from the
 	// data store for the given |metadata| key.
-	GetObservations(metadata *shufflerpb.ObservationMetadata) ([]*ObservationInfo, error)
+	GetObservations(metadata *shufflerpb.ObservationMetadata) ([]*shufflerpb.ObservationVal, error)
 
 	// GetNumObservations returns the count of ObservationInfos for a given
 	// |metadata| key.
@@ -57,7 +49,7 @@ type Store interface {
 
 	// GetKeys returns the list of unique ObservationMetadata keys stored in the
 	// data store.
-	GetKeys() []*shufflerpb.ObservationMetadata
+	GetKeys() ([]*shufflerpb.ObservationMetadata, error)
 
 	// EraseAll deletes both the |metadata| key and all it's ObservationInfos
 	// from the data store.

@@ -83,7 +83,7 @@ func (s *ShufflerServer) Process(ctx context.Context,
 			// store for dispatcher to consume and forward to Analyzer based on some
 			// dispatch criteria. The data store shuffles the order of the Observation
 			// before persisting.
-			if err := store.AddObservation(batch.GetMetaData(), storage.MakeObservationInfo(encryptedObservation)); err != nil {
+			if err := store.AddObservation(batch.GetMetaData(), storage.GetStoreValue(encryptedObservation)); err != nil {
 				return nil, fmt.Errorf("Error in saving observation: %v", batch.GetMetaData())
 			}
 		}

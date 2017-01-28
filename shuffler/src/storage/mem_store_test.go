@@ -1,13 +1,27 @@
+// Copyright 2016 The Fuchsia Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//    http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 package storage
 
 import (
 	"math/rand"
+	"os"
 	"reflect"
 	"strconv"
 	"strings"
 	"sync"
 	"testing"
-	"time"
 
 	shufflerpb "cobalt"
 )
@@ -22,13 +36,13 @@ func createObservationMetaData(customerID int, projectID int, metricID int, dayI
 	}
 }
 
-// createRandomObservationInfo constructs fake |ObservationInfo| for testing.
-func createRandomObservationInfo(pubKey string) *ObservationInfo {
+// createRandomObservationVal constructs fake |ObservationVal| for testing.
+func createRandomObservationVal(pubKey string) *shufflerpb.ObservationVal {
 	var bytes = make([]byte, 20)
 	rand.Read(bytes)
-	return &ObservationInfo{
-		CreationTimestamp: time.Now(),
-		EncryptedMessage: &shufflerpb.EncryptedMessage{
+	return &shufflerpb.ObservationVal{
+		DayIndex: uint32(7), // TODO
+		EncryptedObservation: &shufflerpb.EncryptedMessage{
 			Scheme:     shufflerpb.EncryptedMessage_PK_SCHEME_1,
 			PubKey:     pubKey,
 			Ciphertext: bytes},
@@ -41,68 +55,85 @@ func createAndInsertObservation(store *MemStore, i int,
 	t *testing.T) {
 	if err := store.AddObservation(
 		createObservationMetaData(i, 500+i, 1000+i, i%7),
-		createRandomObservationInfo(strings.Join([]string{"pk"}, strconv.Itoa(i)))); err != nil {
+		createRandomObservationVal(strings.Join([]string{"pk"}, strconv.Itoa(i)))); err != nil {
 		t.Errorf("got error %v, expected success", err)
 	}
+}
+
+func getStores(t *testing.T) []Store {
+	//memStore := NewMemStore()
+	persistentStore, err := NewPersistentStore("/tmp/observation_db", "/tmp/metadata_db")
+	if err != nil {
+		t.Fatalf("Failed to create a persistent store instance")
+	}
+
+	//return []Store{memStore, persistentStore}
+	return []Store{persistentStore}
 }
 
 // TestEmptyStore tests that the store returns an error when we try to get a
 // status from an empty store.
 func TestEmptyStore(t *testing.T) {
-	store := NewMemStore()
+	defer os.RemoveAll("/tmp/observation_db")
+	defer os.RemoveAll("/tmp/metadata_db")
 
-	if metrics := store.GetKeys(); len(metrics) != 0 {
-		t.Errorf("got response with size %d, expected empty list", len(metrics))
+	for _, store := range getStores(t) {
+		if metrics, _ := store.GetKeys(); len(metrics) != 0 {
+			t.Errorf("got response with size %d, expected empty list", len(metrics))
+		}
 	}
 }
 
 // TestAddAndDeleteObservations tests that the store correctly handles insert,
 // get and delete requests.
 func TestAddGetAndDeleteForSingleObservation(t *testing.T) {
-	store := NewMemStore()
+	defer os.RemoveAll("/tmp/observation_db")
+	defer os.RemoveAll("/tmp/metadata_db")
 
-	// Add same observations
-	om := createObservationMetaData(1, 501, 1001, 2)
-	obInfo := createRandomObservationInfo("pkey1")
-	if err := store.AddObservation(om, obInfo); err != nil {
-		t.Errorf("got error %v, expected success", err)
-	}
+	for _, store := range getStores(t) {
+		// Add same observations
+		om := createObservationMetaData(1, 501, 1001, 2)
+		obVal := createRandomObservationVal("pkey1")
 
-	// Validate the size of observations
-	if obInfoSize, err := store.GetNumObservations(om); err != nil {
-		t.Errorf("got error %v, expected atleast one observation", err)
-	} else {
-		if obInfoSize != 1 {
-			t.Errorf("got observation count [%d], expected only one observation", obInfoSize)
-		}
-	}
-
-	// Retrieve and validate stored observation contents
-	if gotObInfo, err := store.GetObservations(om); err != nil {
-		t.Errorf("got error %v, expected atleast one observation", err)
-	} else {
-		if len(gotObInfo) != 1 {
-			t.Errorf("got multiple observations with size [%d], expected only one observation", len(gotObInfo))
+		if err := store.AddObservation(om, obVal); err != nil {
+			t.Errorf("got error %v, expected success", err)
 		}
 
-		if !reflect.DeepEqual(gotObInfo[0], obInfo) {
-			t.Errorf("Got response [%v], expected [%v]", gotObInfo, obInfo)
+		// Validate the size of observations
+		if obValSize, err := store.GetNumObservations(om); err != nil {
+			t.Errorf("got error %v, expected atleast one observation", err)
+		} else {
+			if obValSize != 1 {
+				t.Errorf("got observation count [%d], expected only one observation", obValSize)
+			}
 		}
-	}
 
-	// Get list of saved metrics
-	if metrics := store.GetKeys(); len(metrics) == 0 {
-		t.Errorf("got empty list, expected metric: %v", om)
-	}
+		// Retrieve and validate stored observation contents
+		if gotObVal, err := store.GetObservations(om); err != nil {
+			t.Errorf("got error %v, expected atleast one observation", err)
+		} else {
+			if len(gotObVal) != 1 {
+				t.Errorf("got multiple observations with size [%d], expected only one observation", len(gotObVal))
+			}
+			if !reflect.DeepEqual(gotObVal[0], obVal) {
+				t.Errorf("Got response [%v], expected [%v]", gotObVal, obVal)
+			}
+		}
 
-	// Remove metric
-	if err := store.EraseAll(om); err != nil {
-		t.Errorf("got error %v, expected successful deletion", err)
-	}
+		// Get list of saved metrics
+		if metrics, _ := store.GetKeys(); len(metrics) == 0 {
+			t.Errorf("got empty list, expected metric: %v", om)
+		}
 
-	// Get list of saved metrics, now it should return empty list
-	if metrics := store.GetKeys(); len(metrics) != 0 {
-		t.Errorf("got response with size %d, expected empty list", len(metrics))
+		// Remove metric
+		if err := store.EraseAll(om); err != nil {
+			t.Errorf("got error %v, expected successful deletion", err)
+		}
+
+		// Get list of saved metrics, now it should return empty list
+		if metrics, _ := store.GetKeys(); len(metrics) != 0 {
+			t.Errorf("got response with size %d, expected empty list", len(metrics))
+		}
 	}
 }
 
@@ -117,7 +148,7 @@ func TestAddGetAndDeleteForMultipleObservations(t *testing.T) {
 		createAndInsertObservation(store, i, t)
 	}
 
-	// Adding multiple ObservationInfos for half of the existing metrics
+	// Adding multiple ObservationVals for half of the existing metrics
 	randIndex := 0
 	for i := 1; i <= size/2; i++ {
 		// Pick a random metadata index
@@ -136,7 +167,7 @@ func TestAddGetAndDeleteForMultipleObservations(t *testing.T) {
 	}
 
 	// Get list of saved metrics
-	if metrics := store.GetKeys(); len(metrics) == 0 {
+	if metrics, _ := store.GetKeys(); len(metrics) == 0 {
 		t.Errorf("got empty list, expecting valid metrics")
 	} else if len(metrics) != size {
 		t.Errorf("got [%d] metrics, expected [%d]", len(metrics), size)
@@ -151,20 +182,20 @@ func TestAddGetAndDeleteForMultipleObservations(t *testing.T) {
 	// Retrieve stored observation contents for a key with different msgs
 	om = createObservationMetaData(randIndex, 500+randIndex, 1000+randIndex, randIndex%7)
 
-	var obInfosLen int
+	var obValsLen int
 	var err error
-	if obInfosLen, err = store.GetNumObservations(om); err != nil {
+	if obValsLen, err = store.GetNumObservations(om); err != nil {
 		t.Errorf("got error [%v], expected multiple observations", err)
 	} else {
-		if obInfosLen <= 1 {
-			t.Errorf("got [%d] ObservationInfos, expected more than one ObservationInfo per metric", obInfosLen)
+		if obValsLen <= 1 {
+			t.Errorf("got [%d] ObservationVals, expected more than one ObservationVal per metric", obValsLen)
 		}
 	}
 
-	if obInfos, err := store.GetObservations(om); err != nil {
+	if obVals, err := store.GetObservations(om); err != nil {
 		t.Errorf("got error [%v], expected a non-zero list of observations", err)
-	} else if obInfosLen != len(obInfos) {
-		t.Errorf("got [%d] observations, expected [%d] observations", len(obInfos), obInfosLen)
+	} else if obValsLen != len(obVals) {
+		t.Errorf("got [%d] observations, expected [%d] observations", len(obVals), obValsLen)
 	}
 
 	// Remove a metric and its associated list of observations
@@ -173,14 +204,14 @@ func TestAddGetAndDeleteForMultipleObservations(t *testing.T) {
 	}
 
 	// Retrieve stored observation contents for the deleted metric
-	if obInfos, err := store.GetObservations(om); len(obInfos) != 0 && len(obInfos) == obInfosLen {
-		t.Errorf("got [%d] observations, expected [0]", len(obInfos))
+	if obVals, err := store.GetObservations(om); len(obVals) != 0 && len(obVals) == obValsLen {
+		t.Errorf("got [%d] observations, expected [0]", len(obVals))
 	} else if err != nil && !strings.Contains(err.Error(), "doesn't exist in data store.") {
 		t.Errorf("got error [%v], expected error [Metric %v doesn't exist in data store.]", err, om)
 	}
 
 	// Get list of saved metrics after deletion
-	if metrics := store.GetKeys(); len(metrics) == 0 {
+	if metrics, _ := store.GetKeys(); len(metrics) == 0 {
 		t.Errorf("got empty list, expecting valid metrics")
 	} else if len(metrics) != size-1 {
 		t.Errorf("got [%d] metrics, expected [%d]", len(metrics), size-1)
@@ -207,10 +238,10 @@ func TestMemStoreConcurrency(t *testing.T) {
 	// Check that all 100 metrics are saved correctly.
 	lookupAndVerify := func(store *MemStore, index int, t *testing.T) {
 		om := createObservationMetaData(index, 500+index, 1000+index, index%7)
-		if obInfos, err := store.GetObservations(om); err != nil {
+		if obVals, err := store.GetObservations(om); err != nil {
 			t.Errorf("got error %v, expected non-empty content", err)
-		} else if len(obInfos) != 1 {
-			t.Errorf("got [%d] ObservationInfos, expected [1] ObservationInfo", len(obInfos))
+		} else if len(obVals) != 1 {
+			t.Errorf("got [%d] ObservationVals, expected [1] ObservationVal", len(obVals))
 		}
 	}
 
@@ -248,7 +279,7 @@ func TestMemStoreConcurrency(t *testing.T) {
 	}
 
 	// Verify count of saved metrics after concurrent deletion
-	if metrics := store.GetKeys(); len(metrics) != 95 {
+	if metrics, _ := store.GetKeys(); len(metrics) != 95 {
 		t.Errorf("got [%d] metrics, expected [95]", len(metrics))
 	}
 }
@@ -259,24 +290,24 @@ func TestShuffle(t *testing.T) {
 	rand.Seed(1)
 
 	num := 10
-	// Create the input test ObservationInfos.
-	testObInfos := make([][]*ObservationInfo, 2)
+	// Create the input test ObservationVals.
+	testObVals := make([][]*shufflerpb.ObservationVal, 2)
 	// empty list
-	testObInfos[0] = append(testObInfos[0], &ObservationInfo{})
+	testObVals[0] = append(testObVals[0], &shufflerpb.ObservationVal{})
 	// list with 10 items
 	for i := 0; i < num; i++ {
-		testObInfos[1] = append(testObInfos[1], createRandomObservationInfo(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "-")))
+		testObVals[1] = append(testObVals[1], createRandomObservationVal(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "-")))
 	}
 
-	for _, testObInfo := range testObInfos {
-		shuffledObInfo := shuffle(testObInfo)
+	for _, testObVal := range testObVals {
+		shuffledObVal := shuffle(testObVal)
 
 		// Check that basic shuffling occurred
 		// TODO(bittau) define the acceptance criteria for how good a shuffle is
 		// and assert them.
-		if reflect.DeepEqual(shuffledObInfo, testObInfo) {
+		if reflect.DeepEqual(shuffledObVal, testObVal) {
 			// Skip empty lists
-			if len(testObInfo) >= 1 && testObInfo[0].EncryptedMessage != nil {
+			if len(testObVal) >= 1 && testObVal[0].EncryptedObservation != nil {
 				t.Error("Error in shuffling Observations")
 			}
 		}

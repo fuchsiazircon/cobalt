@@ -1,0 +1,35 @@
+// Copyright 2017 The Fuchsia Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//    http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package cobalt;
+
+option go_package = "cobalt";
+
+import "encrypted_message.proto";
+
+// |ObservationVal| is serialized and stored in the Shuffler data store layer,
+// which is indexed by an unique key derived from |ObservationMetadata| as
+// <ObservationMetadataAsString>_<uint64_random_identifier>.
+message ObservationVal {
+  // Shuffler creates the day index based on the local time zone where the
+  // Shuffler process is being run. This parameter is used to identify the age
+  // of the stored encrypted observation.
+  uint32 day_index = 1;
+
+  // Each EncryptedMessage contains the ciphertext of an Observation that has
+  // been encrypted to the public key of the Analyzer by the Encoder.
+  EncryptedMessage encrypted_observation = 2;
+}
