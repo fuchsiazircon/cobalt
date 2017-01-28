@@ -16,18 +16,9 @@ add_subdirectory(store)
 
 set(ANALYZER_SRCS
     analyzer_service.cc
+    encoding_demixer.cc
     report_generator.cc
     report_master.cc
-    )
-
-set(ANALYZER_LIBS
-    ${PROTOBUF_LIBRARY}
-    analyzer_store
-    googleapis
-    forculus_analyzer
-    cobalt_crypto
-    glog
-    gflags
     )
 
 set_source_files_properties(${COBALT_PROTO_SRCS} PROPERTIES GENERATED TRUE)
@@ -50,7 +41,15 @@ set(PROTO_SRCS ${PROTO_SRCS} ${PROTO_GRPC})
 # Build the analyzer library
 add_library(cobalt_analyzer ${ANALYZER_SRCS} ${PROTO_SRCS} ${COBALT_PROTO_SRCS}
             ${PROTO_SCHEMA_SRCS})
-target_link_libraries(cobalt_analyzer ${ANALYZER_LIBS})
+target_link_libraries(cobalt_analyzer
+                      ${PROTOBUF_LIBRARY}
+                      analyzer_store
+                      cobalt_crypto
+                      glog
+                      gflags
+                      googleapis
+                      forculus_analyzer
+                      rappor_analyzer)
 
 # Build the analyzer executable
 add_executable(analyzer main.cc)
