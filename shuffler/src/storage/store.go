@@ -19,47 +19,62 @@ import (
 	"time"
 )
 
-// ObservationInfo is the value stored in the Shuffler data store. It contains
-// the sealed encrypted message blob and the timestamp when it was added to the
-// store.
-type ObservationInfo struct {
-	CreationTimestamp time.Time
-	EncryptedMessage  *shufflerpb.EncryptedMessage
-}
-
-// MakeObservationInfo constructs ObservationInfo from the |encryptedMessage|.
-func MakeObservationInfo(encryptedMessage *shufflerpb.EncryptedMessage) *ObservationInfo {
-	if encryptedMessage == nil {
-		return nil
-	}
-	return &ObservationInfo{
-		CreationTimestamp: time.Now(),
-		EncryptedMessage:  encryptedMessage,
-	}
-}
-
 // Store is a generic Shuffler data store interface to store and retrieve data
 // from a local in-memory or persistent data store. Data store contains
-// ObservationMetadata as keys and the corresponding list of ObservationInfos
+// |ObservationMetadata| as keys and the corresponding list of |ObservationVal|
 // as values.
 type Store interface {
-	// AddObservation inserts |observationInfo| into the data store under the key
-	// |metadata|.
-	AddObservation(metadata *shufflerpb.ObservationMetadata, observationInfo *ObservationInfo) error
+	// AddObservation inserts an |ObservationVal| for key |ObservationMetadata|
+	// into the data store or returns an error.
+	AddObservation(metadata *shufflerpb.ObservationMetadata, value *shufflerpb.ObservationVal) error
 
-	// GetObservations retrieves the shuffled list of ObservationInfos from the
-	// data store for the given |metadata| key.
-	GetObservations(metadata *shufflerpb.ObservationMetadata) ([]*ObservationInfo, error)
+	// AddAllObservations takes an |ObservationBatch| as input and writes each
+	// individual |EncryptedObservation| as a separate row in the database or
+	// returns an error. Each key is randomized before writing to the database so
+	// that the order of the incoming batch is not preserved at rest.
+	AddAllObservations(envelopeBatch []*shufflerpb.ObservationBatch) error
 
-	// GetNumObservations returns the count of ObservationInfos for a given
-	// |metadata| key.
+	// GetObservations returns the shuffled list of ObservationVals from the
+	// data store for the given |ObservationMetadata| key or returns an error.
+	// TODO(ukode): If the returned resultset cannot fit in memory, the api
+	// needs to be tweaked to return ObservationVals in batches.
+	GetObservations(metadata *shufflerpb.ObservationMetadata) ([]*shufflerpb.ObservationVal, error)
+
+	// GetNumObservations returns the total count of ObservationVals in the data
+	// store for the given |ObservationMmetadata| key or returns an error.
 	GetNumObservations(metadata *shufflerpb.ObservationMetadata) (int, error)
 
-	// GetKeys returns the list of unique ObservationMetadata keys stored in the
-	// data store.
-	GetKeys() []*shufflerpb.ObservationMetadata
+	// GetKeys returns the list of all |ObservationMetadata| keys stored in the
+	// data store or returns an error.
+	GetKeys() ([]*shufflerpb.ObservationMetadata, error)
 
-	// EraseAll deletes both the |metadata| key and all it's ObservationInfos
-	// from the data store.
+	// EraseAll deletes both the |ObservationMetadata| key and all it's related
+	// ObservationVals from the data store or returns an error.
 	EraseAll(metadata *shufflerpb.ObservationMetadata) error
+
+	// ResetDBForTesting clears the in-memory database state, deletes persistent
+	// state if |destroyDB| is set to true and sets up a fresh instance if
+	// |newInstance| is set to true. This api should be used with caution and
+	// only needed for testing.
+	ResetDBForTesting(newInstance bool, destroyDB bool) error
+}
+
+// GetDayIndexUtc returns the day_index based on the current time in the UTC
+// timezone.
+func GetDayIndexUtc(currentTime time.Time) uint32 {
+	epochTime := time.Date(1970, time.January, 1, 0, 0, 0, 0, time.UTC)
+	return uint32(currentTime.Sub(epochTime).Hours() / 24)
+}
+
+// NewObservationVal constructs an ObservationVal that wraps the given
+// |encryptedMessage| and includes the current DayIndex. Panics if
+// |encryptedMessage| is nil.
+func NewObservationVal(encryptedMessage *shufflerpb.EncryptedMessage) *shufflerpb.ObservationVal {
+	if encryptedMessage == nil {
+		panic("invalid encrypted message")
+	}
+	return &shufflerpb.ObservationVal{
+		ArrivalDayIndex:      GetDayIndexUtc(time.Now()),
+		EncryptedObservation: encryptedMessage,
+	}
 }
