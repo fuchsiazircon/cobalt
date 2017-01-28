@@ -33,6 +33,7 @@ import (
 	"github.com/golang/protobuf/ptypes/empty"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials"
 
 	shufflerpb "cobalt"
@@ -47,7 +48,7 @@ var (
 // ShufflerServer is used to implement shuffler.ShufflerServer.
 type ShufflerServer struct{}
 
-// Process() function processes the incoming encoder requests and stores them
+// Process function processes the incoming encoder requests and stores them
 // locally in a random order. During dispatch event, the records get sent to
 // Analyzer and deleted from Shuffler.
 func (s *ShufflerServer) Process(ctx context.Context,
@@ -62,7 +63,7 @@ func (s *ShufflerServer) Process(ctx context.Context,
 	envelope := &shufflerpb.Envelope{}
 	err := proto.Unmarshal(c.Decrypt(ciphertext, pubKey), envelope)
 	if err != nil {
-		return nil, fmt.Errorf("Error in unmarshalling ciphertext: %v", err)
+		return nil, grpc.Errorf(codes.Internal, "Failed to decrypt Envelope: %v", err)
 	}
 
 	// TODO(ukode): Some notes here for future development:
@@ -76,15 +77,23 @@ func (s *ShufflerServer) Process(ctx context.Context,
 	for _, batch := range envelope.GetBatch() {
 		for _, encryptedObservation := range batch.GetEncryptedObservation() {
 			if encryptedObservation == nil {
-				return nil, fmt.Errorf("Received empty encrypted message for key [%v]", batch.GetMetaData())
+				return nil, grpc.Errorf(codes.InvalidArgument, "Encrypted message for MetaData [%v] is not set.", batch.GetMetaData())
 			}
 
-			// Extract the Observation from the sealed envelope, save it in Shuffler data
-			// store for dispatcher to consume and forward to Analyzer based on some
-			// dispatch criteria. The data store shuffles the order of the Observation
-			// before persisting.
-			if err := store.AddObservation(batch.GetMetaData(), storage.MakeObservationInfo(encryptedObservation)); err != nil {
-				return nil, fmt.Errorf("Error in saving observation: %v", batch.GetMetaData())
+			// Extract the Observation from the sealed envelope, save it in Shuffler
+			// data store for dispatcher to consume and forward to Analyzer based on
+			// some dispatch criteria. The data store shuffles the order of the
+			// Observation before persisting.
+			var om *shufflerpb.ObservationMetadata
+			if om = batch.GetMetaData(); om == nil {
+				return nil, grpc.Errorf(codes.InvalidArgument, "The Envelope's MetaData field is not set.")
+			}
+			dbVal := storage.NewObservationVal(encryptedObservation)
+
+			if err := store.AddObservation(om, dbVal); err != nil {
+				// TODO(ukode): Should detailed internal errors be propogated all the
+				// way to Encoders?
+				return nil, grpc.Errorf(codes.Internal, "Internal error in processing Observation %v: %v", om, err)
 			}
 		}
 	}
@@ -107,8 +116,8 @@ func initializeDataStore(dataStore storage.Store) {
 	store = dataStore
 }
 
-// ReceiveAndStore serves incoming requests from encoders.
-func ReceiveAndStore(tls bool, certFile string, keyFile string, port int, dataStore storage.Store) {
+// Run serves incoming requests from encoders.
+func Run(tls bool, certFile string, keyFile string, port int, dataStore storage.Store) {
 	initializeDataStore(dataStore)
 
 	// Start the grpc receiver and start listening for requests from Encoders

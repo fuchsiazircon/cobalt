@@ -1,3 +1,17 @@
+// Copyright 2016 The Fuchsia Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//    http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 package storage
 
 import (
@@ -13,9 +27,9 @@ import (
 // MemStore is an in-memory implementation of the Store interface.
 type MemStore struct {
 	// ObservationsMap is a map indexed by ObersvationMetadata to a list of
-	// ObservationInfo that contains sealed EncryptedMessages along with creation
-	// timestamp.
-	observationsMap map[string][]*ObservationInfo
+	// ObservationVal that contains sealed EncryptedMessages along with
+	// |arrival_day_index|
+	observationsMap map[string][]*shufflerpb.ObservationVal
 
 	// mu is the global mutex that protects all elements of the store
 	mu sync.RWMutex
@@ -24,7 +38,7 @@ type MemStore struct {
 // NewMemStore creates an empty MemStore.
 func NewMemStore() *MemStore {
 	return &MemStore{
-		observationsMap: make(map[string][]*ObservationInfo),
+		observationsMap: make(map[string][]*shufflerpb.ObservationVal),
 	}
 }
 
@@ -39,59 +53,64 @@ func key(om *shufflerpb.ObservationMetadata) string {
 	return proto.CompactTextString(om)
 }
 
-// shuffle shuffles the list of ObservationInfos and returns a random ordering
-// of Observations that are sent to the Analyzer.
-func shuffle(obInfos []*ObservationInfo) []*ObservationInfo {
-	numObservations := len(obInfos)
+// shuffle returns a random ordering of input ObservationVals.
+func shuffle(obVals []*shufflerpb.ObservationVal) []*shufflerpb.ObservationVal {
+	numObservations := len(obVals)
 
 	// Get a random ordering for all messages. We assume that the random
 	// number generator is appropriately seeded.
 	perm := rand.Perm(numObservations)
 
-	shuffledObservations := make([]*ObservationInfo, numObservations)
+	shuffledObservations := make([]*shufflerpb.ObservationVal, numObservations)
 	for i, rnd := range perm {
-		shuffledObservations[i] = obInfos[rnd]
+		shuffledObservations[i] = obVals[rnd]
 	}
 
 	return shuffledObservations
 }
 
-// AddObservation inserts |observationInfo| into MemStore under the key
-// |metadata|.
-func (store *MemStore) AddObservation(om *shufflerpb.ObservationMetadata, obInfo *ObservationInfo) error {
+// AddObservation inserts an |ObservationVal| for key |ObservationMetadata|
+// into the data store or returns an error.
+func (store *MemStore) AddObservation(om *shufflerpb.ObservationMetadata, value *shufflerpb.ObservationVal) error {
 	store.mu.Lock()
 	defer store.mu.Unlock()
 	if om == nil {
-		return nil
+		return fmt.Errorf("Invalid key")
 	}
 
-	store.observationsMap[key(om)] = append(store.observationsMap[key(om)], obInfo)
+	if value == nil {
+		return fmt.Errorf("Invalid value for key: %v", *om)
+	}
+
+	store.observationsMap[key(om)] = append(store.observationsMap[key(om)], value)
 	return nil
 }
 
-// GetObservations retrieves the list of ObservationInfos from MemStore
-// for the given |metadata| key.
-func (store *MemStore) GetObservations(om *shufflerpb.ObservationMetadata) ([]*ObservationInfo, error) {
+// GetObservations returns the shuffled list of ObservationVals from the
+// data store for the given |ObservationMetadata| key or returns an error.
+// TODO(ukode): If the returned resultset cannot fit in memory, the api
+// needs to be tweaked to return ObservationVals in batches.
+func (store *MemStore) GetObservations(om *shufflerpb.ObservationMetadata) ([]*shufflerpb.ObservationVal, error) {
 	store.mu.RLock()
 	defer store.mu.RUnlock()
 
 	if om == nil {
-		return nil, fmt.Errorf("Invalid metric [%v]", *om)
+		return nil, fmt.Errorf("Invalid key")
 	}
 
-	obInfos, present := store.observationsMap[key(om)]
+	obVals, present := store.observationsMap[key(om)]
 	if !present {
-		return nil, fmt.Errorf("Metric %v doesn't exist in data store.", *om)
+		return nil, fmt.Errorf("Key %v doesn't exist in data store.", *om)
 	}
-	// TODO(ukode) to make this more efficient. There is no reason to shuffle
-	// more than once. We should keep track of whether or not a shuffle is
-	// required.
-	return shuffle(obInfos), nil
+	// Shuffler data store layer guarantees that the list returned on Get() call
+	// is always shuffled. In memstore, this is acheieved by shuffling the
+	// |ObservationVal| result set.
+	return shuffle(obVals), nil
 }
 
-// GetKeys returns the list of unique ObservationMetadata keys stored in
-// MemStore.
-func (store *MemStore) GetKeys() []*shufflerpb.ObservationMetadata {
+// GetKeys returns the list of all |ObservationMetadata| keys stored in the
+// data store or returns an error.
+func (store *MemStore) GetKeys() ([]*shufflerpb.ObservationMetadata, error) {
 	store.mu.RLock()
 	defer store.mu.RUnlock()
 
@@ -100,15 +119,15 @@ func (store *MemStore) GetKeys() []*shufflerpb.ObservationMetadata {
 	for k := range store.observationsMap {
 		err := proto.UnmarshalText(k, om)
 		if err != nil {
-			break
+			return nil, err
 		}
 		keys = append(keys, om)
 	}
-	return keys
+	return keys, nil
 }
 
-// EraseAll deletes both the |metadata| key and all it's ObservationInfos from
-// MemStore.
+// EraseAll deletes both the |ObservationMetadata| key and all it's related
+// ObservationVals from the data store or returns an error.
 func (store *MemStore) EraseAll(om *shufflerpb.ObservationMetadata) error {
 	store.mu.Lock()
 	defer store.mu.Unlock()
@@ -117,20 +136,47 @@ func (store *MemStore) EraseAll(om *shufflerpb.ObservationMetadata) error {
 	return nil
 }
 
-// GetNumObservations returns the count of ObservationInfos for a given
-// |metadata| key.
+// GetNumObservations returns the total count of ObservationVals in the data
+// store for the given |ObservationMmetadata| key or returns an error.
 func (store *MemStore) GetNumObservations(om *shufflerpb.ObservationMetadata) (int, error) {
 	store.mu.RLock()
 	defer store.mu.RUnlock()
 
 	if om == nil {
-		return 0, fmt.Errorf("Invalid metric: [%v]", *om)
+		return 0, fmt.Errorf("Invalid key")
 	}
 
-	obInfos, present := store.observationsMap[key(om)]
+	obVals, present := store.observationsMap[key(om)]
 	if !present {
-		return 0, fmt.Errorf("Metric %v doesn't exist in data store.", *om)
+		return 0, fmt.Errorf("Key %v doesn't exist in data store.", *om)
 	}
 
-	return len(obInfos), nil
+	return len(obVals), nil
+}
+
+// Reset clears the in-memory database state, deletes persistent state if
+// |destroyDB| is set to true and sets up a fresh instance if |newInstance|
+// is set to true. This api should be used with caution and only needed for
+// testing.
+func (store *MemStore) Reset(newInstance bool, destroyDB bool) error {
+	store.mu.Lock()
+	defer store.mu.Unlock()
+
+	/*
+		// This method is more graceful but takes too long to destroy even for a map
+		// size of 10, instead resetting the map each time for faster tests.
+		om := &shufflerpb.ObservationMetadata{}
+		for k := range store.observationsMap {
+			err := proto.UnmarshalText(k, om)
+			if err != nil {
+				return err
+			}
+			store.EraseAll(om)
+		}
+	*/
+	store.observationsMap = nil
+	if newInstance {
+		store.observationsMap = make(map[string][]*shufflerpb.ObservationVal)
+	}
+	return nil
 }
