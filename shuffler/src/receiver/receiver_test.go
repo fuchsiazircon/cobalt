@@ -27,15 +27,14 @@ import (
 	"util"
 )
 
-func generateEnvelope(pubKey string, numBatches int) *shufflerpb.Envelope {
+func generateEnvelope(numBatches int) *shufflerpb.Envelope {
 	var bytes = make([]byte, 20)
-	// TODO(ukode): Return encrypted envelopes once PKE library is integrated.
 	var eMsgList []*shufflerpb.EncryptedMessage
 	for i := 0; i < numBatches; i++ {
 		rand.Read(bytes)
 		eMsgList = append(eMsgList, &shufflerpb.EncryptedMessage{
 			Scheme:     shufflerpb.EncryptedMessage_PK_SCHEME_1,
-			PubKey:     pubKey,
+			PubKey:     "analyzer_pub_key",
 			Ciphertext: bytes,
 		})
 	}
@@ -54,27 +53,26 @@ func generateEnvelope(pubKey string, numBatches int) *shufflerpb.Envelope {
 	}
 }
 
-func generateEnvelopeForHybridObservations(pubKey string) *shufflerpb.Envelope {
+func generateEnvelopeForHybridObservations() *shufflerpb.Envelope {
 	var bytes = make([]byte, 20)
 	var batch []*shufflerpb.ObservationBatch
-	// TODO(ukode): Return encrypted envelopes once PKE library is integrated.
 	for i := 1; i <= 10; i++ {
 		var eMsgList []*shufflerpb.EncryptedMessage
 		for j := 0; j < 5; j++ {
 			rand.Read(bytes)
 			eMsgList = append(eMsgList, &shufflerpb.EncryptedMessage{
 				Scheme:     shufflerpb.EncryptedMessage_PK_SCHEME_1,
-				PubKey:     pubKey,
+				PubKey:     "analyzer_pub_key",
 				Ciphertext: bytes,
 			})
 		}
 
 		batch = append(batch, &shufflerpb.ObservationBatch{
 			MetaData: &shufflerpb.ObservationMetadata{
-				CustomerId: uint32(i + 10),
-				ProjectId:  uint32(i + 100),
-				MetricId:   uint32(i + 1000),
-				DayIndex:   uint32(i % 7),
+				CustomerId: uint32(i),
+				ProjectId:  uint32(i),
+				MetricId:   uint32(i),
+				DayIndex:   uint32(i),
 			},
 			EncryptedObservation: eMsgList,
 		})
@@ -84,68 +82,86 @@ func generateEnvelopeForHybridObservations(pubKey string) *shufflerpb.Envelope {
 }
 
 func TestProcess(t *testing.T) {
-	testShuffler := ShufflerServer{}
-	store := storage.NewMemStore()
-	initializeDataStore(store)
+	serverConfig := &ServerConfig{
+		EnableTLS: false,
+		CertFile:  "",
+		KeyFile:   "",
+		Port:      0,
+	}
+	memStoreShuffler := &ShufflerServer{
+		store:  storage.NewMemStore(),
+		config: *serverConfig,
+	}
+	leveldbStore, err := storage.NewLevelDBStore("/tmp")
+	if err != nil {
+		t.Errorf("Failed to initialize leveldb store")
+		return
+	}
+	leveldbStoreShuffler := &ShufflerServer{
+		store:  leveldbStore,
+		config: *serverConfig,
+	}
 
 	pubKey := "test_pub_key_1"
 	emptyEnvelope := &shufflerpb.Envelope{}
-	singleEnvelope := generateEnvelope(pubKey, 0)
-	multiEnvelope := generateEnvelope(pubKey, 7)
-	hybridEnvelope := generateEnvelopeForHybridObservations(pubKey)
+	singleEnvelope := generateEnvelope(0)
+	multiEnvelope := generateEnvelope(7)
+	hybridEnvelope := generateEnvelopeForHybridObservations()
 	testEnvelopes := []*shufflerpb.Envelope{emptyEnvelope, singleEnvelope, multiEnvelope, hybridEnvelope}
 
-	for _, envelope := range testEnvelopes {
-		data, err := proto.Marshal(envelope)
-		if err != nil {
-			t.Fatalf("Error in marshalling envelope data: %v", err)
-		}
-		c := util.NoOpCrypter{}
-		eMsg := &shufflerpb.EncryptedMessage{
-			Scheme:     shufflerpb.EncryptedMessage_PK_SCHEME_1,
-			PubKey:     pubKey,
-			Ciphertext: c.Encrypt(data, pubKey),
-		}
-
-		_, err = testShuffler.Process(context.Background(), eMsg)
-		if err != nil {
-			t.Fatalf("Expected success, got error: %v", err)
-		}
-
-		var om *shufflerpb.ObservationMetadata
-		for _, batch := range envelope.GetBatch() {
-			om = batch.GetMetaData()
-			numObservations := len(batch.GetEncryptedObservation())
-			if obInfoSize, sErr := store.GetNumObservations(om); sErr != nil {
-				if numObservations != 0 {
-					t.Errorf("got error %v, expected some saved observations", sErr)
-				}
-			} else {
-				if obInfoSize != numObservations {
-					t.Errorf("got observation count [%d], expected only one observation", obInfoSize)
-				}
+	for _, shuffler := range []*ShufflerServer{memStoreShuffler, leveldbStoreShuffler} {
+		for _, envelope := range testEnvelopes {
+			data, err := proto.Marshal(envelope)
+			if err != nil {
+				t.Fatalf("Error in marshalling envelope data: %v", err)
+			}
+			c := util.NoOpCrypter{}
+			eMsg := &shufflerpb.EncryptedMessage{
+				Scheme:     shufflerpb.EncryptedMessage_PK_SCHEME_1,
+				PubKey:     pubKey,
+				Ciphertext: c.Encrypt(data, pubKey),
 			}
 
-			var gotObInfos []*storage.ObservationInfo
-			if gotObInfos, err = store.GetObservations(om); err != nil {
-				if numObservations != 0 {
-					t.Errorf("got error %v, expected atleast one observation", err)
-				}
+			_, err = shuffler.Process(context.Background(), eMsg)
+			if err != nil && envelope != emptyEnvelope {
+				t.Fatalf("Expected success, got error: %v", err)
 			}
 
-			// check the store if each observation was successfully saved
-			for _, encryptedObservation := range batch.GetEncryptedObservation() {
-				var found bool
-				found = false
-				for i := 0; i < numObservations; i++ {
-					if reflect.DeepEqual(gotObInfos[i].EncryptedMessage, encryptedObservation) {
-						found = true
-						break
+			var om *shufflerpb.ObservationMetadata
+			for _, batch := range envelope.GetBatch() {
+				om = batch.GetMetaData()
+				numObservations := len(batch.GetEncryptedObservation())
+				if obValSize, sErr := shuffler.store.GetNumObservations(om); sErr != nil {
+					if numObservations != 0 {
+						t.Errorf("got error %v, expected some saved observations", sErr)
+					}
+				} else {
+					if obValSize != numObservations {
+						t.Errorf("got observation count [%d], expected only one observation", obValSize)
 					}
 				}
 
-				if !found {
-					t.Errorf("Observation not saved by Shuffler [%v]", encryptedObservation)
+				var gotObVals []*shufflerpb.ObservationVal
+				if gotObVals, err = shuffler.store.GetObservations(om); err != nil {
+					if numObservations != 0 {
+						t.Errorf("got error %v, expected atleast one observation", err)
+					}
+				}
+
+				// check the store if each observation was successfully saved
+				for _, encryptedObservation := range batch.GetEncryptedObservation() {
+					var found bool
+					found = false
+					for i := 0; i < numObservations; i++ {
+						if reflect.DeepEqual(gotObVals[i].EncryptedObservation, encryptedObservation) {
+							found = true
+							break
+						}
+					}
+
+					if !found {
+						t.Errorf("Observation not saved by Shuffler [%v]", encryptedObservation)
+					}
 				}
 			}
 		}
