@@ -15,17 +15,52 @@
 package dispatcher
 
 import (
-	"crypto/rand"
-	"fmt"
 	"reflect"
-	"strconv"
-	"strings"
 	"testing"
 	"time"
 
 	shufflerpb "cobalt"
 	"storage"
 )
+
+func createTestStore(numObservations int, useMemStore bool) (storage.Store, *shufflerpb.ObservationMetadata, []*shufflerpb.ObservationVal, error) {
+	var store storage.Store
+	var err error
+	if useMemStore {
+		store = storage.NewMemStore()
+	} else {
+		if store, err = storage.NewLevelDBStore("/tmp"); err != nil {
+			return nil, nil, nil, err
+		}
+	}
+
+	om := storage.NewObservationMetaData(222)
+	currentDayIndex := storage.GetDayIndexUtc(time.Now())
+	dayIndexRange := []uint32{
+		currentDayIndex - 1,
+		currentDayIndex - 2,
+		currentDayIndex - 3,
+		currentDayIndex - 4}
+	var batch []*shufflerpb.ObservationBatch
+	for _, di := range dayIndexRange {
+		batch = append(batch, &shufflerpb.ObservationBatch{
+			MetaData:             om,
+			EncryptedObservation: storage.MakeRandomEncryptedMsgs(numObservations / 4),
+		})
+
+		//fmt.Printf("For dayindex: %d, batch: %v", di, batch)
+		if err = store.AddAllObservations(batch, di); err != nil {
+			return nil, nil, nil, err
+		}
+		batch = nil
+	}
+
+	obVals, err := store.GetObservations(om)
+	if err != nil {
+		return nil, nil, nil, err
+	}
+	return store, om, obVals, nil
+}
 
 func TestReadyToDispatch(t *testing.T) {
 	now := time.Now()
@@ -59,127 +94,121 @@ func TestReadyToDispatch(t *testing.T) {
 	}
 }
 
-// createRandomObservationInfo constructs fake |ObservationInfo| for testing.
-func createRandomObservationInfo(pubKey string, ts time.Time) *storage.ObservationInfo {
-	var bytes = make([]byte, 20)
-	rand.Read(bytes)
-	return &storage.ObservationInfo{
-		CreationTimestamp: ts,
-		EncryptedMessage: &shufflerpb.EncryptedMessage{
-			Scheme:     shufflerpb.EncryptedMessage_PK_SCHEME_1,
-			PubKey:     pubKey,
-			Ciphertext: bytes},
-	}
-}
-
-func createTestStore(numObservations int) (storage.Store, *shufflerpb.ObservationMetadata, []*storage.ObservationInfo) {
-	store := storage.NewMemStore()
-
-	// Add same observations
-	key := &shufflerpb.ObservationMetadata{
-		CustomerId: uint32(2),
-		ProjectId:  uint32(22),
-		MetricId:   uint32(222),
-		DayIndex:   uint32(3),
-	}
-
-	now := time.Now()
-
-	var obInfos []*storage.ObservationInfo
-	num := int(numObservations / 3)
-
-	//create 10 with current time
-	for i := 0; i < num; i++ {
-		obInfos = append(obInfos, createRandomObservationInfo(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "_"), now))
-	}
-
-	//create 10 with 3 days ago as the creation timestamp
-	for i := 0; i < num; i++ {
-		obInfos = append(obInfos, createRandomObservationInfo(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "_"), time.Unix(now.Unix()-(60*60*24*3), 0)))
-	}
-
-	//create 10 with 1 day ago as the creation timestamp
-	for i := 0; i < num; i++ {
-		obInfos = append(obInfos, createRandomObservationInfo(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "_"), time.Unix(now.Unix()-(60*60*24*1), 0)))
-	}
-
-	for _, obInfo := range obInfos {
-		if err := store.AddObservation(key, obInfo); err != nil {
-			fmt.Printf("got error %v, expected AddObservation to be a success", err)
-		}
-	}
-
-	return store, key, obInfos
-}
-
-func TestGetObservationBatchChunk(t *testing.T) {
+func sTestGetObservationBatchChunk(t *testing.T) {
+	dayIndex := storage.GetDayIndexUtc(time.Now())
 	key := &shufflerpb.ObservationMetadata{
 		CustomerId: uint32(1),
 		ProjectId:  uint32(11),
 		MetricId:   uint32(111),
-		DayIndex:   uint32(2),
+		DayIndex:   dayIndex,
 	}
-
-	var obInfos []*storage.ObservationInfo
-	for i := 0; i < 30; i++ {
-		obInfos = append(obInfos, createRandomObservationInfo(strings.Join([]string{"pubkey", strconv.Itoa(i)}, "_"), time.Now()))
-	}
+	obVals := storage.MakeRandomObservationVals(30)
 
 	// Retrieve a chunk of size 5 and assert the starting msg and the size of the
 	// batch returned.
 	chunkSize := 5
-	obBatch := getObservationBatchChunk(key, obInfos, 5, 10)
+	obBatch := getObservationBatchChunk(key, obVals, 5, 10)
 	encMsgList := obBatch.EncryptedObservation
 	if len(encMsgList) != chunkSize {
 		t.Errorf("Got chunk of size [%v], expected [%d]", len(encMsgList), chunkSize)
 	}
 
-	if !reflect.DeepEqual(encMsgList[0], obInfos[5].EncryptedMessage) {
-		t.Errorf("Got [%v], expected [%v]", encMsgList[0], obInfos[5].EncryptedMessage)
+	if !reflect.DeepEqual(encMsgList[0], obVals[5].EncryptedObservation) {
+		t.Errorf("Got [%v], expected [%v]", encMsgList[0], obVals[5].EncryptedObservation)
+	}
+
+	obBatch = getObservationBatchChunk(key, obVals, 27, 32)
+	encMsgList = obBatch.EncryptedObservation
+	if len(encMsgList) != 3 {
+		t.Errorf("Got chunk size [%v], expected chunk size [3]", len(encMsgList))
+		return
+	}
+
+	if !reflect.DeepEqual(encMsgList[0], obVals[27].EncryptedObservation) {
+		t.Errorf("Got [%v], expected [%v]", encMsgList[0], obVals[27].EncryptedObservation)
 	}
 }
 
 func TestUpdateObservations(t *testing.T) {
-	store, key, obInfos := createTestStore(30)
+	t.Log("Testing dispatch for stale observations using persistent store...")
+	doTestUpdateObservations(t, false)
+	t.Log("Done.")
+}
 
-	var obInfosLen int
-	var err error
-	if obInfosLen, err = store.GetNumObservations(key); err != nil {
+func doTestUpdateObservations(t *testing.T, useMemStore bool) {
+	const num = 4
+	store, key, obVals, err := createTestStore(num, useMemStore)
+	if err != nil {
+		t.Fatalf("got error [%v] in test store setup", err)
+	}
+
+	var obValsLen int
+	if obValsLen, err = store.GetNumObservations(key); err != nil {
 		t.Errorf("got error [%v], expected multiple observations", err)
 	} else {
-		if obInfosLen <= 1 {
-			t.Errorf("got [%d] ObservationInfos, expected more than one ObservationInfo per metric", obInfosLen)
+		if obValsLen != len(obVals) {
+			t.Errorf("got [%d] ObservationVals, expected [%d] ObservationVal", obValsLen, len(obVals))
 		}
 	}
 
-	err = updateObservations(store, key, obInfos, uint32(2))
+	// dispose off any older messages that have a dayIndex less than "2". This
+	// list will contain exactly half the observations that are saved in the
+	// store.
+	testConfig := &shufflerpb.ShufflerConfig{}
+	testConfig.GlobalConfig = &shufflerpb.Policy{
+		FrequencyInHours: 0,
+		PObservationDrop: 0.0,
+		Threshold:        0,
+		AnalyzerUrl:      "localhost",
+		DisposalAgeDays:  100,
+	}
+	testDispatcher := &Dispatcher{
+		store:            store,
+		config:           testConfig,
+		batchSize:        1,
+		analyzer:         MockAnalyzerClient{numSent: 0},
+		lastDispatchTime: time.Now(),
+	}
+	err = testDispatcher.updateObservations(key, obVals, uint32(2))
 	if err != nil {
 		t.Errorf("Expected successful update, got error [%v]", err)
 	}
 
-	if obInfosLen, err = store.GetNumObservations(key); err != nil {
-		t.Errorf("got error [%v], expected 20 observations", err)
+	if obValsLen, err = store.GetNumObservations(key); err != nil {
+		t.Errorf("got error [%v], expected [%d] observations", err, num/2)
 	} else {
-		if obInfosLen != 20 {
-			t.Errorf("got [%d] ObservationInfos, expected 20 filtered ObservationInfos after disposing 10 observations", obInfosLen)
+		if obValsLen != num/2 {
+			t.Errorf("got [%d] ObservationVals, expected [%d] filtered ObservationVals after disposing older observations", obValsLen, num/2)
 		}
 	}
+
+	// reset store
+	storage.ResetStoreForTesting(store, true)
 }
 
-// This is a fake Analyzer object that just caches the Observations in the order
+// This is a fake Analyzer client that just caches the Observations in the order
 // they are received. This lets us verify the output of the dispatcher.
-type MockAnalyzer struct {
+type MockAnalyzerClient struct {
 	obBatch []*shufflerpb.ObservationBatch
 	numSent int
 }
 
-func (a *MockAnalyzer) send(obBatch *shufflerpb.ObservationBatch) error {
+func (a *MockAnalyzerClient) send(obBatch *shufflerpb.ObservationBatch) error {
 	a.numSent++
 	a.obBatch = append(a.obBatch, obBatch)
 	return nil
 }
 
-func TestDispatch(t *testing.T) {
+func TestDispatchInBatches(t *testing.T) {
+	t.Log("Testing dispatch in batches using memstore...")
+	doTestDispatchInBatches(t, true) // use in memory store
+	t.Log("Done.")
+	t.Log("Testing dispatch in batches using persistent store...")
+	doTestDispatchInBatches(t, false) // use leveldb store
+	t.Log("Done.")
+}
+
+func doTestDispatchInBatches(t *testing.T, useMemStore bool) {
 	// testconfig for immediate dispatch for smaller batches
 	testConfig := &shufflerpb.ShufflerConfig{}
 	testConfig.GlobalConfig = &shufflerpb.Policy{
@@ -190,54 +219,106 @@ func TestDispatch(t *testing.T) {
 		DisposalAgeDays:  100,
 	}
 
-	// Test dispatch for different batch sizes
-	num := 30
-	analyzer := MockAnalyzer{numSent: 0}
+	const num = 40
 
-	for _, batchSize := range []int{1, 15, 30, 100} {
-		// Generate test store with |num| entries
-		store, key, obInfos := createTestStore(num)
-		if len(obInfos) != num {
-			t.Errorf("BatchSize: [%d], got observations [%v], expected [%v]", batchSize, len(obInfos), num)
+	// Test dispatch for different batch sizes
+	for _, batchSize := range []int{1, 10, 20, 40, 100} {
+		// Recreate the test store with |num| entries for every run as they get
+		// deleted after every successful dispatch attempt.
+		store, key, obVals, err := createTestStore(num, useMemStore)
+		if err != nil {
+			t.Fatalf("got error [%v] in test store setup", err)
 		}
 
-		dispatchInternal(testConfig, store, batchSize, &analyzer)
+		if len(obVals) != num {
+			t.Errorf("BatchSize: [%d], got observations [%v], expected [%v]", batchSize, len(obVals), num)
+		}
+
+		testDispatcher := &Dispatcher{
+			store:            store,
+			config:           testConfig,
+			batchSize:        batchSize,
+			analyzer:         MockAnalyzerClient{numSent: 0},
+			lastDispatchTime: time.Now(),
+		}
+		testDispatcher.Run()
 
 		// check if all msgs are sent
 		if num >= batchSize {
-			if len(analyzer.obBatch) != num/batchSize {
+			if len(testDispatcher.analyzer.obBatch) != num/batchSize {
 				t.Errorf("BatchSize: [%d], unexpected number of observations dispatched, got [%v] expected [%v]", batchSize, len(analyzer.obBatch), num)
 			}
-		} else if len(analyzer.obBatch) != 1 {
+		} else if len(testDispatcher.analyzer.obBatch) != 1 {
 			t.Errorf("BatchSize: [%d], expected all observations to be sent at once, got [%v] expected [1]", batchSize, len(analyzer.obBatch))
 		}
 		// check if the data is sent in batches based on batchSize
 		if num >= batchSize {
-			if analyzer.numSent != num/batchSize {
+			if testDispatcher.analyzer.numSent != num/batchSize {
 				t.Errorf("BatchSize: [%d], unexpected number of analyzer send calls, got [%d], want [%d]", batchSize, analyzer.numSent, num/batchSize)
 			}
-		} else if analyzer.numSent != 1 {
-			t.Errorf("BatchSize: [%d], expected all observations to be sent at once, got [%d], want [1]", batchSize, analyzer.numSent)
+		} else if testDispatcher.analyzer.numSent != 1 {
+			t.Errorf("BatchSize: [%d], expected all observations to be sent at once, got [%d], want [1]", testDispatcher.batchSize, testDispatcher.analyzer.numSent)
 		}
 		// make sure that all sent msgs are deleted from the Shuffler datastore
-		if obInfosLen, err := store.GetNumObservations(key); err == nil || obInfosLen > 0 {
-			t.Errorf("BatchSize: [%d], got error [%v] and bucketSize [%d], expected empty observations in the store", batchSize, err, obInfosLen)
+		if obValsLen, err := store.GetNumObservations(key); err == nil || obValsLen > 0 {
+			t.Errorf("BatchSize: [%d], got error [%v] and bucketSize [%d], expected empty observations in the store", testDispatcher.batchSize, err, obValsLen)
 		}
+
+		// reset analyzer
 		analyzer.numSent = 0
 		analyzer.obBatch = nil
+
+		// reset store
+		storage.ResetStoreForTesting(store, true)
+	}
+}
+
+func TestThresholdBasedDispatch(t *testing.T) {
+	t.Log("Testing threshold based dispatch using memstore...")
+	doTestDispatchBasedOnThresholds(t, true) // use in memory store
+	t.Log("Done.")
+	t.Log("Testing threshold based dispatch using persistent store...")
+	doTestDispatchBasedOnThresholds(t, false) // use leveldb store
+	t.Log("Done.")
+}
+
+func doTestDispatchBasedOnThresholds(t *testing.T, useMemStore bool) {
+	// testconfig for immediate dispatch for smaller batches
+	testConfig := &shufflerpb.ShufflerConfig{}
+	testConfig.GlobalConfig = &shufflerpb.Policy{
+		FrequencyInHours: 0,
+		PObservationDrop: 0.0,
+		Threshold:        0,
+		AnalyzerUrl:      "localhost",
+		DisposalAgeDays:  100,
 	}
 
+	const num = 40
+	analyzer := MockAnalyzerClient{numSent: 0}
+
 	// Test dispatch for different thresholds
-	batchSize := 30
-	for _, threshold := range []int{1, 10, 30, 100} {
-		testConfig.GlobalConfig.Threshold = uint32(threshold)
-		// Generate test store with |num| entries
-		store, key, obInfos := createTestStore(num)
-		if len(obInfos) != num {
-			t.Errorf("Threshold: [%d], got observations [%v], expected [%v]", threshold, len(obInfos), num)
+	for _, threshold := range []int{1, 10, 20, 40, 80, 100} {
+		// Recreate the test store with |num| entries for every run as they get
+		// deleted after every successful dispatch attempt.
+		store, key, obVals, err := createTestStore(num, useMemStore)
+		if err != nil {
+			t.Fatalf("got error [%v] in test store setup", err)
 		}
 
-		dispatchInternal(testConfig, store, batchSize, &analyzer)
+		testConfig.GlobalConfig.Threshold = uint32(threshold)
+
+		if len(obVals) != num {
+			t.Errorf("Threshold: [%d], got observations [%v], expected [%v]", threshold, len(obVals), num)
+		}
+
+		testDispatcher := &Dispatcher{
+			store:            store,
+			config:           testConfig,
+			batchSize:        num,
+			analyzer:         MockAnalyzerClient{numSent: 0},
+			lastDispatchTime: time.Now(),
+		}
+		testDispatcher.Run()
 
 		if num < threshold {
 			if analyzer.numSent != 0 {
@@ -250,11 +331,16 @@ func TestDispatch(t *testing.T) {
 			}
 
 			// make sure that all sent msgs are deleted from the Shuffler datastore
-			if obInfosLen, err := store.GetNumObservations(key); err == nil || obInfosLen > 0 {
-				t.Errorf("Threshold: [%d], got error [%v] and bucketSize [%d], expected empty observations in the store", threshold, err, obInfosLen)
+			if obValsLen, err := store.GetNumObservations(key); err == nil || obValsLen > 0 {
+				t.Errorf("Threshold: [%d], got error [%v] and bucketSize [%d], expected empty observations in the store", threshold, err, obValsLen)
 			}
 		}
+
+		// reset analyzer
 		analyzer.numSent = 0
 		analyzer.obBatch = nil
+
+		// reset store
+		storage.ResetStoreForTesting(store, true)
 	}
 }

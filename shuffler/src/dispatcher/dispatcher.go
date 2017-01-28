@@ -21,13 +21,13 @@
 package dispatcher
 
 import (
-	"errors"
 	"fmt"
 	"time"
 
 	"github.com/golang/glog"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
 
 	shufflerpb "cobalt"
 	"storage"
@@ -38,26 +38,69 @@ type Analyzer interface {
 	send(obBatch *shufflerpb.ObservationBatch) error
 }
 
-// GrpcAnalyzer sends data to Analyzer specified by |URL| using Grpc transport.
-type GrpcAnalyzer struct {
+// AnalyzerClient sends data to Analyzer specified by |URL| using Grpc
+// transport.
+type AnalyzerClient struct {
 	URL string
 }
 
-var lastTime time.Time
+// send sends Observations for a given ObservationMetadata key to
+// Analyzer using the AddObservations grpc call.
+func (a *AnalyzerClient) send(obBatch *shufflerpb.ObservationBatch) error {
+	if a.URL == "" {
+		return grpc.Errorf(codes.InvalidArgument, "Analyzer URL is not set.")
+	}
 
-// Dispatch function either routes the incoming request from Encoder to next
+	if obBatch == nil {
+		return grpc.Errorf(codes.InvalidArgument, "ObservationBatch is not set.")
+	}
+
+	glog.V(3).Infoln("Connecting to recipient: %s", a.URL)
+	conn, err := grpc.Dial(a.URL, grpc.WithInsecure(), grpc.WithTimeout(time.Second*30))
+
+	if err != nil {
+		return grpc.Errorf(codes.Internal, "Connection failed for: %v with error: %v", a.URL, err)
+	}
+
+	defer conn.Close()
+	c := shufflerpb.NewAnalyzerClient(conn)
+
+	// Analyzer forwards a new context, so as to break the context correlation
+	// between originating request and the shuffled request that is being
+	// forwarded.
+	_, err = c.AddObservations(context.Background(), obBatch)
+
+	if err != nil {
+		return grpc.Errorf(codes.Internal, "AddObservations call failed with error: %v", err)
+	}
+
+	glog.V(3).Infoln("Shuffler to Analyzer grpc call executed successfully")
+	return nil
+}
+
+// Dispatcher stores and forwards encoder requests to |analyzer|s based on the
+// type of |store|, |config|, |batchSize| and the |lastDispatchTime|.
+type Dispatcher struct {
+	store            storage.Store
+	config           *shufflerpb.ShufflerConfig
+	batchSize        int
+	analyzer         Analyzer
+	lastDispatchTime time.Time
+}
+
+var dispatcherSingleton *Dispatcher
+
+// Run function either routes the incoming request from Encoder to next
 // Shuffler or to the Analyzer, if the dispatch criteria is met. If the
 // dispatch criteria is not met, the incoming Observation is buffered locally
 // for the next dispatch attempt.
-func Dispatch(config *shufflerpb.ShufflerConfig, store storage.Store, batchSize int, analyzer Analyzer) {
-	lastTime = time.Now()
-
-	if config == nil {
-		glog.Fatal("Invalid config handle")
+func Run(config *shufflerpb.ShufflerConfig, store storage.Store, batchSize int, analyzer Analyzer) {
+	if store == nil {
+		glog.Fatal("Invalid data store handle, exiting.")
 	}
 
-	if store == nil {
-		glog.Fatal("Invalid datastore handle")
+	if config == nil {
+		glog.Fatal("Invalid server config, exiting.")
 	}
 
 	if analyzer == nil {
@@ -68,13 +111,24 @@ func Dispatch(config *shufflerpb.ShufflerConfig, store storage.Store, batchSize 
 		glog.Fatal("Invalid batch size")
 	}
 
+	if dispatcherSingleton != nil {
+		glog.Fatal("Run() must not be invoked twice, exiting.")
+	}
+
+	// invoke dispatcher
+	dispatcherSingleton := &Dispatcher{
+		store:            store,
+		config:           config,
+		batchSize:        batchSize,
+		analyzer:         analyzer,
+		lastDispatchTime: time.Now(),
+	}
 	for {
-		dispatchInternal(config, store, batchSize, analyzer)
+		dispatcherSingleton.Run()
 	}
 }
 
-// Shuffler dispatches data to the Analyzer based on time and volume as
-// follows:
+// Run dispatches data to the Analyzer based on time and volume as follows:
 // 1. The dispatch interval between attempts should be atleast
 //    |frequency_in_hours| as specified in the Shuffler configuration.
 // 2. If eligible, Shuffler sends |ObservationBatch| to the Analyzer for
@@ -86,77 +140,102 @@ func Dispatch(config *shufflerpb.ShufflerConfig, store storage.Store, batchSize 
 //      because the batch size is too small, the Shuffler will delete those
 //      Observations from the batch whose age is at least
 //      |disposal_age_days| specified in the configuration.
-func dispatchInternal(config *shufflerpb.ShufflerConfig, store storage.Store, batchSize int, analyzer Analyzer) {
-	dispatchIntervalInHours := config.GetGlobalConfig().FrequencyInHours
-	glog.V(2).Infoln("Dispatch interval from config: [%d]", dispatchIntervalInHours)
-	if !readyToDispatch(dispatchIntervalInHours, &lastTime) {
+func (d *Dispatcher) Run() {
+	if d.store == nil {
+		panic("Store handle is nil.")
+	}
+
+	if d.config == nil {
+		panic("Shuffler config is nil.")
+	}
+
+	dispatchIntervalInHours := d.config.GetGlobalConfig().FrequencyInHours
+	glog.V(3).Infoln("Dispatch interval from config: [%d]", dispatchIntervalInHours)
+	if !readyToDispatch(dispatchIntervalInHours, &d.lastDispatchTime) {
 		time.Sleep(time.Duration(dispatchIntervalInHours*3600) * time.Second)
 	}
 
 	// Send ObservationBatch per key separately to Analyzer
-	glog.V(2).Infoln("Start dispatching...")
-	for _, key := range store.GetKeys() {
+	glog.V(3).Infoln("Start dispatching...")
+	keys, err := d.store.GetKeys()
+	if err != nil {
+		glog.Errorf("GetKeys failed with error: %v", err)
+		return
+	}
+	for _, key := range keys {
 		// Get list of Observations for each key.
-		bucketSize, err := store.GetNumObservations(key)
-		glog.V(2).Infoln("Bucket size from store: [%d]", bucketSize)
+		bucketSize, err := d.store.GetNumObservations(key)
+		glog.V(3).Infoln("Bucket size from store: [%d]", bucketSize)
 		if err != nil {
-			glog.V(2).Infoln(fmt.Sprintf("GetNumObservations call failed for key: %v with error: %v", key, err))
+			glog.Errorln("GetNumObservations failed for key: %v with error: %v", key, err)
 			return
 		}
 
 		// Compare bucket size to the configured limit.
-		if uint32(bucketSize) >= config.GetGlobalConfig().Threshold {
+		if uint32(bucketSize) >= d.config.GetGlobalConfig().Threshold {
 			// Send the shuffled bucket to Analyzer in chunks. If the bucket is too
 			// big, send it in multiple chunks of size |batchSize|.
-			obInfos, err := store.GetObservations(key)
-			glog.V(2).Infoln("Threshold met, processing further...")
+			obVals, err := d.store.GetObservations(key)
+			glog.V(3).Infoln("Threshold met, processing further...")
 			if err != nil {
-				glog.V(2).Infoln(fmt.Sprintf("GetObservation call failed for key: %v with error: %v", key, err))
+				glog.Errorln("GetObservations failed for key: %v with error: %v", key, err)
 				return
 			}
 
-			var batchID int
-			for i := 0; i < bucketSize; i += batchSize {
+			batchID := 0
+			for i := 0; i < bucketSize; i += d.batchSize {
 				batchID++
-				var end int
-				if (i + batchSize) <= bucketSize {
-					end = i + batchSize
-				} else {
-					end = bucketSize
-				}
-				glog.V(2).Infoln("Sending observations to Analyzer in chunks, batch [%d] in progress...", batchID)
-				err = analyzer.send(getObservationBatchChunk(key, obInfos, i, end))
+				glog.V(3).Infoln("Sending observations to Analyzer in chunks, batch [%d] in progress...", batchID)
+				batchToSend := getObservationBatchChunk(key, obVals, i, i+d.batchSize)
+				err = d.analyzer.send(batchToSend)
 				if err != nil {
 					// TODO(ukode): Add retry behaviour for 3 or more attempts or use
 					// exponential backoff for errors relating to network issues.
-					glog.V(2).Infoln(fmt.Sprintf("Error in transmitting data to Analyzer for key [%v]: %v", key, err))
+					glog.Errorf("Error in transmitting data to Analyzer for key [%v]: %v", key, err)
 					return
 				}
+			}
 
-				// After successful send, remove the Observations from the local
-				// datastore.
-				if err := store.EraseAll(key); err != nil {
-					glog.Fatal(fmt.Sprintf("Error in deleting dispatched observations from the store for key: %v", key))
-				}
+			// After successful send, remove the Observations from the local
+			// datastore.
+			if err := d.store.DeleteValues(key, obVals); err != nil {
+				glog.Fatalf("Error in deleting dispatched observations from the store for key: %v", key)
 			}
 		} else {
 			// If threshold policy is not met, loop through the messages and check
 			// if any messages are in the queue for more than the allowed duration
 			// |disposal_age_days|. If found, discard them, otherwise queue it back
 			// in the store for the next dispatch event.
-			obInfos, err := store.GetObservations(key)
+			obVals, err := d.store.GetObservations(key)
 			if err != nil {
-				glog.V(2).Infoln(fmt.Sprintf("GetObservation call failed for key: %v with error: %v", key, err))
+				glog.Errorf("GetObservation call failed for key: %v with error: %v", key, err)
 				return
 			}
 
-			err = updateObservations(store, key, obInfos, config.GetGlobalConfig().DisposalAgeDays)
+			err = d.updateObservations(key, obVals, d.config.GetGlobalConfig().DisposalAgeDays)
 			if err != nil {
-				glog.V(2).Infoln(fmt.Sprintf("Error in filtering Observations for key [%v]: %v", key, err))
+				glog.Errorf("Error in filtering Observations for key [%v]: %v", key, err)
 				return
 			}
 		}
 	}
+}
+
+// updateObservations resets the Observations list based on the age of the
+// Observation, and persists the valid ones back to the dispatch queue.
+func (d *Dispatcher) updateObservations(key *shufflerpb.ObservationMetadata, obVals []*shufflerpb.ObservationVal, disposalAgeInDays uint32) error {
+	currentDayIndex := storage.GetDayIndexUtc(time.Now())
+	var staleObVals []*shufflerpb.ObservationVal
+	for _, obVal := range obVals {
+		if currentDayIndex-obVal.ArrivalDayIndex > disposalAgeInDays {
+			staleObVals = append(staleObVals, obVal)
+		}
+	}
+
+	if err := d.store.DeleteValues(key, staleObVals); err != nil {
+		return fmt.Errorf("Error in deleting old observations for metadata: %v", key)
+	}
+	return nil
 }
 
 // readyToDispatch determines if the Shuffler is eligible for sending
@@ -169,7 +248,7 @@ func readyToDispatch(frequencyInHours uint32, lastTime *time.Time) bool {
 
 	now := time.Now()
 	elapsedHours := uint32(now.Sub(*lastTime).Hours())
-	glog.V(2).Infoln(fmt.Sprintf("Dispatch time interval: %v", elapsedHours))
+	glog.V(3).Infoln("Dispatch time interval: %v", elapsedHours)
 	if elapsedHours < frequencyInHours {
 		return false
 	}
@@ -181,70 +260,14 @@ func readyToDispatch(frequencyInHours uint32, lastTime *time.Time) bool {
 
 // getObservationBatchChunk returns the chunk of Observations starting from
 // index |start| to index |end| from the given list.
-func getObservationBatchChunk(key *shufflerpb.ObservationMetadata, obInfos []*storage.ObservationInfo, start int, end int) *shufflerpb.ObservationBatch {
+func getObservationBatchChunk(key *shufflerpb.ObservationMetadata, obVals []*shufflerpb.ObservationVal, start int, end int) *shufflerpb.ObservationBatch {
 	var encryptedMessages []*shufflerpb.EncryptedMessage
-	for i := start; i < end; i++ {
-		encryptedMessages = append(encryptedMessages, obInfos[i].EncryptedMessage)
+	for i := start; i < end && i < len(obVals); i++ {
+		encryptedMessages = append(encryptedMessages, obVals[i].EncryptedObservation)
 	}
 
 	return &shufflerpb.ObservationBatch{
 		MetaData:             key,
 		EncryptedObservation: encryptedMessages,
 	}
-}
-
-// updateObservations resets the Observations list based on the age of the
-// Observation, and persists the valid ones back to the dispatch queue.
-func updateObservations(store storage.Store, key *shufflerpb.ObservationMetadata, obInfos []*storage.ObservationInfo, disposalAgeInDays uint32) error {
-	now := time.Now()
-	var filteredObInfos []*storage.ObservationInfo
-	for _, obInfo := range obInfos {
-		if uint32(now.Sub(obInfo.CreationTimestamp).Hours()) < disposalAgeInDays*24 {
-			filteredObInfos = append(filteredObInfos, obInfo)
-		}
-	}
-	// TODO(ukode): Add an optimized version for filtering Observations.
-	if err := store.EraseAll(key); err != nil {
-		return fmt.Errorf("Error in removing unfiltered observations: %v", key)
-	}
-	for _, filteredObInfo := range filteredObInfos {
-		if err := store.AddObservation(key, filteredObInfo); err != nil {
-			return fmt.Errorf("Error in saving filtered observations: %v", key)
-		}
-	}
-	return nil
-}
-
-// forwardToAnalyzer sends Observations for a given ObservationMetadata key to
-// Analyzer using the AddObservations grpc call.
-func (a *GrpcAnalyzer) send(obBatch *shufflerpb.ObservationBatch) error {
-	if a.URL == "" {
-		return errors.New("Invalid analyzer")
-	}
-
-	if obBatch == nil {
-		return errors.New("Empty ObservationBatch")
-	}
-
-	glog.V(2).Infoln("Connecting to recipient: %s", a.URL)
-	conn, err := grpc.Dial(a.URL, grpc.WithInsecure(), grpc.WithTimeout(time.Second*30))
-
-	if err != nil {
-		return fmt.Errorf("Connection failed for: %v with error: %v", a.URL, err)
-	}
-
-	defer conn.Close()
-	c := shufflerpb.NewAnalyzerClient(conn)
-
-	// Analyzer forwards a new context, so as to break the context correlation
-	// between originating request and the shuffled request that is being
-	// forwarded.
-	_, err = c.AddObservations(context.Background(), obBatch)
-
-	if err != nil {
-		return fmt.Errorf("AddObservations call failed with error: %v", err)
-	}
-
-	glog.V(2).Infoln("Shuffler to Analyzer grpc call executed successfully")
-	return nil
 }
