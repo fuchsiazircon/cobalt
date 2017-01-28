@@ -38,18 +38,19 @@ type Analyzer interface {
 	send(obBatch *shufflerpb.ObservationBatch) error
 }
 
-// GrpcAnalyzer sends data to Analyzer specified by |URL| using Grpc transport.
-type GrpcAnalyzer struct {
+// AnalyzerClient sends data to Analyzer specified by |URL| using Grpc
+// transport.
+type AnalyzerClient struct {
 	URL string
 }
 
 var lastTime time.Time
 
-// Dispatch function either routes the incoming request from Encoder to next
+// Run function either routes the incoming request from Encoder to next
 // Shuffler or to the Analyzer, if the dispatch criteria is met. If the
 // dispatch criteria is not met, the incoming Observation is buffered locally
 // for the next dispatch attempt.
-func Dispatch(config *shufflerpb.ShufflerConfig, store storage.Store, batchSize int, analyzer Analyzer) {
+func Run(config *shufflerpb.ShufflerConfig, store storage.Store, batchSize int, analyzer Analyzer) {
 	lastTime = time.Now()
 
 	if config == nil {
@@ -87,6 +88,14 @@ func Dispatch(config *shufflerpb.ShufflerConfig, store storage.Store, batchSize 
 //      Observations from the batch whose age is at least
 //      |disposal_age_days| specified in the configuration.
 func dispatchInternal(config *shufflerpb.ShufflerConfig, store storage.Store, batchSize int, analyzer Analyzer) {
+	if store == nil {
+		panic("tore handle is nil.")
+	}
+
+	if config == nil {
+		panic("Shuffler config is nil.")
+	}
+
 	dispatchIntervalInHours := config.GetGlobalConfig().FrequencyInHours
 	glog.V(2).Infoln("Dispatch interval from config: [%d]", dispatchIntervalInHours)
 	if !readyToDispatch(dispatchIntervalInHours, &lastTime) {
@@ -95,12 +104,17 @@ func dispatchInternal(config *shufflerpb.ShufflerConfig, store storage.Store, ba
 
 	// Send ObservationBatch per key separately to Analyzer
 	glog.V(2).Infoln("Start dispatching...")
-	for _, key := range store.GetKeys() {
+	keys, err := store.GetKeys()
+	if err != nil {
+		glog.Errorf(fmt.Sprintf("GetKeys failed with error: %v", err))
+		return
+	}
+	for _, key := range keys {
 		// Get list of Observations for each key.
 		bucketSize, err := store.GetNumObservations(key)
 		glog.V(2).Infoln("Bucket size from store: [%d]", bucketSize)
 		if err != nil {
-			glog.V(2).Infoln(fmt.Sprintf("GetNumObservations call failed for key: %v with error: %v", key, err))
+			glog.Errorf(fmt.Sprintf("GetNumObservations failed for key: %v with error: %v", key, err))
 			return
 		}
 
@@ -108,49 +122,44 @@ func dispatchInternal(config *shufflerpb.ShufflerConfig, store storage.Store, ba
 		if uint32(bucketSize) >= config.GetGlobalConfig().Threshold {
 			// Send the shuffled bucket to Analyzer in chunks. If the bucket is too
 			// big, send it in multiple chunks of size |batchSize|.
-			obInfos, err := store.GetObservations(key)
+			obVals, err := store.GetObservations(key)
 			glog.V(2).Infoln("Threshold met, processing further...")
 			if err != nil {
-				glog.V(2).Infoln(fmt.Sprintf("GetObservation call failed for key: %v with error: %v", key, err))
+				glog.V(2).Infoln(fmt.Sprintf("GetObservations failed for key: %v with error: %v", key, err))
 				return
 			}
 
-			var batchID int
+			batchID := 0
 			for i := 0; i < bucketSize; i += batchSize {
 				batchID++
-				var end int
-				if (i + batchSize) <= bucketSize {
-					end = i + batchSize
-				} else {
-					end = bucketSize
-				}
 				glog.V(2).Infoln("Sending observations to Analyzer in chunks, batch [%d] in progress...", batchID)
-				err = analyzer.send(getObservationBatchChunk(key, obInfos, i, end))
+				batchToSend := getObservationBatchChunk(key, obVals, i, i+batchSize)
+				err = analyzer.send(batchToSend)
 				if err != nil {
 					// TODO(ukode): Add retry behaviour for 3 or more attempts or use
 					// exponential backoff for errors relating to network issues.
 					glog.V(2).Infoln(fmt.Sprintf("Error in transmitting data to Analyzer for key [%v]: %v", key, err))
 					return
 				}
+			}
 
-				// After successful send, remove the Observations from the local
-				// datastore.
-				if err := store.EraseAll(key); err != nil {
-					glog.Fatal(fmt.Sprintf("Error in deleting dispatched observations from the store for key: %v", key))
-				}
+			// After successful send, remove the Observations from the local
+			// datastore.
+			if err := store.DeleteAll(key); err != nil {
+				glog.Fatal(fmt.Sprintf("Error in deleting dispatched observations from the store for key: %v", key))
 			}
 		} else {
 			// If threshold policy is not met, loop through the messages and check
 			// if any messages are in the queue for more than the allowed duration
 			// |disposal_age_days|. If found, discard them, otherwise queue it back
 			// in the store for the next dispatch event.
-			obInfos, err := store.GetObservations(key)
+			obVals, err := store.GetObservations(key)
 			if err != nil {
 				glog.V(2).Infoln(fmt.Sprintf("GetObservation call failed for key: %v with error: %v", key, err))
 				return
 			}
 
-			err = updateObservations(store, key, obInfos, config.GetGlobalConfig().DisposalAgeDays)
+			err = updateObservations(store, key, obVals, config.GetGlobalConfig().DisposalAgeDays)
 			if err != nil {
 				glog.V(2).Infoln(fmt.Sprintf("Error in filtering Observations for key [%v]: %v", key, err))
 				return
@@ -181,10 +190,10 @@ func readyToDispatch(frequencyInHours uint32, lastTime *time.Time) bool {
 
 // getObservationBatchChunk returns the chunk of Observations starting from
 // index |start| to index |end| from the given list.
-func getObservationBatchChunk(key *shufflerpb.ObservationMetadata, obInfos []*storage.ObservationInfo, start int, end int) *shufflerpb.ObservationBatch {
+func getObservationBatchChunk(key *shufflerpb.ObservationMetadata, obVals []*shufflerpb.ObservationVal, start int, end int) *shufflerpb.ObservationBatch {
 	var encryptedMessages []*shufflerpb.EncryptedMessage
-	for i := start; i < end; i++ {
-		encryptedMessages = append(encryptedMessages, obInfos[i].EncryptedMessage)
+	for i := start; i < end && i < len(obVals); i++ {
+		encryptedMessages = append(encryptedMessages, obVals[i].EncryptedObservation)
 	}
 
 	return &shufflerpb.ObservationBatch{
@@ -195,29 +204,24 @@ func getObservationBatchChunk(key *shufflerpb.ObservationMetadata, obInfos []*st
 
 // updateObservations resets the Observations list based on the age of the
 // Observation, and persists the valid ones back to the dispatch queue.
-func updateObservations(store storage.Store, key *shufflerpb.ObservationMetadata, obInfos []*storage.ObservationInfo, disposalAgeInDays uint32) error {
-	now := time.Now()
-	var filteredObInfos []*storage.ObservationInfo
-	for _, obInfo := range obInfos {
-		if uint32(now.Sub(obInfo.CreationTimestamp).Hours()) < disposalAgeInDays*24 {
-			filteredObInfos = append(filteredObInfos, obInfo)
+func updateObservations(store storage.Store, key *shufflerpb.ObservationMetadata, obVals []*shufflerpb.ObservationVal, disposalAgeInDays uint32) error {
+	currentDayIndex := storage.GetDayIndexUtc(time.Now())
+	var staleObVals []*shufflerpb.ObservationVal
+	for _, obVal := range obVals {
+		if currentDayIndex-obVal.ArrivalDayIndex > disposalAgeInDays {
+			staleObVals = append(staleObVals, obVal)
 		}
 	}
-	// TODO(ukode): Add an optimized version for filtering Observations.
-	if err := store.EraseAll(key); err != nil {
-		return fmt.Errorf("Error in removing unfiltered observations: %v", key)
-	}
-	for _, filteredObInfo := range filteredObInfos {
-		if err := store.AddObservation(key, filteredObInfo); err != nil {
-			return fmt.Errorf("Error in saving filtered observations: %v", key)
-		}
+
+	if err := store.DeleteValues(key, staleObVals); err != nil {
+		return fmt.Errorf("Error in deleting old observations for metadata: %v", key)
 	}
 	return nil
 }
 
-// forwardToAnalyzer sends Observations for a given ObservationMetadata key to
+// send sends Observations for a given ObservationMetadata key to
 // Analyzer using the AddObservations grpc call.
-func (a *GrpcAnalyzer) send(obBatch *shufflerpb.ObservationBatch) error {
+func (a *AnalyzerClient) send(obBatch *shufflerpb.ObservationBatch) error {
 	if a.URL == "" {
 		return errors.New("Invalid analyzer")
 	}
