@@ -116,18 +116,18 @@ func TestProcess(t *testing.T) {
 		for _, batch := range envelope.GetBatch() {
 			om = batch.GetMetaData()
 			numObservations := len(batch.GetEncryptedObservation())
-			if obInfoSize, sErr := store.GetNumObservations(om); sErr != nil {
+			if obValSize, sErr := store.GetNumObservations(om); sErr != nil {
 				if numObservations != 0 {
 					t.Errorf("got error %v, expected some saved observations", sErr)
 				}
 			} else {
-				if obInfoSize != numObservations {
-					t.Errorf("got observation count [%d], expected only one observation", obInfoSize)
+				if obValSize != numObservations {
+					t.Errorf("got observation count [%d], expected only one observation", obValSize)
 				}
 			}
 
-			var gotObInfos []*storage.ObservationInfo
-			if gotObInfos, err = store.GetObservations(om); err != nil {
+			var gotObVals []*shufflerpb.ObservationVal
+			if gotObVals, err = store.GetObservations(om); err != nil {
 				if numObservations != 0 {
 					t.Errorf("got error %v, expected atleast one observation", err)
 				}
@@ -138,7 +138,7 @@ func TestProcess(t *testing.T) {
 				var found bool
 				found = false
 				for i := 0; i < numObservations; i++ {
-					if reflect.DeepEqual(gotObInfos[i].EncryptedMessage, encryptedObservation) {
+					if reflect.DeepEqual(gotObVals[i].EncryptedObservation, encryptedObservation) {
 						found = true
 						break
 					}
