@@ -70,6 +70,7 @@ set(UTIL_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/util/crypto_util.go")
 set(CONFIG_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/config/config_util.go")
 set(STORE_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/storage/store.go")
 set(MEM_STORE_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/storage/mem_store.go")
+set(LEVELDB_STORE_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/storage/leveldb_store.go")
 add_custom_command(OUTPUT ${SHUFFLER_BIN}
     # Compiles shuffler_main and all its dependencies
     COMMAND ${GO_BIN} build -o ${SHUFFLER_BIN} shuffler_main.go
@@ -147,11 +148,12 @@ add_custom_command(OUTPUT ${CONFIG_TEST_BIN}
 )
 
 # Build storage unit tests
-set(STORAGE_TEST_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/storage/mem_store_test.go")
+set(MEM_STORE_TEST_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/storage/mem_store_test.go")
+set(LEVELDB_STORE_TEST_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/storage/leveldb_store_test.go")
 set(STORAGE_TEST_BIN ${GO_TESTS}/storage_test)
 add_custom_command(OUTPUT ${STORAGE_TEST_BIN}
-    COMMAND ${GO_BIN} test -c -o ${STORAGE_TEST_BIN} ${STORAGE_TEST_SRC} ${STORE_SRC} ${MEM_STORE_SRC}
-    DEPENDS ${STORE_SRC} ${MEM_STORE_SRC} ${STORAGE_TEST_SRC}
+    COMMAND ${GO_BIN} test -c -o ${STORAGE_TEST_BIN} ${MEM_STORE_TEST_SRC} ${LEVELDB_STORE_TEST_SRC} ${STORE_SRC} ${MEM_STORE_SRC} ${LEVELDB_STORE_SRC}
+    DEPENDS ${STORE_SRC} ${MEM_STORE_SRC} ${MEM_STORE_TEST_SRC} ${LEVELDB_STORE_SRC} ${LEVELDB_STORE_TEST_SRC}
     DEPENDS ${SHUFFLER_GEN_PROTO_FILE} ${ANALYZER_GEN_PROTO_FILE}
     DEPENDS ${CONFIG_GEN_PROTO_FILE}
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src
