@@ -17,44 +17,72 @@
 
 #include <map>
 #include <memory>
+#include <string>
+#include <vector>
 
 #include "./encrypted_message.pb.h"
 #include "./observation.pb.h"
 #include "algorithms/forculus/forculus_analyzer.h"
 #include "analyzer/store/observation_store.h"
+#include "analyzer/store/report_store.h"
 #include "config/encoding_config.h"
 #include "config/metric_config.h"
 #include "config/report_config.h"
+#include "grpc++/grpc++.h"
 
 namespace cobalt {
 namespace analyzer {
 
+// In Cobalt V0.1 ReportGenerator is a singleton, single-threaded object
+// owned by the ReportMaster. In later versions of Cobalt, ReportGenerator
+// will be a separate service.
 class ReportGenerator {
  public:
-  explicit ReportGenerator(
-      std::shared_ptr<config::MetricRegistry> metrics,
-      std::shared_ptr<config::ReportRegistry> reports,
-      std::shared_ptr<config::EncodingRegistry> encodings,
-      std::shared_ptr<store::ObservationStore> observation_store);
+  ReportGenerator(std::shared_ptr<config::MetricRegistry> metrics,
+                  std::shared_ptr<config::ReportRegistry> report_configs,
+                  std::shared_ptr<config::EncodingRegistry> encoding_configs,
+                  std::shared_ptr<store::ObservationStore> observation_store,
+                  std::shared_ptr<store::ReportStore> report_store);
 
-  void GenerateReport(const ReportConfig& config);
+  // Requests that the ReportGenerator generate the report with the given
+  // |report_id|. This method should be invoked by the ReportMaster after
+  // the ReportMaster invokes ReportStore::StartNewReport(). The ReportGenerator
+  // will query the ReportMetadata from the ReportStore before generating
+  // the report. The ReportMetadata must indicate that the report is in the
+  // IN_PROGRESS state. The |first_day_index| and |last_day_indexS| from the
+  // ReportMetadata determine the range of day indices over which analysis
+  // will be performed.
+  //
+  // The ReportGenerator will write the output of the analysis into the
+  // ReportStore via the method ReportStore::AddReportRows().
+  //
+  // This method will return when the report generation is complete. It is then
+  // the responsibility of the caller (i.e. the ReportMaster) to finish
+  // the report by invoking ReportStore::EndReport().
+  //
+  // The returned status will be OK if the report was generated successfully
+  // or an error status otherwise.
+  grpc::Status GenerateReport(const ReportId& report_id);
 
  private:
-  void ProcessObservation(const ReportConfig& config,
-                          const ObservationMetadata& metadata,
-                          const Observation& observation);
+  // Generates the single-part report with the given |report_id|, performing the
+  // analysis over the period [first_day_index, last_day_index].
+  // |report_config| must be the associated ReportConfig,
+  // |metric| must be the associated Metric and |single_part|
+  // must be a vector of size 1 containing the name of the metric part being
+  // analyzed.
+  grpc::Status GenerateSinglePartReport(const ReportId& report_id,
+                                   const ReportConfig& report_config,
+                                   const Metric& metric,
+                                   std::vector<std::string> single_part,
+                                   uint32_t start_day_index,
+                                   uint32_t end_day_index);
 
   std::shared_ptr<config::MetricRegistry> metrics_;
-  std::shared_ptr<config::ReportRegistry> reports_;
-  std::shared_ptr<config::EncodingRegistry> encodings_;
+  std::shared_ptr<config::ReportRegistry> report_configs_;
+  std::shared_ptr<config::EncodingRegistry> encoding_configs_;
   std::shared_ptr<store::ObservationStore> observation_store_;
-
-  // Reports are run serially per (customer, project, metric) triple.  Each
-  // observation though can be encoded using different encodings.  We keep track
-  // of all these encodings here.
-  // key: id of encoding ; value: analyzer.
-  // For now, only forculus is supported.
-  std::map<uint32_t, std::unique_ptr<forculus::ForculusAnalyzer>> analyzers_;
+  std::shared_ptr<store::ReportStore> report_store_;
 };
 
 }  // namespace analyzer
