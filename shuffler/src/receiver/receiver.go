@@ -33,6 +33,7 @@ import (
 	"github.com/golang/protobuf/ptypes/empty"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials"
 
 	shufflerpb "cobalt"
@@ -44,16 +45,32 @@ var (
 	store storage.Store
 )
 
-// ShufflerServer is used to implement shuffler.ShufflerServer.
+// ShufflerServer implements the Shufffler service.
 type ShufflerServer struct{}
 
-// Process() function processes the incoming encoder requests and stores them
-// locally in a random order. During dispatch event, the records get sent to
-// Analyzer and deleted from Shuffler.
-func (s *ShufflerServer) Process(ctx context.Context,
-	encryptedMessage *shufflerpb.EncryptedMessage) (*empty.Empty, error) {
+// Collector serves incoming encoder requests.
+type Collector interface {
+	startServer()
+}
+
+// GrpcServer specifies the configuration options for setting up a Grpc server.
+type GrpcServer struct {
+	// Connection uses TLS if true, else plain TCP
+	EnableTLS bool
+	// The TLS cert file
+	CertFile string
+	// The TLS key file
+	KeyFile string
+	// The server port
+	Port int
+	// Starts the server immediately if true
+	Start bool
+}
+
+// decryptEnvelope decrypts the incoming encoder message and returns the sealed
+// envelope or an error.
+func decryptEnvelope(encryptedMessage *shufflerpb.EncryptedMessage) (*shufflerpb.Envelope, error) {
 	// TODO(ukode): Add impl for decrypting the sealed envelope.
-	glog.V(2).Infoln("Function Process() is invoked.")
 	pubKey := encryptedMessage.PubKey
 	ciphertext := encryptedMessage.Ciphertext
 
@@ -61,8 +78,19 @@ func (s *ShufflerServer) Process(ctx context.Context,
 
 	envelope := &shufflerpb.Envelope{}
 	err := proto.Unmarshal(c.Decrypt(ciphertext, pubKey), envelope)
+	return envelope, err
+}
+
+// Process processes the incoming encoder requests and persists them locally in
+// a random order. During dispatching, the records get sent to Analyzer and
+// deleted from Shuffler.
+func (s *ShufflerServer) Process(ctx context.Context,
+	encryptedMessage *shufflerpb.EncryptedMessage) (*empty.Empty, error) {
+	glog.V(2).Infoln("Process() is invoked.")
+	envelope, err := decryptEnvelope(encryptedMessage)
+
 	if err != nil {
-		return nil, fmt.Errorf("Error in unmarshalling ciphertext: %v", err)
+		return nil, grpc.Errorf(codes.InvalidArgument, "Failed to decrypt encrypted message: %v", err)
 	}
 
 	// TODO(ukode): Some notes here for future development:
@@ -73,61 +101,64 @@ func (s *ShufflerServer) Process(ctx context.Context,
 	// a channel that the forwarder can consume and dispatch to the next
 	// Shuffler |envelope.RecipientUrl|.
 
-	for _, batch := range envelope.GetBatch() {
-		for _, encryptedObservation := range batch.GetEncryptedObservation() {
-			if encryptedObservation == nil {
-				return nil, fmt.Errorf("Received empty encrypted message for key [%v]", batch.GetMetaData())
-			}
-
-			// Extract the Observation from the sealed envelope, save it in Shuffler data
-			// store for dispatcher to consume and forward to Analyzer based on some
-			// dispatch criteria. The data store shuffles the order of the Observation
-			// before persisting.
-			if err := store.AddObservation(batch.GetMetaData(), storage.MakeObservationInfo(encryptedObservation)); err != nil {
-				return nil, fmt.Errorf("Error in saving observation: %v", batch.GetMetaData())
-			}
-		}
+	// Extract the Observation from the sealed envelope, save it in Shuffler
+	// data store for dispatcher to consume and forward to Analyzer based on
+	// some dispatch criteria. The data store shuffles the order of the
+	// Observation before persisting.
+	if envelope == nil {
+		return nil, grpc.Errorf(codes.InvalidArgument, "Envelope is not set.")
+	}
+	if err := store.AddAllObservations(envelope.GetBatch()); err != nil {
+		return nil, err
 	}
 
 	glog.V(2).Infoln("Process() done, returning OK.")
 	return &empty.Empty{}, nil
 }
 
-func newServer() *ShufflerServer {
-	server := new(ShufflerServer)
-	return server
-}
-
-func initializeDataStore(dataStore storage.Store) {
+// Run serves incoming encoder requests and blocks forever unless a fatal error
+// occurs in the network layer. Run is invoked by the receiver goroutine in
+// shuffler_main and can result in a fatal error if invoked twice within the
+// same process.
+func Run(dataStore storage.Store, collector Collector) {
 	if dataStore == nil {
 		glog.Fatal("Invalid data store handle, exiting.")
 	}
 
-	// Initialize data store handle
+	if store != nil {
+		glog.Fatal("Run() cannot be invoked twice, exiting.")
+	}
+
+	// Initialize global store handle
 	store = dataStore
+
+	collector.startServer()
 }
 
-// ReceiveAndStore serves incoming requests from encoders.
-func ReceiveAndStore(tls bool, certFile string, keyFile string, port int, dataStore storage.Store) {
-	initializeDataStore(dataStore)
-
-	// Start the grpc receiver and start listening for requests from Encoders
-	lis, err := net.Listen("tcp", fmt.Sprintf(":%d", port))
+// startServer sets up and starts the grpc server using configuration from
+// |GrpcServer|.
+func (s *GrpcServer) startServer() {
+	if !s.Start {
+		glog.Info("Grpc: Shuffler service not started as |start| option is disabled.")
+		return
+	}
+	lis, err := net.Listen("tcp", fmt.Sprintf(":%d", s.Port))
 	if err != nil {
-		glog.V(2).Info("Grpc: Failed to accept connections:", err)
+		glog.V(2).Info("Grpc: Error in accepting connections on port [", s.Port, "]:", err)
 		return
 	}
 	var opts []grpc.ServerOption
-	if tls {
-		creds, err := credentials.NewServerTLSFromFile(certFile, keyFile)
+	if s.EnableTLS {
+		creds, err := credentials.NewServerTLSFromFile(s.CertFile, s.KeyFile)
 		if err != nil {
 			glog.V(2).Info("Grpc: Failed to generate credentials:", err)
 			return
 		}
 		opts = []grpc.ServerOption{grpc.Creds(creds)}
 	}
-	glog.V(2).Info("Starting Shuffler:", err)
+
+	glog.V(2).Info("Starting Shuffler on port [", s.Port, "]...")
 	grpcServer := grpc.NewServer(opts...)
-	shufflerpb.RegisterShufflerServer(grpcServer, newServer())
+	shufflerpb.RegisterShufflerServer(grpcServer, new(ShufflerServer))
 	grpcServer.Serve(lis)
 }
