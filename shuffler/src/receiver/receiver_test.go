@@ -71,10 +71,10 @@ func generateEnvelopeForHybridObservations(pubKey string) *shufflerpb.Envelope {
 
 		batch = append(batch, &shufflerpb.ObservationBatch{
 			MetaData: &shufflerpb.ObservationMetadata{
-				CustomerId: uint32(i + 10),
-				ProjectId:  uint32(i + 100),
-				MetricId:   uint32(i + 1000),
-				DayIndex:   uint32(i % 7),
+				CustomerId: uint32(i),
+				ProjectId:  uint32(i),
+				MetricId:   uint32(i),
+				DayIndex:   uint32(i),
 			},
 			EncryptedObservation: eMsgList,
 		})
@@ -86,7 +86,16 @@ func generateEnvelopeForHybridObservations(pubKey string) *shufflerpb.Envelope {
 func TestProcess(t *testing.T) {
 	testShuffler := ShufflerServer{}
 	store := storage.NewMemStore()
-	initializeDataStore(store)
+
+	// Run the mock collector service to initialize the store handle.
+	mockCollector := &GrpcServer{
+		EnableTLS: false,
+		CertFile:  "",
+		KeyFile:   "",
+		Port:      0,
+		Start:     false,
+	}
+	Run(store, mockCollector)
 
 	pubKey := "test_pub_key_1"
 	emptyEnvelope := &shufflerpb.Envelope{}
@@ -116,18 +125,18 @@ func TestProcess(t *testing.T) {
 		for _, batch := range envelope.GetBatch() {
 			om = batch.GetMetaData()
 			numObservations := len(batch.GetEncryptedObservation())
-			if obInfoSize, sErr := store.GetNumObservations(om); sErr != nil {
+			if obValSize, sErr := store.GetNumObservations(om); sErr != nil {
 				if numObservations != 0 {
 					t.Errorf("got error %v, expected some saved observations", sErr)
 				}
 			} else {
-				if obInfoSize != numObservations {
-					t.Errorf("got observation count [%d], expected only one observation", obInfoSize)
+				if obValSize != numObservations {
+					t.Errorf("got observation count [%d], expected only one observation", obValSize)
 				}
 			}
 
-			var gotObInfos []*storage.ObservationInfo
-			if gotObInfos, err = store.GetObservations(om); err != nil {
+			var gotObVals []*shufflerpb.ObservationVal
+			if gotObVals, err = store.GetObservations(om); err != nil {
 				if numObservations != 0 {
 					t.Errorf("got error %v, expected atleast one observation", err)
 				}
@@ -138,7 +147,7 @@ func TestProcess(t *testing.T) {
 				var found bool
 				found = false
 				for i := 0; i < numObservations; i++ {
-					if reflect.DeepEqual(gotObInfos[i].EncryptedMessage, encryptedObservation) {
+					if reflect.DeepEqual(gotObVals[i].EncryptedObservation, encryptedObservation) {
 						found = true
 						break
 					}
