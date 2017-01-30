@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aaace07b_8ae1583b",
+        "filename": "analyzer/store/observation_store_emulator_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-30T18:58:50Z",
+      "side": 1,
+      "message": "Isn\u0027t EmulatorTest different from actually connecting to cloudBigTable?",
+      "range": {
+        "startLine": 28,
+        "startChar": 30,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36c3c695_4776f055",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-30T18:58:50Z",
+      "side": 1,
+      "message": "If there is one report in progress, do we allow another report to be started which has similar params? This could be a simple typo from the user, which we should consider and maybe add a backoff for one hour if the same report is requested. Thoughts?",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1675d4a_e762341b",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-30T18:58:50Z",
+      "side": 1,
+      "message": "Is the report constrained for just the last 7 days or can we go back 2 or 3 weeks back and query for a specific day_index range?\n\nCan we also clarify how long the reports are kept, or how far back could we query the datasets?",
+      "range": {
+        "startLine": 59,
+        "startChar": 33,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c67e3f40_e2839897",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-30T18:58:50Z",
+      "side": 1,
+      "message": "Why 2 separate apis? We can include the 2nd param in the first api itself, right? Also having 2 separate apis, will they run into any kind of race condition or inconsistent data sets?",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f862c9_93dd3abd",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-30T18:58:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be an internal api which is invoked by GetReport or some kind of Process api?",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 18
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ee0f942_221b48bd",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-30T18:58:50Z",
+      "side": 1,
+      "message": "This should also be validated inside AddReportRows business logic by checking if the state is set to IN_PROGRESS..",
+      "range": {
+        "startLine": 96,
+        "startChar": 46,
+        "endLine": 96,
+        "endChar": 60
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6031c651_37e78d62",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-30T18:58:50Z",
+      "side": 1,
+      "message": "Who sets the ReportMetadata? If it is done at Report config level, shouldn\u0027t the getter also belong there?",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 20
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e8b57e3_a81aa177",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-30T18:58:50Z",
+      "side": 1,
+      "message": "How about adding a \"limit\" param to make this deterministic and avoid any buffer overflow cases.",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 18
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a6206f7_b92007b5",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-30T18:58:50Z",
+      "side": 1,
+      "message": "How different is ReportRecord to a ReportRow?",
+      "range": {
+        "startLine": 122,
+        "startChar": 9,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4a451aa_2fc73923",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-01-30T18:58:50Z",
+      "side": 1,
+      "message": "How is this generated?",
+      "range": {
+        "startLine": 153,
+        "startChar": 16,
+        "endLine": 153,
+        "endChar": 32
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
