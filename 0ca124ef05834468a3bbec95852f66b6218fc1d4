@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "09364a63_7beea3d2",
+        "filename": "analyzer/store/observation_store_emulator_test.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-30T23:57:57Z",
+      "side": 1,
+      "message": "I changed the wrong file. Thanks for catching it.",
+      "range": {
+        "startLine": 28,
+        "startChar": 30,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36c3c695_4776f055",
         "filename": "analyzer/store/report_store.h",
         "patchSetId": 13
@@ -71,6 +94,52 @@
     },
     {
       "key": {
+        "uuid": "a4e57c0d_07bec80e",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-30T23:57:57Z",
+      "side": 1,
+      "message": "The report is not constrained to the last 7 days, no. Some of our reports have an aggregation epoch of a month. The determination as to which interval of days to query is made at a higher layer. This API is a low-level API that is simply told which days to query.",
+      "range": {
+        "startLine": 59,
+        "startChar": 33,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96fe6334_d879f276",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-30T23:57:57Z",
+      "side": 1,
+      "message": "This API is an internal API used by the ReportMaster. Your suggestion makes some sense for a higher-level gRPC API. I will keep it in mind for that.",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c67e3f40_e2839897",
         "filename": "analyzer/store/report_store.h",
         "patchSetId": 13
@@ -82,6 +151,29 @@
       "writtenOn": "2017-01-30T18:58:50Z",
       "side": 1,
       "message": "Why 2 separate apis? We can include the 2nd param in the first api itself, right? Also having 2 separate apis, will they run into any kind of race condition or inconsistent data sets?",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1e6861a_76d7a286",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-30T23:57:57Z",
+      "side": 1,
+      "message": "The reason for a second method is that I want you to not be able to specify the other parameters when you start an associated slice. I want to make it clear that these will be copied from the previous slice.\n\nRegarding your race condition question: My intention is that these functions are invoked from the ReportMaster and there will only be one instance of the report master. The implementation of this method will check the ReportMetadata of the previous slice and ensure it has completed before it will start this slice.",
       "range": {
         "startLine": 83,
         "startChar": 9,
@@ -117,6 +209,29 @@
     },
     {
       "key": {
+        "uuid": "327ec0bb_00820fd2",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-30T23:57:57Z",
+      "side": 1,
+      "message": "The whole API is \"internal\". It is used by the ReportMaster and the ReportGenerator. The intended use is:\n- ReportMaster calls StartNewReport\n- ReportMaster asks ReportGenerator to generate a report\n- ReportGenerator invokes AddReportRows\n- ReportGenerator tells the ReportMaster it is done\n- ReportMaster calls EndReport",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 18
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ee0f942_221b48bd",
         "filename": "analyzer/store/report_store.h",
         "patchSetId": 13
@@ -128,6 +243,29 @@
       "writtenOn": "2017-01-30T18:58:50Z",
       "side": 1,
       "message": "This should also be validated inside AddReportRows business logic by checking if the state is set to IN_PROGRESS..",
+      "range": {
+        "startLine": 96,
+        "startChar": 46,
+        "endLine": 96,
+        "endChar": 60
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae5cdbd9_93577065",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-30T23:57:57Z",
+      "side": 1,
+      "message": "This is checked by the ReportGenerator before it starts invoking AddReportRows. We don\u0027t want to query the Metadata before each row added.",
       "range": {
         "startLine": 96,
         "startChar": 46,
@@ -163,6 +301,29 @@
     },
     {
       "key": {
+        "uuid": "a96552e1_3eac11c6",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-30T23:57:57Z",
+      "side": 1,
+      "message": "The ReportMetadata is created as part of StartNewReport.",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 20
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e8b57e3_a81aa177",
         "filename": "analyzer/store/report_store.h",
         "patchSetId": 13
@@ -174,6 +335,29 @@
       "writtenOn": "2017-01-30T18:58:50Z",
       "side": 1,
       "message": "How about adding a \"limit\" param to make this deterministic and avoid any buffer overflow cases.",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 18
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07e7726b_089a9977",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-30T23:57:57Z",
+      "side": 1,
+      "message": "Well this particular form of the API came in response to Ilya telling me he would prefer for V0.1 to assume that reports fit in memory. If you recall, earlier I had the notion of a ReportPage and this method used to be GetNextReportPage. It is in response to feedback from Ilya that I made this change. I suspect that in the future we will need to move back to GetNextReportPage.",
       "range": {
         "startLine": 118,
         "startChar": 9,
@@ -209,6 +393,29 @@
     },
     {
       "key": {
+        "uuid": "e1a8f1b4_8ec54a08",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-30T23:57:57Z",
+      "side": 1,
+      "message": "A ReportRecord contains a ReportId and ReportMetadata. It is all meta-data. ReportRow contains the actual data.",
+      "range": {
+        "startLine": 122,
+        "startChar": 9,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4a451aa_2fc73923",
         "filename": "analyzer/store/report_store.h",
         "patchSetId": 13
@@ -220,6 +427,29 @@
       "writtenOn": "2017-01-30T18:58:50Z",
       "side": 1,
       "message": "How is this generated?",
+      "range": {
+        "startLine": 153,
+        "startChar": 16,
+        "endLine": 153,
+        "endChar": 32
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75fc6f16_2270b38a",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-01-30T23:57:57Z",
+      "side": 1,
+      "message": "That is opaque to the user of this API. The user of this API simply takes this token and passes it back in to the next call to QueryReports.",
       "range": {
         "startLine": 153,
         "startChar": 16,
