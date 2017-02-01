@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c9d444d_cc4bbf8b",
+        "filename": "analyzer/encoding_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T23:38:36Z",
+      "side": 1,
+      "message": "how about calling this CheckEncodingType or validateEncodingType? Consistent does not provide much information.",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aaec7af9_87748235",
+        "filename": "analyzer/encoding_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T23:38:36Z",
+      "side": 1,
+      "message": "Why one more level of indirection by having DecoderAdapter? EncodingMixers can directly talk to analyzers, right. Is it to support two variable cases?",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4a46877_5292f466",
+        "filename": "analyzer/encoding_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T23:38:36Z",
+      "side": 1,
+      "message": "How long are these cache entries valid? \n\nAlso, wondering why there is a need for cache for decoder objects but not the actual data?",
+      "range": {
+        "startLine": 266,
+        "startChar": 8,
+        "endLine": 266,
+        "endChar": 44
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6af4b03e_5d1976fb",
+        "filename": "analyzer/encoding_mixer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T23:38:36Z",
+      "side": 1,
+      "message": "Should there be a requirement to be thread safe given that multiple reports can be running simultaneously for different variables or between 2 overlapping variables?",
+      "range": {
+        "startLine": 44,
+        "startChar": 45,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a35a2802_5328f15f",
+        "filename": "analyzer/encoding_mixer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T23:38:36Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 63,
+        "startChar": 24,
+        "endLine": 63,
+        "endChar": 29
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62fe2c1f_307b55f8",
+        "filename": "analyzer/encoding_mixer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T23:38:36Z",
+      "side": 1,
+      "message": "Is this a blocking call? If there are million reports for a single day, the UI layer could end up blocking on this api  right? In the future how about making these asynchronous calls.",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 29
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cc055989_fcef1634",
+        "filename": "analyzer/encoding_mixer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T23:38:36Z",
+      "side": 1,
+      "message": "Why is the return of type grpc::Status? There is no other grpc call for Analysis other than to talk to Bigtable, right? Callers at higher layer should deal with application errors rather than low level grpc errors, thoughts?",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1a4fb7b_3adb68a8",
+        "filename": "analyzer/encoding_mixer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T23:38:36Z",
+      "side": 1,
+      "message": "What is this cache used for? Is the data operated on by each DecoderAdapter is cached?",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 14
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
