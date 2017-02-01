@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fe11ada_cde011a5",
+        "filename": "analyzer/store/report_store.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T18:55:12Z",
+      "side": 1,
+      "message": "Making this configurable could be helpful in the future, either through gflags or through an api that UI layer can set.",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "626fe2136680c5d839c9c8c695554b23686c8a4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f5bd093_610a4925",
+        "filename": "analyzer/store/report_store.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T18:55:12Z",
+      "side": 1,
+      "message": "nit: random seems very generic, how about randomID.",
+      "range": {
+        "startLine": 220,
+        "startChar": 13,
+        "endLine": 220,
+        "endChar": 23
+      },
+      "revId": "626fe2136680c5d839c9c8c695554b23686c8a4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a14150f8_93eada4e",
+        "filename": "analyzer/store/report_store.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T18:55:12Z",
+      "side": 1,
+      "message": "We are not starting two processes for each slice. Thats why I was thinking setting this in StartNewReport might be less error prone.\n\nAlso, if the timestamp is used for the row key in bigtable, will that also need to be changed with this.",
+      "range": {
+        "startLine": 258,
+        "startChar": 11,
+        "endLine": 258,
+        "endChar": 33
+      },
+      "revId": "626fe2136680c5d839c9c8c695554b23686c8a4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac58c8bf_bcb284f9",
+        "filename": "analyzer/store/report_store.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T18:55:12Z",
+      "side": 1,
+      "message": "nit: If the message is empty, this will end up as \"::::\" or \":\".",
+      "range": {
+        "startLine": 279,
+        "startChar": 28,
+        "endLine": 279,
+        "endChar": 50
+      },
+      "revId": "626fe2136680c5d839c9c8c695554b23686c8a4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
