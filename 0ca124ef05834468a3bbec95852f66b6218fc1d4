@@ -140,6 +140,29 @@
     },
     {
       "key": {
+        "uuid": "9d24b69b_f9237cf9",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T18:36:21Z",
+      "side": 1,
+      "message": "ack.",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c67e3f40_e2839897",
         "filename": "analyzer/store/report_store.h",
         "patchSetId": 13
@@ -174,6 +197,29 @@
       "writtenOn": "2017-01-30T23:57:57Z",
       "side": 1,
       "message": "The reason for a second method is that I want you to not be able to specify the other parameters when you start an associated slice. I want to make it clear that these will be copied from the previous slice.\n\nRegarding your race condition question: My intention is that these functions are invoked from the ReportMaster and there will only be one instance of the report master. The implementation of this method will check the ReportMetadata of the previous slice and ensure it has completed before it will start this slice.",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e45d61c_62d54e47",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T18:36:21Z",
+      "side": 1,
+      "message": "Ack. Anyways, all params need to be specified at the start time right. I don\u0027t think variable slices can be analyzed separately once the report starts. They need to be in colloboration with other params. So, specifying all at once might be more readable IMO, or use a builder pattern where we populate all params and then have a method called \"Start\" that initiates the report generation.",
       "range": {
         "startLine": 83,
         "startChar": 9,
@@ -232,6 +278,29 @@
     },
     {
       "key": {
+        "uuid": "916fd79d_68decd6c",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T18:36:21Z",
+      "side": 1,
+      "message": "So in essence, we are saying reportMaster manipulates ReportMetadata and reportGenerator populates the report DB.",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 18
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ee0f942_221b48bd",
         "filename": "analyzer/store/report_store.h",
         "patchSetId": 13
@@ -266,6 +335,29 @@
       "writtenOn": "2017-01-30T23:57:57Z",
       "side": 1,
       "message": "This is checked by the ReportGenerator before it starts invoking AddReportRows. We don\u0027t want to query the Metadata before each row added.",
+      "range": {
+        "startLine": 96,
+        "startChar": 46,
+        "endLine": 96,
+        "endChar": 60
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6754bf1_d1a37e50",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T18:36:21Z",
+      "side": 1,
+      "message": "Ack.",
       "range": {
         "startLine": 96,
         "startChar": 46,
@@ -324,6 +416,29 @@
     },
     {
       "key": {
+        "uuid": "b55dde1d_5ef8a95f",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T18:36:21Z",
+      "side": 1,
+      "message": "Ack.",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 20
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e8b57e3_a81aa177",
         "filename": "analyzer/store/report_store.h",
         "patchSetId": 13
@@ -358,6 +473,29 @@
       "writtenOn": "2017-01-30T23:57:57Z",
       "side": 1,
       "message": "Well this particular form of the API came in response to Ilya telling me he would prefer for V0.1 to assume that reports fit in memory. If you recall, earlier I had the notion of a ReportPage and this method used to be GetNextReportPage. It is in response to feedback from Ilya that I made this change. I suspect that in the future we will need to move back to GetNextReportPage.",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 18
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbf36453_3f468ad7",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T18:36:21Z",
+      "side": 1,
+      "message": "Oh ok. Thanks for the TODO.",
       "range": {
         "startLine": 118,
         "startChar": 9,
@@ -416,6 +554,29 @@
     },
     {
       "key": {
+        "uuid": "379ae00e_75c030c3",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T18:36:21Z",
+      "side": 1,
+      "message": "This is useful, can we add this to the comment notes.",
+      "range": {
+        "startLine": 122,
+        "startChar": 9,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4a451aa_2fc73923",
         "filename": "analyzer/store/report_store.h",
         "patchSetId": 13
@@ -450,6 +611,29 @@
       "writtenOn": "2017-01-30T23:57:57Z",
       "side": 1,
       "message": "That is opaque to the user of this API. The user of this API simply takes this token and passes it back in to the next call to QueryReports.",
+      "range": {
+        "startLine": 153,
+        "startChar": 16,
+        "endLine": 153,
+        "endChar": 32
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c0266db_93a2d9fe",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-01T18:36:21Z",
+      "side": 1,
+      "message": "Ack.",
       "range": {
         "startLine": 153,
         "startChar": 16,
