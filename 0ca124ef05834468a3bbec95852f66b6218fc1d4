@@ -232,6 +232,29 @@
     },
     {
       "key": {
+        "uuid": "f108d43a_fa61ee91",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-01T20:31:55Z",
+      "side": 1,
+      "message": "No here is how it works. The ReportMaster reads the ReportConfig and sees that the report analyzes two variables. That means that 3 sub-reports need to be run:\n- VARIABLE_1\n- VARIABLE_2\n- JOINT\n\nThey will be run sequentially. The first two must be completed before the third one can start.\n\nSo the ReportMaster first invokes StartNewReport in order to start VARIABLE_1. Then when that report is done it invokes StartAssociatedSlice() to start VARIABLE_2. Then when that is done it invokes StartAssociatedSlice() to start JOINT.",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71f862c9_93dd3abd",
         "filename": "analyzer/store/report_store.h",
         "patchSetId": 13
