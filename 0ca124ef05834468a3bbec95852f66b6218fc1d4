@@ -301,6 +301,29 @@
     },
     {
       "key": {
+        "uuid": "50a3a252_ce3f397d",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-01T20:17:33Z",
+      "side": 1,
+      "message": "Yes that\u0027s right.",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 18
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ee0f942_221b48bd",
         "filename": "analyzer/store/report_store.h",
         "patchSetId": 13
@@ -565,6 +588,29 @@
       "writtenOn": "2017-02-01T18:36:21Z",
       "side": 1,
       "message": "This is useful, can we add this to the comment notes.",
+      "range": {
+        "startLine": 122,
+        "startChar": 9,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "0ca124ef05834468a3bbec95852f66b6218fc1d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0758e8e7_3c5fbb7f",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-01T20:17:33Z",
+      "side": 1,
+      "message": "Done",
       "range": {
         "startLine": 122,
         "startChar": 9,
