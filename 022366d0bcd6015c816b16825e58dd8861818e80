@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "12542399_213c8be7",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T20:34:18Z",
+      "side": 1,
+      "message": "Done",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "022366d0bcd6015c816b16825e58dd8861818e80",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dfcaec7_26b733a8",
         "filename": "shuffler/src/util/rand_util.go",
         "patchSetId": 1
@@ -36,6 +59,29 @@
       "writtenOn": "2017-02-01T23:57:16Z",
       "side": 1,
       "message": "I would call this RandomBytes() without the \"Get\". And below.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 4
+      },
+      "revId": "022366d0bcd6015c816b16825e58dd8861818e80",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95e162ac_5a81213b",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T20:34:18Z",
+      "side": 1,
+      "message": "Done",
       "range": {
         "startLine": 28,
         "startChar": 1,
@@ -71,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "9e56e643_7915bd28",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T20:34:18Z",
+      "side": 1,
+      "message": "Done, but then I had to add an extra error return variable to convey to the callers of this method.",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "022366d0bcd6015c816b16825e58dd8861818e80",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1055e17a_3e8124e7",
         "filename": "shuffler/src/util/rand_util.go",
         "patchSetId": 1
@@ -82,6 +151,29 @@
       "writtenOn": "2017-02-01T23:57:16Z",
       "side": 1,
       "message": "99 is weird. How about 0?",
+      "range": {
+        "startLine": 42,
+        "startChar": 40,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "022366d0bcd6015c816b16825e58dd8861818e80",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e879b431_caf1c6eb",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T20:34:18Z",
+      "side": 1,
+      "message": "Used 1 instead.",
       "range": {
         "startLine": 42,
         "startChar": 40,
@@ -117,6 +209,29 @@
     },
     {
       "key": {
+        "uuid": "2b629184_5b2c3ff4",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T20:34:18Z",
+      "side": 1,
+      "message": "I would like to, but go lint keeps complaining about comments if the function is exported but has no comments.",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 12
+      },
+      "revId": "022366d0bcd6015c816b16825e58dd8861818e80",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b183347_9c066885",
         "filename": "shuffler/src/util/rand_util.go",
         "patchSetId": 1
@@ -140,6 +255,30 @@
     },
     {
       "key": {
+        "uuid": "2b659a4b_68c0abaa",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T20:34:18Z",
+      "side": 1,
+      "message": "Thanks for clarifying. Changed the impl using the same rand instance from the constructor.",
+      "parentUuid": "6b183347_9c066885",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "022366d0bcd6015c816b16825e58dd8861818e80",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "691df465_c805beb1",
         "filename": "shuffler/src/util/rand_util_test.go",
         "patchSetId": 1
@@ -151,6 +290,30 @@
       "writtenOn": "2017-02-01T23:57:16Z",
       "side": 1,
       "message": "2107",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "022366d0bcd6015c816b16825e58dd8861818e80",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf157500_c1737a74",
+        "filename": "shuffler/src/util/rand_util_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T20:34:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "691df465_c805beb1",
       "range": {
         "startLine": 1,
         "startChar": 16,
