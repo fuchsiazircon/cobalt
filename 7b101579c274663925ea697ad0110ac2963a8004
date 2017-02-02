@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad80a52c_a39f303a",
+        "filename": "analyzer/report_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-02-02T22:16:49Z",
+      "side": 1,
+      "message": "Would it be possible to factor this function into smaller pieces?",
+      "revId": "7b101579c274663925ea697ad0110ac2963a8004",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4fce7840_23a9a12c",
+        "filename": "analyzer/report_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-02-02T22:16:49Z",
+      "side": 1,
+      "message": "What is out policy for including assertions in code? Would it be more appropriate to return with an error?",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 10
+      },
+      "revId": "7b101579c274663925ea697ad0110ac2963a8004",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
