@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "c2f4f020_6aa751ee",
+        "filename": "analyzer/encoding_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-02T05:10:46Z",
+      "side": 1,
+      "message": "Changed to CheckConsistentEncoding",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaec7af9_87748235",
         "filename": "analyzer/encoding_mixer.cc",
         "patchSetId": 1
@@ -36,6 +59,29 @@
       "writtenOn": "2017-02-01T23:38:36Z",
       "side": 1,
       "message": "Why one more level of indirection by having DecoderAdapter? EncodingMixers can directly talk to analyzers, right. Is it to support two variable cases?",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69aab771_d9982de0",
+        "filename": "analyzer/encoding_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-02T05:10:46Z",
+      "side": 1,
+      "message": "The interface to BasicRapporAnalyzer is similar to but not quite the same as the interface to ForculusAnalyzer. I had two choices. I could either force the interfaces of those two to be identical or I could introduce an adapter layer. I chose the latter because it seems better to me to let each of the algorithm\u0027s interfaces be what is most natural to that algorithm. That makes each algorithm maximally useful by itself in case we ever want to use it for some other reason. It also makes it more natural to test the algorithm--we can test it using the language it naturally speaks. But then we need some common interface that an EncodingMixer can use to speak to all of the different Analyzers. The EncodingMixer holds a set of Analyzers--one for each encoding--and it needs a common way to interact with all of them. That is what the DecoderAdapter interface provides.",
       "range": {
         "startLine": 73,
         "startChar": 6,
@@ -71,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "6c84c9b8_ba89a2c8",
+        "filename": "analyzer/encoding_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-02T05:10:46Z",
+      "side": 1,
+      "message": "An instance of EncodingMixer is used for only one report. So this map only exists during the processing of one report. What we are doing is iterating through a long list of Observations from the ObservationStore. Let\u0027s say for example that there are 10,000 Observations. These Observations may have been encoded differently. For example maybe 5000 of them were encoded using Forculus and 5000 of them were encoded using BasicRappor. But these are all mixed together. The index does not tell us what the encoding is so as we iterate through the 10,000 we will see some ForculusObservations and some BasicRapporObservations. In that case this map holds one ForculusAnalyzer and one BasicRapporAnalyzer. As we come across a ForculusObservation we pass it to the ForculusAnalyzer and as we come across a BasicRapporObservation we pass it to the BasicRapporAnalyzer.\n\nIt doesn\u0027t really make sense to cache the actual data because it lives in the ObservationStore and we are only making one pass over it. The collection of decoder/analyzers isn\u0027t exactly a cache. Its just a collection keyed on its type.",
+      "range": {
+        "startLine": 266,
+        "startChar": 8,
+        "endLine": 266,
+        "endChar": 44
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6af4b03e_5d1976fb",
         "filename": "analyzer/encoding_mixer.h",
         "patchSetId": 1
@@ -82,6 +151,29 @@
       "writtenOn": "2017-02-01T23:38:36Z",
       "side": 1,
       "message": "Should there be a requirement to be thread safe given that multiple reports can be running simultaneously for different variables or between 2 overlapping variables?",
+      "range": {
+        "startLine": 44,
+        "startChar": 45,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80fbbd68_23a03625",
+        "filename": "analyzer/encoding_mixer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-02T05:10:46Z",
+      "side": 1,
+      "message": "If there were two reports running simultaneously then there would be two instances of EncodingMixer. So there is no requirement for thread safety. This object is intended to be used by a single thread.",
       "range": {
         "startLine": 44,
         "startChar": 45,
@@ -117,6 +209,29 @@
     },
     {
       "key": {
+        "uuid": "ee66a660_c61e1c16",
+        "filename": "analyzer/encoding_mixer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-02T05:10:46Z",
+      "side": 1,
+      "message": "Done",
+      "range": {
+        "startLine": 63,
+        "startChar": 24,
+        "endLine": 63,
+        "endChar": 29
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62fe2c1f_307b55f8",
         "filename": "analyzer/encoding_mixer.h",
         "patchSetId": 1
@@ -128,6 +243,29 @@
       "writtenOn": "2017-02-01T23:38:36Z",
       "side": 1,
       "message": "Is this a blocking call? If there are million reports for a single day, the UI layer could end up blocking on this api  right? In the future how about making these asynchronous calls.",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 29
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af131c13_669b87ef",
+        "filename": "analyzer/encoding_mixer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-02T05:10:46Z",
+      "side": 1,
+      "message": "There is no UI layer here. This is a background process generating a report.\n\nBut you are putting your finger on an important point. In\nCobalt V 0.2 (or whatever we call the next version of Cobalt) \nwe should think about *parallelizing* some of our algorithms.\n \nWith our current algorithms each invocation of ProcessObservationPart \nwill be quick. For example with BasicRappor, ProcessObservationPart \njust adds one to the appropriate category. However you are right that \nif there are many millions of Observations it may take a long time to \niterate through all of them sequentially. So for Cobalt V 0.2 I would \nlike to consider having multiple instances of the ReportGenerator \nprocess (and multiple threads per process). Then there will be \nmultiple instances of this EncodingMixer object and the invocations \nof ProcessObservationPart can be done in parallel.\n\nThe tricky part of that is how to do the sharding. For BasicRappor\n it is easy: Just shard on the random part of the Observation\u0027s \nrow keys. Then add up the tallies from each shard.\n\nBut for Forculus it is a bit trickier. You would have to shard on \nthe ciphertext so that all instances of the same ciphertext get put \nin the same shard.\n\nAt any rate I don\u0027t think making this function call asynchronous is \nwhat we want. This function call itself is expected to be fast.",
       "range": {
         "startLine": 76,
         "startChar": 7,
@@ -163,6 +301,29 @@
     },
     {
       "key": {
+        "uuid": "a8d4cb86_439bcdd7",
+        "filename": "analyzer/encoding_mixer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-02T05:10:46Z",
+      "side": 1,
+      "message": "Good question. I have two answers:\n\n(1) There will in fact be an RPC that possibly drives this function call. In a later CL you will see that there is a gRPC interface to the ReportMaster that allows a customer to instigate a one-off report. In that case I will need a grpc::Status in case of error.\n\n(2) The class grpc::Status consists of two fields:\n(a) A StatusCode enum\nhttp://www.grpc.io/grpc/cpp/namespacegrpc.html#aff1730578c90160528f6a8d67ef5c43b\n\n(b) A human-readable error message.\n\nThe set of values of the StatusCode enum have been thought about deeply by people at Google including sanjay@. These are the same status enums that are used in most of Google3 code. So the grpc::Status object is a useful object for returning error information in general.\n\nIn other parts of the Cobalt C++ code base I have invented my own Status enums. In all cases I think my status enums have been a subset of the ones from the grpc::Status class (using different and varying names). I would like to clean this up and I was thinking of switching to using the grpc::Status object everywhere in the Cobalt C++ code base.\n\nAlso with regard to your comment: I think it is a misconception that this is a lower-level error than an \"application\" error. This is just an enum and a human-readable message.",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1a4fb7b_3adb68a8",
         "filename": "analyzer/encoding_mixer.h",
         "patchSetId": 1
@@ -174,6 +335,29 @@
       "writtenOn": "2017-02-01T23:38:36Z",
       "side": 1,
       "message": "What is this cache used for? Is the data operated on by each DecoderAdapter is cached?",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 14
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9aafbf8_e14b2899",
+        "filename": "analyzer/encoding_mixer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-02T05:10:46Z",
+      "side": 1,
+      "message": "I changed the comment. Also see my longer explanation about this in response to your comment in the .cc file.",
       "range": {
         "startLine": 99,
         "startChar": 9,
