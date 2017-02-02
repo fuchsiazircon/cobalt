@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "05a98cb6_3572b237",
+        "filename": "analyzer/report_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T23:43:12Z",
+      "side": 1,
+      "message": "+1, for better readability",
+      "parentUuid": "ad80a52c_a39f303a",
+      "revId": "7b101579c274663925ea697ad0110ac2963a8004",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d94e41f5_a0c703bc",
+        "filename": "analyzer/report_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T23:43:12Z",
+      "side": 1,
+      "message": "nit: All these calls can be abstracted out in validateInput() type of  private methods.",
+      "range": {
+        "startLine": 99,
+        "startChar": 20,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "7b101579c274663925ea697ad0110ac2963a8004",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fce7840_23a9a12c",
         "filename": "analyzer/report_generator.cc",
         "patchSetId": 1
@@ -35,6 +76,29 @@
         "startChar": 2,
         "endLine": 214,
         "endChar": 10
+      },
+      "revId": "7b101579c274663925ea697ad0110ac2963a8004",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7e40f53_dba70343",
+        "filename": "analyzer/report_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T23:43:12Z",
+      "side": 1,
+      "message": "Any validation on the range of the report? Do we have an upper bound?",
+      "range": {
+        "startLine": 228,
+        "startChar": 35,
+        "endLine": 228,
+        "endChar": 66
       },
       "revId": "7b101579c274663925ea697ad0110ac2963a8004",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
