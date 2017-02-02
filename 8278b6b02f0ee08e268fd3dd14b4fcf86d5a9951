@@ -94,6 +94,29 @@
     },
     {
       "key": {
+        "uuid": "fc4c8be2_80637453",
+        "filename": "analyzer/encoding_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T18:09:54Z",
+      "side": 1,
+      "message": "ack.  I thought all the analyzers had the same interface earlier. If they are different, makes sense to provide a common interface.",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4a46877_5292f466",
         "filename": "analyzer/encoding_mixer.cc",
         "patchSetId": 1
@@ -140,6 +163,29 @@
     },
     {
       "key": {
+        "uuid": "09cc9f65_4cf68478",
+        "filename": "analyzer/encoding_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T18:09:54Z",
+      "side": 1,
+      "message": "This was quite useful. Adding the last paragraph to the comment somewhere might be useful.",
+      "range": {
+        "startLine": 266,
+        "startChar": 8,
+        "endLine": 266,
+        "endChar": 44
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6af4b03e_5d1976fb",
         "filename": "analyzer/encoding_mixer.h",
         "patchSetId": 1
@@ -174,6 +220,29 @@
       "writtenOn": "2017-02-02T05:10:46Z",
       "side": 1,
       "message": "If there were two reports running simultaneously then there would be two instances of EncodingMixer. So there is no requirement for thread safety. This object is intended to be used by a single thread.",
+      "range": {
+        "startLine": 44,
+        "startChar": 45,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf7cfeb4_b45d097c",
+        "filename": "analyzer/encoding_mixer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T18:09:54Z",
+      "side": 1,
+      "message": "ack.",
       "range": {
         "startLine": 44,
         "startChar": 45,
@@ -278,6 +347,29 @@
     },
     {
       "key": {
+        "uuid": "bbfa7e1c_c0af4b7c",
+        "filename": "analyzer/encoding_mixer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T18:09:54Z",
+      "side": 1,
+      "message": "yes Forculus can turn out to be trickier. Also benchmarking this once we have end to end  working can help deign our future parallelizing goals.",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 29
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc055989_fcef1634",
         "filename": "analyzer/encoding_mixer.h",
         "patchSetId": 1
@@ -324,6 +416,29 @@
     },
     {
       "key": {
+        "uuid": "17ac9229_0ba4abdc",
+        "filename": "analyzer/encoding_mixer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T18:09:54Z",
+      "side": 1,
+      "message": "Ack. Switching everywhere to grpc::Status object would be more consistent code-wise. I got confused why we are using it only here :).",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1a4fb7b_3adb68a8",
         "filename": "analyzer/encoding_mixer.h",
         "patchSetId": 1
@@ -358,6 +473,29 @@
       "writtenOn": "2017-02-02T05:10:46Z",
       "side": 1,
       "message": "I changed the comment. Also see my longer explanation about this in response to your comment in the .cc file.",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 14
+      },
+      "revId": "8278b6b02f0ee08e268fd3dd14b4fcf86d5a9951",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f80299e2_92d4c233",
+        "filename": "analyzer/encoding_mixer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-02T18:09:54Z",
+      "side": 1,
+      "message": "ack.",
       "range": {
         "startLine": 99,
         "startChar": 9,
