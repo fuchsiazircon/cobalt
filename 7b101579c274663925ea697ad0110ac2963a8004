@@ -102,6 +102,30 @@
     },
     {
       "key": {
+        "uuid": "f5d6db07_337faac5",
+        "filename": "analyzer/report_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-03T20:30:14Z",
+      "side": 1,
+      "message": "Thanks Mitch.",
+      "parentUuid": "39de1d89_71b317d9",
+      "range": {
+        "startLine": 99,
+        "startChar": 20,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "7b101579c274663925ea697ad0110ac2963a8004",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fce7840_23a9a12c",
         "filename": "analyzer/report_generator.cc",
         "patchSetId": 1
@@ -184,6 +208,30 @@
       "side": 1,
       "message": "I added a DCHECK in GenerateSingelVariableReport that start_day_index\u003c\u003dend_day_index. Other than that there is no reason to put a restriction.",
       "parentUuid": "d7e40f53_dba70343",
+      "range": {
+        "startLine": 228,
+        "startChar": 35,
+        "endLine": 228,
+        "endChar": 66
+      },
+      "revId": "7b101579c274663925ea697ad0110ac2963a8004",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2507974_65eb1bb1",
+        "filename": "analyzer/report_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-03T20:30:14Z",
+      "side": 1,
+      "message": "What if the range is too huge, would it cause any overflows or hang the system by not accepting new requests from Shuffler etc.",
+      "parentUuid": "e6b21fa3_27b2e37f",
       "range": {
         "startLine": 228,
         "startChar": 35,
