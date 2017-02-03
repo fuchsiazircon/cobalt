@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f76e8c87_b30ec23d",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-03T20:58:23Z",
+      "side": 1,
+      "message": "From the Read api docs: \"Read is a helper function that calls Reader.Read using io.ReadFull. On return, n \u003d\u003d len(b) if and only if err \u003d\u003d nil\". We can either ignore this error and return \"max\" as an error code, but the caller will never get to see why the call failed.",
+      "parentUuid": "38d1a7cb_a4aa76b6",
+      "range": {
+        "startLine": 31,
+        "startChar": 35,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "be538e49d54aad4680050c5c912d66407c7764cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5e1e86e_4a070b97",
         "filename": "shuffler/src/util/rand_util.go",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-03T00:10:21Z",
       "side": 1,
       "message": "Actually there is no need to have a Rand member variable. I know I suggested it in the previous patchset but I just red the Go doc and I see that you can just directly invoke the top level functions. I\u0027ll add comments with details below.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "be538e49d54aad4680050c5c912d66407c7764cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9b95b2_6e80807f",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-03T20:58:23Z",
+      "side": 1,
+      "message": "ok, pls see my comments below.",
+      "parentUuid": "b5e1e86e_4a070b97",
       "range": {
         "startLine": 37,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "474458f5_b2f76bd0",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-03T20:58:23Z",
+      "side": 1,
+      "message": "But then, we will not have a rand with a fixed seed each time. Is that what you are implying.",
+      "parentUuid": "7a782c8e_77f4c18b",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "be538e49d54aad4680050c5c912d66407c7764cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f469b04f_e714440c",
         "filename": "shuffler/src/util/rand_util.go",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2017-02-03T00:10:21Z",
       "side": 1,
       "message": "(1) Instead of the method Int63n you can just use the top-level function.\n(2) This will not work. If you call your function RandomUint64() with max\u003d1\u003c\u003c63+1 it will panic.",
+      "range": {
+        "startLine": 60,
+        "startChar": 15,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "be538e49d54aad4680050c5c912d66407c7764cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a980b05_42e76699",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-03T20:58:23Z",
+      "side": 1,
+      "message": "Mitch, I don\u0027t understand (2). It also panics if max \u003c\u003d 0. I was thinking of validating max before calling Int63n? Is that what you are referring to?\n\nOr I could use Int63 that returns a non-negative pseudo-random 63-bit integer as an int64 using the default Source.",
+      "parentUuid": "f469b04f_e714440c",
       "range": {
         "startLine": 60,
         "startChar": 15,
