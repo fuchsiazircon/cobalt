@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bbc3fa2_eda94605",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-02-03T23:19:51Z",
+      "side": 1,
+      "message": "Is this to support a scenario of reporting time series graphs? Are there any other scenarios we would like to support from the analyst\u0027s perspective?",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 76
+      },
+      "revId": "0b67d273dd144311d8547a71306d36cf3b554a5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5053b6c0_1f7074cc",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-02-03T23:19:51Z",
+      "side": 1,
+      "message": "Ilya and I had a chat and he updated me on your discussion. Can you explain to me whether this can be extended to the case where, as Ilya suggested (as far as I understood), you want to have associated reports that are perhaps just the sum counts of bits for a particular day. If that\u0027s supported, we can then avoid doing a possibly expensive map reduce type sum count every time you need to generate a new report.\n\nOr do you think that if you extend this to support the use case discussed above, it\u0027ll end up being too close to raw data as far as end users are concerned?",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 39
+      },
+      "revId": "0b67d273dd144311d8547a71306d36cf3b554a5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
