@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "6f8147d7_160f6a72",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-03T22:24:10Z",
+      "side": 1,
+      "message": "Yes, looks like that is good enough. I already modified the code.",
+      "parentUuid": "1e8d8493_aff18933",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "be538e49d54aad4680050c5c912d66407c7764cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f469b04f_e714440c",
         "filename": "shuffler/src/util/rand_util.go",
         "patchSetId": 3
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "The function Int63n() takes as input a *signed* 64 bit integer that is required to be positive meaning that the high-order bit should be 0. Thus it is effectively taking a 63-bit positive integer. If you pass 2^63 as a uint64 to your function it will get cast to the int64 with the value -1 and will cause a panic.\n\nWhat the right thing to do here is depends on what interface you actually need for your application. One option is to call your function RandomUint63() and document that it panics if num \u003e\u003d 2^63.\n\nAnother option is to use Uint32 if that is enough.\n\nAnother option is to call Uint32 twice getting two random 32 bit numbers a and b and returning a*2^32 + b.\n\nAnother option is to get random bytes and build a 64-bit uint manually.",
       "parentUuid": "3a980b05_42e76699",
+      "range": {
+        "startLine": 60,
+        "startChar": 15,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "be538e49d54aad4680050c5c912d66407c7764cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca11213b_b77e3605",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-03T22:24:10Z",
+      "side": 1,
+      "message": "I think supporting Uint64 as return params is preferable as I plan to use this utility to generate rowkey_suffix for leveldb. So, larger the bucket the better it is for scaling.\n\nI will replace this with RandomUint63() and will document that it panics if num \u003e\u003d 2^63. Other options feel a bit hack-ish.",
+      "parentUuid": "1ccee209_59cbc22e",
       "range": {
         "startLine": 60,
         "startChar": 15,
