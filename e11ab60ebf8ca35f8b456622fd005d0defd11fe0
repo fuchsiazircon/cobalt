@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "735e8893_d1f5f507",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-03T20:43:39Z",
+      "side": 1,
+      "message": "Why an rpc call.For V0.1, UI Visualization layer and analyzer services all reside on the same host right?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "e11ab60ebf8ca35f8b456622fd005d0defd11fe0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04561d76_5dd5e37c",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-03T20:43:39Z",
+      "side": 1,
+      "message": "How about \"ScheduleReport\" or \"StartReport\". We are not actually generating a report here and the response is just the metadata, not the actual data, Generate seems like a blocking call where the entire report analysis takes place.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "e11ab60ebf8ca35f8b456622fd005d0defd11fe0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "727d28c9_bf6724d8",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-03T20:43:39Z",
+      "side": 1,
+      "message": "All this data is already defined in report_config.proto right. Seems like redundant messages.",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 22
+      },
+      "revId": "e11ab60ebf8ca35f8b456622fd005d0defd11fe0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c401806_5e07fe43",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-03T20:43:39Z",
+      "side": 1,
+      "message": "nit: creation_time?",
+      "range": {
+        "startLine": 112,
+        "startChar": 28,
+        "endLine": 112,
+        "endChar": 47
+      },
+      "revId": "e11ab60ebf8ca35f8b456622fd005d0defd11fe0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
