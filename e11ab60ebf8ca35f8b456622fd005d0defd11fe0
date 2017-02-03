@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "360af074_b80ee92b",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-03T21:14:48Z",
+      "side": 1,
+      "message": "Good idea, changed to StartReport",
+      "parentUuid": "04561d76_5dd5e37c",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "e11ab60ebf8ca35f8b456622fd005d0defd11fe0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "364632b6_0081f0c8",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-03T21:14:48Z",
+      "side": 1,
+      "message": "Not sure about how visualization layer will be designed. Haven\u0027t thought about that yet.\n\nBut in general I think the ReportMaster should have some interface. It shouldn\u0027t be just a background daemon that one has no control over and can only produce reports on a schedule and pushes them somewhere. \n\nThe ReportMaster will be more useful if in addition to doing that it can also be controlled and queried. Requests for one-off reports seems like a natural thing to want. In fact I see this as more fundamental than the scheduling logic. The scheduling logic may be complicated and I see it as a layer on top of the ability to do one-off reports.\n\nThe first immediate use case we will make of it will be an integration test that starts all the Cobalt processess, causes Observations to be sent, then tells the ReportMaster to generate a specific report and requests the results.",
+      "parentUuid": "735e8893_d1f5f507",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "e11ab60ebf8ca35f8b456622fd005d0defd11fe0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "727d28c9_bf6724d8",
         "filename": "analyzer/report_master/report_master.proto",
         "patchSetId": 1
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2f0d4b0f_4d1dba51",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-03T21:14:48Z",
+      "side": 1,
+      "message": "No this data does not appear in ReportConfig. \n\nYou might be confused by (customer_id, project_id, report_config_id). But that is not a duplication of data in ReportMetadata it is a *pointer to* a particular instance of ReportMetadata.\n\nThe only data in ReportMetadata that overlaps a little with ReportConfig is the metric_parts. But it is not identical to ReportConfig because in the case of two variables ReportConfig lists both variables and here we list either the first or the second or both depending on which report this is.",
+      "parentUuid": "727d28c9_bf6724d8",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 22
+      },
+      "revId": "e11ab60ebf8ca35f8b456622fd005d0defd11fe0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c401806_5e07fe43",
         "filename": "analyzer/report_master/report_master.proto",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2017-02-03T20:43:39Z",
       "side": 1,
       "message": "nit: creation_time?",
+      "range": {
+        "startLine": 112,
+        "startChar": 28,
+        "endLine": 112,
+        "endChar": 47
+      },
+      "revId": "e11ab60ebf8ca35f8b456622fd005d0defd11fe0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c1d4ad3_914ce1c6",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-03T21:14:48Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "3c401806_5e07fe43",
       "range": {
         "startLine": 112,
         "startChar": 28,
