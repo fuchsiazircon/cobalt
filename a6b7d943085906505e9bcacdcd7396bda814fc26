@@ -22,6 +22,30 @@
       "revId": "a6b7d943085906505e9bcacdcd7396bda814fc26",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6710e5fb_c20fde31",
+        "filename": "analyzer/report_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-03T21:28:27Z",
+      "side": 1,
+      "message": "But this function is not checking any metadata. It is checking a status. I thought about calling it CheckStatus() but it is much more specific than that.\n\nOk I changed the name to CheckStatusFromGet(). A little bit shorter.",
+      "parentUuid": "dc8ca96f_ba07ffa7",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "a6b7d943085906505e9bcacdcd7396bda814fc26",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
