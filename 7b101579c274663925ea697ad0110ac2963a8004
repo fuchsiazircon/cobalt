@@ -241,6 +241,30 @@
       "revId": "7b101579c274663925ea697ad0110ac2963a8004",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f48d8bb_c13c9c0a",
+        "filename": "analyzer/report_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-03T21:28:27Z",
+      "side": 1,
+      "message": "If the Analysis is over a very large window of days the only repercussion is that it will take a long time to generate that report. In V0.1 the generation of reports may be single-threaded (not sure yet). In that case it will delay the generation of other reports. In the future we will definitely parallelize report generation and so it will use up one of the report-generation threads for a while. It should have no affect and receiving RCPs from the Shuffler. (Currently I am planning to have that be a separate process anyway.)\n\nI think you are right that we may eventually wish to impose some limitation on the size of the reporting aggregation window. I\u0027m not ready to do it now and not at this layer.",
+      "parentUuid": "c2507974_65eb1bb1",
+      "range": {
+        "startLine": 228,
+        "startChar": 35,
+        "endLine": 228,
+        "endChar": 66
+      },
+      "revId": "7b101579c274663925ea697ad0110ac2963a8004",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
