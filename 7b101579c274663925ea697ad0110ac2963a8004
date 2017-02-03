@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "88c8507d_f4c4398e",
+        "filename": "analyzer/report_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-03T03:18:11Z",
+      "side": 1,
+      "message": "Done. I factored out two new functions: CheckGetMetadataStatus() and  BuildParts().",
+      "parentUuid": "05a98cb6_3572b237",
+      "revId": "7b101579c274663925ea697ad0110ac2963a8004",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d94e41f5_a0c703bc",
         "filename": "analyzer/report_generator.cc",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2017-02-02T23:43:12Z",
       "side": 1,
       "message": "nit: All these calls can be abstracted out in validateInput() type of  private methods.",
+      "range": {
+        "startLine": 99,
+        "startChar": 20,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "7b101579c274663925ea697ad0110ac2963a8004",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39de1d89_71b317d9",
+        "filename": "analyzer/report_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-03T03:18:11Z",
+      "side": 1,
+      "message": "I factored out two functions.",
+      "parentUuid": "d94e41f5_a0c703bc",
       "range": {
         "startLine": 99,
         "startChar": 20,
@@ -83,6 +125,30 @@
     },
     {
       "key": {
+        "uuid": "e8d37526_116e9cc7",
+        "filename": "analyzer/report_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-03T03:18:11Z",
+      "side": 1,
+      "message": "No I think it is appropriate to CHECK fail for programming errors in a private function. Returning errors are appropriate in response to bad user input or unexpected results from a remote server or when designing a public API which will be invoked by unknown loosely-coupled callers. But if single_part.size() is not equal to 1 here, given that this is a private function that is invoked higher up in this same file, it is a programming error and CHECK fail is appropriate. Otherwise it would be impossible to ever write private helper functions because you would always have to be checking every call to your private helper functions to see if they returned an error because you invoked them with the wrong inputs.",
+      "parentUuid": "4fce7840_23a9a12c",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 10
+      },
+      "revId": "7b101579c274663925ea697ad0110ac2963a8004",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7e40f53_dba70343",
         "filename": "analyzer/report_generator.cc",
         "patchSetId": 1
@@ -94,6 +160,30 @@
       "writtenOn": "2017-02-02T23:43:12Z",
       "side": 1,
       "message": "Any validation on the range of the report? Do we have an upper bound?",
+      "range": {
+        "startLine": 228,
+        "startChar": 35,
+        "endLine": 228,
+        "endChar": 66
+      },
+      "revId": "7b101579c274663925ea697ad0110ac2963a8004",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6b21fa3_27b2e37f",
+        "filename": "analyzer/report_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-03T03:18:11Z",
+      "side": 1,
+      "message": "I added a DCHECK in GenerateSingelVariableReport that start_day_index\u003c\u003dend_day_index. Other than that there is no reason to put a restriction.",
+      "parentUuid": "d7e40f53_dba70343",
       "range": {
         "startLine": 228,
         "startChar": 35,
