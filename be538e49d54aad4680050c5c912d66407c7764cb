@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38d1a7cb_a4aa76b6",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-03T00:10:21Z",
+      "side": 1,
+      "message": "Can you say under what circumstances an error will be returned?",
+      "range": {
+        "startLine": 31,
+        "startChar": 35,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "be538e49d54aad4680050c5c912d66407c7764cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5e1e86e_4a070b97",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-03T00:10:21Z",
+      "side": 1,
+      "message": "Actually there is no need to have a Rand member variable. I know I suggested it in the previous patchset but I just red the Go doc and I see that you can just directly invoke the top level functions. I\u0027ll add comments with details below.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "be538e49d54aad4680050c5c912d66407c7764cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a782c8e_77f4c18b",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-03T00:10:21Z",
+      "side": 1,
+      "message": "instead of the method Read() you can just use the top-level function Read from the math/Rand package.",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "be538e49d54aad4680050c5c912d66407c7764cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f469b04f_e714440c",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-03T00:10:21Z",
+      "side": 1,
+      "message": "(1) Instead of the method Int63n you can just use the top-level function.\n(2) This will not work. If you call your function RandomUint64() with max\u003d1\u003c\u003c63+1 it will panic.",
+      "range": {
+        "startLine": 60,
+        "startChar": 15,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "be538e49d54aad4680050c5c912d66407c7764cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
