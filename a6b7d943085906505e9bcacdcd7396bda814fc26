@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc8ca96f_ba07ffa7",
+        "filename": "analyzer/report_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-03T20:30:14Z",
+      "side": 1,
+      "message": "How about just \"CheckMetadata\", method name doesn\u0027t have to specify which api we are checking, right.",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "a6b7d943085906505e9bcacdcd7396bda814fc26",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
