@@ -111,11 +111,11 @@ class ReportStore {
                        const std::vector<ReportRow>& report_rows);
 
   // Gets the ReportMetadata for the report with the specified id.
-  Status GetMetadata(const ReportId& report_id, ReportMetadata* metadata_out);
+  Status GetMetadata(const ReportId& report_id, ReportMetadataLite* metadata_out);
 
   // Gets the Report with the specified id.
   // TODO(rudominer) Consider not assuming a report fits in memory.
-  Status GetReport(const ReportId& report_id, Report* report_out);
+  Status GetReport(const ReportId& report_id, ReportRows* report_out);
 
   // A ReportRecord is one of the results contained in the QueryReportsResponse
   // returned from QueryReports(). It contains only meta-data. The report data
@@ -131,7 +131,7 @@ class ReportStore {
     }
 
     ReportId report_id;
-    ReportMetadata report_metadata;
+    ReportMetadataLite report_metadata;
   };
 
   // A QueryReportsResponse is returned from QueryReports().
