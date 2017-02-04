@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2e687e61_706950f2",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-02-04T19:15:33Z",
+      "side": 1,
+      "message": "Ack. Reads better, thanks.",
+      "parentUuid": "15bc71c1_b4ca5d87",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 76
+      },
+      "revId": "0b67d273dd144311d8547a71306d36cf3b554a5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa6b7276_607cd3c1",
         "filename": "analyzer/report_master/report_master.proto",
         "patchSetId": 2
@@ -166,6 +190,30 @@
       "side": 1,
       "message": "Yes I agree with what Ilya is saying. Whether or not we want to store intermediate computations as reports internally we don\u0027t have to expose them to customers through this API unless we want to. \n\nIf we do want to then I agree with Ananth that this field would be a natural way to do that.",
       "parentUuid": "0e86e1a3_b1d67b4d",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 39
+      },
+      "revId": "0b67d273dd144311d8547a71306d36cf3b554a5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36d42a6b_03ca18a2",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-02-04T19:15:33Z",
+      "side": 1,
+      "message": "OK, sounds like we\u0027re in agreement.",
+      "parentUuid": "a7f56fdf_7340552c",
       "range": {
         "startLine": 135,
         "startChar": 18,
