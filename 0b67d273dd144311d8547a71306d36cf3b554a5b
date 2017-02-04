@@ -25,6 +25,46 @@
     },
     {
       "key": {
+        "uuid": "fa6b7276_607cd3c1",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-02-04T00:37:20Z",
+      "side": 1,
+      "message": "missing space",
+      "revId": "0b67d273dd144311d8547a71306d36cf3b554a5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fea8c1dc_a1243ecb",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-02-04T00:37:20Z",
+      "side": 1,
+      "message": "Good!",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 36
+      },
+      "revId": "0b67d273dd144311d8547a71306d36cf3b554a5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5053b6c0_1f7074cc",
         "filename": "analyzer/report_master/report_master.proto",
         "patchSetId": 2
@@ -36,6 +76,30 @@
       "writtenOn": "2017-02-03T23:19:51Z",
       "side": 1,
       "message": "Ilya and I had a chat and he updated me on your discussion. Can you explain to me whether this can be extended to the case where, as Ilya suggested (as far as I understood), you want to have associated reports that are perhaps just the sum counts of bits for a particular day. If that\u0027s supported, we can then avoid doing a possibly expensive map reduce type sum count every time you need to generate a new report.\n\nOr do you think that if you extend this to support the use case discussed above, it\u0027ll end up being too close to raw data as far as end users are concerned?",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 39
+      },
+      "revId": "0b67d273dd144311d8547a71306d36cf3b554a5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e86e1a3_b1d67b4d",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-02-04T00:37:20Z",
+      "side": 1,
+      "message": "I think these two discussions are only tangentially related. This is a client-facing API, whose purpose is to be as friendly as possible. Of course, if we can rely on this API for our own purposes, so much the better. Still, if the counts files are produced as a side effect of running RAPPOR analysis, there\u0027s no need to reference these files in the analysis\u0027s output. (They may be stored, and re-used later, but I don\u0027t see why they might be useful immediately after analysis concludes.)",
+      "parentUuid": "5053b6c0_1f7074cc",
       "range": {
         "startLine": 135,
         "startChar": 18,
