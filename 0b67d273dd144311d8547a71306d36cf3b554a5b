@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "15bc71c1_b4ca5d87",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-04T06:53:08Z",
+      "side": 1,
+      "message": "No the purpose of this method is more mundane than that. I (a customer) know that Cobalt is storing some reports for my ReportConfig and I want to get some of those reports. This is just a query method to get some (restricted to an interval of creation time.)\n\nI changed the wording of the description. See if that is more clear.",
+      "parentUuid": "9bbc3fa2_eda94605",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 76
+      },
+      "revId": "0b67d273dd144311d8547a71306d36cf3b554a5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa6b7276_607cd3c1",
         "filename": "analyzer/report_master/report_master.proto",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2017-02-04T00:37:20Z",
       "side": 1,
       "message": "missing space",
+      "revId": "0b67d273dd144311d8547a71306d36cf3b554a5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a61746f_f5433c2c",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-04T06:53:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa6b7276_607cd3c1",
       "revId": "0b67d273dd144311d8547a71306d36cf3b554a5b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -100,6 +142,30 @@
       "side": 1,
       "message": "I think these two discussions are only tangentially related. This is a client-facing API, whose purpose is to be as friendly as possible. Of course, if we can rely on this API for our own purposes, so much the better. Still, if the counts files are produced as a side effect of running RAPPOR analysis, there\u0027s no need to reference these files in the analysis\u0027s output. (They may be stored, and re-used later, but I don\u0027t see why they might be useful immediately after analysis concludes.)",
       "parentUuid": "5053b6c0_1f7074cc",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 39
+      },
+      "revId": "0b67d273dd144311d8547a71306d36cf3b554a5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7f56fdf_7340552c",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-04T06:53:08Z",
+      "side": 1,
+      "message": "Yes I agree with what Ilya is saying. Whether or not we want to store intermediate computations as reports internally we don\u0027t have to expose them to customers through this API unless we want to. \n\nIf we do want to then I agree with Ananth that this field would be a natural way to do that.",
+      "parentUuid": "0e86e1a3_b1d67b4d",
       "range": {
         "startLine": 135,
         "startChar": 18,
