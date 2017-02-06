@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "abfa005d_7f73d9c7",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-06T05:17:21Z",
+      "side": 1,
+      "message": "Usha, I thought of a reason why I was wrong about my suggestion that you get rid of the member variable \n\nrand *mathrand.Rand\n\nhere (you had it in patcheset 3) and instead use the global functions. If you use the member variable and seed it here then your deterministic random will produce the same sequence of random numbers every time you *construct* a new instance of DeterministicRandom. The way we have it now it will produce the same sequence of random numbers every time you restart the program. The problem with this is that it means that, for example, if you change the order of two tests within ran_util_test.go then the tests will run with different random numbers and that may make the tests more fragile to maintain.\n\nI\u0027m sorry I keep changing my mind on this and causing confusion. Feel free to leave it the way it is now for this CL but consider coming back in a later CL and adding back the member variable.",
+      "range": {
+        "startLine": 38,
+        "startChar": 30,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "f932d3a8fbb26f2656797c012c05f4cbde65b7e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f60c9053_85816f4e",
         "filename": "shuffler/src/util/rand_util.go",
         "patchSetId": 5
