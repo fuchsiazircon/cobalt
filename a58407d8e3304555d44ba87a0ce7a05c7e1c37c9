@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61061cfb_1c1d5925",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-06T20:04:14Z",
+      "side": 1,
+      "message": "the specified",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "a58407d8e3304555d44ba87a0ce7a05c7e1c37c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0c2583c_aa1b564a",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-06T20:04:14Z",
+      "side": 1,
+      "message": "no comma needed",
+      "range": {
+        "startLine": 32,
+        "startChar": 66,
+        "endLine": 32,
+        "endChar": 73
+      },
+      "revId": "a58407d8e3304555d44ba87a0ce7a05c7e1c37c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95c519b5_7e157ec9",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-06T20:04:14Z",
+      "side": 1,
+      "message": "This comment is not applicable anymore now that you take seed as a parameter.",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 70
+      },
+      "revId": "a58407d8e3304555d44ba87a0ce7a05c7e1c37c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
