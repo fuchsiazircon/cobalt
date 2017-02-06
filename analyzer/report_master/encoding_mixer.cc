@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "analyzer/encoding_mixer.h"
+#include "analyzer/report_master/encoding_mixer.h"
 
 #include <memory>
 #include <string>
