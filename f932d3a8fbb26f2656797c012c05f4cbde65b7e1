@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2e9cc47c_17b5aa4a",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-06T18:59:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d522480f_b2ff97ff",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "f932d3a8fbb26f2656797c012c05f4cbde65b7e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d177567f_511ba88c",
         "filename": "shuffler/src/util/rand_util.go",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-04T06:31:10Z",
       "side": 1,
       "message": "The comment needs to work for both implementations so in particular you need to allow for the possibility that an error is returned by the underlying prng. How about:\n\nRandomUint63 returns a uniformly random, 63-bit integer in the range [0, max). |max| must be in the range (0, 2^63). Fails with an error if |max| is invalid or if the underlying source of entropy fails.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 69
+      },
+      "revId": "f932d3a8fbb26f2656797c012c05f4cbde65b7e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99dd33fd_eb0a6e54",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-06T18:59:55Z",
+      "side": 1,
+      "message": "Done. Fixed in all places.",
+      "parentUuid": "d177567f_511ba88c",
       "range": {
         "startLine": 31,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b6d838f0_2c9418b9",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-06T18:59:55Z",
+      "side": 1,
+      "message": "Yep, that was my original thinking too. Able to set the seed is useful for tests. I will change it back for this cl, so that tests are not flaky.",
+      "parentUuid": "abfa005d_7f73d9c7",
+      "range": {
+        "startLine": 38,
+        "startChar": 30,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "f932d3a8fbb26f2656797c012c05f4cbde65b7e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f60c9053_85816f4e",
         "filename": "shuffler/src/util/rand_util.go",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2017-02-04T06:31:10Z",
       "side": 1,
       "message": "Not true",
+      "range": {
+        "startLine": 50,
+        "startChar": 22,
+        "endLine": 50,
+        "endChar": 43
+      },
+      "revId": "f932d3a8fbb26f2656797c012c05f4cbde65b7e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1cb24fc_6060e355",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-06T18:59:55Z",
+      "side": 1,
+      "message": "typo from previous iteration. Removed it.",
+      "parentUuid": "f60c9053_85816f4e",
       "range": {
         "startLine": 50,
         "startChar": 22,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "dccb9e65_f1c6474c",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-06T18:59:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc7f8132_6b3ea2bc",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 69
+      },
+      "revId": "f932d3a8fbb26f2656797c012c05f4cbde65b7e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc016254_57e76560",
         "filename": "shuffler/src/util/rand_util.go",
         "patchSetId": 5
@@ -128,6 +248,30 @@
       "writtenOn": "2017-02-04T06:31:10Z",
       "side": 1,
       "message": "You shouldn\u0027t throw away the error this might return.",
+      "range": {
+        "startLine": 69,
+        "startChar": 12,
+        "endLine": 69,
+        "endChar": 16
+      },
+      "revId": "f932d3a8fbb26f2656797c012c05f4cbde65b7e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c387b203_e3fa541e",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-06T18:59:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc016254_57e76560",
       "range": {
         "startLine": 69,
         "startChar": 12,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "81691f61_04a7fdaa",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-06T18:59:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a06e0f_8d6ea5a9",
+      "range": {
+        "startLine": 81,
+        "startChar": 48,
+        "endLine": 81,
+        "endChar": 69
+      },
+      "revId": "f932d3a8fbb26f2656797c012c05f4cbde65b7e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c0e333d_b6753e33",
         "filename": "shuffler/src/util/rand_util.go",
         "patchSetId": 5
@@ -174,6 +342,30 @@
       "writtenOn": "2017-02-04T06:31:10Z",
       "side": 1,
       "message": "You can call nBig.Uint64() instead.",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 28
+      },
+      "revId": "f932d3a8fbb26f2656797c012c05f4cbde65b7e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "804006cf_15ecb6ee",
+        "filename": "shuffler/src/util/rand_util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-06T18:59:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c0e333d_b6753e33",
       "range": {
         "startLine": 85,
         "startChar": 8,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "47c61baa_a4bf67d7",
+        "filename": "shuffler/src/util/rand_util_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-06T18:59:55Z",
+      "side": 1,
+      "message": "I thought both the tests (deterministic and crypto) using the same constants will be useful for validating the testcases. And it will be a bit redundant to define inside each testcase separately, so thought reusing could be better. I am fine either ways, will change it.",
+      "parentUuid": "af869835_218f2e92",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 5
+      },
+      "revId": "f932d3a8fbb26f2656797c012c05f4cbde65b7e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5da1cb8_f9764b32",
         "filename": "shuffler/src/util/rand_util_test.go",
         "patchSetId": 5
@@ -220,6 +436,30 @@
       "writtenOn": "2017-02-04T06:31:10Z",
       "side": 1,
       "message": "The way I would test the deterministic random is just invoke each function three times and test that the values you get are equal to a particular three values. (You will have to invoke the functions to see what the values will be.) But because they are deterministic the sequence will be the same each time you run the test, so the test will pass once you figure out what the three values are.",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "f932d3a8fbb26f2656797c012c05f4cbde65b7e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49a56351_945b2804",
+        "filename": "shuffler/src/util/rand_util_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-06T18:59:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5da1cb8_f9764b32",
       "range": {
         "startLine": 27,
         "startChar": 5,
