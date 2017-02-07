@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f463a78_bab1c4fd",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-07T19:59:48Z",
+      "side": 1,
+      "message": "I appreciate you thinking about the naming but I don\u0027t like either of your suggestions. PENDING is more vague and PENDING_FOR_START is not grammatically correct. The word pending is not used that way.",
+      "parentUuid": "5ea6e96f_8563ae53",
+      "range": {
+        "startLine": 64,
+        "startChar": 59,
+        "endLine": 64,
+        "endChar": 75
+      },
+      "revId": "4e259064b0aa160e2c0b383c092c361faed3ad88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "377307bf_935d3e1e",
         "filename": "analyzer/store/report_store.h",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-07T18:31:59Z",
       "side": 1,
       "message": "SecondarySlice processing apis seem a bit complex. There are lot of small things that the caller needs to be aware of before calling into this api. We can refactor this in the future once we know how the correlation analysis gets used like: for two params or for more than two and when does it get triggered for each param and in what state they should be in?",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "4e259064b0aa160e2c0b383c092c361faed3ad88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a62014f2_25e133fe",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-07T19:59:48Z",
+      "side": 1,
+      "message": "ack. Yes I agree with your statement.",
+      "parentUuid": "377307bf_935d3e1e",
       "range": {
         "startLine": 90,
         "startChar": 9,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "4a27fb6f_d270c15e",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-07T19:59:48Z",
+      "side": 1,
+      "message": "changed to interval_start_time_seconds.",
+      "parentUuid": "af7412b8_dd34ee82",
+      "range": {
+        "startLine": 214,
+        "startChar": 44,
+        "endLine": 214,
+        "endChar": 59
+      },
+      "revId": "4e259064b0aa160e2c0b383c092c361faed3ad88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0646646a_8e30d59b",
         "filename": "analyzer/store/report_store.h",
         "patchSetId": 7
@@ -105,6 +177,30 @@
       "writtenOn": "2017-02-07T18:31:59Z",
       "side": 1,
       "message": "same here \"in_secs\"",
+      "range": {
+        "startLine": 215,
+        "startChar": 44,
+        "endLine": 215,
+        "endChar": 59
+      },
+      "revId": "4e259064b0aa160e2c0b383c092c361faed3ad88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b9c88cc_819d39c3",
+        "filename": "analyzer/store/report_store.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-07T19:59:48Z",
+      "side": 1,
+      "message": "changed to interval_end_time_seconds.",
+      "parentUuid": "0646646a_8e30d59b",
       "range": {
         "startLine": 215,
         "startChar": 44,
