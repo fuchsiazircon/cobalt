@@ -387,14 +387,14 @@ Status ReportStore::GetReport(const ReportId& report_id,
 
 ReportStore::QueryReportsResponse ReportStore::QueryReports(
     uint32_t customer_id, uint32_t project_id, uint32_t report_config_id,
-    int64_t interval_start_time_seconds, int64_t interval_end_time_seconds,
-    size_t max_results, std::string pagination_token) {
+    int64_t first_timestamp, int64_t limit_timestamp, size_t max_results,
+    std::string pagination_token) {
   QueryReportsResponse query_response;
 
   std::string start_row;
   bool inclusive = true;
   std::string range_start_key = MetadataRangeStartKey(
-      customer_id, project_id, report_config_id, interval_start_time_seconds);
+      customer_id, project_id, report_config_id, first_timestamp);
   if (!pagination_token.empty()) {
     // The pagination token should be the row key of the last row returned the
     // previous time this method was invoked.
@@ -409,7 +409,7 @@ ReportStore::QueryReportsResponse ReportStore::QueryReports(
   }
 
   std::string limit_row = MetadataRangeStartKey(
-      customer_id, project_id, report_config_id, interval_end_time_seconds);
+      customer_id, project_id, report_config_id, limit_timestamp);
 
   if (limit_row <= start_row) {
     query_response.status = kInvalidArguments;
