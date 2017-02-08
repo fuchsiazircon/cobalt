@@ -186,11 +186,11 @@ class ReportStore {
   // Queries the ReportStore for the list of reports that exist for the
   // given |customer_id|, |project_id|, |report_config_id|.
   //
-  // |interval_start_time_seconds| and |interval_end_time_seconds| specify
+  // |first_timestamp| and |limit_timestamp| specify
   // a half-open interval of |creation_time_seconds| that the query is
   // restricted to. That is, the query will only return ReportRecords for which
   // the |creation_time_seconds| field of the |report_id| is in the range
-  // [interval_start_time_seconds, interval_end_time_seconds).
+  // [first_timestamp, limit_timestamp).
   //
   // |max_results| must be positive and at most |max_results| will be returned.
   // The number of returned results may be less than |max_results| for
@@ -211,9 +211,8 @@ class ReportStore {
   // to interpret the response.
   QueryReportsResponse QueryReports(uint32_t customer_id, uint32_t project_id,
                                     uint32_t report_config_id,
-                                    int64_t interval_start_time_seconds,
-                                    int64_t interval_end_time_seconds,
-                                    size_t max_results,
+                                    int64_t first_timestamp,
+                                    int64_t limit_timestamp, size_t max_results,
                                     std::string pagination_token);
 
   static std::string ToString(const ReportId& report_id);
