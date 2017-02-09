@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0684d45e_21ce0df1",
+        "filename": "analyzer/report_master/report_master_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-09T19:41:56Z",
+      "side": 1,
+      "message": "just curious, how different is grpc++?",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "846a8a31f5bfbafeefd34428b06fec5e0603266e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cca1ed8_a1f5de6a",
+        "filename": "analyzer/report_master/report_master_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-09T19:41:56Z",
+      "side": 1,
+      "message": "maybe just pass analyzer_config here.",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "846a8a31f5bfbafeefd34428b06fec5e0603266e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
