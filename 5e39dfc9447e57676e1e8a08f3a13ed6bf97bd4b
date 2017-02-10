@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29c59f65_6b5007da",
+        "filename": "analyzer/report_master/report_executor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-02-10T19:41:10Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 35,
+        "startChar": 59,
+        "endLine": 35,
+        "endChar": 68
+      },
+      "revId": "5e39dfc9447e57676e1e8a08f3a13ed6bf97bd4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9bbcef5_538000e2",
+        "filename": "analyzer/report_master/report_executor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-02-10T19:41:10Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 152,
+        "startChar": 14,
+        "endLine": 152,
+        "endChar": 24
+      },
+      "revId": "5e39dfc9447e57676e1e8a08f3a13ed6bf97bd4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27e697de_3b98fbce",
+        "filename": "analyzer/report_master/report_executor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-02-10T19:41:10Z",
+      "side": 1,
+      "message": "Do you want \"\u0026\u0026\" here?  \"\u0026\" is probably OK but it\u0027s a bit odd for a bool.",
+      "range": {
+        "startLine": 236,
+        "startChar": 52,
+        "endLine": 236,
+        "endChar": 53
+      },
+      "revId": "5e39dfc9447e57676e1e8a08f3a13ed6bf97bd4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9d69180_e6afdcd0",
+        "filename": "analyzer/report_master/report_executor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-02-10T19:41:10Z",
+      "side": 1,
+      "message": "It looks like this is protected by mutex_ and doesn\u0027t need to be atomic?",
+      "revId": "5e39dfc9447e57676e1e8a08f3a13ed6bf97bd4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1757e12f_63796485",
+        "filename": "analyzer/report_master/report_executor_abstract_test.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2017-02-10T19:41:10Z",
+      "side": 1,
+      "message": "\"const char kMetricConfigText[]\" instead?",
+      "revId": "5e39dfc9447e57676e1e8a08f3a13ed6bf97bd4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
