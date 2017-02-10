@@ -71,6 +71,75 @@
     },
     {
       "key": {
+        "uuid": "4e61a889_117955d8",
+        "filename": "analyzer/report_master/report_executor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-10T20:30:54Z",
+      "side": 1,
+      "message": "Can you elaborate what is a dependency chain of reports mean, and how are the reports related - is it for correlation reports or all the reports that are requested by the user?",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 45
+      },
+      "revId": "5e39dfc9447e57676e1e8a08f3a13ed6bf97bd4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f4acd11_739edaa8",
+        "filename": "analyzer/report_master/report_executor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-10T20:30:54Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 142,
+        "startChar": 22,
+        "endLine": 142,
+        "endChar": 37
+      },
+      "revId": "5e39dfc9447e57676e1e8a08f3a13ed6bf97bd4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "302e1e61_2e1f1d7f",
+        "filename": "analyzer/report_master/report_executor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-10T20:30:54Z",
+      "side": 1,
+      "message": "How about calling this report_queue, because all the apis refer to a queue.\n\n\nAlso, what is the difference between ProcessDependencyChain and ProcessReportId? Maybe this can be called as ProcessAllReports(). I don\u0027t think reports are dependent on one another.",
+      "range": {
+        "startLine": 146,
+        "startChar": 59,
+        "endLine": 146,
+        "endChar": 64
+      },
+      "revId": "5e39dfc9447e57676e1e8a08f3a13ed6bf97bd4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9d69180_e6afdcd0",
         "filename": "analyzer/report_master/report_executor.h",
         "patchSetId": 8
