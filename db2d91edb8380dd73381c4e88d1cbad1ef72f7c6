@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a1eec71_631ef832",
+        "filename": "analyzer/report_master/report_executor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-13T23:13:54Z",
+      "side": 1,
+      "message": "This seems a bit huge for # of reports to be generated at any given point of time.",
+      "range": {
+        "startLine": 37,
+        "startChar": 29,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "373aab00_5b8542e8",
+        "filename": "analyzer/report_master/report_executor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-13T23:13:54Z",
+      "side": 1,
+      "message": "maybe call this \"chain\" as in other apis.",
+      "range": {
+        "startLine": 40,
+        "startChar": 57,
+        "endLine": 40,
+        "endChar": 67
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b947f7b7_6562037e",
+        "filename": "analyzer/report_master/report_executor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-13T23:13:54Z",
+      "side": 1,
+      "message": "I think this check might be redundant, if we can make sure that reportID is only generated for non-zero instance_ids and creation_ts. We do this only at the lower api and the highe rlevel just works on a valid ReportId object.",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "acc1aaad_53737c41",
+        "filename": "analyzer/report_master/report_executor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-13T23:13:54Z",
+      "side": 1,
+      "message": "why not use lock_guard here?",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71b7068e_fa3352aa",
+        "filename": "analyzer/report_master/report_executor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-13T23:13:54Z",
+      "side": 1,
+      "message": "This call is not guarded by mutex, is this expected?",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 18
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cecec10_ad28e88a",
+        "filename": "analyzer/report_master/report_executor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-13T23:13:54Z",
+      "side": 1,
+      "message": "nit: How about listing the correlation usecase as an example of dependency chain here.",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b4ff739_d01812df",
+        "filename": "analyzer/report_master/report_executor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-13T23:13:54Z",
+      "side": 1,
+      "message": "This might be a bit redundant from ReportExecutor. It could be a maintenance issue in the future if we change ReportExecutor\u0027s behaviour, this also needs to be changed. like GenerateReport has already been changed to StartReport I think.",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "851e97ff_88dbadf2",
+        "filename": "analyzer/report_master/report_executor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-13T23:13:54Z",
+      "side": 1,
+      "message": "typo: Exits?",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 11
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d012f72_ec7150ac",
+        "filename": "analyzer/report_master/report_executor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-13T23:13:54Z",
+      "side": 1,
+      "message": "Does ProcessDependencyChain use ProcessReportId internally? If not, what is the need for two apis here. The comments seem to mention both the apis does their own thing and not related. Am I missing sthg.",
+      "range": {
+        "startLine": 146,
+        "startChar": 7,
+        "endLine": 146,
+        "endChar": 29
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
