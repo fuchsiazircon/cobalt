@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d5332bc2_fd021919",
+        "filename": "analyzer/report_master/report_executor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:46:15Z",
+      "side": 1,
+      "message": "Well let\u0027s think about what we want from this value. Ideally we want this limit to never be hit because it is awkward to have to return the error that the queue is too big. We want a number that\n(1) Is large enough that if the queue ever grows this large it probably means something is wrong.\n(2) Is small enough that we won\u0027t run out of memory by having the queue be this long.\n\nSo I chose one-hundred thousand. What would you suggest?",
+      "parentUuid": "9a1eec71_631ef832",
+      "range": {
+        "startLine": 37,
+        "startChar": 29,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "373aab00_5b8542e8",
         "filename": "analyzer/report_master/report_executor.cc",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-13T23:13:54Z",
       "side": 1,
       "message": "maybe call this \"chain\" as in other apis.",
+      "range": {
+        "startLine": 40,
+        "startChar": 57,
+        "endLine": 40,
+        "endChar": 67
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "792ea400_2c2a6672",
+        "filename": "analyzer/report_master/report_executor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:46:15Z",
+      "side": 1,
+      "message": "OK changed to CheckReportIdChain() and changed the parameter name to report_id_chain.",
+      "parentUuid": "373aab00_5b8542e8",
       "range": {
         "startLine": 40,
         "startChar": 57,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d1a0ec0f_e21cd640",
+        "filename": "analyzer/report_master/report_executor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:46:15Z",
+      "side": 1,
+      "message": "I added a comment to explain what this is about.",
+      "parentUuid": "b947f7b7_6562037e",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acc1aaad_53737c41",
         "filename": "analyzer/report_master/report_executor.cc",
         "patchSetId": 9
@@ -82,6 +154,30 @@
       "writtenOn": "2017-02-13T23:13:54Z",
       "side": 1,
       "message": "why not use lock_guard here?",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "815b404d_05f414c2",
+        "filename": "analyzer/report_master/report_executor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:46:15Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "acc1aaad_53737c41",
       "range": {
         "startLine": 69,
         "startChar": 9,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f53d7121_b164fc05",
+        "filename": "analyzer/report_master/report_executor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:46:15Z",
+      "side": 1,
+      "message": "Yes it is not necessary to hold a mutex when calling notify.\n\nhttp://en.cppreference.com/w/cpp/thread/condition_variable\n (the lock does not need to be held for notification)",
+      "parentUuid": "71b7068e_fa3352aa",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 18
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cecec10_ad28e88a",
         "filename": "analyzer/report_master/report_executor.h",
         "patchSetId": 9
@@ -128,6 +248,30 @@
       "writtenOn": "2017-02-13T23:13:54Z",
       "side": 1,
       "message": "nit: How about listing the correlation usecase as an example of dependency chain here.",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1111d3d6_14a32327",
+        "filename": "analyzer/report_master/report_executor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cecec10_ad28e88a",
       "range": {
         "startLine": 49,
         "startChar": 6,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "4a7dfb83_a24ea113",
+        "filename": "analyzer/report_master/report_executor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:46:15Z",
+      "side": 1,
+      "message": "This seems like a valid suggestion but just to clarify: Are you asking me to change this comment or are you asking me to change the behavior that this comment describes?",
+      "parentUuid": "1b4ff739_d01812df",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "851e97ff_88dbadf2",
         "filename": "analyzer/report_master/report_executor.h",
         "patchSetId": 9
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "ee7ff816_8d5e4c4e",
+        "filename": "analyzer/report_master/report_executor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "851e97ff_88dbadf2",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 11
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d012f72_ec7150ac",
         "filename": "analyzer/report_master/report_executor.h",
         "patchSetId": 9
@@ -197,6 +389,30 @@
       "writtenOn": "2017-02-13T23:13:54Z",
       "side": 1,
       "message": "Does ProcessDependencyChain use ProcessReportId internally? If not, what is the need for two apis here. The comments seem to mention both the apis does their own thing and not related. Am I missing sthg.",
+      "range": {
+        "startLine": 146,
+        "startChar": 7,
+        "endLine": 146,
+        "endChar": 29
+      },
+      "revId": "db2d91edb8380dd73381c4e88d1cbad1ef72f7c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37355f59_74786d9b",
+        "filename": "analyzer/report_master/report_executor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:46:15Z",
+      "side": 1,
+      "message": "You\u0027re right, I fixed the comment.",
+      "parentUuid": "2d012f72_ec7150ac",
       "range": {
         "startLine": 146,
         "startChar": 7,
