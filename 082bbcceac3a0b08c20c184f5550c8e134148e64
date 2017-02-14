@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0a0496c_82a6e7cf",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:03:31Z",
+      "side": 1,
+      "message": "This is a constructor for ObservationVal. You don\u0027t need to give the definition of an ObservationVal here. How about:\n\nNewObservationVal constructs an ObservationVal that wraps the given |encryptedMessage| and includes the current DayIndex.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "082bbcceac3a0b08c20c184f5550c8e134148e64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29ea5fd9_f81e9bed",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:03:31Z",
+      "side": 1,
+      "message": "This should be a constructor called NewObservationVal().",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "082bbcceac3a0b08c20c184f5550c8e134148e64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2cee9358_8b87b414",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:03:31Z",
+      "side": 1,
+      "message": "If you never expect to pass a nil then maybe you should panic here. Otherwise you will have to check for the nil return value when you call this function.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "082bbcceac3a0b08c20c184f5550c8e134148e64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "526beee7_6a1a9582",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:03:31Z",
+      "side": 1,
+      "message": "not accurate any more",
+      "range": {
+        "startLine": 48,
+        "startChar": 36,
+        "endLine": 49,
+        "endChar": 13
+      },
+      "revId": "082bbcceac3a0b08c20c184f5550c8e134148e64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee3b26db_1bc41657",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:03:31Z",
+      "side": 1,
+      "message": "not accurate anymore",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 44
+      },
+      "revId": "082bbcceac3a0b08c20c184f5550c8e134148e64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "681d73b6_70b7a5c4",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:03:31Z",
+      "side": 1,
+      "message": "Not called ObservationInfo",
+      "range": {
+        "startLine": 55,
+        "startChar": 51,
+        "endLine": 55,
+        "endChar": 66
+      },
+      "revId": "082bbcceac3a0b08c20c184f5550c8e134148e64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a79dfd4b_26d7c33e",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:03:31Z",
+      "side": 1,
+      "message": "I don\u0027t think you will be able to assume that one bucket fits in memory. That\u0027s why we break the bucket up into batches before sending to the analyzer. You are going to need an API that allows you to retrieve the observations in batches instead of getting the whole bucket at once. You can do that in a later CL but please add a comment to that affect now.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 16
+      },
+      "revId": "082bbcceac3a0b08c20c184f5550c8e134148e64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ecd28f6_ca60a23f",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-14T00:03:31Z",
+      "side": 1,
+      "message": "wrong name",
+      "range": {
+        "startLine": 59,
+        "startChar": 44,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "082bbcceac3a0b08c20c184f5550c8e134148e64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
