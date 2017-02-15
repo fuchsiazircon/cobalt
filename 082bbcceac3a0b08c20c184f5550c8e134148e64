@@ -2,6 +2,144 @@
   "comments": [
     {
       "key": {
+        "uuid": "eadc2410_f5d24268",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T07:23:56Z",
+      "side": 1,
+      "message": "2017",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "082bbcceac3a0b08c20c184f5550c8e134148e64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7df70c5c_2507e695",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T07:23:56Z",
+      "side": 1,
+      "message": "Probably you want to panic, no? This would be due only to a programming error I would think.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "082bbcceac3a0b08c20c184f5550c8e134148e64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5eb60ac8_8dbe584a",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T07:23:56Z",
+      "side": 1,
+      "message": "You don\u0027t want to dereference |om| if it is nil.",
+      "range": {
+        "startLine": 79,
+        "startChar": 39,
+        "endLine": 79,
+        "endChar": 42
+      },
+      "revId": "082bbcceac3a0b08c20c184f5550c8e134148e64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94915ed0_21d3fd7f",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T07:23:56Z",
+      "side": 1,
+      "message": "You don\u0027t want to dereference |value| if it is nil.\n\nAlso is it possible for these parameters to be nil? You should only return an error in case of some condition that you cannot control such as input from another process. In case of a programming error you should panic.",
+      "range": {
+        "startLine": 83,
+        "startChar": 42,
+        "endLine": 83,
+        "endChar": 48
+      },
+      "revId": "082bbcceac3a0b08c20c184f5550c8e134148e64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b7b769a_9a727105",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T07:23:56Z",
+      "side": 1,
+      "message": "Same comments as above about this.",
+      "range": {
+        "startLine": 97,
+        "startChar": 49,
+        "endLine": 97,
+        "endChar": 51
+      },
+      "revId": "082bbcceac3a0b08c20c184f5550c8e134148e64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99d57f3d_294c336c",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T07:23:56Z",
+      "side": 1,
+      "message": "What\u0027s going on here? In case of an unmarshalling error you want to break out of the loop and return what you have so far with no error?",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 121,
+        "endChar": 8
+      },
+      "revId": "082bbcceac3a0b08c20c184f5550c8e134148e64",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0a0496c_82a6e7cf",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 10
