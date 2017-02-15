@@ -206,6 +206,329 @@
       "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4318af5e_b10bdc19",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T23:45:47Z",
+      "side": 1,
+      "message": "OK we discussed this in person. You use this just to make sure you have different observations.",
+      "parentUuid": "55068fc9_5ca68c24",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "482db5d2_e97b01a8",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T23:45:47Z",
+      "side": 1,
+      "message": "Document what |i| is for.",
+      "range": {
+        "startLine": 56,
+        "startChar": 45,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cfb1e96_4323f991",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T23:45:47Z",
+      "side": 1,
+      "message": "why defer? Don\u0027t you want to wait until the db is empty before proceeding?",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9353916_079f5dac",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T23:45:47Z",
+      "side": 1,
+      "message": "I don\u0027t think you want this function. Instead I think you want getPersistentStore() and then invoke each test function twice once with NewMemStore() and once with getPersistentStore().",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55c109f3_d45d48bb",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T23:45:47Z",
+      "side": 1,
+      "message": "You don\u0027t seem to be testing that an error is returned. You are testing that an empty slice is returned.",
+      "range": {
+        "startLine": 83,
+        "startChar": 39,
+        "endLine": 83,
+        "endChar": 55
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21e0230f_c8357ca8",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T23:45:47Z",
+      "side": 1,
+      "message": "\"get a status\"?",
+      "range": {
+        "startLine": 83,
+        "startChar": 71,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aaff787_907d289b",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T23:45:47Z",
+      "side": 1,
+      "message": "some?",
+      "range": {
+        "startLine": 101,
+        "startChar": 9,
+        "endLine": 101,
+        "endChar": 13
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a25814e9_9baf6b91",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T23:45:47Z",
+      "side": 1,
+      "message": "\"saved metrics\"?",
+      "range": {
+        "startLine": 130,
+        "startChar": 17,
+        "endLine": 130,
+        "endChar": 30
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfe80bc9_8781f4e9",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T23:45:47Z",
+      "side": 1,
+      "message": "keys?",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 131,
+        "endChar": 12
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68ea8c11_ee1a89f5",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T23:45:47Z",
+      "side": 1,
+      "message": "const size \u003d 10",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 12
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8f94ab1_0d6af9b0",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T23:45:47Z",
+      "side": 1,
+      "message": "\"metrics\"?",
+      "range": {
+        "startLine": 155,
+        "startChar": 21,
+        "endLine": 155,
+        "endChar": 28
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f141e22a_995402dd",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T23:45:47Z",
+      "side": 1,
+      "message": "\"keys\" or \"metadata keys\"",
+      "range": {
+        "startLine": 160,
+        "startChar": 62,
+        "endLine": 160,
+        "endChar": 69
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68e2285f_05fec8f7",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T23:45:47Z",
+      "side": 1,
+      "message": "I  think you are making this more complicated than it has to be. I\u0027m not sure randomness is helpful to you here. Why don\u0027t you just make 100 buckets and for i \u003d 1 to 100 add i different observations to bucket number i? Then you have a deterministic set of observations and you can query and check that you get back what you expect.\n\nIf you do end up wanting randomness, why don\u0027t you use your deterministic random here?",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 24
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "397016da_7fd960e3",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T23:45:47Z",
+      "side": 1,
+      "message": "really? we should understand that.",
+      "range": {
+        "startLine": 207,
+        "startChar": 53,
+        "endLine": 207,
+        "endChar": 72
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
