@@ -260,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "501e3d01_00d6f18e",
+        "filename": "shuffler/shuffler_db.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-15T19:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2330fa_cfb2a413",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 60
+      },
+      "revId": "4cab115a46bcd84fb9fe9a6a75173117e74fe169",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fe3b250_b871e7ee",
         "filename": "shuffler/shuffler_db.proto",
         "patchSetId": 8
@@ -271,6 +295,30 @@
       "writtenOn": "2017-02-13T23:48:04Z",
       "side": 1,
       "message": "Suggestion for rewording. Note that your current computation uses UTC not local time but I think that is fine. Just use that.\n\n|arrival_day_index| is used to store the day on which the observation arrived at the Shuffler for the purpose of tracking the age of the observation. The |arrival_day_index| is the number of days since day zero of the Unix epoch, January 1, 1970, at the arrival time, in the UTC time zone.",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "4cab115a46bcd84fb9fe9a6a75173117e74fe169",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9154d3fc_bd86b4a8",
+        "filename": "shuffler/shuffler_db.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-15T19:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fe3b250_b871e7ee",
       "range": {
         "startLine": 27,
         "startChar": 5,
@@ -306,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "5aa35ba0_13f1015e",
+        "filename": "shuffler/shuffler_db.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-15T19:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1acb997_4ba6944b",
+      "range": {
+        "startLine": 30,
+        "startChar": 9,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "4cab115a46bcd84fb9fe9a6a75173117e74fe169",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01abcdf5_28573608",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 8
@@ -317,6 +389,24 @@
       "writtenOn": "2017-02-13T23:48:04Z",
       "side": 1,
       "message": "Either move type Store interface to the top of this file or else add a file-level comment here so that a reader opening up this file gets the big picture of what this file is for.",
+      "revId": "4cab115a46bcd84fb9fe9a6a75173117e74fe169",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ac9a982_ceb0650c",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-15T19:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01abcdf5_28573608",
       "revId": "4cab115a46bcd84fb9fe9a6a75173117e74fe169",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -346,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "ba54c259_357ab3ca",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-15T19:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc5bc8d_21d0c7e6",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "4cab115a46bcd84fb9fe9a6a75173117e74fe169",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63dcdf22_2e836055",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 8
@@ -357,6 +471,30 @@
       "writtenOn": "2017-02-13T23:48:04Z",
       "side": 1,
       "message": "Actually leap years are already handled by this code. This code works fine and does not need to change. It computes the day index based on the current time in UTC, not local time. But that is fine. Just use that.",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 74
+      },
+      "revId": "4cab115a46bcd84fb9fe9a6a75173117e74fe169",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24afb27a_4462ad1f",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-15T19:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63dcdf22_2e836055",
       "range": {
         "startLine": 26,
         "startChar": 1,
