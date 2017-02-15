@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1144c79c_841b06ba",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T21:09:16Z",
+      "side": 1,
+      "message": "grammar: or returns an error.",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47858b87_1ca456a4",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T21:09:16Z",
+      "side": 1,
+      "message": "This makes it sound as if your code will return an error if there are too many values to fit in memory. Is that what you want? That doesn\u0027t really make sense to me because you don\u0027t want to write any client code that would know how to react to such an error as that would be a waste of time as this logic is just temporary. Just assume for now that it does fit in memory and fix that later.",
+      "range": {
+        "startLine": 32,
+        "startChar": 54,
+        "endLine": 33,
+        "endChar": 33
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2604e8ef_5ed7fc09",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T21:09:16Z",
+      "side": 1,
+      "message": "There are no natural ranges as the ObservationVals are sorted randomly. You just want some kind of a pagination token. Take a look at what I did in the ObservationStore and ReportStore in the analyzer. (Just an fyi, not for this CL)",
+      "range": {
+        "startLine": 34,
+        "startChar": 60,
+        "endLine": 34,
+        "endChar": 78
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56411ed8_7b166b9a",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T21:09:16Z",
+      "side": 1,
+      "message": "\"in the store\"",
+      "range": {
+        "startLine": 38,
+        "startChar": 66,
+        "endLine": 38,
+        "endChar": 71
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7a47aee_9213e0f8",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T21:09:16Z",
+      "side": 1,
+      "message": "the given",
+      "range": {
+        "startLine": 38,
+        "startChar": 76,
+        "endLine": 38,
+        "endChar": 77
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c46d9c15_0c7a46b2",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T21:09:16Z",
+      "side": 1,
+      "message": "Can you change this to\nGetDayIndexUtc(time Time) uint32\n\nand then invoke it with time.Now(). That way you can make this testable. Can you please add a test for it then.",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51f5aef7_ea017cc2",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T21:09:16Z",
+      "side": 1,
+      "message": "This is unusual for a constructor. If you want to do this then specify that you do it in the function comments. Alternatively panic here and check for nil before invoking this function.",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 12
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "029ff46f_4916cc9e",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T21:09:16Z",
+      "side": 1,
+      "message": "Why make pubKey be a parameter to this function? It is not at all relevant to what you are testing. Just leave the pub key empty, no?",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55068fc9_5ca68c24",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-15T21:09:16Z",
+      "side": 1,
+      "message": "This is not necessary for testing the data store I think as no code will ever read these bytes. No point complicating the test with mock data that will be ignored.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
