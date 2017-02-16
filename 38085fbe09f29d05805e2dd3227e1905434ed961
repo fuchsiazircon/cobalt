@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b45cacdc_6f111e9c",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T05:15:56Z",
+      "side": 1,
+      "message": "I don\u0027t think you ever wrote a test for this.",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5478861_ee4e3b65",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 13
