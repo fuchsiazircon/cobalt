@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5478861_ee4e3b65",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T05:14:17Z",
+      "side": 1,
+      "message": "This is just a nit, feel free to leave it as is if you want. But this takes a lot of words and doesn\u0027t buy you anything. I would just do\ncreateObservationMetadata(i, i , i, i) and then say here \"i is used as the customer project and metric ID and as the day index.\n\nAlternatively have CreateObservationMetadata only take day_index and always set all of the other parameters to 1 and then call this variable day_index.",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 77
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae8e169b_24dc8e52",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T05:14:17Z",
+      "side": 1,
+      "message": "I don\u0027t think this defer actually does anything useful. It simply causes os.RemoveAll() to execute after the function body returns. Since your function body is empty other than the defer this is equivalent to not having the defer.",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 6
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e759f2f_96618796",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T05:14:17Z",
+      "side": 1,
+      "message": "I guess the reason for having this test in addition to the one below is that you actually do the DeepEquals test here but not below. You should probably explain that and make that the point of this test. Don\u0027t even bother with testing anything else besides that here since it is redundant seeing as you are doing that test below.",
+      "range": {
+        "startLine": 110,
+        "startChar": 34,
+        "endLine": 110,
+        "endChar": 55
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "376ed464_6ab0338b",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T05:14:17Z",
+      "side": 1,
+      "message": "wrong name",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1b810c9_153dc8b0",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T05:14:17Z",
+      "side": 1,
+      "message": "just one I thought?",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 25
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eabb5c3b_21b6cb4d",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T05:14:17Z",
+      "side": 1,
+      "message": "wrong name",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 31
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc341530_638aa25c",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T05:14:17Z",
+      "side": 1,
+      "message": "why do you need this line?",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55568ef1_f91c00aa",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T05:14:17Z",
+      "side": 1,
+      "message": "why do you want to test len(keys)\u003d\u003d0 separately when just below you are testing len(keys) \u003d\u003d size?",
+      "range": {
+        "startLine": 177,
+        "startChar": 32,
+        "endLine": 177,
+        "endChar": 46
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a436733_f28266aa",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T05:14:17Z",
+      "side": 1,
+      "message": "Instead of this how about a loop where you test GetObservations and GetNumObservations on every bucket? With this new scheme you know exactly what should be in every bucket.",
+      "range": {
+        "startLine": 183,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 70
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5854745_cbaa6306",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T05:14:17Z",
+      "side": 1,
+      "message": "go routines?",
+      "range": {
+        "startLine": 229,
+        "startChar": 3,
+        "endLine": 229,
+        "endChar": 12
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3ef1da2_8e5ca5cb",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T05:14:17Z",
+      "side": 1,
+      "message": "Why is this test only for MemStore? Couldn\u0027t you do this same test for the interface like all of the other tests?",
+      "range": {
+        "startLine": 231,
+        "startChar": 1,
+        "endLine": 231,
+        "endChar": 23
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7d1a2ae_eb7f0776",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T05:14:17Z",
+      "side": 1,
+      "message": "Instead of this test how about a test that both implementations are doing some shuffling. It is more important to know that the real implementation shuffles. Maybe just confirm that the ObservationVals come back in a different order than they were written?",
+      "range": {
+        "startLine": 295,
+        "startChar": 5,
+        "endLine": 295,
+        "endChar": 24
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
