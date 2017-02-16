@@ -2,6 +2,305 @@
   "comments": [
     {
       "key": {
+        "uuid": "886fa5f2_86b9bf97",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T06:16:36Z",
+      "side": 1,
+      "message": "Usha remember our conversation today about how you return a gRPC status code. The answer is here:\n\nhttps://godoc.org/google.golang.org/grpc#Errorf\n\nhttps://github.com/grpc/grpc-go/blob/master/rpc_util.go#L409\n\nYou use the ErrorF function and that produces an error that you return that encapsulates the gRPC status and error message you want to return.\n\nIf you don\u0027t do this and just return an arbitrary Go error then the gRPC error status will always be UNKNOWN.",
+      "range": {
+        "startLine": 65,
+        "startChar": 14,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab9ce8fa_7f1a4ffa",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T06:16:36Z",
+      "side": 1,
+      "message": "use grpc.ErrorF() with codes.InvalidArgument.",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2eeb409b_28cdfdb8",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T06:16:36Z",
+      "side": 1,
+      "message": "Here is the right place to check for a nil MetaData rather than doing it inside of AddObservation because here you can give a good error message.\n\nYou should do\nif (batch.GetMetaData() \u003d\u003d nil) {\n  return grpc.ErrorF(codes.InvalidArgument, \"The Envelope\u0027s MetaData field is not set.\")\n}",
+      "range": {
+        "startLine": 87,
+        "startChar": 34,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "228b50a6_270bcef7",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T06:16:36Z",
+      "side": 1,
+      "message": "comment please",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 11
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b146acb5_85ceaa15",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T06:16:36Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "308b2b57_664a4de8",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T06:16:36Z",
+      "side": 1,
+      "message": "This is a constructor. Call it NewLevelDBStore().",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51e65ce9_4abc9bd6",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T06:16:36Z",
+      "side": 1,
+      "message": "No need for the format since you know dbFilePath is empty.",
+      "range": {
+        "startLine": 53,
+        "startChar": 74,
+        "endLine": 53,
+        "endChar": 84
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ae24314_e189b4a6",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T06:16:36Z",
+      "side": 1,
+      "message": "Does defer buy you anything here? Wouldn\u0027t it work as well to not use defer?",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 8
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a374352_45fe754b",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T06:16:36Z",
+      "side": 1,
+      "message": "It seems funny to set a member variable to a global constant in a constructor. Why not just use the global constant and eliminate the member variable?",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c77d4e8_824ca93a",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T06:16:36Z",
+      "side": 1,
+      "message": "You don\u0027t need the values here only the keys. It would be nice to find a way to read only the keys and not the values. I looked through the LevelDB documentation and I couldn\u0027t find a way to do it.",
+      "range": {
+        "startLine": 78,
+        "startChar": 40,
+        "endLine": 78,
+        "endChar": 43
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efc23c63_0dbf157f",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T06:16:36Z",
+      "side": 1,
+      "message": "Instead of fmt.ErrorF use grpc.Errorf\n\nhttps://godoc.org/google.golang.org/grpc#Errorf\n\nThis will return a gRPC error in which you can specify an error code. This will be important because the gRPC interface to the Shuffler will be the main interface that Cobatl customers will use so we want it to be user frienddly. We want to return meaningful status and error codes.\n\nUse this page to help you understand which status code to use\nhttp://www.grpc.io/grpc/cpp/namespacegrpc.html#aff1730578c90160528f6a8d67ef5c43b\n\nSee my comment in receiver.go about this. I think this is the wrong layer in which to form the error message. I think in this case the status code to use is INVALID_ARGMENT and the message instead of \"Invalid key\" should be something like \"Envelope contained a null ObservationMetadata\". But then this is the wrong layer to make sense of that error messge. I think in this layer you should panic if ObservationMetadata is nil.",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 34
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "075cb33c_bdfdf851",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T06:16:36Z",
+      "side": 1,
+      "message": "I think you should panic here. val can never be nil because you construct an ObservationVal yourself in reciever.go.",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 14
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b3421dd_8b9dcb38",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T06:16:36Z",
+      "side": 1,
+      "message": "Either here or in the calling code in receiver.go you should make sure to return a grpc Error. Its probably easiest for you to just use grpc Errors everywhere. Just replace fmt.Errorf with grpc.Errorf everywhere.",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 12
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b45cacdc_6f111e9c",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 13
