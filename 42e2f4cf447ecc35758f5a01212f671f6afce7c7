@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb8e266e_43316eb5",
+        "filename": "analyzer/report_master/report_master_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T00:11:43Z",
+      "side": 1,
+      "message": "Ok I changed the names to\nReportIdToString and ReportIdFromString.",
+      "parentUuid": "23ebf634_14d1fbf2",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "42e2f4cf447ecc35758f5a01212f671f6afce7c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be7e50e6_324bda63",
         "filename": "analyzer/report_master/report_master_service.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-15T22:02:04Z",
       "side": 1,
       "message": "what is a string form of report_id?",
+      "range": {
+        "startLine": 72,
+        "startChar": 65,
+        "endLine": 72,
+        "endChar": 76
+      },
+      "revId": "42e2f4cf447ecc35758f5a01212f671f6afce7c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "569d090c_13e885ba",
+        "filename": "analyzer/report_master/report_master_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T00:11:43Z",
+      "side": 1,
+      "message": "If you look at report_master.proto (the public API) you can see that |report_id| is represented as a string.",
+      "parentUuid": "be7e50e6_324bda63",
       "range": {
         "startLine": 72,
         "startChar": 65,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ef18e522_28e8f56d",
+        "filename": "analyzer/report_master/report_master_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T00:11:43Z",
+      "side": 1,
+      "message": "I added some more words to the comment. By the public API I mean the gRPC API. By the internal API I mean the API to ReportStore.",
+      "parentUuid": "aba37ede_e5e71e12",
+      "range": {
+        "startLine": 88,
+        "startChar": 27,
+        "endLine": 88,
+        "endChar": 71
+      },
+      "revId": "42e2f4cf447ecc35758f5a01212f671f6afce7c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a1d9116_c2016814",
         "filename": "analyzer/report_master/report_master_service.cc",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2017-02-15T22:02:04Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 90,
+        "startChar": 52,
+        "endLine": 90,
+        "endChar": 58
+      },
+      "revId": "42e2f4cf447ecc35758f5a01212f671f6afce7c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3354bfde_2e261275",
+        "filename": "analyzer/report_master/report_master_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T00:11:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a1d9116_c2016814",
       "range": {
         "startLine": 90,
         "startChar": 52,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "8b6bae62_2c86f34b",
+        "filename": "analyzer/report_master/report_master_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T00:11:43Z",
+      "side": 1,
+      "message": "Changed to MakeReportMetadata",
+      "parentUuid": "62985e3c_a177945a",
+      "range": {
+        "startLine": 92,
+        "startChar": 13,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "42e2f4cf447ecc35758f5a01212f671f6afce7c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08c42d73_75ad27bb",
         "filename": "analyzer/report_master/report_master_service.cc",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "fefb11e7_0b4bdc37",
+        "filename": "analyzer/report_master/report_master_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T00:11:43Z",
+      "side": 1,
+      "message": "That doesn\u0027t seem right to me. If we want confidence that CreateSecondarySlice() is not buggy the way to achieve that is to have a test for that function (which we do have.) Testing it at runtime is not useful in my opinion.",
+      "parentUuid": "08c42d73_75ad27bb",
+      "range": {
+        "startLine": 334,
+        "startChar": 22,
+        "endLine": 334,
+        "endChar": 31
+      },
+      "revId": "42e2f4cf447ecc35758f5a01212f671f6afce7c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b38fb66c_55fd2c78",
         "filename": "analyzer/report_master/report_master_service.h",
         "patchSetId": 3
@@ -151,6 +295,30 @@
       "writtenOn": "2017-02-15T22:02:04Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 68,
+        "startChar": 25,
+        "endLine": 68,
+        "endChar": 32
+      },
+      "revId": "42e2f4cf447ecc35758f5a01212f671f6afce7c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b191bc1_8583fce8",
+        "filename": "analyzer/report_master/report_master_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-16T00:11:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b38fb66c_55fd2c78",
       "range": {
         "startLine": 68,
         "startChar": 25,
