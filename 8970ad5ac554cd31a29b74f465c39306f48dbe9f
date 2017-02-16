@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "067ce8e0_18826e0e",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1144c79c_841b06ba",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47858b87_1ca456a4",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "92aca49a_367b4419",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47858b87_1ca456a4",
+      "range": {
+        "startLine": 32,
+        "startChar": 54,
+        "endLine": 33,
+        "endChar": 33
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2604e8ef_5ed7fc09",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 12
@@ -59,6 +107,30 @@
       "writtenOn": "2017-02-15T21:09:16Z",
       "side": 1,
       "message": "There are no natural ranges as the ObservationVals are sorted randomly. You just want some kind of a pagination token. Take a look at what I did in the ObservationStore and ReportStore in the analyzer. (Just an fyi, not for this CL)",
+      "range": {
+        "startLine": 34,
+        "startChar": 60,
+        "endLine": 34,
+        "endChar": 78
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca095d48_7aeda61f",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "ack. Removed the range word, and kept the description at a high level. I will specify the actual details like pagination token etc while implementing it.",
+      "parentUuid": "2604e8ef_5ed7fc09",
       "range": {
         "startLine": 34,
         "startChar": 60,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "2013824f_8a1f6c20",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7a47aee_9213e0f8",
+      "range": {
+        "startLine": 38,
+        "startChar": 76,
+        "endLine": 38,
+        "endChar": 77
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c46d9c15_0c7a46b2",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 12
@@ -128,6 +224,30 @@
       "writtenOn": "2017-02-15T21:09:16Z",
       "side": 1,
       "message": "Can you change this to\nGetDayIndexUtc(time Time) uint32\n\nand then invoke it with time.Now(). That way you can make this testable. Can you please add a test for it then.",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9304b420_3930c7b4",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c46d9c15_0c7a46b2",
       "range": {
         "startLine": 53,
         "startChar": 5,
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "27694717_12d23018",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51f5aef7_ea017cc2",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 12
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "029ff46f_4916cc9e",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 12
@@ -174,6 +318,30 @@
       "writtenOn": "2017-02-15T21:09:16Z",
       "side": 1,
       "message": "Why make pubKey be a parameter to this function? It is not at all relevant to what you are testing. Just leave the pub key empty, no?",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cbea8a2_349d8c5c",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "It is used for generating different encMsg blobs, but we can achieve that using random cipherText anyways. So, getting rid of pubKey as a variable here.",
+      "parentUuid": "029ff46f_4916cc9e",
       "range": {
         "startLine": 42,
         "startChar": 32,
@@ -233,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "e3ec907e_8ccb710e",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4318af5e_b10bdc19",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "482db5d2_e97b01a8",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 12
@@ -244,6 +436,30 @@
       "writtenOn": "2017-02-15T23:45:47Z",
       "side": 1,
       "message": "Document what |i| is for.",
+      "range": {
+        "startLine": 56,
+        "startChar": 45,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "194d685b_b0b603fe",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "482db5d2_e97b01a8",
       "range": {
         "startLine": 56,
         "startChar": 45,
@@ -279,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "a34ec8b7_6dcc2804",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "This function gets invoked in each test, which makes sure to cleanup the db before exiting the test (thats why defer is used). Or another way to do this is to manually remove the db both before starting test and finishing the test. I thought this was cleaner.",
+      "parentUuid": "9cfb1e96_4323f991",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9353916_079f5dac",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 12
@@ -290,6 +530,30 @@
       "writtenOn": "2017-02-15T23:45:47Z",
       "side": 1,
       "message": "I don\u0027t think you want this function. Instead I think you want getPersistentStore() and then invoke each test function twice once with NewMemStore() and once with getPersistentStore().",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddbabf5b_0c1947a0",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9353916_079f5dac",
       "range": {
         "startLine": 70,
         "startChar": 5,
@@ -325,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "c4c0cdfe_2702368f",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55c109f3_d45d48bb",
+      "range": {
+        "startLine": 83,
+        "startChar": 39,
+        "endLine": 83,
+        "endChar": 55
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21e0230f_c8357ca8",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 12
@@ -336,6 +624,30 @@
       "writtenOn": "2017-02-15T23:45:47Z",
       "side": 1,
       "message": "\"get a status\"?",
+      "range": {
+        "startLine": 83,
+        "startChar": 71,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f8621d6_229ec9c7",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21e0230f_c8357ca8",
       "range": {
         "startLine": 83,
         "startChar": 71,
@@ -371,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "3a76e3fa_3cb984a4",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aaff787_907d289b",
+      "range": {
+        "startLine": 101,
+        "startChar": 9,
+        "endLine": 101,
+        "endChar": 13
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a25814e9_9baf6b91",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 12
@@ -382,6 +718,30 @@
       "writtenOn": "2017-02-15T23:45:47Z",
       "side": 1,
       "message": "\"saved metrics\"?",
+      "range": {
+        "startLine": 130,
+        "startChar": 17,
+        "endLine": 130,
+        "endChar": 30
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0a3be0d_0ba32682",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a25814e9_9baf6b91",
       "range": {
         "startLine": 130,
         "startChar": 17,
@@ -417,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "76da0b9d_e63dded9",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfe80bc9_8781f4e9",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 131,
+        "endChar": 12
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68ea8c11_ee1a89f5",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 12
@@ -428,6 +812,30 @@
       "writtenOn": "2017-02-15T23:45:47Z",
       "side": 1,
       "message": "const size \u003d 10",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 12
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dcd4f41a_2df8e606",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68ea8c11_ee1a89f5",
       "range": {
         "startLine": 153,
         "startChar": 2,
@@ -463,6 +871,30 @@
     },
     {
       "key": {
+        "uuid": "759c5062_0d1f5936",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "s/metrics/keys everywhere.",
+      "parentUuid": "e8f94ab1_0d6af9b0",
+      "range": {
+        "startLine": 155,
+        "startChar": 21,
+        "endLine": 155,
+        "endChar": 28
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f141e22a_995402dd",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 12
@@ -474,6 +906,30 @@
       "writtenOn": "2017-02-15T23:45:47Z",
       "side": 1,
       "message": "\"keys\" or \"metadata keys\"",
+      "range": {
+        "startLine": 160,
+        "startChar": 62,
+        "endLine": 160,
+        "endChar": 69
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b7d04dd_dbf183eb",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f141e22a_995402dd",
       "range": {
         "startLine": 160,
         "startChar": 62,
@@ -509,6 +965,30 @@
     },
     {
       "key": {
+        "uuid": "bf0525d0_a566ba09",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68e2285f_05fec8f7",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 24
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "397016da_7fd960e3",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 12
@@ -520,6 +1000,30 @@
       "writtenOn": "2017-02-15T23:45:47Z",
       "side": 1,
       "message": "really? we should understand that.",
+      "range": {
+        "startLine": 207,
+        "startChar": 53,
+        "endLine": 207,
+        "endChar": 72
+      },
+      "revId": "8970ad5ac554cd31a29b74f465c39306f48dbe9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65a21e4c_7230f8f5",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-16T01:11:07Z",
+      "side": 1,
+      "message": "I saw this while using two databases for metadata and observations in my earlier proposal. I think it was flaky because the transactions weren\u0027t atomic. Now that we had a new design I confirmed this is no longer an issue.",
+      "parentUuid": "397016da_7fd960e3",
       "range": {
         "startLine": 207,
         "startChar": 53,
