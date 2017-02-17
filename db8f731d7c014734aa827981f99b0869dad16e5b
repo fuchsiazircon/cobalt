@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19dd1445_5061e33c",
+        "filename": "shuffler/src/config/config_v0.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-17T22:50:16Z",
+      "side": 1,
+      "message": "Usha, I think the analyzer_url should be a flag passed to the shuffler rather than an element of the configuration. One should be able to decide to move the Analyzer Service to a different port without having to update the checked-in config file.",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "db8f731d7c014734aa827981f99b0869dad16e5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
