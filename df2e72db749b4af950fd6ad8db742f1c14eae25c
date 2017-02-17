@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cee2a7f0_ae91f3f2",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-17T18:28:45Z",
+      "side": 1,
+      "message": "It doesn\u0027t make sense to have a path hard-coded here and certainly this path doesn\u0027t make sense outside of a build environment. Here are two options:\n\n(1) Demand that there is always a path specified. Is there ever a reason, even in your tests, that you need to invoke main without specifying a path to a config file?\n\n(2) Allow the path to be empty but then don\u0027t read a config file at all and instead use hard-coded constant values.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "df2e72db749b4af950fd6ad8db742f1c14eae25c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36acb25a_06bb3f6b",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-17T18:28:45Z",
+      "side": 1,
+      "message": "Instead of \"Dispatch\" (which sounds like it might be dispatching once) how about \"Run\". Then the line would look like:\n\ngo dispatcher.Run() which scans pretty well. You are starting a go routine in which the Dispatcher will run.\n\nwdyt?",
+      "range": {
+        "startLine": 68,
+        "startChar": 15,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "df2e72db749b4af950fd6ad8db742f1c14eae25c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14be0719_b0e77fb1",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-17T18:28:45Z",
+      "side": 1,
+      "message": "the reason you are passing the GrpcAnalyzer in as a separate argument is so that you can mock it in tests, right? That seems like a good idea.\n\nI find the name GrpcAnalyzer confusing. Is it analyzing Grpc?\n\nHow about \"AnalyzerClient\"",
+      "range": {
+        "startLine": 68,
+        "startChar": 63,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "df2e72db749b4af950fd6ad8db742f1c14eae25c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abb9d255_1ef6bc2f",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-17T18:28:45Z",
+      "side": 1,
+      "message": "This isn\u0027t necessary. That check is important for cases where you are going to spam many messages. Here you are logging a single start-up message. Just always do it.",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 13
+      },
+      "revId": "df2e72db749b4af950fd6ad8db742f1c14eae25c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eea48e29_1c21d892",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-17T18:28:45Z",
+      "side": 1,
+      "message": "A more traditional wording is \"Shuffler started on port...\"",
+      "range": {
+        "startLine": 73,
+        "startChar": 13,
+        "endLine": 73,
+        "endChar": 52
+      },
+      "revId": "df2e72db749b4af950fd6ad8db742f1c14eae25c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47ea944e_ae57b939",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-17T18:28:45Z",
+      "side": 1,
+      "message": "Similarly I wonder if this should be receiver.Run()?\n\nReceiveAndStore sounds like an action that occurs once rather than a run loop.",
+      "range": {
+        "startLine": 75,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 25
+      },
+      "revId": "df2e72db749b4af950fd6ad8db742f1c14eae25c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
