@@ -22,6 +22,30 @@
       "revId": "db8f731d7c014734aa827981f99b0869dad16e5b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2401af5e_2b902eea",
+        "filename": "shuffler/src/config/config_v0.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-17T23:09:46Z",
+      "side": 1,
+      "message": "This was originally listed as a flag but then we changed the behaviour to config only. For now, I can leave as-is or  reintroduce the flag. Technically analyzer_url should be coming from the encoder based on our initial design though.",
+      "parentUuid": "19dd1445_5061e33c",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "db8f731d7c014734aa827981f99b0869dad16e5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
