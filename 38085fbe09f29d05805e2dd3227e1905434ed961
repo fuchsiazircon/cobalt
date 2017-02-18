@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "75733547_389ade68",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "886fa5f2_86b9bf97",
+      "range": {
+        "startLine": 65,
+        "startChar": 14,
+        "endLine": 65,
+        "endChar": 24
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab9ce8fa_7f1a4ffa",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c3f36bb7_39506c67",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ab9ce8fa_7f1a4ffa",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2eeb409b_28cdfdb8",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 13
@@ -59,6 +107,30 @@
       "writtenOn": "2017-02-16T06:16:36Z",
       "side": 1,
       "message": "Here is the right place to check for a nil MetaData rather than doing it inside of AddObservation because here you can give a good error message.\n\nYou should do\nif (batch.GetMetaData() \u003d\u003d nil) {\n  return grpc.ErrorF(codes.InvalidArgument, \"The Envelope\u0027s MetaData field is not set.\")\n}",
+      "range": {
+        "startLine": 87,
+        "startChar": 34,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd5c5229_c029e964",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "2eeb409b_28cdfdb8",
       "range": {
         "startLine": 87,
         "startChar": 34,
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "e2c7e3a0_a04370f5",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "MOved to key_util.go, and also added a comment.",
+      "parentUuid": "228b50a6_270bcef7",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 11
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9facac0e_2b20707d",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b146acb5_85ceaa15",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "308b2b57_664a4de8",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 13
@@ -128,6 +248,30 @@
       "writtenOn": "2017-02-16T06:16:36Z",
       "side": 1,
       "message": "This is a constructor. Call it NewLevelDBStore().",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87b65978_44790ee6",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "308b2b57_664a4de8",
       "range": {
         "startLine": 51,
         "startChar": 5,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "c56aa721_3ecb7eb2",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51e65ce9_4abc9bd6",
+      "range": {
+        "startLine": 53,
+        "startChar": 74,
+        "endLine": 53,
+        "endChar": 84
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ae24314_e189b4a6",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 13
@@ -174,6 +342,30 @@
       "writtenOn": "2017-02-16T06:16:36Z",
       "side": 1,
       "message": "Does defer buy you anything here? Wouldn\u0027t it work as well to not use defer?",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 8
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efc17eec_9da6c56c",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ae24314_e189b4a6",
       "range": {
         "startLine": 57,
         "startChar": 2,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "5c13c497_53bbf1e1",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "earlier this value was used to restrict the random identifiers range for each key prefix. Later I moved this functionality to key_util.go. I moved this constant too.",
+      "parentUuid": "6a374352_45fe754b",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c77d4e8_824ca93a",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 13
@@ -220,6 +436,30 @@
       "writtenOn": "2017-02-16T06:16:36Z",
       "side": 1,
       "message": "You don\u0027t need the values here only the keys. It would be nice to find a way to read only the keys and not the values. I looked through the LevelDB documentation and I couldn\u0027t find a way to do it.",
+      "range": {
+        "startLine": 78,
+        "startChar": 40,
+        "endLine": 78,
+        "endChar": 43
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8cb1d517_5dfa6efd",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "I am using the key not the value. The api to invoke value is iter.Value().\n\nYes, go leveldb apis are a bit restricted. There are not many advanced features exposed yet.",
+      "parentUuid": "3c77d4e8_824ca93a",
       "range": {
         "startLine": 78,
         "startChar": 40,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "1ccaf037_15a3b435",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Thanks Mitch for the link. Moving to grpc Errors will be a big change and I would like to migrate all of SHuffler code to that new error type in a separate cl. For now, I replaced this with panic, and added extra check at the receiver layer.",
+      "parentUuid": "efc23c63_0dbf157f",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 34
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "075cb33c_bdfdf851",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 13
@@ -266,6 +530,30 @@
       "writtenOn": "2017-02-16T06:16:36Z",
       "side": 1,
       "message": "I think you should panic here. val can never be nil because you construct an ObservationVal yourself in reciever.go.",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 14
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16a40100_4d457373",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "I wanted to keep this api generic, so thought instead of returning panic, returning error might have a graceful shutdown. \n\nI will add a comment and replace this to panic mode.",
+      "parentUuid": "075cb33c_bdfdf851",
       "range": {
         "startLine": 108,
         "startChar": 4,
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "19960e47_12777352",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "yep, will do it in the subsequent cl.",
+      "parentUuid": "2b3421dd_8b9dcb38",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 12
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b45cacdc_6f111e9c",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 13
@@ -312,6 +624,30 @@
       "writtenOn": "2017-02-16T05:15:56Z",
       "side": 1,
       "message": "I don\u0027t think you ever wrote a test for this.",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db3f2131_640d323c",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Divided the tests into three files. Store_test.go includes the test for day index. ptal.",
+      "parentUuid": "b45cacdc_6f111e9c",
       "range": {
         "startLine": 52,
         "startChar": 5,
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "3f2ec6ce_d199870b",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5478861_ee4e3b65",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 77
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae8e169b_24dc8e52",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 13
@@ -358,6 +718,30 @@
       "writtenOn": "2017-02-16T05:14:17Z",
       "side": 1,
       "message": "I don\u0027t think this defer actually does anything useful. It simply causes os.RemoveAll() to execute after the function body returns. Since your function body is empty other than the defer this is equivalent to not having the defer.",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 6
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87c7e125_7e775443",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae8e169b_24dc8e52",
       "range": {
         "startLine": 67,
         "startChar": 1,
@@ -416,6 +800,54 @@
     },
     {
       "key": {
+        "uuid": "2c36c2b8_fbc84b72",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Changed the test name to reflect this and added some comments.",
+      "parentUuid": "0e759f2f_96618796",
+      "range": {
+        "startLine": 110,
+        "startChar": 34,
+        "endLine": 110,
+        "endChar": 55
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb04c27e_fdced6ea",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "376ed464_6ab0338b",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1b810c9_153dc8b0",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 13
@@ -427,6 +859,30 @@
       "writtenOn": "2017-02-16T05:14:17Z",
       "side": 1,
       "message": "just one I thought?",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 25
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "234ff5a2_c2ab2794",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1b810c9_153dc8b0",
       "range": {
         "startLine": 115,
         "startChar": 8,
@@ -462,6 +918,30 @@
     },
     {
       "key": {
+        "uuid": "bed85bbf_ce8ed01f",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eabb5c3b_21b6cb4d",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 31
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc341530_638aa25c",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 13
@@ -473,6 +953,30 @@
       "writtenOn": "2017-02-16T05:14:17Z",
       "side": 1,
       "message": "why do you need this line?",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05906f3e_e347a644",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "typo. Fixed it.",
+      "parentUuid": "fc341530_638aa25c",
       "range": {
         "startLine": 170,
         "startChar": 2,
@@ -508,6 +1012,30 @@
     },
     {
       "key": {
+        "uuid": "9cce01d3_d033775d",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Earlier impl only used to return keys slice not the error part. So was only checking for length then. Now the impl returns an error too, I will add that instead.",
+      "parentUuid": "55568ef1_f91c00aa",
+      "range": {
+        "startLine": 177,
+        "startChar": 32,
+        "endLine": 177,
+        "endChar": 46
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a436733_f28266aa",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 13
@@ -519,6 +1047,30 @@
       "writtenOn": "2017-02-16T05:14:17Z",
       "side": 1,
       "message": "Instead of this how about a loop where you test GetObservations and GetNumObservations on every bucket? With this new scheme you know exactly what should be in every bucket.",
+      "range": {
+        "startLine": 183,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 70
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ab526a6_b65989a6",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a436733_f28266aa",
       "range": {
         "startLine": 183,
         "startChar": 1,
@@ -554,6 +1106,30 @@
     },
     {
       "key": {
+        "uuid": "2da35663_2fd63402",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5854745_cbaa6306",
+      "range": {
+        "startLine": 229,
+        "startChar": 3,
+        "endLine": 229,
+        "endChar": 12
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3ef1da2_8e5ca5cb",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 13
@@ -577,6 +1153,30 @@
     },
     {
       "key": {
+        "uuid": "1e8adaba_4fe793cb",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "For memstore concurrency needs to be handled in our code, so thats why added a test for that. Where as for leveldb it is already taken care by leveldb\u0027s  underlying impl.  I thought it wasn\u0027t needed.",
+      "parentUuid": "c3ef1da2_8e5ca5cb",
+      "range": {
+        "startLine": 231,
+        "startChar": 1,
+        "endLine": 231,
+        "endChar": 23
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7d1a2ae_eb7f0776",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 13
@@ -588,6 +1188,30 @@
       "writtenOn": "2017-02-16T05:14:17Z",
       "side": 1,
       "message": "Instead of this test how about a test that both implementations are doing some shuffling. It is more important to know that the real implementation shuffles. Maybe just confirm that the ObservationVals come back in a different order than they were written?",
+      "range": {
+        "startLine": 295,
+        "startChar": 5,
+        "endLine": 295,
+        "endChar": 24
+      },
+      "revId": "38085fbe09f29d05805e2dd3227e1905434ed961",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da2dddc1_75b2b333",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "This is a unit test for the separate shuffle method inside Memstore. I will also add a check for shuffled observations in the earlier tests.",
+      "parentUuid": "f7d1a2ae_eb7f0776",
       "range": {
         "startLine": 295,
         "startChar": 5,

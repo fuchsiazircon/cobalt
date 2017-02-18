@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f0e0994f_fa07561f",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cee2a7f0_ae91f3f2",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "df2e72db749b4af950fd6ad8db742f1c14eae25c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36acb25a_06bb3f6b",
         "filename": "shuffler/src/shuffler_main.go",
         "patchSetId": 15
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "ab012d15_fe8a6ec6",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Yes, it is to mock the analyzer client. This is an AnalyzerClient using Grpc, so thought using GrpcAnalyzerClient might be better.",
+      "parentUuid": "14be0719_b0e77fb1",
+      "range": {
+        "startLine": 68,
+        "startChar": 63,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "df2e72db749b4af950fd6ad8db742f1c14eae25c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30887815_fccb4c8c",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36acb25a_06bb3f6b",
+      "range": {
+        "startLine": 68,
+        "startChar": 15,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "df2e72db749b4af950fd6ad8db742f1c14eae25c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abb9d255_1ef6bc2f",
         "filename": "shuffler/src/shuffler_main.go",
         "patchSetId": 15
@@ -82,6 +154,30 @@
       "writtenOn": "2017-02-17T18:28:45Z",
       "side": 1,
       "message": "This isn\u0027t necessary. That check is important for cases where you are going to spam many messages. Here you are logging a single start-up message. Just always do it.",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 13
+      },
+      "revId": "df2e72db749b4af950fd6ad8db742f1c14eae25c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4119be_a414fe2a",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb9d255_1ef6bc2f",
       "range": {
         "startLine": 72,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "87232219_75e7051f",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eea48e29_1c21d892",
+      "range": {
+        "startLine": 73,
+        "startChar": 13,
+        "endLine": 73,
+        "endChar": 52
+      },
+      "revId": "df2e72db749b4af950fd6ad8db742f1c14eae25c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47ea944e_ae57b939",
         "filename": "shuffler/src/shuffler_main.go",
         "patchSetId": 15
@@ -128,6 +248,30 @@
       "writtenOn": "2017-02-17T18:28:45Z",
       "side": 1,
       "message": "Similarly I wonder if this should be receiver.Run()?\n\nReceiveAndStore sounds like an action that occurs once rather than a run loop.",
+      "range": {
+        "startLine": 75,
+        "startChar": 10,
+        "endLine": 75,
+        "endChar": 25
+      },
+      "revId": "df2e72db749b4af950fd6ad8db742f1c14eae25c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3acc3bd0_2f0948cf",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-18T01:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ea944e_ae57b939",
       "range": {
         "startLine": 75,
         "startChar": 10,
