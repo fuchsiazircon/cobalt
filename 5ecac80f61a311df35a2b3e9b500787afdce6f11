@@ -1,0 +1,464 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aac9f96_3a960b05",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "ShufflerServer implements the Shuffler service.",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 63
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3cb2925a_937c905f",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "Don\u0027t need the word \"function\" here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81e8500f_cc7e0039",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "s/dispatch event/dispatching/",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07eea172_3f3c08d7",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "Could you extract all of this first part of Process into a helper function something like:\n\nDecryptEnvelope(encryptedMessage *EncryptedMessage) *Envelope, error\n\nYou can isolate the decryption scheme (and current lack of one) to that helper function.",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 9
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93dd6ae0_a036ec1b",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "This would be due to a bad EncryptedMessage so the code should be InvalidArgument.",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77a05b0f_8b9a3060",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "check batch for nil",
+      "range": {
+        "startLine": 78,
+        "startChar": 39,
+        "endLine": 78,
+        "endChar": 44
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b743010_1c403a53",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "encrypted_observation is a repeated field of ObservationBatch so what went wrong could more accurately be described as \n\n\"One of the encrypted_observations in one of the ObservationBatches with metadata [%v] was null\".",
+      "range": {
+        "startLine": 80,
+        "startChar": 52,
+        "endLine": 80,
+        "endChar": 98
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2067f098_df42086f",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "How about:\n\nom :\u003d batch.GetMetadata();\nif om \u003d\u003d nil {",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 41
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcb7d99b_f9671d75",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "No not detailed internal errors. What you should do here is log a detailed error so that we can debug. You probably don\u0027t need to return the text of the message from LevelDB to the client.",
+      "range": {
+        "startLine": 94,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad208fdb_d825dd14",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "What is the advantage of having this function. It doesn\u0027t do anything except invoke new(ShufflerServer)?",
+      "range": {
+        "startLine": 105,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 14
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40044a3d_08877d0e",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "This is kind of a strange function. All it does is set a global variable. I would consider getting rid of this function and putting this directly into Run().",
+      "range": {
+        "startLine": 110,
+        "startChar": 5,
+        "endLine": 110,
+        "endChar": 24
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78410ecb_5db6fb3c",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "I think you should also glog.Fatal here if store is not nil. You don\u0027t want to allow Run() to be invoked twice, right? Also add a comment on Run() about that fact.",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 6
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ebe46e2_9adb8b6b",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "Maybe add:\n\nBlocks forever unless a fatal error occurs in the network layer.",
+      "range": {
+        "startLine": 119,
+        "startChar": 37,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce47cc03_dda492cc",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "I want to makesure that\nhttps://fuchsia-review.googlesource.com/#/c/21345/\ncan work.\n\nSo we need some way of making sure that from the command-line flags we can tell the shuffler the URL of the analyzer that is set in the command-line args of the analyzer.\n\nMy preference would be that you move Analzer URL to a flag.\n\nIf not then please change the default here to be the default for the Analyzer Service from that CL which is 6001. But this is fragile because if the default changes in that Python file then this code needs to be updated.",
+      "range": {
+        "startLine": 56,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 38
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7788210_06861ce5",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "Use of the word \"list\" here is a little confusing since you don\u0027t actually have a list.  How about\n\nbucketSizes is a map from active buckets to their current sizes. A \"bucket\" is a set of ObservationVals with a common ObservationMetadata. The keys to this map are string representations of ObservationMetadata and the values are the number of entries in |db| corresponding to that ObservationMetadata. Note that a single bucket is represented by many rows of |db|.",
+      "range": {
+        "startLine": 38,
+        "startChar": 46,
+        "endLine": 38,
+        "endChar": 51
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df7ddd06_971c4a88",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "Maybe call this bucketSizes?",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 8
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89ca1754_feaefb20",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "This check is probably not necessary given the check below.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8cfe448a_e80b87dd",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "Don\u0027t need \"method\" here.",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 15
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f610e7_5b868bde",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "At the very least you should name this something that won\u0027t get called by accident like:\n\nForTestingDeleteDB().\n\nEven better would be: Don\u0027t include it as a method on the Store interface but rather make it a utility function somewhere.",
+      "range": {
+        "startLine": 51,
+        "startChar": 60,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "022fde09_75ec19c5",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T16:48:23Z",
+      "side": 1,
+      "message": "Panics if |encryptedMessage| is nil.",
+      "range": {
+        "startLine": 64,
+        "startChar": 57,
+        "endLine": 66,
+        "endChar": 22
+      },
+      "revId": "5ecac80f61a311df35a2b3e9b500787afdce6f11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
