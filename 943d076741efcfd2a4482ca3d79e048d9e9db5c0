@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6d519ef_7ca2b745",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T23:00:51Z",
+      "side": 1,
+      "message": "corresponding to the given |time|",
+      "range": {
+        "startLine": 56,
+        "startChar": 40,
+        "endLine": 56,
+        "endChar": 65
+      },
+      "revId": "943d076741efcfd2a4482ca3d79e048d9e9db5c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5032d25_b67c206d",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T23:00:51Z",
+      "side": 1,
+      "message": "change name of parameter to time?",
+      "range": {
+        "startLine": 58,
+        "startChar": 20,
+        "endLine": 58,
+        "endChar": 31
+      },
+      "revId": "943d076741efcfd2a4482ca3d79e048d9e9db5c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

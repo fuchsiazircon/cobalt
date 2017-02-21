@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24a34318_909b5392",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T23:00:51Z",
+      "side": 1,
+      "message": "This is much too small. You are saying a single bucket can only contain 1000 observations. I expect the Shuffler to handle millions of observations per bucket. Why do you want a max at all? I would allow the randID to be an arbitrary 64 bit number.",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "aa21adc37721484e793c011b594286c3a8240cdb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82d90059_90063df7",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T23:00:51Z",
+      "side": 1,
+      "message": "This is error prone. Just panic if om is nil and make sure you don\u0027t invoke it with nil.",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "aa21adc37721484e793c011b594286c3a8240cdb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "536ce708_6759d29f",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T23:00:51Z",
+      "side": 1,
+      "message": "This is error prone. Just panic if om is nil.",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "aa21adc37721484e793c011b594286c3a8240cdb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4085197f_70a1226b",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T23:00:51Z",
+      "side": 1,
+      "message": "There are a few problems with this:\n\n(1) How do you know that the return value from CompactTextString() does not include an underscore?\n\n(2) You need to guard against bad input (for example Level DB files become corrupt.) Its possible that pkey doesn\u0027t contain an underscore at all in which case index \u003d -1 here.\n\nThe keys for Level DB do not need to be human-readable strings. In fact you have to cast from a string to []byte in leveldb_store.go anyway. Here is what I would do. I\u0027ll give two options:\n\n(a) In this option we don\u0027t even attempt to represent the key using ascii characters at all:\n\nbkey \u003d the result of invoking Marshal()\nhttps://github.com/golang/protobuf/blob/master/proto/encode.go#L230\n\npkey \u003d bkey + \u003c64 random bits\u003e. You know how to extract bkey from pkey by removing the final 64 bits.\n\n(b) In this option we do something similar to (a) but we use Base64 Encode so that keys use ascii bytes.\n\nbkey \u003d Base64 encode of the output of Marshal().\npkey \u003d bkey + \"_\" + Base64Encode(random 64 bits). Here you can make sure that Base64Encode never uses an underscore and if it does then switch to a different character for your delimiter.",
+      "range": {
+        "startLine": 85,
+        "startChar": 34,
+        "endLine": 85,
+        "endChar": 37
+      },
+      "revId": "aa21adc37721484e793c011b594286c3a8240cdb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
