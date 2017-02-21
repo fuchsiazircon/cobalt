@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a0abd77f_112e0466",
+        "filename": "analyzer/report_master/report_master_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T23:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51e54187_7dbe3171",
+      "range": {
+        "startLine": 104,
+        "startChar": 17,
+        "endLine": 104,
+        "endChar": 22
+      },
+      "revId": "85bdc6244e4e9a3c874d757cdea5317c92600cd2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adc8275d_1a7c9584",
         "filename": "analyzer/report_master/report_master_service.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "19181375_17d031ff",
+        "filename": "analyzer/report_master/report_master_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T23:15:52Z",
+      "side": 1,
+      "message": "Changed it to MakeStringReportId().",
+      "parentUuid": "adc8275d_1a7c9584",
+      "range": {
+        "startLine": 106,
+        "startChar": 21,
+        "endLine": 106,
+        "endChar": 35
+      },
+      "revId": "85bdc6244e4e9a3c874d757cdea5317c92600cd2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f362179_fc7bece2",
         "filename": "analyzer/report_master/report_master_service_abstract_test.h",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-02-21T22:52:00Z",
       "side": 1,
       "message": "nit: typo for Report",
+      "range": {
+        "startLine": 682,
+        "startChar": 59,
+        "endLine": 682,
+        "endChar": 71
+      },
+      "revId": "85bdc6244e4e9a3c874d757cdea5317c92600cd2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b30202b7_e63fc701",
+        "filename": "analyzer/report_master/report_master_service_abstract_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-21T23:15:52Z",
+      "side": 1,
+      "message": "Not really a typo but I reworded to make it more clear.",
+      "parentUuid": "2f362179_fc7bece2",
       "range": {
         "startLine": 682,
         "startChar": 59,
