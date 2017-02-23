@@ -249,6 +249,30 @@
     },
     {
       "key": {
+        "uuid": "ed79e17c_aea78ce5",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:28:38Z",
+      "side": 1,
+      "message": "slight correction: ServerConfig is not an interface so you should pass it by pointer:\nfunc Run(dataStore storage.Store, config *ServerConfig)",
+      "parentUuid": "d0074b3f_a2924020",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63732f85_2ce4688f",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 22
