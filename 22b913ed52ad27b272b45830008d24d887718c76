@@ -19,6 +19,144 @@
     },
     {
       "key": {
+        "uuid": "83cd85c6_049666b8",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:24:01Z",
+      "side": 1,
+      "message": "Instead of store being a global variable it makes more sense for store to be a member variable of ShufflerServer and then you can have a single instance of ShufflerServer be a global variable.",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 6
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48104003_62106e8e",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:24:01Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this interface at all. I think you should delete it and have the Run() function below take a ServerConfig (the new name of GrpcServer) as its second argument. I think you might have originally thought you would use this interface form mocking but you don\u0027t actually do that so just get rid of it.",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a9ae387_eedf27eb",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:24:01Z",
+      "side": 1,
+      "message": "Call this ServerConfig or GrpcConfig or GrpcServerConfig.",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ccf29df0_4ad356f6",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:24:01Z",
+      "side": 1,
+      "message": "I think you should get rid of this--it doesn\u0027t really help you. Just don\u0027t invoke Run() in your unit test.",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 11
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f24f17d8_d15aab66",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:24:01Z",
+      "side": 1,
+      "message": "This is not the Shuffler\u0027s public key--this is just a hash of the public key. The Shuffler needs to store its own public key somewhere and this fingerprint is used only in case the Shuffler is storing more than one public key to determine which public key was used. For now can you change the name of the variable from pubKey to pubKeyFingerprint or pubKeyHash and similarly change the name of the parameter to the Decrypt() function?",
+      "range": {
+        "startLine": 74,
+        "startChar": 28,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a792911_1f4acc51",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:24:01Z",
+      "side": 1,
+      "message": "move this so that it is below the definition of ShufflerServer.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 4
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e26b2790_efa25ff7",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 22
@@ -35,6 +173,190 @@
         "startChar": 16,
         "endLine": 108,
         "endChar": 19
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9c1fb5e_a0b23c0d",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:24:01Z",
+      "side": 1,
+      "message": "the main() function",
+      "range": {
+        "startLine": 120,
+        "startChar": 50,
+        "endLine": 120,
+        "endChar": 72
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "979508b6_33fa0d31",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:24:01Z",
+      "side": 1,
+      "message": "will",
+      "range": {
+        "startLine": 121,
+        "startChar": 21,
+        "endLine": 121,
+        "endChar": 24
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0074b3f_a2924020",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:24:01Z",
+      "side": 1,
+      "message": "store and ServerConfig (the new name of GrpcServer) should be member variables of ShufflerServer. You can have a global variable that holds a singleton instance of ShufflerServer. Here you should construct that singleton instance of ShufflerServer and set the global variable. The purpose of the global variable is to make sure that you only call Run() once. So all together this function would look as follows:\n\nfunc Run(dataStore storage.Store, config ServerConfig) {\n  if dataStore \u003d\u003d nil {\n     log.Fatal(\"dataStore is nil.\")\n  }\n\n  if shufflerServer !\u003d nil {\n    globl.Fatal(\"Run() must not be invoked twice.\");\n  }\n\n  shufflerServer \u003d ShufflerServer {\n    store : dataStore,\n    config: config\n  }\n\n  shufflerServer.startServer()\n}",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63732f85_2ce4688f",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:24:01Z",
+      "side": 1,
+      "message": "This should be a method on ShufflerServer instead.",
+      "range": {
+        "startLine": 140,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 19
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa0e6fbf_4de0649c",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:24:01Z",
+      "side": 1,
+      "message": "I don\u0027t think there is any point in having \"Start\" as a member of ServerConfig (the new name of GrpcServer). You are using it to cause startServer to be a no-op. But I don\u0027t think this buys you anything. Why don\u0027t you just not invoke Run() in your unit test?",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 6
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a5c1ed_eefeedeb",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:24:01Z",
+      "side": 1,
+      "message": "When this is a method on ShufflerServer instead and ServerConfig (the new name of GrpcServer) is a member of ShufflerServer then this would be \"s.config.EnableTLS\"",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 5
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f4b4547_7e2f1260",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:24:01Z",
+      "side": 1,
+      "message": "When this is a method on ShufflerServer you can just pass in \"s\" here.",
+      "range": {
+        "startLine": 162,
+        "startChar": 47,
+        "endLine": 162,
+        "endChar": 66
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03770191_87c56f18",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T22:24:01Z",
+      "side": 1,
+      "message": "This block of code is pointless. It is essentially testing a no-op. I think you should get rid of the |start| field from ServerConfig (the new name of GrpcServer) and simply delete this block of code.",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 26
       },
       "revId": "22b913ed52ad27b272b45830008d24d887718c76",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
