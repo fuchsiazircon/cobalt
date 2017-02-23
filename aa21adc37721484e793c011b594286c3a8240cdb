@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "93b9eb19_a190b8b9",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-23T01:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a34318_909b5392",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "aa21adc37721484e793c011b594286c3a8240cdb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82d90059_90063df7",
         "filename": "shuffler/src/storage/key_util.go",
         "patchSetId": 20
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-21T23:00:51Z",
       "side": 1,
       "message": "This is error prone. Just panic if om is nil and make sure you don\u0027t invoke it with nil.",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "aa21adc37721484e793c011b594286c3a8240cdb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be610218_137d7f0f",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-23T01:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82d90059_90063df7",
       "range": {
         "startLine": 40,
         "startChar": 3,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8ada9eb6_0ba004bb",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-23T01:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "536ce708_6759d29f",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "aa21adc37721484e793c011b594286c3a8240cdb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4085197f_70a1226b",
         "filename": "shuffler/src/storage/key_util.go",
         "patchSetId": 20
@@ -82,6 +154,30 @@
       "writtenOn": "2017-02-21T23:00:51Z",
       "side": 1,
       "message": "There are a few problems with this:\n\n(1) How do you know that the return value from CompactTextString() does not include an underscore?\n\n(2) You need to guard against bad input (for example Level DB files become corrupt.) Its possible that pkey doesn\u0027t contain an underscore at all in which case index \u003d -1 here.\n\nThe keys for Level DB do not need to be human-readable strings. In fact you have to cast from a string to []byte in leveldb_store.go anyway. Here is what I would do. I\u0027ll give two options:\n\n(a) In this option we don\u0027t even attempt to represent the key using ascii characters at all:\n\nbkey \u003d the result of invoking Marshal()\nhttps://github.com/golang/protobuf/blob/master/proto/encode.go#L230\n\npkey \u003d bkey + \u003c64 random bits\u003e. You know how to extract bkey from pkey by removing the final 64 bits.\n\n(b) In this option we do something similar to (a) but we use Base64 Encode so that keys use ascii bytes.\n\nbkey \u003d Base64 encode of the output of Marshal().\npkey \u003d bkey + \"_\" + Base64Encode(random 64 bits). Here you can make sure that Base64Encode never uses an underscore and if it does then switch to a different character for your delimiter.",
+      "range": {
+        "startLine": 85,
+        "startChar": 34,
+        "endLine": 85,
+        "endChar": 37
+      },
+      "revId": "aa21adc37721484e793c011b594286c3a8240cdb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7b8cf21_3dbd5e09",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-23T01:22:57Z",
+      "side": 1,
+      "message": "(1) Even if it does, we only consider the last index for \"_\".\n(2) I don\u0027t get this. \"_\" is always added in line 53 before appending randomID. If the DB gets corrupt, then all bets are off anyways, right?\n\nBase64 seems like a good idea but has one other extra layer on top of marshaling. go supports base64 encoding for \"_\" being substituted with /. https://golang.org/pkg/encoding/base64/\n\nI will go ahead with option(b).",
+      "parentUuid": "4085197f_70a1226b",
       "range": {
         "startLine": 85,
         "startChar": 34,
