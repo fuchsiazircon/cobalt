@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e33b77b8_818e22cb",
+        "filename": "shuffler/shuffler_db.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T18:14:40Z",
+      "side": 1,
+      "message": "Why did you add this? I don\u0027t think this is necessary.",
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e26b2790_efa25ff7",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T18:14:40Z",
+      "side": 1,
+      "message": "This doesn\u0027t really make sense. The envelope came from your call to decryptEnvelope() above. It cannot be nil or you would have returned an error above. The clue that this is wrong is that \"Envelope is not set\" doesn\u0027t really make sense. Where would it be set?",
+      "range": {
+        "startLine": 108,
+        "startChar": 16,
+        "endLine": 108,
+        "endChar": 19
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad8ecf68_f61d4c1e",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T18:14:40Z",
+      "side": 1,
+      "message": "the base64 encoding of the serialization of an |ObservationMetadata|,",
+      "range": {
+        "startLine": 31,
+        "startChar": 15,
+        "endLine": 31,
+        "endChar": 65
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1397d029_0e4048f9",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T18:14:40Z",
+      "side": 1,
+      "message": "the base64 encoding of",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06738acd_69ada81e",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T18:14:40Z",
+      "side": 1,
+      "message": "Why do you want to return the two parts separately?",
+      "range": {
+        "startLine": 38,
+        "startChar": 55,
+        "endLine": 38,
+        "endChar": 61
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97d8e6ee_a72e792b",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T18:14:40Z",
+      "side": 1,
+      "message": "\"om is nil\"",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe6bad4_e1f09640",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T18:14:40Z",
+      "side": 1,
+      "message": "Why Itoa? If you already have ASCII there is not point in base64 Encoding. The point of base64 encoding is to represent arbitrary bytes as ASCII.",
+      "range": {
+        "startLine": 53,
+        "startChar": 53,
+        "endLine": 53,
+        "endChar": 65
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7c8ff69_ec674f77",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T18:14:40Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 54,
+        "startChar": 56,
+        "endLine": 54,
+        "endChar": 63
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bfe3e8f_eab0b955",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-23T18:14:40Z",
+      "side": 1,
+      "message": "You don\u0027t need a text string if you are base64 encoding. Just serialize the proto to bytes.",
+      "range": {
+        "startLine": 64,
+        "startChar": 49,
+        "endLine": 64,
+        "endChar": 72
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
