@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa06fe65_2bfb8ff7",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-24T18:08:05Z",
+      "side": 1,
+      "message": "I don\u0027t understand why you would ever not want to invoke this line. If you don\u0027t the instance of store will be broken.",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 71
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d677ca7_af455673",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-24T18:08:05Z",
+      "side": 1,
+      "message": "(1) The comment is not accurate because the input is not a single ObservationBatch but rather a slice of them.\n(2) I think the comment talks too much about implementation and not enough about the abstract behavior. This is a method on an interface. \n(3) I don\u0027t think there is anything called |EncryptedObservation| so putting bars around that is confusing. \n(4) Using randomized keys in level DB is an implementation detail. I don\u0027t think this interface should promise that that will always be true--that isn\u0027t necessary for the correct usage of this interface. All that is necessary is that GetObservations() returns the bucket in random order so I think that is all we should promise.\nSuggestion:\n\nAddAllObservations adds all of the encrypted observations in all of the ObservationBatches in |envelopeBatch| to the store. New |ObservationVal|s are created to hold the values and the given |arrivalDayIndex|. Returns a non-nil error if\nthe arguments are invalid or the operation fails.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 66
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00826c2a_16c5012a",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-24T18:08:05Z",
+      "side": 1,
+      "message": "change name to arrivalDayIndex if that\u0027s what this is.",
+      "range": {
+        "startLine": 31,
+        "startChar": 66,
+        "endLine": 31,
+        "endChar": 74
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce0b3b08_066ab4d6",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-24T18:08:05Z",
+      "side": 1,
+      "message": "I would emphasize the \"shuffled\" and also use wording that implies the return value is shuffled without implying that the list is stored shuffled. Something like:\n\nreturns a *shuffled* list of ObservationVals from...",
+      "range": {
+        "startLine": 33,
+        "startChar": 28,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a4916ac_f6e03fe9",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-24T18:08:05Z",
+      "side": 1,
+      "message": "Do you use the word \"bucket\" elsewhere? If you do consider changing the name of this to GetBucket(). But don\u0027t introduce the word \"bucket\" here if you don\u0027t already use it elsewhwere.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f24bdb88_1ca00ae7",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-24T18:08:05Z",
+      "side": 1,
+      "message": "Similar to the above comment: Consider naming this GetBucketSize().",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "115c33bd_220bf2ce",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-24T18:08:05Z",
+      "side": 1,
+      "message": "Since you are inclined to use the word \"deletes\" in the description of what this method does maybe you should call it DeleteAll() or DeleteBucket(). Just a mild suggestion--you decide what you like best. Similarly with EraseRows below.",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fed895a4_fd134e7d",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-24T18:08:05Z",
+      "side": 1,
+      "message": "Your abstract interface doesn\u0027t have the notion of rows--or at least it doesn\u0027t have the notion that each observationVal is stored in a different row. That is in fact not true for the MemoryStore. So don\u0027t use the word rows. How about EraseValues()?",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 10
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e5d971e_09775e94",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-24T18:08:05Z",
+      "side": 1,
+      "message": "I think this should be a free function in this file instead of a method on the interface. Also the interface is called Store so avoid \"DB\" or databse. Also the use of an in-memory cache and a persistent store is an implementation detail so it doens\u0027t make sense to promise that there is one at this abstraction layer. So it would look like:\n\n\n// ResetStoreForTesting clears any in-memory caches, deletes all data in the\n// store if |destroy| is true, and recreates a new empty store if \n// |newInstance| is true.\nResetStoreForTesting(store Store, newInstance bool, destroy bool) error.",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b3acc7b_19b7f99b",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-24T18:08:05Z",
+      "side": 1,
+      "message": "corresponding to the given |time|.",
+      "range": {
+        "startLine": 62,
+        "startChar": 40,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "611e24ba_3f68e57e",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-24T18:08:05Z",
+      "side": 1,
+      "message": "Call this |time| it doesn\u0027t have to be the current time.",
+      "range": {
+        "startLine": 64,
+        "startChar": 20,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80d2b9f0_012aa0de",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-24T18:08:05Z",
+      "side": 1,
+      "message": "|arrivalDayIndex|",
+      "range": {
+        "startLine": 70,
+        "startChar": 23,
+        "endLine": 70,
+        "endChar": 71
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51b3f712_95cc1f11",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-24T18:08:05Z",
+      "side": 1,
+      "message": "arrivalDayIndex",
+      "range": {
+        "startLine": 73,
+        "startChar": 81,
+        "endLine": 73,
+        "endChar": 89
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
