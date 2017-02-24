@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "06a2d18f_da6a0587",
+        "filename": "shuffler/shuffler_db.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T01:09:50Z",
+      "side": 1,
+      "message": "This is useful at the time of deleting stale msgs from db. Without this value, leveldb has no way to signal a particular row to be deleted Or we need to expose all the underlying keys on GetObservations call. I thought this might be cleaner.\n\nKansas also keeps a similar thing called VersionInfo for each record that contains the info like which shard and data center it is stored at.",
+      "parentUuid": "e33b77b8_818e22cb",
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83cd85c6_049666b8",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 22
@@ -168,6 +186,30 @@
       "writtenOn": "2017-02-23T18:14:40Z",
       "side": 1,
       "message": "This doesn\u0027t really make sense. The envelope came from your call to decryptEnvelope() above. It cannot be nil or you would have returned an error above. The clue that this is wrong is that \"Envelope is not set\" doesn\u0027t really make sense. Where would it be set?",
+      "range": {
+        "startLine": 108,
+        "startChar": 16,
+        "endLine": 108,
+        "endChar": 19
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1de557a_458abe74",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T01:09:50Z",
+      "side": 1,
+      "message": "Client only sends an encrypted message which contains an envelope, not the envelope directly. A bad client can send an encrypted msg with bytes encrypted for a string instead of envelope. In that case, proto.Unmarshal would fail. Removed the check here.",
+      "parentUuid": "e26b2790_efa25ff7",
       "range": {
         "startLine": 108,
         "startChar": 16,
@@ -411,6 +453,30 @@
     },
     {
       "key": {
+        "uuid": "80d628df_cf989f9b",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T01:09:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad8ecf68_f61d4c1e",
+      "range": {
+        "startLine": 31,
+        "startChar": 15,
+        "endLine": 31,
+        "endChar": 65
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1397d029_0e4048f9",
         "filename": "shuffler/src/storage/key_util.go",
         "patchSetId": 22
@@ -422,6 +488,30 @@
       "writtenOn": "2017-02-23T18:14:40Z",
       "side": 1,
       "message": "the base64 encoding of",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7dd7f8f0_ca9f8841",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T01:09:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1397d029_0e4048f9",
       "range": {
         "startLine": 33,
         "startChar": 20,
@@ -457,6 +547,30 @@
     },
     {
       "key": {
+        "uuid": "0eb743f4_996cf52f",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T01:09:50Z",
+      "side": 1,
+      "message": "to be used in the rowkey for future. I will discuss this offline.",
+      "parentUuid": "06738acd_69ada81e",
+      "range": {
+        "startLine": 38,
+        "startChar": 55,
+        "endLine": 38,
+        "endChar": 61
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97d8e6ee_a72e792b",
         "filename": "shuffler/src/storage/key_util.go",
         "patchSetId": 22
@@ -468,6 +582,30 @@
       "writtenOn": "2017-02-23T18:14:40Z",
       "side": 1,
       "message": "\"om is nil\"",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad851746_8004fe1e",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T01:09:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97d8e6ee_a72e792b",
       "range": {
         "startLine": 40,
         "startChar": 9,
@@ -503,6 +641,30 @@
     },
     {
       "key": {
+        "uuid": "0f9746df_42db9040",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T01:09:50Z",
+      "side": 1,
+      "message": "There is no better way to convert int to a bytes array. I can do sthg like this or just leave the ASCII version of it.\n\nbuf :\u003d new(bytes.Buffer)\nvar num uint64 \u003d 1234\nerr :\u003d binary.Write(buf, binary.LittleEndian, num)\nif err !\u003d nil {\n    fmt.Println(\"binary.Write failed:\", err)\n}\nfmt.Printf(\"% x\", buf.Bytes())",
+      "parentUuid": "dbe6bad4_e1f09640",
+      "range": {
+        "startLine": 53,
+        "startChar": 53,
+        "endLine": 53,
+        "endChar": 65
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7c8ff69_ec674f77",
         "filename": "shuffler/src/storage/key_util.go",
         "patchSetId": 22
@@ -526,6 +688,30 @@
     },
     {
       "key": {
+        "uuid": "14ab73a0_71726348",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T01:09:50Z",
+      "side": 1,
+      "message": "explained above.",
+      "parentUuid": "c7c8ff69_ec674f77",
+      "range": {
+        "startLine": 54,
+        "startChar": 56,
+        "endLine": 54,
+        "endChar": 63
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bfe3e8f_eab0b955",
         "filename": "shuffler/src/storage/key_util.go",
         "patchSetId": 22
@@ -537,6 +723,30 @@
       "writtenOn": "2017-02-23T18:14:40Z",
       "side": 1,
       "message": "You don\u0027t need a text string if you are base64 encoding. Just serialize the proto to bytes.",
+      "range": {
+        "startLine": 64,
+        "startChar": 49,
+        "endLine": 64,
+        "endChar": 72
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b35495a_2a7d6149",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T01:09:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bfe3e8f_eab0b955",
       "range": {
         "startLine": 64,
         "startChar": 49,
