@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "feb408c9_06c9af7c",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83cd85c6_049666b8",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 6
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48104003_62106e8e",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 22
@@ -71,6 +95,30 @@
       "writtenOn": "2017-02-23T22:24:01Z",
       "side": 1,
       "message": "I don\u0027t think you need this interface at all. I think you should delete it and have the Run() function below take a ServerConfig (the new name of GrpcServer) as its second argument. I think you might have originally thought you would use this interface form mocking but you don\u0027t actually do that so just get rid of it.",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "301d2acb_73cfd456",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "Yep wanted to mock this part for testing. Instead updated Run.",
+      "parentUuid": "48104003_62106e8e",
       "range": {
         "startLine": 52,
         "startChar": 5,
@@ -106,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "18bf79aa_288f523f",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a9ae387_eedf27eb",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccf29df0_4ad356f6",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 22
@@ -117,6 +189,30 @@
       "writtenOn": "2017-02-23T22:24:01Z",
       "side": 1,
       "message": "I think you should get rid of this--it doesn\u0027t really help you. Just don\u0027t invoke Run() in your unit test.",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 11
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f096b13_a7ff89ce",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "Yep, if Run is not unit tested, we don\u0027t need this variable.",
+      "parentUuid": "ccf29df0_4ad356f6",
       "range": {
         "startLine": 67,
         "startChar": 1,
@@ -152,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "618ffc91_3ab5eea5",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "yep. agreed. I am working on the PKE library next. Will address this as part of that cl.",
+      "parentUuid": "f24f17d8_d15aab66",
+      "range": {
+        "startLine": 74,
+        "startChar": 28,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a792911_1f4acc51",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 22
@@ -163,6 +283,30 @@
       "writtenOn": "2017-02-23T22:24:01Z",
       "side": 1,
       "message": "move this so that it is below the definition of ShufflerServer.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 4
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fac79b2_c1e35754",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a792911_1f4acc51",
       "range": {
         "startLine": 87,
         "startChar": 0,
@@ -222,6 +366,30 @@
     },
     {
       "key": {
+        "uuid": "b7f13bea_7f289b17",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1de557a_458abe74",
+      "range": {
+        "startLine": 108,
+        "startChar": 16,
+        "endLine": 108,
+        "endChar": 19
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9c1fb5e_a0b23c0d",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 22
@@ -245,6 +413,30 @@
     },
     {
       "key": {
+        "uuid": "097a209f_2e575a7b",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9c1fb5e_a0b23c0d",
+      "range": {
+        "startLine": 120,
+        "startChar": 50,
+        "endLine": 120,
+        "endChar": 72
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "979508b6_33fa0d31",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 22
@@ -256,6 +448,30 @@
       "writtenOn": "2017-02-23T22:24:01Z",
       "side": 1,
       "message": "will",
+      "range": {
+        "startLine": 121,
+        "startChar": 21,
+        "endLine": 121,
+        "endChar": 24
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c78834b7_8d678386",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "979508b6_33fa0d31",
       "range": {
         "startLine": 121,
         "startChar": 21,
@@ -315,6 +531,54 @@
     },
     {
       "key": {
+        "uuid": "f7dc7b57_74b263ec",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0074b3f_a2924020",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26c6dda6_7314e24a",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed79e17c_aea78ce5",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63732f85_2ce4688f",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 22
@@ -326,6 +590,30 @@
       "writtenOn": "2017-02-23T22:24:01Z",
       "side": 1,
       "message": "This should be a method on ShufflerServer instead.",
+      "range": {
+        "startLine": 140,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 19
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2eb9f1da_bdfc9a45",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63732f85_2ce4688f",
       "range": {
         "startLine": 140,
         "startChar": 6,
@@ -361,6 +649,30 @@
     },
     {
       "key": {
+        "uuid": "3d7903e7_c0c10b1d",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "Because Process uses the global store variable and it is set only by calling Run(). Done.",
+      "parentUuid": "fa0e6fbf_4de0649c",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 6
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9a5c1ed_eefeedeb",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 22
@@ -384,6 +696,30 @@
     },
     {
       "key": {
+        "uuid": "9cb6ed5b_bedb3128",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a5c1ed_eefeedeb",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 5
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f4b4547_7e2f1260",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 22
@@ -395,6 +731,30 @@
       "writtenOn": "2017-02-23T22:24:01Z",
       "side": 1,
       "message": "When this is a method on ShufflerServer you can just pass in \"s\" here.",
+      "range": {
+        "startLine": 162,
+        "startChar": 47,
+        "endLine": 162,
+        "endChar": 66
+      },
+      "revId": "22b913ed52ad27b272b45830008d24d887718c76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2121591_8ec470be",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-02-24T20:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f4b4547_7e2f1260",
       "range": {
         "startLine": 162,
         "startChar": 47,
