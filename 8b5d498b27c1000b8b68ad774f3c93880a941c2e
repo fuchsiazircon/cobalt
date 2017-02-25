@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3c96e93_ac034f86",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-25T20:50:29Z",
+      "side": 1,
+      "message": "This looks good now, thanks. Please move startServer up so that all methods on ShufflerServer are together and Run is at the bottom.",
+      "range": {
+        "startLine": 139,
+        "startChar": 25,
+        "endLine": 139,
+        "endChar": 36
+      },
+      "revId": "8b5d498b27c1000b8b68ad774f3c93880a941c2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf235e80_4264ae49",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-25T20:50:29Z",
+      "side": 1,
+      "message": "move outside the loop?",
+      "range": {
+        "startLine": 118,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 26
+      },
+      "revId": "8b5d498b27c1000b8b68ad774f3c93880a941c2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07add083_ea05d835",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-02-25T20:50:29Z",
+      "side": 1,
+      "message": "I think we should test that the shuffler actually performs a shuffle. This is tricky to do right. Here is a suggestion for a simple technique. We should talk to Ilya about a more sophisticated technique but that doesn\u0027t have to be done in this CL.\n\n(1) Use your deterministic prng so that the test is not flaky.\n(2) Call Process on an envelope that contains a bucket with 100 observations.\n(3) In this loop count the number of Observations that end up in the same position that they started in. Test that that number is not too high. As to what the number should be you will have to run it once and see what the number is and then have your test check that the observed value is equal to that number. (This serves as a regression test.) Because you are using a deterministic prng your test will pass every time. I would be worried if the number were greater than 80 but I say that without having done any computation of the probability.",
+      "range": {
+        "startLine": 155,
+        "startChar": 5,
+        "endLine": 155,
+        "endChar": 42
+      },
+      "revId": "8b5d498b27c1000b8b68ad774f3c93880a941c2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
