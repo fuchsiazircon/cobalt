@@ -2,6 +2,167 @@
   "comments": [
     {
       "key": {
+        "uuid": "e25d9794_cd3fadef",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T07:18:43Z",
+      "side": 1,
+      "message": "Please change this 2 to a 3. \n\nLet\u0027s use v 2 to be the level of v-logging that is appropriate for a demo. In today\u0027s demo I would not have wanted this message to appear. Instead I wanted a message that read \"Received a batch of 37 encrypted Observations.\" (I found it necessary to instrument the the MemoryStore in order to get this message.)\n\nThis message is fine for more detailed debugging if you would like to include it but let\u0027s put that at the v 3 level.",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3441c00c_59068838",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T07:18:43Z",
+      "side": 1,
+      "message": "change to 3 please",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 9
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b2f674c_ee3d6779",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T07:18:43Z",
+      "side": 1,
+      "message": "This should be a non-virtual log statement. It should always appear:\n\nglog.Info(\"Shuffler starting on port \", s.config.Port, \"...\")",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 69
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81113454_501146e8",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T07:18:43Z",
+      "side": 1,
+      "message": "Add comment:\ngenerateEnvelope generates an Envelope containing a single ObservationBatch containing |variable-name-here| EncryptedMessages each containing random ciphertext bytes.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9384b7b7_da0db923",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T07:18:43Z",
+      "side": 1,
+      "message": "An envelope has multiple batches and a batch has multiple encrypted observations. You have called this parameter numBatches but in fact you always make a single batch and this parameter controls the number of encrypted observations in that one batch.",
+      "range": {
+        "startLine": 30,
+        "startChar": 22,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdeeb088_61627caa",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T07:18:43Z",
+      "side": 1,
+      "message": "This is very similar to the previous function. Couldn\u0027t you make a single function that takes two arguments:\nnumBatches, numObservationsPerBatch.\n\nYou would then eliminate both of these functions and a caller who wanted the functionality of your first function (generateEnvelope) would pass numBatches\u003d1 (and the parameter you currently call numBatches would actually be passed to numObservationsPerBatch).\n\nA caller who wanted the functionality of this function would pass numBatches \u003d 10, numObservationsPerBatch\u003d5.",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 45
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28e0f68b_66e9686b",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T07:18:43Z",
+      "side": 1,
+      "message": "Instead of this can you please use the same strategy we are using for the store tests. You can write a single function called DoTestProcess(store Store, t *testing.T).\n\nThen you have one function TestMemStoreShuffler() that invokes it with the MemStore and one function TestLevelDBShuffler() that invokes it with the LevelDBStore()",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 84
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a2af177_efbc0229",
         "filename": "shuffler/src/storage/leveldb_store_test.go",
         "patchSetId": 29
