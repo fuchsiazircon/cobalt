@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a2af177_efbc0229",
+        "filename": "shuffler/src/storage/leveldb_store_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T02:17:43Z",
+      "side": 1,
+      "message": "A better way to organize this, and similarly for MemoryStoreTest, is to have each of these be separate tests. So you should have functions called\nTestAddEmptyStore() and TestAddAndGetObservations() etc.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c37976e_06dfdcbc",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T02:17:43Z",
+      "side": 1,
+      "message": "No this is not how you do a type switch in Go. See\nhttps://golang.org/doc/effective_go.html#type_switch\n\nYou don\u0027t need the reflect.ValueOf you just write\nswitch t :\u003d store.(type) {...} and then within each case t will have the right type.",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 20
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0100f5c1_2409b76f",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T02:17:43Z",
+      "side": 1,
+      "message": "Since LevelDBStore is a \"private\" implementation class as opposed to an interface like Store, my advice here would be the opposite of what I said about Store.ResetStoreForTesting(). That is, I would make this a method on LevelDBStore called Reset() or ResetForTesting() or something. This is only a mild suggestion. Feel free to ignore if you disagree.",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9153b56b_dedb34b8",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T02:17:43Z",
+      "side": 1,
+      "message": "You put bars around |given| but your variable name is |t|. Also there is a subtle grammatical issue here: This makes more sense grammatically if you change the word order:\n\nDayIndexUtc returns the day_index corresponding to the given Time in the UTC time zone.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 16
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03276a1e_4f069af5",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T02:17:43Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 83,
+        "startChar": 45,
+        "endLine": 83,
+        "endChar": 47
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e75f9087_d75c6f35",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T02:17:43Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t notice this before but I don\u0027t like this--it seems error prone. You should not invoke GetDayIndexUtc() here and make the caller do it. If you are invoking NewObservationVal() from multiple places and needing to therefore copy the logic of invoking GetDayIndex (you are not though I think) you could make a wrapper function.",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "322bb5d4_a14c8d72",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T02:17:43Z",
+      "side": 1,
+      "message": "Nice test, thanks.",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e47edab4_52bb8ddf",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-02T02:17:43Z",
+      "side": 1,
+      "message": "I don\u0027t think the constructor should have that hidden property so I don\u0027t think you should test for it. It is also possibly flaky to use time.Now() in a test because the test will fail if it happens to run at exactly midnight UTC. (That is an academic theoretical problem not a practical problem.)",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
