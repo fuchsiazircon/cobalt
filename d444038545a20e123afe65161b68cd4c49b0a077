@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8fbb2558_c501993b",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "done. Needed a similar test for leveldb, where the instance gets populated from existing db on startup. For memstore, there is no need to honor this check.",
+      "parentUuid": "aa06fe65_2bfb8ff7",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 71
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d677ca7_af455673",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 24
@@ -36,6 +60,30 @@
       "writtenOn": "2017-02-24T18:08:05Z",
       "side": 1,
       "message": "(1) The comment is not accurate because the input is not a single ObservationBatch but rather a slice of them.\n(2) I think the comment talks too much about implementation and not enough about the abstract behavior. This is a method on an interface. \n(3) I don\u0027t think there is anything called |EncryptedObservation| so putting bars around that is confusing. \n(4) Using randomized keys in level DB is an implementation detail. I don\u0027t think this interface should promise that that will always be true--that isn\u0027t necessary for the correct usage of this interface. All that is necessary is that GetObservations() returns the bucket in random order so I think that is all we should promise.\nSuggestion:\n\nAddAllObservations adds all of the encrypted observations in all of the ObservationBatches in |envelopeBatch| to the store. New |ObservationVal|s are created to hold the values and the given |arrivalDayIndex|. Returns a non-nil error if\nthe arguments are invalid or the operation fails.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 66
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92dc510e_52d15edf",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d677ca7_af455673",
       "range": {
         "startLine": 27,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e2b5f89d_686f892b",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00826c2a_16c5012a",
+      "range": {
+        "startLine": 31,
+        "startChar": 66,
+        "endLine": 31,
+        "endChar": 74
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce0b3b08_066ab4d6",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 24
@@ -82,6 +154,30 @@
       "writtenOn": "2017-02-24T18:08:05Z",
       "side": 1,
       "message": "I would emphasize the \"shuffled\" and also use wording that implies the return value is shuffled without implying that the list is stored shuffled. Something like:\n\nreturns a *shuffled* list of ObservationVals from...",
+      "range": {
+        "startLine": 33,
+        "startChar": 28,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3d353a9_8a676f1d",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce0b3b08_066ab4d6",
       "range": {
         "startLine": 33,
         "startChar": 28,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "bc6919ca_3a90c7ca",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "No, bucket is only an impl detail inside the store not at the interface level. I would like to keep the store interface for Observations, which Shuffler deals with.",
+      "parentUuid": "0a4916ac_f6e03fe9",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f24bdb88_1ca00ae7",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 24
@@ -128,6 +248,30 @@
       "writtenOn": "2017-02-24T18:08:05Z",
       "side": 1,
       "message": "Similar to the above comment: Consider naming this GetBucketSize().",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4006b3e_3b69d63f",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "same as above. bucket confuses more and would liek to keep this interface at the Observations layer.",
+      "parentUuid": "f24bdb88_1ca00ae7",
       "range": {
         "startLine": 41,
         "startChar": 1,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "c6286f14_bf6a8b28",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "changed to DeleteAll and DeleteValues.",
+      "parentUuid": "115c33bd_220bf2ce",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fed895a4_fd134e7d",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 24
@@ -174,6 +342,30 @@
       "writtenOn": "2017-02-24T18:08:05Z",
       "side": 1,
       "message": "Your abstract interface doesn\u0027t have the notion of rows--or at least it doesn\u0027t have the notion that each observationVal is stored in a different row. That is in fact not true for the MemoryStore. So don\u0027t use the word rows. How about EraseValues()?",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 10
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "905034fa_557c7409",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "will change to DeleteValues.",
+      "parentUuid": "fed895a4_fd134e7d",
       "range": {
         "startLine": 53,
         "startChar": 1,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "18bfd00f_aaa87183",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e5d971e_09775e94",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b3acc7b_19b7f99b",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 24
@@ -220,6 +436,30 @@
       "writtenOn": "2017-02-24T18:08:05Z",
       "side": 1,
       "message": "corresponding to the given |time|.",
+      "range": {
+        "startLine": 62,
+        "startChar": 40,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "623f7f33_116ba4bf",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b3acc7b_19b7f99b",
       "range": {
         "startLine": 62,
         "startChar": 40,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "5a05ce85_6afbd32b",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "611e24ba_3f68e57e",
+      "range": {
+        "startLine": 64,
+        "startChar": 20,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80d2b9f0_012aa0de",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 24
@@ -266,6 +530,30 @@
       "writtenOn": "2017-02-24T18:08:05Z",
       "side": 1,
       "message": "|arrivalDayIndex|",
+      "range": {
+        "startLine": 70,
+        "startChar": 23,
+        "endLine": 70,
+        "endChar": 71
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27d4b732_8ac9af06",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80d2b9f0_012aa0de",
       "range": {
         "startLine": 70,
         "startChar": 23,
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "405d433b_5a05d4f1",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51b3f712_95cc1f11",
+      "range": {
+        "startLine": 73,
+        "startChar": 81,
+        "endLine": 73,
+        "endChar": 89
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5398949_80b42c6f",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 24
@@ -312,6 +624,30 @@
       "writtenOn": "2017-02-25T20:23:50Z",
       "side": 1,
       "message": "Vals plural?",
+      "range": {
+        "startLine": 48,
+        "startChar": 28,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64a28a20_a7bdfcfe",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5398949_80b42c6f",
       "range": {
         "startLine": 48,
         "startChar": 28,
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "a9e3c7ce_aec9f558",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Its a typo as I converted this method from a single Observation val to multiple vals.",
+      "parentUuid": "f86bdaae_fee45347",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3ba9b6f_45a2914c",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 24
@@ -358,6 +718,30 @@
       "writtenOn": "2017-02-25T20:23:50Z",
       "side": 1,
       "message": "why do you keep creating a new prng? Just call rand.Read() each time through the loop as you do above.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 61
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19913ad8_79f24459",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Replaced this with DeterministicRandGenerator with a global static seed.",
+      "parentUuid": "b3ba9b6f_45a2914c",
       "range": {
         "startLine": 54,
         "startChar": 2,
@@ -393,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "3a7f66ee_49706657",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3f5ff8f_57a9c9ff",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 55
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88a4fa4c_7591c410",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 24
@@ -404,6 +812,30 @@
       "writtenOn": "2017-02-25T20:23:50Z",
       "side": 1,
       "message": "Where not really using this at all currently so just omit this line and PubKey will get the default value of the empty string.",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6109cca0_2641183b",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a4fa4c_7591c410",
       "range": {
         "startLine": 59,
         "startChar": 3,
@@ -439,6 +871,30 @@
     },
     {
       "key": {
+        "uuid": "54034834_078d2105",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "I am planning to delete this method as it is no longer used. I added the makeObservationBatchForMetadata which has similar logic.",
+      "parentUuid": "807c58eb_5d919dea",
+      "range": {
+        "startLine": 63,
+        "startChar": 46,
+        "endLine": 63,
+        "endChar": 54
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac82877c_208558ca",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 24
@@ -462,6 +918,30 @@
     },
     {
       "key": {
+        "uuid": "1e32291c_5516985d",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Replaced this with DeterministicRandGenerator with a global static seed. And the bytes are the only differentiating factor for each random enc_msg given the Scheme and PubKey are defaults for this test.",
+      "parentUuid": "ac82877c_208558ca",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 15
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fe12718_d418836c",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 24
@@ -473,6 +953,30 @@
       "writtenOn": "2017-02-25T20:23:50Z",
       "side": 1,
       "message": "This is duplicate code from above. Can you extract into a function?",
+      "range": {
+        "startLine": 79,
+        "startChar": 13,
+        "endLine": 83,
+        "endChar": 4
+      },
+      "revId": "d444038545a20e123afe65161b68cd4c49b0a077",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84b73c47_d1891be1",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-02T00:15:36Z",
+      "side": 1,
+      "message": "Above method will be deprecated.",
+      "parentUuid": "2fe12718_d418836c",
       "range": {
         "startLine": 79,
         "startChar": 13,
