@@ -140,6 +140,29 @@
       "revId": "8b5d498b27c1000b8b68ad774f3c93880a941c2e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabb8873_68ff907e",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T16:40:51Z",
+      "side": 1,
+      "message": "Question: Why did you put all of these doTest... functions in testutil.go? I would have expected them to be in store_test.go?\n\nIs the answer that the go language will not allow it? Maybe one go test cannot invoke a function from a different go test? I\u0027m not sure about that.\n\nIf the go language will allow it I think you should move all of these doTest... functions into store_test.go.",
+      "range": {
+        "startLine": 131,
+        "startChar": 20,
+        "endLine": 131,
+        "endChar": 36
+      },
+      "revId": "8b5d498b27c1000b8b68ad774f3c93880a941c2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
