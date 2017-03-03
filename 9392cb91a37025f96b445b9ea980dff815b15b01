@@ -186,6 +186,52 @@
     },
     {
       "key": {
+        "uuid": "10c9673e_073dd6da",
+        "filename": "shuffler/src/storage/mem_store_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T17:18:49Z",
+      "side": 1,
+      "message": "If you don\u0027t want this anymore please delete it.",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ec65c64_4a6b271b",
+        "filename": "shuffler/src/storage/mem_store_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T17:18:49Z",
+      "side": 1,
+      "message": "Why is this a test of MemoryStore? We want to write a single test of shuffling that works against the interface.",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 24
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c37976e_06dfdcbc",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 29
@@ -340,6 +386,282 @@
         "startChar": 1,
         "endLine": 95,
         "endChar": 2
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e547fc8_dee697d7",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T17:18:49Z",
+      "side": 1,
+      "message": "Consider being consistent between \"Make\" and \"Create\".\n\nHere is one suggestion: Use Make when a function returns a non pointer and New when it returns a pointer. I just made that up though so you don\u0027t have to follow that.",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad65c082_99ca2b38",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T17:18:49Z",
+      "side": 1,
+      "message": "Yeah I reiterate what I said in store.go. Passing in a zero here is supposed to mean that the current time is used. That is surprising. You don\u0027t need the current day index for your tests anyway. Just pass in some global constant for the day index.",
+      "range": {
+        "startLine": 55,
+        "startChar": 70,
+        "endLine": 55,
+        "endChar": 71
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79915bcf_28e16847",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T17:18:49Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 53
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbef32ce_b5e8d115",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T17:18:49Z",
+      "side": 1,
+      "message": "Why do you want this function to return a slice of length 1?",
+      "range": {
+        "startLine": 78,
+        "startChar": 86,
+        "endLine": 78,
+        "endChar": 117
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac7a4e53_7c0149f9",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T17:18:49Z",
+      "side": 1,
+      "message": "This is a funny name for this function and the description is not accurate. This function doesn\u0027t make a single ObservationBatch but rather many ObservationBatches. What does the \"hybrid\" refer to?",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 31
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "918a1a83_96ae037e",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T17:18:49Z",
+      "side": 1,
+      "message": "Why not invoke MakeObservationBatchForMetadata()?",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 4
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "462a692e_3893178b",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T17:18:49Z",
+      "side": 1,
+      "message": "What are you trying to test here? Please add a better comment for this test and what isInitialized means. Notice that if isInitialized is false this test doesn\u0027t test anything except that GetKeys() doesn\u0027t return an error.",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 36
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f477786_c48b9f7e",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T17:18:49Z",
+      "side": 1,
+      "message": "This seems useless. I would just use s.store below.",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 17
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fac688bf_cd00ab2b",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T17:18:49Z",
+      "side": 1,
+      "message": "There is no reason to use time.Now(). The reason we had GetDayIndexUtc() take a time instead of always using the current time is so that you could write determinsitic tests. Just pass in some fixed constant time used for testing.",
+      "range": {
+        "startLine": 130,
+        "startChar": 58,
+        "endLine": 130,
+        "endChar": 68
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14aac892_4e433e03",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T17:18:49Z",
+      "side": 1,
+      "message": "I\u0027m guessing the reason that you have MakeObservationBatchForMetadata() return a slice of length one is so that you can pass the slice in here where AddAllObservations() wants a slice. But instead it would be better to have MakeObservationBatchForMetadata return a single ObservationBatch and make a slice of length 1 here.",
+      "range": {
+        "startLine": 130,
+        "startChar": 36,
+        "endLine": 130,
+        "endChar": 41
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "725e1222_3d8d07a5",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T17:18:49Z",
+      "side": 1,
+      "message": "not true",
+      "range": {
+        "startLine": 139,
+        "startChar": 54,
+        "endLine": 139,
+        "endChar": 84
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1591417_8fc9549e",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-03T17:18:49Z",
+      "side": 1,
+      "message": "Aren\u0027t gotObVals shuffled?",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 98
       },
       "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
