@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c56652c7_d11db600",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e25d9794_cd3fadef",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3441c00c_59068838",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 29
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "dbb36f79_70c4b85d",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3441c00c_59068838",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 9
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b2f674c_ee3d6779",
         "filename": "shuffler/src/receiver/receiver.go",
         "patchSetId": 29
@@ -59,6 +107,30 @@
       "writtenOn": "2017-03-02T07:18:43Z",
       "side": 1,
       "message": "This should be a non-virtual log statement. It should always appear:\n\nglog.Info(\"Shuffler starting on port \", s.config.Port, \"...\")",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 69
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1294c58d_9881cfa8",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b2f674c_ee3d6779",
       "range": {
         "startLine": 116,
         "startChar": 1,
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "e1c5f2f2_dda81d28",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81113454_501146e8",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3191280_118b8115",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "refactored this with the below method.",
+      "parentUuid": "9384b7b7_da0db923",
+      "range": {
+        "startLine": 30,
+        "startChar": 22,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdeeb088_61627caa",
         "filename": "shuffler/src/receiver/receiver_test.go",
         "patchSetId": 29
@@ -128,6 +248,30 @@
       "writtenOn": "2017-03-02T07:18:43Z",
       "side": 1,
       "message": "This is very similar to the previous function. Couldn\u0027t you make a single function that takes two arguments:\nnumBatches, numObservationsPerBatch.\n\nYou would then eliminate both of these functions and a caller who wanted the functionality of your first function (generateEnvelope) would pass numBatches\u003d1 (and the parameter you currently call numBatches would actually be passed to numObservationsPerBatch).\n\nA caller who wanted the functionality of this function would pass numBatches \u003d 10, numObservationsPerBatch\u003d5.",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 45
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66dba431_d13ef6de",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdeeb088_61627caa",
       "range": {
         "startLine": 56,
         "startChar": 5,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "52f8e4cf_43dded4d",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28e0f68b_66e9686b",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 84
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a2af177_efbc0229",
         "filename": "shuffler/src/storage/leveldb_store_test.go",
         "patchSetId": 29
@@ -174,6 +342,30 @@
       "writtenOn": "2017-03-02T02:17:43Z",
       "side": 1,
       "message": "A better way to organize this, and similarly for MemoryStoreTest, is to have each of these be separate tests. So you should have functions called\nTestAddEmptyStore() and TestAddAndGetObservations() etc.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e04763b6_9d61679c",
+        "filename": "shuffler/src/storage/leveldb_store_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Initially I had it that way where all the tests are in store_test.go that loops over different stores. I think this is the general practice for go_tests as well. But you suggested to split it up this way. The problem with having separate tests is I cannot use the same method name for memstore and leveldb tests,although they have been separated into separate test files.\n\nSo, I split it up as:\nTestEmptyStoreForMemStore\nTestEmptyStoreForLevelDBStore\n\nI find this a bit redundant, but if you think this is more readable, lets keep it this way. PTAL at the new layout. I don\u0027t have to recreate the db instance each time between tests, so reset is simplified as well.",
+      "parentUuid": "8a2af177_efbc0229",
       "range": {
         "startLine": 36,
         "startChar": 1,
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "e4e25ce0_b6407d35",
+        "filename": "shuffler/src/storage/mem_store_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Yes there is a generic Shuffle test (doTestShuffle) that works for both persistent and memstores which operates on higher level apis, and only validates the result.\n\nFor memstore we have a separate Shuffle method, so I thought having a unit test for this was useful. wdyt?",
+      "parentUuid": "6ec65c64_4a6b271b",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 24
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c37976e_06dfdcbc",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 29
@@ -243,6 +459,30 @@
       "writtenOn": "2017-03-02T02:17:43Z",
       "side": 1,
       "message": "No this is not how you do a type switch in Go. See\nhttps://golang.org/doc/effective_go.html#type_switch\n\nYou don\u0027t need the reflect.ValueOf you just write\nswitch t :\u003d store.(type) {...} and then within each case t will have the right type.",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 20
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5c1e48e_3495b1b3",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c37976e_06dfdcbc",
       "range": {
         "startLine": 62,
         "startChar": 1,
@@ -278,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "3040e39c_0fa7c5ae",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0100f5c1_2409b76f",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9153b56b_dedb34b8",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 29
@@ -289,6 +553,30 @@
       "writtenOn": "2017-03-02T02:17:43Z",
       "side": 1,
       "message": "You put bars around |given| but your variable name is |t|. Also there is a subtle grammatical issue here: This makes more sense grammatically if you change the word order:\n\nDayIndexUtc returns the day_index corresponding to the given Time in the UTC time zone.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 16
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2a84642_12709f6b",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9153b56b_dedb34b8",
       "range": {
         "startLine": 75,
         "startChar": 2,
@@ -324,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "fc64af97_2b1011af",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03276a1e_4f069af5",
+      "range": {
+        "startLine": 83,
+        "startChar": 45,
+        "endLine": 83,
+        "endChar": 47
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e75f9087_d75c6f35",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 29
@@ -335,6 +647,30 @@
       "writtenOn": "2017-03-02T02:17:43Z",
       "side": 1,
       "message": "Sorry I didn\u0027t notice this before but I don\u0027t like this--it seems error prone. You should not invoke GetDayIndexUtc() here and make the caller do it. If you are invoking NewObservationVal() from multiple places and needing to therefore copy the logic of invoking GetDayIndex (you are not though I think) you could make a wrapper function.",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "702f26c7_55aeb6f1",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "I added a panic here for invalid range, and left the actual value to be passed by the caller.",
+      "parentUuid": "e75f9087_d75c6f35",
       "range": {
         "startLine": 91,
         "startChar": 1,
@@ -370,6 +706,30 @@
     },
     {
       "key": {
+        "uuid": "aade0aa4_ef531b83",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "ack.",
+      "parentUuid": "322bb5d4_a14c8d72",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e47edab4_52bb8ddf",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 29
@@ -381,6 +741,30 @@
       "writtenOn": "2017-03-02T02:17:43Z",
       "side": 1,
       "message": "I don\u0027t think the constructor should have that hidden property so I don\u0027t think you should test for it. It is also possibly flaky to use time.Now() in a test because the test will fail if it happens to run at exactly midnight UTC. (That is an academic theoretical problem not a practical problem.)",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "080feb7d_9bafc2ef",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "ack. Removed that hidden property, and it panics for invalid range.Replaced this test with a test day index value.",
+      "parentUuid": "e47edab4_52bb8ddf",
       "range": {
         "startLine": 92,
         "startChar": 1,
@@ -416,6 +800,30 @@
     },
     {
       "key": {
+        "uuid": "a9a2e7af_3b0222a8",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "ack.",
+      "parentUuid": "2e547fc8_dee697d7",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad65c082_99ca2b38",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 29
@@ -427,6 +835,30 @@
       "writtenOn": "2017-03-03T17:18:49Z",
       "side": 1,
       "message": "Yeah I reiterate what I said in store.go. Passing in a zero here is supposed to mean that the current time is used. That is surprising. You don\u0027t need the current day index for your tests anyway. Just pass in some global constant for the day index.",
+      "range": {
+        "startLine": 55,
+        "startChar": 70,
+        "endLine": 55,
+        "endChar": 71
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "323c6e0f_06ee3197",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "I need it to for dispatcher tests, but will check if I can extract that out from dispatcher logic as well.",
+      "parentUuid": "ad65c082_99ca2b38",
       "range": {
         "startLine": 55,
         "startChar": 70,
@@ -462,6 +894,30 @@
     },
     {
       "key": {
+        "uuid": "0b8dbac3_3b474b89",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79915bcf_28e16847",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 53
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbef32ce_b5e8d115",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 29
@@ -473,6 +929,30 @@
       "writtenOn": "2017-03-03T17:18:49Z",
       "side": 1,
       "message": "Why do you want this function to return a slice of length 1?",
+      "range": {
+        "startLine": 78,
+        "startChar": 86,
+        "endLine": 78,
+        "endChar": 117
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82c76b74_da9ebf9b",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Because AddAllObservations always takes a slice although there is only one element.",
+      "parentUuid": "fbef32ce_b5e8d115",
       "range": {
         "startLine": 78,
         "startChar": 86,
@@ -508,6 +988,30 @@
     },
     {
       "key": {
+        "uuid": "96d66f3f_dcc4eac9",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Hybrid means different batches for different metrics. I changed it to MakeObservationBatches.",
+      "parentUuid": "ac7a4e53_7c0149f9",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 31
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "918a1a83_96ae037e",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 29
@@ -519,6 +1023,30 @@
       "writtenOn": "2017-03-03T17:18:49Z",
       "side": 1,
       "message": "Why not invoke MakeObservationBatchForMetadata()?",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 4
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84e2d3a8_bb896be3",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "918a1a83_96ae037e",
       "range": {
         "startLine": 93,
         "startChar": 2,
@@ -554,6 +1082,30 @@
     },
     {
       "key": {
+        "uuid": "83eab575_e4e6e083",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "renamed isInitialized to initializeFromExistingDB, and added comments.",
+      "parentUuid": "462a692e_3893178b",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 36
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f477786_c48b9f7e",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 29
@@ -565,6 +1117,30 @@
       "writtenOn": "2017-03-03T17:18:49Z",
       "side": 1,
       "message": "This seems useless. I would just use s.store below.",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 17
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c323f4d8_4d56f3a8",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f477786_c48b9f7e",
       "range": {
         "startLine": 124,
         "startChar": 1,
@@ -623,6 +1199,54 @@
     },
     {
       "key": {
+        "uuid": "ba42bfbd_d0997755",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fac688bf_cd00ab2b",
+      "range": {
+        "startLine": 130,
+        "startChar": 58,
+        "endLine": 130,
+        "endChar": 68
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3518734f_7940a04d",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14aac892_4e433e03",
+      "range": {
+        "startLine": 130,
+        "startChar": 36,
+        "endLine": 130,
+        "endChar": 41
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "725e1222_3d8d07a5",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 29
@@ -646,6 +1270,30 @@
     },
     {
       "key": {
+        "uuid": "2c08f253_48cd9016",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "725e1222_3d8d07a5",
+      "range": {
+        "startLine": 139,
+        "startChar": 54,
+        "endLine": 139,
+        "endChar": 84
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1591417_8fc9549e",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 29
@@ -657,6 +1305,30 @@
       "writtenOn": "2017-03-03T17:18:49Z",
       "side": 1,
       "message": "Aren\u0027t gotObVals shuffled?",
+      "range": {
+        "startLine": 142,
+        "startChar": 6,
+        "endLine": 142,
+        "endChar": 98
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1a601e3_6f2b6a8f",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "yes that\u0027s why I didn\u0027t include this test here before, but AddAllObservations data corruption issue seems to be the underlying cause, and I am still testing this part. I removed them from the patch for timebeing.",
+      "parentUuid": "d1591417_8fc9549e",
       "range": {
         "startLine": 142,
         "startChar": 6,

@@ -163,6 +163,30 @@
       "revId": "8b5d498b27c1000b8b68ad774f3c93880a941c2e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7383fb9_7971832b",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-04T00:09:39Z",
+      "side": 1,
+      "message": "Moved doTests.. to store_test.go as earlier. Left some common utility functions here that are reused in dispatcher and receiver tests.",
+      "parentUuid": "dabb8873_68ff907e",
+      "range": {
+        "startLine": 131,
+        "startChar": 20,
+        "endLine": 131,
+        "endChar": 36
+      },
+      "revId": "8b5d498b27c1000b8b68ad774f3c93880a941c2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
