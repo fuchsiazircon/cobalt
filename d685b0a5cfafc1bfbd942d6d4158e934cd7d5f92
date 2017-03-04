@@ -1,0 +1,832 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52e3d33d_10ffddf6",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "This seems odd to me. The use of a global variable here makes it harder to follow what is going on. Are you trying to avoid recreating the envelopes twice for the two stores? Don\u0027t worry about that--creating the envelopes is trivial.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 40
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b1fefa4_ba5d40a7",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "Is this supposed to be \"if testEnvelopes \u003d\u003d nil\"?",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 23
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "462c7d57_778dde68",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "Since this bit is exactly the same in the two tests you could move it into doTestProcess() and pass in a Store instead of a Shuffler.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "689e1aac_91641c1d",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "This is a bit odd. You are adding a test function as a method on ShufflerServer. There is no reason to do this. Just have doTestProcess take shuffler as an argument.",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 30
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21db3049_7d29aedd",
+        "filename": "shuffler/src/storage/leveldb_store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "As far as I can tell there is no reason to have the struct TestStore.This function should just return a Store.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73bbbe0e_2c41ac56",
+        "filename": "shuffler/src/storage/leveldb_store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "This is a good thing to test but can you go further. You should test that the in-memory counts actually have the correct values.",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba1b84e2_f87aadd3",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "This function doesn\u0027t do what it says it will do when the store is a MemStore and destroy\u003dfalse. But you never actually invoke it that way.\n\nThe fact that MemStore::Reset() does not take the destroy parameter indicates that you never invoke this function in a context in which you have a Store interface and you don\u0027t know which kind of store you are working with. You only ever invoke ResetStoreForTesting() in a context in which you know whether Store is a MemStore or a LevelDBStore and you only ever pass in false for |destroy| when it is a LevelDBStore. In this case you should just get rid of this function and directly invoke the underlying Reset() functions.",
+      "range": {
+        "startLine": 58,
+        "startChar": 39,
+        "endLine": 58,
+        "endChar": 46
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00182522_d996dba2",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "and |id| which should be a unique identifier for the...",
+      "range": {
+        "startLine": 77,
+        "startChar": 41,
+        "endLine": 77,
+        "endChar": 72
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1498c8e_b799fc56",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "This comment is incorrect because square bracket means the range include zero but you are not allowing zero. But anyway I think you should remove the check. Just allow any uint32 here. Nothing will go wrong.",
+      "range": {
+        "startLine": 79,
+        "startChar": 39,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a506a0f_f5b0e825",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "I don\u0027t think you should do this. First of all arrivalDayIndex\u003d0 is theoretically valid. Secondly maybe in the future you will have some reason to use an arrivalDayIndex in the future. It seems like a bad idea to check the parameter against the current time here. This is a simple constructor of a simple structure. Let the caller pass in whatever values they want.",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 2
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b33b572_ff6abd48",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "|Store| is already an interface. Why would you ever need this structure? Wherever you are using this structure just pass a Store instead.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b76d1eb9_06434ba5",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "You can just write eMsg \u003d\u003d val.EncryptedObservation here since they are pointers.",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 54
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ada01c0_e8bb9709",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "Seems a little overkill. You are just testing a simple setter.",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 2
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4d68adf_7308f215",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "parameter name is funny in this context. Either call this paramter |expectEmpty| or possibly replace this whole function with:\n\nfunc (s *TestStore) doTestNumKeys(t *testing.T, expectedNumKeys int)",
+      "range": {
+        "startLine": 124,
+        "startChar": 51,
+        "endLine": 124,
+        "endChar": 75
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05293bd3_03863e87",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "Notice that you are not testing anything in the case that initializeFromExistingDB is false. I think you mean to have an else statement here.",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 28
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bcad1e6_dbb69370",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "Not an accurate description. This test adds multiple observations. Also at the moment it does not test that you receive the same observations back. But I think it should.",
+      "range": {
+        "startLine": 134,
+        "startChar": 37,
+        "endLine": 135,
+        "endChar": 35
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7eac9f71_07b06551",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "Make\nconst arrivalDayIndex \u003d 10",
+      "range": {
+        "startLine": 143,
+        "startChar": 77,
+        "endLine": 143,
+        "endChar": 79
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6189ab1_b332e7a0",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "Can you test more than the number of observations. The way you can do this is to sort the ObservationVals you get back by their ID. In the function MakeRandomObservationVals you gave each of the ObservationVals sequential IDs \"1\", \"2\", etc so if you sort the input and the output list by this field you can compare them using DeepEquals.",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 32
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5285efd_f77b2b7f",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "numBatches?",
+      "range": {
+        "startLine": 160,
+        "startChar": 7,
+        "endLine": 160,
+        "endChar": 11
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d0bbe84_5e04ddbc",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "Delete this line?",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 43
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e665628a_03f405f1",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "Just use a fixed day index so you can check for it.",
+      "range": {
+        "startLine": 164,
+        "startChar": 68,
+        "endLine": 164,
+        "endChar": 93
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9456e78_56479a7c",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "Delete this line? And all other similar lines below?",
+      "range": {
+        "startLine": 169,
+        "startChar": 1,
+        "endLine": 169,
+        "endChar": 32
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c13a278c_e5e8ee04",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "By doing this you are requiring that this loop is the same as the loop in MakeObservationBatches. Instead of that you could save the slice of ObservationBatches returned from MakeObservationBatches above and loop through that instead.",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 33
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "500c42ea_29d8b164",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "You can use the 6th element of the list returned from MakeObservationBatches.",
+      "range": {
+        "startLine": 200,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 32
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e13f278_37288bd9",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "You should also test GetNumObservations() as above. It is important to test that your cache now believes the bucket is empty.",
+      "range": {
+        "startLine": 206,
+        "startChar": 27,
+        "endLine": 206,
+        "endChar": 43
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39a6746f_6797a06e",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you be checking the error here? There is no point checking len(keys)\u003d\u003d0 here because below you check len(keys) \u003d\u003d size -1.",
+      "range": {
+        "startLine": 213,
+        "startChar": 34,
+        "endLine": 213,
+        "endChar": 49
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67d63e8a_f02231ac",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "What\u0027s going on here? Why do you think you need a set here? Why not just do:\n\ndeleteObvals :\u003d vals[0:len(vals/2]?",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 234,
+        "endChar": 2
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "352c7846_b4c672ca",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "Just use a fixed constant arrivalDayIndex",
+      "range": {
+        "startLine": 275,
+        "startChar": 47,
+        "endLine": 275,
+        "endChar": 73
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f5d332d_77b50cc5",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "I don\u0027t see the point of this map. You can use \n batches[i-1].GetEncryptedObservation()\ninstead of using eMsgMap[i]",
+      "range": {
+        "startLine": 279,
+        "startChar": 1,
+        "endLine": 282,
+        "endChar": 2
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1611489b_7f6b5e34",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "You can just iterate through batches and take the ObservationMetadata from there.",
+      "range": {
+        "startLine": 286,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 33
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c5abb7_b5f90e94",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "A see a few things wrong here:\n(1) You should not expect that the shuffled bucket will never be equal to the original bucket. It may be equal some times.\n(2) You should use a deterministic PRNG. \n(3) You should make one larger bucket (size 50 or so) and test that the number of positions in which the shuffled bucket is equal to the original bucket is less than something (say 30, but you will have to experiment to figure out the right number.)",
+      "range": {
+        "startLine": 298,
+        "startChar": 7,
+        "endLine": 298,
+        "endChar": 54
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53653700_c00ddc6b",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "Do you invoke the functions in this file from more than one other file? I can only find that you invoke these functions from store_test.go. In that case there is no point in having this other file, is there?\n\nAlternatively you could invoke these functions from other places. For example I notice that in receiver_test.go you have a function called generateEnvelope that repeats this logic. You could instead invoke this function if you want.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c0d5cd9_8d63ec67",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "MakeObservationBatches generates a set of ObservationBatches of size |numBatches|. For each i, batch i will have an ObservationMetadata that uses i for all IDs and will contain i encrypted observations.",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 65
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ecfcdec_d06da759",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "numBatches",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91cc5d85_7de1cd37",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "numBatches",
+      "range": {
+        "startLine": 77,
+        "startChar": 28,
+        "endLine": 77,
+        "endChar": 43
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a118113_a953d637",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "batches",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

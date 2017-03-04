@@ -378,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "24a1fbe2_0489b8a0",
+        "filename": "shuffler/src/storage/leveldb_store_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-04T03:01:07Z",
+      "side": 1,
+      "message": "This pattern is good--I\u0027m happy with it. Thank you.",
+      "parentUuid": "e04763b6_9d61679c",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "9392cb91a37025f96b445b9ea980dff815b15b01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10c9673e_073dd6da",
         "filename": "shuffler/src/storage/mem_store_test.go",
         "patchSetId": 29
