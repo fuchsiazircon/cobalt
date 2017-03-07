@@ -275,6 +275,30 @@
       "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cab37e0_fdf992a4",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T04:29:37Z",
+      "side": 1,
+      "message": "On further reflection I think the right thing to do here is to make a set of the keys of the ObservationVals that you did *not* delete. Then here you should check that the ID of val *is* in that set. This is a better test than testing that val is not in the set you did delete because you might get a negative answer because of a bug (for example this is true of your previous attempt where you made a map of pointers.)",
+      "parentUuid": "d02d82a8_1746ef30",
+      "range": {
+        "startLine": 245,
+        "startChar": 3,
+        "endLine": 250,
+        "endChar": 4
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
