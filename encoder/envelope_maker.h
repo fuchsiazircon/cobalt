@@ -53,7 +53,7 @@ class EnvelopeMaker {
   void AddObservation(const Observation& observation,
                       std::unique_ptr<ObservationMetadata> metadata);
 
-  EncryptedMessage MakeEncryptedEnvelope();
+  EncryptedMessage MakeEncryptedEnvelope() const;
 
   // Gives direct read-only access to the internal instance of Envelope.
   const Envelope& envelope() const { return envelope_; }

@@ -63,7 +63,7 @@ ObservationBatch* EnvelopeMaker::GetBatch(
   return observation_batch;
 }
 
-EncryptedMessage EnvelopeMaker::MakeEncryptedEnvelope() {
+EncryptedMessage EnvelopeMaker::MakeEncryptedEnvelope() const {
   std::string serialized_envelope;
   envelope_.SerializeToString(&serialized_envelope);
 
