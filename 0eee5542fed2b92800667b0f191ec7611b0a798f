@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c68c1296_fdec16ef",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9185589_e38d1666",
+      "range": {
+        "startLine": 31,
+        "startChar": 59,
+        "endLine": 31,
+        "endChar": 83
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f745c59e_daccce37",
         "filename": "shuffler/src/storage/key_util.go",
         "patchSetId": 31
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-07T06:53:01Z",
       "side": 1,
       "message": "There is no reason to use a human-readable representation here. You should do the following:\n\n(1) convert the integer to bytes as in\nhttps://golang.org/pkg/encoding/binary/#example_Write\n\n(2) Base64 encode the bytes as you do with BKey.",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 37
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27970cad_2712dcc4",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Earlier it was Base64 encoded, but then your comment was it is already an integer, and we no longer had to Base64 it, thats why I was using itoa directly.",
+      "parentUuid": "f745c59e_daccce37",
       "range": {
         "startLine": 53,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "debcdb52_346d8a17",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d0dfdcc_3e8033a8",
+      "range": {
+        "startLine": 79,
+        "startChar": 17,
+        "endLine": 79,
+        "endChar": 20
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f242832a_5ed7f01a",
         "filename": "shuffler/src/storage/key_util.go",
         "patchSetId": 31
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-07T06:53:01Z",
       "side": 1,
       "message": "empty",
+      "range": {
+        "startLine": 97,
+        "startChar": 17,
+        "endLine": 97,
+        "endChar": 20
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f84ee985_aa10c84b",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f242832a_5ed7f01a",
       "range": {
         "startLine": 97,
         "startChar": 17,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "8d1c98f9_8aa884ec",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Returning an error doesn\u0027t help here. There is no way for the application to recover from this error. I think panic is better in this regard.",
+      "parentUuid": "4fe08035_3c4f59ac",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 6
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0728651_17956632",
         "filename": "shuffler/src/storage/key_util.go",
         "patchSetId": 31
@@ -128,6 +248,30 @@
       "writtenOn": "2017-03-07T06:53:01Z",
       "side": 1,
       "message": "empty",
+      "range": {
+        "startLine": 112,
+        "startChar": 15,
+        "endLine": 112,
+        "endChar": 18
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63e3e4ec_a9773dd8",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0728651_17956632",
       "range": {
         "startLine": 112,
         "startChar": 15,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "473a1fd9_6d02e9ce",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71129ad6_819a268d",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 45
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01dcbfcb_08ba2237",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 31
@@ -174,6 +342,30 @@
       "writtenOn": "2017-03-07T06:53:01Z",
       "side": 1,
       "message": "Can you panic here and add a check for om\u003d\u003dnil ins AddAllObservations. Then this error message makes a lot more sense in that context. In that context the error message language might be \"The meta_data field is unset for one of the ObservationBatches.\".",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 114
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f27fd1ea_8d99190e",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01dcbfcb_08ba2237",
       "range": {
         "startLine": 109,
         "startChar": 2,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "d4061253_514e26b2",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7316d348_3b7c9485",
+      "range": {
+        "startLine": 113,
+        "startChar": 15,
+        "endLine": 113,
+        "endChar": 43
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2f465e9_a3696d86",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 31
@@ -220,6 +436,30 @@
       "writtenOn": "2017-03-07T06:53:01Z",
       "side": 1,
       "message": "Can you check for om\u003d\u003dnil here rather than passing nil into makeDBKey() the first time through the loop? In this context the error message could be \"The meta_data field is unset for one of the ObservationBatches.\".",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 27
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1854126_1c80dfb0",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Done. Also moved the error handling for encryptedObservation below from makeDbVal. PTAL.",
+      "parentUuid": "e2f465e9_a3696d86",
       "range": {
         "startLine": 151,
         "startChar": 2,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "a6de05c7_e4bc71c5",
+        "filename": "shuffler/src/storage/leveldb_store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "TestLevelDbInitialization is already present below. Will replace the keys testing with this helper.",
+      "parentUuid": "2a96143b_5c4efa90",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6d7a475_51cb7004",
         "filename": "shuffler/src/storage/mem_store.go",
         "patchSetId": 31
@@ -266,6 +530,30 @@
       "writtenOn": "2017-03-07T06:53:01Z",
       "side": 1,
       "message": "You don\u0027t need to give the definition of ObservationVal here. But you do need to say that the map keys are serialized ObservationMetadata.",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79be114f_f1f265e6",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6d7a475_51cb7004",
       "range": {
         "startLine": 30,
         "startChar": 1,
@@ -347,6 +635,30 @@
     },
     {
       "key": {
+        "uuid": "68b98761_50f62353",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "But then I end up changing the AddAllObservations interface exposing ID in the method signature which I feel is very clunky. I can use the same rand id logic here, but it will be the same issue as leveldb, and eventually end up with DeepEquals..",
+      "parentUuid": "d61f8d65_6a4f850a",
+      "range": {
+        "startLine": 89,
+        "startChar": 116,
+        "endLine": 89,
+        "endChar": 118
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b90b2adf_19c385c3",
         "filename": "shuffler/src/storage/mem_store.go",
         "patchSetId": 31
@@ -358,6 +670,30 @@
       "writtenOn": "2017-03-07T06:53:01Z",
       "side": 1,
       "message": "Can you panic here? This function is invoked by the dispatcher on the keys obtained by first invoking GetKeys(). So om can only be nil if GetKeys returns nil which it should never do. So I think you should panic here.",
+      "range": {
+        "startLine": 106,
+        "startChar": 25,
+        "endLine": 106,
+        "endChar": 38
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14e41f62_56f15c90",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b90b2adf_19c385c3",
       "range": {
         "startLine": 106,
         "startChar": 25,
@@ -393,6 +729,30 @@
     },
     {
       "key": {
+        "uuid": "ec16e414_a0f22fa2",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cf60350_be1e8559",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 34
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b5cf1e0_5ba801a7",
         "filename": "shuffler/src/storage/mem_store.go",
         "patchSetId": 31
@@ -404,6 +764,30 @@
       "writtenOn": "2017-03-07T06:53:01Z",
       "side": 1,
       "message": "panic?",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 158,
+        "endChar": 34
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28985368_10d91101",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b5cf1e0_5ba801a7",
       "range": {
         "startLine": 158,
         "startChar": 2,
@@ -439,6 +823,30 @@
     },
     {
       "key": {
+        "uuid": "cb19df51_34b50594",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Pls see the comment above.",
+      "parentUuid": "0caf5b9b_e96d950b",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 47
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14b04a33_eb775239",
         "filename": "shuffler/src/storage/mem_store.go",
         "patchSetId": 31
@@ -450,6 +858,30 @@
       "writtenOn": "2017-03-07T06:53:01Z",
       "side": 1,
       "message": "Is this line necessary?",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 31
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0742290_d5746cd5",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Its from go guidelines. Keeps the slice contents safe from memory leaks when using struct pointers rather than plain elements..\n\nhttps://github.com/golang/go/wiki/SliceTricks",
+      "parentUuid": "14b04a33_eb775239",
       "range": {
         "startLine": 170,
         "startChar": 4,
@@ -485,6 +917,30 @@
     },
     {
       "key": {
+        "uuid": "71d4fcad_ff307d83",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f94274c_1b8cc216",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 37
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6064df9_dbe3f5c4",
         "filename": "shuffler/src/storage/mem_store.go",
         "patchSetId": 31
@@ -508,6 +964,30 @@
     },
     {
       "key": {
+        "uuid": "69bd51ec_a2279a78",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Leveldb also returns error here for this case, Changed the error msg to be consistent with leveldb:\n\nreturn 0, fmt.Errorf(\"Key %v not found.\", *om)",
+      "parentUuid": "f6064df9_dbe3f5c4",
+      "range": {
+        "startLine": 192,
+        "startChar": 12,
+        "endLine": 192,
+        "endChar": 66
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5774b6d8_a0953fb3",
         "filename": "shuffler/src/storage/mem_store.go",
         "patchSetId": 31
@@ -519,6 +999,30 @@
       "writtenOn": "2017-03-07T06:53:01Z",
       "side": 1,
       "message": "This line is unnecessary",
+      "range": {
+        "startLine": 203,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 28
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a780d89_7d250080",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T19:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5774b6d8_a0953fb3",
       "range": {
         "startLine": 203,
         "startChar": 1,
