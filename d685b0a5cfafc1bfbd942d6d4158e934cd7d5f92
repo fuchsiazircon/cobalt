@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2f2f5d8d_40553588",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Removed this global var.",
+      "parentUuid": "9b1fefa4_ba5d40a7",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 23
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "462c7d57_778dde68",
         "filename": "shuffler/src/receiver/receiver_test.go",
         "patchSetId": 30
@@ -59,6 +83,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "Since this bit is exactly the same in the two tests you could move it into doTestProcess() and pass in a Store instead of a Shuffler.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc105763_898b9d04",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "462c7d57_778dde68",
       "range": {
         "startLine": 99,
         "startChar": 2,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "c792b698_e1a60068",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "689e1aac_91641c1d",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 30
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21db3049_7d29aedd",
         "filename": "shuffler/src/storage/leveldb_store_test.go",
         "patchSetId": 30
@@ -105,6 +177,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "As far as I can tell there is no reason to have the struct TestStore.This function should just return a Store.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79f60118_fff32f2d",
+        "filename": "shuffler/src/storage/leveldb_store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "If it it as Store,then we cannot have doTest... methods on Store. Instead Store has to be passed as an argument in each method call.",
+      "parentUuid": "21db3049_7d29aedd",
       "range": {
         "startLine": 22,
         "startChar": 5,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "f92634e2_f2c02e70",
+        "filename": "shuffler/src/storage/leveldb_store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "ok. Done.",
+      "parentUuid": "73bbbe0e_2c41ac56",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba1b84e2_f87aadd3",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 30
@@ -151,6 +271,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "This function doesn\u0027t do what it says it will do when the store is a MemStore and destroy\u003dfalse. But you never actually invoke it that way.\n\nThe fact that MemStore::Reset() does not take the destroy parameter indicates that you never invoke this function in a context in which you have a Store interface and you don\u0027t know which kind of store you are working with. You only ever invoke ResetStoreForTesting() in a context in which you know whether Store is a MemStore or a LevelDBStore and you only ever pass in false for |destroy| when it is a LevelDBStore. In this case you should just get rid of this function and directly invoke the underlying Reset() functions.",
+      "range": {
+        "startLine": 58,
+        "startChar": 39,
+        "endLine": 58,
+        "endChar": 46
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a5310ab_8f339a07",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "This function is useful where tests are agnostic to store type such as in dispatcher_test and receiver_test. Also, unless we change the Reset method signature to take a store value as an argument, it cannot work, as we cannot invoke Reset function on store interface:\nstorage/mem_store_test.go:36: s.store.Reset undefined (type Store has no field or method Reset)\n\nFor now I would like to leave it as is, and clarified the comments. Also moved this to testutil.go as it is only required for testing and shouldn\u0027t belong at the Store interface layer as it is more of a utility function.",
+      "parentUuid": "ba1b84e2_f87aadd3",
       "range": {
         "startLine": 58,
         "startChar": 39,
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "5ef49b82_80019167",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00182522_d996dba2",
+      "range": {
+        "startLine": 77,
+        "startChar": 41,
+        "endLine": 77,
+        "endChar": 72
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1498c8e_b799fc56",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 30
@@ -197,6 +365,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "This comment is incorrect because square bracket means the range include zero but you are not allowing zero. But anyway I think you should remove the check. Just allow any uint32 here. Nothing will go wrong.",
+      "range": {
+        "startLine": 79,
+        "startChar": 39,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "468aff99_2ddeeb52",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1498c8e_b799fc56",
       "range": {
         "startLine": 79,
         "startChar": 39,
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "65738090_fd8af7d0",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "hmmmm, not so sure. I thought its a good idea to do bounds checking here for the expected range. 0 is not valid in practical cases, theoretically it is possible though. Removed the check for now.",
+      "parentUuid": "0a506a0f_f5b0e825",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 2
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b33b572_ff6abd48",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 30
@@ -243,6 +459,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "|Store| is already an interface. Why would you ever need this structure? Wherever you are using this structure just pass a Store instead.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e81a9a53_dc89dcfb",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "This struct is used to invoke common test methods on store such as doTestAddAndGet.. etc. I cannot pass in Store here directly as these methods don\u0027t implement the Store interface.\n\nI can pass in Store as an additional arg in each call separately. I thought this was better. Changed it to passing Store as an additional arg.",
+      "parentUuid": "6b33b572_ff6abd48",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -278,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "2f4c2ebb_be312b4b",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b76d1eb9_06434ba5",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 54
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ada01c0_e8bb9709",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 30
@@ -289,6 +553,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "Seems a little overkill. You are just testing a simple setter.",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 2
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47b52040_58814228",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ada01c0_e8bb9709",
       "range": {
         "startLine": 114,
         "startChar": 1,
@@ -324,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "f4721888_4fc563cf",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4d68adf_7308f215",
+      "range": {
+        "startLine": 124,
+        "startChar": 51,
+        "endLine": 124,
+        "endChar": 75
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05293bd3_03863e87",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 30
@@ -335,6 +647,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "Notice that you are not testing anything in the case that initializeFromExistingDB is false. I think you mean to have an else statement here.",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 28
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1396042e_af2405e8",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05293bd3_03863e87",
       "range": {
         "startLine": 129,
         "startChar": 3,
@@ -370,6 +706,30 @@
     },
     {
       "key": {
+        "uuid": "607e3e0b_ad632d54",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Single observation was always passing, after I added the support for multiple observations the AddAll bug surfaced. Yes this test should test that and I am debugging that issue.",
+      "parentUuid": "0bcad1e6_dbb69370",
+      "range": {
+        "startLine": 134,
+        "startChar": 37,
+        "endLine": 135,
+        "endChar": 35
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7eac9f71_07b06551",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 30
@@ -393,6 +753,30 @@
     },
     {
       "key": {
+        "uuid": "00a5099a_6b4e5bad",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eac9f71_07b06551",
+      "range": {
+        "startLine": 143,
+        "startChar": 77,
+        "endLine": 143,
+        "endChar": 79
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6189ab1_b332e7a0",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 30
@@ -404,6 +788,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "Can you test more than the number of observations. The way you can do this is to sort the ObservationVals you get back by their ID. In the function MakeRandomObservationVals you gave each of the ObservationVals sequential IDs \"1\", \"2\", etc so if you sort the input and the output list by this field you can compare them using DeepEquals.",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 32
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efe7448a_b6df9d83",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Yeah memstore is not a problem. leveldb store is a bit buggy in Add operation.\n\nAlso the problem is ObVals are generated inside AddAll and ids are based on the rand value. I can only compare encMsgs not the ObVals struct here...\n\nI think brute force is better here instead of sorting.",
+      "parentUuid": "a6189ab1_b332e7a0",
       "range": {
         "startLine": 151,
         "startChar": 2,
@@ -462,6 +870,30 @@
     },
     {
       "key": {
+        "uuid": "6cd71e30_1d2bd9d2",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "These lines are useful while debugging and they don\u0027t appear if the test passes. Other alternative is to add the api method name to t.Error stmts.",
+      "parentUuid": "1d0bbe84_5e04ddbc",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 43
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e665628a_03f405f1",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 30
@@ -473,6 +905,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "Just use a fixed day index so you can check for it.",
+      "range": {
+        "startLine": 164,
+        "startChar": 68,
+        "endLine": 164,
+        "endChar": 93
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f0d4e20_8e747d20",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e665628a_03f405f1",
       "range": {
         "startLine": 164,
         "startChar": 68,
@@ -508,6 +964,30 @@
     },
     {
       "key": {
+        "uuid": "31ac7582_f8ae262c",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "same as above.",
+      "parentUuid": "a9456e78_56479a7c",
+      "range": {
+        "startLine": 169,
+        "startChar": 1,
+        "endLine": 169,
+        "endChar": 32
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c13a278c_e5e8ee04",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 30
@@ -519,6 +999,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "By doing this you are requiring that this loop is the same as the loop in MakeObservationBatches. Instead of that you could save the slice of ObservationBatches returned from MakeObservationBatches above and loop through that instead.",
+      "range": {
+        "startLine": 178,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 33
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa78e2d_839bad8b",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c13a278c_e5e8ee04",
       "range": {
         "startLine": 178,
         "startChar": 1,
@@ -554,6 +1058,30 @@
     },
     {
       "key": {
+        "uuid": "1af3a2ae_925beb66",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "500c42ea_29d8b164",
+      "range": {
+        "startLine": 200,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 32
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e13f278_37288bd9",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 30
@@ -565,6 +1093,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "You should also test GetNumObservations() as above. It is important to test that your cache now believes the bucket is empty.",
+      "range": {
+        "startLine": 206,
+        "startChar": 27,
+        "endLine": 206,
+        "endChar": 43
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a2c7c36_91c08f51",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e13f278_37288bd9",
       "range": {
         "startLine": 206,
         "startChar": 27,
@@ -600,6 +1152,30 @@
     },
     {
       "key": {
+        "uuid": "94a77973_a840a15d",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39a6746f_6797a06e",
+      "range": {
+        "startLine": 213,
+        "startChar": 34,
+        "endLine": 213,
+        "endChar": 49
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67d63e8a_f02231ac",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 30
@@ -611,6 +1187,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "What\u0027s going on here? Why do you think you need a set here? Why not just do:\n\ndeleteObvals :\u003d vals[0:len(vals/2]?",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 234,
+        "endChar": 2
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d084a8a8_c83fbd63",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Instead of using reflect.DeepEqual to compare obVals in brute force approach, using a set to compare the vals was efficient according to some Go forums. For now I deleted this part until we isolate the issue.",
+      "parentUuid": "67d63e8a_f02231ac",
       "range": {
         "startLine": 229,
         "startChar": 1,
@@ -646,6 +1246,30 @@
     },
     {
       "key": {
+        "uuid": "815e035a_841e76e6",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "352c7846_b4c672ca",
+      "range": {
+        "startLine": 275,
+        "startChar": 47,
+        "endLine": 275,
+        "endChar": 73
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f5d332d_77b50cc5",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 30
@@ -657,6 +1281,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "I don\u0027t see the point of this map. You can use \n batches[i-1].GetEncryptedObservation()\ninstead of using eMsgMap[i]",
+      "range": {
+        "startLine": 279,
+        "startChar": 1,
+        "endLine": 282,
+        "endChar": 2
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e3fd856_0dcf5d85",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f5d332d_77b50cc5",
       "range": {
         "startLine": 279,
         "startChar": 1,
@@ -692,6 +1340,30 @@
     },
     {
       "key": {
+        "uuid": "80d18db0_2d764730",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1611489b_7f6b5e34",
+      "range": {
+        "startLine": 286,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 33
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9c5abb7_b5f90e94",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 30
@@ -715,6 +1387,30 @@
     },
     {
       "key": {
+        "uuid": "cf811760_66a9dc88",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Ok added a TODO for now. Lets address this separately.",
+      "parentUuid": "d9c5abb7_b5f90e94",
+      "range": {
+        "startLine": 298,
+        "startChar": 7,
+        "endLine": 298,
+        "endChar": 54
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53653700_c00ddc6b",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 30
@@ -726,6 +1422,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "Do you invoke the functions in this file from more than one other file? I can only find that you invoke these functions from store_test.go. In that case there is no point in having this other file, is there?\n\nAlternatively you could invoke these functions from other places. For example I notice that in receiver_test.go you have a function called generateEnvelope that repeats this logic. You could instead invoke this function if you want.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc57b77a_ea891668",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Yes, I do that in dispatcher and receiver tests.",
+      "parentUuid": "53653700_c00ddc6b",
       "range": {
         "startLine": 30,
         "startChar": 5,
@@ -784,6 +1504,54 @@
     },
     {
       "key": {
+        "uuid": "ee6a89a1_28c5eb54",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ecfcdec_d06da759",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e34786e4_2b13b147",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c0d5cd9_8d63ec67",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 65
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91cc5d85_7de1cd37",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 30
@@ -807,6 +1575,30 @@
     },
     {
       "key": {
+        "uuid": "12de9251_3f2af3a8",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91cc5d85_7de1cd37",
+      "range": {
+        "startLine": 77,
+        "startChar": 28,
+        "endLine": 77,
+        "endChar": 43
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a118113_a953d637",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 30
@@ -818,6 +1610,30 @@
       "writtenOn": "2017-03-04T03:01:07Z",
       "side": 1,
       "message": "batches",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3d882c9_f791be5c",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-07T00:10:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a118113_a953d637",
       "range": {
         "startLine": 78,
         "startChar": 5,
