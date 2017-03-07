@@ -824,6 +824,30 @@
     },
     {
       "key": {
+        "uuid": "d0dd9eaf_1432c089",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T02:48:48Z",
+      "side": 1,
+      "message": "\u003e Yeah memstore is not a problem. leveldb store is a bit buggy in Add\n \u003e operation.\nOK well let\u0027s add this test so we can make sure we fix that.\n\n\n \u003e \n \u003e Also the problem is ObVals are generated inside AddAll and ids are\n \u003e based on the rand value. I can only compare encMsgs not the ObVals\n \u003e struct here...\n\nYes you are right. I was confused. You are not using MakeRandomObservationVals here.\n\nIn order to check the contents of the retrieved observations you will not want to check their IDs because as you said those are random. But you can check their EncryptedMessages to make sure they are the same as those in |batch| (the return value of NewObservationBatchForMetadata). Here is a suggestion for a simple way to do that. Make a set containing all of the ciphertexts of all of the EncryptedMessages in |batch|. Then iterate through gotObVals and make sure that the ciphertext inside of each one is in your set.",
+      "parentUuid": "efe7448a_b6df9d83",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 32
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5285efd_f77b2b7f",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 30
@@ -1211,6 +1235,30 @@
       "side": 1,
       "message": "Instead of using reflect.DeepEqual to compare obVals in brute force approach, using a set to compare the vals was efficient according to some Go forums. For now I deleted this part until we isolate the issue.",
       "parentUuid": "67d63e8a_f02231ac",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 234,
+        "endChar": 2
+      },
+      "revId": "d685b0a5cfafc1bfbd942d6d4158e934cd7d5f92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d8c661_58815585",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T02:48:48Z",
+      "side": 1,
+      "message": "OK, now I understand why you wanted to use the map. It makes sense to use a map for the purpose of checking that you deleted the elements. However you don\u0027t want to use a map of pointers. See me new comment below.",
+      "parentUuid": "d084a8a8_c83fbd63",
       "range": {
         "startLine": 229,
         "startChar": 1,

@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a96143b_5c4efa90",
+        "filename": "shuffler/src/storage/leveldb_store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T02:48:48Z",
+      "side": 1,
+      "message": "You call this TestNumKeys but you are only testing that a new database is empty. You are not really testing NumKeys in general. You could get rid of this test and just add the line doTestNumKeys() (maybe renamed to checkNumKeys() as I suggest elsewhere) to TestLevelDBInititialization.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e5d6b58_122d315a",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T02:48:48Z",
+      "side": 1,
+      "message": "I think you should change the name of this function to checkNumKeys(). All of your \"doTest...\" functions below are complete tests that add data to the store and then retrieve data and then check it. But this function isn\u0027t like that. This function is just a utility that can be used as part of other tests.",
+      "range": {
+        "startLine": 112,
+        "startChar": 5,
+        "endLine": 112,
+        "endChar": 18
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a32fff5b_14f2409a",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T02:48:48Z",
+      "side": 1,
+      "message": "The Store interface currently has six methods on it. Let\u0027s list the names of the methods that each test tests so that we can make sure that we are testing all of the methods at least once. So something like\n\ndoTestAddAndGetObservations tests the Store methods AddAllObservations and GetObservations.",
+      "range": {
+        "startLine": 123,
+        "startChar": 30,
+        "endLine": 124,
+        "endChar": 45
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc3e1ca3_21fc840a",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T02:48:48Z",
+      "side": 1,
+      "message": "An ObservationBatch is always for a single metric. Do you mean \"Add a single ObservationBatch\"?\n\nBut actually it would be better to exercise AddAllObservations with a slice of length greater than one also. Can you test with a slice of length 10?\n\nYou can do what you do in doTestAddGetAndDeleteObservations below and invoke MakeObservationBatches() instead of invoking NewObservationBatchForMetadta here.",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 48
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a84d815_ab50271a",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T02:48:48Z",
+      "side": 1,
+      "message": "Can you please do this now as part of this CL. I responded to a comment from the previous round with a suggestion about how to use a set to do this.",
+      "range": {
+        "startLine": 144,
+        "startChar": 3,
+        "endLine": 145,
+        "endChar": 2
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6c524f3_adbfaf57",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T02:48:48Z",
+      "side": 1,
+      "message": "Again lets list the names of the methods being tested so we can make sure we get them all.\n\ndoTestAddGetAndDeleteObservations tests AddAllObservations, GetNumObservations, GetKeys, DeleteValues and DeleteAll.",
+      "range": {
+        "startLine": 149,
+        "startChar": 43,
+        "endLine": 150,
+        "endChar": 25
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14b75b07_eca3df95",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T02:48:48Z",
+      "side": 1,
+      "message": "Let\u0027s do more than just test the number of keys. Let\u0027s test the keys themselves. (By the way if you only wanted to test the number of keys you could invoke checkNumKeys() [the new name for doTestNumKeys()]).\n\nThe reason I want you to do this is you don\u0027t have any other tests of GetKeys() as far as I can tell. Alternatively if you want this test to focus on deletion you could move the test of GetKeys up to the previous test if you prefer, after you change the previous test to add more than one bucket.",
+      "range": {
+        "startLine": 164,
+        "startChar": 10,
+        "endLine": 164,
+        "endChar": 34
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef39bec4_21a2aefe",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T02:48:48Z",
+      "side": 1,
+      "message": "Make a utility function for checkNumObservations() since you repeat this block of code below?",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 3
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9dc4bb9d_3ed9cbbd",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T02:48:48Z",
+      "side": 1,
+      "message": "Make a utility function for this since you repeat this block below?\n\ncheckGetObservationsSize() or something?",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 3
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ccab1b1a_951e5f74",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T02:48:48Z",
+      "side": 1,
+      "message": "If you only care about the number of keys call checkNumKeys() [the new name of doTestNumKeys]",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 216,
+        "endChar": 2
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8cfbe69_e77c5d73",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T02:48:48Z",
+      "side": 1,
+      "message": "You are secretly using that the number of Observations for metric 8 is an even number. How about instead keeping track of the number that were in the bucket originally and the number you deleted and subtracting.",
+      "range": {
+        "startLine": 235,
+        "startChar": 23,
+        "endLine": 235,
+        "endChar": 35
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d02d82a8_1746ef30",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T02:48:48Z",
+      "side": 1,
+      "message": "Usha you were right to use a set here. I complained about it before because you built the set in a context in which your goal was to build deleteObvalsFrom from vals and in that context it didn\u0027t make sense to me. I didn\u0027t pick up on the fact that you were using the set later on in your code.\n\nNote that the line \ndeleteObVals :\u003d vals[0 : len(vals)/2] above\ndoes not involve any copying. This is because in Go a slice just stores indexes and a pointer to a backing array. When you create deleteObVals you are not actually copying any of the data from vals you are just copying the pointer to the array of values and making a structure with new indices. Therefore there is no good reason to combine building the map with building the slice.\n\nBuilding a set here in order to test membership makes sense. However you don\u0027t want to build a map of pointers as you did before because after you write an ObservationVal to the store and read it back again it won\u0027t have the same address. You want to use a map of serialized protobufs.",
+      "range": {
+        "startLine": 245,
+        "startChar": 3,
+        "endLine": 250,
+        "endChar": 4
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
