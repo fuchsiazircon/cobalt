@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec0eb4e4_2e15d9a1",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "Sorry this is an example of where I think you should not panic. You should panic only in cases where the problem is due to your own programming error because in that case the goal is to flush out the problem in testing. But in this case the problem would be that something outside of your control happened, namely that the data in LevelDB is corrupted. In that case you do not want to panic. The idea is we don\u0027t want to crash the Shuffler during actual operation we want to crash it during testing. But this problem might possibly occur during normal operation and not during testing. So here rather than panicking you should return an error that gets logged.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a637ea6_50fb3b07",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "can we please give this a local name like leveldb_util or something? When util is used below it is not clear it is from LevelDB.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2426f0fd_b837d144",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "This function doesn\u0027t do anything except call PKey() and cast the first return value to a []byte. Can you just get rid of this function and have PKey return its first parameter as a []byte?",
+      "range": {
+        "startLine": 106,
+        "startChar": 23,
+        "endLine": 106,
+        "endChar": 47
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66d9435d_36fe1791",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "And what does this function return?",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 45
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4af6297_119772af",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "You need a \"continue\" here.\nAlso please add a comment about your strategy for handling nil batches.",
+      "range": {
+        "startLine": 147,
+        "startChar": 3,
+        "endLine": 147,
+        "endChar": 17
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c9ba64e_ef671403",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "It seems funny that you return an error in this case but not in the case batch\u003d\u003dnil. Maybe you should return an error in both cases. Then you could get rid of |emptyBatches|.",
+      "range": {
+        "startLine": 152,
+        "startChar": 3,
+        "endLine": 152,
+        "endChar": 111
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760f94b9_9a7b568a",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "You are re-serializing and re-base64-encoding |om| every time through this loop. Instead you should call Bkey(om) once before the loop and pass this value in to PKey.",
+      "range": {
+        "startLine": 157,
+        "startChar": 19,
+        "endLine": 157,
+        "endChar": 32
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b896589a_e5fba49c",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "Move this check up to the top of the loop before makeDBKey()",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 164,
+        "endChar": 33
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "acb54c37_a4f24350",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "Please read the documentation on LevelDB batches and tell me if there is some upper bound on the batch size.",
+      "range": {
+        "startLine": 173,
+        "startChar": 3,
+        "endLine": 173,
+        "endChar": 14
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8b1b7d9_eff00d05",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "Rather than doing this, if you follow my suggestion above you will already have bkey",
+      "range": {
+        "startLine": 174,
+        "startChar": 18,
+        "endLine": 174,
+        "endChar": 41
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0722bb58_28f2ce5f",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "Please add some comments about why you are setting the options this way.",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cfe522ef_efb0d01a",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "Make this a function in key_util.go called RowKeyPrefix()?\n\nAlso should we include the \"_\" in the prefix. Otherwise isn\u0027t it possible that the serialization of one ObservationMetadata might be an initial segment of the serialization of another?\n\nAlso can you confirm that underscore \"_\" is not one of the characters used in your Base64 encoding.",
+      "range": {
+        "startLine": 215,
+        "startChar": 30,
+        "endLine": 215,
+        "endChar": 59
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e7a5beb_5e2392b9",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "Is this function ever used during the actual operation of the Shuffler? If not can we just get rid of it (even from the Store interface)?",
+      "range": {
+        "startLine": 251,
+        "startChar": 27,
+        "endLine": 251,
+        "endChar": 36
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41d02cb9_7a0b3307",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "Use the utility function RowKeyPrefix() that I suggest above?",
+      "range": {
+        "startLine": 261,
+        "startChar": 1,
+        "endLine": 261,
+        "endChar": 26
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59aedecf_fe3f1287",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "Move this up before the lock.",
+      "range": {
+        "startLine": 326,
+        "startChar": 1,
+        "endLine": 329,
+        "endChar": 2
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2682aab_b448e3cf",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "this line is unnecessary",
+      "range": {
+        "startLine": 344,
+        "startChar": 1,
+        "endLine": 344,
+        "endChar": 24
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "78bbdf8e_a5adbc04",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "Sorry if I wasn\u0027t clear enough in my previous comment. Previously if I remember correctly you were doing both Itoa and Base64 encode. What I meant is that you should stop doing Itoa and only do Base64 encode. You interpreted it as the opposite I guess.",
+      "parentUuid": "27970cad_2712dcc4",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 37
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d0dfdcc_3e8033a8",
         "filename": "shuffler/src/storage/key_util.go",
         "patchSetId": 31
@@ -519,6 +543,30 @@
     },
     {
       "key": {
+        "uuid": "583ffff7_dc60a275",
+        "filename": "shuffler/src/storage/leveldb_store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "I don\u0027t understand how you addressed this comment. You deleted this function but didn\u0027t make any other changes to this file. Where are you now testing that a new database is empty?",
+      "parentUuid": "a6de05c7_e4bc71c5",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6d7a475_51cb7004",
         "filename": "shuffler/src/storage/mem_store.go",
         "patchSetId": 31
@@ -647,6 +695,30 @@
       "side": 1,
       "message": "But then I end up changing the AddAllObservations interface exposing ID in the method signature which I feel is very clunky. I can use the same rand id logic here, but it will be the same issue as leveldb, and eventually end up with DeepEquals..",
       "parentUuid": "d61f8d65_6a4f850a",
+      "range": {
+        "startLine": 89,
+        "startChar": 116,
+        "endLine": 89,
+        "endChar": 118
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69642079_fa04f811",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t understand. What is wrong with the following:\n(1) Here you create a random ID and pass it in to NewObservationVal.\n(2) Within DeleteValues you do\nfor i :\u003d 0; i \u003c len(obVals); i++ {\n  if deleteObVal.id \u003d\u003d obVals[i].id {\n     .....\n  }\n}",
+      "parentUuid": "68b98761_50f62353",
       "range": {
         "startLine": 89,
         "startChar": 116,
@@ -847,6 +919,30 @@
     },
     {
       "key": {
+        "uuid": "3324d528_6bb19e71",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "I don\u0027t understand the problem. What is wrong with\n\nfor i :\u003d 0; i \u003c len(obVals); i++ {\n  if deleteObVal.id \u003d\u003d obVals[i].id {\n     .....\n  }\n}",
+      "parentUuid": "cb19df51_34b50594",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 47
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14b04a33_eb775239",
         "filename": "shuffler/src/storage/mem_store.go",
         "patchSetId": 31
@@ -882,6 +978,30 @@
       "side": 1,
       "message": "Its from go guidelines. Keeps the slice contents safe from memory leaks when using struct pointers rather than plain elements..\n\nhttps://github.com/golang/go/wiki/SliceTricks",
       "parentUuid": "14b04a33_eb775239",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 31
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6d4dae5_1dd7c91b",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-07T21:57:10Z",
+      "side": 1,
+      "message": "OK. I actually doubt the advice from that wiki is correct but I\u0027ll look into it. For now please add a comment.",
+      "parentUuid": "d0742290_d5746cd5",
       "range": {
         "startLine": 170,
         "startChar": 4,
