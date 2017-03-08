@@ -542,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "ed54e668_00786539",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "\u003e Actual prefix is just bKey. leveldb_util.BytesPrefix provides this\n \u003e input for the iterator object. If we move this to key_util, leveldb\n \u003e logic gets spilled all over the place. I don\u0027t think thats a good\n \u003e idea. Added a tiny RowKeyPrefix function but seems like thats a\n \u003e overkill.\n\nYes that is not what I wanted. How about if you make a RowKeyPrefix() function in this file then that does include leveldb_util.BytesPrefix()?\n\n\n \u003e \n \u003e No, I don\u0027t see a reason to include \"_\" in the prefix. It is not\n \u003e buying us anything.\n\nHere is my concern: Suppose there are two ObservationMetadata m1 and m2.\nSuppose the Base64-encoding of the serialization of m1 looks like:\n\nxxxxxxxxxxxxxxxxxxxxxx\n\nand the Base-64 encoding of the serializaiton of m2 looks like:\n\nxxxxxxxxxxxxxxxxxxxxxxyyyyyyy\n\nWhat I\u0027m tring to depict is that the Base64-encoding of the serialization of m1 is an initial segment of that of m2.\n\nNow when you query for all rows that start with\n\nxxxxxxxxxxxxxxxxxxxxxx\n\nyou will also get all rows that start with\n\nxxxxxxxxxxxxxxxxxxxxxxyyyyyyy\n\nDo you think this situation is impossible? If so explain why. If not, I suggest including the \"_\" in the prefix.\n\n\n\n\n Now, the design is clear that the bucketSizes\n \u003e map contains serialized |om| as keys that are base64 encoded.\n \u003e \n \u003e \"_\" is delimited from Base64 StdEncoding used here as per the RFC\n \u003e 4648:\n \u003e https://tools.ietf.org/html/rfc4648#section-4",
+      "parentUuid": "c21cb173_172ba337",
+      "range": {
+        "startLine": 215,
+        "startChar": 30,
+        "endLine": 215,
+        "endChar": 59
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e7a5beb_5e2392b9",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 32

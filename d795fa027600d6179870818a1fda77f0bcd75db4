@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e92bf168_b300eb4d",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "Comment explicitly on what these two return values are.\n\nActually Go gives you a good way to do that. You can name the return values.",
+      "range": {
+        "startLine": 40,
+        "startChar": 47,
+        "endLine": 40,
+        "endChar": 61
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf554535_b09ecc0e",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "Comment explicitly on what these two return values are.\n\nActually Go gives you a good way to do that. You can name the return values.",
+      "range": {
+        "startLine": 63,
+        "startChar": 32,
+        "endLine": 63,
+        "endChar": 46
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c4a9511_560c70fc",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "Yeah this function is useless. It does nothing but call BKey(). I meant to include util.BytesPrefix() so if you don\u0027t want to put that here let\u0027s get rid of this function.",
+      "range": {
+        "startLine": 155,
+        "startChar": 5,
+        "endLine": 155,
+        "endChar": 17
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f05497fd_72381272",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "ExtractBKey now returns an error if iter.Key() cannot be properly parsed because a bad row key is found that doesn\u0027t contain an \"_\". I think in this case rather than refusing to initialize we should just log an error message and skip that bad row. We will have to later write some tool to clean-up bad rows. But we probably don\u0027t want to allow one bad row to prevent the Shuffler from working at all.",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 3
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8b23f09_141ab37a",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "Call PKeyFromBkey() here so you are not repeatedly re-creating bKey.\n\nIs this the only place you currently call PKey? Can you now get rid of it? If so you could just rename PKeyFromBkey() to PKey().",
+      "range": {
+        "startLine": 154,
+        "startChar": 19,
+        "endLine": 154,
+        "endChar": 23
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa71ccbb_c941a660",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "So what does it do if the same key is specified twice?",
+      "range": {
+        "startLine": 172,
+        "startChar": 57,
+        "endLine": 173,
+        "endChar": 8
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55e8e339_1e0de05b",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "We also need a function that tests not just the number of keys but that the set of keys returned from store.GetKeys() is the expected set.",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 17
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f5f2121_d1b8575d",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "This is very nice. Thanks. You should do one more thing though: Also check that \nlen(expectedEncMsgs) \u003d\u003d expectedNomObs\n\nAlternatively drop the parameter expectedNumObs and just use len(expectedEncMsgs)",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 25
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d374582f_3b4c60fd",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "It seems like the following test subsumes this one now. Maybe this test no longer adds anything?",
+      "range": {
+        "startLine": 220,
+        "startChar": 5,
+        "endLine": 220,
+        "endChar": 32
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1ea6ab5_207d8b3a",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "We also need to verify the set of keys, not just the number of keys.",
+      "range": {
+        "startLine": 250,
+        "startChar": 3,
+        "endLine": 250,
+        "endChar": 19
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35b80595_dd1f6899",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "Instead of invoking checkDeleteObservations() her you could invoke checkGetObservations passing vals[:len(vals)/2] in other words the set of observations you did not delete. This would be a better test anyway since it is a positive test instead of a negative test. You could then get rid of checkCeleteObservations() as this is the only place you use it.",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 280,
+        "endChar": 24
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9c2922f_7efbf901",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "This test is all about shuffling one bucket so using a single bucket would be fine. I think you should do one big bucket. Make a bucket of size 100 so we can use it to test the shuffling.",
+      "range": {
+        "startLine": 286,
+        "startChar": 1,
+        "endLine": 286,
+        "endChar": 21
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7830d4c_e754bedd",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "Just use one big bucket and you don\u0027t have to worry about this.",
+      "range": {
+        "startLine": 304,
+        "startChar": 3,
+        "endLine": 304,
+        "endChar": 26
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78c1f47e_f6a4de00",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T22:46:53Z",
+      "side": 1,
+      "message": "Here is a simple shuffling test you can do now. Work with one bucket of size 100. Test the number of positions i in which shuffledEMsgs[i] is the same as eMsgList[i]. This number should not be too big.",
+      "range": {
+        "startLine": 313,
+        "startChar": 18,
+        "endLine": 313,
+        "endChar": 44
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
