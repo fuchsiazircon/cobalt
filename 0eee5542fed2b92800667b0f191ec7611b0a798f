@@ -1014,6 +1014,30 @@
     },
     {
       "key": {
+        "uuid": "ea5dfa3f_580dbca2",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T02:12:24Z",
+      "side": 1,
+      "message": "I don\u0027t know for sure--still investigating-- but currently my thinking about this is that you were right and I was wrong. It seems that setting nil here really might have an affect on garbage collection.",
+      "parentUuid": "d6d4dae5_1dd7c91b",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 31
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f94274c_1b8cc216",
         "filename": "shuffler/src/storage/mem_store.go",
         "patchSetId": 31
