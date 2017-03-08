@@ -1038,6 +1038,30 @@
     },
     {
       "key": {
+        "uuid": "9fd39dc3_e3134d85",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-08T02:16:54Z",
+      "side": 1,
+      "message": "OK, I have had it confirmed. You (and that wiki article) are correct. I was wrong to doubt it.",
+      "parentUuid": "ea5dfa3f_580dbca2",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 31
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f94274c_1b8cc216",
         "filename": "shuffler/src/storage/mem_store.go",
         "patchSetId": 31
