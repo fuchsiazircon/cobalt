@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "07442e7e_15b54cea",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec0eb4e4_2e15d9a1",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a637ea6_50fb3b07",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 32
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-07T21:57:10Z",
       "side": 1,
       "message": "can we please give this a local name like leveldb_util or something? When util is used below it is not clear it is from LevelDB.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6fd7d96_146aa460",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a637ea6_50fb3b07",
       "range": {
         "startLine": 28,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "792040e0_2b907df8",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2426f0fd_b837d144",
+      "range": {
+        "startLine": 106,
+        "startChar": 23,
+        "endLine": 106,
+        "endChar": 47
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66d9435d_36fe1791",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 32
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-07T21:57:10Z",
       "side": 1,
       "message": "And what does this function return?",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 45
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d04d9e05_cf5d1f6b",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d9435d_36fe1791",
       "range": {
         "startLine": 119,
         "startChar": 12,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1b51493f_84c3d40f",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4af6297_119772af",
+      "range": {
+        "startLine": 147,
+        "startChar": 3,
+        "endLine": 147,
+        "endChar": 17
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c9ba64e_ef671403",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 32
@@ -128,6 +248,30 @@
       "writtenOn": "2017-03-07T21:57:10Z",
       "side": 1,
       "message": "It seems funny that you return an error in this case but not in the case batch\u003d\u003dnil. Maybe you should return an error in both cases. Then you could get rid of |emptyBatches|.",
+      "range": {
+        "startLine": 152,
+        "startChar": 3,
+        "endLine": 152,
+        "endChar": 111
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a7b749c_4c73145d",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c9ba64e_ef671403",
       "range": {
         "startLine": 152,
         "startChar": 3,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "5d9e433a_41ad4aec",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "We need a new api in key_util that operates on bKey rather than om. Done.",
+      "parentUuid": "760f94b9_9a7b568a",
+      "range": {
+        "startLine": 157,
+        "startChar": 19,
+        "endLine": 157,
+        "endChar": 32
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b896589a_e5fba49c",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 32
@@ -174,6 +342,30 @@
       "writtenOn": "2017-03-07T21:57:10Z",
       "side": 1,
       "message": "Move this check up to the top of the loop before makeDBKey()",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 164,
+        "endChar": 33
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c83bb00_52c33664",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b896589a_e5fba49c",
       "range": {
         "startLine": 164,
         "startChar": 3,
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "68b85325_119f9dbd",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8b1b7d9_eff00d05",
+      "range": {
+        "startLine": 174,
+        "startChar": 18,
+        "endLine": 174,
+        "endChar": 41
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0722bb58_28f2ce5f",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 32
@@ -243,6 +459,30 @@
       "writtenOn": "2017-03-07T21:57:10Z",
       "side": 1,
       "message": "Please add some comments about why you are setting the options this way.",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d324cb6_0142b6c3",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0722bb58_28f2ce5f",
       "range": {
         "startLine": 184,
         "startChar": 2,
@@ -278,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "c21cb173_172ba337",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Actual prefix is just bKey. leveldb_util.BytesPrefix provides this input for the iterator object. If we move this to key_util, leveldb logic gets spilled all over the place. I don\u0027t think thats a good idea. Added a tiny RowKeyPrefix function but seems like thats a overkill.\n\nNo, I don\u0027t see a reason to include \"_\" in the prefix. It is not buying us anything. Now, the design is clear that the bucketSizes map contains serialized |om| as keys that are base64 encoded.\n\n\"_\" is delimited from Base64 StdEncoding used here as per the RFC 4648:\nhttps://tools.ietf.org/html/rfc4648#section-4",
+      "parentUuid": "cfe522ef_efb0d01a",
+      "range": {
+        "startLine": 215,
+        "startChar": 30,
+        "endLine": 215,
+        "endChar": 59
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e7a5beb_5e2392b9",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 32
@@ -289,6 +553,30 @@
       "writtenOn": "2017-03-07T21:57:10Z",
       "side": 1,
       "message": "Is this function ever used during the actual operation of the Shuffler? If not can we just get rid of it (even from the Store interface)?",
+      "range": {
+        "startLine": 251,
+        "startChar": 27,
+        "endLine": 251,
+        "endChar": 36
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a2d1488_a34f2348",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Yes, currently it is used. Let me check if I can replace this with DeleteValues. In that case, we can get rid of this function.",
+      "parentUuid": "9e7a5beb_5e2392b9",
       "range": {
         "startLine": 251,
         "startChar": 27,
@@ -324,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "a1e5137a_a4cbff72",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "41d02cb9_7a0b3307",
+      "range": {
+        "startLine": 261,
+        "startChar": 1,
+        "endLine": 261,
+        "endChar": 26
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59aedecf_fe3f1287",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 32
@@ -347,6 +659,30 @@
     },
     {
       "key": {
+        "uuid": "dfedde70_a7dac799",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59aedecf_fe3f1287",
+      "range": {
+        "startLine": 326,
+        "startChar": 1,
+        "endLine": 329,
+        "endChar": 2
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2682aab_b448e3cf",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 32
@@ -358,6 +694,30 @@
       "writtenOn": "2017-03-07T21:57:10Z",
       "side": 1,
       "message": "this line is unnecessary",
+      "range": {
+        "startLine": 344,
+        "startChar": 1,
+        "endLine": 344,
+        "endChar": 24
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80e349cd_1d77834b",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2682aab_b448e3cf",
       "range": {
         "startLine": 344,
         "startChar": 1,

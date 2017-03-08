@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "2d8032d3_0588f964",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78bbdf8e_a5adbc04",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 37
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d0dfdcc_3e8033a8",
         "filename": "shuffler/src/storage/key_util.go",
         "patchSetId": 31
@@ -1226,6 +1250,30 @@
     },
     {
       "key": {
+        "uuid": "8c541140_5d65ea6c",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e5d6b58_122d315a",
+      "range": {
+        "startLine": 112,
+        "startChar": 5,
+        "endLine": 112,
+        "endChar": 18
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a32fff5b_14f2409a",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 31
@@ -1249,6 +1297,30 @@
     },
     {
       "key": {
+        "uuid": "7d99f0f2_4260bea4",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a32fff5b_14f2409a",
+      "range": {
+        "startLine": 123,
+        "startChar": 30,
+        "endLine": 124,
+        "endChar": 45
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc3e1ca3_21fc840a",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 31
@@ -1260,6 +1332,30 @@
       "writtenOn": "2017-03-07T02:48:48Z",
       "side": 1,
       "message": "An ObservationBatch is always for a single metric. Do you mean \"Add a single ObservationBatch\"?\n\nBut actually it would be better to exercise AddAllObservations with a slice of length greater than one also. Can you test with a slice of length 10?\n\nYou can do what you do in doTestAddGetAndDeleteObservations below and invoke MakeObservationBatches() instead of invoking NewObservationBatchForMetadta here.",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 48
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2e76ba9_259f2d22",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Wouldn\u0027t that be redundant. Earlier I structured it as for a single batch vs multiple hybrid batches.",
+      "parentUuid": "bc3e1ca3_21fc840a",
       "range": {
         "startLine": 129,
         "startChar": 4,
@@ -1318,6 +1414,30 @@
     },
     {
       "key": {
+        "uuid": "c32d66b3_24cee13f",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6c524f3_adbfaf57",
+      "range": {
+        "startLine": 149,
+        "startChar": 43,
+        "endLine": 150,
+        "endChar": 25
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14b75b07_eca3df95",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 31
@@ -1329,6 +1449,30 @@
       "writtenOn": "2017-03-07T02:48:48Z",
       "side": 1,
       "message": "Let\u0027s do more than just test the number of keys. Let\u0027s test the keys themselves. (By the way if you only wanted to test the number of keys you could invoke checkNumKeys() [the new name for doTestNumKeys()]).\n\nThe reason I want you to do this is you don\u0027t have any other tests of GetKeys() as far as I can tell. Alternatively if you want this test to focus on deletion you could move the test of GetKeys up to the previous test if you prefer, after you change the previous test to add more than one bucket.",
+      "range": {
+        "startLine": 164,
+        "startChar": 10,
+        "endLine": 164,
+        "endChar": 34
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d4a71c8_f91f14dc",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14b75b07_eca3df95",
       "range": {
         "startLine": 164,
         "startChar": 10,
@@ -1364,6 +1508,30 @@
     },
     {
       "key": {
+        "uuid": "2552a7c7_bdfbc7d0",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef39bec4_21a2aefe",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 3
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dc4bb9d_3ed9cbbd",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 31
@@ -1375,6 +1543,30 @@
       "writtenOn": "2017-03-07T02:48:48Z",
       "side": 1,
       "message": "Make a utility function for this since you repeat this block below?\n\ncheckGetObservationsSize() or something?",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 3
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5d0bbef_27a57490",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dc4bb9d_3ed9cbbd",
       "range": {
         "startLine": 182,
         "startChar": 2,
@@ -1410,6 +1602,30 @@
     },
     {
       "key": {
+        "uuid": "8b8667f5_8b4b0f67",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccab1b1a_951e5f74",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 216,
+        "endChar": 2
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8cfbe69_e77c5d73",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 31
@@ -1421,6 +1637,30 @@
       "writtenOn": "2017-03-07T02:48:48Z",
       "side": 1,
       "message": "You are secretly using that the number of Observations for metric 8 is an even number. How about instead keeping track of the number that were in the bucket originally and the number you deleted and subtracting.",
+      "range": {
+        "startLine": 235,
+        "startChar": 23,
+        "endLine": 235,
+        "endChar": 35
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba580c34_368006bf",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Yes, thats how I had it earlier with my set implementation. Will change it back.",
+      "parentUuid": "d8cfbe69_e77c5d73",
       "range": {
         "startLine": 235,
         "startChar": 23,
@@ -1468,6 +1708,54 @@
       "side": 1,
       "message": "On further reflection I think the right thing to do here is to make a set of the keys of the ObservationVals that you did *not* delete. Then here you should check that the ID of val *is* in that set. This is a better test than testing that val is not in the set you did delete because you might get a negative answer because of a bug (for example this is true of your previous attempt where you made a map of pointers.)",
       "parentUuid": "d02d82a8_1746ef30",
+      "range": {
+        "startLine": 245,
+        "startChar": 3,
+        "endLine": 250,
+        "endChar": 4
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45dbe134_f917433f",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "ack.",
+      "parentUuid": "d02d82a8_1746ef30",
+      "range": {
+        "startLine": 245,
+        "startChar": 3,
+        "endLine": 250,
+        "endChar": 4
+      },
+      "revId": "0eee5542fed2b92800667b0f191ec7611b0a798f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30e42f89_ad85b40f",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 31
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-08T19:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cab37e0_fdf992a4",
       "range": {
         "startLine": 245,
         "startChar": 3,
