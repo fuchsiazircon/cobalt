@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f6cab40_f569f538",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-09T01:32:41Z",
+      "side": 1,
+      "message": "Usha this is the line that was causing you problems. The issue is that you are returning a slice of pointers. But you have only created a single pointer here and you add this same pointer every time through the loop below.\n\nThe solution is to move this line down inside of the for loop so that each time through the loop you are constructing a new object with a new pointer.",
+      "range": {
+        "startLine": 211,
+        "startChar": 1,
+        "endLine": 211,
+        "endChar": 38
+      },
+      "revId": "e728b270d6a8f31623eccc7bb7214b3f0ed47144",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
