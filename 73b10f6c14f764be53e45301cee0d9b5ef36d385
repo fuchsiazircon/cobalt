@@ -401,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "62ab5a48_7deb6b06",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "According to their documentation it is taken care of in the library: \n\n// If the batch size is larger than write buffer, it may justified to write using transaction instead. Using transaction the batch will be written into tables directly, skipping the journaling.",
+      "parentUuid": "acb54c37_a4f24350",
+      "range": {
+        "startLine": 173,
+        "startChar": 3,
+        "endLine": 173,
+        "endChar": 14
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8b1b7d9_eff00d05",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 32
@@ -566,6 +590,30 @@
     },
     {
       "key": {
+        "uuid": "17e36085_5fcb1300",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Added a rowKeyPrefix helper function in leveldbstore, but it is used only in one place.\n\nHmm, might be a possibility as we are marshaling directly and this could lead to variable length strings. Earlier we have been using fixed length text versions, so in that case it wasn\u0027t needed.",
+      "parentUuid": "ed54e668_00786539",
+      "range": {
+        "startLine": 215,
+        "startChar": 30,
+        "endLine": 215,
+        "endChar": 59
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e7a5beb_5e2392b9",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 32
@@ -601,6 +649,30 @@
       "side": 1,
       "message": "Yes, currently it is used. Let me check if I can replace this with DeleteValues. In that case, we can get rid of this function.",
       "parentUuid": "9e7a5beb_5e2392b9",
+      "range": {
+        "startLine": 251,
+        "startChar": 27,
+        "endLine": 251,
+        "endChar": 36
+      },
+      "revId": "73b10f6c14f764be53e45301cee0d9b5ef36d385",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83a0bdc3_c30b0fed",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a2d1488_a34f2348",
       "range": {
         "startLine": 251,
         "startChar": 27,

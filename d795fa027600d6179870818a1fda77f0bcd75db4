@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1a5128f3_7d71afe2",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92bf168_b300eb4d",
+      "range": {
+        "startLine": 40,
+        "startChar": 47,
+        "endLine": 40,
+        "endChar": 61
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf554535_b09ecc0e",
         "filename": "shuffler/src/storage/key_util.go",
         "patchSetId": 33
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-08T22:46:53Z",
       "side": 1,
       "message": "Comment explicitly on what these two return values are.\n\nActually Go gives you a good way to do that. You can name the return values.",
+      "range": {
+        "startLine": 63,
+        "startChar": 32,
+        "endLine": 63,
+        "endChar": 46
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef52bf00_e52985e8",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf554535_b09ecc0e",
       "range": {
         "startLine": 63,
         "startChar": 32,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aea556a1_41d5bf6b",
+        "filename": "shuffler/src/storage/key_util.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c4a9511_560c70fc",
+      "range": {
+        "startLine": 155,
+        "startChar": 5,
+        "endLine": 155,
+        "endChar": 17
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f05497fd_72381272",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 33
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-08T22:46:53Z",
       "side": 1,
       "message": "ExtractBKey now returns an error if iter.Key() cannot be properly parsed because a bad row key is found that doesn\u0027t contain an \"_\". I think in this case rather than refusing to initialize we should just log an error message and skip that bad row. We will have to later write some tool to clean-up bad rows. But we probably don\u0027t want to allow one bad row to prevent the Shuffler from working at all.",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 3
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1bf3863_bc35b00a",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f05497fd_72381272",
       "range": {
         "startLine": 83,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "96009041_a239a889",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8b23f09_141ab37a",
+      "range": {
+        "startLine": 154,
+        "startChar": 19,
+        "endLine": 154,
+        "endChar": 23
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa71ccbb_c941a660",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 33
@@ -128,6 +248,30 @@
       "writtenOn": "2017-03-08T22:46:53Z",
       "side": 1,
       "message": "So what does it do if the same key is specified twice?",
+      "range": {
+        "startLine": 172,
+        "startChar": 57,
+        "endLine": 173,
+        "endChar": 8
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0dbf206_bbf8d5ac",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "If the same key is specified twice, it will get overwritten. The option here is to specify how multiple batches need to be written to disk for concurrent usecase. \n\nAs per our design our batch is processed sequentially, and there is no need for having the merge complexity in here.",
+      "parentUuid": "aa71ccbb_c941a660",
       "range": {
         "startLine": 172,
         "startChar": 57,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "a39e0388_e87a1861",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e8e339_1e0de05b",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 17
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f5f2121_d1b8575d",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 33
@@ -174,6 +342,30 @@
       "writtenOn": "2017-03-08T22:46:53Z",
       "side": 1,
       "message": "This is very nice. Thanks. You should do one more thing though: Also check that \nlen(expectedEncMsgs) \u003d\u003d expectedNomObs\n\nAlternatively drop the parameter expectedNumObs and just use len(expectedEncMsgs)",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 25
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "109cc7d7_6fccd728",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "The count is already verified inside checkObservations(). Just dropped the param.",
+      "parentUuid": "8f5f2121_d1b8575d",
       "range": {
         "startLine": 173,
         "startChar": 5,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "1536c88f_768d7388",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d374582f_3b4c60fd",
+      "range": {
+        "startLine": 220,
+        "startChar": 5,
+        "endLine": 220,
+        "endChar": 32
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1ea6ab5_207d8b3a",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 33
@@ -220,6 +436,30 @@
       "writtenOn": "2017-03-08T22:46:53Z",
       "side": 1,
       "message": "We also need to verify the set of keys, not just the number of keys.",
+      "range": {
+        "startLine": 250,
+        "startChar": 3,
+        "endLine": 250,
+        "endChar": 19
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f757c993_8c0a1fa3",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1ea6ab5_207d8b3a",
       "range": {
         "startLine": 250,
         "startChar": 3,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "2ea50040_d2238998",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "As we discussed kept both positive and negative tests to be extra sure.",
+      "parentUuid": "35b80595_dd1f6899",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 280,
+        "endChar": 24
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9c2922f_7efbf901",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 33
@@ -266,6 +530,30 @@
       "writtenOn": "2017-03-08T22:46:53Z",
       "side": 1,
       "message": "This test is all about shuffling one bucket so using a single bucket would be fine. I think you should do one big bucket. Make a bucket of size 100 so we can use it to test the shuffling.",
+      "range": {
+        "startLine": 286,
+        "startChar": 1,
+        "endLine": 286,
+        "endChar": 21
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eea7e7aa_c703a407",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9c2922f_7efbf901",
       "range": {
         "startLine": 286,
         "startChar": 1,
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "a3e7f0af_a85cba6e",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7830d4c_e754bedd",
+      "range": {
+        "startLine": 304,
+        "startChar": 3,
+        "endLine": 304,
+        "endChar": 26
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78c1f47e_f6a4de00",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 33
@@ -312,6 +624,30 @@
       "writtenOn": "2017-03-08T22:46:53Z",
       "side": 1,
       "message": "Here is a simple shuffling test you can do now. Work with one bucket of size 100. Test the number of positions i in which shuffledEMsgs[i] is the same as eMsgList[i]. This number should not be too big.",
+      "range": {
+        "startLine": 313,
+        "startChar": 18,
+        "endLine": 313,
+        "endChar": 44
+      },
+      "revId": "d795fa027600d6179870818a1fda77f0bcd75db4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11c1a322_f1ed9119",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78c1f47e_f6a4de00",
       "range": {
         "startLine": 313,
         "startChar": 18,

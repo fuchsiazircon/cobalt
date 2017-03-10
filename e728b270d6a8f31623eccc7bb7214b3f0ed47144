@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3152a6aa_c65a0c45",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Yep, I figured this after I started looking at the GetObservations call. All the while I was debugging Add call :(.",
+      "parentUuid": "1f6cab40_f569f538",
+      "range": {
+        "startLine": 211,
+        "startChar": 1,
+        "endLine": 211,
+        "endChar": 38
+      },
+      "revId": "e728b270d6a8f31623eccc7bb7214b3f0ed47144",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d230612_fe614756",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 35
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-09T01:43:36Z",
       "side": 1,
       "message": "I re-wrote this test while helping you with your code. Here is my version:\n\nfunc doTestShuffle(t *testing.T, store Store) {\n\tconst numMsgs \u003d 100\n\tconst arrivalDayIndex \u003d 10\n\n\t// Add a single ObservationBatch\n\tom :\u003d NewObservationMetaData(501)\n\tbatch :\u003d NewObservationBatchForMetadata(om, numMsgs)\n\teMsgList :\u003d batch.GetEncryptedObservation()\n\n\tif err :\u003d store.AddAllObservations([]*shufflerpb.ObservationBatch{batch},\n\t\tarrivalDayIndex); err !\u003d nil {\n\t\tt.Errorf(\"AddAllObservations: got error %v, expected success\", err)\n\t}\n\n\tobVals, err :\u003d store.GetObservations(om)\n\tif err !\u003d nil {\n\t\tt.Errorf(\"GetObservations: got error [%v], expected a non-zero list of observations\", err)\n\t} else if len(obVals) !\u003d len(eMsgList) {\n\t\tt.Errorf(\"GetObservations: got [%d] observations, expected [%d] observations\", len(obVals), len(eMsgList))\n\t}\n\n\t// extract emsgs from obVals\n\tvar shuffledEMsgs []*shufflerpb.EncryptedMessage\n\tfor _, obVal :\u003d range obVals {\n\t\tshuffledEMsgs \u003d append(shuffledEMsgs, obVal.EncryptedObservation)\n\t}\n\tnumMatches :\u003d 0\n\tfor i :\u003d 0; i \u003c numMsgs; i++ {\n\t\tif reflect.DeepEqual(eMsgList[i], shuffledEMsgs[i]) {\n\t\t\tnumMatches++\n\t\t}\n\t}\n\tif numMatches \u003e 10 {\n\t\t// Check that basic shuffling occurred.\n\t\tt.Errorf(\"got %d matches\", numMatches)\n\t}\n}",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 47
+      },
+      "revId": "e728b270d6a8f31623eccc7bb7214b3f0ed47144",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41965df5_f5a1d84d",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-10T21:36:59Z",
+      "side": 1,
+      "message": "Didn\u0027t see this before writing my own version. I think its very similar. Thanks for detailed testing.",
+      "parentUuid": "7d230612_fe614756",
       "range": {
         "startLine": 287,
         "startChar": 0,
