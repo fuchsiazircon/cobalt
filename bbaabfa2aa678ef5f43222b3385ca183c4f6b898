@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0640e57d_8acb975a",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-11T00:37:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01756256_02a641d3",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "bbaabfa2aa678ef5f43222b3385ca183c4f6b898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8973f9c_fe6d4e70",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 36
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-10T23:26:42Z",
       "side": 1,
       "message": "store",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 13
+      },
+      "revId": "bbaabfa2aa678ef5f43222b3385ca183c4f6b898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17ddd46b_47b2cfb7",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-11T00:37:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8973f9c_fe6d4e70",
       "range": {
         "startLine": 92,
         "startChar": 9,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0bd0b0bd_66008cce",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-11T00:37:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43f3fb75_f64b7ba5",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 25
+      },
+      "revId": "bbaabfa2aa678ef5f43222b3385ca183c4f6b898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16b3e9d5_c4aee9cb",
         "filename": "shuffler/src/shuffler_main.go",
         "patchSetId": 36
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-10T23:26:42Z",
       "side": 1,
       "message": "Let\u0027s decided what the purpose of these default settings are. I see two possibilites:\n\n(1) They are appropriate for a demo running on one\u0027s local machine. In which case they should be:\n\nFrequenceyInHours: 0,\nThreshold: 100\n\n(2) They are appropriate for a real production deployment of Shuffler. In which case they should be:\n\nFrequenceInHours: 24,\nThreshold: (Not sure. How about 500?)\n\nMy vote would be (1) but increase the severity of the Warning message.\n\nglog.Warning(\"Using insecure Shuffler configuration appropriate for a demo. Pass -config_file to specify a secure configuration.\")\n\nBut if you would rather go with (2) I\u0027m fine with that too. It will just mean we need to have a config file for the demo.",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "bbaabfa2aa678ef5f43222b3385ca183c4f6b898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1c51f96_9c01c5ce",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-11T00:37:01Z",
+      "side": 1,
+      "message": "I would prefer to go with (2) as usually that is the safe practice even though it needs an extra step for demo.",
+      "parentUuid": "16b3e9d5_c4aee9cb",
       "range": {
         "startLine": 54,
         "startChar": 3,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "e3cdd0f5_47ce3e82",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-11T00:37:01Z",
+      "side": 1,
+      "message": "Changed to NewRowKey() to be consistent with rest.",
+      "parentUuid": "4e1c758c_b9417e1c",
+      "range": {
+        "startLine": 175,
+        "startChar": 19,
+        "endLine": 175,
+        "endChar": 23
+      },
+      "revId": "bbaabfa2aa678ef5f43222b3385ca183c4f6b898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f4dc1ee_03f6f9a6",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 36
@@ -151,6 +271,30 @@
       "writtenOn": "2017-03-10T23:26:42Z",
       "side": 1,
       "message": "This should be glog.Errorln().\n\nCan you please look for other similar error likes this.",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 21
+      },
+      "revId": "bbaabfa2aa678ef5f43222b3385ca183c4f6b898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c46093d_c1d1cbd9",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-11T00:37:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f4dc1ee_03f6f9a6",
       "range": {
         "startLine": 177,
         "startChar": 4,
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "e53b5e83_1ecdfd21",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-11T00:37:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33824c23_9dde983f",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 21
+      },
+      "revId": "bbaabfa2aa678ef5f43222b3385ca183c4f6b898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16cbb12e_ba813034",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 36
@@ -209,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "516bf153_cd1d8f17",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-11T00:37:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16cbb12e_ba813034",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 18
+      },
+      "revId": "bbaabfa2aa678ef5f43222b3385ca183c4f6b898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad31715b_f8cb16fd",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 36
@@ -220,6 +412,30 @@
       "writtenOn": "2017-03-10T23:26:42Z",
       "side": 1,
       "message": "This comment seems out of place.",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 138,
+        "endChar": 45
+      },
+      "revId": "bbaabfa2aa678ef5f43222b3385ca183c4f6b898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb6675bc_8d5c5c2e",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-11T00:37:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad31715b_f8cb16fd",
       "range": {
         "startLine": 138,
         "startChar": 1,
