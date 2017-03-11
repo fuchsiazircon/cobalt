@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "e992fd15_e630774c",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-11T01:40:46Z",
+      "side": 1,
+      "message": "Ok but then replace 10 with a more realistic threshold. Above I suggested maybe 500?",
+      "parentUuid": "d1c51f96_9c01c5ce",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "bbaabfa2aa678ef5f43222b3385ca183c4f6b898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b53a496_15f36d1c",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 36
@@ -201,6 +225,30 @@
       "writtenOn": "2017-03-10T23:26:42Z",
       "side": 1,
       "message": "This sentence seems old. Both of the claims about where this function is used are untrue.",
+      "range": {
+        "startLine": 113,
+        "startChar": 41,
+        "endLine": 114,
+        "endChar": 80
+      },
+      "revId": "bbaabfa2aa678ef5f43222b3385ca183c4f6b898",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf4e0f9_4a209837",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-11T01:40:46Z",
+      "side": 1,
+      "message": "You missed this comment.",
+      "parentUuid": "4b53a496_15f36d1c",
       "range": {
         "startLine": 113,
         "startChar": 41,

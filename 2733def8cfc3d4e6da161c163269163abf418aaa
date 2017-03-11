@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60349b55_bdbf4ddc",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-11T01:40:46Z",
+      "side": 1,
+      "message": "Naming doesn\u0027t seem to capture what this is.\nHow about: Change the interface name from \"Analyzer\" to \"AnalyzerClient\" and then change the name of this thing to \"gRPCAnalyzerClient\".",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "2733def8cfc3d4e6da161c163269163abf418aaa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8f1d01e_98cf3594",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-11T01:40:46Z",
+      "side": 1,
+      "message": "I would make this a flag too.",
+      "range": {
+        "startLine": 59,
+        "startChar": 69,
+        "endLine": 59,
+        "endChar": 83
+      },
+      "revId": "2733def8cfc3d4e6da161c163269163abf418aaa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d24946b2_b0d6c9a6",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-11T01:40:46Z",
+      "side": 1,
+      "message": "You should support tls here too.\nSee https://github.com/grpc/grpc-go/blob/master/examples/route_guide/client/client.go.\n\nYou probably need to add some new flags for this.",
+      "range": {
+        "startLine": 59,
+        "startChar": 31,
+        "endLine": 59,
+        "endChar": 50
+      },
+      "revId": "2733def8cfc3d4e6da161c163269163abf418aaa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8090117c_fe3dadf6",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-11T01:40:46Z",
+      "side": 1,
+      "message": "c should be a member variable of gRPCAnalyzerClient (the new name for AnalyzerClient). Everything from this line and up should be removed from this function and put into the constructor for gRPCAnalyzerClient.\n\nIn other words, you don\u0027t want to establish a new connection every time you perform a send. You want to establish a single connection and use it for many sends.\n\nAs an optimization (you can do this in a follow-up CL, you might want to add methods to close and re-establish the connection. This is because of the peculiar pattern in which the Shuffler is using gRPC. It will wake up, send a bunch of RPCs, and then go to sleep for 24 hours. So as an optimization we may choose to add the ability to close the connection during that 24 hour sleep. But you definitely don\u0027t want a new connection per rpc.",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "2733def8cfc3d4e6da161c163269163abf418aaa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a8d26dd_087fdf71",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-11T01:40:46Z",
+      "side": 1,
+      "message": "I think you should put the loop inside of Run and here you would just call dispatcherSingelton.Run().\n\nBut also I think you should break up the Run function so that all it has is the loop and the sleep. I give a more detailed comment about that below.",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 2
+      },
+      "revId": "2733def8cfc3d4e6da161c163269163abf418aaa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3db81912_9a151f8c",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-11T01:40:46Z",
+      "side": 1,
+      "message": "This should be moved out into the loop instead of done in the same function that does the work. In other words I mean do something like this:\n\nfunc (d *Dispatcher) Run() {\n  for {\n\n    dispatchIntervalInHours :\u003d d.config.GetGlobalConfig().FrequencyInHours\n\tglog.V(3).Infoln(\"Dispatch interval from config: [%d]\", dispatchIntervalInHours)\n    if !readyToDispatch(dispatchIntervalInHours, \u0026d.lastDispatchTime) {\n\t\ttime.Sleep(time.Duration(dispatchIntervalInHours*3600) * time.Second)\n\t}\n\n    d.Dispatch()\n  }\n}\n\n\nfunc (d *Dispatcher) Dispatch() {\n  // Everything else in this function\n}",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 2
+      },
+      "revId": "2733def8cfc3d4e6da161c163269163abf418aaa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a979eed6_006ad39c",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-11T01:40:46Z",
+      "side": 1,
+      "message": "Make this a method on Dispatcher so you don\u0027t have to pass in the parameters.",
+      "range": {
+        "startLine": 244,
+        "startChar": 46,
+        "endLine": 244,
+        "endChar": 54
+      },
+      "revId": "2733def8cfc3d4e6da161c163269163abf418aaa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
