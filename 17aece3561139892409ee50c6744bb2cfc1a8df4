@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f50be0e_dc023d6b",
+        "filename": "tools/test_app/test_app.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-13T23:39:23Z",
+      "side": 1,
+      "message": "call this analyzer_client_ to be consistent with shuffler_client_.",
+      "range": {
+        "startLine": 385,
+        "startChar": 44,
+        "endLine": 385,
+        "endChar": 53
+      },
+      "revId": "17aece3561139892409ee50c6744bb2cfc1a8df4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
