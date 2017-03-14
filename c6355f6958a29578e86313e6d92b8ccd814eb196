@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f3c64c4_f87ccc1e",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-14T23:36:25Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 7
+      },
+      "revId": "c6355f6958a29578e86313e6d92b8ccd814eb196",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3eaca3be_01d251ed",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-14T23:36:25Z",
+      "side": 1,
+      "message": "seems incomplete?",
+      "range": {
+        "startLine": 116,
+        "startChar": 39,
+        "endLine": 116,
+        "endChar": 59
+      },
+      "revId": "c6355f6958a29578e86313e6d92b8ccd814eb196",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "036a8df1_5fac10a4",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-14T23:36:25Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 118,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 11
+      },
+      "revId": "c6355f6958a29578e86313e6d92b8ccd814eb196",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "954b8dcc_0ee5a2e0",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-14T23:36:25Z",
+      "side": 1,
+      "message": "maybe a small comment to mention if this is a TODO in the future or will not supported for this test tool.",
+      "range": {
+        "startLine": 215,
+        "startChar": 9,
+        "endLine": 215,
+        "endChar": 15
+      },
+      "revId": "c6355f6958a29578e86313e6d92b8ccd814eb196",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56368567_0a65c7eb",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-14T23:36:25Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 245,
+        "startChar": 59,
+        "endLine": 245,
+        "endChar": 72
+      },
+      "revId": "c6355f6958a29578e86313e6d92b8ccd814eb196",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de137e6a_0785893b",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-14T23:36:25Z",
+      "side": 1,
+      "message": "maybe rename this to SortedReportByValue",
+      "range": {
+        "startLine": 307,
+        "startChar": 5,
+        "endLine": 307,
+        "endChar": 13
+      },
+      "revId": "c6355f6958a29578e86313e6d92b8ccd814eb196",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
