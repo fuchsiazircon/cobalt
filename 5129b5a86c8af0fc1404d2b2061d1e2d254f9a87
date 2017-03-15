@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a27c9145_4991bdbb",
+        "filename": "shuffler/src/dispatcher/dispatcher_test.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T00:04:36Z",
+      "side": 1,
+      "message": "Did you forget to remove this \"s\" (and below)?",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 7
+      },
+      "revId": "5129b5a86c8af0fc1404d2b2061d1e2d254f9a87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5753c8cb_17869760",
+        "filename": "shuffler/src/dispatcher/dispatcher_test.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T00:04:36Z",
+      "side": 1,
+      "message": "Please organize the functions in this file more systematically. One suggestion: \n(1) Put all the TestFoo() functions at the end.\n(2) Put all the doTestFoo() functions above that.\n(3) Put all the utility functions at the top.",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "5129b5a86c8af0fc1404d2b2061d1e2d254f9a87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f7605a1_a9f371d6",
+        "filename": "shuffler/src/dispatcher/dispatcher_test.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T00:04:36Z",
+      "side": 1,
+      "message": "Please comment this function and what it returns. It seems strange that it is building a test store but returning a single Metadata.",
+      "range": {
+        "startLine": 151,
+        "startChar": 100,
+        "endLine": 151,
+        "endChar": 132
+      },
+      "revId": "5129b5a86c8af0fc1404d2b2061d1e2d254f9a87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6885ece_24d2e95a",
+        "filename": "shuffler/src/dispatcher/dispatcher_test.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T00:04:36Z",
+      "side": 1,
+      "message": "Don\u0027t bother making a variable for the slice of length one. (Also it is confusing that the variable is called batch but it is a slice of Batches.) Just make a batch and then within the invocation of AddAllObservations put form a slice.",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 42
+      },
+      "revId": "5129b5a86c8af0fc1404d2b2061d1e2d254f9a87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc2a43f6_09da1d7a",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T00:04:36Z",
+      "side": 1,
+      "message": "Why did you make this change? You want the pointer value (i.e. a memory address) to be in the message?",
+      "range": {
+        "startLine": 282,
+        "startChar": 108,
+        "endLine": 282,
+        "endChar": 110
+      },
+      "revId": "5129b5a86c8af0fc1404d2b2061d1e2d254f9a87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f28c2cf_251cbec2",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T00:04:36Z",
+      "side": 1,
+      "message": "Why did you do this? This doesn\u0027t seem correct.",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 2
+      },
+      "revId": "5129b5a86c8af0fc1404d2b2061d1e2d254f9a87",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
