@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d6a72fe_79919760",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T00:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f3c64c4_f87ccc1e",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 7
+      },
+      "revId": "c6355f6958a29578e86313e6d92b8ccd814eb196",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3eaca3be_01d251ed",
         "filename": "tools/go/src/report_client/report_client.go",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-14T23:36:25Z",
       "side": 1,
       "message": "seems incomplete?",
+      "range": {
+        "startLine": 116,
+        "startChar": 39,
+        "endLine": 116,
+        "endChar": 59
+      },
+      "revId": "c6355f6958a29578e86313e6d92b8ccd814eb196",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11ae26ae_a3893c51",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T00:19:07Z",
+      "side": 1,
+      "message": "Changed the comment.",
+      "parentUuid": "3eaca3be_01d251ed",
       "range": {
         "startLine": 116,
         "startChar": 39,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b7771b12_6f25444e",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T00:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "036a8df1_5fac10a4",
+      "range": {
+        "startLine": 118,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 11
+      },
+      "revId": "c6355f6958a29578e86313e6d92b8ccd814eb196",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "954b8dcc_0ee5a2e0",
         "filename": "tools/go/src/report_client/report_client.go",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-14T23:36:25Z",
       "side": 1,
       "message": "maybe a small comment to mention if this is a TODO in the future or will not supported for this test tool.",
+      "range": {
+        "startLine": 215,
+        "startChar": 9,
+        "endLine": 215,
+        "endChar": 15
+      },
+      "revId": "c6355f6958a29578e86313e6d92b8ccd814eb196",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04565057_9410131d",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T00:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "954b8dcc_0ee5a2e0",
       "range": {
         "startLine": 215,
         "startChar": 9,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "14d4e06e_e3d78aaa",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T00:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56368567_0a65c7eb",
+      "range": {
+        "startLine": 245,
+        "startChar": 59,
+        "endLine": 245,
+        "endChar": 72
+      },
+      "revId": "c6355f6958a29578e86313e6d92b8ccd814eb196",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de137e6a_0785893b",
         "filename": "tools/go/src/report_client/report_client.go",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2017-03-14T23:36:25Z",
       "side": 1,
       "message": "maybe rename this to SortedReportByValue",
+      "range": {
+        "startLine": 307,
+        "startChar": 5,
+        "endLine": 307,
+        "endChar": 13
+      },
+      "revId": "c6355f6958a29578e86313e6d92b8ccd814eb196",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67bdd249_02517d04",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T00:19:07Z",
+      "side": 1,
+      "message": "I got this naming scheme from the example in the godoc for sort.\nhttps://golang.org/pkg/sort/\n\nI guess its supposed to be cute. It works nicely if you read line 334 which reads:\n\"sort.Sort(ByValues(rows))\"",
+      "parentUuid": "de137e6a_0785893b",
       "range": {
         "startLine": 307,
         "startChar": 5,
