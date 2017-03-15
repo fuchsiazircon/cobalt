@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b7327a6f_8ab788f3",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-15T20:58:40Z",
+      "side": 1,
+      "message": "I think we revisited this earlier. The problem is I cannot rename this to AnalyzerClient as the grpc interface for analyzer will be generated as AnalyzerClient. \n\nTo address your concern I renamed this to AnalyzerTransport. AnalyzerTRansportClient would be ideal but it is too verbose. \n\nLet me know if you have any other better suggestions.",
+      "parentUuid": "60349b55_bdbf4ddc",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "2733def8cfc3d4e6da161c163269163abf418aaa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8f1d01e_98cf3594",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 37
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "8a9748ca_c9ae11f1",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-15T20:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d24946b2_b0d6c9a6",
+      "range": {
+        "startLine": 59,
+        "startChar": 31,
+        "endLine": 59,
+        "endChar": 50
+      },
+      "revId": "2733def8cfc3d4e6da161c163269163abf418aaa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8090117c_fe3dadf6",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 37
@@ -82,6 +130,30 @@
       "writtenOn": "2017-03-11T01:40:46Z",
       "side": 1,
       "message": "c should be a member variable of gRPCAnalyzerClient (the new name for AnalyzerClient). Everything from this line and up should be removed from this function and put into the constructor for gRPCAnalyzerClient.\n\nIn other words, you don\u0027t want to establish a new connection every time you perform a send. You want to establish a single connection and use it for many sends.\n\nAs an optimization (you can do this in a follow-up CL, you might want to add methods to close and re-establish the connection. This is because of the peculiar pattern in which the Shuffler is using gRPC. It will wake up, send a bunch of RPCs, and then go to sleep for 24 hours. So as an optimization we may choose to add the ability to close the connection during that 24 hour sleep. But you definitely don\u0027t want a new connection per rpc.",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "2733def8cfc3d4e6da161c163269163abf418aaa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3c0dac8_958cb95e",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-15T20:58:40Z",
+      "side": 1,
+      "message": "Done. I also added two new interfaces for close() and reconenct() to AnalyzerTransport interface",
+      "parentUuid": "8090117c_fe3dadf6",
       "range": {
         "startLine": 66,
         "startChar": 1,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "49b2e6b7_bc92493f",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-15T20:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a8d26dd_087fdf71",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 2
+      },
+      "revId": "2733def8cfc3d4e6da161c163269163abf418aaa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3db81912_9a151f8c",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 37
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "ff902661_1f95d89b",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-15T20:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3db81912_9a151f8c",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 2
+      },
+      "revId": "2733def8cfc3d4e6da161c163269163abf418aaa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a979eed6_006ad39c",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 37
@@ -151,6 +271,30 @@
       "writtenOn": "2017-03-11T01:40:46Z",
       "side": 1,
       "message": "Make this a method on Dispatcher so you don\u0027t have to pass in the parameters.",
+      "range": {
+        "startLine": 244,
+        "startChar": 46,
+        "endLine": 244,
+        "endChar": 54
+      },
+      "revId": "2733def8cfc3d4e6da161c163269163abf418aaa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d5ccbea_a1a741bd",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-15T20:58:40Z",
+      "side": 1,
+      "message": "Already done in the last patch, but I would still like to pass in currentTime as an argument for unit testing.",
+      "parentUuid": "a979eed6_006ad39c",
       "range": {
         "startLine": 244,
         "startChar": 46,
