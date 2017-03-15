@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17809382_a1124c31",
+        "filename": "tools/process_starter.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-03-15T19:30:16Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/pyguide.html?showone\u003dTrue/False_evaluations#True/False_evaluations\n\nif process and not process.poll():",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 52
+      },
+      "revId": "9025cfb9a259da81a9ede1d2f10724cb65fe6a9b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
