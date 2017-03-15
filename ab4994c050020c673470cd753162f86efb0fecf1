@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9305d15_15b08cb0",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T21:28:39Z",
+      "side": 1,
+      "message": "why a pointer here?",
+      "range": {
+        "startLine": 191,
+        "startChar": 19,
+        "endLine": 191,
+        "endChar": 29
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "593eca28_a68eb0ed",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T21:28:39Z",
+      "side": 1,
+      "message": "\u003c\u003d 0?",
+      "range": {
+        "startLine": 213,
+        "startChar": 14,
+        "endLine": 213,
+        "endChar": 18
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38600aab_70c15d07",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T21:28:39Z",
+      "side": 1,
+      "message": "It surprises me that you wold mark lastDispatchTime as the current time at startup. I would have thought that when you started up you would want to run a dispatch immediately. In that case I would think you would want to leave lastDispatchTime set as zero and set it after performing a dispatch.",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 222,
+        "endChar": 18
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f68351f4_6331a753",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T21:28:39Z",
+      "side": 1,
+      "message": "Remove this. You are doing the sleeping outside of this function now.",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 283,
+        "endChar": 2
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d1e7b5a_d82651c8",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T21:28:39Z",
+      "side": 1,
+      "message": "This would be a good chunk to make its own method. Called dispatchBucket() maybe?",
+      "range": {
+        "startLine": 302,
+        "startChar": 3,
+        "endLine": 329,
+        "endChar": 4
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28346740_12c99b51",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T21:28:39Z",
+      "side": 1,
+      "message": "deleteOldObservations maybe?",
+      "range": {
+        "startLine": 335,
+        "startChar": 11,
+        "endLine": 335,
+        "endChar": 29
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1754234f_0ba2878e",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T21:28:39Z",
+      "side": 1,
+      "message": "computeWaitTime maybe?",
+      "range": {
+        "startLine": 377,
+        "startChar": 21,
+        "endLine": 377,
+        "endChar": 34
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f924f628_8c4c2335",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-15T21:28:39Z",
+      "side": 1,
+      "message": "makeObservationBatch or makeBatch maybe?\n\nor\n\nnewObservationBatch or newBatch since you are returning a pointer?",
+      "range": {
+        "startLine": 409,
+        "startChar": 5,
+        "endLine": 409,
+        "endChar": 29
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
