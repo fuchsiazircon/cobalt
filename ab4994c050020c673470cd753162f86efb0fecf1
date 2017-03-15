@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3e0744d7_376b5f9d",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-15T23:27:29Z",
+      "side": 1,
+      "message": "Done. Got rid of pointer.",
+      "parentUuid": "a9305d15_15b08cb0",
+      "range": {
+        "startLine": 191,
+        "startChar": 19,
+        "endLine": 191,
+        "endChar": 29
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "593eca28_a68eb0ed",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 39
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-15T21:28:39Z",
       "side": 1,
       "message": "\u003c\u003d 0?",
+      "range": {
+        "startLine": 213,
+        "startChar": 14,
+        "endLine": 213,
+        "endChar": 18
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a695e03c_9637b068",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-15T23:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "593eca28_a68eb0ed",
       "range": {
         "startLine": 213,
         "startChar": 14,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "54215623_ba247beb",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-15T23:27:29Z",
+      "side": 1,
+      "message": "Hmm, ok. Done.",
+      "parentUuid": "38600aab_70c15d07",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 222,
+        "endChar": 18
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f68351f4_6331a753",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 39
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-15T21:28:39Z",
       "side": 1,
       "message": "Remove this. You are doing the sleeping outside of this function now.",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 283,
+        "endChar": 2
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d59b0d7f_4de0d93b",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-15T23:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f68351f4_6331a753",
       "range": {
         "startLine": 280,
         "startChar": 1,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9a3823ce_e2b92121",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-15T23:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d1e7b5a_d82651c8",
+      "range": {
+        "startLine": 302,
+        "startChar": 3,
+        "endLine": 329,
+        "endChar": 4
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28346740_12c99b51",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 39
@@ -128,6 +248,30 @@
       "writtenOn": "2017-03-15T21:28:39Z",
       "side": 1,
       "message": "deleteOldObservations maybe?",
+      "range": {
+        "startLine": 335,
+        "startChar": 11,
+        "endLine": 335,
+        "endChar": 29
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44a8c975_d18ba29c",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-15T23:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28346740_12c99b51",
       "range": {
         "startLine": 335,
         "startChar": 11,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "976720d0_63ce455b",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-15T23:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1754234f_0ba2878e",
+      "range": {
+        "startLine": 377,
+        "startChar": 21,
+        "endLine": 377,
+        "endChar": 34
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f924f628_8c4c2335",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 39
@@ -174,6 +342,30 @@
       "writtenOn": "2017-03-15T21:28:39Z",
       "side": 1,
       "message": "makeObservationBatch or makeBatch maybe?\n\nor\n\nnewObservationBatch or newBatch since you are returning a pointer?",
+      "range": {
+        "startLine": 409,
+        "startChar": 5,
+        "endLine": 409,
+        "endChar": 29
+      },
+      "revId": "ab4994c050020c673470cd753162f86efb0fecf1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "600e6340_3596335e",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-15T23:27:29Z",
+      "side": 1,
+      "message": "Prefer makeBatch.",
+      "parentUuid": "f924f628_8c4c2335",
       "range": {
         "startLine": 409,
         "startChar": 5,
