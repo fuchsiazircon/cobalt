@@ -232,6 +232,15 @@ def _start_report_master(args):
     print
     print "****** WARNING Process terminated by signal %d" % (- return_code)
 
+def _start_report_client(args):
+  path = os.path.abspath(os.path.join(OUT_DIR, 'tools', 'report_client'))
+  return_code =subprocess.call([path,
+      "-report_master_uri", args.report_master_uri,
+      "-logtostderr", "-v=3"])
+  if return_code < 0:
+    print
+    print "****** WARNING Process terminated by signal %d" % (- return_code)
+
 def _start_test_app(args):
   path = os.path.abspath(os.path.join(OUT_DIR, 'tools', 'test_app',
                                       'cobalt_test_app'))
@@ -435,6 +444,13 @@ def main():
   sub_parser.add_argument('--analyzer_uri',
       help='Default=localhost:6001',
       default='localhost:6001')
+
+  sub_parser = start_subparsers.add_parser('report_client',
+      parents=[parent_parser], help='Start the Cobalt report client.')
+  sub_parser.set_defaults(func=_start_report_client)
+  sub_parser.add_argument('--report_master_uri',
+      help='Default=localhost:7001',
+      default='localhost:7001')
 
   sub_parser = start_subparsers.add_parser('bigtable_emulator',
     parents=[parent_parser],
