@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c7ef099_f2f1695c",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T19:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b2fe5b5_ae64a0b4",
+      "range": {
+        "startLine": 200,
+        "startChar": 5,
+        "endLine": 200,
+        "endChar": 8
+      },
+      "revId": "b2959c3293c960c54cef5669be44c92c8061e564",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28815447_ed48d9a7",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 41
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-16T00:57:10Z",
       "side": 1,
       "message": "You don\u0027t need the variable. Just write time.Now() directly as an argument.",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 19
+      },
+      "revId": "b2959c3293c960c54cef5669be44c92c8061e564",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09cf5d8d_e4dc5eea",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T19:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28815447_ed48d9a7",
       "range": {
         "startLine": 241,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "77747829_de0b7d1e",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T19:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f479585f_a001ca68",
+      "range": {
+        "startLine": 298,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 10
+      },
+      "revId": "b2959c3293c960c54cef5669be44c92c8061e564",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f02202e_a15d360b",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 41
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-16T00:57:10Z",
       "side": 1,
       "message": "Again I don\u0027t think you should give up when there is an error with one bucket. Keep going with the other buckets.",
+      "range": {
+        "startLine": 308,
+        "startChar": 4,
+        "endLine": 308,
+        "endChar": 10
+      },
+      "revId": "b2959c3293c960c54cef5669be44c92c8061e564",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e510c013_a042110d",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T19:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f02202e_a15d360b",
       "range": {
         "startLine": 308,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3ad4c784_c10d8c6b",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T19:35:03Z",
+      "side": 1,
+      "message": "Done. Don\u0027t expect to see that many keys. More msgs per each key, but not too many keys.",
+      "parentUuid": "239b18a9_64de6b7b",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 2
+      },
+      "revId": "b2959c3293c960c54cef5669be44c92c8061e564",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c13fe8ee_9a63a792",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 41
@@ -128,6 +248,30 @@
       "writtenOn": "2017-03-16T00:57:10Z",
       "side": 1,
       "message": "I don\u0027t think you want to stop when there is an error. Just log the error and keep going.",
+      "range": {
+        "startLine": 344,
+        "startChar": 3,
+        "endLine": 344,
+        "endChar": 17
+      },
+      "revId": "b2959c3293c960c54cef5669be44c92c8061e564",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16693b69_4c03274f",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T19:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c13fe8ee_9a63a792",
       "range": {
         "startLine": 344,
         "startChar": 3,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "9f01d144_ec2c9f29",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T19:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3364cb1_6dbda1e3",
+      "range": {
+        "startLine": 345,
+        "startChar": 2,
+        "endLine": 345,
+        "endChar": 3
+      },
+      "revId": "b2959c3293c960c54cef5669be44c92c8061e564",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "710d5e00_54330911",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 41
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "7a9647a1_9a6d0c29",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T19:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "710d5e00_54330911",
+      "range": {
+        "startLine": 394,
+        "startChar": 49,
+        "endLine": 394,
+        "endChar": 50
+      },
+      "revId": "b2959c3293c960c54cef5669be44c92c8061e564",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c867fa9_23554a62",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 41
@@ -197,6 +389,30 @@
       "writtenOn": "2017-03-16T00:57:10Z",
       "side": 1,
       "message": "I see two problems with this:\n\n(1) This is a surprising side-effect of this method. There is no reason to set the member variable inside of this method. I think you should set the member variable at the bottom of the loop in Run() just before invoking Dispatch().\n\n(2) I don\u0027t think this is the right time to set for lastDispatchTime. Since this time was captured at the top of the loop in the Run() method it is essentially the time when the last round of Dispatch() completed. But I think it should be the time when the last round of Dispatch() started. Here is my argument: Suppose the FrequencyInHours is set to 10 and suppose it takes 9 hour to complete one round of Dispatch(). (This might not sound realistic now but imagine it is true.) Then after the 9 hour Dispatch do you want to start again in 1 hour or in 10 hours. I think the former. That is a frequency of 10 hours should mean you want to *start* dispatching at least every 10 hours, not that you always want to sleep for 10 hours after dispatching.\n\nIf it were the other way--that is if we always wanted to sleep for 10 hours after dispatching, then there would be no reason to have the member variable lastDispatchTime and there would be no reason to have this function. You would just always sleep for 10 hours.",
+      "range": {
+        "startLine": 416,
+        "startChar": 1,
+        "endLine": 416,
+        "endChar": 34
+      },
+      "revId": "b2959c3293c960c54cef5669be44c92c8061e564",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9829258d_31714016",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T19:35:03Z",
+      "side": 1,
+      "message": "(1) There is no other logic between ComputeWaitTime and Dispatch, so it is pretty much the same thing, and I thought I will have it at one place where we check for it and update if needed. But moving it near Dispatch is also fine.\n\n(2) No, the lastDIspatchTime is updated before Dispatch starts, so it is the time when the last round of Dispatch started. I think there is some confusion here.",
+      "parentUuid": "1c867fa9_23554a62",
       "range": {
         "startLine": 416,
         "startChar": 1,

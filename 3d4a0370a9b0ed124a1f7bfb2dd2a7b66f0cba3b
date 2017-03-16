@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8ba18398_3007b2ac",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 40
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T19:35:03Z",
+      "side": 1,
+      "message": "Done. Reconnect only connects if the connection is closed by then, otherwise it just returns..",
+      "parentUuid": "320bc504_0f289c15",
+      "range": {
+        "startLine": 251,
+        "startChar": 2,
+        "endLine": 251,
+        "endChar": 33
+      },
+      "revId": "3d4a0370a9b0ed124a1f7bfb2dd2a7b66f0cba3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "280dc1d4_c5aaabae",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 40
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "379f9025_1181b799",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 40
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T19:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "280dc1d4_c5aaabae",
+      "range": {
+        "startLine": 316,
+        "startChar": 73,
+        "endLine": 316,
+        "endChar": 83
+      },
+      "revId": "3d4a0370a9b0ed124a1f7bfb2dd2a7b66f0cba3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa11250d_b7e5b864",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 40
@@ -59,6 +107,30 @@
       "writtenOn": "2017-03-16T00:57:10Z",
       "side": 1,
       "message": "use len(obVals)",
+      "range": {
+        "startLine": 335,
+        "startChar": 17,
+        "endLine": 335,
+        "endChar": 27
+      },
+      "revId": "3d4a0370a9b0ed124a1f7bfb2dd2a7b66f0cba3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1713b269_624136c2",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 40
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T19:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa11250d_b7e5b864",
       "range": {
         "startLine": 335,
         "startChar": 17,
