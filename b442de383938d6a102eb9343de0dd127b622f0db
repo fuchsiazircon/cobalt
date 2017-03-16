@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f753b037_c439887d",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T21:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0879d834_31e0a270",
+      "range": {
+        "startLine": 221,
+        "startChar": 14,
+        "endLine": 221,
+        "endChar": 17
+      },
+      "revId": "b442de383938d6a102eb9343de0dd127b622f0db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c32cbce1_78ac2bf6",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 42
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a18ab1d6_492f1b3b",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T21:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c32cbce1_78ac2bf6",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 13
+      },
+      "revId": "b442de383938d6a102eb9343de0dd127b622f0db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a28b48f4_0edd880c",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 42
@@ -59,6 +107,30 @@
       "writtenOn": "2017-03-16T20:56:27Z",
       "side": 1,
       "message": "This is in the wrong place. I meant to put it at the bottom of the loop so you wait for two seconds after dispatching each bucket. In other words move this above the closing brace on line 316.",
+      "range": {
+        "startLine": 317,
+        "startChar": 1,
+        "endLine": 317,
+        "endChar": 44
+      },
+      "revId": "b442de383938d6a102eb9343de0dd127b622f0db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e312f6f0_76bcdc87",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T21:19:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "a28b48f4_0edd880c",
       "range": {
         "startLine": 317,
         "startChar": 1,

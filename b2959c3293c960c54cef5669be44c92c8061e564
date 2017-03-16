@@ -446,6 +446,30 @@
       "revId": "b2959c3293c960c54cef5669be44c92c8061e564",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aab3d053_0384cb0e",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-16T21:19:09Z",
+      "side": 1,
+      "message": "No, it would be this way(there is no sleep after setting time, it dispatches immediately):\n\nsetTime\ndispatch\nsetTime\ndispatch\nwait\ndispatch\nsettime\ndispatch.\n\nBut there is a bug that dispatch happens after wait and before setting the new time. So the new code seems fine.",
+      "parentUuid": "631ecabe_28b537f3",
+      "range": {
+        "startLine": 416,
+        "startChar": 1,
+        "endLine": 416,
+        "endChar": 34
+      },
+      "revId": "b2959c3293c960c54cef5669be44c92c8061e564",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
