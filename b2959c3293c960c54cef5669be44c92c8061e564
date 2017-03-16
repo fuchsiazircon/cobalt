@@ -422,6 +422,30 @@
       "revId": "b2959c3293c960c54cef5669be44c92c8061e564",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "631ecabe_28b537f3",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-16T20:56:27Z",
+      "side": 1,
+      "message": "The way you have changed it now it is good. But what you are saying about the way it was before is not true. This is the pattern you had before:\n\nset time\nsleep\ndispatch\nset time\nsleep\ndispatch\nset time\nsleep\ndispatch\n...\n\nSo the time that was being set was the time after dispatch completes.",
+      "parentUuid": "9829258d_31714016",
+      "range": {
+        "startLine": 416,
+        "startChar": 1,
+        "endLine": 416,
+        "endChar": 34
+      },
+      "revId": "b2959c3293c960c54cef5669be44c92c8061e564",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
