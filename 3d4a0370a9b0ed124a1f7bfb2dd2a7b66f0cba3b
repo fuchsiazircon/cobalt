@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "320bc504_0f289c15",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 40
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-16T00:57:10Z",
+      "side": 1,
+      "message": "Should this be moved inside of the if block after the sleep? You don\u0027t need to reconnect unless you disconnected.",
+      "range": {
+        "startLine": 251,
+        "startChar": 2,
+        "endLine": 251,
+        "endChar": 33
+      },
+      "revId": "3d4a0370a9b0ed124a1f7bfb2dd2a7b66f0cba3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "280dc1d4_c5aaabae",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 40
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-16T00:57:10Z",
+      "side": 1,
+      "message": "You don\u0027t need to pass bucketSize because the first thing you do is query all of the observations from the bucket. So you know how many there are.",
+      "range": {
+        "startLine": 316,
+        "startChar": 73,
+        "endLine": 316,
+        "endChar": 83
+      },
+      "revId": "3d4a0370a9b0ed124a1f7bfb2dd2a7b66f0cba3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa11250d_b7e5b864",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 40
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-16T00:57:10Z",
+      "side": 1,
+      "message": "use len(obVals)",
+      "range": {
+        "startLine": 335,
+        "startChar": 17,
+        "endLine": 335,
+        "endChar": 27
+      },
+      "revId": "3d4a0370a9b0ed124a1f7bfb2dd2a7b66f0cba3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
