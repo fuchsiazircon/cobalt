@@ -126,10 +126,10 @@ def start_report_master(port=DEFAULT_REPORT_MASTER_PORT,
       "-logtostderr", "-v=3"]
   return execute_command(cmd, wait)
 
+TEST_APP_PATH = os.path.abspath(os.path.join(OUT_DIR, 'tools', 'test_app',
+                                'cobalt_test_app'))
 def start_test_app(shuffler_uri='', analyzer_uri='', wait=True):
-  path = os.path.abspath(os.path.join(OUT_DIR, 'tools', 'test_app',
-                                      'cobalt_test_app'))
-  cmd = [path,
+  cmd = [TEST_APP_PATH,
       "-shuffler_uri", shuffler_uri,
       "-analyzer_uri", analyzer_uri,
       "-logtostderr", "-v=3"]
