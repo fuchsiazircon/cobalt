@@ -16,8 +16,10 @@
 
 #include <libgen.h>
 
+#include <chrono>
 #include <memory>
 #include <string>
+#include <thread>
 #include <utility>
 #include <vector>
 
@@ -358,28 +360,33 @@ class EnvelopeSender : public EnvelopeSenderInterface {
                 << FLAGS_deadline_seconds << " seconds...";
     }
 
-    std::unique_ptr<grpc::ClientContext> context(new grpc::ClientContext());
-    context->set_deadline(std::chrono::system_clock::now() +
-                          std::chrono::seconds(FLAGS_deadline_seconds));
+    for (int attempt = 0; attempt < 3; attempt++) {
+      std::unique_ptr<grpc::ClientContext> context(new grpc::ClientContext());
+      context->set_deadline(std::chrono::system_clock::now() +
+                            std::chrono::seconds(FLAGS_deadline_seconds));
 
-    auto status = shuffler_client_->SendToShuffler(
-        envelope_maker.MakeEncryptedEnvelope(), context.get());
-    if (status.ok()) {
-      if (mode_ == TestApp::kInteractive) {
-        std::cout << "Sent to Shuffler." << std::endl;
+      auto status = shuffler_client_->SendToShuffler(
+          envelope_maker.MakeEncryptedEnvelope(), context.get());
+      if (status.ok()) {
+        if (mode_ == TestApp::kInteractive) {
+          std::cout << "Sent to Shuffler." << std::endl;
+        } else {
+          LOG(INFO) << "Sent to Shuffler";
+        }
+        return;
       } else {
-        LOG(INFO) << "Sent to Shuffler";
+        if (mode_ == TestApp::kInteractive) {
+          std::cout << "Send to shuffler failed with status="
+                    << status.error_code() << " " << status.error_message()
+                    << std::endl;
+          return;
+        } else {
+          LOG(ERROR) << "Send to shuffler failed with status="
+                     << status.error_code() << " " << status.error_message()
+                     << ". Will try three times.";
+          std::this_thread::sleep_for(std::chrono::seconds(1));
+        }
       }
-    } else {
-      if (mode_ == TestApp::kInteractive) {
-        std::cout << "Send to shuffler failed with status="
-                  << status.error_code() << " " << status.error_message()
-                  << std::endl;
-      } else {
-        LOG(ERROR) << "Send to shuffler failed with status="
-                   << status.error_code() << " " << status.error_message();
-      }
-      return;
     }
   }
 
