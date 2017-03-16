@@ -19,6 +19,7 @@ auto-generated gRPC client for the ReportMaster API.
 package report_client
 
 import (
+	"bytes"
 	"encoding/csv"
 	"fmt"
 	"io"
@@ -353,4 +354,16 @@ func WriteCSVReport(w io.Writer, report *report_master.Report, includeStdErr boo
 	}
 	csvWriter.Flush()
 	return nil
+}
+
+// WriteCSVReportToString writes a comma-separated values representation of the
+// given |report| and returns it as a string. See comments at WriteCSVReport
+// for more details.
+func WriteCSVReportToString(report *report_master.Report, includeStdErr bool) (csv string, err error) {
+	var buffer bytes.Buffer
+	if err = WriteCSVReport(&buffer, report, includeStdErr); err != nil {
+		return
+	}
+	csv = buffer.String()
+	return
 }
