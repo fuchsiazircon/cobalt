@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "207072d6_094008b0",
+        "filename": "shuffler/src/config/config_demo.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-17T07:38:28Z",
+      "side": 1,
+      "message": "No I explicitly want to demo the Shuffler threshold mechanism.",
+      "parentUuid": "673c784d_416c3652",
+      "range": {
+        "startLine": 8,
+        "startChar": 12,
+        "endLine": 8,
+        "endChar": 15
+      },
+      "revId": "eaecaf3b3106ac8d8a69d9bc6f8a1cd95d832866",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c798c4e_84a7e031",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-17T05:27:15Z",
       "side": 1,
       "message": "It feels a bit redundant and confusing that we have two dispatch intervals set here, one in config and one here.",
+      "range": {
+        "startLine": 199,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 17
+      },
+      "revId": "eaecaf3b3106ac8d8a69d9bc6f8a1cd95d832866",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b2cc274_8753ee53",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-17T07:38:28Z",
+      "side": 1,
+      "message": "OK, I got rid of d.dispatchInterval.",
+      "parentUuid": "5c798c4e_84a7e031",
       "range": {
         "startLine": 199,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9ba8f715_f54c42ed",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-17T07:38:28Z",
+      "side": 1,
+      "message": "OK, I got rid of d.dispatchInterval.",
+      "parentUuid": "a7dcf480_c3dccd68",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 236,
+        "endChar": 18
+      },
+      "revId": "eaecaf3b3106ac8d8a69d9bc6f8a1cd95d832866",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b08873c6_2674ec1a",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-17T05:27:15Z",
       "side": 1,
       "message": "This could be derived here from config directly, right?",
+      "range": {
+        "startLine": 418,
+        "startChar": 46,
+        "endLine": 418,
+        "endChar": 62
+      },
+      "revId": "eaecaf3b3106ac8d8a69d9bc6f8a1cd95d832866",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6972efd8_9d835000",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-17T07:38:28Z",
+      "side": 1,
+      "message": "OK, I got rid of d.dispatchInterval.",
+      "parentUuid": "b08873c6_2674ec1a",
       "range": {
         "startLine": 418,
         "startChar": 46,
