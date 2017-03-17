@@ -26,7 +26,7 @@ SYS_ROOT_DIR = os.path.join(SRC_ROOT_DIR, 'sysroot')
 REGISTERED_CONFIG_DIR = os.path.abspath(os.path.join(SRC_ROOT_DIR, 'config',
     'registered'))
 SHUFFLER_CONFIG_DIR = os.path.abspath(os.path.join(SRC_ROOT_DIR, 'shuffler',
-    'src', 'config', 'config_v0.txt'))
+    'src', 'config', 'config_demo.txt'))
 
 DEFAULT_SHUFFLER_PORT=5001
 DEFAULT_ANALYZER_SERVICE_PORT=6001
@@ -82,14 +82,16 @@ def start_bigtable_emulator(wait=True):
   cmd = [path]
   return execute_command(cmd, wait)
 
-def start_shuffler(port=DEFAULT_SHUFFLER_PORT, config_file=SHUFFLER_CONFIG_DIR,
-                   wait=True):
+def start_shuffler(port=DEFAULT_SHUFFLER_PORT,
+    analyzer_uri='localhost:%d' % DEFAULT_ANALYZER_SERVICE_PORT,
+    config_file=SHUFFLER_CONFIG_DIR, wait=True):
   print
   print "Starting the shuffler..."
   print
   path = os.path.abspath(os.path.join(OUT_DIR, 'shuffler', 'shuffler'))
   cmd = [path,
         "-port", str(port),
+        "-analyzer_uri", analyzer_uri,
         "-config_file", config_file,
         "-logtostderr", "-v=3"]
   return execute_command(cmd, wait)

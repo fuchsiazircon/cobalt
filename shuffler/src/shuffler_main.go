@@ -37,10 +37,9 @@ var (
 	port     = flag.Int("port", 50051, "The server port")
 
 	// shuffler client configuration flags to connect to analyzer
-	caFile               = flag.String("ca_file", "", "The file containing the CA root certificate")
-	timeout              = flag.Int("timeout", 30, "Grpc connection timeout in seconds")
-	analyzerURL          = flag.String("analyzer_url", "", "The URL for analyzer service")
-	analyzerHostOverride = flag.String("analyzer_host", "", "The host name for analyzer service")
+	caFile      = flag.String("ca_file", "", "The file containing the CA root certificate")
+	timeout     = flag.Int("timeout", 30, "Grpc connection timeout in seconds")
+	analyzerURL = flag.String("analyzer_uri", "", "The URL for analyzer service")
 
 	// shuffler dispatch configuration flags
 	configFile = flag.String("config_file", "", "The Shuffler config file")
@@ -103,7 +102,6 @@ func main() {
 	go dispatcher.Start(sConfig, store, *batchSize, grpcAnalyzerClient)
 
 	// Start listening on receiver for incoming requests from Encoder
-	glog.Info("Shuffler started on port [", *port, "]...")
 	receiver.Run(store, &receiver.ServerConfig{
 		EnableTLS: *tls,
 		CertFile:  *certFile,

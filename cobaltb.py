@@ -190,7 +190,9 @@ def _start_bigtable_emulator(args):
   process_starter.start_bigtable_emulator()
 
 def _start_shuffler(args):
-  process_starter.start_shuffler(port=args.port, config_file=args.config_file)
+  process_starter.start_shuffler(port=args.port,
+                                 analyzer_uri=args.analyzer_uri,
+                                 config_file=args.config_file)
 
 def _start_analyzer_service(args):
   process_starter.start_analyzer_service(port=args.port)
@@ -364,6 +366,9 @@ def main():
       help='The port on which the Shuffler should listen. '
            'Default=%s.' % process_starter.DEFAULT_SHUFFLER_PORT,
       default=process_starter.DEFAULT_SHUFFLER_PORT)
+  sub_parser.add_argument('--analyzer_uri',
+      help='Default=localhost:%s'%process_starter.DEFAULT_ANALYZER_SERVICE_PORT,
+      default='localhost:%s'%process_starter.DEFAULT_ANALYZER_SERVICE_PORT)
   sub_parser.add_argument('--config_file',
       help='Path to the Shuffler configuration file. '
            'Default=%s' % process_starter.SHUFFLER_CONFIG_DIR,
