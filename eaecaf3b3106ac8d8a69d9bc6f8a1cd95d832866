@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "673c784d_416c3652",
+        "filename": "shuffler/src/config/config_demo.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-17T05:29:47Z",
+      "side": 1,
+      "message": "for demo or test, you may want to limit this to \"1\" for faster dispatch.",
+      "range": {
+        "startLine": 8,
+        "startChar": 12,
+        "endLine": 8,
+        "endChar": 15
+      },
+      "revId": "eaecaf3b3106ac8d8a69d9bc6f8a1cd95d832866",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c798c4e_84a7e031",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 1
