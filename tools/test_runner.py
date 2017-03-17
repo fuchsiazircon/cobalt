@@ -91,12 +91,12 @@ def run_all_tests(test_dir,
     finally:
       process_starter.kill_process(bt_emulator_process,
                                    "Cloud Bigtable Emulator")
-      process_starter.kill_process(shuffler_process,
-                                   "Shuffler")
       process_starter.kill_process(analyzer_service_process,
                                    "Analyzer Service")
       process_starter.kill_process(report_master_process,
                                    "Report Master")
+      process_starter.kill_process(shuffler_process,
+                                   "Shuffler")
   if all_passed:
     return 0
   else:
