@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c798c4e_84a7e031",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-17T05:27:15Z",
+      "side": 1,
+      "message": "It feels a bit redundant and confusing that we have two dispatch intervals set here, one in config and one here.",
+      "range": {
+        "startLine": 199,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 17
+      },
+      "revId": "eaecaf3b3106ac8d8a69d9bc6f8a1cd95d832866",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7dcf480_c3dccd68",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-17T05:27:15Z",
+      "side": 1,
+      "message": "If dispatchInterval is only needed inside computeWaitTime, there is no need for this variable here. It can be derived from config when required.",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 236,
+        "endChar": 18
+      },
+      "revId": "eaecaf3b3106ac8d8a69d9bc6f8a1cd95d832866",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b08873c6_2674ec1a",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-17T05:27:15Z",
+      "side": 1,
+      "message": "This could be derived here from config directly, right?",
+      "range": {
+        "startLine": 418,
+        "startChar": 46,
+        "endLine": 418,
+        "endChar": 62
+      },
+      "revId": "eaecaf3b3106ac8d8a69d9bc6f8a1cd95d832866",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
