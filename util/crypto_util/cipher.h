@@ -166,6 +166,35 @@ class HybridCipher {
   //
   // |ptext_len| The number of bytes of plain text
   //
+  // |ctext| A pointer to a vector that will be modified to
+  // contain the ciphertext.
+  //
+  // Returns true for success or false for failure. Use the functions
+  // in errors.h to obtain error information upon failure.
+  bool Encrypt(const byte *ptext, int ptext_len,
+               std::vector<byte>* ctext);
+
+  // Performs ECDH-based hybrid decryption.
+  //
+  // |ctext| The ciphertext to be decrypted.
+  //
+  // |ctext_len| The number of bytes of ciphertext.
+  //
+  // |ptext| A pointer to a vector that will be modified to contain the
+  // recovered plaintext.
+  //
+  // Returns true for success or false for failure. Use the functions
+  // in errors.h to obtain error information upon failure.
+  bool Decrypt(const byte *ctext, int ctext_len,
+               std::vector<byte>* ptext);
+
+ private:
+  // Performs ECDH-based hybrid encryption
+  //
+  // |ptext| The plain text to be encrypted
+  //
+  // |ptext_len| The number of bytes of plain text
+  //
   // The output is represented in four parts which will be written to
   // |public_key_part_out|, |salt_out|, |nonce_out| and |ctext| respectively
   //
@@ -175,15 +204,15 @@ class HybridCipher {
   // |salt| is a pointer to a vector that will be modified to store a random
   // salt of size |SALT_SIZE|
   //
-  // |ctext| A pointer to a vector that will be modified to contain
-  // the ciphertext under the derived symmetric key
+  // |symmetric_ctext_out| A pointer to a vector that will be modified to
+  // contain the ciphertext under the derived symmetric key
   //
   // Returns true for success or false for failure. Use the functions
   // in errors.h to obtain error information upon failure.
-  bool Encrypt(const byte *ptext, int ptext_len,
-               byte public_key_part_out[PUBLIC_KEY_SIZE],
-               byte salt_out[SALT_SIZE],
-               std::vector<byte>* ctext);
+  bool EncryptInternal(const byte* ptext, int ptext_len,
+                       byte public_key_part_out[PUBLIC_KEY_SIZE],
+                       byte salt_out[SALT_SIZE],
+                       std::vector<byte>* symmetric_ctext_out);
 
   // Performs ECDH-based hybrid decryption.
   //
@@ -195,21 +224,19 @@ class HybridCipher {
   // |salt| The salt to be used in the HKDF step in decryption. Must have size
   // |SALT_SIZE|
   //
-  // |ctext| The ciphertext to be decrypted.
+  // |symmetric_ctext| The ciphertext to be decrypted.
   //
-  // |ctext_len| The number of bytes of ciphertext.
+  // |symmetric_ctext_len| The number of bytes of symmetric ciphertext.
   //
   // |ptext| A pointer to a vector that will be modified to contain the
   // recovered plaintext.
   //
   // Returns true for success or false for failure. Use the functions
   // in errors.h to obtain error information upon failure.
-  bool Decrypt(const byte public_key_part[PUBLIC_KEY_SIZE],
-               const byte salt[SALT_SIZE],
-               const byte *ctext, int ctext_len,
-               std::vector<byte>* ptext);
+  bool DecryptInternal(const byte public_key_part[PUBLIC_KEY_SIZE],
+                       const byte salt[SALT_SIZE], const byte* symmetric_ctext,
+                       int symmetric_ctext_len, std::vector<byte>* ptext);
 
- private:
   std::unique_ptr<HybridCipherContext> context_;
   std::unique_ptr<SymmetricCipher> symm_cipher_;
 };
