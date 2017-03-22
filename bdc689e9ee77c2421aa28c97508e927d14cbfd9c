@@ -22,6 +22,30 @@
       "revId": "bdc689e9ee77c2421aa28c97508e927d14cbfd9c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f174728_8515518c",
+        "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-22T18:23:16Z",
+      "side": 1,
+      "message": "I agree with your sentiment. One thing is I like the idea of using the same config files for the end-to-end tests as we use for the demo. This way the end-to-end tests act as a test of the demo. I plan to rename the folder /config/registered to /config/demo and put a readme in that directory that indicates that the purpose of the files in the demo directory are for both the demo and the end-to-end tests and that any changes to those files must be kept in sync with the end-to-end tests. Does that sound OK?",
+      "parentUuid": "19cd5d4f_bc73328f",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 70
+      },
+      "revId": "bdc689e9ee77c2421aa28c97508e927d14cbfd9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
