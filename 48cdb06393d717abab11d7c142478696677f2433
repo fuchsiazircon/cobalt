@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c81b89f_429a8740",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-03-22T18:25:00Z",
+      "side": 1,
+      "message": "ciphertext -\u003e entire hybrid ciphertext\n\nfor clarity?",
+      "range": {
+        "startLine": 170,
+        "startChar": 17,
+        "endLine": 170,
+        "endChar": 28
+      },
+      "revId": "48cdb06393d717abab11d7c142478696677f2433",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "071988c7_81f29ca9",
+        "filename": "util/crypto_util/cipher_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-03-22T18:25:00Z",
+      "side": 1,
+      "message": "salt -\u003e first byte of the salt\n\n(just to clarify that cipher_text.data()[HybridCipher::PUBLIC_KEY_SIZE] would refer to the first byte of the salt)",
+      "range": {
+        "startLine": 125,
+        "startChar": 33,
+        "endLine": 125,
+        "endChar": 37
+      },
+      "revId": "48cdb06393d717abab11d7c142478696677f2433",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
