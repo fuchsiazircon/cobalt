@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff0aba94_d082e457",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-03-22T21:59:48Z",
+      "side": 1,
+      "message": "\"now\" is a filler word here.",
+      "range": {
+        "startLine": 333,
+        "startChar": 5,
+        "endLine": 333,
+        "endChar": 8
+      },
+      "revId": "58adfead8da1fd0dbbae4bdcc7782290822bc6b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92285023_92255f22",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-03-22T21:59:48Z",
+      "side": 1,
+      "message": "Since this is decryption, it might make more sense to say that encryption always uses all-zeroes nonce. The justification for it was already stated.",
+      "range": {
+        "startLine": 338,
+        "startChar": 5,
+        "endLine": 339,
+        "endChar": 14
+      },
+      "revId": "58adfead8da1fd0dbbae4bdcc7782290822bc6b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08c881f8_0b920aa9",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-03-22T21:59:48Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment that sizes are in bytes (as opposed to bits). This is often a major source of bugs.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 70
+      },
+      "revId": "58adfead8da1fd0dbbae4bdcc7782290822bc6b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf9a871d_a78e86f6",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-03-22T21:59:48Z",
+      "side": 1,
+      "message": "Encrypt",
+      "range": {
+        "startLine": 145,
+        "startChar": 26,
+        "endLine": 145,
+        "endChar": 33
+      },
+      "revId": "58adfead8da1fd0dbbae4bdcc7782290822bc6b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c53ddf0_f5ba0d7f",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-03-22T21:59:48Z",
+      "side": 1,
+      "message": "Decrypt",
+      "range": {
+        "startLine": 155,
+        "startChar": 26,
+        "endLine": 155,
+        "endChar": 33
+      },
+      "revId": "58adfead8da1fd0dbbae4bdcc7782290822bc6b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dee009f6_bac65d0e",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-03-22T21:59:48Z",
+      "side": 1,
+      "message": "Why four parts? nonce_out is out, isn\u0027t it?",
+      "range": {
+        "startLine": 199,
+        "startChar": 5,
+        "endLine": 200,
+        "endChar": 76
+      },
+      "revId": "58adfead8da1fd0dbbae4bdcc7782290822bc6b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aa03f71_ca14c303",
+        "filename": "util/crypto_util/cipher_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-03-22T21:59:48Z",
+      "side": 1,
+      "message": "What happens when the first byte is corrupted? Just curious.",
+      "range": {
+        "startLine": 133,
+        "startChar": 36,
+        "endLine": 134,
+        "endChar": 56
+      },
+      "revId": "58adfead8da1fd0dbbae4bdcc7782290822bc6b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
