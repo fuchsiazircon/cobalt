@@ -22,6 +22,30 @@
       "revId": "c7fa5fcf27555ab95532686de988b180fe74e08d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d1b5f6a_aef9087b",
+        "filename": "shuffler/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-22T18:17:40Z",
+      "side": 1,
+      "message": "Yes see https://github.com/golang/protobuf#parameters\n\nMfoo/bar.proto\u003dquux/shme - declares that foo/bar.proto is associated with Go package quux/shme. This is subject to the import_prefix parameter.",
+      "parentUuid": "c4a37904_7a5cb249",
+      "range": {
+        "startLine": 32,
+        "startChar": 34,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "c7fa5fcf27555ab95532686de988b180fe74e08d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
