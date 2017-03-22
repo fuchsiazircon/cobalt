@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4a37904_7a5cb249",
+        "filename": "shuffler/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-22T17:42:11Z",
+      "side": 1,
+      "message": "Just curious, what does this syntax mean? Is it renaming the go_package for these pb files to \"cobalt\"?\n\nSeems like a good trick to eliminate the go pkg dependencies while building proto files.",
+      "range": {
+        "startLine": 32,
+        "startChar": 34,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "c7fa5fcf27555ab95532686de988b180fe74e08d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
