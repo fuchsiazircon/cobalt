@@ -46,6 +46,30 @@
       "revId": "bdc689e9ee77c2421aa28c97508e927d14cbfd9c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a420472c_4bf087d3",
+        "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-22T18:56:00Z",
+      "side": 1,
+      "message": "Sure, that SGTM.",
+      "parentUuid": "3f174728_8515518c",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 70
+      },
+      "revId": "bdc689e9ee77c2421aa28c97508e927d14cbfd9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
