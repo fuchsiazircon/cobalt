@@ -112,6 +112,7 @@ func TestNewObservationVal(t *testing.T) {
 func doTestAddGetAndDeleteObservations(t *testing.T, store Store) {
 	const numBatches = 10
 	const arrivalDayIndex = 16
+	const maxLimit = 100
 
 	// add observations for different metrics
 	batches := MakeObservationBatches(numBatches)
@@ -139,7 +140,7 @@ func doTestAddGetAndDeleteObservations(t *testing.T, store Store) {
 	om := batches[7].GetMetaData()
 
 	// Retrieve stored observation contents before deletion for metric 8
-	vals, err := store.GetObservations(om)
+	vals, err := store.GetObservations(om, maxLimit, nil)
 	if err != nil {
 		t.Errorf("GetObservations: got error [%v], expected valid observations", err)
 	}

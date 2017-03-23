@@ -138,6 +138,8 @@ func CheckNumObservations(t *testing.T, store Store, om *cobalt.ObservationMetad
 // GetObservations() for a given ObservationMetadata |om| key is equal to
 // |expectedNumObs|, and returns the fetched list of |ObservationVal|s.
 func CheckObservations(t *testing.T, store Store, om *cobalt.ObservationMetadata, expectedNumObs int) []*shuffler.ObservationVal {
+	const maxLimit = 99999
+
 	if store == nil {
 		panic("store is nil")
 	}
@@ -145,17 +147,47 @@ func CheckObservations(t *testing.T, store Store, om *cobalt.ObservationMetadata
 		panic("Metadata is nil")
 	}
 
-	gotObVals, err := store.GetObservations(om)
+	// Retrieve all observations in one read call
+	gotObVals1, err := store.GetObservations(om, maxLimit, nil)
 	if err != nil {
 		t.Errorf("GetObservations: got error %v for metadata [%v]", err, om)
-	} else if len(gotObVals) != expectedNumObs {
-		t.Errorf("GetObservations: got [%d] observations, expected [%d] observations for metadata [%v]", len(gotObVals), expectedNumObs, om)
+	} else if len(gotObVals1) != expectedNumObs {
+		t.Errorf("GetObservations: got [%d] observations, expected [%d] observations for metadata [%v]", len(gotObVals1), expectedNumObs, om)
 	}
 
-	return gotObVals
+	// Retrieve observations from a given range such as:
+	// [0,expectedNumObs/4], [expectedNumObs/4, expectedNumObs/2], ...
+	// TODO: move this somewhere else
+	if expectedNumObs >= 10 {
+		for _, limit := range []int{expectedNumObs / 4, expectedNumObs / 2, (3 * expectedNumObs) / 4, expectedNumObs} {
+			if limit == 0 {
+				break
+			}
+			paginationToken := ""
+			var gotObVals2 []*shuffler.ObservationVal
+			for i := 1; i < expectedNumObs; i += limit {
+				obs, err := store.GetObservations(om, limit, &paginationToken)
+				//fmt.Printf("Limit: %d, PT: %s, expected len: %d, result: [[[%v]]]\n\n", limit, paginationToken, expectedNumObs, len(obs))
+
+				if err != nil {
+					t.Errorf("GetObservations: got error %v for metadata [%v]", err, om)
+				} else if len(obs) > limit {
+					t.Errorf("GetObservations: got [%d] observations, expected [%d] observations for metadata [%v]", len(obs), expectedNumObs, om)
+				}
+				if paginationToken == "" && i+limit < expectedNumObs {
+					t.Errorf("GetObservations: got empty pagination token for metadata [%v]", om)
+				}
+				gotObVals2 = append(gotObVals2, obs...)
+			}
+			if len(gotObVals1) != len(gotObVals2) {
+				t.Errorf("GetObservations: got [%d] total observations using batch read, expected [%d] observations for metadata [%v]", len(gotObVals2), len(gotObVals1), om)
+			}
+		}
+	}
+	return gotObVals1
 }
 
-// CheckGetObservations tests if the observations fethced from store for a given
+// CheckGetObservations tests if the observations fetched from store for a given
 // ObservationMetadata |om| key are valid. Observations are deemed valid if and
 // only if:
 // - The total count of observations returned by GetObservations() is equal to

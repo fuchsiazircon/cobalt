@@ -88,7 +88,8 @@ func makeTestStore(numObservations int, currentDayIndex uint32, useMemStore bool
 		}
 	}
 
-	obVals, err := store.GetObservations(om)
+	// TODO
+	obVals, err := store.GetObservations(om, 1000, nil)
 	if err != nil {
 		return nil, nil, nil, err
 	}

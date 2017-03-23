@@ -342,7 +342,8 @@ func (d *Dispatcher) dispatchBucket(key *cobalt.ObservationMetadata) error {
 	}
 
 	// Retrieve shuffled bucket from store for the given |key|
-	obVals, err := d.store.GetObservations(key)
+	// TODO
+	obVals, err := d.store.GetObservations(key, 99999, nil)
 	if err != nil {
 		glog.Errorf("GetObservations() failed for key: %v with error: %v", key, err)
 		return err
@@ -385,7 +386,8 @@ func (d *Dispatcher) deleteOldObservations(key *cobalt.ObservationMetadata, curr
 		panic("dispatcher is nil")
 	}
 
-	obVals, err := d.store.GetObservations(key)
+	// TODO
+	obVals, err := d.store.GetObservations(key, 99999, nil)
 	if err != nil {
 		glog.Errorf("GetObservation call failed for key: %v with error: %v", key, err)
 		return nil
