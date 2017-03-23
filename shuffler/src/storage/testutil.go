@@ -127,7 +127,7 @@ func CheckNumObservations(t *testing.T, store Store, om *cobalt.ObservationMetad
 		panic("Metadata is nil")
 	}
 
-	if obValsLen, err := store.GetNumObservations(om); err != nil {
+	if obValsLen, err := store.GetNumObservations(om); err != nil && expectedNumObs != 0 {
 		t.Errorf("GetNumObservations: got error [%v] for metadata [%v]", err, om)
 	} else if obValsLen != expectedNumObs {
 		t.Errorf("GetNumObservations: got [%d] ObservationVals, expected [%d] ObservationVals per metadata [%v]", obValsLen, expectedNumObs, om)
@@ -138,6 +138,8 @@ func CheckNumObservations(t *testing.T, store Store, om *cobalt.ObservationMetad
 // GetObservations() for a given ObservationMetadata |om| key is equal to
 // |expectedNumObs|, and returns the fetched list of |ObservationVal|s.
 func CheckObservations(t *testing.T, store Store, om *cobalt.ObservationMetadata, expectedNumObs int) []*shuffler.ObservationVal {
+	const maxLimit = 10000
+
 	if store == nil {
 		panic("store is nil")
 	}
@@ -145,7 +147,9 @@ func CheckObservations(t *testing.T, store Store, om *cobalt.ObservationMetadata
 		panic("Metadata is nil")
 	}
 
-	gotObVals, err := store.GetObservations(om)
+	// Retrieve all observations in one read call by setting max limit to "99999"
+	// and pagination_token to nil.
+	gotObVals, err := store.GetObservations(om, maxLimit, nil)
 	if err != nil {
 		t.Errorf("GetObservations: got error %v for metadata [%v]", err, om)
 	} else if len(gotObVals) != expectedNumObs {
@@ -155,7 +159,7 @@ func CheckObservations(t *testing.T, store Store, om *cobalt.ObservationMetadata
 	return gotObVals
 }
 
-// CheckGetObservations tests if the observations fethced from store for a given
+// CheckGetObservations tests if the observations fetched from store for a given
 // ObservationMetadata |om| key are valid. Observations are deemed valid if and
 // only if:
 // - The total count of observations returned by GetObservations() is equal to

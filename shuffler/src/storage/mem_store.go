@@ -108,22 +108,55 @@ func (store *MemStore) AddAllObservations(envelopeBatch []*cobalt.ObservationBat
 	return nil
 }
 
-// GetObservations returns the shuffled list of ObservationVals from the
-// data store for the given |ObservationMetadata| key or returns an error.
-// TODO(ukode): If the returned resultset cannot fit in memory, the api
-// needs to be tweaked to return ObservationVals in batches.
-func (store *MemStore) GetObservations(om *cobalt.ObservationMetadata) ([]*shuffler.ObservationVal, error) {
-	store.mu.RLock()
-	defer store.mu.RUnlock()
-
+// GetObservations returns *shuffled* list of ObservationVals for the given
+// |ObservationMetadata| key starting with row specified by |paginationToken|
+// and containing max entries of size |maxLimit|. In case if there were more
+// results that could be returned in a single invocation of
+// GetObservations(), |PaginationToken| is updated with a new token on
+// return. Use this token as an input to another invocation of
+// GetObservations() in order to obtain the next batch of results.
+//
+// Returns an error if the inputs are invalid.
+func (store *MemStore) GetObservations(om *cobalt.ObservationMetadata, maxLimit int, paginationToken *string) ([]*shuffler.ObservationVal, error) {
 	if om == nil {
 		panic("om is nil")
 	}
 
+	if maxLimit <= 0 {
+		return nil, grpc.Errorf(codes.InvalidArgument, "Max limit [%d] is invalid", maxLimit)
+	}
+
+	store.mu.RLock()
+	defer store.mu.RUnlock()
 	obVals, present := store.observationsMap[key(om)]
 	if !present {
-		return nil, grpc.Errorf(codes.InvalidArgument, "Key %v not found", om)
+		return nil, grpc.Errorf(codes.InvalidArgument, "Key [%v] not found", om)
 	}
+
+	if maxLimit < len(obVals) {
+		start := 0
+		var err error
+		if paginationToken != nil && *paginationToken != "" {
+			if start, err = strconv.Atoi(*paginationToken); err != nil {
+				return nil, grpc.Errorf(codes.InvalidArgument, "Unable to parse pagination token: %v", *paginationToken)
+			}
+
+			if start < 0 || start > len(obVals) {
+				return nil, grpc.Errorf(codes.InvalidArgument, "Pagination token [%v] is invalid", *paginationToken)
+			}
+		}
+
+		end := start + maxLimit
+		if end < len(obVals) {
+			obVals = obVals[start:end]
+			*paginationToken = strconv.Itoa(end)
+		} else {
+			obVals = obVals[start:]
+			// reset paginaton token for the last batch
+			*paginationToken = ""
+		}
+	}
+
 	// Shuffler data store layer guarantees that the list returned on Get() call
 	// is always shuffled. In memstore, this is acheieved by shuffling the
 	// |ObservationVal| result set.
