@@ -24,6 +24,7 @@ import (
 	"github.com/golang/glog"
 	"github.com/golang/protobuf/proto"
 	"github.com/syndtr/goleveldb/leveldb"
+	"github.com/syndtr/goleveldb/leveldb/iterator"
 	"github.com/syndtr/goleveldb/leveldb/opt"
 	leveldb_util "github.com/syndtr/goleveldb/leveldb/util"
 	"google.golang.org/grpc"
@@ -220,29 +221,73 @@ func (store *LevelDBStore) AddAllObservations(envelopeBatch []*cobalt.Observatio
 	return nil
 }
 
-// GetObservations returns the shuffled list of ObservationVals from the
-// data store for the given |ObservationMetadata| key or returns an error.
-// TODO(ukode): If the returned resultset cannot fit in memory, the api
-// needs to be tweaked to return ObservationVals in batches.
-func (store *LevelDBStore) GetObservations(om *cobalt.ObservationMetadata) ([]*shuffler.ObservationVal, error) {
+// GetObservations returns a segment of the *shuffled* list of
+// ObservationVals for the given |metadata|.
+//
+// The returned segment will have size at most |maxResults|. The
+// |paginationToken| allows a caller to iteratively invoke GetObservations()
+// in order to obtain the full list of ObservationVals. On the first
+// invocation |paginationToken| should be nil. This indicates that an initial
+// segment of the list should be returned. If there are more results than can
+// be returned in a single invocation of GetObservations(),|*paginationToken|
+// will be updated to contain a token that may be used to obtain the
+// following segment. Otherwise |paginationToken| will be set to nil. In the
+// former case the caller may invoke GetObservations() again using the
+// updated value of |paginationToken| to fetch the next segment.
+//
+// Returns an error if the arguments are invalid or if there is an error in
+// the underlying data store.
+func (store *LevelDBStore) GetObservations(om *cobalt.ObservationMetadata, maxResults uint64, paginationToken *string) ([]*shuffler.ObservationVal, error) {
 	if om == nil {
 		panic("observation metadata is nil")
 	}
 
-	keyPrefix, err := rowKeyPrefix(om)
-	if err != nil {
-		return nil, grpc.Errorf(codes.InvalidArgument, "Error in generating rowkey prefix for observation metadata [%v]: [%v]", *om, err)
+	if maxResults <= 0 {
+		return nil, grpc.Errorf(codes.InvalidArgument, "Max limit range must be greater than zero: [%d]", maxResults)
 	}
 
-	iter := store.db.NewIterator(keyPrefix, nil)
+	var iter iterator.Iterator
 	var obVals []*shuffler.ObservationVal
-	for iter.Next() {
-		obVal := &shuffler.ObservationVal{}
-		if err := proto.Unmarshal(iter.Value(), obVal); err != nil {
-			return nil, grpc.Errorf(codes.Internal, "Error in parsing observation value from datastore: [%v]", err)
+	if paginationToken != nil && *paginationToken != "" {
+		// move the iterator to the rowkey specified by |paginationToken|
+		iter = store.db.NewIterator(&leveldb_util.Range{Start: []byte(*paginationToken)}, nil)
+	} else {
+		// iterate over all rows matching the keyPrefix
+		keyPrefix, err := rowKeyPrefix(om)
+		if err != nil {
+			return nil, grpc.Errorf(codes.InvalidArgument, "Error in generating rowkey prefix for observation metadata [%v]: [%v]", om, err)
 		}
-		obVals = append(obVals, obVal)
+		iter = store.db.NewIterator(keyPrefix, nil)
 	}
+
+	// make the return list with atmost |maxResults| entries
+	terminateAtNextRow := false
+	for iter.Next() {
+		if !terminateAtNextRow {
+			obVal := &shuffler.ObservationVal{}
+			if err := proto.Unmarshal(iter.Value(), obVal); err != nil {
+				return nil, grpc.Errorf(codes.Internal, "Error in parsing observation value from datastore: [%v]", err)
+			}
+			obVals = append(obVals, obVal)
+		} else {
+			if len(obVals) == int(maxResults) {
+				setPaginationToken(paginationToken, string(iter.Key()))
+				break
+			}
+		}
+
+		// terminate at the next key so that during the next GetObservations() call
+		// iterator starts from that rowKey.
+		if len(obVals) == int(maxResults) {
+			terminateAtNextRow = true
+		}
+	}
+
+	// reset pagination token for the last batch
+	if len(obVals) < int(maxResults) {
+		setPaginationToken(paginationToken, "")
+	}
+
 	iter.Release()
 	if err := iter.Error(); err != nil {
 		return nil, grpc.Errorf(codes.Internal, "LevelDB iterator error: [%v]", err)
