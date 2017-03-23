@@ -32,11 +32,24 @@ type Store interface {
 	// non-nil error if the arguments are invalid or the operation fails.
 	AddAllObservations(envelopeBatch []*cobalt.ObservationBatch, arrivalDayIndex uint32) error
 
-	// GetObservations returns a *shuffled* list of ObservationVals from the
-	// data store for the given |ObservationMetadata| key or returns an error.
-	// TODO(ukode): If the returned resultset cannot fit in memory, the api
-	// needs to be tweaked to return ObservationVals in batches.
-	GetObservations(metadata *cobalt.ObservationMetadata) ([]*shuffler.ObservationVal, error)
+	// GetObservations returns a segment of the *shuffled* list of
+	// ObservationVals for the given |metadata|.
+	//
+	// The returned segment will have size at most |maxResults|, which must be
+	// positive. The |paginationToken| allows a caller to iteratively invoke
+	// GetObservations() in order to obtain the full list of ObservationVals. On
+	// the first invocation |paginationToken| should be empty. This indicates
+	// that an initial segment of the list should be returned. If there are more
+	// results than can be returned in a single invocation of GetObservations(),
+	// |*paginationToken| will be updated to contain a token that may be used to
+	// obtain the following segment. Otherwise |paginationToken| will be set to
+	// the empty string. In the former case the caller may invoke
+	// GetObservations() again using the updated value of |paginationToken| to
+	// fetch the next segment.
+	//
+	// Returns an error if the arguments are invalid or if there is an error in
+	// the underlying data store.
+	GetObservations(metadata *cobalt.ObservationMetadata, maxResults uint64, paginationToken *string) ([]*shuffler.ObservationVal, error)
 
 	// GetNumObservations returns the total count of ObservationVals in the data
 	// store for the given |ObservationMmetadata| key or returns an error.

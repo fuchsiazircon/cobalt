@@ -88,7 +88,8 @@ func makeTestStore(numObservations int, currentDayIndex uint32, useMemStore bool
 		}
 	}
 
-	obVals, err := store.GetObservations(om)
+	// Get all observations in one big chunk
+	obVals, err := store.GetObservations(om, maxLimit, nil)
 	if err != nil {
 		return nil, nil, nil, err
 	}
@@ -121,6 +122,7 @@ func newTestDispatcher(store storage.Store, batchSize int, threshold int, freque
 		batchSize:         batchSize,
 		analyzerTransport: &analyzerTransport,
 		lastDispatchTime:  time.Now(),
+		maxBucketSize:     uint64(99999),
 	}
 }
 
@@ -149,36 +151,43 @@ func doTestDeleteOldObservations(t *testing.T, useMemStore bool) {
 		t.Fatalf("got error [%v] in test store setup", err)
 	}
 
-	var obValsLen int
-	if obValsLen, err = store.GetNumObservations(key); err != nil {
-		t.Errorf("got error [%v], expected multiple observations", err)
-	} else {
-		if obValsLen != len(obVals) {
-			t.Errorf("got [%d] ObservationVals, expected [%d] ObservationVal", obValsLen, len(obVals))
-		}
-	}
+	storage.CheckNumObservations(t, store, key, num)
 
 	// make test dispatcher by setting threshold and frequency to "0" and
 	// batchsize to max |num| for immediate dispatch.
 	d := newTestDispatcher(store, num, 0, 0)
 
-	// dispose off any older messages that have a dayIndex less than "2". This
-	// list will contain exactly half the observations that are saved in the
-	// store.
-	disposalAgeInDays := uint32(2)
-	err = d.deleteOldObservations(key, currentDayIndex, disposalAgeInDays)
+	// Dispose off any older messages that have a dayIndex less than "4".
+	disposalAgeInDays := uint32(4)
+	err = d.deleteOldObservations(key, obVals, currentDayIndex, disposalAgeInDays)
 	if err != nil {
 		t.Errorf("Expected successful update, got error [%v]", err)
 		return
 	}
+	// none of the stored observations gets deleted
+	storage.CheckNumObservations(t, store, key, num)
+	updatedObVals := storage.CheckObservations(t, store, key, num)
 
-	if obValsLen, err = d.store.GetNumObservations(key); err != nil {
-		t.Errorf("got error [%v], expected [%d] observations", err, num/2)
-	} else {
-		if obValsLen != num/2 {
-			t.Errorf("got [%d] ObservationVals, expected [%d] filtered ObservationVals after disposing older observations", obValsLen, num/2)
-		}
+	// Dispose off any older messages that have a dayIndex less than "2".
+	disposalAgeInDays = uint32(2)
+	err = d.deleteOldObservations(key, updatedObVals, currentDayIndex, disposalAgeInDays)
+	if err != nil {
+		t.Errorf("Expected successful update, got error [%v]", err)
+		return
 	}
+	// this list must contain exactly half the observations
+	storage.CheckNumObservations(t, store, key, num/2)
+	updatedObVals = storage.CheckObservations(t, store, key, num/2)
+
+	// Dispose off all messages by specifying dayIndex "0".
+	disposalAgeInDays = uint32(0)
+	err = d.deleteOldObservations(key, updatedObVals, currentDayIndex, disposalAgeInDays)
+	if err != nil {
+		t.Errorf("Expected successful update, got error [%v]", err)
+		return
+	}
+	// all the observations for the given key should be deleted
+	storage.CheckNumObservations(t, store, key, 0)
 
 	// reset store
 	storage.ResetStoreForTesting(d.store, true)
