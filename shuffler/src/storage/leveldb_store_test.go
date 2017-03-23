@@ -36,6 +36,12 @@ func TestAddGetAndDeleteObservationsForLevelDBStore(t *testing.T) {
 	ResetStoreForTesting(s, true)
 }
 
+func TestGetObservationsInBatchesForLevelDBStore(t *testing.T) {
+	s := makeLevelDBTestStore(t)
+	doTestGetObservationsInBatches(t, s)
+	ResetStoreForTesting(s, true)
+}
+
 func TestShuffleObservationsForLevelDBStore(t *testing.T) {
 	s := makeLevelDBTestStore(t)
 	doTestShuffle(t, s)

@@ -21,7 +21,8 @@ import (
 	"testing"
 	"time"
 
-	shufflerpb "cobalt"
+	"cobalt"
+	"shuffler"
 )
 
 // TestGetDayIndexUtc tests the utility function that computes day index for the
@@ -79,8 +80,8 @@ func TestGetDayIndexUtc(t *testing.T) {
 
 // TestNewObservationVal verifies the constructor that builds |ObservationVal|.
 func TestNewObservationVal(t *testing.T) {
-	eMsg := &shufflerpb.EncryptedMessage{
-		Scheme:     shufflerpb.EncryptedMessage_NONE,
+	eMsg := &cobalt.EncryptedMessage{
+		Scheme:     cobalt.EncryptedMessage_NONE,
 		PubKey:     "analyzer_pub_key",
 		Ciphertext: []byte("ciphertext"),
 	}
@@ -119,7 +120,7 @@ func doTestAddGetAndDeleteObservations(t *testing.T, store Store) {
 		t.Errorf("AddAllObservations: got error %v, expected success", err)
 	}
 
-	var keys []*shufflerpb.ObservationMetadata
+	var keys []*cobalt.ObservationMetadata
 
 	// verify each metadata bucket
 	for _, batch := range batches {
@@ -139,7 +140,8 @@ func doTestAddGetAndDeleteObservations(t *testing.T, store Store) {
 	om := batches[7].GetMetaData()
 
 	// Retrieve stored observation contents before deletion for metric 8
-	vals, err := store.GetObservations(om)
+	const maxResults = 99999
+	vals, err := store.GetObservations(om, maxResults, nil)
 	if err != nil {
 		t.Errorf("GetObservations: got error [%v], expected valid observations", err)
 	}
@@ -152,7 +154,7 @@ func doTestAddGetAndDeleteObservations(t *testing.T, store Store) {
 
 	numValsAfterDeletion := len(vals) - len(deleteObVals)
 
-	var undeletedEMsgs []*shufflerpb.EncryptedMessage
+	var undeletedEMsgs []*cobalt.EncryptedMessage
 	for _, val := range vals[len(vals)/2:] {
 		undeletedEMsgs = append(undeletedEMsgs, val.EncryptedObservation)
 	}
@@ -163,16 +165,92 @@ func doTestAddGetAndDeleteObservations(t *testing.T, store Store) {
 	CheckGetObservations(t, store, om, undeletedEMsgs)
 }
 
+// doTestGetObservationsInBatches tests the Store method GetObservations for
+// retrieving observation results in batches. This is done by restricting the
+// maxResults of resultant rows to a value less than the total, and fetching
+// results sequentially by passing in pagination_token from the previous call.
+func doTestGetObservationsInBatches(t *testing.T, store Store) {
+	const numBatches = 15
+	const arrivalDayIndex = 20
+
+	if store == nil {
+		panic("store is nil")
+	}
+
+	// add observations for different metrics
+	batches := MakeObservationBatches(numBatches)
+	if err := store.AddAllObservations(batches, arrivalDayIndex); err != nil {
+		t.Errorf("AddAllObservations: got error %v, expected success", err)
+	}
+
+	// testcases for valid pagination token
+	for _, batch := range batches {
+		om := batch.GetMetaData()
+		encMsgList := batch.GetEncryptedObservation()
+		numMsgs := uint64(len(encMsgList))
+
+		// Retrieve observations from a given range such as:
+		// [0,expectedNumObs/4], [expectedNumObs/4, expectedNumObs/2], ...
+		for _, limit := range []uint64{numMsgs / 4, numMsgs / 3, numMsgs / 2, (3 * numMsgs) / 4, numMsgs} {
+			if limit == 0 {
+				break
+			}
+
+			// For each batch, repeatedly call GetObservations by passing in
+			// pagination_token from the previous call.
+			var gotObVals []*shuffler.ObservationVal
+			var paginationToken = new(string)
+			for doneReading := false; !doneReading; {
+				obs, err := store.GetObservations(om, limit, paginationToken)
+				if err != nil {
+					t.Errorf("GetObservations: got error %v for metadata [%v]", err, om)
+				} else if len(obs) > int(limit) {
+					t.Errorf("GetObservations: got [%d] observations, expected [%d] observations for metadata [%v]", len(obs), numMsgs, om)
+				}
+				gotObVals = append(gotObVals, obs...)
+				if paginationToken == nil && len(gotObVals) < int(numMsgs) {
+					t.Errorf("GetObservations: got empty pagination token for metadata [%v]", om)
+				}
+
+				doneReading = ((paginationToken == nil) || (*paginationToken == ""))
+			}
+
+			// validate the above results from batch read with results obtained from
+			// CheckGetObservations.
+			CheckGetObservations(t, store, om, encMsgList)
+		}
+	}
+
+	// testcases for invalid pagination tokens
+	om := batches[9].GetMetaData()
+	// make a pagination token for a different bucket
+	ptForBucket10, _ := RowKeyFromMetadata(batches[10].GetMetaData(), "123456")
+	for _, pt := range []string{"-1", "invalid pagination token", "200", ptForBucket10} {
+		str := pt
+		obs, err := store.GetObservations(om, uint64(9999), &str)
+		if err == nil {
+			t.Errorf("GetObservations: Expected error for invalid pagination token [%s]", pt)
+		}
+		if len(obs) != 0 {
+			t.Errorf("GetObservations: got [%d] observations, expected [0] observations for pagination token [%s]", len(obs), pt)
+		}
+	}
+}
+
 // doTestShuffle tests that the store returns shuffled observations for each
 // key.
 func doTestShuffle(t *testing.T, store Store) {
 	const numMsgs = 100
 	const arrivalDayIndex = 10
 
+	if store == nil {
+		panic("store is nil")
+	}
+
 	// Add one big single ObservationBatch
 	om := NewObservationMetaData(501)
 	batch := NewObservationBatchForMetadata(om, numMsgs)
-	if err := store.AddAllObservations([]*shufflerpb.ObservationBatch{batch},
+	if err := store.AddAllObservations([]*cobalt.ObservationBatch{batch},
 		arrivalDayIndex); err != nil {
 		t.Errorf("AddAllObservations: got error %v, expected success", err)
 	}
@@ -184,7 +262,7 @@ func doTestShuffle(t *testing.T, store Store) {
 	}
 
 	// extract emsgs from shuffledObVals
-	var shuffledEMsgs []*shufflerpb.EncryptedMessage
+	var shuffledEMsgs []*cobalt.EncryptedMessage
 	for _, obVal := range shuffledObVals {
 		shuffledEMsgs = append(shuffledEMsgs, obVal.EncryptedObservation)
 	}
