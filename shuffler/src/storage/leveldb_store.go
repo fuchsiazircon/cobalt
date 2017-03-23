@@ -220,30 +220,67 @@ func (store *LevelDBStore) AddAllObservations(envelopeBatch []*cobalt.Observatio
 	return nil
 }
 
-// GetObservations returns the shuffled list of ObservationVals from the
-// data store for the given |ObservationMetadata| key or returns an error.
-// TODO(ukode): If the returned resultset cannot fit in memory, the api
-// needs to be tweaked to return ObservationVals in batches.
-func (store *LevelDBStore) GetObservations(om *cobalt.ObservationMetadata) ([]*shuffler.ObservationVal, error) {
+// GetObservations returns a segment of the *shuffled* list of
+// ObservationVals for the given |metadata|.
+//
+// The returned segment will have size at most |maxResults|. The
+// |paginationToken| allows a caller to iteratively invoke GetObservations()
+// in order to obtain the full list of ObservationVals. On the first
+// invocation |paginationToken| should be nil. This indicates that an initial
+// segment of the list should be returned. If there are more results than can
+// be returned in a single invocation of GetObservations(),|*paginationToken|
+// will be updated to contain a token that may be used to obtain the
+// following segment. Otherwise |paginationToken| will be set to nil. In the
+// former case the caller may invoke GetObservations() again using the
+// updated value of |paginationToken| to fetch the next segment.
+//
+// Returns an error if the arguments are invalid or if there is an error in
+// the underlying data store.
+func (store *LevelDBStore) GetObservations(om *cobalt.ObservationMetadata, maxResults uint64, paginationToken *string) ([]*shuffler.ObservationVal, error) {
 	if om == nil {
 		panic("observation metadata is nil")
 	}
 
-	keyPrefix, err := rowKeyPrefix(om)
-	if err != nil {
-		return nil, grpc.Errorf(codes.InvalidArgument, "Error in generating rowkey prefix for observation metadata [%v]: [%v]", *om, err)
+	if maxResults <= 0 {
+		return nil, grpc.Errorf(codes.InvalidArgument, "Max limit range must be greater than zero: [%d]", maxResults)
 	}
 
+	keyPrefix, err := rowKeyPrefix(om)
+	if err != nil {
+		return nil, grpc.Errorf(codes.InvalidArgument, "Error in generating rowkey prefix for observation metadata [%v]: [%v]", om, err)
+	}
+
+	// create an iterator for the given key prefix
 	iter := store.db.NewIterator(keyPrefix, nil)
+	defer iter.Release()
+
+	// move the iterator to the rowkey specified by |paginationToken|
 	var obVals []*shuffler.ObservationVal
+	if paginationToken != nil && *paginationToken != "" {
+		if found := iter.Seek([]byte(*paginationToken)); !found {
+			paginationToken = nil
+			return obVals, nil
+		}
+	}
+
+	// make the return list with atmost |maxResults| entries
 	for iter.Next() {
 		obVal := &shuffler.ObservationVal{}
 		if err := proto.Unmarshal(iter.Value(), obVal); err != nil {
 			return nil, grpc.Errorf(codes.Internal, "Error in parsing observation value from datastore: [%v]", err)
 		}
 		obVals = append(obVals, obVal)
+		if len(obVals) == int(maxResults) {
+			*paginationToken = string(iter.Key())
+			break
+		}
 	}
-	iter.Release()
+
+	// reset pagination token for the last batch
+	if paginationToken != nil && len(obVals) < int(maxResults) {
+		paginationToken = nil
+	}
+
 	if err := iter.Error(); err != nil {
 		return nil, grpc.Errorf(codes.Internal, "LevelDB iterator error: [%v]", err)
 	}

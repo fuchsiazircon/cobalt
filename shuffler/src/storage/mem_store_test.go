@@ -31,6 +31,12 @@ func TestAddGetAndDeleteObservationsForMemStore(t *testing.T) {
 	ResetStoreForTesting(s, true)
 }
 
+func TestGetObservationsInBatchesForMemStore(t *testing.T) {
+	s := NewMemStore()
+	doTestGetObservationsInBatches(t, s)
+	ResetStoreForTesting(s, true)
+}
+
 func TestShuffleObservationsForMemStore(t *testing.T) {
 	s := NewMemStore()
 	doTestShuffle(t, s)
@@ -107,7 +113,7 @@ func TestMemStoreConcurrency(t *testing.T) {
 	// Delete 5 keys concurrently
 	deleteAndVerify := func(store *MemStore, index int, t *testing.T) {
 		om := NewObservationMetaData(index)
-		vals, err := store.GetObservations(om)
+		vals, err := store.GetObservations(om, 9999, nil)
 		if err != nil {
 			t.Errorf("GetObservations: got error [%v] for metadata [%v]", err, om)
 		}

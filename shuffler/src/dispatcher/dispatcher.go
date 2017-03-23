@@ -43,6 +43,10 @@ const dispatchDelayInS = 2
 // many seconds between each invocation of Dispatch().
 const minWaitTimeInS = 3
 
+// Specifies the maximum limit for number of observations to be fetched from
+// the data store and cached in-memory during dispatch.
+const maxLimit = 10000
+
 // AnalyzerTransport is an interface for Analyzer where the observations get
 // collected, analyzed and reported.
 type AnalyzerTransport interface {
@@ -198,6 +202,7 @@ type Dispatcher struct {
 	batchSize         int
 	analyzerTransport AnalyzerTransport
 	lastDispatchTime  time.Time
+	maxBucketSize     uint64
 }
 
 var dispatcherSingleton *Dispatcher
@@ -234,6 +239,7 @@ func Start(config *shuffler.ShufflerConfig, store storage.Store, batchSize int, 
 		batchSize:         batchSize,
 		analyzerTransport: analyzerTransport,
 		lastDispatchTime:  time.Time{},
+		maxBucketSize:     maxLimit,
 	}
 	dispatcherSingleton.Run()
 }
@@ -300,6 +306,9 @@ func (d *Dispatcher) Dispatch() {
 		glog.Errorf("GetKeys() failed with error: %v", err)
 		return
 	}
+
+	// Each bucket is either dispatched or disposed based on config and if there
+	// are errors, processing proceeds to the next bucket in the pipeline.
 	for _, key := range keys {
 		// Fetch bucket size for each key
 		bucketSize, err := d.store.GetNumObservations(key)
@@ -309,30 +318,51 @@ func (d *Dispatcher) Dispatch() {
 			continue
 		}
 
-		// Compare bucket size to the configured limit.
-		if uint32(bucketSize) >= d.config.GetGlobalConfig().Threshold {
-			err := d.dispatchBucket(key)
-			if err != nil {
-				glog.Errorf("dispatchBucket() failed for key: %v with error: %v", key, err)
-				continue
-			}
-		} else {
-			// If threshold policy is not met, loop through the messages and check
-			// if any messages are in the queue for more than the allowed duration
-			// |disposal_age_days|. If found, discard them, otherwise queue it back
-			// in the store for the next dispatch event.
-			err = d.deleteOldObservations(key, storage.GetDayIndexUtc(time.Now()), d.config.GetGlobalConfig().DisposalAgeDays)
-			if err != nil {
-				glog.Errorf("Error in filtering Observations for key [%v]: %v", key, err)
-			}
+		if bucketSize == 0 {
+			continue
 		}
-		time.Sleep(time.Duration(dispatchDelayInS))
+
+		paginationToken := ""
+		for {
+			// Process each shuffled bucket chunk for |key| with atmost
+			// |maxBucketSize| rows.
+			obVals, err := d.store.GetObservations(key, d.maxBucketSize, &paginationToken)
+			if err != nil {
+				glog.Errorf("GetObservations() failed for key: %v with error: %v", key, err)
+				break
+			}
+
+			// Compare bucket size to the configured limit.
+			if uint32(bucketSize) >= d.config.GetGlobalConfig().Threshold {
+				// Dispatch bucket |obVals| for |key| and delete it after sending.
+				err := d.dispatchBucket(key, obVals)
+				if err != nil {
+					glog.Errorf("dispatchBucket() failed for key: %v with error: %v", key, err)
+					continue
+				}
+			} else {
+				// If threshold policy is not met, loop through the messages and check
+				// if any messages are in the queue for more than the allowed duration
+				// |disposal_age_days|. If found, discard them, otherwise queue it back
+				// in the store for the next dispatch event.
+				err = d.deleteOldObservations(key, obVals, storage.GetDayIndexUtc(time.Now()), d.config.GetGlobalConfig().DisposalAgeDays)
+				if err != nil {
+					glog.Errorf("Error in filtering Observations for key [%v]: %v", key, err)
+				}
+			}
+
+			if paginationToken == "" {
+				glog.V(4).Infof("Processed the last batch for key [%v], moving to the next bucket ...")
+				break
+			}
+			time.Sleep(time.Duration(dispatchDelayInS))
+		}
 	}
 }
 
-// dispatchBucket dispatches the ObservationBatch associated with |key| in
-// chunks of size |batchSize| to Analyzer using grpc transport.
-func (d *Dispatcher) dispatchBucket(key *cobalt.ObservationMetadata) error {
+// dispatchBucket dispatches the ObservationBatch |obVals| associated with
+// |key| in chunks of |batchSize| to Analyzer using grpc transport.
+func (d *Dispatcher) dispatchBucket(key *cobalt.ObservationMetadata, obVals []*shuffler.ObservationVal) error {
 	if key == nil {
 		panic("key is nil")
 	}
@@ -341,11 +371,8 @@ func (d *Dispatcher) dispatchBucket(key *cobalt.ObservationMetadata) error {
 		panic("dispatcher is nil")
 	}
 
-	// Retrieve shuffled bucket from store for the given |key|
-	obVals, err := d.store.GetObservations(key)
-	if err != nil {
-		glog.Errorf("GetObservations() failed for key: %v with error: %v", key, err)
-		return err
+	if len(obVals) == 0 {
+		return nil
 	}
 
 	// Send the shuffled bucket to Analyzer in chunks. If the bucket is too
@@ -373,10 +400,11 @@ func (d *Dispatcher) dispatchBucket(key *cobalt.ObservationMetadata) error {
 	return nil
 }
 
-// deleteOldObservations deletes the observations for a given |key| from the
-// store if the age of the observation is greater than the configured value
-// |disposalAgeInDays|.
-func (d *Dispatcher) deleteOldObservations(key *cobalt.ObservationMetadata, currentDayIndex uint32, disposalAgeInDays uint32) error {
+// deleteOldObservations deletes the observations |obVals| for a given |key|
+// from the store if the age of the observation is greater than the configured
+// value |disposalAgeInDays|.
+func (d *Dispatcher) deleteOldObservations(key *cobalt.ObservationMetadata,
+	obVals []*shuffler.ObservationVal, currentDayIndex uint32, disposalAgeInDays uint32) error {
 	if key == nil {
 		panic("key is nil")
 	}
@@ -385,11 +413,7 @@ func (d *Dispatcher) deleteOldObservations(key *cobalt.ObservationMetadata, curr
 		panic("dispatcher is nil")
 	}
 
-	obVals, err := d.store.GetObservations(key)
-	if err != nil {
-		glog.Errorf("GetObservation call failed for key: %v with error: %v", key, err)
-		return nil
-	} else if len(obVals) == 0 {
+	if len(obVals) == 0 {
 		return nil // nothing to be updated
 	}
 
