@@ -76,6 +76,28 @@ func shuffle(obVals []*shuffler.ObservationVal) []*shuffler.ObservationVal {
 	return shuffledObservations
 }
 
+// Parse the given |paginationToken| and return the starting rowKey for
+// GetObservations() results derived from |*paginationToken|. If the input
+// |*paginationToken| is empty, "0" is returned as the starting index.
+//
+// For invalid |*paginationToken|s, an error is returned along with starting
+// index set to -1.
+func parsePaginationToken(paginationToken *string, maxRange int) (int, error) {
+	start := 0
+	var err error
+	if paginationToken != nil && *paginationToken != "" {
+		if start, err = strconv.Atoi(*paginationToken); err != nil {
+			return -1, grpc.Errorf(codes.InvalidArgument, "Pagination token [%s] must be an integer", *paginationToken)
+		}
+
+		if start < 0 || start >= maxRange {
+			return -1, grpc.Errorf(codes.InvalidArgument, "Pagination token [%s] must be in the range [0:%d]", *paginationToken, maxRange)
+		}
+	}
+
+	return start, nil
+}
+
 // AddAllObservations adds all of the encrypted observations in all of the
 // ObservationBatches in |envelopeBatch| to the store. New |ObservationVal|s
 // are created to hold the values and the given |arrivalDayIndex|. Returns a
@@ -108,22 +130,54 @@ func (store *MemStore) AddAllObservations(envelopeBatch []*cobalt.ObservationBat
 	return nil
 }
 
-// GetObservations returns the shuffled list of ObservationVals from the
-// data store for the given |ObservationMetadata| key or returns an error.
-// TODO(ukode): If the returned resultset cannot fit in memory, the api
-// needs to be tweaked to return ObservationVals in batches.
-func (store *MemStore) GetObservations(om *cobalt.ObservationMetadata) ([]*shuffler.ObservationVal, error) {
-	store.mu.RLock()
-	defer store.mu.RUnlock()
-
+// GetObservations returns a segment of the *shuffled* list of
+// ObservationVals for the given |metadata|.
+//
+// The returned segment will have size at most |maxResults|. The
+// |paginationToken| allows a caller to iteratively invoke GetObservations()
+// in order to obtain the full list of ObservationVals. On the first
+// invocation |paginationToken| should be nil. This indicates that an initial
+// segment of the list should be returned. If there are more results than can
+// be returned in a single invocation of GetObservations(),|*paginationToken|
+// will be updated to contain a token that may be used to obtain the
+// following segment. Otherwise |paginationToken| will be set to nil. In the
+// former case the caller may invoke GetObservations() again using the
+// updated value of |paginationToken| to fetch the next segment.
+//
+// Returns an error if the arguments are invalid or if there is an error in
+// the underlying data store.
+func (store *MemStore) GetObservations(om *cobalt.ObservationMetadata, maxResults uint64, paginationToken *string) ([]*shuffler.ObservationVal, error) {
 	if om == nil {
 		panic("om is nil")
 	}
 
+	if maxResults <= 0 {
+		return nil, grpc.Errorf(codes.InvalidArgument, "MaxResults [%d] must be positive", maxResults)
+	}
+
+	store.mu.RLock()
+	defer store.mu.RUnlock()
 	obVals, present := store.observationsMap[key(om)]
 	if !present {
-		return nil, grpc.Errorf(codes.InvalidArgument, "Key %v not found", om)
+		return nil, grpc.Errorf(codes.InvalidArgument, "Key [%v] not found", om)
 	}
+
+	start, err := parsePaginationToken(paginationToken, len(obVals))
+	if err != nil {
+		setPaginationToken(paginationToken, "")
+		return []*shuffler.ObservationVal{}, err
+	}
+
+	// paginationToken is valid
+	end := start + int(maxResults)
+	if (int(maxResults) < len(obVals)) && (end < len(obVals)) {
+		obVals = obVals[start:end]
+		setPaginationToken(paginationToken, strconv.Itoa(end))
+	} else {
+		obVals = obVals[start:]
+		setPaginationToken(paginationToken, "")
+	}
+
 	// Shuffler data store layer guarantees that the list returned on Get() call
 	// is always shuffled. In memstore, this is acheieved by shuffling the
 	// |ObservationVal| result set.

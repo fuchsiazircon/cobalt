@@ -127,7 +127,7 @@ func CheckNumObservations(t *testing.T, store Store, om *cobalt.ObservationMetad
 		panic("Metadata is nil")
 	}
 
-	if obValsLen, err := store.GetNumObservations(om); err != nil {
+	if obValsLen, err := store.GetNumObservations(om); err != nil && expectedNumObs != 0 {
 		t.Errorf("GetNumObservations: got error [%v] for metadata [%v]", err, om)
 	} else if obValsLen != expectedNumObs {
 		t.Errorf("GetNumObservations: got [%d] ObservationVals, expected [%d] ObservationVals per metadata [%v]", obValsLen, expectedNumObs, om)
@@ -145,7 +145,10 @@ func CheckObservations(t *testing.T, store Store, om *cobalt.ObservationMetadata
 		panic("Metadata is nil")
 	}
 
-	gotObVals, err := store.GetObservations(om)
+	// Retrieve all observations in one read call by setting maxResults to "10000"
+	// and pagination_token to nil.
+	const maxResults = 10000
+	gotObVals, err := store.GetObservations(om, maxResults, nil)
 	if err != nil {
 		t.Errorf("GetObservations: got error %v for metadata [%v]", err, om)
 	} else if len(gotObVals) != expectedNumObs {
@@ -155,7 +158,7 @@ func CheckObservations(t *testing.T, store Store, om *cobalt.ObservationMetadata
 	return gotObVals
 }
 
-// CheckGetObservations tests if the observations fethced from store for a given
+// CheckGetObservations tests if the observations fetched from store for a given
 // ObservationMetadata |om| key are valid. Observations are deemed valid if and
 // only if:
 // - The total count of observations returned by GetObservations() is equal to
