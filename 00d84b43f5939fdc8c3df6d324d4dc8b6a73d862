@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecdf92b6_85849efa",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-28T01:10:49Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be an error. Just return an empty slice.",
+      "range": {
+        "startLine": 253,
+        "startChar": 50,
+        "endLine": 253,
+        "endChar": 58
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fb4a908_258f5dca",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-28T01:10:49Z",
+      "side": 1,
+      "message": "\"Must be positive.\"\n\nAlso say that it must be positive in the function description.",
+      "range": {
+        "startLine": 126,
+        "startChar": 65,
+        "endLine": 126,
+        "endChar": 75
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80a946de_b3a98242",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-28T01:10:49Z",
+      "side": 1,
+      "message": "This is a bug. What if maxLimit \u003e\u003d len(obVals) but paginationToken is not nil? After fixing this please add a test case that would have caught it.",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 26
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "856f4710_9786609b",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-28T01:10:49Z",
+      "side": 1,
+      "message": "Don\u0027t make this an error. Just return an empty slice in this case.",
+      "range": {
+        "startLine": 144,
+        "startChar": 19,
+        "endLine": 144,
+        "endChar": 38
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5012f364_74087615",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-28T01:10:49Z",
+      "side": 1,
+      "message": "I found myself making a bunch of suggestions for changing the wording of this comment so it is easier to just give you the text I think would be good:\n\nGetObservations returns a segment of the *shuffled* list of ObservationVals for the given |metadata|. \n\nThe returned segment will have size at most |maxNum|. \n\nThe |paginationToken| allows a caller to iteratively invoke GetObservations() in order to obtain the full list of ObservationVals. On the first invocation |paginationToken| should be nil. This indicates that an initial segment of the list should be returned. If there are more results than can be returned in a single invocation of GetObservations(), |*paginationToken| will be updated to contain a token that may be used to obtain the following segment. Otherwise |paginationToken| will be set to nil. In the former case the caller may invoke GetObservations() again using the updated value of |paginationToken| to fetch the next segment.\n\nReturns an error if the arguments are invalid or if there is an error in the underlying data store.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1631e4c7_c82c2eaf",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-28T01:10:49Z",
+      "side": 1,
+      "message": "\"max\" and \"limit\" are synonomous so this is like saying \"maxMax\" or \"limitLimit\". How about \"maxNum\"?\n\nAlso make this a uint?",
+      "range": {
+        "startLine": 45,
+        "startChar": 55,
+        "endLine": 45,
+        "endChar": 63
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45b35a26_035b5c21",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-28T01:10:49Z",
+      "side": 1,
+      "message": "Seems like you use this exactly once. Either get rid of the constant or move it to the line just above where you use it.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3353f18_eee96e11",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-28T01:10:49Z",
+      "side": 1,
+      "message": "since your passing in a pointer anyway use nil rather than the empty string as the special value indicating \"start from the beginning\".",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 17
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101c904a_e719f278",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-28T01:10:49Z",
+      "side": 1,
+      "message": "Instead write the kind a loop a client who does not know in advance how many observations he is fetching would have to write. Something like this:\n\nvar paginationToken *string\nfor doneReading :\u003d false; !doneReading; {\n  \u003cbody of loop here\u003e\n  doneReading \u003d (paginationToken \u003d\u003d nil)\n}",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 38
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8453104_5fbac7cb",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-28T01:10:49Z",
+      "side": 1,
+      "message": "Again use nil for the returned special value indicating \"no more rows to fetch\"",
+      "range": {
+        "startLine": 217,
+        "startChar": 6,
+        "endLine": 217,
+        "endChar": 27
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1122f24_a48f0511",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-28T01:10:49Z",
+      "side": 1,
+      "message": "move down just above first use.",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 23
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cbb373c_5d619644",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-03-28T01:10:49Z",
+      "side": 1,
+      "message": "mismatch between comment and value",
+      "range": {
+        "startLine": 150,
+        "startChar": 72,
+        "endLine": 150,
+        "endChar": 77
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
