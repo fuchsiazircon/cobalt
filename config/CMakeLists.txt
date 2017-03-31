@@ -16,6 +16,25 @@ set(PROTOBUF_IMPORT_DIRS ${CMAKE_SOURCE_DIR})
 protobuf_generate_cpp(CONFIG_PROTO_SRCS CONFIG_PROTO_HDRS
                       encodings.proto metrics.proto report_configs.proto)
 
+# Generate Go bindings forthe config .proto files.
+set(ENCODINGS_PB_GO "${GO_PROTO_GEN_SRC_DIR}/config/encodings.pb.go")
+set(METRICS_PB_GO "${GO_PROTO_GEN_SRC_DIR}/config/metrics.pb.go")
+set(REPORT_CONFIGS_PB_GO "${GO_PROTO_GEN_SRC_DIR}/config/report_configs.pb.go")
+
+add_custom_command(OUTPUT ${ENCODINGS_PB_GO} ${METRICS_PB_GO} ${REPORT_CONFIGS_PB_GO}
+    COMMAND ${GO_PROTOC}
+        ${CMAKE_CURRENT_SOURCE_DIR}/encodings.proto
+        ${CMAKE_CURRENT_SOURCE_DIR}/metrics.proto
+        ${CMAKE_CURRENT_SOURCE_DIR}/report_configs.proto
+        -I ${CMAKE_SOURCE_DIR}:${CMAKE_CURRENT_SOURCE_DIR}:${PROTOBUF_IMPORT_DIRS}
+        --go_out=plugins=Mencodings.proto=config,Mmetrics.proto=config,Mreport_configs.proto=config:${GO_PROTO_GEN_SRC_DIR}
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/encodings.proto
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/metrics.proto
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/report_configs.proto)
+
+add_custom_target(build_config_go_protos
+                  DEPENDS  ${REPORT_CONFIGS_PB_GO})
+
 # Build the analyzer_config library
 add_library(analyzer_config
             analyzer_config.cc
