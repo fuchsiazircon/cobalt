@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "691cffb9_052669c1",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-31T21:48:11Z",
+      "side": 1,
+      "message": "Replaced Seek with Range alternative as I found a bug when using keys such as plain numbers [200, 150]. From the docs:\n// Seek moves the iterator to the first key/value pair whose // key is greater than or equal to the given key.\nPTAL the latest patch for range fix.",
+      "parentUuid": "ecdf92b6_85849efa",
+      "range": {
+        "startLine": 253,
+        "startChar": 50,
+        "endLine": 253,
+        "endChar": 58
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fb4a908_258f5dca",
         "filename": "shuffler/src/storage/mem_store.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-28T01:10:49Z",
       "side": 1,
       "message": "\"Must be positive.\"\n\nAlso say that it must be positive in the function description.",
+      "range": {
+        "startLine": 126,
+        "startChar": 65,
+        "endLine": 126,
+        "endChar": 75
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c42df603_cce29e32",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-31T21:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fb4a908_258f5dca",
       "range": {
         "startLine": 126,
         "startChar": 65,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c6e4d2fd_5092dee1",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-31T21:48:11Z",
+      "side": 1,
+      "message": "Done. Added testcases for invalid pagination token.",
+      "parentUuid": "80a946de_b3a98242",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 26
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "856f4710_9786609b",
         "filename": "shuffler/src/storage/mem_store.go",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2017-03-28T01:10:49Z",
       "side": 1,
       "message": "Don\u0027t make this an error. Just return an empty slice in this case.",
+      "range": {
+        "startLine": 144,
+        "startChar": 19,
+        "endLine": 144,
+        "endChar": 38
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64157c12_4dcbbea2",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-31T21:48:11Z",
+      "side": 1,
+      "message": "Done, but I feel this is a bit flaky. We are abruptly ending the sequence for invalid pagination tokens by returning empty slices. Do you have any other reason.\n\nInstead I replaced all invalid pagination token errors by returning empty slice along with the error. I still don\u0027t think returning an empty slice is needed.",
+      "parentUuid": "856f4710_9786609b",
       "range": {
         "startLine": 144,
         "startChar": 19,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "bce1d1f6_4da3d790",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-31T21:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5012f364_74087615",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1631e4c7_c82c2eaf",
         "filename": "shuffler/src/storage/store.go",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2017-03-28T01:10:49Z",
       "side": 1,
       "message": "\"max\" and \"limit\" are synonomous so this is like saying \"maxMax\" or \"limitLimit\". How about \"maxNum\"?\n\nAlso make this a uint?",
+      "range": {
+        "startLine": 45,
+        "startChar": 55,
+        "endLine": 45,
+        "endChar": 63
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f0b7b76_7a0b37a2",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-31T21:48:11Z",
+      "side": 1,
+      "message": "Thought about this earlier, Num is out of context here. How about maxResults?",
+      "parentUuid": "1631e4c7_c82c2eaf",
       "range": {
         "startLine": 45,
         "startChar": 55,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "e0d919f3_3c950794",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-31T21:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45b35a26_035b5c21",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3353f18_eee96e11",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 2
@@ -174,6 +342,30 @@
       "writtenOn": "2017-03-28T01:10:49Z",
       "side": 1,
       "message": "since your passing in a pointer anyway use nil rather than the empty string as the special value indicating \"start from the beginning\".",
+      "range": {
+        "startLine": 204,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 17
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c31e4cd_80b429c9",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-31T21:48:11Z",
+      "side": 1,
+      "message": "replaced it with var paginationToken \u003d new(string). I cannot pass nil as the pointer value gets updated inside GetObservations() call and it needs to point to a valid location for the newval.",
+      "parentUuid": "a3353f18_eee96e11",
       "range": {
         "startLine": 204,
         "startChar": 2,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "78d97bc0_57c50b54",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-31T21:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "101c904a_e719f278",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 38
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8453104_5fbac7cb",
         "filename": "shuffler/src/storage/store_test.go",
         "patchSetId": 2
@@ -220,6 +436,30 @@
       "writtenOn": "2017-03-28T01:10:49Z",
       "side": 1,
       "message": "Again use nil for the returned special value indicating \"no more rows to fetch\"",
+      "range": {
+        "startLine": 217,
+        "startChar": 6,
+        "endLine": 217,
+        "endChar": 27
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbb19a74_61a0ceba",
+        "filename": "shuffler/src/storage/store_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-31T21:48:11Z",
+      "side": 1,
+      "message": "nil is not enough, pls see my explanation above.",
+      "parentUuid": "c8453104_5fbac7cb",
       "range": {
         "startLine": 217,
         "startChar": 6,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "8f1561d0_4be2f126",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-31T21:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1122f24_a48f0511",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 23
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cbb373c_5d619644",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 2
@@ -266,6 +530,30 @@
       "writtenOn": "2017-03-28T01:10:49Z",
       "side": 1,
       "message": "mismatch between comment and value",
+      "range": {
+        "startLine": 150,
+        "startChar": 72,
+        "endLine": 150,
+        "endChar": 77
+      },
+      "revId": "00d84b43f5939fdc8c3df6d324d4dc8b6a73d862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cabc9b2_1a70c180",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-03-31T21:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cbb373c_5d619644",
       "range": {
         "startLine": 150,
         "startChar": 72,
