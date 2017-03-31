@@ -31,6 +31,22 @@
 namespace cobalt {
 namespace analyzer {
 
+// Represents one of the variables to be analyzed, as specified in the
+// |variable_indices| field of a ReportMetadataLite.
+struct Variable {
+  Variable(uint32_t index, std::string name)
+      : index(index), name(std::move(name)) {}
+
+  Variable(const Variable& other) : index(other.index), name(other.name) {}
+
+  // The index of the variable from the |variable_indices| field of
+  // ReportMetadataLite.
+  uint32_t index;
+
+  // The name of the variable: i.e. the name of the Metric part.
+  std::string name;
+};
+
 // In Cobalt V0.1 ReportGenerator is a singleton, single-threaded object
 // owned by the ReportMaster. In later versions of Cobalt, ReportGenerator
 // will be a separate service.
@@ -97,20 +113,17 @@ class ReportGenerator {
  private:
   // This is a helper function for GenerateReport().
   //
-  // Generates the single-variable report with the given |report_id|,
+  // Generates the Histogram report with the given |report_id|,
   // performing the analysis over the period [first_day_index, last_day_index].
   // |report_config| must be the associated ReportConfig,
-  // |metric| must be the associated Metric and |single_part|
-  // must be a vector of size 1 containing the name of the metric part being
-  // analyzed. The |variable_slice| of |report_id| must be either
-  // VARIABLE_1 or VARIABLE_2. This method does not know how to generate
-  // JOINT reports.
-  grpc::Status GenerateSingleVariableReport(const ReportId& report_id,
-                                   const ReportConfig& report_config,
-                                   const Metric& metric,
-                                   std::vector<std::string> single_part,
-                                   uint32_t start_day_index,
-                                   uint32_t end_day_index);
+  // |metric| must be the associated Metric and |variables|
+  // must be a vector of size 1 containing the single variable being analyzed.
+  grpc::Status GenerateHistogramReport(const ReportId& report_id,
+                                       const ReportConfig& report_config,
+                                       const Metric& metric,
+                                       std::vector<Variable> variables,
+                                       uint32_t start_day_index,
+                                       uint32_t end_day_index);
 
   std::shared_ptr<config::AnalyzerConfig> analyzer_config_;
   std::shared_ptr<store::ObservationStore> observation_store_;

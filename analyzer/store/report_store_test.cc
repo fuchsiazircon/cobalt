@@ -76,17 +76,17 @@ TEST_F(ReportStorePrivateTest, MakeMetadataRowKeyTest) {
       "0000000011:0000000222:0000003333:00000000000000012345:0000054321:0",
       MakeMetadataRowKey(report_id));
 
-  report_id.set_variable_slice(VARIABLE_1);
+  report_id.set_sequence_num(0);
   EXPECT_EQ(
       "0000000011:0000000222:0000003333:00000000000000012345:0000054321:0",
       MakeMetadataRowKey(report_id));
 
-  report_id.set_variable_slice(VARIABLE_2);
+  report_id.set_sequence_num(1);
   EXPECT_EQ(
       "0000000011:0000000222:0000003333:00000000000000012345:0000054321:1",
       MakeMetadataRowKey(report_id));
 
-  report_id.set_variable_slice(JOINT);
+  report_id.set_sequence_num(2);
   EXPECT_EQ(
       "0000000011:0000000222:0000003333:00000000000000012345:0000054321:2",
       MakeMetadataRowKey(report_id));
