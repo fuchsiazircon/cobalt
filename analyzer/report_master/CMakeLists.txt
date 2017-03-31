@@ -45,6 +45,7 @@ add_custom_command(OUTPUT "${REPORT_MASTER_PB_GO}"
             --go_out=plugins=grpc,Mobservation.proto=cobalt,Mencrypted_message.proto=cobalt:${GO_PROTO_GEN_SRC_DIR}
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/report_master.proto
     DEPENDS ${OBSERVATION_PB_GO}
+    DEPENDS build_config_go_protos
 )
 
 add_custom_target(build_report_master_pb_go
