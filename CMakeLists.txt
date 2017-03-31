@@ -60,6 +60,7 @@ find_package(Protobuf REQUIRED QUIET)
 protobuf_generate_cpp(COBALT_PROTO_SRCS COBALT_PROTO_HDRS
                       encrypted_message.proto observation.proto)
 
+
 # Defines the output of the command that runs protoc on the .proto files located
 # in the config directory.
 set(CONFIG_PROTO_SRCS
@@ -91,7 +92,7 @@ add_custom_command(OUTPUT ${ENCRYPTED_MESSAGE_PB_GO} ${OBSERVATION_PB_GO}
     COMMAND ${GO_PROTOC}
         ${CMAKE_CURRENT_SOURCE_DIR}/encrypted_message.proto
         ${CMAKE_CURRENT_SOURCE_DIR}/observation.proto
-        -I ${CMAKE_SOURCE_DIR}:${PROTOBUF_IMPORT_DIRS}
+        -I ${PROTOBUF_IMPORT_DIRS}
         --go_out=plugins=Mobservation.proto=cobalt,Mencrypted_message.proto=cobalt:${GO_PROTO_GEN_SRC_DIR}/cobalt
     DEPENDS ${CMAKE_SOURCE_DIR}/encrypted_message.proto
     DEPENDS ${CMAKE_SOURCE_DIR}/observation.proto

@@ -88,7 +88,7 @@ grpc::Status ReportIdFromString(const std::string& id_string,
 }
 
 // Builds a ReportMetadata to be returned to a client of the public
-// ReportMasterAPI, extracting data from the arguments. The |metadata_lite|
+// ReportMaster API, extracting data from the arguments. The |metadata_lite|
 // argument will be modified as some data will be swapped out of it.
 // Returns OK on success or an error status.
 grpc::Status MakeReportMetadata(const std::string& report_id_string,
@@ -135,7 +135,20 @@ grpc::Status MakeReportMetadata(const std::string& report_id_string,
 
   metadata->set_first_day_index(metadata_lite->first_day_index());
   metadata->set_last_day_index(metadata_lite->last_day_index());
+  metadata->set_report_type(metadata_lite->report_type());
 
+  for (auto index : metadata_lite->variable_indices()) {
+    if (index >= report_config->variable_size()) {
+      std::ostringstream stream;
+      stream << "Invalid variable index encountered while processing report_id="
+             << ReportStore::ToString(report_id) << ". index=" << index
+             << ". variable_size=" << report_config->variable_size();
+      std::string message = stream.str();
+      LOG(ERROR) << message;
+      return grpc::Status(grpc::FAILED_PRECONDITION, message);
+    }
+    metadata->add_metric_parts(report_config->variable(index).metric_part());
+  }
   // Set the metric_parts
   bool error_need_two_metric_parts = false;
   switch (report_id.variable_slice()) {
@@ -293,54 +306,99 @@ grpc::Status ReportMasterService::StartReport(ServerContext* context,
     return status;
   }
 
-  // Set up the fields of the ReportId.
+  // Set up the fields of the ReportId other than sequence_num.
   ReportId report_id;
   report_id.set_customer_id(customer_id);
   report_id.set_project_id(project_id);
   report_id.set_report_config_id(report_config_id);
 
-  // Register the report for variable one as being in the IN_PROGRESS state.
-  report_id.set_variable_slice(VARIABLE_1);
-  status = StartNewReport(*request, &report_id);
+  switch (report_config->report_type()) {
+    case kHistogram:
+      return StartHistogramReport(*request, report_id, response);
+      break;
+
+    case kJoint:
+      return StartJointReport(*request, report_id, response);
+      break;
+
+    default:
+      std::ostringstream stream;
+      stream << "Bad config found for report_id="
+             << ReportStore::ToString(report_id)
+             << ". Unrecognized report type: " << port_config->report_type();
+      std::string message = stream.str();
+      LOG(ERROR) << message;
+      return grpc::Status(grpc::FAILED_PRECONDITION, message);
+  }
+}
+
+grpc::Status ReportMasterService::StartHistogramReport(
+    const StartReportRequest& request, ReportId* report_id,
+    StartReportResponse* response) {
+  // We will be creating and starting one report only.
+  report_id->set_sequence_num(0);
+  std::vector<uint32>& variable_indices = {0};
+  status = StartNewReport(request, HISTOGRAM, variable_indices, report_id);
   if (!status.ok()) {
     return status;
   }
 
-  // If there is one variable we generate one report. If there are two variables
-  // we generate three reports.
-  size_t num_reports = (report_config->variable_size() == 1 ? 1 : 3);
-  std::vector<ReportId> report_chain(num_reports);
-
-  // The report for variable one will be generated first.
-  report_chain[0] = report_id;
-
-  if (num_reports == 3) {
-    // Register the report for variable two as being in the WAITING_TO_START
-    // state. Note that this updates |report_id| to refer to VARIABLE_2.
-    status = CreateSecondarySlice(VARIABLE_2, &report_id);
-    if (!status.ok()) {
-      return status;
-    }
-    // The report for variable 2 will be generated second.
-    report_chain[1] = report_id;
-
-    // Register the joint report as being in the WAITING_TO_START state.
-    // Note this updates |report_id| to refer to the JOINT report.
-    status = CreateSecondarySlice(JOINT, &report_id);
-    if (!status.ok()) {
-      return status;
-    }
-    // The joint report will be generated third.
-    report_chain[2] = report_id;
+  // Build the public report_id string to return in the repsonse.
+  status = ReportIdToString(report_id, response->mutable_report_id());
+  if (!status.ok()) {
+    return status;
   }
 
-  // Build the public report_id string to return in the repsonse. In the case
-  // that there are two variables and three reports we now return the report_id
-  // of the joint report as this is the primary report the user is interested
-  // in. He can learn the IDs of the marginal reports by invoking GetReport()
-  // on the primary report and inspecting the |associated_report_ids| in the
-  // ReportMetadata in that response.
-  status = ReportIdToString(report_id, response->mutable_report_id());
+  // Finally enqueue the chain of one report to be generated.
+  std::vector<ReportId> report_chain(1);
+  report_chain[0] = *report_id;
+  return report_executor_->EnqueueReportGeneration(report_chain);
+}
+
+grpc::Status ReportMasterService::StartJointReport(
+    const StartReportRequest& request, ReportId* report_id,
+    StartReportResponse* response) {
+  // We will be creating three reports all together and starting the first one.
+  std::vector<ReportId> report_chain(3);
+
+  // First we create and start the HISTOGRAM report for the first marginal.
+  report_id.set_sequence_num(0);
+  std::vector<uint32>& variable_indices = {0};  // Specify the first variable.
+  status = StartNewReport(request, HISTOGRAM, variable_indices, &report_id);
+  if (!status.ok()) {
+    return status;
+  }
+  report_chain[0] = *report_id;
+
+  // Second we create, but don't yet start, the HISTOGRAM report for the second
+  // marginal.
+  variable_indices = {1};  // Specify the second variable
+  size_t sequence_number = 1;
+  // This call will modify report_id to specify the new sequence_number.
+  status = CreateDependentReport(sequence_number, HISTOGRAM, variable_indices,
+                                 report_id);
+  if (!status.ok()) {
+    return status;
+  }
+  report_chain[1] = *report_id;
+
+  // Third we create, but don't yet start, the JOINT report.
+  variable_indices = {0, 1};  // Specify both variables.
+  size_t sequence_number = 2;
+  // This call will modify report_id to specify the new sequence_number.
+  status = CreateDependentReport(sequence_number, JOINT, variable_indices,
+                                 report_id);
+  if (!status.ok()) {
+    return status;
+  }
+  report_chain[2] = *report_id;
+
+  // Build the public report_id string to return in the repsonse. We return the
+  // report_id of the joint report as this is the primary report the user is
+  // interested in. He can learn the IDs of the marginal reports by invoking
+  // GetReport() on the primary report and inspecting the
+  // |associated_report_ids| in the ReportMetadata in that response.
+  status = ReportIdToString(*report_id, response->mutable_report_id());
   if (!status.ok()) {
     return status;
   }
@@ -505,10 +563,12 @@ grpc::Status ReportMasterService::GetAndValidateReportConfig(
 }
 
 grpc::Status ReportMasterService::StartNewReport(
-    const StartReportRequest& request, ReportId* report_id) {
-  // Invoke ReportStore::StartNewRequest().
+    const StartReportRequest& request, ReportType report_type,
+    const std::vector<uint32>& variable_indices, ReportId* report_id) {
+  // Invoke ReportStore::StartNewReport().
   auto store_status = report_store_->StartNewReport(
-      request.first_day_index(), request.last_day_index(), true, report_id);
+      request.first_day_index(), request.last_day_index(), true, report_type,
+      variable_indices, report_id);
 
   // Log(ERROR) if not OK.
   if (store_status != store::kOK) {
@@ -522,11 +582,12 @@ grpc::Status ReportMasterService::StartNewReport(
   return grpc::Status::OK;
 }
 
-grpc::Status ReportMasterService::CreateSecondarySlice(
-    VariableSlice variable_slice, ReportId* report_id) {
+grpc::Status ReportMasterService::CreateDependentReport(
+    uint32_t sequence_number, ReportType report_type,
+    const std::vector<uint32>& variable_indices, ReportId* report_id) {
   // Invoke ReportStore::CreateSecondarySlice().
-  auto store_status =
-      report_store_->CreateSecondarySlice(variable_slice, report_id);
+  auto store_status = report_store_->CreateSecondarySlice(
+      sequence_number, report_type, report_id);
 
   // LOG(ERROR) if not OK.
   if (store_status != store::kOK) {

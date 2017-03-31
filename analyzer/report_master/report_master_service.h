@@ -71,15 +71,30 @@ class ReportMasterService final : public ReportMaster::Service {
       uint32_t customer_id, uint32_t project_id, uint32_t report_config_id,
       const ReportConfig** report_config_out);
 
+  // Encapsulates the logic for starting a HISTOGRAM report. Invoked by
+  // StartReport in the case that the type of report to be started is HISTOGRAM.
+  grpc::Status StartHistogramReport(const StartReportRequest& request,
+                                    ReportId* report_id,
+                                    StartReportResponse* response);
+
+  // Encapsulates the logic for starting a JOINT report. Invoked by
+  // StartReport in the case that the type of report to be started is JOINT.
+  grpc::Status StartJointReport(const StartReportRequest& request,
+                                ReportId* report_id,
+                                StartReportResponse* response);
+
   // Invokes ReportStore::StartNewReport().
   // Does Log(ERROR) and returns an error status on error.
   grpc::Status StartNewReport(const StartReportRequest& request,
+                              ReportType report_type,
+                              const std::vector<uint32_t>& variable_indices,
                               ReportId* report_id);
 
-  // Invokes ReportStore::CreateSecondarySlice().
+  // Invokes ReportStore::CreateDependentReport().
   // Does Log(ERROR) and returns an error status on error.
-  grpc::Status CreateSecondarySlice(VariableSlice variable_slice,
-                                    ReportId* report_id);
+  grpc::Status CreateDependentReport(
+      uint32_t sequence_number, ReportType report_type,
+      const std::vector<uint32_t>& variable_indices, ReportId* report_id);
 
   // Invokes ReportStore::GetReport().
   // Does Log(ERROR) and returns an error status on error.
