@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "239a99bd_c67b4c5e",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-03T17:22:49Z",
+      "side": 1,
+      "message": "rowKeyPrefix",
+      "range": {
+        "startLine": 117,
+        "startChar": 41,
+        "endLine": 117,
+        "endChar": 54
+      },
+      "revId": "4aa5d0e8d0cc439ffbed92d27bcadc68d297bf9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65bcb375_51e32ca5",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-03T17:22:49Z",
+      "side": 1,
+      "message": "This function doesn\u0027t do much validation. You are only checking to make sure that paginationToken contains an underscore character somewhere. It seems misleading to bother to do this. I think you should forget about validating the pagination token. Any string is valid as a LevelDB row key so in principle any paginationToken is valid, it just may be before all of the row keys in your database or after all of the row keys in your database.",
+      "range": {
+        "startLine": 150,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 28
+      },
+      "revId": "4aa5d0e8d0cc439ffbed92d27bcadc68d297bf9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae341063_235396b2",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-03T17:22:49Z",
+      "side": 1,
+      "message": "...size at most |maxResult|, which must be positive.",
+      "range": {
+        "startLine": 239,
+        "startChar": 47,
+        "endLine": 239,
+        "endChar": 60
+      },
+      "revId": "4aa5d0e8d0cc439ffbed92d27bcadc68d297bf9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aeb98213_cb7beaaf",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-03T17:22:49Z",
+      "side": 1,
+      "message": "empty",
+      "range": {
+        "startLine": 242,
+        "startChar": 39,
+        "endLine": 242,
+        "endChar": 45
+      },
+      "revId": "4aa5d0e8d0cc439ffbed92d27bcadc68d297bf9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41a06ce5_0c6d0e6e",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-03T17:22:49Z",
+      "side": 1,
+      "message": "maxResults must be positive.",
+      "range": {
+        "startLine": 258,
+        "startChar": 50,
+        "endLine": 258,
+        "endChar": 91
+      },
+      "revId": "4aa5d0e8d0cc439ffbed92d27bcadc68d297bf9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b15de03c_ce462aff",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-03T17:22:49Z",
+      "side": 1,
+      "message": "This is a bug. This will cause GetObservation() to return Observations for other buckets beyond the requested bucket.\nIn addition to fixing this please add a test that would have caught it.\n\nHere is one way to fix it: Always invoke your rowKeyPrefix() getting a Range struct. The Limit field will always be correct. In the case that there is a paginationToken you will use it to update the Start field of the Range struct.",
+      "range": {
+        "startLine": 269,
+        "startChar": 43,
+        "endLine": 270,
+        "endChar": 21
+      },
+      "revId": "4aa5d0e8d0cc439ffbed92d27bcadc68d297bf9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2fe14648_6fcea373",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-03T17:22:49Z",
+      "side": 1,
+      "message": "This comment is inaccurate for a couple of reasons. Firstly you are not iterating here you are just initializing an iterator. Secondly it is not true you will iterate over all observations because there is still maxResults. How about:\n\n// Initialize iterator so that we start iterating at the\nfirst row matching the keyPrefix.",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 76
+      },
+      "revId": "4aa5d0e8d0cc439ffbed92d27bcadc68d297bf9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a9828b9_0037a15e",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-03T17:22:49Z",
+      "side": 1,
+      "message": "pull this statement out of the if..else.. block and have the if..else.. block instead create the \u0026leveldb_util.Range which is the first argument to this call.",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 45
+      },
+      "revId": "4aa5d0e8d0cc439ffbed92d27bcadc68d297bf9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c81123c4_0de290f3",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-03T17:22:49Z",
+      "side": 1,
+      "message": "at most",
+      "range": {
+        "startLine": 282,
+        "startChar": 33,
+        "endLine": 282,
+        "endChar": 39
+      },
+      "revId": "4aa5d0e8d0cc439ffbed92d27bcadc68d297bf9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1052e2a_8edb1bfb",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-03T17:22:49Z",
+      "side": 1,
+      "message": "...size at most |maxResult|, which must be positive.",
+      "range": {
+        "startLine": 38,
+        "startChar": 35,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "4aa5d0e8d0cc439ffbed92d27bcadc68d297bf9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfe77ec5_d7877c57",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-03T17:22:49Z",
+      "side": 1,
+      "message": "Sorry Usha I made a mistake with my suggestion about this--I was confused. As you pointed out using nil as the sentinel value doesn\u0027t make sense. In order to make that work we would have to pass a **string instead of a *string. So let\u0027s stick with your original plan: Let\u0027s use the empty string as the sentinel value.\n\nIn this particular position change \"should be nil\" to \"should be empty\".",
+      "range": {
+        "startLine": 41,
+        "startChar": 33,
+        "endLine": 41,
+        "endChar": 46
+      },
+      "revId": "4aa5d0e8d0cc439ffbed92d27bcadc68d297bf9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47faa69d_bd773bb3",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-03T17:22:49Z",
+      "side": 1,
+      "message": "Otherwise |*paginationToken| will be set to the empty string.",
+      "range": {
+        "startLine": 45,
+        "startChar": 23,
+        "endLine": 45,
+        "endChar": 70
+      },
+      "revId": "4aa5d0e8d0cc439ffbed92d27bcadc68d297bf9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
