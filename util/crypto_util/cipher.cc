@@ -55,6 +55,43 @@ static const size_t GROUP_ELEMENT_SIZE = 256 / 8;  // (g^xy) object length
 // security. See: https://goto.google.com/aes-gcm-zero-nonce-security
 const byte kAllZeroNonce[SymmetricCipher::NONCE_SIZE] = {0x00};
 
+// Generates a cryptographically secure public/private key pair (g^x, x),
+// appropriate for use by HybridCipher. Returns the pair in two forms:
+// First the pair is represented by the returned EC_KEY. Second, if public_key
+// is not NULL then the public key will be serialized into that buffer and
+// similarly for private_key. Returns NULL to indicate failure.
+std::unique_ptr<EC_KEY, decltype(&::EC_KEY_free)> GenerateHybridCipherKeyPair(
+    byte public_key[HybridCipher::PUBLIC_KEY_SIZE],
+    byte private_key[HybridCipher::PRIVATE_KEY_SIZE]) {
+  std::unique_ptr<EC_KEY, decltype(&::EC_KEY_free)> eckey(
+      EC_KEY_new_by_curve_name(EC_CURVE_CONSTANT), EC_KEY_free);
+  if (!EC_KEY_generate_key(eckey.get())) {
+    return eckey;
+  }
+
+  // Serialize public_key if requested.
+  if (public_key) {
+    if (EC_POINT_point2oct(EC_KEY_get0_group(eckey.get()),
+                           EC_KEY_get0_public_key(eckey.get()),
+                           POINT_CONVERSION_COMPRESSED, public_key,
+                           HybridCipher::PUBLIC_KEY_SIZE,
+                           nullptr) != HybridCipher::PUBLIC_KEY_SIZE) {
+      eckey.reset();
+      return eckey;
+    }
+  }
+
+  // Serialize private_key if requested.
+  if (private_key) {
+    if (!BN_bn2bin_padded(private_key, HybridCipher::PRIVATE_KEY_SIZE,
+                          EC_KEY_get0_private_key(eckey.get()))) {
+      eckey.reset();
+      return eckey;
+    }
+  }
+  return eckey;
+}
+
 }  //  namespace
 
 class CipherContext {
@@ -122,6 +159,14 @@ bool SymmetricCipher::Decrypt(const byte nonce[NONCE_SIZE], const byte* ctext,
 }
 
 // HybridCipher methods.
+
+// static
+bool HybridCipher::GenerateKeyPair(
+    byte public_key[HybridCipher::PUBLIC_KEY_SIZE],
+    byte private_key[HybridCipher::PRIVATE_KEY_SIZE]) {
+  auto key = GenerateHybridCipherKeyPair(public_key, private_key);
+  return (key.get() != nullptr);
+}
 
 HybridCipher::HybridCipher()
     : context_(new HybridCipherContext()), symm_cipher_(new SymmetricCipher) {}
@@ -211,24 +256,10 @@ bool HybridCipher::EncryptInternal(const byte* ptext, int ptext_len,
                                    byte public_key_part_out[PUBLIC_KEY_SIZE],
                                    byte salt_out[SALT_SIZE],
                                    std::vector<byte>* symmetric_ctext_out) {
-  std::unique_ptr<EC_KEY, decltype(&::EC_KEY_free)> eckey(
-      EC_KEY_new_by_curve_name(EC_CURVE_CONSTANT), EC_KEY_free);
+  // Generate fresh EC key (g^y, y). The public key part g^y is also serialized
+  // into |public_key_part_out|.
+  auto eckey = GenerateHybridCipherKeyPair(public_key_part_out, nullptr);
   if (!eckey) {
-    return false;
-  }
-
-  // Generate fresh EC key. The public key will be published in
-  // public_key_part and the EC key will be used to generate a symmetric key
-  // that encrypts ptext bytes into symmetric_ctext_out
-  if (!EC_KEY_generate_key(eckey.get())) {
-    return false;
-  }
-
-  // Write EC public key into public_key_part
-  if (EC_POINT_point2oct(EC_KEY_get0_group(eckey.get()),
-                         EC_KEY_get0_public_key(eckey.get()),
-                         POINT_CONVERSION_COMPRESSED, public_key_part_out,
-                         PUBLIC_KEY_SIZE, nullptr) != PUBLIC_KEY_SIZE) {
     return false;
   }
 

@@ -139,6 +139,12 @@ class HybridCipher {
   static const size_t PRIVATE_KEY_SIZE   = 256 / 8;
   static const size_t SALT_SIZE          = 128 / 8;   // Salt for HKDF
 
+
+  // Generates a cryptographically secure public/private key pair appropriate
+  // for use by an instance of HybridCipher. Returns true on success.
+  static bool GenerateKeyPair(byte public_key[HybridCipher::PUBLIC_KEY_SIZE],
+                         byte private_key[HybridCipher::PRIVATE_KEY_SIZE]);
+
   HybridCipher();
   ~HybridCipher();
 
