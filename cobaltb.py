@@ -232,7 +232,11 @@ def _start_report_master(args):
 def _start_test_app(args):
   process_starter.start_test_app(shuffler_uri=args.shuffler_uri,
                                  analyzer_uri=args.analyzer_uri,
-                                 verbose_count=_verbose_count)
+                                 analyzer_pk_pem_file=args.analyzer_pk_pem_file,
+                                 shuffler_pk_pem_file=args.shuffler_pk_pem_file,
+                                 # Because it makes the demo more interesting
+                                 # we use verbose_count at least 3.
+                                 verbose_count=max(3, _verbose_count))
 
 def _start_report_client(args):
   process_starter.start_report_client(
@@ -447,6 +451,16 @@ def main():
   sub_parser.add_argument('--analyzer_uri',
       help='Default=localhost:%s'%DEFAULT_ANALYZER_SERVICE_PORT,
       default='localhost:%s'%DEFAULT_ANALYZER_SERVICE_PORT)
+  sub_parser.add_argument('--analyzer_pk_pem_file',
+      help='Path to a file containing a PEM encoding of the public key of '
+            'the Analyzer used for Cobalt\'s internal encryption scheme. If '
+            'not specified then no encryption will be used.',
+      default="")
+  sub_parser.add_argument('--shuffler_pk_pem_file',
+     help='Path to a file containing a PEM encoding of the public key of '
+           'the Shuffler used for Cobalt\'s internal encryption scheme. If '
+           'not specified then no encryption will be used.',
+     default="")
 
   sub_parser = start_subparsers.add_parser('report_client',
       parents=[parent_parser], help='Start the Cobalt report client.')

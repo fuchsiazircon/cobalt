@@ -161,10 +161,14 @@ def start_report_master(port=DEFAULT_REPORT_MASTER_PORT,
 TEST_APP_PATH = os.path.abspath(os.path.join(OUT_DIR, 'tools', 'test_app',
                                 'cobalt_test_app'))
 def start_test_app(shuffler_uri='', analyzer_uri='',
+                   analyzer_pk_pem_file='',
+                   shuffler_pk_pem_file='',
                    verbose_count=0, wait=True):
   cmd = [TEST_APP_PATH,
       "-shuffler_uri", shuffler_uri,
       "-analyzer_uri", analyzer_uri,
+      "-analyzer_pk_pem_file", analyzer_pk_pem_file,
+      "-shuffler_pk_pem_file", shuffler_pk_pem_file,
       "-logtostderr"]
   if verbose_count > 0:
     cmd.append("-v=%d"%verbose_count)

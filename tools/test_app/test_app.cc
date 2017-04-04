@@ -17,7 +17,9 @@
 #include <libgen.h>
 
 #include <chrono>
+#include <fstream>
 #include <memory>
+#include <streambuf>
 #include <string>
 #include <thread>
 #include <utility>
@@ -75,6 +77,14 @@ DEFINE_string(analyzer_uri, "",
 DEFINE_string(shuffler_uri, "",
               "The URI of the Shuffler. Necessary only if sending observations "
               "to the Shuffler.");
+DEFINE_string(analyzer_pk_pem_file, "",
+              "Path to a file containing a PEM encoding of the public key of "
+              "the Analyzer used for Cobalt's internal encryption scheme. If "
+              "not specified then no encryption will be used.");
+DEFINE_string(shuffler_pk_pem_file, "",
+              "Path to a file containing a PEM encoding of the public key of "
+              "the Shuffler used for Cobalt's internal encryption scheme. If "
+              "not specified then no encryption will be used.");
 DEFINE_bool(
     use_tls, false,
     "Should tls be used for the connection to the shuffler or the analyzer?");
@@ -172,6 +182,51 @@ TestApp::Mode ParseMode() {
     return TestApp::kAutomatic;
   }
   LOG(FATAL) << "Unrecognized mode: " << FLAGS_mode;
+}
+
+// Reads the PEM file at the specified path and writes the contents into
+// |*pem_out|. Returns true for success or false for failure.
+bool ReadPublicKeyPem(const std::string& pem_file, std::string* pem_out) {
+  if (pem_file.empty()) {
+    return false;
+  }
+  VLOG(1) << "Reading PEM file at " << pem_file;
+  std::ifstream stream(pem_file, std::ifstream::in);
+  if (!stream.good()) {
+    LOG(ERROR) << "Unable to open PEM file at " << pem_file
+               << ". Skipping encryption";
+    return false;
+  }
+  stream.seekg(0, std::ios::end);
+  if (!stream.good()) {
+    LOG(ERROR) << "Error reading PEM file at " << pem_file
+               << ". Skipping encryption";
+    return false;
+  }
+  // Don't try to read a file that's too big.
+  static const int kMaxFileSize = 100000;
+  auto file_size = stream.tellg();
+  if (!stream.good() || file_size <= 0 || file_size > kMaxFileSize) {
+    LOG(ERROR) << "Invalid PEM file at " << pem_file << ". Skipping encryption";
+    return false;
+  }
+  std::string pem_string;
+  pem_string.reserve(file_size);
+
+  stream.seekg(0, std::ios::beg);
+  if (!stream.good()) {
+    LOG(ERROR) << "Error reading PEM file at " << pem_file
+               << ". Skipping encryption";
+    return false;
+  }
+  pem_string.assign((std::istreambuf_iterator<char>(stream)),
+                    std::istreambuf_iterator<char>());
+  if (!stream.good()) {
+    LOG(ERROR) << "Error reading PEM file at " << pem_file
+               << ". Skipping encryption";
+    return false;
+  }
+  return true;
 }
 
 // Reads the config files from the given directory. Returns a ProjectContext
@@ -424,14 +479,23 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(int argc, char* argv[]) {
   std::shared_ptr<EnvelopeSender> envelope_sender(new EnvelopeSender(
       std::move(analyzer), std::move(shuffler_client), mode));
 
-  // TODO(rudominer) Enable public key encryption
-  std::string analyzer_public_key;
-  std::string shuffler_public_key;
-  EncryptedMessage::EncryptionScheme encryption_scheme = EncryptedMessage::NONE;
+  auto analyzer_encryption_scheme = EncryptedMessage::NONE;
+  std::string analyzer_public_key_pem = "";
+  // If an Analyzer public key was provided use encryption to the Analyzer.
+  if (ReadPublicKeyPem(FLAGS_analyzer_pk_pem_file, &analyzer_public_key_pem)) {
+    analyzer_encryption_scheme = EncryptedMessage::HYBRID_ECDH_V1;
+  }
+  auto shuffler_encryption_scheme = EncryptedMessage::NONE;
+  std::string shuffler_public_key_pem = "";
+  // If a Shuffler public key was provided use encryption to the Shuffler.
+  if (ReadPublicKeyPem(FLAGS_shuffler_pk_pem_file, &analyzer_public_key_pem)) {
+    shuffler_encryption_scheme = EncryptedMessage::HYBRID_ECDH_V1;
+  }
 
   auto test_app = std::unique_ptr<TestApp>(
-      new TestApp(project_context, envelope_sender, analyzer_public_key,
-                  shuffler_public_key, encryption_scheme, &std::cout));
+      new TestApp(project_context, envelope_sender, analyzer_public_key_pem,
+                  analyzer_encryption_scheme, shuffler_public_key_pem,
+                  shuffler_encryption_scheme, &std::cout));
   test_app->set_metric(FLAGS_metric);
   test_app->set_skip_shuffler(FLAGS_skip_shuffler);
   test_app->set_mode(mode);
@@ -440,17 +504,19 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(int argc, char* argv[]) {
 
 TestApp::TestApp(std::shared_ptr<ProjectContext> project_context,
                  std::shared_ptr<EnvelopeSenderInterface> sender,
-                 const std::string& analyzer_public_key,
-                 const std::string& shuffler_public_key,
-                 EncryptedMessage::EncryptionScheme encryption_scheme,
+                 const std::string& analyzer_public_key_pem,
+                 EncryptedMessage::EncryptionScheme analyzer_scheme,
+                 const std::string& shuffler_public_key_pem,
+                 EncryptedMessage::EncryptionScheme shuffler_scheme,
                  std::ostream* ostream)
     : customer_id_(project_context->customer_id()),
       project_id_(project_context->project_id()),
       project_context_(project_context),
       envelope_sender_(sender),
       ostream_(ostream) {
-  envelope_maker_.reset(new EnvelopeMaker(
-      analyzer_public_key, shuffler_public_key, encryption_scheme));
+  envelope_maker_.reset(
+      new EnvelopeMaker(analyzer_public_key_pem, analyzer_scheme,
+                        shuffler_public_key_pem, shuffler_scheme));
 }
 
 void TestApp::Run() {
