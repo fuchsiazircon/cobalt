@@ -440,17 +440,19 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(int argc, char* argv[]) {
 
 TestApp::TestApp(std::shared_ptr<ProjectContext> project_context,
                  std::shared_ptr<EnvelopeSenderInterface> sender,
-                 const std::string& analyzer_public_key,
-                 const std::string& shuffler_public_key,
-                 EncryptedMessage::EncryptionScheme encryption_scheme,
+                 const std::string& analyzer_public_key_pem,
+                 EncryptedMessage::EncryptionScheme analyzer_scheme,
+                 const std::string& shuffler_public_key_pem,
+                 EncryptedMessage::EncryptionScheme shuffler_scheme,
                  std::ostream* ostream)
     : customer_id_(project_context->customer_id()),
       project_id_(project_context->project_id()),
       project_context_(project_context),
       envelope_sender_(sender),
       ostream_(ostream) {
-  envelope_maker_.reset(new EnvelopeMaker(
-      analyzer_public_key, shuffler_public_key, encryption_scheme));
+  envelope_maker_.reset(
+      new EnvelopeMaker(analyzer_public_key_pem, analyzer_scheme,
+                        shuffler_public_key_pem, shuffler_scheme));
 }
 
 void TestApp::Run() {
