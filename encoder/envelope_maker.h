@@ -21,6 +21,7 @@
 
 #include "./encrypted_message.pb.h"
 #include "./observation.pb.h"
+#include "util/encrypted_message_util.h"
 
 namespace cobalt {
 namespace encoder {
@@ -47,8 +48,8 @@ namespace encoder {
 //   the EnvelopeMaker can be used again.
 class EnvelopeMaker {
  public:
-  EnvelopeMaker(std::string analyzer_public_key,
-                std::string shuffler_public_key,
+  EnvelopeMaker(const std::string& analyzer_public_key,
+                const std::string& shuffler_public_key,
                 EncryptedMessage::EncryptionScheme scheme);
 
   void AddObservation(const Observation& observation,
@@ -73,9 +74,8 @@ class EnvelopeMaker {
   ObservationBatch* GetBatch(std::unique_ptr<ObservationMetadata> metadata);
 
   Envelope envelope_;
-  std::string analyzer_public_key_;
-  std::string shuffler_public_key_;
-  EncryptedMessage::EncryptionScheme encryption_scheme_;
+  util::EncryptedMessageMaker encrypt_to_analyzer_;
+  util::EncryptedMessageMaker encrypt_to_shuffler_;
 
   // The keys of the map are serialized ObservationMetadata. The values
   // are the ObservationBatch containing that Metadata
