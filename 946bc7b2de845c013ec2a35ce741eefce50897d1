@@ -25,6 +25,40 @@
     },
     {
       "key": {
+        "uuid": "57aedd93_741ddc12",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-04-05T17:13:46Z",
+      "side": 1,
+      "message": "SHA256_DIGEST_LENGTH feels a little clunky. It will always be 32 bytes right? Maybe FINGERPRINT_LENGTH?",
+      "revId": "946bc7b2de845c013ec2a35ce741eefce50897d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efe1dc99_97f5e9f3",
+        "filename": "util/crypto_util/cipher_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-04-05T17:13:46Z",
+      "side": 1,
+      "message": "This just tests success or failure doesn\u0027t it? Not the actual value of the fingerprint.",
+      "revId": "946bc7b2de845c013ec2a35ce741eefce50897d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eec2b2df_1ff0f426",
         "filename": "util/encrypted_message_util.cc",
         "patchSetId": 5
@@ -65,6 +99,23 @@
         "endLine": 40,
         "endChar": 63
       },
+      "revId": "946bc7b2de845c013ec2a35ce741eefce50897d1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b885fc8_3a926d56",
+        "filename": "util/encrypted_message_util.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-04-05T17:13:46Z",
+      "side": 1,
+      "message": "Interesting. I had not heard of MessageLite, but it will be useful to know.",
       "revId": "946bc7b2de845c013ec2a35ce741eefce50897d1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
