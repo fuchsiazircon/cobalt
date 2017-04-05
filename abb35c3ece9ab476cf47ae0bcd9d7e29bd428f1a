@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "341aa2bb_fb20246e",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-04-05T01:32:19Z",
+      "side": 1,
+      "message": "Why return here? If private_key is not NULL, it will not set it. I suggest either changing the comment, making sure that the two options are exclusive, or the logic.",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "abb35c3ece9ab476cf47ae0bcd9d7e29bd428f1a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f84634a_0f2f443f",
+        "filename": "util/crypto_util/cipher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-04-05T01:32:19Z",
+      "side": 1,
+      "message": "Simpler to write key !\u003d nullptr, no?",
+      "range": {
+        "startLine": 204,
+        "startChar": 10,
+        "endLine": 204,
+        "endChar": 19
+      },
+      "revId": "abb35c3ece9ab476cf47ae0bcd9d7e29bd428f1a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16ab3c13_babda73c",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-04-05T01:32:19Z",
+      "side": 1,
+      "message": "typo: three",
+      "range": {
+        "startLine": 136,
+        "startChar": 15,
+        "endLine": 136,
+        "endChar": 19
+      },
+      "revId": "abb35c3ece9ab476cf47ae0bcd9d7e29bd428f1a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c5473b5_74c42621",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-04-05T01:32:19Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 167,
+        "startChar": 42,
+        "endLine": 167,
+        "endChar": 47
+      },
+      "revId": "abb35c3ece9ab476cf47ae0bcd9d7e29bd428f1a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
