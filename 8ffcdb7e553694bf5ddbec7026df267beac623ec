@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83091d26_d22e3272",
+        "filename": "encoder/envelope_maker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-04-06T22:40:44Z",
+      "side": 1,
+      "message": "I got thrown off a little by Swap() instead of -\u003emutable_ciphertext()-\u003eswap as in the previous code. I take it to be done to avoid a copy of the structure. Correct me if my understanding is incorrect.",
+      "revId": "8ffcdb7e553694bf5ddbec7026df267beac623ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67d4e697_eb48bafe",
+        "filename": "tools/test_app/test_app_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-04-06T22:40:44Z",
+      "side": 1,
+      "message": "Would you also be be testing with EncryptedMessage::HYBRID_ECDH_V1? And a static PEM keyfile as discussed in the emails?",
+      "revId": "8ffcdb7e553694bf5ddbec7026df267beac623ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
