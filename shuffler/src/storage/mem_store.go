@@ -122,7 +122,7 @@ func (store *MemStore) AddAllObservations(envelopeBatch []*cobalt.ObservationBat
 // data store for the given |ObservationMetadata| key or returns an error.
 // TODO(ukode): If the returned resultset cannot fit in memory, the api
 // needs to be tweaked to return ObservationVals in batches.
-func (store *MemStore) GetObservations(om *cobalt.ObservationMetadata) ([]*shuffler.ObservationVal, error) {
+func (store *MemStore) GetObservations(om *cobalt.ObservationMetadata) ([]*shuffler.ObservationVal, Iterator, error) {
 	store.mu.RLock()
 	defer store.mu.RUnlock()
 
@@ -133,7 +133,7 @@ func (store *MemStore) GetObservations(om *cobalt.ObservationMetadata) ([]*shuff
 	// get ObservationVal map for the given key
 	valMap, present := store.observationsMap[key(om)]
 	if !present {
-		return nil, grpc.Errorf(codes.InvalidArgument, "Key %v not found", om)
+		return nil, nil, grpc.Errorf(codes.InvalidArgument, "Key %v not found", om)
 	}
 
 	// make return slice from ObservationVal map
@@ -145,7 +145,9 @@ func (store *MemStore) GetObservations(om *cobalt.ObservationMetadata) ([]*shuff
 	// Shuffler data store layer guarantees that the list returned on Get() call
 	// is always shuffled. In memstore, this is acheieved by shuffling the
 	// |ObservationVal| result set.
-	return shuffle(obVals), nil
+	iter := NewMemStoreIterator(shuffle(obVals))
+
+	return shuffle(obVals), iter, nil
 }
 
 // GetKeys returns the list of all |ObservationMetadata| keys stored in the

@@ -107,7 +107,7 @@ func TestMemStoreConcurrency(t *testing.T) {
 	// Delete 5 keys concurrently
 	deleteAndVerify := func(store *MemStore, index int, t *testing.T) {
 		om := NewObservationMetaData(index)
-		vals, err := store.GetObservations(om)
+		vals, _, err := store.GetObservations(om)
 		if err != nil {
 			t.Errorf("GetObservations: got error [%v] for metadata [%v]", err, om)
 		}

@@ -139,7 +139,7 @@ func doTestAddGetAndDeleteObservations(t *testing.T, store Store) {
 	om := batches[7].GetMetaData()
 
 	// Retrieve stored observation contents before deletion for metric 8
-	vals, err := store.GetObservations(om)
+	vals, _, err := store.GetObservations(om)
 	if err != nil {
 		t.Errorf("GetObservations: got error [%v], expected valid observations", err)
 	}

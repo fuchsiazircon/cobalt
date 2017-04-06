@@ -224,14 +224,14 @@ func (store *LevelDBStore) AddAllObservations(envelopeBatch []*cobalt.Observatio
 // data store for the given |ObservationMetadata| key or returns an error.
 // TODO(ukode): If the returned resultset cannot fit in memory, the api
 // needs to be tweaked to return ObservationVals in batches.
-func (store *LevelDBStore) GetObservations(om *cobalt.ObservationMetadata) ([]*shuffler.ObservationVal, error) {
+func (store *LevelDBStore) GetObservations(om *cobalt.ObservationMetadata) ([]*shuffler.ObservationVal, Iterator, error) {
 	if om == nil {
 		panic("observation metadata is nil")
 	}
 
 	keyPrefix, err := rowKeyPrefix(om)
 	if err != nil {
-		return nil, grpc.Errorf(codes.InvalidArgument, "Error in generating rowkey prefix for observation metadata [%v]: [%v]", *om, err)
+		return nil, nil, grpc.Errorf(codes.InvalidArgument, "Error in generating rowkey prefix for observation metadata [%v]: [%v]", *om, err)
 	}
 
 	iter := store.db.NewIterator(keyPrefix, nil)
@@ -239,16 +239,16 @@ func (store *LevelDBStore) GetObservations(om *cobalt.ObservationMetadata) ([]*s
 	for iter.Next() {
 		obVal := &shuffler.ObservationVal{}
 		if err := proto.Unmarshal(iter.Value(), obVal); err != nil {
-			return nil, grpc.Errorf(codes.Internal, "Error in parsing observation value from datastore: [%v]", err)
+			return nil, nil, grpc.Errorf(codes.Internal, "Error in parsing observation value from datastore: [%v]", err)
 		}
 		obVals = append(obVals, obVal)
 	}
 	iter.Release()
 	if err := iter.Error(); err != nil {
-		return nil, grpc.Errorf(codes.Internal, "LevelDB iterator error: [%v]", err)
+		return nil, nil, grpc.Errorf(codes.Internal, "LevelDB iterator error: [%v]", err)
 	}
 
-	return obVals, nil
+	return obVals, nil, nil
 }
 
 // GetKeys returns the list of all |ObservationMetadata| keys stored in the

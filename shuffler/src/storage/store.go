@@ -36,7 +36,7 @@ type Store interface {
 	// data store for the given |ObservationMetadata| key or returns an error.
 	// TODO(ukode): If the returned resultset cannot fit in memory, the api
 	// needs to be tweaked to return ObservationVals in batches.
-	GetObservations(metadata *cobalt.ObservationMetadata) ([]*shuffler.ObservationVal, error)
+	GetObservations(metadata *cobalt.ObservationMetadata) ([]*shuffler.ObservationVal, Iterator, error)
 
 	// GetNumObservations returns the total count of ObservationVals in the data
 	// store for the given |ObservationMmetadata| key or returns an error.
