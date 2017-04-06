@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf10fb30_781de799",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-06T04:36:20Z",
+      "side": 1,
+      "message": "Next advances the iterator to the next entry and returns whether or not the iterator is still valid. The Get() method may only be invoked on a valid iterator. A newly obtained iterator starts before the first valid entry so Next() must be invoked before Get().",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 39
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8690b53c_fd0fecad",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-06T04:36:20Z",
+      "side": 1,
+      "message": "I don\u0027t think we need anything other than Next() and Get(). Keep it simple. Also I don\u0027t think you should say anything about \"saved\" in the iterator. The iterator shouldn\u0027t promise to save anything.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28628506_4c693288",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-06T04:36:20Z",
+      "side": 1,
+      "message": "the iterator is invalid.",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88245856_8219c94c",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-06T04:36:20Z",
+      "side": 1,
+      "message": "I also see no reason to include this and I\u0027m not sure how you would implement it for LevelDB.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb8da124_b532232b",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-06T04:36:20Z",
+      "side": 1,
+      "message": "Probably a LevelDB ierator is not re-usable. Once you call Release() you probably have to discard it. So I wouldn\u0027t make your iterator re-usable either. The word \"reset\" implies it is re-usable.\n\nI would consider calling this Release() and add a sentence like\nThe iterator must be released after use, by calling Release method.",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "508e874e_a84f332a",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-06T04:36:20Z",
+      "side": 1,
+      "message": "You don\u0027t need a public function for creating new Iterators. You only need for the GetObservations function to return an Iterator. If you want this constructor make it package private.",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 60
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d2e0ebd_ac7107ba",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-06T04:36:20Z",
+      "side": 1,
+      "message": "Just say \"Passed the end\" or \"Invalid iterator\".\nCorrupted implies something more severely bad happened.",
+      "range": {
+        "startLine": 72,
+        "startChar": 26,
+        "endLine": 72,
+        "endChar": 64
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "274e64b9_d788effc",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-06T04:36:20Z",
+      "side": 1,
+      "message": "You also need to check if mi.current \u003c 0 since you start it at -1.",
+      "range": {
+        "startLine": 75,
+        "startChar": 18,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74429722_8854a92b",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-06T04:36:20Z",
+      "side": 1,
+      "message": "Don\u0027t need this I think.",
+      "range": {
+        "startLine": 80,
+        "startChar": 28,
+        "endLine": 80,
+        "endChar": 35
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2be27cca_91ba49a3",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-06T04:36:20Z",
+      "side": 1,
+      "message": "Don\u0027t need this I think.",
+      "range": {
+        "startLine": 92,
+        "startChar": 28,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "248e76ea_90801a5f",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-06T04:36:20Z",
+      "side": 1,
+      "message": "You don\u0027t need this extra check the logic below suffices.",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 2
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bbece2f_8243d1b1",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-06T04:36:20Z",
+      "side": 1,
+      "message": "return mi.current \u003c len(mi.obVals)",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 12
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87e86024_7765d233",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-06T04:36:20Z",
+      "side": 1,
+      "message": "I assume you have in mind that this is an intermediate state between CLs?\n\nI would rather not get us into this weird intermediate state.\nIt puts the Shuffler in a strange state and it is harder to code review and it is not necessary. I would prefer if you break up your CLs as follows:\n\n(1) Give me one CL that contains the Iterator interface with the MemStore implementation and a test and nothing else. No changes to the Store interface.\n\n(2) Give me another CL that contains the LevelDB implementation of Iterator and a test and nothing else. Still no changes to the Store interface.\n\n(3) Change GetObsevations to :\n\nGetObservations(metadata *cobalt.ObservationMetadata) (Iterator, error) \n\nand fix up the Dispatcher to use the Iterator interface.",
+      "range": {
+        "startLine": 39,
+        "startChar": 56,
+        "endLine": 39,
+        "endChar": 100
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
