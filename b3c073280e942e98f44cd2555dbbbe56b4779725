@@ -16,6 +16,24 @@
       "revId": "b3c073280e942e98f44cd2555dbbbe56b4779725",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce2e1ad6_b52197a5",
+        "filename": "analyzer/analyzer_service/analyzer_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-06T20:51:49Z",
+      "side": 0,
+      "message": "Right. The old code only handled the NONE encryption an the new code handles our real encryption.",
+      "parentUuid": "65571c89_02439774",
+      "revId": "b3c073280e942e98f44cd2555dbbbe56b4779725",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
