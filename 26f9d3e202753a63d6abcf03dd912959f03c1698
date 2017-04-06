@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aa55999_710e847e",
+        "filename": "tools/key_generator/key_generator_main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-04-06T22:29:28Z",
+      "side": 1,
+      "message": "Neat!",
+      "revId": "26f9d3e202753a63d6abcf03dd912959f03c1698",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
