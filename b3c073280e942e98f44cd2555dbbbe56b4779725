@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65571c89_02439774",
+        "filename": "analyzer/analyzer_service/analyzer_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-04-06T20:46:05Z",
+      "side": 0,
+      "message": "I\u0027m a little confused as to what this was doing before this change? In the cc file you didn\u0027t actually decrypt (in the old code) right?  But now you\u0027re doing a decryption.",
+      "revId": "b3c073280e942e98f44cd2555dbbbe56b4779725",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
