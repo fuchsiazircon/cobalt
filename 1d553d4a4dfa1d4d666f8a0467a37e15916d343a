@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2e38aec_cf2b82cf",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-07T21:23:54Z",
+      "side": 1,
+      "message": "You do not use this nor do you need it. Also the name is wrong.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "1d553d4a4dfa1d4d666f8a0467a37e15916d343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c368e22_06ee0d97",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-07T21:23:54Z",
+      "side": 1,
+      "message": "Can this ever happen? I thought you delete empty buckets.",
+      "range": {
+        "startLine": 321,
+        "startChar": 5,
+        "endLine": 321,
+        "endChar": 18
+      },
+      "revId": "1d553d4a4dfa1d4d666f8a0467a37e15916d343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f9b625f_c1392295",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-07T21:23:54Z",
+      "side": 1,
+      "message": "Usha I\u0027m not sure what this logic is trying to do but I think you should revert all of it. The changes to this file should be minimal. The only changes necessary to this file are in the functions dispatchBucket() and deleteOldObservations(). And even those two functions should have very small changes. The beauty of an iterator is that it is almost a drop-in replacement for a slice.\n\nWhereas before you had:\n\nobVals, err :\u003d d.store.GetObservations(key)\nfor i :\u003d 0; i \u003c len(obVals); i++ {\n  DoSomethingWith(obVals[i])\n}\n\nNow you will have:\n\niterator, err :\u003d d.store.GetObservations(key)\ndefer iterator.Release()\nfor {\n  if iteterator.Next() {\n    DoSomethingWith(iterator.Get())\n  } else {\n    break;\n  }\n}",
+      "range": {
+        "startLine": 323,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 50
+      },
+      "revId": "1d553d4a4dfa1d4d666f8a0467a37e15916d343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6ce61bb_476c15f7",
+        "filename": "shuffler/src/storage/mem_store_iter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-07T21:23:54Z",
+      "side": 1,
+      "message": "MemStoreIeterator implements the Iterator interface for MemStore.",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 79
+      },
+      "revId": "1d553d4a4dfa1d4d666f8a0467a37e15916d343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ec438d_ee27ce11",
+        "filename": "shuffler/src/storage/mem_store_iter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-07T21:23:54Z",
+      "side": 1,
+      "message": "You could check for nil here but an empty slice should be fine. The iterator will just always be invalid.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 15
+      },
+      "revId": "1d553d4a4dfa1d4d666f8a0467a37e15916d343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "435488da_110ba617",
+        "filename": "shuffler/src/storage/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-07T21:23:54Z",
+      "side": 1,
+      "message": "This sentence doesn\u0027t make sense any more. The whole point of returning an iterator is that the implementation of the iterator takes care of how much data is in memory at once time. The client of this interface can use the iterator without thinking about this issue at all--he just keeps calling Next() and Get().",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "1d553d4a4dfa1d4d666f8a0467a37e15916d343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
