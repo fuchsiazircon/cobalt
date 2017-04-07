@@ -112,6 +112,20 @@ message ObservationMetadata {
   // different time zone. The Encoder client is free to add some random noise to
   // the time at which an event occurred and this might change the day.
   uint32 day_index = 4;
+
+  // This field allows an application to specify more granular buckets on which
+  // the Shuffler will threshold. The Shuffler operates on buckets of
+  // Observations that all have the same ObservationMetadata. Only when the
+  // number of Observations in a bucket reaches a certain threshold will the
+  // Shuffler release the Observations in that bucket to the Analzyer.  By
+  // including a value for this filed an application can design custom buckets
+  // of higher granularity. Take caution when using this field as the unencoded
+  // value will be readable by the Shuffler and the Analyzer and so no
+  // privacy-preservation will be applied to it. (The Analyzer will ignore the
+  // value.) Additionaly take caution because creating buckets of too high a
+  // granularity will cause the Shuffler to never release the Observations to
+  // the Analyzer.
+  string custom_shuffle_key = 5;
 }
 
 // A batch of encrypted Observations with common metadata. This is the unit

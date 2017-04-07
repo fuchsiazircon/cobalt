@@ -432,8 +432,7 @@ def main():
   sub_parser.add_argument('--port',
       help='The port on which the Analyzer service should listen. '
            'Default=%s.' % DEFAULT_ANALYZER_SERVICE_PORT,
-      default=DEFAULT_ANALYZER_SERVICE_PORT,
-      )
+      default=DEFAULT_ANALYZER_SERVICE_PORT)
 
   sub_parser = start_subparsers.add_parser('report_master',
       parents=[parent_parser], help='Start the Analyzer ReportMaster Service '
