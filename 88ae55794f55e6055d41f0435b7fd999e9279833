@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2005d570_cddc6c89",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-07T20:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf10fb30_781de799",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 39
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8690b53c_fd0fecad",
         "filename": "shuffler/src/storage/iter.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-06T04:36:20Z",
       "side": 1,
       "message": "I don\u0027t think we need anything other than Next() and Get(). Keep it simple. Also I don\u0027t think you should say anything about \"saved\" in the iterator. The iterator shouldn\u0027t promise to save anything.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f097d902_142a90ff",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-07T20:14:10Z",
+      "side": 1,
+      "message": "Yep, Size() is not required as we have a bucketSize map anyways. Otherwise we need someway to figure out the threshold limit.\n\nRemoved this api.",
+      "parentUuid": "8690b53c_fd0fecad",
       "range": {
         "startLine": 28,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "50522305_6de03437",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-07T20:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28628506_4c693288",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88245856_8219c94c",
         "filename": "shuffler/src/storage/iter.go",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2017-04-06T04:36:20Z",
       "side": 1,
       "message": "I also see no reason to include this and I\u0027m not sure how you would implement it for LevelDB.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dafa786_10e18156",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-07T20:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88245856_8219c94c",
       "range": {
         "startLine": 36,
         "startChar": 1,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "35f598fc_b2d5a1e0",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-07T20:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb8da124_b532232b",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "508e874e_a84f332a",
         "filename": "shuffler/src/storage/iter.go",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2017-04-06T04:36:20Z",
       "side": 1,
       "message": "You don\u0027t need a public function for creating new Iterators. You only need for the GetObservations function to return an Iterator. If you want this constructor make it package private.",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 60
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21255ca8_9147fa11",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-07T20:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "508e874e_a84f332a",
       "range": {
         "startLine": 52,
         "startChar": 5,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "70f91624_4381c377",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-07T20:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d2e0ebd_ac7107ba",
+      "range": {
+        "startLine": 72,
+        "startChar": 26,
+        "endLine": 72,
+        "endChar": 64
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "274e64b9_d788effc",
         "filename": "shuffler/src/storage/iter.go",
         "patchSetId": 1
@@ -174,6 +342,30 @@
       "writtenOn": "2017-04-06T04:36:20Z",
       "side": 1,
       "message": "You also need to check if mi.current \u003c 0 since you start it at -1.",
+      "range": {
+        "startLine": 75,
+        "startChar": 18,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa57f7ac_b7b99b17",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-07T20:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "274e64b9_d788effc",
       "range": {
         "startLine": 75,
         "startChar": 18,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "6d65ef87_7f2dc8a4",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-07T20:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74429722_8854a92b",
+      "range": {
+        "startLine": 80,
+        "startChar": 28,
+        "endLine": 80,
+        "endChar": 35
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2be27cca_91ba49a3",
         "filename": "shuffler/src/storage/iter.go",
         "patchSetId": 1
@@ -220,6 +436,30 @@
       "writtenOn": "2017-04-06T04:36:20Z",
       "side": 1,
       "message": "Don\u0027t need this I think.",
+      "range": {
+        "startLine": 92,
+        "startChar": 28,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5dfbe5aa_3ae7b09d",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-07T20:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2be27cca_91ba49a3",
       "range": {
         "startLine": 92,
         "startChar": 28,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "890d6430_22f3ac0e",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-07T20:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "248e76ea_90801a5f",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 2
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bbece2f_8243d1b1",
         "filename": "shuffler/src/storage/iter.go",
         "patchSetId": 1
@@ -266,6 +530,30 @@
       "writtenOn": "2017-04-06T04:36:20Z",
       "side": 1,
       "message": "return mi.current \u003c len(mi.obVals)",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 12
+      },
+      "revId": "88ae55794f55e6055d41f0435b7fd999e9279833",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a231dcdb_84143480",
+        "filename": "shuffler/src/storage/iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-07T20:14:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbece2f_8243d1b1",
       "range": {
         "startLine": 112,
         "startChar": 1,
