@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "e1ff99a3_8810cbe2",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-09T15:27:48Z",
+      "side": 1,
+      "message": "\u003e Its not that trivial, Mitch. With your implementation, we will end\n \u003e up doing an rpc for each entry not an aggregated batch.\n\nThis is what I had in mind:\nhttps://fuchsia-review.googlesource.com/#/c/25801/\n\n\n \u003e \n \u003e Earlier we are getting an aggregated batch directly. Here we are\n \u003e creating one by iterating over all the rows until we reach the\n \u003e configured maxBucketSize limit. Once we generate this batch there\n \u003e are two options:\n \u003e \n \u003e 1. Either to dispatch it or\n \u003e 2. Delete the old ones and save it back for future attempt.\n \u003e \n \u003e And then proceed to the next key and repeat the process.\n \u003e \n \u003e Iterator is tightly coupled with the ongoing dispatch attempts, so\n \u003e refactoring it outside this code will not help much on readability.\n \u003e \n \u003e I moved the fetchObservations using iter using a helper method. Let\n \u003e me know if this looks better.",
+      "parentUuid": "aabab53a_f42f265a",
+      "range": {
+        "startLine": 323,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 50
+      },
+      "revId": "1d553d4a4dfa1d4d666f8a0467a37e15916d343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6ce61bb_476c15f7",
         "filename": "shuffler/src/storage/mem_store_iter.go",
         "patchSetId": 2
