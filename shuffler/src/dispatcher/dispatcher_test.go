@@ -88,9 +88,17 @@ func makeTestStore(numObservations int, currentDayIndex uint32, useMemStore bool
 		}
 	}
 
-	obVals, err := store.GetObservations(om)
+	iterator, err := store.GetObservations(om)
 	if err != nil {
 		return nil, nil, nil, err
+	}
+	var obVals []*shuffler.ObservationVal
+	for iterator.Next() {
+		obVal, err := iterator.Get()
+		if err != nil {
+			return nil, nil, nil, err
+		}
+		obVals = append(obVals, obVal)
 	}
 	return store, om, obVals, nil
 }
@@ -393,11 +401,16 @@ func TestMakeBatch(t *testing.T) {
 		DayIndex:   dayIndex,
 	}
 	obVals := storage.MakeRandomObservationVals(30)
+	iterator := storage.NewMemStoreIterator(obVals)
 
+	// Advance the iterator past the first five elements
+	for i := 0; i < 5; i++ {
+		iterator.Next()
+	}
 	// Retrieve a chunk of size 5 and assert the starting msg and the size of the
 	// batch returned.
 	chunkSize := 5
-	obBatch := makeBatch(key, obVals, 5, 10)
+	_, obBatch := makeBatch(key, iterator, chunkSize)
 	encMsgList := obBatch.EncryptedObservation
 	if len(encMsgList) != chunkSize {
 		t.Errorf("Got chunk of size [%v], expected [%d]", len(encMsgList), chunkSize)
@@ -407,7 +420,11 @@ func TestMakeBatch(t *testing.T) {
 		t.Errorf("Got [%v], expected [%v]", encMsgList[0], obVals[5].EncryptedObservation)
 	}
 
-	obBatch = makeBatch(key, obVals, 27, 32)
+	// The iterator is now at elemet 10. Advance the iterator to element 27.
+	for i := 0; i < 17; i++ {
+		iterator.Next()
+	}
+	_, obBatch = makeBatch(key, iterator, chunkSize)
 	encMsgList = obBatch.EncryptedObservation
 	if len(encMsgList) != 3 {
 		t.Errorf("Got chunk size [%v], expected chunk size [3]", len(encMsgList))
