@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "f6e17c23_e8ac6352",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-10T21:36:15Z",
+      "side": 1,
+      "message": "Oh I guess you can\u0027t see a draft. OK I published it. Try again.",
+      "parentUuid": "012a1a91_32074a69",
+      "range": {
+        "startLine": 323,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 50
+      },
+      "revId": "1d553d4a4dfa1d4d666f8a0467a37e15916d343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6ce61bb_476c15f7",
         "filename": "shuffler/src/storage/mem_store_iter.go",
         "patchSetId": 2
