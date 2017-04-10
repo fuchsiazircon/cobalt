@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "012a1a91_32074a69",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-10T18:14:11Z",
+      "side": 1,
+      "message": "I cannot view the above link, Mitch. It says I don\u0027t have permissions.",
+      "parentUuid": "e1ff99a3_8810cbe2",
+      "range": {
+        "startLine": 323,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 50
+      },
+      "revId": "1d553d4a4dfa1d4d666f8a0467a37e15916d343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6ce61bb_476c15f7",
         "filename": "shuffler/src/storage/mem_store_iter.go",
         "patchSetId": 2
