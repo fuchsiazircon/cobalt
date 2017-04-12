@@ -239,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "ddc354b1_d3a3fe26",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-12T18:14:24Z",
+      "side": 1,
+      "message": "Hi Usha,\n\nHow about if you make each of these comments inline in the appropriate location of the latest patchset of this code review so I can see precisely what you are referring to. Then we can discuss each of your concerns separately and decide if we want to make a change.",
+      "parentUuid": "c84a42ed_329f024e",
+      "range": {
+        "startLine": 323,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 50
+      },
+      "revId": "1d553d4a4dfa1d4d666f8a0467a37e15916d343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6ce61bb_476c15f7",
         "filename": "shuffler/src/storage/mem_store_iter.go",
         "patchSetId": 2
