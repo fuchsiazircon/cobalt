@@ -263,6 +263,30 @@
     },
     {
       "key": {
+        "uuid": "a987d31f_e1bad109",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-12T20:37:55Z",
+      "side": 1,
+      "message": "SGTM. PTAL at the latest comment. Except for (1) rest looks ok.",
+      "parentUuid": "ddc354b1_d3a3fe26",
+      "range": {
+        "startLine": 323,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 50
+      },
+      "revId": "1d553d4a4dfa1d4d666f8a0467a37e15916d343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6ce61bb_476c15f7",
         "filename": "shuffler/src/storage/mem_store_iter.go",
         "patchSetId": 2
