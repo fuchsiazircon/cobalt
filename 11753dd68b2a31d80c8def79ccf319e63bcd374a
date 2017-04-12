@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1874a09b_add6e1d2",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-12T20:30:04Z",
+      "side": 1,
+      "message": "We call Get twice but in separate code paths though. This is fine as well.",
+      "range": {
+        "startLine": 401,
+        "startChar": 1,
+        "endLine": 401,
+        "endChar": 9
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1143ceb0_bb9a7c2b",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-12T20:30:04Z",
+      "side": 1,
+      "message": "Why can\u0027t we use d.batchSize here as well. If we are doing Gets on d.batchSize maybe deletes can also use the same value.\n\nBut on the counter, currently we list d.batchSize as grpc max batch size. That would have to change if it is used for deletes also, which could be a bit ambiguous.",
+      "range": {
+        "startLine": 408,
+        "startChar": 7,
+        "endLine": 408,
+        "endChar": 25
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ad31782_72023d94",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-12T20:30:04Z",
+      "side": 1,
+      "message": "This is fine. Iterator is exposed in makeBatch. So, dispatcher tests need to be updated as well.",
+      "range": {
+        "startLine": 449,
+        "startChar": 48,
+        "endLine": 449,
+        "endChar": 56
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
