@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "c84a42ed_329f024e",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-12T17:47:24Z",
+      "side": 1,
+      "message": "Thanks for the patch, Mitch. I am ok with either approach. With your patch, these are my concerns:\n1. We are overloading in-memory bucket sizes with transport batch size limits for transport and deletion has a different limit. Hope this is implicit and might not cause a big issue while debugging.\n2. Now Iterators need to get exposed in dispatcher tests. \n3. Get is called twice at two places and need to make sure it remains consistent with iterator changes in the future.\n\nI reverted my previous changes to be consistent with your patch. PTAL.",
+      "parentUuid": "f6e17c23_e8ac6352",
+      "range": {
+        "startLine": 323,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 50
+      },
+      "revId": "1d553d4a4dfa1d4d666f8a0467a37e15916d343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6ce61bb_476c15f7",
         "filename": "shuffler/src/storage/mem_store_iter.go",
         "patchSetId": 2
