@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f38f9820_53caf1a6",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-13T03:17:13Z",
+      "side": 1,
+      "message": "We need to delete the empty buckets in LevelDbStore.",
+      "range": {
+        "startLine": 315,
+        "startChar": 4,
+        "endLine": 315,
+        "endChar": 20
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1874a09b_add6e1d2",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 6
@@ -13,6 +36,30 @@
       "writtenOn": "2017-04-12T20:30:04Z",
       "side": 1,
       "message": "We call Get twice but in separate code paths though. This is fine as well.",
+      "range": {
+        "startLine": 401,
+        "startChar": 1,
+        "endLine": 401,
+        "endChar": 9
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7737aff0_db4bc45d",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-13T03:17:13Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "1874a09b_add6e1d2",
       "range": {
         "startLine": 401,
         "startChar": 1,
@@ -48,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "99fae6b9_1a70238b",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-13T03:17:13Z",
+      "side": 1,
+      "message": "I\u0027m fine with whatever you would like to do with this.",
+      "parentUuid": "1143ceb0_bb9a7c2b",
+      "range": {
+        "startLine": 408,
+        "startChar": 7,
+        "endLine": 408,
+        "endChar": 25
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ad31782_72023d94",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 6
@@ -64,6 +135,99 @@
         "startChar": 48,
         "endLine": 449,
         "endChar": 56
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f422d6d_c69d356e",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-13T03:17:13Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "6ad31782_72023d94",
+      "range": {
+        "startLine": 449,
+        "startChar": 48,
+        "endLine": 449,
+        "endChar": 56
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3ed5b1c_8d5790fa",
+        "filename": "shuffler/src/storage/leveldb_store_iter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-13T03:17:13Z",
+      "side": 1,
+      "message": "Check for li.iter.Value() returning nil and/or check for li.iter.Valid()?",
+      "range": {
+        "startLine": 56,
+        "startChar": 27,
+        "endLine": 56,
+        "endChar": 42
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "468282f1_20716c34",
+        "filename": "shuffler/src/storage/mem_store_iter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-13T03:17:13Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly about this. Feel free to keep as is. But i would get rid of this file and put this into memstore.go.",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0c7d9bc_9419e1f8",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-13T03:17:13Z",
+      "side": 1,
+      "message": "grammar",
+      "range": {
+        "startLine": 228,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 53
       },
       "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
