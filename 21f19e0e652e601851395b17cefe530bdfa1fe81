@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15f43344_9bfdcfd1",
+        "filename": "algorithms/forculus/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-13T20:35:04Z",
+      "side": 0,
+      "message": "How about a TODO here to fix this later.",
+      "range": {
+        "startLine": 33,
+        "startChar": 37,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "21f19e0e652e601851395b17cefe530bdfa1fe81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8efae2cc_cc12e79a",
+        "filename": "analyzer/analyzer_service/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-13T20:35:04Z",
+      "side": 0,
+      "message": "Does this work locally without linking against flags?",
+      "range": {
+        "startLine": 65,
+        "startChar": 22,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "21f19e0e652e601851395b17cefe530bdfa1fe81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

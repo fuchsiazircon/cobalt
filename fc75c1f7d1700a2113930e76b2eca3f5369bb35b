@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0a3be68_5e7e9a43",
+        "filename": "analyzer/report_master/report_master_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-13T20:35:04Z",
+      "side": 1,
+      "message": "Does this mean we cannot use other store impls here?",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 19
+      },
+      "revId": "fc75c1f7d1700a2113930e76b2eca3f5369bb35b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
