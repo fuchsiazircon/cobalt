@@ -22,6 +22,30 @@
       "revId": "fc75c1f7d1700a2113930e76b2eca3f5369bb35b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a96e1b0e_789f1187",
+        "filename": "analyzer/report_master/report_master_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-15T19:12:13Z",
+      "side": 1,
+      "message": "A code change is required to use a different store. But that was true before to. We couldn\u0027t really use Memstore ever since the Analzyer was split into multiple processes. Memstore is useful for single-process unit tests.",
+      "parentUuid": "a0a3be68_5e7e9a43",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 19
+      },
+      "revId": "fc75c1f7d1700a2113930e76b2eca3f5369bb35b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
