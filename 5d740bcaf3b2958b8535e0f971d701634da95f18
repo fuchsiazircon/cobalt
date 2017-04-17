@@ -16,6 +16,24 @@
       "revId": "5d740bcaf3b2958b8535e0f971d701634da95f18",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af459d0c_ee2979db",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-17T21:47:57Z",
+      "side": 1,
+      "message": "Kind of a balancing act we\u0027re playing here. I\u0027d like to leave room for Observations that are 10 times bigger than the ones you are using. A more sophisticated solution would consider the size of the ObservationBatch in bytes.",
+      "parentUuid": "158d7344_2227751c",
+      "revId": "5d740bcaf3b2958b8535e0f971d701634da95f18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
