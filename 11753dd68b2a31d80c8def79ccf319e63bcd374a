@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "835d6953_7a1c553c",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-17T17:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f38f9820_53caf1a6",
+      "range": {
+        "startLine": 315,
+        "startChar": 4,
+        "endLine": 315,
+        "endChar": 20
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1874a09b_add6e1d2",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 6
@@ -119,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "feb38416_060ff36b",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-17T17:41:22Z",
+      "side": 1,
+      "message": "For now leaving it as is to make it more readable. If we run into any debug issues, lets change it later.",
+      "parentUuid": "99fae6b9_1a70238b",
+      "range": {
+        "startLine": 408,
+        "startChar": 7,
+        "endLine": 408,
+        "endChar": 25
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ad31782_72023d94",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 6
@@ -189,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "38fda1ac_407e41c1",
+        "filename": "shuffler/src/storage/leveldb_store_iter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-17T17:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ed5b1c_8d5790fa",
+      "range": {
+        "startLine": 56,
+        "startChar": 27,
+        "endLine": 56,
+        "endChar": 42
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "468282f1_20716c34",
         "filename": "shuffler/src/storage/mem_store_iter.go",
         "patchSetId": 6
@@ -212,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "8748b3b0_bb367f4f",
+        "filename": "shuffler/src/storage/mem_store_iter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-17T17:41:22Z",
+      "side": 1,
+      "message": "For now I am keeping it as is to be consistent with leveldb_iter.",
+      "parentUuid": "468282f1_20716c34",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0c7d9bc_9419e1f8",
         "filename": "shuffler/src/storage/testutil.go",
         "patchSetId": 6
@@ -223,6 +319,30 @@
       "writtenOn": "2017-04-13T03:17:13Z",
       "side": 1,
       "message": "grammar",
+      "range": {
+        "startLine": 228,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 53
+      },
+      "revId": "11753dd68b2a31d80c8def79ccf319e63bcd374a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60fcfd00_17c2be25",
+        "filename": "shuffler/src/storage/testutil.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-17T17:41:22Z",
+      "side": 1,
+      "message": "Fixed. Done.",
+      "parentUuid": "c0c7d9bc_9419e1f8",
       "range": {
         "startLine": 228,
         "startChar": 1,

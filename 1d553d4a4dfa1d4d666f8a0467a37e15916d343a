@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "44b5f3cc_c1923e3e",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-17T17:41:22Z",
+      "side": 1,
+      "message": "Done in a different cl.",
+      "parentUuid": "6c10c147_b50c7452",
+      "range": {
+        "startLine": 321,
+        "startChar": 5,
+        "endLine": 321,
+        "endChar": 18
+      },
+      "revId": "1d553d4a4dfa1d4d666f8a0467a37e15916d343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f9b625f_c1392295",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 2
@@ -323,6 +347,30 @@
       "side": 1,
       "message": "1. I don\u0027t understand. Where are we doing this?\n2.\n3. But the two places are two different instances of iterator. Each instance of iterator only has one code location where Get is called.",
       "parentUuid": "c84a42ed_329f024e",
+      "range": {
+        "startLine": 323,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 50
+      },
+      "revId": "1d553d4a4dfa1d4d666f8a0467a37e15916d343a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6441d0b_e0deb951",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-17T17:41:22Z",
+      "side": 1,
+      "message": "ack.",
+      "parentUuid": "268de447_15837550",
       "range": {
         "startLine": 323,
         "startChar": 1,
