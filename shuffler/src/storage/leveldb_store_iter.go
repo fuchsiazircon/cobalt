@@ -48,7 +48,7 @@ func (li *LevelDBStoreIterator) Get() (*shuffler.ObservationVal, error) {
 		panic("LevelDBStore Iterator is nil.")
 	}
 
-	if li.iter == nil {
+	if li.iter == nil || !li.iter.Valid() {
 		return nil, grpc.Errorf(codes.Internal, "Invalid iterator")
 	}
 

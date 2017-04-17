@@ -312,10 +312,6 @@ func (d *Dispatcher) Dispatch() {
 			continue
 		}
 
-		if bucketSize == 0 {
-			continue
-		}
-
 		// Compare bucket size to the configured limit.
 		if uint32(bucketSize) >= d.config.GetGlobalConfig().Threshold {
 			// Dispatch bucket associated with |key| and delete it after sending.

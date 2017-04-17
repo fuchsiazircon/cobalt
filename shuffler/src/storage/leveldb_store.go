@@ -286,6 +286,11 @@ func (store *LevelDBStore) DeleteValues(om *cobalt.ObservationMetadata, obVals [
 		return grpc.Errorf(codes.InvalidArgument, "Error in parsing observation metadata [%v]: [%v]", om, err)
 	}
 	store.bucketSizes[bKey] -= uint64(len(obVals))
+
+	if store.bucketSizes[bKey] == 0 {
+		delete(store.bucketSizes, bKey)
+	}
+
 	return nil
 }
 
