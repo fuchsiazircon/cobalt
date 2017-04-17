@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "158d7344_2227751c",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-04-17T21:45:31Z",
+      "side": 1,
+      "message": "I think 10K seems to work too, if you\u0027d like to up the ante.",
+      "revId": "5d740bcaf3b2958b8535e0f971d701634da95f18",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
