@@ -139,6 +139,22 @@ func (c *ReportClientCLI) RunReportAndPrint(reportConfigId uint32, printErrorCol
 	c.PrintReportResults(printErrorColumn)
 }
 
+func (c *ReportClientCLI) QueryReportsAndPrint(reportConfigId uint32) {
+	// Start the report
+	fmt.Printf("Query all reports for Report Configuration %d...\n", reportConfigId)
+	const maxNum = 100
+	reports, err := c.reportClient.QueryAllReports(reportConfigId, maxNum)
+	if err != nil {
+		fmt.Printf("QueryAllReports() returned an error: [%v]\n", err)
+		return
+	}
+
+	for _, report := range reports {
+		fmt.Println("\n-------------------------------------")
+		report_client.ReportMetadataToString(report)
+	}
+}
+
 func (c *ReportClientCLI) PrintHelp() {
 	fmt.Println()
 	fmt.Println("Cobalt command-line report client")
@@ -149,6 +165,8 @@ func (c *ReportClientCLI) PrintHelp() {
 	fmt.Printf("                      \t Wait for the report to complete and then print the results to the console in CSV format.\n")
 	fmt.Printf("                      \t The report will cover all Observations ever collected for the associated metrics.\n")
 	fmt.Printf("                      \t If the token 'errs' is appended to the command the report will include a standard error column\n")
+	fmt.Println()
+	fmt.Printf("query all <cID>       \t Query all reports based on the ReportConfigId <cID> which is a postivie integer.\n")
 	fmt.Println()
 	fmt.Printf("quit                  \t Quit.\n")
 	fmt.Println()
@@ -184,6 +202,25 @@ func (c *ReportClientCLI) RunReport(commandTokens []string) {
 
 }
 
+func (c *ReportClientCLI) QueryReports(commandTokens []string) {
+	if len(commandTokens) != 3 {
+		fmt.Println("Malformed query command. Expected 'query all <cID>'.")
+		return
+	}
+	if commandTokens[1] != "all" {
+		fmt.Printf("Unrecognized query command: %s.\n", commandTokens[1])
+		return
+	}
+
+	reportConfigID, err := strconv.Atoi(commandTokens[2])
+	if err != nil || reportConfigID <= 0 {
+		fmt.Printf("Expected a positive integer instead of %s.\n", commandTokens[2])
+		return
+	}
+
+	c.QueryReportsAndPrint(uint32(reportConfigID))
+}
+
 func (c *ReportClientCLI) ProcessCommand(commandTokens []string) bool {
 	if len(commandTokens) == 0 {
 		return true
@@ -196,6 +233,11 @@ func (c *ReportClientCLI) ProcessCommand(commandTokens []string) bool {
 
 	if commandTokens[0] == "run" {
 		c.RunReport(commandTokens)
+		return true
+	}
+
+	if commandTokens[0] == "query" {
+		c.QueryReports(commandTokens)
 		return true
 	}
 

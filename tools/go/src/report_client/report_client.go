@@ -31,6 +31,7 @@ import (
 	"analyzer/report_master"
 	"cobalt"
 	"github.com/golang/glog"
+	protobuf_timestamp "github.com/golang/protobuf/ptypes/timestamp"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
@@ -41,6 +42,7 @@ import (
 type ReportMasterStub interface {
 	StartReport(*report_master.StartReportRequest) (*report_master.StartReportResponse, error)
 	GetReport(*report_master.GetReportRequest) (*report_master.Report, error)
+	QueryReports(*report_master.QueryReportsRequest) (report_master.ReportMaster_QueryReportsClient, error)
 }
 
 // gRPCReportMasterStub implements the interface ReportMasterStub by actually
@@ -55,6 +57,11 @@ func (s *gRPCReportMasterStub) StartReport(request *report_master.StartReportReq
 
 func (s *gRPCReportMasterStub) GetReport(request *report_master.GetReportRequest) (*report_master.Report, error) {
 	return s.grpcStub.GetReport(context.Background(), request)
+}
+
+func (s *gRPCReportMasterStub) QueryReports(request *report_master.QueryReportsRequest) (report_master.ReportMaster_QueryReportsClient, error) {
+
+	return s.grpcStub.QueryReports(context.Background(), request)
 }
 
 // An instance of ReportClient is used to communicate with the ReportMaster.
@@ -139,6 +146,45 @@ func (c *ReportClient) StartReport(reportConfigId uint32, firstDayIndex uint32, 
 		return "", err
 	}
 	return response.ReportId, nil
+}
+
+func (c *ReportClient) QueryAllReports(reportConfigId uint32, maxNum int) ([]*report_master.ReportMetadata, error) {
+	// Query all reports from time zero until 100 years into the future from now.
+	return c.QueryReports(reportConfigId, time.Time{}, time.Now().AddDate(100, 0, 0), maxNum)
+}
+
+func (c *ReportClient) QueryReports(reportConfigId uint32,
+	firstTime time.Time, limitTime time.Time, maxNum int) ([]*report_master.ReportMetadata, error) {
+	request := report_master.QueryReportsRequest{
+		CustomerId:     c.CustomerId,
+		ProjectId:      c.ProjectId,
+		ReportConfigId: reportConfigId,
+		FirstTimestamp: &protobuf_timestamp.Timestamp{Seconds: firstTime.Unix()},
+		LimitTimestamp: &protobuf_timestamp.Timestamp{Seconds: limitTime.Unix()},
+	}
+
+	response_streamer, err := c.stub.QueryReports(&request)
+
+	if err != nil {
+		return nil, err
+	}
+
+	result := make([]*report_master.ReportMetadata, 0)
+	for {
+		response, err := response_streamer.Recv()
+		if err != nil {
+			return nil, err
+		}
+		if response == nil {
+			break
+		}
+		result = append(result, response.Reports...)
+		if len(result) >= maxNum {
+			result = result[0:maxNum]
+			break
+		}
+	}
+	return result, nil
 }
 
 // GetReport queries for the report with the given |reportId|.
@@ -376,4 +422,8 @@ func WriteCSVReportToString(report *report_master.Report, includeStdErr bool) (c
 	}
 	csv = buffer.String()
 	return
+}
+
+func ReportMetadataToString(metadata *report_master.ReportMetadata) string {
+	return metadata.ReportId
 }
