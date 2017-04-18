@@ -141,6 +141,9 @@ type fakeReportMasterStub struct {
 
 	getReportRequest report_master.GetReportRequest
 	report           *report_master.Report
+
+	queryReportsRequest report_master.QueryReportsRequest
+	queryReportsClient  report_master.ReportMaster_QueryReportsClient
 }
 
 func (f *fakeReportMasterStub) StartReport(request *report_master.StartReportRequest) (*report_master.StartReportResponse, error) {
@@ -151,6 +154,11 @@ func (f *fakeReportMasterStub) StartReport(request *report_master.StartReportReq
 func (f *fakeReportMasterStub) GetReport(request *report_master.GetReportRequest) (*report_master.Report, error) {
 	f.getReportRequest = *request
 	return f.report, nil
+}
+
+func (f *fakeReportMasterStub) QueryReports(request *report_master.QueryReportsRequest) (report_master.ReportMaster_QueryReportsClient, error) {
+	f.queryReportsRequest = *request
+	return f.queryReportsClient, nil
 }
 
 // Constructs a ReportClient that uses a fakeReportMasterStub as its
