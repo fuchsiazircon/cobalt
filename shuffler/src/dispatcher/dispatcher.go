@@ -307,15 +307,14 @@ func (d *Dispatcher) dispatch(sleepDuration time.Duration) {
 	// Each bucket is either dispatched or disposed based on config and if there
 	// are errors, processing proceeds to the next bucket in the pipeline.
 	for _, key := range keys {
-		// Fetch bucket size for each key
+		// Fetch bucket size for each key. If bucketSize is strictly greater than
+		// threshold, dispatch the bucket. If bucketSize is less than threshold or
+		// negative during race conditions, bucket is updated by filtering out
+		// any old observations from the saved list.
 		bucketSize, err := d.store.GetNumObservations(key)
 		glog.V(4).Infof("Bucket size from store: [%d]", bucketSize)
 		if err != nil {
 			glog.Errorf("GetNumObservations() failed for key: %v with error: %v", key, err)
-			continue
-		}
-
-		if bucketSize == 0 {
 			continue
 		}
 

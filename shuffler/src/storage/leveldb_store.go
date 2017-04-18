@@ -48,6 +48,12 @@ type LevelDBStore struct {
 	// the values are the number of entries in |db| corresponding to that
 	// ObservationMetadata. Note that a single bucket is represented by many rows
 	// of |db|.
+	//
+	// In few situations where there are race conditions between dispatcher and
+	// receiver threads, the size for a given bucket can go negative although the
+	// database entries have been persisted. This leads to an eventual
+	// consistency model. Note that the bucket entry can only be deleted from the
+	// map when the heuristics confirm that this bucket is no longer used.
 	bucketSizes map[string]uint64
 
 	// mu is the global mutex that protects all elements of |bucketSizes| in-memory
@@ -285,7 +291,12 @@ func (store *LevelDBStore) DeleteValues(om *cobalt.ObservationMetadata, obVals [
 	if err != nil {
 		return grpc.Errorf(codes.InvalidArgument, "Error in parsing observation metadata [%v]: [%v]", om, err)
 	}
+
+	// Bucket sizes can go negative during race conditions and get eventually
+	// consistent. Callers such as Dispatcher using the bucket sizes should make
+	// sure to handle this special case when store.bucketSizes[bKey] <= 0.
 	store.bucketSizes[bKey] -= uint64(len(obVals))
+
 	return nil
 }
 
