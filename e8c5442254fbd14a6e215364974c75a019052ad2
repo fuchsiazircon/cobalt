@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "36ff6ee3_2de33ec7",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-19T22:04:39Z",
+      "side": 1,
+      "message": "https://kubernetes.io/docs/concepts/configuration/secret/",
+      "parentUuid": "9856fdd4_757035cc",
+      "range": {
+        "startLine": 347,
+        "startChar": 17,
+        "endLine": 347,
+        "endChar": 51
+      },
+      "revId": "e8c5442254fbd14a6e215364974c75a019052ad2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d2310ba_55bcbaf7",
         "filename": "cobaltb.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c47ff0ae_24f75597",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-19T22:04:39Z",
+      "side": 1,
+      "message": "Yeah possibly. I sympathize with that thought? But isn\u0027t it nice to know you can find everything you need to do with\n./cobaltb.py -h?",
+      "parentUuid": "8d2310ba_55bcbaf7",
+      "range": {
+        "startLine": 556,
+        "startChar": 4,
+        "endLine": 556,
+        "endChar": 10
+      },
+      "revId": "e8c5442254fbd14a6e215364974c75a019052ad2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05f52496_b138b4e3",
         "filename": "tools/container_util.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-04-19T21:21:58Z",
       "side": 1,
       "message": "Will this persistent storage be wiped after every stop cmd or is there a way to reset these disk contents between runs.",
+      "range": {
+        "startLine": 311,
+        "startChar": 58,
+        "endLine": 311,
+        "endChar": 69
+      },
+      "revId": "e8c5442254fbd14a6e215364974c75a019052ad2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "425ca94e_f882be27",
+        "filename": "tools/container_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-19T22:04:39Z",
+      "side": 1,
+      "message": "No it is persistent between start and stop commands. You are right to ask the question how do we wipe this when we want to or how do we start with an empty database? That is not currently supported but I have some ideas about how to do it and will get to it soon.",
+      "parentUuid": "05f52496_b138b4e3",
       "range": {
         "startLine": 311,
         "startChar": 58,
