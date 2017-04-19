@@ -39,6 +39,24 @@
       "revId": "62ebc1fb7b6b865efa5de3767a3e1f9c6ffc35e5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ae96109_9e65ed1a",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-19T22:22:14Z",
+      "side": 1,
+      "message": "Actually I\u0027m not sure where the nonce size of 16 in the C++ code came from. I chose it and I may have been wrong to do so. It seems like 12 bytes is the recommend nonce size for AES GCM regardless of the number of bits. So lets use that here and I\u0027ll change the C++ to be compatible.",
+      "parentUuid": "610752c5_a3662f35",
+      "revId": "62ebc1fb7b6b865efa5de3767a3e1f9c6ffc35e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
