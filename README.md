@@ -2,60 +2,197 @@
 An extensible, privacy-preserving, user-data analysis pipeline.
 [go/cobalt-for-privacy](https://goto.google.com/cobalt-for-privacy)
 
-* Prerequisites
-  * Currently this repo has only been tested on Ubuntu.
+## Requirements
+  1. We only develop on Ubuntu Linux. You may or may not have success on other
+  systems.
+  2. Python 2.7
 
-* One-time setup:
-    `cobaltb.py setup`
-  * This will setup the git submodules and will install dependencies in the sysroot directory.
-  See the [sysroot](#sysroot) section below for details.
+## One-time setup
+* Fetch the code, for example via
+`git clone https://fuchsia.googlesource.com/cobalt`
 
-* The script cobaltb.py orchestrates building and testing Cobalt.
+* Run `cobaltb.py setup`.
+  * This will set up the git submodules and will download dependencies into the
+  sysroot directory.
+
+## Orchestration Script
+The Python script cobaltb.py in the root directory is used to orchestrate
+building, testing
+and deploying to Google Container Engine. (It was already used above for
+one-time setup.)
+
+* `cobaltb.py -h` for general help
+* `cobaltb.py <command> -h` for help on a command
+* `cobaltb.py <command> <subcommand> -h` for help on a sub-command
+
+## Build
+  * `cobaltb.py clean`
   * `cobaltb.py build`
-  * `cobaltb.py test`
-  * `cobaltb.py lint` to run the linters
-  * `cobaltb.py -h` for general help
 
-## Running the tests
-It is possible to run various subsets of the tests. Run `cobaltb.py test -h` to see the possible subsets.
+## Run the Tests
+  * `cobaltb.py test` This runs the whole suite of tests finally running the
+  the end-to-end test
+  * It is possible to run subsets of the tests by passing the `--tests=`
+  argument.
+  * See `cobaltb.py test -h`
 
-#### Memory-Store tests
-`./cobaltb.py test --tests=gtests`
-This runs all of the gunit tests. For those tests that need a DataStore, the in-memory datastore is used.
-Compare this against the other possibilities for a DataStore listed below.
+### The end-to-end test
+ `cobaltb.py test --tests=e2e --verbose --verbose --verbose`
+This stands up a complete Cobalt system running locally:
+* An instance of Bigtable Emulator
+* The Shuffler
+* The Analyzer Service
+* The Report Master Service
 
-#### Bigtable Emulator tests
-`./cobaltb.py test --tests=btemulator`
-This starts the Bigtable emulator running on the local machine on the default port of 9000. Then it runs various
-gunit tests that need a DataStore and that expect to find the emulator running. These tests use the BigtableStore as
-the DataStore and BigtableStore connects to the Bigtable emulator.
+It then uses the the `test app` to send Observations to the Shuffler, uses the
+`observation querier` to wait until the Observations have arrived at the
+Analyzer, uses the `report client` library to generate a report and
+wait for the report to complete, and finally checks the result of the report.
 
-#### Cloud Bigtable tests
-These are a set of gunit tests that use BigtableStore as the DataStore and connect to the real Google
-Cloud Bigtable. These tests are not run automatically at this time. They are not run on the build machine and they are *not*
-run if you type `./cobaltb.py test --tests=all`. Instead you must explictly invoke them. See below for the command line.
+The code for the end-to-end test is written in Go and is in the
+`end_to_end_tests/src` directory.
 
-**One-time setup:** You must install a credential on your computer in order for the Cobalt code running
-on your computer to be able to access Cobalt's testing Google Cloud Project.
-* Go to the [Credentials page](https://pantheon.corp.google.com/apis/credentials?debugUI=DEVELOPERS&project=google.com:shuffler-test)
-of the project.
+## Running the Demo Manually
+You can run a complete Cobalt system locally (for example in order to give a
+demo) as follows. Open seven different command-line console windows and run the
+following commands in each one respectively:
+* `./cobaltb.py start bigtable_emulator`
+* ` ./cobaltb.py start analyzer_service`
+*  ` ./cobaltb.py start shuffler`
+*  `./cobaltb.py start report_master`
+*  ` ./cobaltb.py start test_app`
+*  `./cobaltb.py start observation_querier`
+*  `./tools/demo/demo_reporter.py`
+
+It is a good idea to label the tabs so you can keep track of them.
+
+Instead of the last command `./tools/demo/demo_reporter.py` you could do
+`./cobaltb.py start report_client`.
+The script `demo_reporter.py` invokes the `report_client` but it has been
+custom tailored for a demo: Whereas `report_client` is a generic tool,
+`demo_reporter.py` knows specifically which metrics, encodings and reports are
+being used for the demo and it knows how to generate a visualization of the
+Basic Rappor report.
+
+Note that the `./cobaltb.py start` command automatically sets the flag `-v=3`
+on all of the started processes. This sets the virtual logging level to 3.
+This virtual logging level has been specifically designed to give interesting
+output during a demo. For example the Analyzer service will log each time it
+receives a batch of Observations.
+
+To perform the demo follow these steps.
+
+* Use the test_app to send Forculus Observations through the Shuffler to the
+Analyzer
+  * `encode 19 www.AAAA`
+  * `encode 20 www.BBBB`
+  * `send`
+  * See that the Shuffler says it received the Observations but it has not yet
+  forwarded them to the Analyzer because the number of Observations have not
+  yet crossed the Shuffler's threshold (100).
+  * `encode 100 www.CCCC`
+  * `send`
+  * See that the Shuffler says it received another batch of Observations and
+  that it has now forwarded all of the Observations to the Analyzer
+  * See that the Analyzer says it has received the Observations
+
+* Use the observation_querier to inspect the state of the Observation store.
+  * `query 50`
+  * See the debug output that shows the Forculus Observations
+
+* Use the demo_reporter to generate a report
+  * Type `1` to run the Forculus report demo
+  * See that the strings that were encoded at least the Forculus threshold (20)
+  times have been decrypted and the others have not.
+
+* Use the test_app to send Basic RAPPOR Observations through the Shuffler to the
+Analyzer
+  * `set metric 2`
+  * `set encoding 2`
+  * `encode 500 11`
+  * `encode 1000 12`
+  * `encode 500 1`
+  * `send`
+  * See that the Shuffler says it received the Observations and forwarded them
+  to the Analyzer.
+  * See that the Analyzer says it received the Observations.
+
+* Use the observation_querier to inspect the state of the Observation store.
+  * `set metric 2`
+  * `query 50`
+  * See the debug output that shows the Basic RAPPOR Observations
+
+* Use the demo_reporter to generate a report
+  * Type `2` to run the Forculus report demo
+  * Open the displayed URL in your browser and see the visualization.
+
+# Using Cloud Bigtable
+You can use [Cloud Bigtable](https://cloud.google.com/bigtable/) instead of a
+local instance of the Bigtable Emulator for
+* Running some of the unit tests
+* Doing the manual demo
+* Running the end-to-end test
+
+In this section we describe a configuration in which the Cobalt processes are
+running locally but connect
+to Cloud Bigtable. In a later section we describe how to run the Cobalt
+processes themselves on Google Container Engine.
+
+## One-time setup for using Cloud Bigtable
+
+### Google Cloud Project
+You will need a Google Cloud project in which to create an instance of Cloud
+Bigtable and also in which to create an instance of Google Container Engine if
+you wish to do that later. Create a new one or use an existing one. You will
+need to enable billing. If you are a member of the core Cobalt team you can
+request access to our
+[shared project](https://console.cloud.google.com/home/dashboard?project=google.com:shuffler-test).
+
+### Create an instance of Cloud Bigtable
+Navigate to the Bigtable section of the Cloud console and click
+*Create Instance*.
+
+### Install a Service Account Credential
+You must install a Service Account Credential on your computer in order for the
+Cobalt code running on your computer to be able to access Cloud Bigtable.
+
+* Go to the
+[Credentials page](https://cloud.google.com/storage/docs/authentication#generating-a-private-key)
+of your Cloud project. Here is [the link](https://pantheon.corp.google.com/apis/credentials?debugUI=DEVELOPERS&project=google.com:shuffler-test) for the core
+Cobalt team's shared project.
 * Click `Create Credentials`
 * Select `Service Account Key` as the type of key
-* In the Service Account dropdown select `New Service Account` and assign your service account any name.
+* In the Service Account dropdown select `New Service Account` and assign your
+service account any name.
 * Select `JSON` as the key type
 * Click `Create`
-* A JSON file containing the credentials will be generated and downloaded to your computer. Save it anywhere.
-* Rename and move the JSON file. You must name the file exactly `service_account_credentials.json` and you must put
+* A JSON file containing the credentials will be generated and downloaded to
+your computer. Save it anywhere.
+* Rename and move the JSON file. You must name the file exactly
+`service_account_credentials.json` and you must put
 the file in the Cobalt source root directory (next to this README file.)
-* cobaltb.py sets the environment variable `GOOGLE_APPLICATION_CREDENTIALS` to the path to that file. This is
-necessary for the gRPC code linked with Cobalt to find the credential at run-time during the tests.
+* cobaltb.py sets the environment variable `GOOGLE_APPLICATION_CREDENTIALS` to
+the path to that file. This is necessary for the gRPC C++ code linked with
+Cobalt to find the credential at run-time.
 
-*Side-note:* We are abusing service accounts with this procedure. The more appropriate solution is to use oauth
-tokens in order to authenticate your computer to Google Cloud. However at this time there seems to be a [bug
-that is preventing this from working](https://github.com/grpc/grpc/issues/7131). The symptom is you will see
-the following error message: ` assertion failed: deadline.clock_type == g_clock_type`. If you see this error
-message it means that the oauth flow is being attempted and has hit this bug. This happens if the gRPC code is
-not able to use the service account credential located at `GOOGLE_APPLICATION_CREDENTIALS`.
+*Note:* An alternative solution is to use oauth tokens in order to authenticate
+your computer to Google Cloud Bigtable. However at this time there seems to be a
+[bug](https://github.com/grpc/grpc/issues/7131) that is preventing this from
+working. The symptom is you will see the following error message:
+` assertion failed: deadline.clock_type == g_clock_type`.
+If you see this error message it means that the oauth flow is being attempted
+and has hit this bug. This happens if the gRPC code is
+not able to use the service account credential located at
+`GOOGLE_APPLICATION_CREDENTIALS`.
+
+
+## Cloud Bigtable tests
+These are a set of gunit tests that run locally but use Cloud Bigtable. These
+tests are not run automatically, they are not run on the continuous integration
+machine and they are not run if you type `./cobaltb.py test --tests=all`.
+Instead you must explicitly invoke them. See below for the command line.
+
+
 
 If you want, it is possible to use a different Google Cloud project besides Cobalt's testing project.
 Follow all the same steps above using any project. Then later you will have to pass the command-line
