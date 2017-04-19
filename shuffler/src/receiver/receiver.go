@@ -40,7 +40,6 @@ import (
 	"cobalt"
 	"shuffler"
 	"storage"
-	"util"
 )
 
 var shufflerServer *ShufflerServer
@@ -148,12 +147,14 @@ func (s *ShufflerServer) startServer() {
 // decryptEnvelope decrypts the incoming encoder message and returns the sealed
 // envelope or an error.
 func decryptEnvelope(encryptedMessage *cobalt.EncryptedMessage) (*cobalt.Envelope, error) {
-	// TODO(ukode): Add impl for decrypting the sealed envelope.
-	ciphertext := encryptedMessage.Ciphertext
-
-	c := util.NoOpCrypter{}
-
 	envelope := &cobalt.Envelope{}
-	err := proto.Unmarshal(c.Decrypt(ciphertext), envelope)
+	var err error
+
+	ciphertext := encryptedMessage.Ciphertext
+	decryptedBytes := []byte(ciphertext)
+
+	// TODO: Perform PKE decryption on the above ciphertext
+
+	err = proto.Unmarshal(decryptedBytes, envelope)
 	return envelope, err
 }
