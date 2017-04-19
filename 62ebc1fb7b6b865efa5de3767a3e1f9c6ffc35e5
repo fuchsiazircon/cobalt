@@ -22,6 +22,23 @@
       "revId": "62ebc1fb7b6b865efa5de3767a3e1f9c6ffc35e5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "610752c5_a3662f35",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-19T22:13:47Z",
+      "side": 1,
+      "message": "The C++ code uses AES256, that is why it uses a nonce size of 16. If we switch to AES129 then we will switch to whatever the standard nonce size is for that. So you don\u0027t need to support non-standard nonce sizes here.",
+      "revId": "62ebc1fb7b6b865efa5de3767a3e1f9c6ffc35e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
