@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9856fdd4_757035cc",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-19T21:21:58Z",
+      "side": 1,
+      "message": "where does these private keys get deployed and stored on the container engine?",
+      "range": {
+        "startLine": 347,
+        "startChar": 17,
+        "endLine": 347,
+        "endChar": 51
+      },
+      "revId": "e8c5442254fbd14a6e215364974c75a019052ad2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d2310ba_55bcbaf7",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-19T21:21:58Z",
+      "side": 1,
+      "message": "I feel we are overloading cobaltb.py for lot of things. Maybe in the future its good to separate out GKE deployment from local build and test.",
+      "range": {
+        "startLine": 556,
+        "startChar": 4,
+        "endLine": 556,
+        "endChar": 10
+      },
+      "revId": "e8c5442254fbd14a6e215364974c75a019052ad2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05f52496_b138b4e3",
+        "filename": "tools/container_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-19T21:21:58Z",
+      "side": 1,
+      "message": "Will this persistent storage be wiped after every stop cmd or is there a way to reset these disk contents between runs.",
+      "range": {
+        "startLine": 311,
+        "startChar": 58,
+        "endLine": 311,
+        "endChar": 69
+      },
+      "revId": "e8c5442254fbd14a6e215364974c75a019052ad2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
