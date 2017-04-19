@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0c65716_8e800632",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-19T01:16:26Z",
+      "side": 1,
+      "message": "Thanks for trying to clarify but I really don\u0027t like this comment: Its not well-formed (I don\u0027t think a reader will understand what you are saying), its in the wrong place (why describe the whole algorithm at this position? This is not where you are implementing the logic you are describing) and its not accurate (you write \"strictly greater\" but below you use \u003e\u003d). \n\nI believe you are trying to explain the issue that we discussed the other day, right? Here is a suggestion:\n\nWe use the value returned from GetNumObservations() to determine whether or not to dispatch a bucket. But it\u0027s important to note that this value is not necessarily exactly equal to the number of Observations in the Store. This is because new Observations are being added to the store and the the count is being incremented asynchronously with this method and non-transactionally. In particular note that it is possible that the value returned from GetNumObservations() may, temporarily, be negative. We do maintain the following invariant: Let n \u003d the value returned from GetNumObservations(). Then an invocation of GetObservations() by this same thread immediately afterwards will find at least n Observations. (The reason this invariant holds is that this is the only thread that ever deletes from the store or decrements the count. All other threads first add to the store, commit, and then increment the count.) This allows us to use the result of GetNumObservations() for conservative thresholding: We will not dispatch a bucket unless GetNumObservations() returns a value at least as large as the threshold.",
+      "range": {
+        "startLine": 310,
+        "startChar": 37,
+        "endLine": 313,
+        "endChar": 46
+      },
+      "revId": "059d4fe318df972ba6fc3d77e0722fa3688b4742",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e862f239_e9baecf0",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-19T01:16:26Z",
+      "side": 1,
+      "message": "Its a problem that bucket sizes can go negative because you are using an unsigned integer. Please change this to an int64. Then change the comment to:\n\nWe use a signed integer to represent bucket sizes because it is possible for the value to temporarily be negative. This might occur in the following situation: \n(a) Thread 1 adds Observations to the Store. \n(b) Thread 2 reads these Observations from the Store, deletes them, and\ndecrements the bucketSizes value.\n(c) Thread 1 increments the bucketSizes value.\n\nBetween (b) and (c) the value may be negative.",
+      "range": {
+        "startLine": 57,
+        "startChar": 24,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "059d4fe318df972ba6fc3d77e0722fa3688b4742",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7de87f3_1e628884",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-19T01:16:26Z",
+      "side": 1,
+      "message": "Note that this decrement may cause the value of bucketSizes[bKey] to, temporarily, be negative. See explanation of how this might occur above.",
+      "range": {
+        "startLine": 295,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 71
+      },
+      "revId": "059d4fe318df972ba6fc3d77e0722fa3688b4742",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
