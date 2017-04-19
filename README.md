@@ -2,22 +2,45 @@
 An extensible, privacy-preserving, user-data analysis pipeline.
 [go/cobalt-for-privacy](https://goto.google.com/cobalt-for-privacy)
 
-* Prerequisites
-  * Currently this repo has only been tested on Ubuntu.
+## Requirements
+  1. We only develop on Ubuntu Linux. You may or may not have success on other sytstems.
+  2. Python 2.7
 
-* One-time setup:
-    `cobaltb.py setup`
-  * This will setup the git submodules and will install dependencies in the sysroot directory.
-  See the [sysroot](#sysroot) section below for details.
+## One-time setup
+* Fetch the code, for example via
+`git clone https://fuchsia.googlesource.com/cobalt`
 
-* The script cobaltb.py orchestrates building and testing Cobalt.
+* Run `cobaltb.py setup`.
+  * This will set up the git submodules and will download dependencies into the sysroot directory.
+
+## Orchestration Script
+The Python script cobaltb.py in the root directory is used to orchestrate building, testing
+and deploying to Google Container Engine. (It was already used above for one-time setup.)
+
+* `cobaltb.py -h` for general help
+* `cobaltb.py <command> -h` for help on a command
+* `cobaltb.py <command> <subcommand> -h` for help on a sub-command
+
+## Build
+  * `cobaltb.py clean`
   * `cobaltb.py build`
-  * `cobaltb.py test`
-  * `cobaltb.py lint` to run the linters
-  * `cobaltb.py -h` for general help
 
-## Running the tests
-It is possible to run various subsets of the tests. Run `cobaltb.py test -h` to see the possible subsets.
+## Run the Tests
+  * `cobaltb.py test` This runs the whole suite of tests finally running the the end-to-end test
+  * It is possible to run subsets of the tests by passing the `--tests=` argument.
+  * See `cobaltb.py test -h`
+
+### The end-to-end test
+ * `cobaltb.py test --tests=e2e --verbose --verbose --verbose`
+This stands up a complete Cobalt system running locally:
+* An instance of Bigtable Emulator
+* The Shuffler
+* The Analyzer Service
+* The Report Master Service
+It then uses the the `test app` to send Observations to the Shuffler, uses the `observation querier` to wait
+until the Observations have arrived at the Analyzer, uses the `report client` library to generate a report and
+wait for the report to complete, and finally checks the result of the report.
+* The code for the end-to-end test is written in Go and is in the  `end_to_end_tests/src` directory.
 
 #### Memory-Store tests
 `./cobaltb.py test --tests=gtests`
