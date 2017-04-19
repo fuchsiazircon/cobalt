@@ -148,12 +148,33 @@ func (s *ShufflerServer) startServer() {
 // decryptEnvelope decrypts the incoming encoder message and returns the sealed
 // envelope or an error.
 func decryptEnvelope(encryptedMessage *cobalt.EncryptedMessage) (*cobalt.Envelope, error) {
-	// TODO(ukode): Add impl for decrypting the sealed envelope.
-	ciphertext := encryptedMessage.Ciphertext
-
-	c := util.NoOpCrypter{}
-
 	envelope := &cobalt.Envelope{}
-	err := proto.Unmarshal(c.Decrypt(ciphertext), envelope)
+	var err error
+
+	ciphertext := encryptedMessage.Ciphertext
+	decryptedBytes := []byte(ciphertext)
+	fingerprint := encryptedMessage.PublicKeyFingerprint
+	if fingerprint != nil {
+		// TODO(ukode): verify key fingerprint.
+
+		// verify encryption scheme
+		if encryptedMessage.Scheme != cobalt.EncryptedMessage_HYBRID_ECDH_V1 {
+			return envelope, grpc.Errorf(codes.InvalidArgument, "Only [%v] encryption scheme is supported.", cobalt.EncryptedMessage_HYBRID_ECDH_V1)
+		}
+
+		// extract private key for the given public_key fingerprint
+		privateKey := []byte("") // TODO
+		c := util.NewSymmetricCipherCrypter(privateKey)
+
+		// extract nonce
+		nonce := []byte("")
+
+		decryptedBytes, err = c.Decrypt(ciphertext, nonce)
+		if err != nil {
+			return envelope, err
+		}
+	}
+
+	err = proto.Unmarshal(decryptedBytes, envelope)
 	return envelope, err
 }
