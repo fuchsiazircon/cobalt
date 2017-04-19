@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24c4abc9_11146513",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-19T17:26:42Z",
+      "side": 1,
+      "message": "I put similar stuff in the related bug, and left the description here at a high level. I agree your comments might be more readable directly from the code. Replaced them.",
+      "parentUuid": "d0c65716_8e800632",
+      "range": {
+        "startLine": 310,
+        "startChar": 37,
+        "endLine": 313,
+        "endChar": 46
+      },
+      "revId": "059d4fe318df972ba6fc3d77e0722fa3688b4742",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e862f239_e9baecf0",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1dc5841e_dc1124b5",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-19T17:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e862f239_e9baecf0",
+      "range": {
+        "startLine": 57,
+        "startChar": 24,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "059d4fe318df972ba6fc3d77e0722fa3688b4742",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7de87f3_1e628884",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2017-04-19T01:16:26Z",
       "side": 1,
       "message": "Note that this decrement may cause the value of bucketSizes[bKey] to, temporarily, be negative. See explanation of how this might occur above.",
+      "range": {
+        "startLine": 295,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 71
+      },
+      "revId": "059d4fe318df972ba6fc3d77e0722fa3688b4742",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cda3b326_73e3ce67",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-19T17:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7de87f3_1e628884",
       "range": {
         "startLine": 295,
         "startChar": 2,
