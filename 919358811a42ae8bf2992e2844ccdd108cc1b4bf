@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3c38778_805de02c",
+        "filename": "algorithms/forculus/forculus_performance_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-04-20T01:46:58Z",
+      "side": 1,
+      "message": "Why not use clock() here? I know it captures CPU time and not user time, but the low precision of std::time (in seconds) was bothering me a little. Also, this is measuring a pretty CPU-intense activity, so it might be okay?\n\nWhen I ran the experiment with clock(), I got between 2.78 and 2.96 seconds, which is still blazing fast.",
+      "revId": "919358811a42ae8bf2992e2844ccdd108cc1b4bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
