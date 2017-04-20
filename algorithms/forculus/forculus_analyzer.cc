@@ -31,7 +31,7 @@ std::string ErrorString(const ForculusObservation& obs) {
   crypto::Base64Encode(obs.ciphertext(), &ciphertext);
   crypto::Base64Encode(obs.point_x(), &point_x);
   crypto::Base64Encode(obs.point_y(), &point_y);
-  return "ciphertext=" + ciphertext + " x=" + point_x + " y=" + point_y;
+  return ciphertext + "," + point_x + "," + point_y;
 }
 
 }  // namespace
@@ -41,6 +41,7 @@ ForculusAnalyzer::ForculusAnalyzer(const cobalt::ForculusConfig& config) :
 
 bool ForculusAnalyzer::AddObservation(uint32_t day_index,
     const ForculusObservation& obs) {
+  std::cout << ErrorString(obs) << std::endl;
   // Compute the epoch_index from the day_index.
   uint32_t epoch_index =
       EpochIndexFromDayIndex(day_index, config_.epoch_type());
