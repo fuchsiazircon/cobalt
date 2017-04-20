@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23e1f3f4_a5afbd5a",
+        "filename": "README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-04-20T23:58:35Z",
+      "side": 1,
+      "message": "nit: their",
+      "range": {
+        "startLine": 67,
+        "startChar": 40,
+        "endLine": 67,
+        "endChar": 44
+      },
+      "revId": "3e8a28802fb215fc8957b4a7e81b1242f0d6f0c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3e2a869_150fa2a5",
+        "filename": "README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-04-20T23:58:35Z",
+      "side": 1,
+      "message": "nit: Spacing",
+      "revId": "3e8a28802fb215fc8957b4a7e81b1242f0d6f0c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73e0923b_10efe200",
+        "filename": "README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-04-20T23:58:35Z",
+      "side": 1,
+      "message": "idem",
+      "revId": "3e8a28802fb215fc8957b4a7e81b1242f0d6f0c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
