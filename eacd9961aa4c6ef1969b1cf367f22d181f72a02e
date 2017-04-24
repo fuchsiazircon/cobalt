@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7e028b8_6cb05592",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-24T18:31:23Z",
+      "side": 1,
+      "message": "How about calling it use_gke_cobalt to make it explicit.",
+      "range": {
+        "startLine": 435,
+        "startChar": 28,
+        "endLine": 435,
+        "endChar": 44
+      },
+      "revId": "eacd9961aa4c6ef1969b1cf367f22d181f72a02e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
