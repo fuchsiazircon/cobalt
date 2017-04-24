@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6be3780b_cf9daca9",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-24T21:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99b30221_5b03af2e",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 15
+      },
+      "revId": "62ebc1fb7b6b865efa5de3767a3e1f9c6ffc35e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "610752c5_a3662f35",
         "filename": "shuffler/src/util/crypto_util.go",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "side": 1,
       "message": "Actually I\u0027m not sure where the nonce size of 16 in the C++ code came from. I chose it and I may have been wrong to do so. It seems like 12 bytes is the recommend nonce size for AES GCM regardless of the number of bits. So lets use that here and I\u0027ll change the C++ to be compatible.",
       "parentUuid": "610752c5_a3662f35",
+      "revId": "62ebc1fb7b6b865efa5de3767a3e1f9c6ffc35e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84d45c2f_ba7034f4",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-24T21:09:21Z",
+      "side": 1,
+      "message": "Yes, 12 bytes is the recommended nonce size for AES128. But to keep it consistent with C++ code, I used 16 as the nonce size. Reverted this to 12 bytes and NewGCM().",
+      "parentUuid": "1ae96109_9e65ed1a",
       "revId": "62ebc1fb7b6b865efa5de3767a3e1f9c6ffc35e5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
