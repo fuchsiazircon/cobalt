@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce04c5a9_2141ce8b",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-24T21:48:51Z",
+      "side": 1,
+      "message": "Makes more sense to put this TODO as a comment above line 154.",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 56
+      },
+      "revId": "f1029a6c6f6903d240de68dc20577bfd6f73641f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39303421_d9b0d8bb",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-24T21:48:51Z",
+      "side": 1,
+      "message": "Explicitly set the scheme field to NONE",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "f1029a6c6f6903d240de68dc20577bfd6f73641f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e5a0e26_d6d2739c",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-24T21:48:51Z",
+      "side": 1,
+      "message": "decrypt",
+      "range": {
+        "startLine": 34,
+        "startChar": 59,
+        "endLine": 34,
+        "endChar": 65
+      },
+      "revId": "f1029a6c6f6903d240de68dc20577bfd6f73641f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d01e254_b8d9d4d6",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-24T21:48:51Z",
+      "side": 1,
+      "message": "Why do you say this but then below demand that the key be 16 bytes?",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 77
+      },
+      "revId": "f1029a6c6f6903d240de68dc20577bfd6f73641f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "566b4877_5436fd44",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-24T21:48:51Z",
+      "side": 1,
+      "message": "nil",
+      "range": {
+        "startLine": 73,
+        "startChar": 57,
+        "endLine": 73,
+        "endChar": 62
+      },
+      "revId": "f1029a6c6f6903d240de68dc20577bfd6f73641f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3a028ec_03c70aed",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-24T21:48:51Z",
+      "side": 1,
+      "message": "Make this the member variable in SymmetricCipherCrypter instead of key so tha you don\u0027t have to construct a new one for each encryption or decryption.",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 36
+      },
+      "revId": "f1029a6c6f6903d240de68dc20577bfd6f73641f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
