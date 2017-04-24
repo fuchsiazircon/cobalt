@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e054935c_b34b7200",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-24T22:27:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce04c5a9_2141ce8b",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 56
+      },
+      "revId": "f1029a6c6f6903d240de68dc20577bfd6f73641f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39303421_d9b0d8bb",
         "filename": "shuffler/src/receiver/receiver_test.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-24T21:48:51Z",
       "side": 1,
       "message": "Explicitly set the scheme field to NONE",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "f1029a6c6f6903d240de68dc20577bfd6f73641f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6d242e1_c17438e8",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-24T22:27:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39303421_d9b0d8bb",
       "range": {
         "startLine": 76,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aa95d89e_f542d22e",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-24T22:27:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e5a0e26_d6d2739c",
+      "range": {
+        "startLine": 34,
+        "startChar": 59,
+        "endLine": 34,
+        "endChar": 65
+      },
+      "revId": "f1029a6c6f6903d240de68dc20577bfd6f73641f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d01e254_b8d9d4d6",
         "filename": "shuffler/src/util/crypto_util.go",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2017-04-24T21:48:51Z",
       "side": 1,
       "message": "Why do you say this but then below demand that the key be 16 bytes?",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 77
+      },
+      "revId": "f1029a6c6f6903d240de68dc20577bfd6f73641f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53d61222_6fbb87e2",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-24T22:27:56Z",
+      "side": 1,
+      "message": "Moved this comment below. It was a typo from the initial impl.",
+      "parentUuid": "6d01e254_b8d9d4d6",
       "range": {
         "startLine": 48,
         "startChar": 13,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e7fe851a_db5bac56",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-24T22:27:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "566b4877_5436fd44",
+      "range": {
+        "startLine": 73,
+        "startChar": 57,
+        "endLine": 73,
+        "endChar": 62
+      },
+      "revId": "f1029a6c6f6903d240de68dc20577bfd6f73641f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3a028ec_03c70aed",
         "filename": "shuffler/src/util/crypto_util.go",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2017-04-24T21:48:51Z",
       "side": 1,
       "message": "Make this the member variable in SymmetricCipherCrypter instead of key so tha you don\u0027t have to construct a new one for each encryption or decryption.",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 36
+      },
+      "revId": "f1029a6c6f6903d240de68dc20577bfd6f73641f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "036ab480_16424bda",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-24T22:27:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3a028ec_03c70aed",
       "range": {
         "startLine": 89,
         "startChar": 1,
