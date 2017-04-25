@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe29d979_4784224f",
+        "filename": "cobaltb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-25T21:16:26Z",
+      "side": 1,
+      "message": "How about analyzer\u0027s big table data",
+      "range": {
+        "startLine": 697,
+        "startChar": 30,
+        "endLine": 697,
+        "endChar": 38
+      },
+      "revId": "5787a26706961fda5be10a85b3b776d1e51000b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12961802_cf439d46",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-25T21:16:26Z",
+      "side": 1,
+      "message": "Exposing this at the api level seems a bit risky, if it is only used for testing purpose.",
+      "range": {
+        "startLine": 343,
+        "startChar": 27,
+        "endLine": 343,
+        "endChar": 39
+      },
+      "revId": "5787a26706961fda5be10a85b3b776d1e51000b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
