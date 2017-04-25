@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a4bf2f56_cf5d26ec",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-25T23:53:18Z",
+      "side": 1,
+      "message": "This code is inside of an else statement that guards against this already.",
+      "parentUuid": "457012fd_251fa7bf",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 47
+      },
+      "revId": "5787a26706961fda5be10a85b3b776d1e51000b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12961802_cf439d46",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 3
