@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c2480e4e_db72c6b5",
+        "filename": "cobaltb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-25T21:42:11Z",
+      "side": 1,
+      "message": "Yes I need to deal with that too. Currently I can deal with that by deleting the Bigtable and recreating it.",
+      "parentUuid": "fe29d979_4784224f",
+      "range": {
+        "startLine": 697,
+        "startChar": 30,
+        "endLine": 697,
+        "endChar": 38
+      },
+      "revId": "5787a26706961fda5be10a85b3b776d1e51000b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12961802_cf439d46",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-25T21:16:26Z",
       "side": 1,
       "message": "Exposing this at the api level seems a bit risky, if it is only used for testing purpose.",
+      "range": {
+        "startLine": 343,
+        "startChar": 27,
+        "endLine": 343,
+        "endChar": 39
+      },
+      "revId": "5787a26706961fda5be10a85b3b776d1e51000b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e82dfab_a7ad7dbf",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-25T21:42:11Z",
+      "side": 1,
+      "message": "This change that you are highlighting does not expose anything new. This is a public function on LevelDBStore just like Reset() is. All I have done is extracted part of what Reset() does.",
+      "parentUuid": "12961802_cf439d46",
       "range": {
         "startLine": 343,
         "startChar": 27,
