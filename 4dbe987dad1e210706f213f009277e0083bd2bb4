@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b509ad5_b1eaf920",
+        "filename": "shuffler/src/receiver/receiver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-25T00:17:23Z",
+      "side": 1,
+      "message": "why did you make this change?",
+      "range": {
+        "startLine": 151,
+        "startChar": 1,
+        "endLine": 151,
+        "endChar": 14
+      },
+      "revId": "4dbe987dad1e210706f213f009277e0083bd2bb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6909ee4_5d53d6c0",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-25T00:17:23Z",
+      "side": 1,
+      "message": "SymmetricCipherCrypter implements the Crypter interface using AEAD.\n\nor\n\nSymmetricCipherCrypter implements the Crypter interface using AES-128 GCM.",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 75
+      },
+      "revId": "4dbe987dad1e210706f213f009277e0083bd2bb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7d6e91e_09e03d25",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-25T00:17:23Z",
+      "side": 1,
+      "message": "This reference is not very useful. When I go to this page I see lots of things that are not a description of AEAD and then for AEAD it says:\n\nAEAD is a cipher mode providing authenticated encryption with associated data. For a description of the methodology, see\n\nhttps://en.wikipedia.org/wiki/Authenticated_encryption\n\nI think you should just omit this.",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 40
+      },
+      "revId": "4dbe987dad1e210706f213f009277e0083bd2bb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83edbe1c_6253479b",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-25T00:17:23Z",
+      "side": 1,
+      "message": "This is not a \"Block\". aes.NewCipher() returned a \"Block\" but cipher.NewGCM() does not. If you want a comment here I would write\n\n\"Underlying implementation of AES GCM.\".",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "4dbe987dad1e210706f213f009277e0083bd2bb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "905434da_35322ee0",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-25T00:17:23Z",
+      "side": 1,
+      "message": "This phrasing is confusing. It makes it sound as if the user has a choice and that he should use 16 bytes if he wants to get AES-128. How about\n\nAlso you should be consistent about whether or not AES is an implementation detail or part of the contract. You have \"aes\" in the parameter name so it seems as if AES is part of the contract. So maybe you should change the name of the class to AES128GCMCrypter.\n\nOtherwise stick with SymmetricCipherCrypter but then don\u0027t call the parameter aes_key. Instead call it just |key|.",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 71
+      },
+      "revId": "4dbe987dad1e210706f213f009277e0083bd2bb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c7f4662_88304711",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-25T00:17:23Z",
+      "side": 1,
+      "message": "Again if you are going to make AES-128 GCM part of the contract then consider changing the name. Otherwise don\u0027t explicitly promise it.",
+      "range": {
+        "startLine": 54,
+        "startChar": 38,
+        "endLine": 55,
+        "endChar": 59
+      },
+      "revId": "4dbe987dad1e210706f213f009277e0083bd2bb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65f3c532_5047adbb",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-25T00:17:23Z",
+      "side": 1,
+      "message": "Either get rid of the constant |keySize| or else refer to it here instead of explicitly saying \"16\".",
+      "range": {
+        "startLine": 58,
+        "startChar": 44,
+        "endLine": 58,
+        "endChar": 52
+      },
+      "revId": "4dbe987dad1e210706f213f009277e0083bd2bb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcef235e_1db4a1fc",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-04-25T00:17:23Z",
+      "side": 1,
+      "message": "You shouldn\u0027t panic here because c.aesgcm really can be nil if, for example, on line 64 aes.NewCipher() returned an error. Only panic in the case the case that the condition can only happen due to your own programming error. In this case return an error. Similarly in the Decrypt() method.",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 7
+      },
+      "revId": "4dbe987dad1e210706f213f009277e0083bd2bb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
