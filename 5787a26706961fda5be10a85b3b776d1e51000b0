@@ -49,6 +49,29 @@
     },
     {
       "key": {
+        "uuid": "457012fd_251fa7bf",
+        "filename": "shuffler/src/shuffler_main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-25T23:02:31Z",
+      "side": 1,
+      "message": "This would fail if useMemStore is true and also deleteAllData is true. Maybe do this only if memstore is not enabled.",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 47
+      },
+      "revId": "5787a26706961fda5be10a85b3b776d1e51000b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12961802_cf439d46",
         "filename": "shuffler/src/storage/leveldb_store.go",
         "patchSetId": 3
@@ -84,6 +107,30 @@
       "side": 1,
       "message": "This change that you are highlighting does not expose anything new. This is a public function on LevelDBStore just like Reset() is. All I have done is extracted part of what Reset() does.",
       "parentUuid": "12961802_cf439d46",
+      "range": {
+        "startLine": 343,
+        "startChar": 27,
+        "endLine": 343,
+        "endChar": 39
+      },
+      "revId": "5787a26706961fda5be10a85b3b776d1e51000b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "442b3f96_278becac",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 5105
+      },
+      "writtenOn": "2017-04-25T23:02:31Z",
+      "side": 1,
+      "message": "you are right. I thought this was a change in Store interface. lgtm.",
+      "parentUuid": "7e82dfab_a7ad7dbf",
       "range": {
         "startLine": 343,
         "startChar": 27,
