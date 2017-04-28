@@ -20,12 +20,12 @@ import (
 	"testing"
 )
 
-func TestSymmetricCipherCrypter(t *testing.T) {
+func TestSymmetricCipher(t *testing.T) {
 	const nonceSize = 12
 
 	// test for an invalid key with length != 16 bytes
 	key := []byte("AES256Key")
-	_, err := NewSymmetricCipherCrypter(key)
+	_, err := NewSymmetricCipher(key)
 	if err == nil {
 		t.Errorf("expected error for invalid key")
 		return
@@ -33,9 +33,9 @@ func TestSymmetricCipherCrypter(t *testing.T) {
 
 	// Use a 16 byte key to select AES-128
 	key = []byte("AES256Key-16Char")
-	c, err := NewSymmetricCipherCrypter(key)
+	c, err := NewSymmetricCipher(key)
 	if err != nil {
-		t.Errorf("Unable to initialize test SymmetricCipherCrypter: %v", err)
+		t.Errorf("Unable to initialize test SymmetricCipher: %v", err)
 		return
 	}
 
@@ -76,4 +76,49 @@ func TestSymmetricCipherCrypter(t *testing.T) {
 			return
 		}
 	}
+}
+
+func TestHybridCipher(t *testing.T) {
+	privateKey, publicKey, _, _, err := generateECKey()
+	if err != nil {
+		t.Errorf("%v", err)
+	}
+
+	hybridCipher := NewHybridCipher(privateKey, publicKey)
+
+	plaintext := `
+	Whose woods these are I think I know.
+  His house is in the village though;
+  He will not see me stopping here
+  To watch his woods fill up with snow.
+
+  My little horse must think it queer
+  To stop without a farmhouse near
+  Between the woods and frozen lake
+  The darkest evening of the year.
+
+  He gives his harness bells a shake
+  To ask if there is some mistake.
+  The only other sound’s the sweep
+  Of easy wind and downy flake.
+
+  The woods are lovely, dark and deep,
+  But I have promises to keep,
+  And miles to go before I sleep,
+  And miles to go before I sleep.
+	`
+
+	ciphertext, err := hybridCipher.Encrypt([]byte(plaintext))
+	if err != nil {
+		t.Errorf("%v", err)
+	}
+
+	recoveredText, err := hybridCipher.Decrypt(ciphertext)
+	if err != nil {
+		t.Errorf("%v", err)
+	}
+	if string(recoveredText) != plaintext {
+		t.Errorf("recoveredText=[%s]", string(recoveredText))
+	}
+
 }
