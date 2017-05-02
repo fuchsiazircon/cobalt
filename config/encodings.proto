@@ -58,7 +58,7 @@ message RapporConfig {
   uint32 num_bloom_bits = 1;
 
   // h = the number of hashes. This must satisfy
-  // 1 <= h <  8
+  // 1 <= h <=  8
   uint32 num_hashes = 2;
 
   // m = the number of cohorts. This must satisfy

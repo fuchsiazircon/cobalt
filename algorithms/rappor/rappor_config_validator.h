@@ -43,6 +43,8 @@ class RapporConfigValidator {
   bool valid();
 
   uint32_t num_bits();
+  uint32_t num_hashes();
+  uint32_t num_cohorts();
 
   // Returns the bit-index of |category| or -1 if |category| is not one of the
   // basic RAPPOR categories (or if this object was not initialized with a
@@ -62,6 +64,8 @@ class RapporConfigValidator {
   // Used only in string RAPPOR
   uint32_t num_hashes_;
   uint32_t num_cohorts_;
+  // This is the least power of 2 greater than or equal to num_cohorts_.
+  uint32_t num_cohorts_2_power_;
 
   // Used only in Basic RAPPOR. |categories_| is the list of all
   // categories. The keys to |category_to_bit_index_| are serialized

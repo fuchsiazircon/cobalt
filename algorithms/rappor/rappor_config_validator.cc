@@ -19,9 +19,12 @@
 #include <vector>
 
 #include "./observation.pb.h"
+#include "util/crypto_util/hash.h"
 
 namespace cobalt {
 namespace rappor {
+
+using crypto::hash::DIGEST_SIZE;
 
 namespace {
 // Factors out some common validation logic.
@@ -86,25 +89,48 @@ bool ExtractCategories(const BasicRapporConfig& config,
   return true;
 }
 
+// Returns the least power of 2 greater than or equal to x.
+uint32_t Min2PowerAbove(uint32_t x) {
+  int exponent = 0;
+  uint32_t result = 1;
+  while (x) {
+    x >> 1;
+    result << 1;
+  }
+  return result;
+}
+
 }  // namespace
 
+// Constructor for String RAPPOR
 RapporConfigValidator::RapporConfigValidator(const RapporConfig& config)
     : prob_0_becomes_1_(config.prob_0_becomes_1()),
       prob_1_stays_1_(config.prob_1_stays_1()),
       num_bits_(config.num_bloom_bits()),
       num_hashes_(config.num_hashes()),
-      num_cohorts_(config.num_cohorts()) {
+      num_cohorts_(config.num_cohorts()),
+      num_cohorts_2_power(Min2PowerAbove(num_cohorts_)) {
   valid_ = false;
   if (!CommonValidate(prob_0_becomes_1_, prob_1_stays_1_, config.prob_rr())) {
     return;
   }
   if (num_bits_ < 1 || num_bits_ >= 1024) {
+    VLOG(3) << "For k = num_bits we require 1 < k < 1024.";
     return;
   }
-  if (num_hashes_ < 1 || num_hashes_ >= 8 || num_hashes_ >= num_bits_) {
+  if (num_hashes_ < 1 || num_hashes_ > 8 || num_hashes_ >= num_bits_) {
+    VLOG(3) << "For k = num_bits and h = num_hashes we require  1 <= h <= 8 "
+               "and h < k.";
+    return;
+  }
+  if (num_hashes_ * 2 < DIGEST_SIZE) {
+    // This should not happen unless DIGEST_SIZE is changed to a value that is
+    // too small.
+    VLOG(3) << "DIGEST_SIZE too small for number of hashes: " << DIGEST_SIZE;
     return;
   }
   if (num_cohorts_ < 1 || num_cohorts_ >= 1024) {
+    VLOG(3) << "For m = num_cohorts we require 1 <= m < 1024.";
     return;
   }
   valid_ = true;
@@ -150,6 +176,8 @@ float RapporConfigValidator::prob_1_stays_1() { return prob_1_stays_1_; }
 bool RapporConfigValidator::valid() { return valid_; }
 
 uint32_t RapporConfigValidator::num_bits() { return num_bits_; }
+uint32_t RapporConfigValidator::num_hashes() { return num_hashes_; }
+uint32_t RapporConfigValidator::num_cohorts() { return num_cohorts_; }
 
 // Returns the bit-index of |category| or -1 if |category| is not one of the
 // basic RAPPOR categories (or if this object was not initialized with a

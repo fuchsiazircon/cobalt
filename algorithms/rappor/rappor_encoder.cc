@@ -15,9 +15,12 @@
 #include "algorithms/rappor/rappor_encoder.h"
 
 #include <glog/logging.h>
+
+#include <cstring>
 #include <map>
 #include <vector>
 
+#include "util/crypto_util/mac.h"
 #include "util/crypto_util/random.h"
 
 namespace cobalt {
@@ -45,15 +48,107 @@ std::string DebugString(const ValuePart& value) {
   return stream.str();
 }
 
+// Derives a cohort number from the given client secret. We first hash the
+// secret (more precisely we compute HMAC_0 of the secret) and then interpret
+// the first 8 bytes of the hash as an integer and mod by the number of cohorts.
+// Returns UINT32_MAX to indicate failure.
+uint32_t DeriveCohortFromSecret(const ClientSecret& client_secret,
+                                uint32_t num_cohorts) {
+  byte hashed_value[crypto::hmac::TAG_SIZE];
+  static const uint8_t kZeroKey = 0;
+  if (!HMAC(&kZeroKey, sizeof(kZeroKey), client_secret_.data(),
+            ClientSecret::kNumSecretBytes, hashed_value)) {
+    VLOG(3) << "HMAC() failed!";
+    return UINT32_MAX;
+  }
+
+  return *(reinterpret_cast<uint64_t*>(hashed_value)) % num_cohorts;
+}
+
+// Derives a cohort number from the given client secret. We first hash the
+// secret (more precisely we compute HMAC_0 of the secret) and then interpret
+// the first 8 bytes of the hash as an integer and mod by the number of cohorts.
+// Returns UINT32_MAX to indicate failure.
+uint32_t DeriveCohortFromSecret(const ClientSecret& client_secret,
+                                uint32_t num_cohorts) {
+  byte hashed_value[crypto::hmac::TAG_SIZE];
+  static const uint8_t kZeroKey = 0;
+  if (!HMAC(&kZeroKey, sizeof(kZeroKey), client_secret_.data(),
+            ClientSecret::kNumSecretBytes, hashed_value)) {
+    VLOG(3) << "HMAC() failed!";
+    return UINT32_MAX;
+  }
+
+  return *(reinterpret_cast<uint64_t*>(hashed_value)) % num_cohorts;
+}
+
+// Flips the bits in |data| using the given probabilites and the given RNG.
+//
+// p = prob_0_becomes_1
+// q = prob_1_stays_1
+void FlipBits(double p, double q, crypto::Random* random, std::string* data) {
+  for (int i = 0; i < data->size(); i++) {
+    byte p_mask = random->RandomBits(p);
+    byte q_mask = random->RandomBits(q);
+    data->at(i) = (p_mask & ~data->at(i)) | (q_mask & data->at(i));
+  }
+}
+
 }  // namespace
 
 RapporEncoder::RapporEncoder(const RapporConfig& config,
                              ClientSecret client_secret)
     : config_(new RapporConfigValidator(config)),
       random_(new crypto::Random()),
-      client_secret_(std::move(client_secret)) {}
+      client_secret_(std::move(client_secret)),
+      cohort_num_(
+          DeriveCohortFromSecret(client_secret, config_->num_cohorts())) {}
 
 RapporEncoder::~RapporEncoder() {}
+
+std::string RapporEncoder::MakeBloomBits(const ValuePart& value) {
+  uint32_t num_bits = config_->num_bits();
+  uint32_t num_bytes = (num_bits + 7) / 8;
+  uint32_t num_hashes = config_->num_hashes();
+
+  std::string serialized_value;
+  value.SerializeToString(&serialized_value);
+
+  // We append the cohort to the value before hashing.
+  byte hash_input[serialized_value.size() + sizeof(cohort_num_)];
+  std::memcpy(hash_input, &serialized_value[0], serialized_value.size());
+  std::memcpy(hash_input + serialized_value.size(), &cohort_num_,
+              sizeof(cohort_num_));
+
+  // Now we hash |hash_input| into |hashed_value|.
+  // We are going to use two bytes of |hashed_value| for each hash in the Bloom
+  // filter so we need DIGEST_SIZE to be at least num_hashes*2. This should have
+  // already been checked at config validation time.
+  CHECK(DIGEST_SIZE >= num_hashes * 2);
+  byte hashed_value[DIGEST_SIZE];
+  if (!crypto::hash::Hash(hash_input, sizeof(hash_input), hashed_value)) {
+    VLOG(3) << "Hash() failed";
+    return "";
+  }
+
+  // Initialize data to a string of all zero bytes.
+  // (The C++ Protocol Buffer API uses string to represent an array of bytes.)
+  std::string data(num_bytes, static_cast<char>(0));
+  for (size_t hash_index = 0; hash_index < num_hashes; hash_index++) {
+    // Each bloom filter consumes two bytes of |hashed_value|.
+    uint32_t bit_index =
+        (*reinterpret_cast<uint16_t*>(&hashed_value[hash_index * 2])) %
+        num_bits;
+
+    // Indexed from the right, i.e. the least-significant bit.
+    uint32_t byte_index = bit_index / 8;
+    uint32_t bit_in_byte_index = bit_index % 8;
+    // Set the appropriate bit.
+    data[num_bytes - (byte_index + 1)] |= 1 << bit_in_byte_index;
+  }
+
+  return data;
+}
 
 Status RapporEncoder::Encode(const ValuePart& value,
                              RapporObservation* observation_out) {
@@ -64,10 +159,25 @@ Status RapporEncoder::Encode(const ValuePart& value,
     VLOG(3) << "client_secret is not valid";
     return kInvalidConfig;
   }
+  if (cohort_num_ == UINT32_MAX) {
+    VLOG(3) << "Unable to derive cohort from client_secret.";
+    return kInvalidConfig;
+  }
 
-  // TODO(rudominer) Replace this with a real implementation.
-  observation_out->set_cohort(42);
-  observation_out->set_data(value.string_value());
+  std::string data = MakeBloomBits(value);
+  if (data.empty()) {
+    VLOG(3) << "MakeBloomBits failed on input: " << DebugString(value);
+    return kInvalidInput;
+  }
+
+  // TODO(rudominer) Consider supporting prr in future versions of Cobalt.
+
+  // Randomly flip some of the bits based on the probabilities p and q.
+  FlipBits(config_->prob_0_becomes_1(), config_->prob_1_stays_1(),
+           random_.get(), &data);
+
+  observation_out->set_cohort(cohort_num_);
+  observation_out->set_data(data);
   return kOK;
 }
 
@@ -112,13 +222,9 @@ Status BasicRapporEncoder::Encode(const ValuePart& value,
   // TODO(rudominer) Consider supporting prr in future versions of Cobalt.
 
   // Randomly flip some of the bits based on the probabilities p and q.
-  double p = config_->prob_0_becomes_1();
-  double q = config_->prob_1_stays_1();
-  for (int i = 0; i < num_bytes; i++) {
-    byte p_mask = random_->RandomBits(p);
-    byte q_mask = random_->RandomBits(q);
-    data[i] = (p_mask & ~data[i]) | (q_mask & data[i]);
-  }
+  FlipBits(config_->prob_0_becomes_1(), config_->prob_1_stays_1(),
+           random_.get(), &data);
+
   observation_out->set_data(data);
   return kOK;
 }

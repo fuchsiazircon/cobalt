@@ -59,9 +59,14 @@ class RapporEncoder {
     random_ = std::move(random);
   }
 
+  // Generates the array of bloom bits derived from |value|. Returns the
+  // empty string on error.
+  std::string MakeBloomBits(const ValuePart& value);
+
   std::unique_ptr<RapporConfigValidator> config_;
   std::unique_ptr<crypto::Random> random_;
   encoder::ClientSecret client_secret_;
+  uint32_t cohort_num_;
 };
 
 // Performs encoding for Basic RAPPOR, a.k.a Categorical RAPPOR. No cohorts
