@@ -116,6 +116,30 @@
       "revId": "5e922e7d377c832b0c30619f026f2600bbdae878",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11ff8393_9207e9a7",
+        "filename": "shuffler/src/util/elliptic_util.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 12201
+      },
+      "writtenOn": "2017-05-02T19:02:59Z",
+      "side": 1,
+      "message": "(s/square root/square/)",
+      "parentUuid": "1ec16acf_90760021",
+      "range": {
+        "startLine": 95,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "5e922e7d377c832b0c30619f026f2600bbdae878",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
