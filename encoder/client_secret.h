@@ -26,7 +26,6 @@ namespace encoder {
 
 using crypto::byte;
 
-
 // A ClientSecret is a wrapper around an array of bytes containing
 // random bytes from a CSPRNG. Clients should invoke GenerateNewSecret()
 // once, and then permanently and securely save the token returned by
@@ -37,14 +36,10 @@ using crypto::byte;
 class ClientSecret {
  public:
   // Move constructor
-  ClientSecret(ClientSecret&& other) {
-    bytes_ = std::move(other.bytes_);
-  }
+  ClientSecret(ClientSecret&& other) { bytes_ = std::move(other.bytes_); }
 
   // Copy constructor
-  ClientSecret(const ClientSecret& other) {
-    bytes_ = other.bytes_;
-  }
+  ClientSecret(const ClientSecret& other) { bytes_ = other.bytes_; }
 
   bool operator==(const ClientSecret& other) const {
     if (!valid() || !other.valid()) {
@@ -66,9 +61,7 @@ class ClientSecret {
 
   // Is this ClientSecret valid? An invalid ClientSecret may occur when an
   // invalid token is passed to FromToken(), or after a move occurs.
-  bool valid() const {
-    return !bytes_.empty();
-  }
+  bool valid() const { return !bytes_.empty(); }
 
   // Returns a token that may be used to reconstitute this ClientSecret
   // using the FromToken() function. Returns the empty string if this
@@ -77,9 +70,7 @@ class ClientSecret {
   // This method is not thread safe.
   std::string GetToken();
 
-  const byte* const  data() {
-    return bytes_.data();
-  }
+  const byte* const data() const { return bytes_.data(); }
 
   static const size_t kNumSecretBytes = 16;
 
