@@ -140,6 +140,30 @@
       "revId": "5e922e7d377c832b0c30619f026f2600bbdae878",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86c9a20a_4eed5782",
+        "filename": "shuffler/src/util/elliptic_util.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-05-02T20:11:15Z",
+      "side": 1,
+      "message": "Yup, that makes sense. Had to refresh my memory of quadratic residues. Computing the Jacobi symbol (a|p) before trying to extract square root should be faster, but we probably don\u0027t need to optimize to that extent.",
+      "parentUuid": "11ff8393_9207e9a7",
+      "range": {
+        "startLine": 95,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 44
+      },
+      "revId": "5e922e7d377c832b0c30619f026f2600bbdae878",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
