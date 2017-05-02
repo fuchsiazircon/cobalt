@@ -22,15 +22,74 @@
 
 namespace cobalt {
 namespace rappor {
-namespace testing {
 
 using encoder::ClientSecret;
+
+TEST(RapporConfigValidatorTest, TestMinPower2Above) {
+  EXPECT_EQ(1, RapporConfigValidator::MinPower2Above(0));
+  EXPECT_EQ(1, RapporConfigValidator::MinPower2Above(1));
+  EXPECT_EQ(2, RapporConfigValidator::MinPower2Above(2));
+  EXPECT_EQ(4, RapporConfigValidator::MinPower2Above(3));
+  EXPECT_EQ(4, RapporConfigValidator::MinPower2Above(4));
+  EXPECT_EQ(8, RapporConfigValidator::MinPower2Above(5));
+  EXPECT_EQ(8, RapporConfigValidator::MinPower2Above(6));
+  EXPECT_EQ(8, RapporConfigValidator::MinPower2Above(7));
+  EXPECT_EQ(8, RapporConfigValidator::MinPower2Above(8));
+  EXPECT_EQ(16, RapporConfigValidator::MinPower2Above(9));
+  EXPECT_EQ(16, RapporConfigValidator::MinPower2Above(10));
+  EXPECT_EQ(16, RapporConfigValidator::MinPower2Above(11));
+  EXPECT_EQ(16, RapporConfigValidator::MinPower2Above(12));
+  EXPECT_EQ(16, RapporConfigValidator::MinPower2Above(13));
+  EXPECT_EQ(16, RapporConfigValidator::MinPower2Above(14));
+  EXPECT_EQ(16, RapporConfigValidator::MinPower2Above(15));
+  EXPECT_EQ(16, RapporConfigValidator::MinPower2Above(16));
+  EXPECT_EQ(32, RapporConfigValidator::MinPower2Above(17));
+}
+
+TEST(RapporConfigValidatorTest, TestConstructor) {
+  RapporConfig config;
+  config.set_prob_0_becomes_1(0.3);
+  config.set_prob_1_stays_1(0.7);
+  config.set_num_bloom_bits(64);
+  config.set_num_hashes(5);
+
+  config.set_num_cohorts(100);
+  auto validator = RapporConfigValidator(config);
+  EXPECT_EQ(128, validator.num_cohorts_2_power());
+
+  config.set_num_cohorts(200);
+  validator = RapporConfigValidator(config);
+  EXPECT_EQ(256, validator.num_cohorts_2_power());
+
+  config.set_num_cohorts(300);
+  validator = RapporConfigValidator(config);
+  EXPECT_EQ(512, validator.num_cohorts_2_power());
+
+  config.set_num_cohorts(400);
+  validator = RapporConfigValidator(config);
+  EXPECT_EQ(512, validator.num_cohorts_2_power());
+
+  config.set_num_cohorts(500);
+  validator = RapporConfigValidator(config);
+  EXPECT_EQ(512, validator.num_cohorts_2_power());
+
+  config.set_num_cohorts(600);
+  validator = RapporConfigValidator(config);
+  EXPECT_EQ(1024, validator.num_cohorts_2_power());
+
+  config.set_num_cohorts(1023);
+  validator = RapporConfigValidator(config);
+  EXPECT_EQ(1024, validator.num_cohorts_2_power());
+
+  config.set_num_cohorts(1024);
+  validator = RapporConfigValidator(config);
+  EXPECT_EQ(1024, validator.num_cohorts_2_power());
+}
 
 // Constructs a RapporEncoder with the given |config|, invokes
 // encode() with a dummy string, and checks that the returned status is
 // either kOK or kInvalidConfig, whichever is expected.
-void TestRapporConfig(const RapporConfig& config,
-                      Status expected_status,
+void TestRapporConfig(const RapporConfig& config, Status expected_status,
                       int caller_line_number) {
   // Make a ClientSecret once and statically store the token.
   static const std::string kClientSecretToken =
@@ -46,7 +105,7 @@ void TestRapporConfig(const RapporConfig& config,
 
 // A macro to invoke testRapporConfig and pass it the current line number.
 #define TEST_RAPPOR_CONFIG(config, expected_status) \
-    (TestRapporConfig(config, expected_status, __LINE__))
+  (TestRapporConfig(config, expected_status, __LINE__))
 
 // Tests the validation of config for String RAPPOR.
 TEST(RapporEncoderTest, StringRapporConfigValidation) {
@@ -171,14 +230,13 @@ TEST(RapporEncoderTest, StringRapporConfigValidation) {
 // encode() with a dummy string, and checks that the returned status is
 // either kOK or kInvalidConfig, whichever is expected.
 void TestBasicRapporConfig(const BasicRapporConfig& config,
-                           Status expected_status,
-                           int caller_line_number) {
+                           Status expected_status, int caller_line_number) {
   // Make a ClientSecret once and statically store the token.
   static const std::string kClientSecretToken =
       ClientSecret::GenerateNewSecret().GetToken();
   // Each time this function is invoked reconstitute the secret from the token.
   BasicRapporEncoder encoder(config,
-      ClientSecret::FromToken(kClientSecretToken));
+                             ClientSecret::FromToken(kClientSecretToken));
   BasicRapporObservation obs;
   ValuePart value;
   value.set_string_value("cat");
@@ -188,7 +246,7 @@ void TestBasicRapporConfig(const BasicRapporConfig& config,
 
 // A macro to invoke TestBasicRapporConfig and pass it the current line number.
 #define TEST_BASIC_RAPPOR_CONFIG(config, expected_status) \
-    (TestBasicRapporConfig(config, expected_status, __LINE__))
+  (TestBasicRapporConfig(config, expected_status, __LINE__))
 
 // Tests the validation of config for Basic RAPPOR.
 TEST(RapporEncoderTest, BasicRapporConfigValidation) {
@@ -324,7 +382,7 @@ void DoBasicRapporNoRandomnessTest(int num_categories, bool q_is_one) {
   static const std::string kClientSecretToken =
       ClientSecret::GenerateNewSecret().GetToken();
   BasicRapporEncoder encoder(config,
-      ClientSecret::FromToken(kClientSecretToken));
+                             ClientSecret::FromToken(kClientSecretToken));
 
   // The expected number of bits in the encoding is the least multiple of 8
   // greater than or equal to num_categories.
@@ -338,8 +396,8 @@ void DoBasicRapporNoRandomnessTest(int num_categories, bool q_is_one) {
     ValuePart value;
     value.set_string_value(category_name);
     ASSERT_EQ(kOK, encoder.Encode(value, &obs)) << category_name;
-    auto expected_pattern = BuildBitPatternString(expected_num_bits, i,
-        index_char, other_char);
+    auto expected_pattern =
+        BuildBitPatternString(expected_num_bits, i, index_char, other_char);
     EXPECT_EQ(DataToBinaryString(obs.data()), expected_pattern);
   }
 }
@@ -349,7 +407,7 @@ void DoBasicRapporNoRandomnessTest(int num_categories, bool q_is_one) {
 // involved in the encoded string.
 TEST(BasicRapporEncoderTest, NoRandomness) {
   // We test with between 2 and 50 categories.
-  for (int num_categories = 2; num_categories <=50; num_categories++) {
+  for (int num_categories = 2; num_categories <= 50; num_categories++) {
     // See comments at DoBasicRapporNoRandomnessTest.
     DoBasicRapporNoRandomnessTest(num_categories, true);
     DoBasicRapporNoRandomnessTest(num_categories, false);
@@ -360,7 +418,8 @@ TEST(BasicRapporEncoderTest, NoRandomness) {
 class BasicRapporDeterministicTest : public ::testing::Test {
  protected:
   std::unique_ptr<BasicRapporEncoder> BuildEncoder(float prob_0_becomes_1,
-    float prob_1_stays_1, int num_categories) {
+                                                   float prob_1_stays_1,
+                                                   int num_categories) {
     // Configure BasicRappor.
     BasicRapporConfig config;
     config.set_prob_0_becomes_1(prob_0_becomes_1);
@@ -376,8 +435,8 @@ class BasicRapporDeterministicTest : public ::testing::Test {
         config, ClientSecret::FromToken(kClientSecretToken)));
 
     // Give the encoder a deterministic RNG.
-    encoder->SetRandomForTesting(std::unique_ptr<crypto::Random>(
-        new crypto::DeterministicRandom()));
+    encoder->SetRandomForTesting(
+        std::unique_ptr<crypto::Random>(new crypto::DeterministicRandom()));
 
     return encoder;
   }
@@ -395,10 +454,11 @@ class BasicRapporDeterministicTest : public ::testing::Test {
   // selected category is prob_1_stays_1 and the expected number of 1'1 in
   // all other bit positions is prob_0_becomes_1.
   void DoChiSquaredTest(float prob_0_becomes_1, float prob_1_stays_1,
-      int num_categories, int selected_category, double chi_squared_threshold) {
+                        int num_categories, int selected_category,
+                        double chi_squared_threshold) {
     // Build the encoder
-    auto encoder = BuildEncoder(prob_0_becomes_1, prob_1_stays_1,
-        num_categories);
+    auto encoder =
+        BuildEncoder(prob_0_becomes_1, prob_1_stays_1, num_categories);
 
     // Sample 1000 observations of the selected category and collect the bit
     // counts
@@ -435,8 +495,7 @@ class BasicRapporDeterministicTest : public ::testing::Test {
     // other than the selected category.
     const double expected_1 =
         static_cast<double>(kNumTrials) * prob_0_becomes_1;
-    const double expected_0 =
-        static_cast<double>(kNumTrials) - expected_1;
+    const double expected_0 = static_cast<double>(kNumTrials) - expected_1;
 
     // For each of the bit positions, perform the chi-squared test.
     for (int bit_index = 0; bit_index < num_categories; bit_index++) {
@@ -455,15 +514,16 @@ class BasicRapporDeterministicTest : public ::testing::Test {
 
         // Compute and check the Chi-Squared value.
         double chi_squared =
-          delta_1*delta_1/exp_1 + delta_0*delta_0/exp_0;
+            delta_1 * delta_1 / exp_1 + delta_0 * delta_0 / exp_0;
 
-        EXPECT_TRUE(chi_squared < chi_squared_threshold) << "chi_squared=" <<
-            chi_squared << " chi_squared_threshold=" << chi_squared_threshold <<
-            " bit_index=" << bit_index << " delta_0=" << delta_0 <<
-            " delta_1=" <<delta_1 << " num_categories=" << num_categories <<
-            " selected_category=" << selected_category <<
-            " prob_0_becomes_1=" << prob_0_becomes_1 <<
-            " prob_1_stays_1=" << prob_1_stays_1;
+        EXPECT_TRUE(chi_squared < chi_squared_threshold)
+            << "chi_squared=" << chi_squared
+            << " chi_squared_threshold=" << chi_squared_threshold
+            << " bit_index=" << bit_index << " delta_0=" << delta_0
+            << " delta_1=" << delta_1 << " num_categories=" << num_categories
+            << " selected_category=" << selected_category
+            << " prob_0_becomes_1=" << prob_0_becomes_1
+            << " prob_1_stays_1=" << prob_1_stays_1;
       }
     }
   }
@@ -475,9 +535,9 @@ TEST_F(BasicRapporDeterministicTest, ChiSquaredTest) {
   // keep the testing time reasonable we don't test every combination but
   // rather step through the num_categories by 7 and use at most 3 selected
   // categories for each num_categories.
-  for (int num_categories = 2; num_categories < 40; num_categories+=7) {
+  for (int num_categories = 2; num_categories < 40; num_categories += 7) {
     for (int selected_category = 0; selected_category < num_categories;
-        selected_category+=(num_categories/3 + 1)) {
+         selected_category += (num_categories / 3 + 1)) {
       // The first two parameters are p and q.
       //
       // The last parameter is the chi-squared value to use. Notice that these
@@ -496,18 +556,16 @@ TEST_F(BasicRapporDeterministicTest, ChiSquaredTest) {
 // Test that BasicRapporEncoder::Encode() returns kInvalidArgument if a category
 // name is used that is not one of the registered categories.
 TEST(BasicRapporEncoderTest, BadCategory) {
-  // Configure Basic RAPPOR with two categories, "dog" and "cat".
+  // Configure String RAPPOR.
   BasicRapporConfig config;
   config.set_prob_0_becomes_1(0.3);
   config.set_prob_1_stays_1(0.7);
-  config.mutable_string_categories()->add_category("dog");
-  config.mutable_string_categories()->add_category("cat");
 
   // Construct a BasicRapporEncoder.
   static const std::string kClientSecretToken =
       ClientSecret::GenerateNewSecret().GetToken();
   BasicRapporEncoder encoder(config,
-      ClientSecret::FromToken(kClientSecretToken));
+                             ClientSecret::FromToken(kClientSecretToken));
 
   // Attempt to encode a string that is not one of the categories. Expect
   // to receive kInvalidInput.
@@ -517,7 +575,162 @@ TEST(BasicRapporEncoderTest, BadCategory) {
   EXPECT_EQ(kInvalidInput, encoder.Encode(value, &obs));
 }
 
-}  // namespace testing
+class StringRapporEncoderTest : public ::testing::Test {
+ protected:
+  uint32_t AttemptDeriveCohortFromSecret(size_t attempt_number) {
+    return encoder_->AttemptDeriveCohortFromSecret(attempt_number);
+  }
+
+  uint32_t DeriveCohortFromSecret() {
+    return encoder_->DeriveCohortFromSecret();
+  }
+
+  void SetNewEncoder(const RapporConfig& config, encoder::ClientSecret secret) {
+    encoder_.reset(new RapporEncoder(config, secret));
+  }
+
+  std::string MakeBloomBits(const ValuePart& value) {
+    return encoder_->MakeBloomBits(value);
+  }
+
+  std::unique_ptr<RapporEncoder> encoder_;
+};
+
+// We invoke AttemptDeriveCohortFromSecret() 1000 times with 16 buckets and
+// a fixed client secret. We test that the results are deterministic and
+// seemingly fairly distributed.
+TEST_F(StringRapporEncoderTest, AttemptDeriveCohortFromSecret) {
+  RapporConfig config;
+  // These config values are not relevant but need to be valid.
+  config.set_prob_0_becomes_1(0.3);
+  config.set_prob_1_stays_1(0.7);
+  config.set_num_bloom_bits(64);
+  config.set_num_hashes(5);
+
+  // We set num_cohorts to 10 so num_cohorts_2_power will be 16.
+  config.set_num_cohorts(10);
+
+  // We use a fixed client secret so this test is deterministic.
+  static const char kClientSecret[] = "4b4BxKq253TTCWIXFhLDTg==";
+  SetNewEncoder(config, ClientSecret::FromToken(kClientSecret));
+
+  // Initialize counts to all zeroes.
+  int counts[16] = {0};
+
+  // Invoke AttemptDeriveCohortFromSecret() 1000 times with successive
+  // attempt indices. Accumulate the results.
+  for (int i = 0; i < 1000; i++) {
+    counts[AttemptDeriveCohortFromSecret(i)]++;
+  }
+
+  // These are the counts we found we get. 1000/16 = 62.5 so that is the
+  // expected value for each count.
+  //
+  // Each of the results for buckets 10, 11 12, 13, 14 and 15 would have been
+  // discarded and another attempt would have been made. That happened with
+  // probability (67 + 62 + 68 + 61 + 58 +66) / 1000 = 0.382.
+  int expected_counts[] = {68, 67, 55, 71, 64, 51, 59, 64,
+                           68, 51, 67, 62, 68, 61, 58, 66};
+
+  for (int i = 0; i < 16; i++) {
+    EXPECT_EQ(expected_counts[i], counts[i]) << "i=" << i;
+  }
+}
+
+// We invoke DeriveCohortFromSecret() 1000 times with 10 buckets, using
+// 1000 different ClientSecrets all derived from a deterministic PRNG.
+// We test that the results are deterministic and seemingly fairly distributed.
+TEST_F(StringRapporEncoderTest, DeriveCohortFromSecret) {
+  RapporConfig config;
+  // These config values are not relevant but need to be valid.
+  config.set_prob_0_becomes_1(0.3);
+  config.set_prob_1_stays_1(0.7);
+  config.set_num_bloom_bits(64);
+  config.set_num_hashes(5);
+
+  // We set num_cohorts to 10.
+  config.set_num_cohorts(10);
+
+  // Initialize counts to all zeroes.
+  int counts[10] = {0};
+
+  crypto::DeterministicRandom deterministic_random;
+
+  // Invoke DeriveCohortFromSecret() 1000 times. Accumulate the results.
+  for (int i = 0; i < 1000; i++) {
+    SetNewEncoder(config,
+                  ClientSecret::GenerateNewSecret(&deterministic_random));
+    // The constructor should have already invoked DeriveCohortFromSecret
+    // and set cohort to that value.
+    EXPECT_EQ(encoder_->cohort(), DeriveCohortFromSecret());
+    counts[encoder_->cohort()]++;
+  }
+
+  // These are the counts we found we get. 1000/10 = 100 so that is the
+  // expected value for each count.
+  int expected_counts[] = {92, 107, 108, 119, 83, 85, 90, 128, 97, 91};
+
+  for (int i = 0; i < 10; i++) {
+    EXPECT_EQ(expected_counts[i], counts[i]) << "i=" << i;
+  }
+}
+
+TEST_F(StringRapporEncoderTest, MakeBloomBits) {
+  RapporConfig config;
+  // These config values are not relevant but need to be valid.
+  config.set_prob_0_becomes_1(0.3);
+  config.set_prob_1_stays_1(0.7);
+  config.set_num_cohorts(10);
+
+  // Set the number of bloom bits to 16
+  static const int kNumBloomBits = 16;
+  config.set_num_bloom_bits(kNumBloomBits);
+
+  // Set the number of hashes to 2.
+  config.set_num_hashes(2);
+
+  // We use a fixed client secret so this test is deterministic.
+  static const char kClientSecret[] = "4b4BxKq253TTCWIXFhLDTg==";
+  SetNewEncoder(config, ClientSecret::FromToken(kClientSecret));
+
+  // Initialize counts to all zeroes.
+  int counts[kNumBloomBits] = {0};
+
+  crypto::DeterministicRandom prng;
+
+  // Invoke MakeBloomBits() 1000 times. Accumulate the results.
+  crypto::byte random_bits[1010];
+  ValuePart value;
+  // Generate 10 random long strings.
+  for (int i = 0; i < 10; i++) {
+    prng.RandomBytes(random_bits, sizeof(random_bits));
+    // Use 100 initial segments of each long string.
+    for (int size = 11; size < 1010; size++) {
+      auto string_value = std::string((char*)random_bits, size);
+      value.set_string_value(string_value);
+      auto bloom_bits = std::string(MakeBloomBits(value), kNumBloomBits);
+      for (int bit_index = 0; bit_index < kNumBloomBits; bit_index++) {
+        if (IsSet(bloom_bits, bit_index)) {
+          counts[bit_index]++;
+        }
+      }
+    }
+  }
+
+  const char* const values[] = {
+      "www.google.com", "www.google.con", "http://www.google.com",
+      "www.google.com/x",
+      "3.14159265 35897932384626433832795028841971693993751",
+      "2."
+      "718281828459045235360287471352662497757247093699959574966967627724076630"
+      "353547594571382178525166427427466391932003059"};
+
+  for (int i = 0; i < sizeof(value); i++) {
+    value.set_string_value(values[i]);
+    auto bit_string = DataToBinaryString(MakeBloomBits(value));
+    EXPECT_EQ("", bit_string);
+  }
+}
+
 }  // namespace rappor
 }  // namespace cobalt
-
