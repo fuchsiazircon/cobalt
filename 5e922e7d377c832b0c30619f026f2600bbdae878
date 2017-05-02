@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "ccf11e38_22396666",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-05-02T21:14:17Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "1503a092_8632f703",
+      "range": {
+        "startLine": 47,
+        "startChar": 32,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "5e922e7d377c832b0c30619f026f2600bbdae878",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62d33333_5e875e7a",
         "filename": "shuffler/src/util/crypto_util.go",
         "patchSetId": 8
