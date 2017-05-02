@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f7ee07a_6324af87",
+        "filename": "shuffler/src/util/elliptic_util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 12201
+      },
+      "writtenOn": "2017-05-02T17:32:22Z",
+      "side": 1,
+      "message": "check that len(data) !\u003d 0 before dereferencing.",
+      "revId": "afa2ed04d09aacc549d5d89a30e0523136da9d43",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "377f5b6c_e747a294",
+        "filename": "shuffler/src/util/elliptic_util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 12201
+      },
+      "writtenOn": "2017-05-02T17:32:22Z",
+      "side": 1,
+      "message": "Capital \u0027R\u0027 (or lowercase \u0027M\u0027 previously)?",
+      "range": {
+        "startLine": 80,
+        "startChar": 48,
+        "endLine": 80,
+        "endChar": 49
+      },
+      "revId": "afa2ed04d09aacc549d5d89a30e0523136da9d43",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80b95aec_55efb662",
+        "filename": "shuffler/src/util/elliptic_util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 12201
+      },
+      "writtenOn": "2017-05-02T17:32:22Z",
+      "side": 1,
+      "message": "What you actually want to check is that curve.Params().P is the P-256 prime, no? (Or perhaps check whether curve \u003d\u003d elliptic.P256().)\n\nIn general, which the name is unlikely to change, it is supposed to be human-readable, not a unique ID.",
+      "revId": "afa2ed04d09aacc549d5d89a30e0523136da9d43",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88496a7c_a82a32c2",
+        "filename": "shuffler/src/util/p256.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 12201
+      },
+      "writtenOn": "2017-05-02T17:32:22Z",
+      "side": 1,
+      "message": "\"routines\"?",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "afa2ed04d09aacc549d5d89a30e0523136da9d43",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
