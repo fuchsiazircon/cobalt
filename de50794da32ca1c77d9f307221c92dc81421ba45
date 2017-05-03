@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bce0166a_22fb6044",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-03T17:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d08cb90e_af9b2f6d",
+      "range": {
+        "startLine": 38,
+        "startChar": 33,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "de50794da32ca1c77d9f307221c92dc81421ba45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dc5978d_b00f6d4b",
         "filename": "util/crypto_util/cipher.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c3479ac0_de06d10b",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-03T17:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dc5978d_b00f6d4b",
+      "range": {
+        "startLine": 39,
+        "startChar": 35,
+        "endLine": 39,
+        "endChar": 39
+      },
+      "revId": "de50794da32ca1c77d9f307221c92dc81421ba45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee6640c1_ccd5a177",
         "filename": "util/crypto_util/cipher.h",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-05-03T06:27:59Z",
       "side": 1,
       "message": "Same minor nit as above.",
+      "range": {
+        "startLine": 137,
+        "startChar": 44,
+        "endLine": 137,
+        "endChar": 49
+      },
+      "revId": "de50794da32ca1c77d9f307221c92dc81421ba45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "181b4cad_d3405b38",
+        "filename": "util/crypto_util/cipher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-03T17:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee6640c1_ccd5a177",
       "range": {
         "startLine": 137,
         "startChar": 44,
