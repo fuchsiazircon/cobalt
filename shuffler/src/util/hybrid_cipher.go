@@ -14,11 +14,22 @@
 
 package util
 
+import (
+	"crypto/rand"
+	"crypto/sha256"
+	"crypto/sha512"
+	"io"
+)
+
 // NOTE: All three sizes below specify a number of bytes (not bits.)
-const publicKeySize = 33 // One byte extra for X9.62 serialization
-const privateKeySize = 256 / 8
-const saltSize = 128 / 8 // Salt for HKDF
-const publicKeyFingerprintSize = 256 / 8
+// const publicKeySize = 33 // One byte extra for X9.62 serialization
+// const privateKeySize = 256 / 8
+
+//const zeroNonce = make([]byte, SymmetricCipherNonceSize)
+const zeroNonce = 0x00
+
+// fingerprintSize specifies how long the public key fingerprint should be.
+const fingerprintSize = 256 / 8
 
 // HybridCipherCrypter provides an implementation for crypter interface using
 // ECDH public-key hybrid encryption. The algorithm implemented is as follows:
@@ -68,78 +79,121 @@ type HybridCipherCrypter struct {
 	privateKey []byte
 }
 
-// NewHybridCipherCrypter returns a new HybridCipherCrypter.
-func NewHybridCipherCrypter() *HybridCipherCrypter {
-	return &HybridCipherCrypter{
-		key: key,
+// NewHybridCipherCrypter returns a new HybridCipherCrypter on success and an
+// error on failure.
+func NewHybridCipherCrypter() (*HybridCipherCrypter, error) {
+	pubKey, privKey, err := generateECDHKeyPair()
+	if err != nil {
+		return nil, err
 	}
+	return &HybridCipherCrypter{
+		pubKey:  pubKey,
+		privKey: privKey,
+	}, nil
 }
 
-// GenerateKeyPair generates a cryptographically secure public/private key pair
-// appropriate for use by an instance of HybridCipher. Returns true on success.
-func (c *HybridCipherCrypter) GenerateKeyPair(publicKey []byte, privateKey []byte) bool {
-	return true
-}
-
-// GenerateKeyPairPEM generates a cryptographically secure public/private key
+// generateECDHKeyPair generates a cryptographically secure public/private key
 // pair appropriate for use by an instance of HybridCipher. Returns true on
 // success.
-func (c *HybridCipherCrypter) GenerateKeyPairPEM() (string, string) {
-	return "", ""
+func generateECDHKeyPair() (pubKey []byte, privKey []byte, err error) {
+	e := NewEllipticECDH()
+	privKey, publicKey, err := e.GenerateKey(rand.Reader)
+	if err != nil {
+		return
+	}
+
+	pubKey := e.SerializePublicKey(publicKey)
+	return
 }
 
-// SetPublicKey sets the public key for encryption. One of the two
-// set_public_key* methods must be invoked at least once before Encrypt is
-// called. Using decryption after set_public_key* is undefined behavior.
-// Returns true for success or false for failure. Use the functions
-// in errors.h to obtain error information upon failure.
-// |key| must have length |PUBLIC_KEY_SIZE| and be X9.62 serialized
-func (c *HybridCipherCrypter) SetPublicKey(key []byte) bool {
-	return true
-}
-
-// GetPublicKeyFingerprint returns the SHA256 |fingerprint| of this
-// HybridCipher's public key. Returns true for success or false for failure.
+// GetPublicKeyFingerprint returns first |fingerprintSize| characters from
+// SHA256 fingerprint of the given HybridCipher's |c| public key.
+//
+// Panics if |c| is not set.
 func (c *HybridCipherCrypter) GetPublicKeyFingerprint() []byte {
-	return ""
+	if c == nil {
+		panic("HybridCipherCrypter is nil")
+	}
+
+	return sha256.Sum256([]byte(c.pubKey))[:fingerprintSize]
 }
 
-// SetPublicKeyPEM sets the PEM encoding of a public key as would be passed
-// to |set_public_key|.
-func (c *HybridCipherCrypter) SetPublicKeyPEM(keyPEM string) bool {
-	return true
+// EncryptWithDefaultNonce performs ECDH-based hybrid encryption on |plaintext|
+// using all zero nonce and returns encrypted |ciphertext| on success or an
+// error on failure.
+//
+// Panics if |c| is nil.
+func (c *HybridCipherCrypter) EncryptWithDefaultNonce(plaintext []byte) (ciphertext []byte, err error) {
+	if c == nil {
+		panic("HybridCipherCrypter is nil")
+	}
+
+	// For hybrid mode, we can fix the nonce to all zeroes without losing
+	// security. See: https://goto.google.com/aes-gcm-zero-nonce-security
+	return c.Encrypt(plaintext, zeroNonce)
 }
 
-// SetPrivateKey sets the private key for decryption. One of the two
-// set_private_key* methods must be invoked at least once before Decrypt is
-// called. Using encryption after set_private_key* is undefined behavior.
-// Returns true for success or false for failure. Use the functions
-// in errors.h to obtain error information upon failure.
-// |key| must have length |PRIVATE_KEY_SIZE| and will be
-// interpreted as big-endian big integer.
-func (c *HybridCipherCrypter) SetPrivateKey(key []byte) bool {
-	return true
-}
-
-// SetPrivateKeyPEM sets the PEM encoding of a private key as would be passed
-// to |set_private_key|.
-func (c *HybridCipherCrypter) SetPrivateKeyPEM(keyPEM string) bool {
-	return true
-}
-
-// Encrypt performs ECDH-based hybrid encryption
+// Encrypt performs ECDH-based hybrid encryption on |plaintext| using the given
+// |nonce| and returns encrypted |ciphertext| on success or an error on failure.
 //
-// |ptext| The plain text to be encrypted
-//
-// |ptext_len| The number of bytes of plain text
-//
-// |hybrid_ctext| A pointer to a vector that will be modified to
-// contain the hybrid ciphertext.
-//
-// Returns true for success or false for failure. Use the functions
-// in errors.h to obtain error information upon failure.
-// Returns encrypted |ciphertext| on success or an error on failure.
+// Panics if |c| is nil.
 func (c *HybridCipherCrypter) Encrypt(plaintext []byte, nonce []byte) (ciphertext []byte, err error) {
+	if c == nil {
+		panic("HybridCipherCrypter is nil")
+	}
+
+	if plaintext == nil {
+		err = grpc.Errorf(codes.InvalidArgument, "plaintext is nil")
+		return
+	}
+
+	// generate ECDH shared key
+	sharedKey, err = c.e.GenerateSharedKey(c.privKey, c.pubKey)
+	if err != nil {
+		err = grpc.Errorf(codes.Internal, "error in generating ecdh shared key: %v", err)
+		return
+	}
+
+	// use SHA512 hash function for HKDF
+	hash := sha512.New
+
+	// Fill salt with random bytes
+	const saltSize = 128 / 8
+	salt := make([]byte, saltSize)
+	n, err := io.ReadFull(rand.Reader, salt)
+	if n != len(salt) || err != nil {
+		err = grpc.Errorf(codes.Internal, "error in generating salt: %v", err)
+		return
+	}
+
+	// Derive hkdfDerivedKey by running HKDF with SHA512 and random salt
+	hkdfInput := make([]byte, SymmetricCipherKeySize)
+	hkdfInput = append(hkdfInput, c.pubKey.part)
+	hkdfInput = append(hkdfInput, sharedKey)
+	hkdf := hkdf.New(hash, hkdfInput, salt, nil)
+
+	hkdfDerivedKey := make([]byte, SymmetricCipherKeySize)
+	n, err = io.ReadFull(hkdf, hkdfDerivedKey)
+	if n != SymmetricCipherKeySize || err != nil {
+		err = grpc.Errorf(codes.Internal, "error in generating symmetric cipher key: %v", err)
+		return
+	}
+
+	sc, err = NewSymmetricCipherCrypter(hkdfDerivedKey)
+	if err != nil {
+		err = grpc.Errorf(codes.Internal, "symmetric cipher failed: %v", err)
+		return
+	}
+
+	symmetricCiphertext, err = sc.Encrypt(plaintext, nonce)
+	if err != nil {
+		err = grpc.Errorf(codes.Internal, "symmetric cipher encryption failed: %v", err)
+	}
+
+	ciphertext = append(ciphertext, c.pubKey.part)
+	ciphertext = append(ciphertext, salt)
+	ciphertext = append(ciphertext, symmetricCiphertext)
+	return
 }
 
 // Decrypt performs ECDH-based hybrid decryption.

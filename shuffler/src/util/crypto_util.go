@@ -26,13 +26,13 @@ import (
 	"google.golang.org/grpc/codes"
 )
 
-// keySize is the allowed length in bytes for AES key in SymmetricCipherCrypter
-// interface to perform 128-bit encryption operations.
-const keySize = 16
+// SymmetricCipherKeySize is the allowed length in bytes for AES key in
+// SymmetricCipherCrypter interface to perform 128-bit encryption operations.
+const SymmetricCipherKeySize = 16
 
-// nonceSize is the standard nonce size in bytes to perform 128-bit encryption
-// operations in SymmetricCipherCrypter interface.
-const nonceSize = 12
+// SymmetricCipherNonceSize is the standard nonce size in bytes to perform
+// 128-bit encryption operations in SymmetricCipherCrypter interface.
+const SymmetricCipherNonceSize = 12
 
 // Crypter interface provides functionality to encrypt and decrypt text.
 type Crypter interface {
@@ -55,10 +55,11 @@ type SymmetricCipherCrypter struct {
 // GCM encryption scheme. If success, the returned SymmetricCipherCrypter
 // contains a block cipher wrapped in Galois Counter Mode with the standard
 // nonce length. Otherwise, returns an error if the length of |key| is not
-// equal to |keySize| or if the underlying block cipher cannot be generated.
+// equal to |SymmetricCipherKeySize| or if the underlying block cipher cannot
+// be generated.
 func NewSymmetricCipherCrypter(key []byte) (*SymmetricCipherCrypter, error) {
-	if len(key) != keySize {
-		return nil, grpc.Errorf(codes.InvalidArgument, "key must be %d bytes", keySize)
+	if len(key) != SymmetricCipherKeySize {
+		return nil, grpc.Errorf(codes.InvalidArgument, "key must be %d bytes", SymmetricCipherKeySize)
 	}
 
 	block, err := aes.NewCipher(key)
@@ -77,8 +78,8 @@ func NewSymmetricCipherCrypter(key []byte) (*SymmetricCipherCrypter, error) {
 }
 
 // Encrypt performs AEAD encryption on the |plaintext| using
-// SymmetricCipherCrypter. |nonce| must have length |nonceSize|. It is
-// essential that the same (key, nonce) pair never be used to encrypt two
+// SymmetricCipherCrypter. |nonce| must have length |SymmetricCipherNonceSize|.
+// It is essential that the same (key, nonce) pair never be used to encrypt two
 // different plain texts. If re-using the same key multiple times you *must*
 // change the nonce or the resulting encryption will not be secure. Returns
 // encrypted |ciphertext| on success or an error on failure.
@@ -99,8 +100,8 @@ func (c *SymmetricCipherCrypter) Encrypt(plaintext []byte, nonce []byte) (cipher
 		return
 	}
 
-	if len(nonce) != nonceSize {
-		err = grpc.Errorf(codes.InvalidArgument, "nonce must be %d bytes", nonceSize)
+	if len(nonce) != SymmetricCipherNonceSize {
+		err = grpc.Errorf(codes.InvalidArgument, "nonce must be %d bytes", SymmetricCipherNonceSize)
 		return
 	}
 
@@ -109,8 +110,8 @@ func (c *SymmetricCipherCrypter) Encrypt(plaintext []byte, nonce []byte) (cipher
 }
 
 // Decrypt performs AEAD decryption on the given |ciphertext| using
-// SymmetricCipherCrypter. |nonce| must have length |nonceSize|.Returns
-// decrypted |plaintext| on success or an error on failure.
+// SymmetricCipherCrypter. |nonce| must have length |SymmetricCipherNonceSize|.
+// Returns decrypted |plaintext| on success or an error on failure.
 //
 // Panics if SymmetricCipherCrypter |c| is nil.
 func (c *SymmetricCipherCrypter) Decrypt(ciphertext []byte, nonce []byte) (plaintext []byte, err error) {
@@ -128,8 +129,8 @@ func (c *SymmetricCipherCrypter) Decrypt(ciphertext []byte, nonce []byte) (plain
 		return
 	}
 
-	if len(nonce) != nonceSize {
-		err = grpc.Errorf(codes.InvalidArgument, "nonce must be %d bytes", nonceSize)
+	if len(nonce) != SymmetricCipherNonceSize {
+		err = grpc.Errorf(codes.InvalidArgument, "nonce must be %d bytes", SymmetricCipherNonceSize)
 		return
 	}
 

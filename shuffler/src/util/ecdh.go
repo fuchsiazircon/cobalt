@@ -53,12 +53,15 @@ func (e *ellipticECDHP256) GenerateKey(rand io.Reader) (crypto.PrivateKey, crypt
 	return priv, pub, nil
 }
 
-func (e *ellipticECDHP256) Marshal(p crypto.PublicKey) []byte {
+func (e *ellipticECDHP256) SerializePublicKey(p crypto.PublicKey) []byte {
+	if p == nil {
+		return nil
+	}
 	pub := p.(*ellipticPublicKey)
 	return elliptic.Marshal(e.curve, pub.X, pub.Y)
 }
 
-func (e *ellipticECDHP256) Unmarshal(data []byte) (crypto.PublicKey, bool) {
+func (e *ellipticECDHP256) DeserializePublicKey(data []byte) (crypto.PublicKey, bool) {
 	var key *ellipticPublicKey
 	var x, y *big.Int
 
@@ -74,11 +77,9 @@ func (e *ellipticECDHP256) Unmarshal(data []byte) (crypto.PublicKey, bool) {
 	return key, true
 }
 
-// GenerateSharedSecret takes in a public key and a private key and generates a
+// GenerateSharedKey takes in a public key and a private key and generates a
 // shared secret.
-//
-// RFC5903 Section 9 states we should only return x.
-func (e *ellipticECDHP256) GenerateSharedSecret(privKey crypto.PrivateKey, pubKey crypto.PublicKey) ([]byte, error) {
+func (e *ellipticECDHP256) GenerateSharedKey(privKey crypto.PrivateKey, pubKey crypto.PublicKey) ([]byte, error) {
 	priv := privKey.(*ellipticPrivateKey)
 	pub := pubKey.(*ellipticPublicKey)
 
