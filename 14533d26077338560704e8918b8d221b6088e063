@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d431debe_4c775651",
+        "filename": "algorithms/rappor/rappor_config_validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-05-09T17:53:38Z",
+      "side": 1,
+      "message": "You ended up not using the fancy bit twiddling code? Here\u0027s a more reputable link than stackoverflow\n\nhttp://graphics.stanford.edu/~seander/bithacks.html#RoundUpPowerOf2\n\nI thought about it some more, and I think I can explain why it works.",
+      "revId": "14533d26077338560704e8918b8d221b6088e063",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ada716b_a5fe42e1",
         "filename": "algorithms/rappor/rappor_encoder.cc",
         "patchSetId": 1
@@ -19,6 +36,23 @@
         "endLine": 107,
         "endChar": 60
       },
+      "revId": "14533d26077338560704e8918b8d221b6088e063",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "478d0030_779b32df",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-05-09T17:53:38Z",
+      "side": 1,
+      "message": "I\u0027m a little confused by this function. Why attempts to derive a cohort? What are the failure criteria? First I thought this was rejection sampling, but with num_cohorts_2_power being a power of 2, this should never happen, right? And the code seems to support that as well. Can you clarify this?",
       "revId": "14533d26077338560704e8918b8d221b6088e063",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
