@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e21707e1_dbdbdd48",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-09T01:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d15ab354_58f75fb3",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "d39dfa1719dfb5dab540a4246d68832d43257ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4447dd22_fec5782b",
         "filename": "shuffler/src/util/crypto_util.go",
         "patchSetId": 9
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "e6a69274_a5ee84b0",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-09T01:46:09Z",
+      "side": 1,
+      "message": "This is a reference to an identifier. That\u0027s what the vertical bars mean.",
+      "parentUuid": "4447dd22_fec5782b",
+      "revId": "d39dfa1719dfb5dab540a4246d68832d43257ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baefb739_e37ca54f",
         "filename": "shuffler/src/util/crypto_util.go",
         "patchSetId": 9
@@ -53,6 +95,30 @@
       "writtenOn": "2017-05-08T23:32:47Z",
       "side": 1,
       "message": "Since we don\u0027t directly reference ECDH code anywhere here (unlike in the C++ code), we might as well call the scheme for what it is: EC-based ElGamal encryption, or, more precisely, ECIES-KEM.",
+      "range": {
+        "startLine": 155,
+        "startChar": 29,
+        "endLine": 155,
+        "endChar": 75
+      },
+      "revId": "d39dfa1719dfb5dab540a4246d68832d43257ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d4d26a9_b1683330",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-09T01:46:09Z",
+      "side": 1,
+      "message": "I replaced \"ECDH\" with \"ECIES-KEM\". \n\nI don\u0027t understand why you would want to call this ElGamal encryption. I thought that in ElGamal encryption the plaintext is multiplied by the shared secret g^{xy}. We are not doing that.",
+      "parentUuid": "baefb739_e37ca54f",
       "range": {
         "startLine": 155,
         "startChar": 29,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "81845b69_dde40343",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-09T01:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a239a314_d1437fa1",
+      "range": {
+        "startLine": 182,
+        "startChar": 76,
+        "endLine": 182,
+        "endChar": 77
+      },
+      "revId": "d39dfa1719dfb5dab540a4246d68832d43257ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8aa404e_08369881",
         "filename": "shuffler/src/util/crypto_util.go",
         "patchSetId": 9
@@ -99,6 +189,30 @@
       "writtenOn": "2017-05-08T23:32:47Z",
       "side": 1,
       "message": "Where do they appear?",
+      "range": {
+        "startLine": 254,
+        "startChar": 82,
+        "endLine": 254,
+        "endChar": 95
+      },
+      "revId": "d39dfa1719dfb5dab540a4246d68832d43257ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "054df5f2_acce02fc",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-09T01:46:09Z",
+      "side": 1,
+      "message": "The comment was out-of-date.",
+      "parentUuid": "c8aa404e_08369881",
       "range": {
         "startLine": 254,
         "startChar": 82,
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "e1c64b9e_a830a64e",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-09T01:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a58f41d5_4ab591ff",
+      "range": {
+        "startLine": 326,
+        "startChar": 62,
+        "endLine": 326,
+        "endChar": 66
+      },
+      "revId": "d39dfa1719dfb5dab540a4246d68832d43257ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71c858bc_a23ed46d",
         "filename": "shuffler/src/util/crypto_util_test.go",
         "patchSetId": 9
@@ -145,6 +283,24 @@
       "writtenOn": "2017-05-08T23:32:47Z",
       "side": 1,
       "message": "Adding tests for corrupted ciphertexts?",
+      "revId": "d39dfa1719dfb5dab540a4246d68832d43257ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "438257e1_c02c96c7",
+        "filename": "shuffler/src/util/crypto_util_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-09T01:46:09Z",
+      "side": 1,
+      "message": "Done. Thank you for suggesting this. There actually was a crash that needed to be fixed!",
+      "parentUuid": "71c858bc_a23ed46d",
       "revId": "d39dfa1719dfb5dab540a4246d68832d43257ae4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "44dabb41_8a23b75c",
+        "filename": "shuffler/src/util/elliptic_util.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-09T01:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b43394_5abf9ffb",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "d39dfa1719dfb5dab540a4246d68832d43257ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a36f3f8e_2c100656",
         "filename": "shuffler/src/util/elliptic_util.go",
         "patchSetId": 9
@@ -185,6 +365,30 @@
       "writtenOn": "2017-05-08T23:32:47Z",
       "side": 1,
       "message": "Run gofmt?",
+      "range": {
+        "startLine": 108,
+        "startChar": 29,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "d39dfa1719dfb5dab540a4246d68832d43257ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "077346c6_07ce588a",
+        "filename": "shuffler/src/util/elliptic_util.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-09T01:46:09Z",
+      "side": 1,
+      "message": "This is correct. gofmt is perhaps inscrutable.",
+      "parentUuid": "a36f3f8e_2c100656",
       "range": {
         "startLine": 108,
         "startChar": 29,
