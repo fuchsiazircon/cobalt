@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "af737bb8_9b5ea9a0",
+        "filename": "algorithms/rappor/rappor_config_validator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-09T23:16:12Z",
+      "side": 1,
+      "message": "Well it wasn\u0027t clear to me that the trade-off of performance vs readability was worth it. Also if x is \u003c 64 the older code might even be faster. But the new code is cool so I have now changed it.",
+      "parentUuid": "d431debe_4c775651",
+      "revId": "14533d26077338560704e8918b8d221b6088e063",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ada716b_a5fe42e1",
         "filename": "algorithms/rappor/rappor_encoder.cc",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2017-05-09T17:07:23Z",
       "side": 1,
       "message": "Maybe add a CHECK for this condition before the loop?",
+      "range": {
+        "startLine": 105,
+        "startChar": 63,
+        "endLine": 107,
+        "endChar": 60
+      },
+      "revId": "14533d26077338560704e8918b8d221b6088e063",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8558a93_8005885a",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-09T23:16:12Z",
+      "side": 1,
+      "message": "Notice that we do check for num_bits being a power of 2 in the constructor of RapporConfigValidator on line 120 of rappor_config_validator.cc. I added a comment saying that.\n\nI tend to not want to add a CHECK (especially in client-side code) unless the failure would cause the code to crash anyway. In this case if somehow num_bits managed to get set to something that is not a power of 2 it would not cause the code to crash.",
+      "parentUuid": "2ada716b_a5fe42e1",
       "range": {
         "startLine": 105,
         "startChar": 63,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "cc52e042_acece204",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-09T23:16:12Z",
+      "side": 1,
+      "message": "The comments on the function header in rappor_encoder.h explain this I think. Please tell me if they do not. We are doing rejection sampling. This function corresponds to a single sample. The \"rejection\" part occurs in the function that invokes this function.",
+      "parentUuid": "478d0030_779b32df",
+      "revId": "14533d26077338560704e8918b8d221b6088e063",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad1311b4_840d34e4",
         "filename": "algorithms/rappor/rappor_encoder.cc",
         "patchSetId": 1
@@ -70,6 +130,30 @@
       "writtenOn": "2017-05-09T17:07:23Z",
       "side": 1,
       "message": "What are the consequences if we forget to check for this condition in calling code? Should we maybe just CHECK fail here just to be safe? I wouldn\u0027t expect calling code to reliably remember to handle a condition that has a 1 in 2^2^32 chance of happening. :)",
+      "range": {
+        "startLine": 165,
+        "startChar": 13,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "14533d26077338560704e8918b8d221b6088e063",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1c57537_c13b9489",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-09T23:16:12Z",
+      "side": 1,
+      "message": "This code is part of a library used on the client. I really don\u0027t want this to CHECK fail. (In all cases I try to only CHECK fail on the client if the condition would cause the code to crash anyway.) The strategy I have taken in client code is to return a status code and then VLOG(1) an error message. (Even logging an error message is problematic in client-side code--that is why I use VLOG.)\n\nI agree with you that using a sentinel value is not the most robust of interfaces. But It is fairly standard in \"low-level\" code, is it not? (Think c library or Boring SSL). This function is not part of any public interface. It is a private implementation function invoked only within this file. So it seemed OK to me to use this \"low-level\" style of error handling. If you strongly disagree what I can do is have this function return a status code as its return value and return the cohort number in an out parameter. Do you think I should do that?",
+      "parentUuid": "ad1311b4_840d34e4",
       "range": {
         "startLine": 165,
         "startChar": 13,
