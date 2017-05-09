@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ada716b_a5fe42e1",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-05-09T17:07:23Z",
+      "side": 1,
+      "message": "Maybe add a CHECK for this condition before the loop?",
+      "range": {
+        "startLine": 105,
+        "startChar": 63,
+        "endLine": 107,
+        "endChar": 60
+      },
+      "revId": "14533d26077338560704e8918b8d221b6088e063",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad1311b4_840d34e4",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-05-09T17:07:23Z",
+      "side": 1,
+      "message": "What are the consequences if we forget to check for this condition in calling code? Should we maybe just CHECK fail here just to be safe? I wouldn\u0027t expect calling code to reliably remember to handle a condition that has a 1 in 2^2^32 chance of happening. :)",
+      "range": {
+        "startLine": 165,
+        "startChar": 13,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "14533d26077338560704e8918b8d221b6088e063",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
