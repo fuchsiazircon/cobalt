@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24addc69_e7d9c03f",
+        "filename": "shuffler/src/util/encrypted_message_util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-05-10T18:35:53Z",
+      "side": 1,
+      "message": "Are you going to be sending fingerprints for every cipher? I think the 8 or 16 byte overhead is not a huge deal, but is there a way around it?",
+      "revId": "f8ff714472f4b002f368bab84ebb1ab3c036c0aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
