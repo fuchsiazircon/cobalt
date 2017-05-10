@@ -36,6 +36,11 @@ var (
 	keyFile  = flag.String("key_file", "", "The TLS key file")
 	port     = flag.Int("port", 50051, "The server port")
 
+	privateKeyPemFile = flag.String("private_key_pem_file", "",
+		"Path to a file containing a PEM encoding of the private key of "+
+			"the Shuffler used for Cobalt's internal encryption scheme. If "+
+			"not specified then the Shuffler will not support encrypted Envelopes.")
+
 	// shuffler client configuration flags to connect to analyzer
 	caFile      = flag.String("ca_file", "", "The file containing the CA root certificate")
 	timeout     = flag.Int("timeout", 30, "Grpc connection timeout in seconds")
@@ -117,9 +122,10 @@ func main() {
 
 	// Start listening on receiver for incoming requests from Encoder
 	receiver.Run(store, &receiver.ServerConfig{
-		EnableTLS: *tls,
-		CertFile:  *certFile,
-		KeyFile:   *keyFile,
-		Port:      *port,
+		EnableTLS:     *tls,
+		CertFile:      *certFile,
+		KeyFile:       *keyFile,
+		Port:          *port,
+		PrivateKeyPem: privateKeyPem,
 	})
 }
