@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "257c6737_c55ffe8c",
+        "filename": "shuffler/src/util/crypto_util.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-05-10T00:25:21Z",
+      "side": 1,
+      "message": "What you are referring to is called Hashed ElGamal.",
+      "parentUuid": "2d4d26a9_b1683330",
+      "range": {
+        "startLine": 155,
+        "startChar": 29,
+        "endLine": 155,
+        "endChar": 75
+      },
+      "revId": "d39dfa1719dfb5dab540a4246d68832d43257ae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a239a314_d1437fa1",
         "filename": "shuffler/src/util/crypto_util.go",
         "patchSetId": 9
