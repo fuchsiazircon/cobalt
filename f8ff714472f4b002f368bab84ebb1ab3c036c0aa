@@ -16,6 +16,24 @@
       "revId": "f8ff714472f4b002f368bab84ebb1ab3c036c0aa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73b86348_58bed46c",
+        "filename": "shuffler/src/util/encrypted_message_util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-10T19:04:20Z",
+      "side": 1,
+      "message": "Currently the EncryptedMessage proto has a field called public_key_fingerprint and so yes, the idea is that that would be populated for every EncryptedMessage. I\u0027m happy to work with you to design a different solution.",
+      "parentUuid": "24addc69_e7d9c03f",
+      "revId": "f8ff714472f4b002f368bab84ebb1ab3c036c0aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
