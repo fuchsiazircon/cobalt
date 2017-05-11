@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f700ffdd_b05e80f4",
+        "filename": "algorithms/rappor/rappor_config_validator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-05-11T01:05:12Z",
+      "side": 1,
+      "message": "Can you add a comment that you consume 2 bytes out of the digest per hash? Thanks!",
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "998621c3_af604caa",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-05-11T01:05:12Z",
+      "side": 1,
+      "message": "I notice you\u0027ve commented here, so that\u0027s probably fine too.",
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f11285_d95ede00",
+        "filename": "algorithms/rappor/rappor_encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-05-11T01:05:12Z",
+      "side": 1,
+      "message": "I didn\u0027t understand this. Wouldn\u0027t you have up to num_hashes number of bits in the Bloom Filter? Are you looking for the last set and last unset bits?",
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f27f9e8_75acbc16",
+        "filename": "algorithms/rappor/rappor_encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-05-11T01:05:12Z",
+      "side": 1,
+      "message": "Mitch, I didn\u0027t understand this; maybe you could explain this to me in person. I understand you want to test AttemptDeriveCohortFromSecret() but why not test DeriveCohortFromSecret() directly?",
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
