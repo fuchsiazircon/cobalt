@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "ea06b9ca_37379fb9",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-05-11T17:10:07Z",
+      "side": 1,
+      "message": "const double p, const double q",
+      "range": {
+        "startLine": 57,
+        "startChar": 14,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "998621c3_af604caa",
         "filename": "algorithms/rappor/rappor_encoder.cc",
         "patchSetId": 2
@@ -30,6 +53,52 @@
       "writtenOn": "2017-05-11T01:05:12Z",
       "side": 1,
       "message": "I notice you\u0027ve commented here, so that\u0027s probably fine too.",
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58558546_d18d7882",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-05-11T17:10:07Z",
+      "side": 1,
+      "message": "After talking this through with Ananth, who agrees, I suggest sticking the client secret into the HMAC _key_ (currently set to 0). Instead of modelling HMAC_0() as a random oracle, it allows using a more standard assumption of HMAC_k() as a PRF.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 64
+      },
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e36e204d_171f5eb1",
+        "filename": "algorithms/rappor/rappor_encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-05-11T17:10:07Z",
+      "side": 1,
+      "message": "Why not pseudo-random?",
+      "range": {
+        "startLine": 66,
+        "startChar": 19,
+        "endLine": 66,
+        "endChar": 34
+      },
       "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
