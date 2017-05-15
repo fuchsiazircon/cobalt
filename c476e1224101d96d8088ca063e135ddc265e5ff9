@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf79be42_555d3c5b",
+        "filename": "shuffler/src/util/elliptic_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-05-15T21:03:50Z",
+      "side": 1,
+      "message": "So in the previous code, you weren\u0027t calling the x509.ParsePKCS8PrivateKey / PublicKey function right? How were block.Bytes then being interpreted as the public key / private key previously? That sounds interesting .. because I would have expected the decryption tests to fail. Were you just not using the PKCS8 encoding and instead having bytes back and forth?",
+      "revId": "c476e1224101d96d8088ca063e135ddc265e5ff9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
