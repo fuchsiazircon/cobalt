@@ -262,6 +262,24 @@
       "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e064496_cbcee163",
+        "filename": "algorithms/rappor/rappor_encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-05-16T16:08:10Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "43cd75c6_34959df7",
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
