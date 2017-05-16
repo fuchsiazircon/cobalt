@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5968b33f_e097dd9c",
+        "filename": "algorithms/rappor/rappor_config_validator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-16T15:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f700ffdd_b05e80f4",
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea06b9ca_37379fb9",
         "filename": "algorithms/rappor/rappor_encoder.cc",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2017-05-11T17:10:07Z",
       "side": 1,
       "message": "const double p, const double q",
+      "range": {
+        "startLine": 57,
+        "startChar": 14,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "acfc3f7a_eaf3a5d4",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-16T15:25:06Z",
+      "side": 1,
+      "message": "That\u0027s actually not typical for numeric function arguments in Google C++ style.",
+      "parentUuid": "ea06b9ca_37379fb9",
       "range": {
         "startLine": 57,
         "startChar": 14,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "1fd09ffa_2d30a1fb",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-16T15:25:06Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "998621c3_af604caa",
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58558546_d18d7882",
         "filename": "algorithms/rappor/rappor_encoder.cc",
         "patchSetId": 2
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "702b740b_c716057f",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-16T15:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58558546_d18d7882",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 64
+      },
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e36e204d_171f5eb1",
         "filename": "algorithms/rappor/rappor_encoder.h",
         "patchSetId": 2
@@ -93,6 +177,30 @@
       "writtenOn": "2017-05-11T17:10:07Z",
       "side": 1,
       "message": "Why not pseudo-random?",
+      "range": {
+        "startLine": 66,
+        "startChar": 19,
+        "endLine": 66,
+        "endChar": 34
+      },
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdbd6787_f38e2dc0",
+        "filename": "algorithms/rappor/rappor_encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-16T15:25:06Z",
+      "side": 1,
+      "message": "Sorry not sure what you mean. You are suggesting that I change the wording of this comment? Can you please give me the exact words you are suggesting. I don\u0027t understand the use of the word pseudo-random in this context.",
+      "parentUuid": "e36e204d_171f5eb1",
       "range": {
         "startLine": 66,
         "startChar": 19,
@@ -133,6 +241,24 @@
       "writtenOn": "2017-05-11T01:05:12Z",
       "side": 1,
       "message": "Mitch, I didn\u0027t understand this; maybe you could explain this to me in person. I understand you want to test AttemptDeriveCohortFromSecret() but why not test DeriveCohortFromSecret() directly?",
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43cd75c6_34959df7",
+        "filename": "algorithms/rappor/rappor_encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-16T15:25:06Z",
+      "side": 1,
+      "message": "I want to test both functions. The test below tests DeriveCohortFromSecret().",
+      "parentUuid": "3f27f9e8_75acbc16",
       "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
