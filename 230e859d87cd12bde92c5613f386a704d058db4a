@@ -230,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "34b114d3_a569e7a6",
+        "filename": "algorithms/rappor/rappor_encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-16T16:40:49Z",
+      "side": 1,
+      "message": "I tried to improve the comment to clarify. I just want any one bit that is set and any one bit that is unset.",
+      "parentUuid": "b9f11285_d95ede00",
+      "revId": "230e859d87cd12bde92c5613f386a704d058db4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f27f9e8_75acbc16",
         "filename": "algorithms/rappor/rappor_encoder_test.cc",
         "patchSetId": 2
