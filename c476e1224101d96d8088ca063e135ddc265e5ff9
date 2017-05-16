@@ -16,6 +16,24 @@
       "revId": "c476e1224101d96d8088ca063e135ddc265e5ff9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc2a7614_c5adc9d7",
+        "filename": "shuffler/src/util/elliptic_util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-05-16T11:46:38Z",
+      "side": 1,
+      "message": "Its just that in the previous code I was both the writer and the reader of PEM bytes and so I only needed to be consistent with myself rather than consistent with the PKCS8 spec. I was just using the PEM bytes to directly store the serialization of the keys rather than packaging them in the appropriate PKCS8 and ASN.1 structures.",
+      "parentUuid": "bf79be42_555d3c5b",
+      "revId": "c476e1224101d96d8088ca063e135ddc265e5ff9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
