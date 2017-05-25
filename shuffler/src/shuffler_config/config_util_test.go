@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package config
+package shuffler_config
 
 import (
 	"os"
@@ -26,7 +26,7 @@ import (
 	"shuffler"
 )
 
-var configDir = "shuffler/src/config"
+var configDir = "shuffler/src/shuffler_config"
 
 func getTmpFile() string {
 	tmpFileSuffix := uint32(time.Now().UnixNano() + int64(os.Getpid()))
