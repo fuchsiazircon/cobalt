@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e1975c9_9a59aaf9",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-05-31T23:13:32Z",
+      "side": 1,
+      "message": "Check here or elsewhere that config_-\u003enum_cohorts_2_power() \u003c\u003d 2^16?",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 53
+      },
+      "revId": "92881694888b5b47248b60e7085fcc5ed1c6c310",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5db77829_0cab09fb",
+        "filename": "algorithms/rappor/rappor_encoder_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-05-31T23:13:32Z",
+      "side": 1,
+      "message": "one",
+      "range": {
+        "startLine": 645,
+        "startChar": 53,
+        "endLine": 645,
+        "endChar": 55
+      },
+      "revId": "92881694888b5b47248b60e7085fcc5ed1c6c310",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
