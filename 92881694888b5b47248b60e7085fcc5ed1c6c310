@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "18ee5c04_e4e31bb8",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-06-01T01:25:19Z",
+      "side": 1,
+      "message": "num_cohorts must be \u003c\u003d 1024 \u003d 2^10. This is checked on line 141 of rappor_config_validator.cc. Also on line 147.\n\nThe extra test above that num_cohorts_2_power is non-zero is superfluous and could probably be removed. But if it is zero this line will crash and so I prefer to be extra cautious and crash with an understandable stack trace instead if there is a bug that allows it to be zero.\n\nAre you concerned that the expression x % y would cause a crash if x is a unit16_t and y is a uint32_t with a value \u003e\u003d 2 ^ 16 because you are worried that y will be truncated to the uint16_t value zero? That will not happen. Instead x will be promoted to a uint32_t and so the value of the expression x%y will be the numeric value of x.",
+      "parentUuid": "5e1975c9_9a59aaf9",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 53
+      },
+      "revId": "92881694888b5b47248b60e7085fcc5ed1c6c310",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5db77829_0cab09fb",
         "filename": "algorithms/rappor/rappor_encoder_test.cc",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-05-31T23:13:32Z",
       "side": 1,
       "message": "one",
+      "range": {
+        "startLine": 645,
+        "startChar": 53,
+        "endLine": 645,
+        "endChar": 55
+      },
+      "revId": "92881694888b5b47248b60e7085fcc5ed1c6c310",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e04dcd70_ceb3b12b",
+        "filename": "algorithms/rappor/rappor_encoder_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-06-01T01:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5db77829_0cab09fb",
       "range": {
         "startLine": 645,
         "startChar": 53,
