@@ -27,7 +27,8 @@ add_library(rappor_encoder rappor_encoder.cc
 target_link_libraries(rappor_encoder
                       client_secret cobalt_crypto glog ${PROTOBUF_LIBRARY} rappor_config_validator)
 
-add_library(rappor_analyzer basic_rappor_analyzer.cc
+add_library(rappor_analyzer
+            basic_rappor_analyzer.cc bloom_bit_counter.cc
             ${COBALT_PROTO_SRCS} ${CONFIG_PROTO_SRCS})
 target_link_libraries(rappor_analyzer
                       cobalt_crypto glog ${PROTOBUF_LIBRARY} rappor_config_validator)
