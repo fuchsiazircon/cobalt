@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee615845_d1b94e73",
+        "filename": "algorithms/rappor/bloom_bit_counter.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-06-03T00:59:50Z",
+      "side": 1,
+      "message": "How is a bloom bit different from a bit?",
+      "range": {
+        "startLine": 69,
+        "startChar": 53,
+        "endLine": 69,
+        "endChar": 58
+      },
+      "revId": "62532f9a8915d89c0bb056151d7aa94c15963784",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cecdad5_ac6b586f",
+        "filename": "algorithms/rappor/bloom_bit_counter.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-06-03T00:59:50Z",
+      "side": 1,
+      "message": "Why do we need to destroy the state? The potential savings due to move vs copy are miniscule, and not worth the trouble of making the user keep track of the object being alive vs invalid.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 43
+      },
+      "revId": "62532f9a8915d89c0bb056151d7aa94c15963784",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ddb33b2_6b9c8ecc",
+        "filename": "algorithms/rappor/bloom_bit_counter.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-06-03T00:59:50Z",
+      "side": 1,
+      "message": "Just \"bits\"?",
+      "range": {
+        "startLine": 87,
+        "startChar": 45,
+        "endLine": 87,
+        "endChar": 50
+      },
+      "revId": "62532f9a8915d89c0bb056151d7aa94c15963784",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
