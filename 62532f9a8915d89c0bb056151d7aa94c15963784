@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "93e161e5_c4945fef",
+        "filename": "algorithms/rappor/bloom_bit_counter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-06-05T04:42:58Z",
+      "side": 1,
+      "message": "Wouldn\u0027t you check this when you initialize BloomBitCounter? From my understanding, checking this again on input RapporObservation does nothing new, correct?",
+      "revId": "62532f9a8915d89c0bb056151d7aa94c15963784",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee615845_d1b94e73",
         "filename": "algorithms/rappor/bloom_bit_counter.h",
         "patchSetId": 8
@@ -36,6 +53,30 @@
       "writtenOn": "2017-06-03T00:59:50Z",
       "side": 1,
       "message": "Why do we need to destroy the state? The potential savings due to move vs copy are miniscule, and not worth the trouble of making the user keep track of the object being alive vs invalid.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 43
+      },
+      "revId": "62532f9a8915d89c0bb056151d7aa94c15963784",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d88099b_f6960460",
+        "filename": "algorithms/rappor/bloom_bit_counter.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-06-05T04:42:58Z",
+      "side": 1,
+      "message": "And one small typo: ivnalidates --\u003e invalidates",
+      "parentUuid": "9cecdad5_ac6b586f",
       "range": {
         "startLine": 73,
         "startChar": 2,
