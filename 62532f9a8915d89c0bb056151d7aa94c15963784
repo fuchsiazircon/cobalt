@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1b969cb0_7d5360f7",
+        "filename": "algorithms/rappor/bloom_bit_counter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-06-05T16:40:02Z",
+      "side": 1,
+      "message": "Hmm, I see. OK, fair enough. Considering that we would be invoking this AddObservation millions of times, if not more, I was trying to see if we could make it more lightweight. But I see that config_-\u003evalid() just returns a bool value, so that seems reasonable.",
+      "parentUuid": "508a63bb_11eec67c",
+      "revId": "62532f9a8915d89c0bb056151d7aa94c15963784",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee615845_d1b94e73",
         "filename": "algorithms/rappor/bloom_bit_counter.h",
         "patchSetId": 8
