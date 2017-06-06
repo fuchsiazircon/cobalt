@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8440f36_0f6645cb",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-06-06T19:08:00Z",
+      "side": 1,
+      "message": "Add cluster_zone?",
+      "range": {
+        "startLine": 381,
+        "startChar": 2,
+        "endLine": 381,
+        "endChar": 17
+      },
+      "revId": "b8ca7a9d9485eca2e2fb8bcae6a683e1054a21e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49982f49_2f49f50b",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-06-06T19:08:00Z",
+      "side": 1,
+      "message": "stray mark?",
+      "range": {
+        "startLine": 685,
+        "startChar": 39,
+        "endLine": 685,
+        "endChar": 40
+      },
+      "revId": "b8ca7a9d9485eca2e2fb8bcae6a683e1054a21e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
