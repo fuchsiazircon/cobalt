@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "506ad1f0_f10723ea",
+        "filename": "analyzer/report_master/encoding_mixer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-06-12T22:01:45Z",
+      "side": 1,
+      "message": "Can we get constants to document what 0 and 1 mean here?",
+      "range": {
+        "startLine": 102,
+        "startChar": 13,
+        "endLine": 102,
+        "endChar": 14
+      },
+      "revId": "daf36f0cdbe1ba04daba99096b7b079a8c81e17b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a28697a2_940202b6",
+        "filename": "analyzer/report_master/encoding_mixer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-06-12T22:01:45Z",
+      "side": 1,
+      "message": "idem",
+      "range": {
+        "startLine": 177,
+        "startChar": 13,
+        "endLine": 177,
+        "endChar": 14
+      },
+      "revId": "daf36f0cdbe1ba04daba99096b7b079a8c81e17b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34621137_0bab105e",
+        "filename": "analyzer/report_master/report_executor_abstract_test.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-06-12T22:01:45Z",
+      "side": 1,
+      "message": "nit: the",
+      "range": {
+        "startLine": 359,
+        "startChar": 15,
+        "endLine": 359,
+        "endChar": 17
+      },
+      "revId": "daf36f0cdbe1ba04daba99096b7b079a8c81e17b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
