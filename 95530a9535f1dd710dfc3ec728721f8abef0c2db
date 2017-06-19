@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ca22f74a_0e48da96",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-06-19T16:54:48Z",
+      "side": 1,
+      "message": "Yeah I agree.",
+      "parentUuid": "65446ddb_e3db6327",
+      "range": {
+        "startLine": 64,
+        "startChar": 32,
+        "endLine": 67,
+        "endChar": 28
+      },
+      "revId": "95530a9535f1dd710dfc3ec728721f8abef0c2db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9088061d_bcbae6e1",
         "filename": "algorithms/rappor/rappor_analyzer.h",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2017-06-19T16:45:38Z",
       "side": 1,
       "message": "I think this implementation is perfectly fine, but just a thought about whether it might be useful to collapse the matrix you\u0027re constructing per candidate into a vector. I.e., have a std::vector\u003cuint16_t\u003e indices whose (i*h + j)^th value is the j^th hash index for the i^th cohort. This is how it is implemented in the analysis presently and lends itself naturally to how the optimization problem to feed into LASSO is setup.",
+      "revId": "95530a9535f1dd710dfc3ec728721f8abef0c2db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6978bd0b_566a9bc7",
+        "filename": "algorithms/rappor/rappor_analyzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-06-19T16:54:48Z",
+      "side": 1,
+      "message": "There needs to be a step following the step coded in this CL in which the information is moved into our representation of a sparse matrix--whatever representation that is. Currently the plan is for that representation to be a SparseMatrix from the Eigen library.\nhttps://eigen.tuxfamily.org/dox/classEigen_1_1SparseMatrix.html\n\nBut I think it makes sense to have this initial step that is independent of the sparse matrix representation. It helps readability, it helps analyze that this step is correct, and it makes sense to isolate the representation of a sparse matrix in case we choose to change it later.",
+      "parentUuid": "9088061d_bcbae6e1",
       "revId": "95530a9535f1dd710dfc3ec728721f8abef0c2db",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
