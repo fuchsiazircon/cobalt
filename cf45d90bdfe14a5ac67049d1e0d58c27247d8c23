@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9180514a_0daf5ed6",
+        "filename": "observation.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 8611
+      },
+      "writtenOn": "2017-06-19T22:20:16Z",
+      "side": 1,
+      "message": "This statement is not clear to me. Do you want to say that the Analyzer will output it unchanged?",
+      "range": {
+        "startLine": 124,
+        "startChar": 49,
+        "endLine": 125,
+        "endChar": 12
+      },
+      "revId": "cf45d90bdfe14a5ac67049d1e0d58c27247d8c23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
