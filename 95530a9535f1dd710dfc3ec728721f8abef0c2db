@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a7808057_5b53284c",
+        "filename": "algorithms/rappor/rappor_analyzer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-06-20T05:14:32Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly either way about it. Since you asked I moved it outside of the class. Do you like that better?",
+      "parentUuid": "c60b7f74_37e0017e",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 4
+      },
+      "revId": "95530a9535f1dd710dfc3ec728721f8abef0c2db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9088061d_bcbae6e1",
         "filename": "algorithms/rappor/rappor_analyzer.h",
         "patchSetId": 1
