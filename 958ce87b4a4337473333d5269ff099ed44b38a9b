@@ -22,6 +22,30 @@
       "revId": "958ce87b4a4337473333d5269ff099ed44b38a9b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31d49f97_5fc65b90",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-06-26T23:33:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7209303b_3ed7d81b",
+      "range": {
+        "startLine": 113,
+        "startChar": 7,
+        "endLine": 113,
+        "endChar": 9
+      },
+      "revId": "958ce87b4a4337473333d5269ff099ed44b38a9b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
