@@ -1,6 +1,6 @@
 *.pyc
 *.pem
 personal_cluster.json
-service_account_credentials.json
+*bt_admin_service_account.json
 /out/
 /sysroot/
