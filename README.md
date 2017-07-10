@@ -229,7 +229,7 @@ service account any name.
 * A JSON file containing the credentials will be generated and downloaded to
 your computer. Save it anywhere.
 * Rename and move the JSON file. You must name the file exactly
-`service_account_credentials.json` and you must put
+`personal_bt_admin_service_account.json` and you must put
 the file in the Cobalt source root directory (next to this README file.)
 * cobaltb.py sets the environment variable `GOOGLE_APPLICATION_CREDENTIALS` to
 the path to that file. This is necessary for the gRPC C++ code linked with
@@ -521,3 +521,83 @@ the test app, the observation querier and the report client.
 *  ` ./cobaltb.py start test_app -cobalt_on_gke`
 *  `./cobaltb.py start observation_querier -use_cloud_bt`
 *  `./tools/demo/demo_reporter.py -cobalt_on_gke`
+
+## Managing Production Clusters
+In addition to developers' personal clusters Cobalt also has production
+clusters. As of this writing there is exactly one production cluster called
+`fuchsia-cobalt-us-central1-b` because it is used to run Cobalt for Fuchsia
+and it is located in the us-central1-b zone.
+
+In the `production` directory there are sub-directories corresponding to
+each of the production clusters. For example as of this writing there is
+a directory called `production/fuchsia-cobalt-us-central1-b`.
+
+Several of the operations described above pertaining to a developer's personal
+cluster are also applicable to a Cobalt production cluster. To manage
+a production cluster, cd into the corresponding production directory
+and invoke `../../cobaltb.py` with the appropriate sub-commands.
+
+### The cluster.json file
+Similar to the `personal_cluster.json` for personal clusters described
+above, there is a file called `cluster.json` located in each of the
+production directories. For example, as of this writing, there is a file
+called `production/fuchsia-cobalt-us-central1-b/cluster.json` with the
+following contents:
+
+```
+{
+  "cloud_project_prefix": "google.com",
+  "cloud_project_name": "fuchsia-cobalt",
+  "cluster_name": "cobalt",
+  "cluster_zone": "us-central1-b",
+  "gce_pd_name": "cobalt",
+  "bigtable_instance_name": "cobalt",
+  "shuffler_config_file" : "shuffler/src/shuffler_config/config_v0.txt",
+  "cobalt_config_dir" : "config/production",
+  "shuffler_use_memstore" : "true"
+}
+```
+
+Unlike a `personal_cluster.json` file the production `cluster.json` files are
+checked in to source control.
+
+### Managing Production Bigtable
+
+This section describes how to manage Cobalt's production Bigtable instances.
+
+#### Install a Service Account Credential
+In order to use Cobalt utilities to directly access Cloud Bigtable in the
+production instance, you must install a Service Account Credential on your
+computer. Follow the instructions above for creating the file
+`personal_bt_admin_service_account.json` with the following exceptions.
+
+* Instead of your personal project use the production project. (You must
+have permission to access the production project.)
+* Instead of creating a file in the root directory called
+`personal_bt_admin_service_account.json`, create a file in the appropriate
+production directory called `bt_admin_service_account.json`. For example for
+the Cobalt instance `fuchsia-cobalt-us-central1-b` described above you would
+create the file
+`production/fuchsia-cobalt-us-central1-b/bt_admin_service_account.json`.
+
+**Important:** Do not check `bt_admin_service_account.json` into source control.
+It is created for your own use and should live only on your development
+machine. (That is why it is listed in the `.gitignore` file.)
+
+#### Provision the Tables
+To provision the Bigtable tables, cd into the appropriate production
+directory and type.
+`./cobaltb.py bigtable provision`
+This creates the Cobalt Bigtable tables in the **production** Cloud Bigtable
+if they have not already been created.
+
+#### Delete the data from the Tables
+cd into the appropriate production directory.
+`../../cobaltb.py bigtable delete_observations`
+WARNING: This will permanently delete all data from the **production**
+Observation Store. Usually you should have no reason to do this.
+
+`../../cobaltb.py bigtable delete_reports`
+WARNING: This will permanently delete all data from the **production**
+Report Store. Usually you should have no reason to do this.
+

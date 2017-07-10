@@ -43,9 +43,16 @@ from tools.process_starter import SHUFFLER_DEMO_CONFIG_FILE
 THIS_DIR = os.path.abspath(os.path.dirname(__file__))
 OUT_DIR = os.path.abspath(os.path.join(THIS_DIR, 'out'))
 SYSROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, 'sysroot'))
-SERVICE_ACCOUNT_CREDENTIALS_FILE = os.path.join(THIS_DIR,
-    'service_account_credentials.json')
+PERSONAL_BT_ADMIN_SERVICE_ACCOUNT_CREDENTIALS_FILE = os.path.join(THIS_DIR,
+    'personal_bt_admin_service_account.json')
+# Production bt_admin_service_account.json files are found relative to the
+# current working directory from which cobaltb.py is run.
+PRODUCTION_BT_ADMIN_SERVICE_ACCOUNT_CREDENTIALS_FILE = \
+    'bt_admin_service_account.json'
 PERSONAL_CLUSTER_JSON_FILE = os.path.join(THIS_DIR, 'personal_cluster.json')
+# Production cluster.json files are found relative to the current working
+# directory from which cobaltb.py is run.
+PRODUCTION_CLUSTER_JSON_FILE = "cluster.json"
 BIGTABLE_TOOL_PATH = \
     os.path.join(OUT_DIR, 'tools', 'bigtable_tool', 'bigtable_tool')
 
@@ -154,9 +161,9 @@ def _test(args):
         and not args.cobalt_on_gke)
     test_args = None
     if (test_dir == 'gtests_cloud_bt'):
-      if not os.path.exists(SERVICE_ACCOUNT_CREDENTIALS_FILE):
+      if not os.path.exists(bt_admin_service_account_credentials_file):
         print ('You must first create the file %s.' %
-               SERVICE_ACCOUNT_CREDENTIALS_FILE)
+               bt_admin_service_account_credentials_file)
         print 'See the instructions in README.md.'
         return
       bigtable_project_name_from_args = _compound_project_name(args)
@@ -329,9 +336,9 @@ def _generate_keys(args):
   subprocess.check_call([path])
 
 def _invoke_bigtable_tool(args, command):
-  if not os.path.exists(SERVICE_ACCOUNT_CREDENTIALS_FILE):
+  if not os.path.exists(bt_admin_service_account_credentials_file):
     print ('You must first create the file %s.' %
-           SERVICE_ACCOUNT_CREDENTIALS_FILE)
+           bt_admin_service_account_credentials_file)
     print 'See the instructions in README.md.'
     return
   bigtable_project_name_from_args = _compound_project_name(args)
@@ -445,8 +452,31 @@ def _default_shuffler_use_memstore(cluster_settings):
     return cluster_settings['shuffler_use_memstore']
   return "false"
 
+def _cluster_settings_from_json(cluster_settings, json_file_path):
+  """ Reads cluster settings from a json file and adds them to a dictionary.
+
+  Args:
+    cluster_settings: A dictionary of cluster settings whose values will be
+    overwritten by any corresponding values in the json file. Any values in
+    the json file that do not correspond to a key in this dictionary will
+    be ignored.
+
+    json_file_path: The full path to a json file that must exist.
+
+  Returns:
+    A copy of cluster settings with values overwritten by any corresponding
+    values in the json file.
+  """
+  print ('Default deployment options will be taken from %s.' % json_file_path)
+  with open(json_file_path) as f:
+    read_cluster_settings = json.load(f)
+  for key in read_cluster_settings:
+    if key in cluster_settings:
+      cluster_settings[key] = read_cluster_settings[key]
+  return cluster_settings
+
 def main():
-  personal_cluster_settings = {
+  gke_cluster_settings = {
     'cloud_project_prefix': '',
     'cloud_project_name': '',
     'cluster_name': '',
@@ -457,14 +487,12 @@ def main():
     'cobalt_config_dir': '',
     'shuffler_use_memstore' : '',
   }
-  if os.path.exists(PERSONAL_CLUSTER_JSON_FILE):
-    print ('Default deployment options will be taken from %s.' %
-           PERSONAL_CLUSTER_JSON_FILE)
-    with open(PERSONAL_CLUSTER_JSON_FILE) as f:
-      read_personal_cluster_settings = json.load(f)
-    for key in read_personal_cluster_settings:
-      if key in personal_cluster_settings:
-        personal_cluster_settings[key] = read_personal_cluster_settings[key]
+  if os.path.exists(PRODUCTION_CLUSTER_JSON_FILE):
+    gke_cluster_settings = _cluster_settings_from_json(gke_cluster_settings,
+        PRODUCTION_CLUSTER_JSON_FILE)
+  elif os.path.exists(PERSONAL_CLUSTER_JSON_FILE):
+    gke_cluster_settings = _cluster_settings_from_json(gke_cluster_settings,
+        PERSONAL_CLUSTER_JSON_FILE)
 
   parser = argparse.ArgumentParser(description='The Cobalt command-line '
       'interface.')
@@ -533,8 +561,8 @@ def main():
            'tests when either -use_cloud_bt or -cobalt_on_gke are specified. '
            'This is usually an organization domain name if your Cloud project '
            'is associated with one. Pass the empty string for no prefix. '
-           'Default=%s.'%personal_cluster_settings['cloud_project_prefix'],
-      default=personal_cluster_settings['cloud_project_prefix'])
+           'Default=%s.'%gke_cluster_settings['cloud_project_prefix'],
+      default=gke_cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
       help='The main part of the name of the Cloud project against which to '
            'run some of the tests. This is the full project name if '
@@ -542,15 +570,15 @@ def main():
            'is <cloud_project_prefix>:<cloud_project_name>. Only used for the '
            'cloud_bt tests and e2e tests when either -use_cloud_bt or '
            '-cobalt_on_gke are specified. '
-           'default=%s'%personal_cluster_settings['cloud_project_name'],
-      default=personal_cluster_settings['cloud_project_name'])
+           'default=%s'%gke_cluster_settings['cloud_project_name'],
+      default=gke_cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--bigtable_instance_name',
       help='Specify a Cloud Bigtable instance within the specified Cloud'
       ' project against which to run some of the tests.'
       ' Only used for the cloud_bt tests and e2e tests when either '
       '-use_cloud_bt or -cobalt_on_gke are specified.'
-      ' default=%s'%personal_cluster_settings['bigtable_instance_name'],
-      default=personal_cluster_settings['bigtable_instance_name'])
+      ' default=%s'%gke_cluster_settings['bigtable_instance_name'],
+      default=gke_cluster_settings['bigtable_instance_name'])
 
   sub_parser = subparsers.add_parser('clean', parents=[parent_parser],
     help='Deletes some or all of the build products.')
@@ -602,21 +630,21 @@ def main():
            'used if -use_cloud_bt is set. '
            'This is usually an organization domain name if your Cloud project '
            'is associated with one. Pass the empty string for no prefix. '
-           'Default=%s.'%personal_cluster_settings['cloud_project_prefix'],
-      default=personal_cluster_settings['cloud_project_prefix'])
+           'Default=%s.'%gke_cluster_settings['cloud_project_prefix'],
+      default=gke_cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
       help='The main part of the name of the Cloud project containing the '
            'Bigtable instance to which the Analyzer service will connect. '
            'Only used if -use_cloud_bt is set. This is the full project '
            'name if --cloud_project_prefix is empty. Otherwise the full '
            'project name is <cloud_project_prefix>:<cloud_project_name>. '
-           'default=%s'%personal_cluster_settings['cloud_project_name'],
-      default=personal_cluster_settings['cloud_project_name'])
+           'default=%s'%gke_cluster_settings['cloud_project_name'],
+      default=gke_cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--bigtable_instance_name',
       help='Specify a Cloud Bigtable instance within the specified Cloud '
       'project against which to query. Only used if -use_cloud_bt is set. '
-      'default=%s'%personal_cluster_settings['bigtable_instance_name'],
-      default=personal_cluster_settings['bigtable_instance_name'])
+      'default=%s'%gke_cluster_settings['bigtable_instance_name'],
+      default=gke_cluster_settings['bigtable_instance_name'])
   sub_parser.add_argument('--port',
       help='The port on which the Analyzer service should listen. '
            'Default=%s.' % DEFAULT_ANALYZER_SERVICE_PORT,
@@ -638,21 +666,21 @@ def main():
            'used if -use_cloud_bt is set. '
            'This is usually an organization domain name if your Cloud project '
            'is associated with one. Pass the empty string for no prefix. '
-           'Default=%s.'%personal_cluster_settings['cloud_project_prefix'],
-      default=personal_cluster_settings['cloud_project_prefix'])
+           'Default=%s.'%gke_cluster_settings['cloud_project_prefix'],
+      default=gke_cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
       help='The main part of the name of the Cloud project containing the '
            'Bigtable instance to which the Report Master will connect. '
            'Only used if -use_cloud_bt is set. This is the full project '
            'name if --cloud_project_prefix is empty. Otherwise the full '
            'project name is <cloud_project_prefix>:<cloud_project_name>. '
-           'default=%s'%personal_cluster_settings['cloud_project_name'],
-      default=personal_cluster_settings['cloud_project_name'])
+           'default=%s'%gke_cluster_settings['cloud_project_name'],
+      default=gke_cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--bigtable_instance_name',
       help='Specify a Cloud Bigtable instance within the specified Cloud '
       'project against which to query. Only used if -use_cloud_bt is set. '
-      'default=%s'%personal_cluster_settings['bigtable_instance_name'],
-      default=personal_cluster_settings['bigtable_instance_name'])
+      'default=%s'%gke_cluster_settings['bigtable_instance_name'],
+      default=gke_cluster_settings['bigtable_instance_name'])
   sub_parser.add_argument('--port',
       help='The port on which the ReportMaster should listen. '
            'Default=%s.' % DEFAULT_REPORT_MASTER_PORT,
@@ -692,21 +720,21 @@ def main():
            'query. Only used if -use_cloud_bt is set. This is '
            'usually an organization domain name if your Cloud project is '
            'associated with one. Pass the empty string for no prefix. '
-           'Default=%s.'%personal_cluster_settings['cloud_project_prefix'],
-      default=personal_cluster_settings['cloud_project_prefix'])
+           'Default=%s.'%gke_cluster_settings['cloud_project_prefix'],
+      default=gke_cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
       help='The main part of the name of the Cloud project containing the '
            'Bigtable instance against which to '
            'query. Only used if -use_cloud_bt is set. This is the full project '
            'name if --cloud_project_prefix is empty. Otherwise the full '
            'project name is <cloud_project_prefix>:<cloud_project_name>. '
-           'default=%s'%personal_cluster_settings['cloud_project_name'],
-      default=personal_cluster_settings['cloud_project_name'])
+           'default=%s'%gke_cluster_settings['cloud_project_name'],
+      default=gke_cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--bigtable_instance_name',
       help='Specify a Cloud Bigtable instance within the specified Cloud '
       'project against which to query. Only used if -use_cloud_bt is set. '
-      'default=%s'%personal_cluster_settings['bigtable_instance_name'],
-      default=personal_cluster_settings['bigtable_instance_name'])
+      'default=%s'%gke_cluster_settings['bigtable_instance_name'],
+      default=gke_cluster_settings['bigtable_instance_name'])
 
   sub_parser = start_subparsers.add_parser('bigtable_emulator',
     parents=[parent_parser],
@@ -733,20 +761,20 @@ def main():
            'Bigtable instance to be provisioned. This is '
            'usually an organization domain name if your Cloud project is '
            'associated with one. Pass the empty string for no prefix. '
-           'Default=%s.'%personal_cluster_settings['cloud_project_prefix'],
-      default=personal_cluster_settings['cloud_project_prefix'])
+           'Default=%s.'%gke_cluster_settings['cloud_project_prefix'],
+      default=gke_cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
       help='The main part of the name of the Cloud project containing the '
            'Bigtable instance to be provisioned. This is the full project '
            'name if --cloud_project_prefix is empty. Otherwise the full '
            'project name is <cloud_project_prefix>:<cloud_project_name>. '
-           'default=%s'%personal_cluster_settings['cloud_project_name'],
-      default=personal_cluster_settings['cloud_project_name'])
+           'default=%s'%gke_cluster_settings['cloud_project_name'],
+      default=gke_cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--bigtable_instance_name',
     help='Specify the Cloud Bigtable instance within the specified Cloud'
     ' project that is to be provisioned. '
-    'default=%s'%personal_cluster_settings['bigtable_instance_name'],
-    default=personal_cluster_settings['bigtable_instance_name'])
+    'default=%s'%gke_cluster_settings['bigtable_instance_name'],
+    default=gke_cluster_settings['bigtable_instance_name'])
 
   sub_parser = bigtable_subparsers.add_parser('delete_observations',
     parents=[parent_parser],
@@ -759,21 +787,21 @@ def main():
            'permanently deleted. This is '
            'usually an organization domain name if your Cloud project is '
            'associated with one. Pass the empty string for no prefix. '
-           'Default=%s.'%personal_cluster_settings['cloud_project_prefix'],
-      default=personal_cluster_settings['cloud_project_prefix'])
+           'Default=%s.'%gke_cluster_settings['cloud_project_prefix'],
+      default=gke_cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
       help='The main part of the name of the Cloud project containing the '
            'Bigtable instance from which all Observation data will be '
            'permanently deleted. This is the full project '
            'name if --cloud_project_prefix is empty. Otherwise the full '
            'project name is <cloud_project_prefix>:<cloud_project_name>. '
-           'default=%s'%personal_cluster_settings['cloud_project_name'],
-      default=personal_cluster_settings['cloud_project_name'])
+           'default=%s'%gke_cluster_settings['cloud_project_name'],
+      default=gke_cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--bigtable_instance_name',
     help='Specify the Cloud Bigtable instance within the specified Cloud'
     ' project from which all Observation data will be permanently deleted. '
-    'default=%s'%personal_cluster_settings['bigtable_instance_name'],
-    default=personal_cluster_settings['bigtable_instance_name'])
+    'default=%s'%gke_cluster_settings['bigtable_instance_name'],
+    default=gke_cluster_settings['bigtable_instance_name'])
 
   sub_parser = bigtable_subparsers.add_parser('delete_reports',
     parents=[parent_parser],
@@ -786,21 +814,21 @@ def main():
            'permanently deleted. This is '
            'usually an organization domain name if your Cloud project is '
            'associated with one. Pass the empty string for no prefix. '
-           'Default=%s.'%personal_cluster_settings['cloud_project_prefix'],
-      default=personal_cluster_settings['cloud_project_prefix'])
+           'Default=%s.'%gke_cluster_settings['cloud_project_prefix'],
+      default=gke_cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
       help='The main part of the name of the Cloud project containing the '
            'Bigtable instance from which all Report data will be '
            'permanently deleted. This is the full project '
            'name if --cloud_project_prefix is empty. Otherwise the full '
            'project name is <cloud_project_prefix>:<cloud_project_name>. '
-           'default=%s'%personal_cluster_settings['cloud_project_name'],
-      default=personal_cluster_settings['cloud_project_name'])
+           'default=%s'%gke_cluster_settings['cloud_project_name'],
+      default=gke_cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--bigtable_instance_name',
     help='Specify the Cloud Bigtable instance within the specified Cloud'
     ' project from which all Report data will be permanently deleted. '
-    'default=%s'%personal_cluster_settings['bigtable_instance_name'],
-    default=personal_cluster_settings['bigtable_instance_name'])
+    'default=%s'%gke_cluster_settings['bigtable_instance_name'],
+    default=gke_cluster_settings['bigtable_instance_name'])
 
   ########################################################
   # deploy command
@@ -824,37 +852,36 @@ def main():
            'deploying. This is usually an organization domain name if your '
            'Cloud project is associated with one. Pass the empty string for no '
            'prefix. '
-           'Default=%s.' %personal_cluster_settings['cloud_project_prefix'],
-      default=personal_cluster_settings['cloud_project_prefix'])
+           'Default=%s.' %gke_cluster_settings['cloud_project_prefix'],
+      default=gke_cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
       help='The main part of the name of the Cloud project to which you are '
            'deploying. This is the full project name if --cloud_project_prefix '
            'is empty. Otherwise the full project name is '
            '<cloud_project_prefix>:<cloud_project_name>. '
-           'Default=%s' % personal_cluster_settings['cloud_project_name'],
-      default=personal_cluster_settings['cloud_project_name'])
+           'Default=%s' % gke_cluster_settings['cloud_project_name'],
+      default=gke_cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--cluster_name',
       help='The GKE "container cluster" within your Cloud project to which you '
            'are deploying. '
-           'Default=%s' % personal_cluster_settings['cluster_name'],
-      default=personal_cluster_settings['cluster_name'])
+           'Default=%s' % gke_cluster_settings['cluster_name'],
+      default=gke_cluster_settings['cluster_name'])
   sub_parser.add_argument('--cluster_zone',
       help='The zone in which your GKE "container cluster" is located. '
-           'Default=%s' % personal_cluster_settings['cluster_zone'],
-      default=personal_cluster_settings['cluster_zone'])
+           'Default=%s' % gke_cluster_settings['cluster_zone'],
+      default=gke_cluster_settings['cluster_zone'])
 
   sub_parser = deploy_subparsers.add_parser('build',
       parents=[parent_parser], help='Rebuild all Docker images. '
           'You must have the Docker daemon running.')
   sub_parser.set_defaults(func=_deploy_build)
   default_shuffler_config_file = _default_shuffler_config_file(
-      personal_cluster_settings)
+      gke_cluster_settings)
   sub_parser.add_argument('--shuffler_config_file',
       help='Path to the Shuffler configuration file. '
            'Default=%s' % default_shuffler_config_file,
       default=default_shuffler_config_file)
-  default_cobalt_config_dir = _default_cobalt_config_dir(
-      personal_cluster_settings)
+  default_cobalt_config_dir = _default_cobalt_config_dir(gke_cluster_settings)
   sub_parser.add_argument('--cobalt_config_dir',
       help='Path of directory containing Cobalt configuration files. '
            'Default=%s' % default_cobalt_config_dir,
@@ -872,15 +899,15 @@ def main():
            'deploying. This is usually an organization domain name if your '
            'Cloud project is associated with one. Pass the empty string for no '
            'prefix. '
-           'Default=%s.' %personal_cluster_settings['cloud_project_prefix'],
-      default=personal_cluster_settings['cloud_project_prefix'])
+           'Default=%s.' %gke_cluster_settings['cloud_project_prefix'],
+      default=gke_cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
       help='The main part of the name of the Cloud project to which you are '
            'deploying. This is the full project name if --cloud_project_prefix '
            'is empty. Otherwise the full project name is '
            '<cloud_project_prefix>:<cloud_project_name>. '
-           'Default=%s' % personal_cluster_settings['cloud_project_name'],
-      default=personal_cluster_settings['cloud_project_name'])
+           'Default=%s' % gke_cluster_settings['cloud_project_name'],
+      default=gke_cluster_settings['cloud_project_name'])
 
   sub_parser = deploy_subparsers.add_parser('start',
       parents=[parent_parser], help='Start one of the jobs on GKE.')
@@ -892,30 +919,30 @@ def main():
       help='Specify a Cloud Bigtable instance within the specified Cloud '
            'project that the Analyzer should connect to. This is required '
            'if and only if you are starting one of the two Analyzer jobs. '
-           'Default=%s' % personal_cluster_settings['bigtable_instance_name'],
-      default=personal_cluster_settings['bigtable_instance_name'])
+           'Default=%s' % gke_cluster_settings['bigtable_instance_name'],
+      default=gke_cluster_settings['bigtable_instance_name'])
   sub_parser.add_argument('--cloud_project_prefix',
       help='The prefix part of the name of the Cloud project to which your are '
            'deploying. This is usually an organization domain name if your '
            'Cloud project is associated with one. Pass the empty string for no '
            'prefix. '
-           'Default=%s.' %personal_cluster_settings['cloud_project_prefix'],
-      default=personal_cluster_settings['cloud_project_prefix'])
+           'Default=%s.' %gke_cluster_settings['cloud_project_prefix'],
+      default=gke_cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
       help='The main part of the name of the Cloud project to which you are '
            'deploying. This is the full project name if --cloud_project_prefix '
            'is empty. Otherwise the full project name is '
            '<cloud_project_prefix>:<cloud_project_name>. '
-           'Default=%s' % personal_cluster_settings['cloud_project_name'],
-      default=personal_cluster_settings['cloud_project_name'])
+           'Default=%s' % gke_cluster_settings['cloud_project_name'],
+      default=gke_cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--gce_pd_name',
       help='The name of a GCE persistent disk. This is used only when starting '
            'the Shuffler. The disk must already have been created in the same '
            'Cloud project in which the Shuffler is being deployed. '
-           'Default=%s' % personal_cluster_settings['gce_pd_name'],
-      default=personal_cluster_settings['gce_pd_name'])
+           'Default=%s' % gke_cluster_settings['gce_pd_name'],
+      default=gke_cluster_settings['gce_pd_name'])
   default_shuffler_use_memstore = _default_shuffler_use_memstore(
-      personal_cluster_settings)
+      gke_cluster_settings)
   sub_parser.add_argument('--shuffler-use-memstore',
       default=default_shuffler_use_memstore,
       help=('When starting the Shuffler, should the Suffler use its in-memory '
@@ -963,8 +990,15 @@ def main():
       + os.pathsep + os.environ["PATH"]
   os.environ["LD_LIBRARY_PATH"] = "%s/lib" % SYSROOT_DIR
 
+  global bt_admin_service_account_credentials_file
+  bt_admin_service_account_credentials_file = \
+      PRODUCTION_BT_ADMIN_SERVICE_ACCOUNT_CREDENTIALS_FILE
+  if not os.path.exists(bt_admin_service_account_credentials_file):
+    bt_admin_service_account_credentials_file = \
+        PERSONAL_BT_ADMIN_SERVICE_ACCOUNT_CREDENTIALS_FILE
+
   os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = \
-      SERVICE_ACCOUNT_CREDENTIALS_FILE
+      bt_admin_service_account_credentials_file
 
   os.environ["GRPC_DEFAULT_SSL_ROOTS_FILE_PATH"] = os.path.abspath(
       os.path.join(SYSROOT_DIR, 'share', 'grpc', 'roots.pem'))
