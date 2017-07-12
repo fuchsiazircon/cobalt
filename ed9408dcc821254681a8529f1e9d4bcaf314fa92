@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e56e5233_64dde6cf",
+        "filename": "cobaltb.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-07-12T18:13:04Z",
+      "side": 1,
+      "message": "I would expect keys to be shared across all zones. Maybe we should allow specifying the path to the files containing the key instead of having to place them alongside the json file.",
+      "range": {
+        "startLine": 308,
+        "startChar": 3,
+        "endLine": 309,
+        "endChar": 30
+      },
+      "revId": "ed9408dcc821254681a8529f1e9d4bcaf314fa92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
