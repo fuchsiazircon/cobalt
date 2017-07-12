@@ -22,6 +22,30 @@
       "revId": "ed9408dcc821254681a8529f1e9d4bcaf314fa92",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ee94e36_3cddae8f",
+        "filename": "cobaltb.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-07-12T21:06:42Z",
+      "side": 1,
+      "message": "As per our offline conversation: I have now checked the public key pem files into source control and also I think of each directory as corresponding to a different Cobalt service.",
+      "parentUuid": "e56e5233_64dde6cf",
+      "range": {
+        "startLine": 308,
+        "startChar": 3,
+        "endLine": 309,
+        "endChar": 30
+      },
+      "revId": "ed9408dcc821254681a8529f1e9d4bcaf314fa92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
