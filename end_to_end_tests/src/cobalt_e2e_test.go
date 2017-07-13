@@ -143,6 +143,11 @@ import (
 )
 
 const (
+	// IMPORTANT NOTE: This end-to-end test may be executed against the real production instance of Cobalt running on GKE.
+	// Doing this has the potential of destroying real customer data. Our mechanims for preventing this from happening
+	// is to partition our projectIds. Project IDs from 0 through 99 are test-only and must never be used for real projects.
+	// Conversely project IDs greater than or equal to 100 are for real projects and must never be used in tests.
+	// Consquently the projectId below MUST always be less than 100.
 	customerId = 1
 	projectId  = 1
 
