@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfa5d701_fbb01a95",
+        "filename": "tools/container_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-07-13T21:07:29Z",
+      "side": 1,
+      "message": "Maybe add a TODO to detect and report unknown tokens?\n\nI think that would make the template a bit more robust.",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 31
+      },
+      "revId": "0da4c7ace942b475d66eb9ed046183657bb7e0c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
