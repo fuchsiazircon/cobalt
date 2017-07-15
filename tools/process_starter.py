@@ -216,10 +216,12 @@ def start_test_app(shuffler_uri='', analyzer_uri='',
     cmd.append("-v=%d"%verbose_count)
   return execute_command(cmd, wait)
 
-def start_report_client(report_master_uri='', verbose_count=0, wait=True):
+def start_report_client(report_master_uri='',  project_id=1,
+                        verbose_count=0, wait=True):
   path = os.path.abspath(os.path.join(OUT_DIR, 'tools', 'report_client'))
   cmd = [path,
       "-report_master_uri", report_master_uri,
+      "-project_id", project_id,
       "-logtostderr"]
   if verbose_count > 0:
     cmd.append("-v=%d"%verbose_count)
