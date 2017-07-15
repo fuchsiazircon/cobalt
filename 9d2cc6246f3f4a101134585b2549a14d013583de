@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8665facf_23dbc855",
+        "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-07-15T01:58:28Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "f9c5f1df_284182a7",
+      "range": {
+        "startLine": 188,
+        "startChar": 5,
+        "endLine": 188,
+        "endChar": 24
+      },
+      "revId": "9d2cc6246f3f4a101134585b2549a14d013583de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "823d5244_18d0bd50",
         "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-15T01:49:54Z",
       "side": 1,
       "message": "I think they will certainly produce a certain affect in the user, but the displaying of this is going to merely an effect. Unless your monitor is sentient. In which case, ignore my comment.",
+      "range": {
+        "startLine": 193,
+        "startChar": 58,
+        "endLine": 193,
+        "endChar": 64
+      },
+      "revId": "9d2cc6246f3f4a101134585b2549a14d013583de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab0a31d3_dd281b98",
+        "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-07-15T01:58:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "823d5244_18d0bd50",
       "range": {
         "startLine": 193,
         "startChar": 58,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "30537e56_a4ab8510",
+        "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-07-15T01:58:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ff5f7b_350e04c2",
+      "range": {
+        "startLine": 207,
+        "startChar": 13,
+        "endLine": 207,
+        "endChar": 19
+      },
+      "revId": "9d2cc6246f3f4a101134585b2549a14d013583de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "850bf795_91fd485e",
         "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2017-07-15T01:49:54Z",
       "side": 1,
       "message": "cursor",
+      "range": {
+        "startLine": 221,
+        "startChar": 15,
+        "endLine": 221,
+        "endChar": 16
+      },
+      "revId": "9d2cc6246f3f4a101134585b2549a14d013583de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "babffea9_37a26456",
+        "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-07-15T01:58:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "850bf795_91fd485e",
       "range": {
         "startLine": 221,
         "startChar": 15,
