@@ -140,6 +140,8 @@ func (c *ReportClientCLI) RunReportAndPrint(reportConfigId uint32, printErrorCol
 func (c *ReportClientCLI) PrintHelp() {
 	fmt.Println()
 	fmt.Println("Cobalt command-line report client")
+	fmt.Printf("Report Master URI: %s\n", *reportMasterURI)
+	fmt.Printf("Project ID: %d\n", *projectID)
 	fmt.Println("---------------------------------")
 	fmt.Printf("help                  \t Print this help message.\n")
 	fmt.Println()
