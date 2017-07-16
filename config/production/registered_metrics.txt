@@ -34,7 +34,7 @@ element {
   id: 1
   name: "Daily rare event counts"
   description: "Daily counts of several events that are expected to occur rarely if ever."
-  time_zone_policy: UTC
+  time_zone_policy: LOCAL
   parts {
     key: "Event name"
     value {
@@ -100,7 +100,7 @@ element {
   id: 1
   name: "Daily rare event counts"
   description: "Daily counts of several events that are expected to occur rarely if ever."
-  time_zone_policy: UTC
+  time_zone_policy: LOCAL
   parts {
     key: "Event name"
     value {
