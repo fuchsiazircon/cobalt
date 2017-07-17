@@ -22,6 +22,30 @@
       "revId": "9e0e662c16417311996f988239095be5f2c00ed0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8505b44f_5ace1c64",
+        "filename": "tools/go/src/report_client_main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-07-17T21:16:22Z",
+      "side": 1,
+      "message": "Its possible for clients to send observations with day indices in the future. This might happen obviously if there is a bug in the client. But it could also happen if the client is in a different time zone. So being able to run reports over future dates is not a bad thing.",
+      "parentUuid": "89e9fff6_f758640e",
+      "range": {
+        "startLine": 58,
+        "startChar": 116,
+        "endLine": 58,
+        "endChar": 132
+      },
+      "revId": "9e0e662c16417311996f988239095be5f2c00ed0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
