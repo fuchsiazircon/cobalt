@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89e9fff6_f758640e",
+        "filename": "tools/go/src/report_client_main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-07-17T21:13:37Z",
+      "side": 1,
+      "message": "Maybe force them to be negative. Maybe use uint and interpret them as negative offsets?",
+      "range": {
+        "startLine": 58,
+        "startChar": 116,
+        "endLine": 58,
+        "endChar": 132
+      },
+      "revId": "9e0e662c16417311996f988239095be5f2c00ed0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
