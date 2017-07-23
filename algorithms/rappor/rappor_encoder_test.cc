@@ -586,6 +586,39 @@ TEST(BasicRapporEncoderTest, BadCategory) {
   EXPECT_EQ(kInvalidInput, encoder.Encode(value, &obs));
 }
 
+// Tests the method EncodeCategory().
+TEST(BasicRapporEncoderTest, EncodeCategory) {
+  // Configure Basic RAPPOR with three string categores.
+  // We use no randomness so we can check that the correct bit is being set.
+  BasicRapporConfig config;
+  config.set_prob_0_becomes_1(0.0);
+  config.set_prob_1_stays_1(1.0);
+  config.mutable_string_categories()->add_category("a");
+  config.mutable_string_categories()->add_category("b");
+  config.mutable_string_categories()->add_category("c");
+
+  // Construct a BasicRapporEncoder.
+  static const std::string kClientSecretToken =
+      ClientSecret::GenerateNewSecret().GetToken();
+  BasicRapporEncoder encoder(config,
+                             ClientSecret::FromToken(kClientSecretToken));
+
+  BasicRapporObservation obs;
+  // Validate that category indices 0, 1 and 2 yield the correct data.
+  EXPECT_EQ(kOK, encoder.EncodeCategory(0, &obs));
+  EXPECT_EQ("00000001", DataToBinaryString(obs.data()));
+  obs.Clear();
+  EXPECT_EQ(kOK, encoder.EncodeCategory(1, &obs));
+  EXPECT_EQ("00000010", DataToBinaryString(obs.data()));
+  obs.Clear();
+  EXPECT_EQ(kOK, encoder.EncodeCategory(2, &obs));
+  EXPECT_EQ("00000100", DataToBinaryString(obs.data()));
+  obs.Clear();
+
+  // Validate that category index 3 yields kInvalidInput.
+  EXPECT_EQ(kInvalidInput, encoder.EncodeCategory(3, &obs));
+}
+
 class StringRapporEncoderTest : public ::testing::Test {
  protected:
   uint32_t AttemptDeriveCohortFromSecret(size_t attempt_number) {

@@ -313,6 +313,39 @@ Observation DoEncodeStringTest(
   return *result.observation;
 }
 
+// Tests the EncodeIndexedString() method using the given |index| and the given
+// metric and encoding. The metric is expected to have a single part named
+// "Part1". We validate that there are no errors and that the
+// produced Observation has the |expected_type| and is non-empty.
+// Returns the encoded Observation.
+Observation DoEncodeIndexedStringTest(
+    bool expectOK, uint32_t index, uint32_t metric_id,
+    uint32_t encoding_config_id, bool expect_utc,
+    const ObservationPart::ValueCase& expected_encoding) {
+  // Build the ProjectContext encapsulating our test config data.
+  std::shared_ptr<ProjectContext> project = GetTestProject();
+
+  // Construct the Encoder.
+  Encoder encoder(project, ClientSecret::GenerateNewSecret());
+  // Set a static current time so we can test the day_index computation.
+  encoder.set_current_time(kSomeTimestamp);
+
+  // Encode an observation for the given metric and encoding. The metric is
+  // expected to have a single part.
+  Encoder::Result result =
+      encoder.EncodeIndexedString(metric_id, encoding_config_id, index);
+
+  if (expectOK) {
+    CheckSinglePartResult(result, metric_id, encoding_config_id, expect_utc,
+                          expected_encoding);
+  } else {
+    EXPECT_EQ(Encoder::kInvalidArguments, result.status)
+        << "encoding_config_id=" << encoding_config_id;
+  }
+
+  return *result.observation;
+}
+
 // Tests the EncodeInt() method using the given |value| and the given
 // metric and encoding. The metric is expected to have a single part named
 // "Part1". The encoding is expected to be for Basic RAPPOR.
@@ -388,6 +421,45 @@ TEST(EncoderTest, EncodeStringBasicRappor) {
   // EncodingConfig 3 is Basic RAPPOR with string values. Here we need the
   // value to be one of the categories.
   DoEncodeStringTest("Apple", 1, 3, false, ObservationPart::kBasicRappor);
+}
+
+// Tests EncodeIndexedString() with Basic RAPPOR with string categories
+// as the specified encoding. This should succeed. Also tests with other
+// encodings to verify that kInvalidArgs is returned.
+TEST(EncoderTest, EncodeIndexedString) {
+  // Metric 1 has a single string part.
+  // EncodingConfig 3 is Basic RAPPOR with string values. Here we need index
+  // to be 0, 1 or 2.
+  DoEncodeIndexedStringTest(true, 0, 1, 3, false,
+                            ObservationPart::kBasicRappor);
+  DoEncodeIndexedStringTest(true, 1, 1, 3, false,
+                            ObservationPart::kBasicRappor);
+  DoEncodeIndexedStringTest(true, 2, 1, 3, false,
+                            ObservationPart::kBasicRappor);
+
+  // Index 3 should yield kInalidArgs.
+  DoEncodeIndexedStringTest(false, 3, 1, 3, false,
+                            ObservationPart::kBasicRappor);
+
+  // Trying to encode an indexed string using Forculus should yield
+  // kInvalidArgs.
+  DoEncodeIndexedStringTest(false, 0, 1, 1, false,
+                            ObservationPart::kBasicRappor);
+
+  // Trying to encode an indexed string using String RAPPOR should yield
+  // kInvalidArgs.
+  DoEncodeIndexedStringTest(false, 0, 1, 2, false,
+                            ObservationPart::kBasicRappor);
+
+  // Trying to encode an indexed string using Basic RAPPOR with
+  // int categories should yield kInvalidArgs.
+  DoEncodeIndexedStringTest(false, 0, 1, 4, false,
+                            ObservationPart::kBasicRappor);
+
+  // Trying to encode an indexed string using the NOOP encoding should yield
+  // kInvalidArgs.
+  DoEncodeIndexedStringTest(false, 0, 1, 7, false,
+                            ObservationPart::kBasicRappor);
 }
 
 // Tests EncodeString() with NoOp as the specified encoding.

@@ -231,6 +231,31 @@ Status BasicRapporEncoder::Encode(const ValuePart& value,
     return kInvalidInput;
   }
 
+  return EncodeBitIndex(bit_index, observation_out);
+}
+
+Status BasicRapporEncoder::EncodeCategory(
+    uint32_t category_index, BasicRapporObservation* observation_out) {
+  if (!config_->valid()) {
+    return kInvalidConfig;
+  }
+  if (!client_secret_.valid()) {
+    VLOG(3) << "client_secret is not valid";
+    return kInvalidConfig;
+  }
+
+  if (category_index >= config_->num_bits()) {
+    VLOG(3) << "BasicRapporEncoder::EncodeCategory(): The given category index "
+               "was out of range: "
+            << category_index;
+    return kInvalidInput;
+  }
+
+  return EncodeBitIndex(category_index, observation_out);
+}
+
+Status BasicRapporEncoder::EncodeBitIndex(
+    uint32_t bit_index, BasicRapporObservation* observation_out) {
   uint32_t num_bits = config_->num_bits();
   uint32_t num_bytes = (num_bits + 7) / 8;
 

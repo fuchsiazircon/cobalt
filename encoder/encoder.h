@@ -114,6 +114,17 @@ class Encoder {
   Result EncodeString(uint32_t metric_id, uint32_t encoding_config_id,
                       const std::string& value);
 
+  // Encodes the string value with the given |index| using the specified
+  // encoding for the specified metric. This method only makes sense if the
+  // specified encoding is associated with a predefined, indexed list of
+  // string values. (This is the case for example with Basic RAPPOR with
+  // string categories.) The index must be between 0 and n - 1 where n is the
+  // number of indexed string values. On success the result contains kOK and
+  // an Observation with its metadata. Otherwise the result contains an error
+  // status.
+  Result EncodeIndexedString(uint32_t metric_id, uint32_t encoding_config_id,
+                             uint32_t index);
+
   // Encodes the integer |value| using the specified encoding for the specified
   // metric. On success the result contains kOK and an Observation with its
   // metadata. Otherwise the result contains an error status.
@@ -154,6 +165,15 @@ class Encoder {
     void AddIntPart(uint32_t encoding_config_id, const std::string& part_name,
                     int64_t value);
 
+    // Adds the string value with the given |index| to this multi-part Value,
+    // associates it with the metric part named |part_name| and requests
+    // that it be encoded using the configuration specified by
+    // |encoding_config_id|. This method only makes sense if the
+    // specified encoding is associated with a predefined, indexed list of
+    // string values.
+    void AddIndexedStringPart(uint32_t encoding_config_id,
+                              const std::string& part_name, uint32_t index);
+
     // Adds |num_bytes| of uninterpreted data from |data| to this Value,
     // associates it with the metric part named |part_name| and requests that
     // it be encoded using the configuration specified by |encoding_config_id|.
@@ -165,11 +185,17 @@ class Encoder {
 
     // A triple consisting of a ValuePart, an encoding_config_id and a DataType.
     struct ValuePartData {
-      ValuePartData(uint32_t encoding_config_id, MetricPart::DataType data_type)
-          : encoding_config_id(encoding_config_id), data_type(data_type) {}
+      ValuePartData(uint32_t encoding_config_id, MetricPart::DataType data_type,
+                    bool indexed_value = false)
+          : encoding_config_id(encoding_config_id),
+            data_type(data_type),
+            indexed_value(indexed_value) {}
 
       uint32_t encoding_config_id;
       MetricPart::DataType data_type;
+      // When true this indicates that value_part represents an index of
+      // a value rather than the value itself.
+      bool indexed_value;
       ValuePart value_part;
     };
 
@@ -194,35 +220,36 @@ class Encoder {
   // the current time. But this function may be invoked to override that
   // behavior. This is useful for example in tests. Invoke this function with
   // zero or a negative number to restore the default behavior.
-  void set_current_time(time_t time) {
-    current_time_ = time;
-  }
+  void set_current_time(time_t time) { current_time_ = time; }
 
  private:
   // Helper function that performs Forculus encoding on |value| using the
   // given metadata and writes the result into |observation_part|.
-  Status EncodeForculus(uint32_t metric_id, uint32_t encoding_config_id,
-                        MetricPart::DataType data_type, const ValuePart& value,
+  Status EncodeForculus(uint32_t metric_id, const Value::ValuePartData& data,
                         const EncodingConfig* encoding_config,
                         const std::string& part_name, uint32_t day_index,
                         ObservationPart* observation_part);
 
   // Helper function that performs RAPPOR encoding on |value| using the
   // given metadata and writes the result into |observation_part|.
-  Status EncodeRappor(uint32_t metric_id, uint32_t encoding_config_id,
-                      MetricPart::DataType data_type, const ValuePart& value,
+  Status EncodeRappor(uint32_t metric_id, const Value::ValuePartData& data,
                       const EncodingConfig* encoding_config,
                       const std::string& part_name,
                       ObservationPart* observation_part);
 
-  // Helper function that performs Basic Forculus encoding on |value| using the
+  // Helper function that performs Basic RAPPOR encoding on |value| using the
   // given metadata and writes the result into |observation_part|.
-  Status EncodeBasicRappor(uint32_t metric_id, uint32_t encoding_config_id,
-                           MetricPart::DataType data_type,
-                           const ValuePart& value,
+  Status EncodeBasicRappor(uint32_t metric_id, const Value::ValuePartData& data,
                            const EncodingConfig* encoding_config,
                            const std::string& part_name,
                            ObservationPart* observation_part);
+
+  // Helper function that performs the NoOp encoding on |value| using the
+  // given metadata and writes the result into |observation_part|.
+  Status EncodeNoOp(uint32_t metric_id, const Value::ValuePartData& data,
+                    const EncodingConfig* encoding_config,
+                    const std::string& part_name,
+                    ObservationPart* observation_part);
 
   uint32_t customer_id_, project_id_;
   std::shared_ptr<ProjectContext> project_;

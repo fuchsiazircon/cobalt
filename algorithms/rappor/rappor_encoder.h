@@ -132,6 +132,15 @@ class BasicRapporEncoder {
   Status Encode(const ValuePart& value,
                 BasicRapporObservation* observation_out);
 
+  // Encodes the category with the specified index using Basic RAPPOR.
+  // |category_index| must be between 0 and n-1 where n is the number
+  // of categories listed in the |categories| field of the |config|
+  // that was passed to the constructor. Returns kOK on success, kInvalidConfig
+  // if the |config| passed to the constructor is not valid, and kInvalidInput
+  // if |category_index| >= n.
+  Status EncodeCategory(uint32_t category_index,
+                        BasicRapporObservation* observation_out);
+
  private:
   friend class BasicRapporAnalyzerTest;
   friend class BasicRapporDeterministicTest;
@@ -140,6 +149,10 @@ class BasicRapporEncoder {
   void SetRandomForTesting(std::unique_ptr<crypto::Random> random) {
     random_ = std::move(random);
   }
+
+  // Helper method used by Encode() and EncodeCategory().
+  Status EncodeBitIndex(uint32_t bit_index_index,
+                        BasicRapporObservation* observation_out);
 
   std::unique_ptr<RapporConfigValidator> config_;
   std::unique_ptr<crypto::Random> random_;
