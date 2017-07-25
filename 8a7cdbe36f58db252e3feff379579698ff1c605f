@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6a1c39ce_01b76d2f",
+        "filename": "config/encodings.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-07-25T15:03:13Z",
+      "side": 1,
+      "message": "Our basic RAPPOR implementation imposes this restriction\n(just for safety reasons its good to have some upper bound\nand this upper bound was chosen a while ago more or less\narbitrarily.)\n\nHere of course I am not changing anything just stating the same upper bound that is stated elsewhere with respect to this new way of configuring Basic RAPPOR.",
+      "parentUuid": "05f4639f_94a7e883",
+      "range": {
+        "startLine": 107,
+        "startChar": 11,
+        "endLine": 107,
+        "endChar": 15
+      },
+      "revId": "8a7cdbe36f58db252e3feff379579698ff1c605f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8d4bb41_6e7a7c03",
         "filename": "config/report_configs.proto",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "f1d0d186_d9d62bc0",
+        "filename": "config/report_configs.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-07-25T15:03:13Z",
+      "side": 1,
+      "message": "Yes the fact that this is a map is about supporting encoding-heterogeneous reports. A report covers only a single metric but the set of observations is allowed to use multiple encodings. (You are correct to imply that this is not supported yet in other parts of the code--but it will be.) An encoding config ID is the same number that is passed in to the encoder at encoding time to specify which encoding to use.",
+      "parentUuid": "a8d4bb41_6e7a7c03",
+      "revId": "8a7cdbe36f58db252e3feff379579698ff1c605f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a89ba2d8_fe51e202",
         "filename": "observation.proto",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2017-07-25T04:44:30Z",
       "side": 1,
       "message": "I was wondering if it would be better to be consistent in the order between this and the enum specification.",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "8a7cdbe36f58db252e3feff379579698ff1c605f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f7ba5b4_047dd289",
+        "filename": "observation.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-07-25T15:03:13Z",
+      "side": 1,
+      "message": "You\u0027re right. I changed the enum DataType in metrics.proto to put INDEX in fourth place.",
+      "parentUuid": "a89ba2d8_fe51e202",
       "range": {
         "startLine": 45,
         "startChar": 25,
