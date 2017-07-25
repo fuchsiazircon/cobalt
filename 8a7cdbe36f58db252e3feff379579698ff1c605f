@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05f4639f_94a7e883",
+        "filename": "config/encodings.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-07-25T04:44:30Z",
+      "side": 1,
+      "message": "Why 1024? For efficiency sake?",
+      "range": {
+        "startLine": 107,
+        "startChar": 11,
+        "endLine": 107,
+        "endChar": 15
+      },
+      "revId": "8a7cdbe36f58db252e3feff379579698ff1c605f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8d4bb41_6e7a7c03",
+        "filename": "config/report_configs.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-07-25T04:44:30Z",
+      "side": 1,
+      "message": "Does this mean you\u0027re supporting heterogeneous data? Or that a report has several different metrics? I might be a little confused on what an encoding config ID is. Is this in message EncodingConfig field id?",
+      "revId": "8a7cdbe36f58db252e3feff379579698ff1c605f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a89ba2d8_fe51e202",
+        "filename": "observation.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-07-25T04:44:30Z",
+      "side": 1,
+      "message": "I was wondering if it would be better to be consistent in the order between this and the enum specification.",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "8a7cdbe36f58db252e3feff379579698ff1c605f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
