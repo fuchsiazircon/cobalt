@@ -202,9 +202,16 @@ message HistogramReportRow {
   // The value for this row.
   ValuePart value = 1;
 
+  // An additional human-readable label used to identify this row.
+  // This may be empty if |value| contains all the information necessary to
+  // identify this row. One case in which this will be populated is if
+  // |value| contains an |index_value| and the ReportConfig used to generate
+  // this report contained a human-readable label for the index.
+  string label = 2;
+
   // This field is the primary output of Cobalt Analysis. It is an estimate
   // of the true count of the value in the user population.
-  float count_estimate = 2;
+  float count_estimate = 3;
 
   // Multiply this value by z_{alpha/2} to obtain the radius of an approximate
   // 100(1 - alpha)% confidence interval. For example an approximate 95%
@@ -212,7 +219,7 @@ message HistogramReportRow {
   // (count_estimate - 1.96*std_error, count_estimate + 1.96 * std_error)
   // because 1.96 ~= z_{.025} meaning that P(Z > 1.96) ~= 0.025 where
   // Z ~ Normal(0, 1).
-  float std_error = 3;
+  float std_error = 4;
 }
 
 // A single row of a Joint report.

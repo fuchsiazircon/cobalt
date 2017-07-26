@@ -31,6 +31,7 @@ namespace analyzer {
 using config::AnalyzerConfig;
 using config::EncodingRegistry;
 using config::MetricRegistry;
+using config::ReportRegistry;
 using encoder::ClientSecret;
 using encoder::Encoder;
 using encoder::ProjectContext;
@@ -64,6 +65,20 @@ element {
   }
 }
 
+# Metric 2 has one INDEX part.
+element {
+  customer_id: 1
+  project_id: 1
+  id: 2
+  time_zone_policy: UTC
+  parts {
+    key: "Part1"
+    value {
+      data_type: INDEX
+    }
+  }
+}
+
 )";
 
 const char* kEncodingConfigText = R"(
@@ -77,7 +92,7 @@ element {
   }
 }
 
-# EncodingConfig 2 is Basic RAPPOR.
+# EncodingConfig 2 is Basic RAPPOR with string categories.
 element {
   customer_id: 1
   project_id: 1
@@ -89,6 +104,52 @@ element {
       category: "Apple"
       category: "Banana"
       category: "Cantaloupe"
+    }
+  }
+}
+
+# EncodingConfig 3 is Basic RAPPOR with indexed categories.
+element {
+  customer_id: 1
+  project_id: 1
+  id: 3
+  basic_rappor {
+    prob_0_becomes_1: 0.0
+    prob_1_stays_1: 1.0
+    indexed_categories: {
+      num_categories: 100
+    }
+  }
+}
+
+)";
+
+const char* kReportConfigText = R"(
+element {
+  customer_id: 1
+  project_id: 1
+  id: 1
+  metric_id: 2
+  variable {
+    metric_part: "Part1"
+    per_encoding_data {
+      key: 3
+      value {
+        basic_rappor {
+          category_labels {
+             key: 0
+             value: "Event A"
+          }
+          category_labels {
+             key: 1
+             value: "Event B"
+          }
+          category_labels {
+             key: 25
+             value: "Event Z"
+          }
+        }
+      }
     }
   }
 }
@@ -123,8 +184,20 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
     std::shared_ptr<AnalyzerConfig> analyzer_config(
         new AnalyzerConfig(encoding_registry, metric_registry, nullptr));
 
-    analysis_engine_.reset(
-        new HistogramAnalysisEngine(report_id_, analyzer_config));
+    // Parse the report config string
+    auto report_parse_result =
+        ReportRegistry::FromString(kReportConfigText, nullptr);
+    EXPECT_EQ(config::kOK, report_parse_result.second);
+    report_registry_.reset((report_parse_result.first.release()));
+
+    // Extract the ReportVariable from the ReportConfig.
+    EXPECT_NE(nullptr, report_registry_->Get(1, 1, 1));
+    const ReportVariable* report_variable =
+        &(report_registry_->Get(1, 1, 1)->variable(0));
+    EXPECT_NE(nullptr, report_variable);
+
+    analysis_engine_.reset(new HistogramAnalysisEngine(
+        report_id_, report_variable, analyzer_config));
   }
 
   // Makes an Observation with one string part which has the given
@@ -137,8 +210,8 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
     encoder.set_current_time(kSomeTimestamp);
 
     // Encode an observation.
-    Encoder::Result result = encoder.EncodeString(
-        kMetricId, encoding_config_id, string_value);
+    Encoder::Result result =
+        encoder.EncodeString(kMetricId, encoding_config_id, string_value);
     EXPECT_EQ(Encoder::kOK, result.status);
     EXPECT_TRUE(result.observation.get() != nullptr);
     EXPECT_EQ(1, result.observation->parts_size());
@@ -263,6 +336,7 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
 
   ReportId report_id_;
   std::shared_ptr<ProjectContext> project_;
+  std::shared_ptr<ReportRegistry> report_registry_;
   std::unique_ptr<HistogramAnalysisEngine> analysis_engine_;
 };
 
