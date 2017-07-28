@@ -34,6 +34,24 @@
       "revId": "41b2703d7fa02a2dfc4f47ec29b272696eba8682",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "906bd893_b6ae35e8",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-07-28T22:23:48Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t mean to talk about the switch case, but rather why you chose to catch ValuePart::kBlobValue in this CL, rather than earlier. Was it just an oversight or that you weren\u0027t testing with blob values? I just wanted to clarify my understanding, this isn\u0027t very important as its just used for debugging purposes.",
+      "parentUuid": "bf17177b_3853e995",
+      "revId": "41b2703d7fa02a2dfc4f47ec29b272696eba8682",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
