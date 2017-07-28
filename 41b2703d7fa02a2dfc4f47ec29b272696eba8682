@@ -52,6 +52,24 @@
       "revId": "41b2703d7fa02a2dfc4f47ec29b272696eba8682",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e593f744_84d7ecd1",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-07-28T23:18:27Z",
+      "side": 1,
+      "message": "Yeah, just an oversight. This function is only used to produce error messages in the logs so its easy to miss a case.",
+      "parentUuid": "906bd893_b6ae35e8",
+      "revId": "41b2703d7fa02a2dfc4f47ec29b272696eba8682",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
