@@ -16,6 +16,24 @@
       "revId": "41b2703d7fa02a2dfc4f47ec29b272696eba8682",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf17177b_3853e995",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-07-28T21:58:49Z",
+      "side": 1,
+      "message": "No. In a C++ case statement the \"default\" keyword\nis a catch-all. So previously DebugString() would have\nreturned \"unexpected value type\" for a BLOB value.",
+      "parentUuid": "b560b4dd_09033829",
+      "revId": "41b2703d7fa02a2dfc4f47ec29b272696eba8682",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
