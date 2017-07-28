@@ -70,6 +70,24 @@
       "revId": "41b2703d7fa02a2dfc4f47ec29b272696eba8682",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d826937_ee649b84",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-07-28T23:19:18Z",
+      "side": 1,
+      "message": "Yup, just wanted to confirm. Thanks!",
+      "parentUuid": "e593f744_84d7ecd1",
+      "revId": "41b2703d7fa02a2dfc4f47ec29b272696eba8682",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
