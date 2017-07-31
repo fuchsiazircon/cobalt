@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d5ff346_90644967",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-07-31T23:59:39Z",
+      "side": 1,
+      "message": "I hate to be pedantic, but can protobuf records be out of order?",
+      "revId": "dd3fdd59aeb6ef93dbf40e157ff6783b3cc63174",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
