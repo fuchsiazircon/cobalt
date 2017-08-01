@@ -16,6 +16,24 @@
       "revId": "dd3fdd59aeb6ef93dbf40e157ff6783b3cc63174",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa69c06f_34dd59a5",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-01T00:15:19Z",
+      "side": 1,
+      "message": "Yes that is the reason that the fields have integer indexes: The textual order is unimportant and so can be made to be convenient for humans. In this case the new field is numbered 4 so as to be backwards compatible but I put it in position 2 to be more readable.",
+      "parentUuid": "3d5ff346_90644967",
+      "revId": "dd3fdd59aeb6ef93dbf40e157ff6783b3cc63174",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
