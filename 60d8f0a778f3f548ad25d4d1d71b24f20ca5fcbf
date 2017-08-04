@@ -22,6 +22,30 @@
       "revId": "60d8f0a778f3f548ad25d4d1d71b24f20ca5fcbf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91599174_677fd9ec",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-04T18:02:27Z",
+      "side": 1,
+      "message": "I added a comment. But its more mundane than what you are thinking.",
+      "parentUuid": "8aeeacf1_ce7ab129",
+      "range": {
+        "startLine": 282,
+        "startChar": 3,
+        "endLine": 282,
+        "endChar": 20
+      },
+      "revId": "60d8f0a778f3f548ad25d4d1d71b24f20ca5fcbf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
