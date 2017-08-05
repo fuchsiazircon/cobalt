@@ -21,6 +21,9 @@
 
 #####################################################################
 # Report Config (1, 100, 1)
+#
+# DEPRECATED: Please use Report Config (1, 100, 2) instead.
+#
 # Name:  Daily rare event counts
 # Description: A daily report of the daily counts of rare events.
 ######################################################################
@@ -28,11 +31,58 @@ element {
   customer_id: 1
   project_id: 100
   id: 1
-  name: "Fuchsia Ledger Daily Rare Event Counts"
+  name: "Deprecated: Fuchsia Ledger Daily Rare Event Counts"
   description: "A daily report of the daily counts of rare events."
   metric_id: 1
   variable {
     metric_part: "Event name"
+  }
+  aggregation_epoch_type: DAY
+  report_delay_days: 1
+}
+
+#####################################################################
+# Report Config (1, 100, 2)
+# Name:  Daily rare event counts
+# Description: A daily report of the daily counts of rare events.
+######################################################################
+element {
+  customer_id: 1
+  project_id: 100
+  id: 2
+  name: "Fuchsia Ledger Daily Rare Event Counts"
+  description: "A daily report of the daily counts of rare events."
+  metric_id: 2
+  variable {
+    metric_part: "event-index"
+    per_encoding_data {
+      # EncodingConfig (1, 100, 2) Is Basic RAPPOR with 128 indexed categories.
+      key: 2
+      value {
+        basic_rappor {
+          category_labels {
+             key: 0
+             value: "ledger startup"
+          }
+          category_labels {
+             key: 1
+             value: "commits received out-of-order"
+          }
+          category_labels {
+             key: 2
+             value: "commits merged"
+          }
+          category_labels {
+             key: 3
+             value: "merged-commits merged"
+          }
+          category_labels {
+             key: 4;
+             value: "commits received out-of-order: not-recovered"
+          }
+        }
+      }
+    }
   }
   aggregation_epoch_type: DAY
   report_delay_days: 1
@@ -147,6 +197,53 @@ element {
   metric_id: 2
   variable {
     metric_part: "url"
+  }
+  aggregation_epoch_type: DAY
+  report_delay_days: 1
+}
+
+#####################################################################
+# Report Config (1, 2, 3)
+# Name:  Daily rare event counts
+# Description: A daily report of the daily counts of rare events.
+######################################################################
+element {
+  customer_id: 1
+  project_id: 2
+  id: 3
+  name: "Fuchsia Ledger Daily Rare Event Counts"
+  description: "A daily report of the daily counts of rare events."
+  metric_id: 3
+  variable {
+    metric_part: "event-index"
+    per_encoding_data {
+      # EncodingConfig (1, 2, 3) Is Basic RAPPOR with 128 indexed categories.
+      key: 3
+      value {
+        basic_rappor {
+          category_labels {
+             key: 0
+             value: "ledger startup"
+          }
+          category_labels {
+             key: 1
+             value: "commits received out-of-order"
+          }
+          category_labels {
+             key: 2
+             value: "commits merged"
+          }
+          category_labels {
+             key: 3
+             value: "merged-commits merged"
+          }
+          category_labels {
+             key: 4
+             value: "commits received out-of-order: not-recovered"
+          }
+        }
+      }
+    }
   }
   aggregation_epoch_type: DAY
   report_delay_days: 1
