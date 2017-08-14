@@ -45,6 +45,54 @@
       "revId": "7e7dbabd6de3e81bbe3a5e7aeeab7d4452f54b49",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1f3b591_507912a4",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-14T17:31:24Z",
+      "side": 1,
+      "message": "I intentionally did not use the name MergeFrom() because there are methods called MergeFrom() in the ProtoBuf APIs and they don\u0027t do this: They *copy* contents out of |other| and merge them into |this|, leaving |other| unchanged. I thought it would be confusing to call this method MergeFrom() since this method explicitly *moves* the contents out of |other| leaving |other| empty.",
+      "parentUuid": "6b431f64_9f0b2354",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 17
+      },
+      "revId": "7e7dbabd6de3e81bbe3a5e7aeeab7d4452f54b49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fcbdfed_2bd817ef",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-14T17:31:24Z",
+      "side": 1,
+      "message": "Hmm. In the application I have in mind it is not |other| but |this| to which new Observations will be added after this function completes. We will have two variables:\n\nstd::unique_ptr\u003cEnvelopeMaker\u003e current_send_envelope_maker_;\nstd::unique_ptr\u003cEnvelopeMaker\u003e active_envelope_maker_;\n\n|active_envelope_maker_| is the one into which newly added observations go.\n\n|current_send_envelope_maker_| contains the contents of the current send attempt.\n\nThe MergeOutOf() method is used in the case that the the current send\nfails after multiple attempts. In this case we will do the following:\n\nlock(mutex)\nactive_envelope_maker_-\u003eMergeOutOf(current_send_envelope_maker_.get())\nunlock(mutex)\n\nWith your change we would instead do\n\nlock(mutex)\nactive_envelope_maker_-\u003eMergeOutOf(current_send_envelope_maker_.release())\nunlock(mutex)\ncurrent_send_envelope_maker_.reset(new EnvelopeMaker())\n\nDo you think that is better? I\u0027m not sure. If you think it is better I\u0027m fine with changing it.",
+      "parentUuid": "6ce3565d_292e0767",
+      "range": {
+        "startLine": 92,
+        "startChar": 33,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "7e7dbabd6de3e81bbe3a5e7aeeab7d4452f54b49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
