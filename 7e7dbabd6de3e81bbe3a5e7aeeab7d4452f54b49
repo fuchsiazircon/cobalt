@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ce3565d_292e0767",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-14T17:04:50Z",
+      "side": 1,
+      "message": "I\u0027m thinking to simplify the semantics, this function should take ownership of other and destroy it. This would reduce the odds of somebody trying to add more observations to \"other\" while MergeOutOf is still running.",
+      "range": {
+        "startLine": 92,
+        "startChar": 33,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "7e7dbabd6de3e81bbe3a5e7aeeab7d4452f54b49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b431f64_9f0b2354",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-14T17:04:50Z",
+      "side": 1,
+      "message": "Maybe MergeFrom",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 17
+      },
+      "revId": "7e7dbabd6de3e81bbe3a5e7aeeab7d4452f54b49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
