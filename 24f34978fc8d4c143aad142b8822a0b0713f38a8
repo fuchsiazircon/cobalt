@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6af33712_89dda6bb",
+        "filename": "encoder/send_retryer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-15T01:50:18Z",
+      "side": 1,
+      "message": "Let\u0027s have an explanation why 1.51...",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 75
+      },
+      "revId": "24f34978fc8d4c143aad142b8822a0b0713f38a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
