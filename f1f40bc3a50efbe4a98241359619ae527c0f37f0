@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40dc2d72_f0b6005f",
+        "filename": "fe/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-15T15:34:07Z",
+      "side": 1,
+      "message": "I can\u0027t tell how temporary this is in your mind.\nWas this just something for while you\u0027re playing around or do you really intend to hard-code the project list in\nversion 1 of your app?\n\nAs the former of course anything is fine. As the latter I think it is a bad idea. Let\u0027s build a system right away\nthat stores config in either Bigtable or the App Engine Datastore.",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "f1f40bc3a50efbe4a98241359619ae527c0f37f0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "339943ea_713e45d6",
+        "filename": "fe/templates/home.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-15T15:34:07Z",
+      "side": 1,
+      "message": "We don\u0027t really need to check in the files that are in playing-around-with-the-tutorial state, do we? I would prefer if we checked in smaller units of code that are actually expected to be a subset of the final product rather than boilerplate that we expect to discard. I think that\njust muddies the history.",
+      "range": {
+        "startLine": 13,
+        "startChar": 43,
+        "endLine": 13,
+        "endChar": 66
+      },
+      "revId": "f1f40bc3a50efbe4a98241359619ae527c0f37f0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9e4051c_49dcc0e2",
+        "filename": "fe/templates/list_projects.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-15T15:34:07Z",
+      "side": 1,
+      "message": "fix",
+      "range": {
+        "startLine": 6,
+        "startChar": 11,
+        "endLine": 6,
+        "endChar": 23
+      },
+      "revId": "f1f40bc3a50efbe4a98241359619ae527c0f37f0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
