@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8fb7f5b_6dc96c03",
+        "filename": "analyzer/report_master/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-18T23:19:01Z",
+      "side": 1,
+      "message": "I was thinking about whether we want to just combine this with\nthe previous invocation of protoc by adding the extra flags there. But maybe there is a good reason to not do this? Does this produce a more bloated .proto.cc file or something?",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b8b0a9_08d6e56b",
+        "filename": "cobaltb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-18T23:19:01Z",
+      "side": 1,
+      "message": "move above _deploy_authenticate()?",
+      "range": {
+        "startLine": 538,
+        "startChar": 5,
+        "endLine": 538,
+        "endChar": 17
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd8cda70_c6b96a96",
+        "filename": "cobaltb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-18T23:19:01Z",
+      "side": 1,
+      "message": "Please add a section somewhere in the README.md about this.\n- Is this operation idempotent? Can I do it twice with no harm?\n- What do I need to do before I can do this operation?",
+      "range": {
+        "startLine": 1183,
+        "startChar": 45,
+        "endLine": 1183,
+        "endChar": 53
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b711c68_f75593a7",
+        "filename": "cobaltb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-18T23:19:01Z",
+      "side": 1,
+      "message": "Do you think you should have a --job argument here? See the deploy \"start\" and \"stop\" sub-commands for example. You will later want endpoints for the other jobs too I think.",
+      "range": {
+        "startLine": 1187,
+        "startChar": 13,
+        "endLine": 1187,
+        "endChar": 25
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcff73a1_599011bc",
+        "filename": "cobaltb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-18T23:19:01Z",
+      "side": 1,
+      "message": "Move this above \u0027authenticate\u0027?\nAlso please add something to README.md regarding when and why someone would invoke this.\nAlso maybe add a few more words explaining that to the help text below.",
+      "range": {
+        "startLine": 1189,
+        "startChar": 46,
+        "endLine": 1189,
+        "endChar": 50
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ef08b89_6a67b82c",
+        "filename": "kubernetes/report_master/report_master_deployment.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-18T23:19:01Z",
+      "side": 1,
+      "message": "Interesting. This tells the endpoints server to connect to the ReportMaster server using grpc. I wonder what other options there are.",
+      "range": {
+        "startLine": 46,
+        "startChar": 17,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "106412ff_de19edcc",
+        "filename": "tools/container_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-18T23:19:01Z",
+      "side": 1,
+      "message": "Complex enough operation that it requires a doc string I think.",
+      "range": {
+        "startLine": 303,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 27
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9184b0f_ee7eeb9e",
+        "filename": "tools/container_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-18T23:19:01Z",
+      "side": 1,
+      "message": "whitespace",
+      "range": {
+        "startLine": 379,
+        "startChar": 25,
+        "endLine": 379,
+        "endChar": 26
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8ae4f48_9644897a",
+        "filename": "tools/container_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-18T23:19:01Z",
+      "side": 1,
+      "message": "move above authenticate()?",
+      "range": {
+        "startLine": 549,
+        "startChar": 4,
+        "endLine": 549,
+        "endChar": 9
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
