@@ -37,6 +37,14 @@ spec:
         name: report-master
     spec:
       containers:
+      - name: esp
+        image: gcr.io/endpoints-release/endpoints-runtime:1
+        args: [
+          "-P", "8000",
+          "-s", "$$ENDPOINT_NAME$$",
+          "-v", "$$ENDPOINT_CONFIG_ID$$",
+          "-a", "grpc://127.0.0.1:7001"
+          ]
       - name: report-master
         # The URI of a Docker image in a Docker repository.
         image: $$REPORT_MASTER_IMAGE_URI$$
@@ -66,10 +74,10 @@ spec:
   ports:
     # The port that this service should serve on. This should match the port
     # used several times above and the one specified in Dockerfile.
-  - port: 7001
+  - port: 7001 
   selector:
     # This must match the metadata.labels section of the Deployment above.
-    name: report-master
+    name: report-master 
   type: LoadBalancer
   loadBalancerIP: $$REPORT_MASTER_STATIC_IP_ADDRESS$$
 
