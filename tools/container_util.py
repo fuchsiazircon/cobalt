@@ -16,6 +16,7 @@
 """A library with functions to help work with Docker, Kubernetes and GKE."""
 
 import fileinput
+import json
 import os
 import re
 import shutil
@@ -75,6 +76,15 @@ ANALYZER_SERVICE_DEPLOYMENT_FILE = os.path.join(KUBE_OUT_DIR,
 REPORT_MASTER_DEPLOYMENT_FILE = os.path.join(KUBE_OUT_DIR,
     REPORT_MASTER_DEPLOYMENT_YAML)
 SHUFFLER_DEPLOYMENT_FILE = os.path.join(KUBE_OUT_DIR, SHUFFLER_DEPLOYMENT_YAML)
+
+# Yaml file configuring the report master endpoint.
+REPORT_MASTER_ENDPOINT_CONFIG_YAML = 'report_master_endpoint.yaml'
+REPORT_MASTER_ENDPOINT_CONFIG_TEMPLATE_FILE = os.path.join(KUBE_SRC_DIR,
+    'report_master', REPORT_MASTER_ENDPOINT_CONFIG_YAML)
+REPORT_MASTER_ENDPOINT_CONFIG_FILE = os.path.join(KUBE_OUT_DIR,
+    REPORT_MASTER_ENDPOINT_CONFIG_YAML)
+REPORT_MASTER_PROTO_DESCRIPTOR = os.path.join(OUT_DIR, 'analyzer',
+    'report_master', 'report_master.descriptor')
 
 # Docker image deployment directories
 COBALT_COMMON_DOCKER_BUILD_DIR = os.path.join(KUBE_OUT_DIR,
@@ -290,6 +300,26 @@ def _start_gke_service(deployment_template_file, deployment_file,
   subprocess.check_call(["kubectl", "create", "-f", deployment_file,
                          "--context", context])
 
+def _get_endpoint_config_id(endpoint_name):
+  """Get the id of the latest endpoint configuration for the specified endpoint.
+
+  There is a many-to-many relationship between endpoint names and endpoint
+  configurations. When a new configuration is uploaded for an endpoint, that
+  configuration is added to the list of configuration and given an id. This
+  function retreives the configuration id for the most recently uploaded config
+  and returns it.
+
+  Args:
+    endpoint_name {string}: For example "cobalt.googleapi.com".
+
+  Returns
+    {string}: The configuration id. For example "2017-08-21r2"
+  """
+  config_json = subprocess.check_output(["gcloud", "service-management",
+    "describe", "--format", "json", endpoint_name])
+  config = json.loads(config_json)
+  return config["serviceConfig"]["id"]
+
 def start_analyzer_service(cloud_project_prefix,
                            cloud_project_name,
                            cluster_zone, cluster_name,
@@ -336,7 +366,8 @@ def start_report_master(cloud_project_prefix,
                         cloud_project_name,
                         cluster_zone, cluster_name,
                         bigtable_instance_name,
-                        static_ip_address):
+                        static_ip_address,
+                        endpoint_name):
   """ Starts the report-master deployment and service.
   cloud_project_prefix {sring}: For example "google.com"
   cloud_project_name {sring}: For example "shuffler-test". The prefix and
@@ -346,6 +377,8 @@ def start_report_master(cloud_project_prefix,
       within the specified project to be used by the Report Master.
   static_ip_address {string}: A static IP address that has already been
       reserved on the GKE cluster.
+  endpoint_name {string}: Name given to the Cloud Endpoint for the report master
+      API.
   """
   image_uri = _image_registry_uri(cloud_project_prefix, cloud_project_name,
                                   REPORT_MASTER_IMAGE_NAME)
@@ -355,6 +388,11 @@ def start_report_master(cloud_project_prefix,
 
   context = _form_context_name(cloud_project_prefix, cloud_project_name,
       cluster_zone, cluster_name)
+
+  # TODO(azani): Make this mandatory.
+  endpoint_config_id = ''
+  if endpoint_name != '':
+    endpoint_config_id = _get_endpoint_config_id(endpoint_name)
 
   # If a static ip address is not proviced, then delete the static IP specifier
   # from the descriptor.
@@ -367,7 +405,9 @@ def start_report_master(cloud_project_prefix,
       '$$REPORT_MASTER_IMAGE_URI$$' : image_uri,
       '$$BIGTABLE_PROJECT_NAME$$' : bigtable_project_name,
       '$$BIGTABLE_INSTANCE_NAME$$' :bigtable_instance_name,
-      '$$REPORT_MASTER_STATIC_IP_ADDRESS$$' : static_ip_address}
+      '$$REPORT_MASTER_STATIC_IP_ADDRESS$$' : static_ip_address,
+      '$$ENDPOINT_NAME$$': endpoint_name,
+      '$$ENDPOINT_CONFIG_ID$$': endpoint_config_id}
   _start_gke_service(REPORT_MASTER_DEPLOYMENT_TEMPLATE_FILE,
                      REPORT_MASTER_DEPLOYMENT_FILE,
                      token_substitutions, context)
@@ -446,6 +486,9 @@ def stop_shuffler(cloud_project_prefix,
       cluster_zone, cluster_name)
   _stop_gke_service(SHUFFLER_IMAGE_NAME, context)
 
+def login():
+  subprocess.check_call(["gcloud", "auth", "login"])
+
 def authenticate(cluster_name,
                  cloud_project_prefix,
                  cloud_project_name,
@@ -511,6 +554,14 @@ def get_public_uris(cluster_name,
     "shuffler" : values.get(SHUFFLER_IMAGE_NAME),
   }
   return uris
+
+def configure_report_master_endpoint(endpoint_name):
+  token_substitutions = { '$$ENDPOINT_NAME$$': endpoint_name }
+  _replace_tokens_in_template(REPORT_MASTER_ENDPOINT_CONFIG_TEMPLATE_FILE,
+      REPORT_MASTER_ENDPOINT_CONFIG_FILE, token_substitutions)
+  subprocess.check_call(["gcloud", "service-management", "deploy",
+    REPORT_MASTER_PROTO_DESCRIPTOR, REPORT_MASTER_ENDPOINT_CONFIG_FILE])
+
 
 def main():
   print get_public_uris()

@@ -37,12 +37,20 @@ spec:
         name: report-master
     spec:
       containers:
+      - name: endpoint
+        image: gcr.io/endpoints-release/endpoints-runtime:1
+        args: [
+          '-P', '8000',
+          '-s', '$$ENDPOINT_NAME$$',
+          '-v', '$$ENDPOINT_CONFIG_ID$$',
+          '-a', 'grpc://127.0.0.1:7000'
+          ]
       - name: report-master
         # The URI of a Docker image in a Docker repository.
         image: $$REPORT_MASTER_IMAGE_URI$$
         args:
           - '-port'
-          - '7001'
+          - '7000'
           - '-bigtable_project_name'
           - $$BIGTABLE_PROJECT_NAME$$
           - '-bigtable_instance_name'
@@ -55,7 +63,7 @@ spec:
           - '-logtostderr'
           - '-v=3'
         ports:
-          - containerPort: 7001
+          - containerPort: 7000
 ---
 # The defintion of the Service
 apiVersion: v1
@@ -64,9 +72,20 @@ metadata:
   name: report-master
 spec:
   ports:
-    # The port that this service should serve on. This should match the port
-    # used several times above and the one specified in Dockerfile.
+    # The port on which the report master should be served to clients.
   - port: 7001
+    # The port on which the report master is serving. This should match the port
+    # used several times above and the one specified in Dockerfile.
+    targetPort: 7000
+    protocol: TCP
+    name: report-master-http2
+    # The port on which the report master is served to clients through the
+    # endpoints.
+  - port: 8001
+    # The port on which endpoint is being served.
+    targetPort: 8000
+    protocol: TCP
+    name: endpoint-http2
   selector:
     # This must match the metadata.labels section of the Deployment above.
     name: report-master

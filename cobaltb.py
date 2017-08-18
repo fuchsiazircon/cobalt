@@ -437,6 +437,9 @@ def _deploy_show(args):
   container_util.display(args.cloud_project_prefix, args.cloud_project_name,
       args.cluster_zone, args.cluster_name)
 
+def _deploy_login(args):
+  container_util.login()
+
 def _deploy_authenticate(args):
   container_util.authenticate(args.cluster_name, args.cloud_project_prefix,
       args.cloud_project_name, args.cluster_zone)
@@ -491,7 +494,8 @@ def _deploy_start(args):
         args.cloud_project_prefix, args.cloud_project_name,
         args.cluster_zone, args.cluster_name,
         args.bigtable_instance_name,
-        args.report_master_static_ip)
+        args.report_master_static_ip,
+        args.report_master_endpoint_name)
   else:
     print('Unknown job "%s". I only know how to start "shuffler", '
           '"analyzer-service" and "report-master".' % args.job)
@@ -523,6 +527,20 @@ def _deploy_delete_secret_keys(args):
       args.cloud_project_name, args.cluster_zone, args.cluster_name)
   container_util.delete_shuffler_private_key_secret(args.cloud_project_prefix,
       args.cloud_project_name, args.cluster_zone, args.cluster_name)
+
+def _deploy_endpoint(args):
+  if args.delete:
+    print '--delete not implemented yet!!!'
+    return
+  if args.job == 'report-master':
+    if args.report_master_endpoint_name == '':
+      print '--report_master_endpoint_name must be specified'
+      return
+    container_util.configure_report_master_endpoint(
+        args.report_master_endpoint_name)
+  else:
+    print('Unknown job "%s". I only know how to configure endpoints for the '
+          '"report-master".' % args.job)
 
 def _default_shuffler_config_file(cluster_settings):
   if cluster_settings['shuffler_config_file'] :
@@ -601,6 +619,11 @@ def _add_gke_deployment_args(parser, cluster_settings):
            'Default=%s' % cluster_settings['analyzer_service_static_ip'],
       default=cluster_settings['analyzer_service_static_ip'])
 
+def _add_report_master_endpoint_name_arg(parser, cluster_settings):
+  parser.add_argument('--report_master_endpoint_name',
+      help='Unique name given to the report master endpoint',
+      default=cluster_settings['report_master_endpoint_name'])
+
 def main():
   # We parse the command line flags twice. The first time we are looking
   # only for a particular flag, namely --production_dir. This first pass
@@ -634,6 +657,7 @@ def main():
     'shuffler_config_file': '',
     'cobalt_config_dir': '',
     'shuffler_use_memstore' : '',
+    'report_master_endpoint_name': '',
   }
   if production_cluster_json_file:
     _cluster_settings_from_json(cluster_settings, production_cluster_json_file)
@@ -1065,6 +1089,11 @@ def main():
   sub_parser.set_defaults(func=_deploy_show)
   _add_gke_deployment_args(sub_parser, cluster_settings)
 
+  sub_parser = deploy_subparsers.add_parser('login', parents=[parent_parser],
+      help='Login to gcloud. Invoke if any command fails and asks you to login '
+      'to gcloud.')
+  sub_parser.set_defaults(func=_deploy_login)
+
   sub_parser = deploy_subparsers.add_parser('authenticate',
       parents=[parent_parser], help='Refresh your authentication token if '
       'necessary. Also associates your local computer with a particular '
@@ -1101,6 +1130,7 @@ def main():
       parents=[parent_parser], help='Start one of the jobs on GKE.')
   sub_parser.set_defaults(func=_deploy_start)
   _add_gke_deployment_args(sub_parser, cluster_settings)
+  _add_report_master_endpoint_name_arg(sub_parser, cluster_settings)
   sub_parser.add_argument('--job',
       help='The job you wish to start. Valid choices are "shuffler", '
            '"analyzer-service", "report-master". Required.')
@@ -1158,6 +1188,15 @@ def main():
       'command.')
   sub_parser.set_defaults(func=_deploy_delete_secret_keys)
   _add_gke_deployment_args(sub_parser, cluster_settings)
+
+  sub_parser = deploy_subparsers.add_parser('endpoint', parents=[parent_parser],
+      help='Configure the Report Master Cloud Endpoint')
+  sub_parser.set_defaults(func=_deploy_endpoint)
+  _add_report_master_endpoint_name_arg(sub_parser, cluster_settings)
+  sub_parser.add_argument('--job',
+      help='The job whose Cloud Endpoint you wish to configure. Valid choice: '
+           '"report-master". Required.')
+  sub_parser.add_argument('--delete', action='store_true', default=False)
 
   args = parser.parse_args()
   global _verbose_count
