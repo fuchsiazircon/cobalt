@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "576a0222_8a110784",
+        "filename": "analyzer/report_master/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-21T23:42:11Z",
+      "side": 1,
+      "message": "I couldn\u0027t find a way to combine the two operations. It produces a protobuf value that describes the contents of report_master. That value is encoded in the protobuf wire format.",
+      "parentUuid": "a8fb7f5b_6dc96c03",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90b8b0a9_08d6e56b",
         "filename": "cobaltb.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-18T23:19:01Z",
       "side": 1,
       "message": "move above _deploy_authenticate()?",
+      "range": {
+        "startLine": 538,
+        "startChar": 5,
+        "endLine": 538,
+        "endChar": 17
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "585a760a_e5a23832",
+        "filename": "cobaltb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-21T23:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90b8b0a9_08d6e56b",
       "range": {
         "startLine": 538,
         "startChar": 5,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b3fe0349_42ba7d01",
+        "filename": "cobaltb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-21T23:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd8cda70_c6b96a96",
+      "range": {
+        "startLine": 1183,
+        "startChar": 45,
+        "endLine": 1183,
+        "endChar": 53
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b711c68_f75593a7",
         "filename": "cobaltb.py",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "2325424e_7a5abee0",
+        "filename": "cobaltb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-21T23:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b711c68_f75593a7",
+      "range": {
+        "startLine": 1187,
+        "startChar": 13,
+        "endLine": 1187,
+        "endChar": 25
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcff73a1_599011bc",
         "filename": "cobaltb.py",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2017-08-18T23:19:01Z",
       "side": 1,
       "message": "Move this above \u0027authenticate\u0027?\nAlso please add something to README.md regarding when and why someone would invoke this.\nAlso maybe add a few more words explaining that to the help text below.",
+      "range": {
+        "startLine": 1189,
+        "startChar": 46,
+        "endLine": 1189,
+        "endChar": 50
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65a51715_bbc09b90",
+        "filename": "cobaltb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-21T23:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcff73a1_599011bc",
       "range": {
         "startLine": 1189,
         "startChar": 46,
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "06a7bcbe_d7d6ae17",
+        "filename": "tools/container_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-21T23:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "106412ff_de19edcc",
+      "range": {
+        "startLine": 303,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 27
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9184b0f_ee7eeb9e",
         "filename": "tools/container_util.py",
         "patchSetId": 3
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "87bda603_6eeac486",
+        "filename": "tools/container_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-21T23:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9184b0f_ee7eeb9e",
+      "range": {
+        "startLine": 379,
+        "startChar": 25,
+        "endLine": 379,
+        "endChar": 26
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8ae4f48_9644897a",
         "filename": "tools/container_util.py",
         "patchSetId": 3
@@ -197,6 +365,30 @@
       "writtenOn": "2017-08-18T23:19:01Z",
       "side": 1,
       "message": "move above authenticate()?",
+      "range": {
+        "startLine": 549,
+        "startChar": 4,
+        "endLine": 549,
+        "endChar": 9
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a56711_6f6b70e0",
+        "filename": "tools/container_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-21T23:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8ae4f48_9644897a",
       "range": {
         "startLine": 549,
         "startChar": 4,
