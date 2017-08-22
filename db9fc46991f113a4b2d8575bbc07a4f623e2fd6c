@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1525f2e_6378379a",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-22T21:11:36Z",
+      "side": 1,
+      "message": "Give a reference to a more detailed description. (What does it mean for an Observation to be too big? Serialized bytes?)",
+      "range": {
+        "startLine": 57,
+        "startChar": 52,
+        "endLine": 57,
+        "endChar": 68
+      },
+      "revId": "db9fc46991f113a4b2d8575bbc07a4f623e2fd6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43e8caf0_d1417169",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-22T21:11:36Z",
+      "side": 1,
+      "message": "Maybe consider grouping these parameters into structs and passing in the structs. I can see a few logical groupings:\n\nsize limitations\nretry configuration\nencryption configuration",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 17
+      },
+      "revId": "db9fc46991f113a4b2d8575bbc07a4f623e2fd6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdd82768_9ba29147",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-22T21:11:36Z",
+      "side": 1,
+      "message": "Seems like an implementation detail. What are the implications of that for a consumer? Where does cancel_handle_ come from?",
+      "range": {
+        "startLine": 185,
+        "startChar": 50,
+        "endLine": 185,
+        "endChar": 66
+      },
+      "revId": "db9fc46991f113a4b2d8575bbc07a4f623e2fd6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afa8302a_788fd1ec",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-22T21:11:36Z",
+      "side": 1,
+      "message": "Maybe instead of having to remember to lock this mutex, you could put all of these variables in a different struct and use a method to get a smart pointer to that struct. When the pointer is obtained, a lock is created, then, when the pointer is cleaned up, the lock is destroyed.",
+      "range": {
+        "startLine": 255,
+        "startChar": 13,
+        "endLine": 255,
+        "endChar": 19
+      },
+      "revId": "db9fc46991f113a4b2d8575bbc07a4f623e2fd6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1422c62e_14b9b6e6",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-22T21:11:36Z",
+      "side": 1,
+      "message": "Start",
+      "range": {
+        "startLine": 280,
+        "startChar": 26,
+        "endLine": 280,
+        "endChar": 31
+      },
+      "revId": "db9fc46991f113a4b2d8575bbc07a4f623e2fd6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
