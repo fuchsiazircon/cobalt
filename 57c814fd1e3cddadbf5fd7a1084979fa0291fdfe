@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "61c20014_13660600",
+        "filename": "cobaltb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-22T20:12:43Z",
+      "side": 1,
+      "message": "The README.md file has some specific instructions regarding the cluster.json files. Please update those instructions since we are adding a new field. If you search through README.md for \u0027shuffler_use_memstore\u0027 you can find all of the places where that setting is mentioned and add more text there for you r new setting. (Also please search for \"suffler_use_memstore\" for one extra occurrence and correct the spelling error I just discovered.)",
+      "range": {
+        "startLine": 660,
+        "startChar": 5,
+        "endLine": 660,
+        "endChar": 32
+      },
+      "revId": "57c814fd1e3cddadbf5fd7a1084979fa0291fdfe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78400828_c50ee420",
         "filename": "kubernetes/report_master/report_master_deployment.yaml",
         "patchSetId": 5
