@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "18e44a64_5cb88675",
+        "filename": "analyzer/report_master/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-22T16:59:56Z",
+      "side": 1,
+      "message": "Please augment comment: Why do we want the descriptor set?",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 30
+      },
+      "revId": "4e34cb9d97ce9b4716b0758e787001f7d705f79b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8fb7f5b_6dc96c03",
         "filename": "analyzer/report_master/CMakeLists.txt",
         "patchSetId": 3
