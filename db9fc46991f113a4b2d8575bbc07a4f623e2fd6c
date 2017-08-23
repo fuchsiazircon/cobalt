@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ec867ac_a2bdd16a",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-23T22:58:12Z",
+      "side": 1,
+      "message": "changed wording",
+      "parentUuid": "e1525f2e_6378379a",
+      "range": {
+        "startLine": 57,
+        "startChar": 52,
+        "endLine": 57,
+        "endChar": 68
+      },
+      "revId": "db9fc46991f113a4b2d8575bbc07a4f623e2fd6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43e8caf0_d1417169",
         "filename": "encoder/shipping_manager.h",
         "patchSetId": 1
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "6caab811_1c1ade40",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-23T22:58:12Z",
+      "side": 1,
+      "message": "I changed the wording to make it less detailed. It is a bit of an implementation detail but I think that is ok given that this is a private method.",
+      "parentUuid": "fdd82768_9ba29147",
+      "range": {
+        "startLine": 185,
+        "startChar": 50,
+        "endLine": 185,
+        "endChar": 66
+      },
+      "revId": "db9fc46991f113a4b2d8575bbc07a4f623e2fd6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afa8302a_788fd1ec",
         "filename": "encoder/shipping_manager.h",
         "patchSetId": 1
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "e68e5331_b321a1c5",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-23T22:58:12Z",
+      "side": 1,
+      "message": "Done. Nice idea--I like it. But I decided there wasn\u0027t enough there to templatize.",
+      "parentUuid": "afa8302a_788fd1ec",
+      "range": {
+        "startLine": 255,
+        "startChar": 13,
+        "endLine": 255,
+        "endChar": 19
+      },
+      "revId": "db9fc46991f113a4b2d8575bbc07a4f623e2fd6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1422c62e_14b9b6e6",
         "filename": "encoder/shipping_manager.h",
         "patchSetId": 1
@@ -105,6 +177,30 @@
       "writtenOn": "2017-08-22T21:11:36Z",
       "side": 1,
       "message": "Start",
+      "range": {
+        "startLine": 280,
+        "startChar": 26,
+        "endLine": 280,
+        "endChar": 31
+      },
+      "revId": "db9fc46991f113a4b2d8575bbc07a4f623e2fd6c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8cff933_2d333abf",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-23T22:58:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1422c62e_14b9b6e6",
       "range": {
         "startLine": 280,
         "startChar": 26,
