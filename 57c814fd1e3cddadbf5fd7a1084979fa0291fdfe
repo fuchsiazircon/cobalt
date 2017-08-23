@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a3764ddf_2b10cec9",
+        "filename": "cobaltb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-23T22:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c20014_13660600",
+      "range": {
+        "startLine": 660,
+        "startChar": 5,
+        "endLine": 660,
+        "endChar": 32
+      },
+      "revId": "57c814fd1e3cddadbf5fd7a1084979fa0291fdfe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78400828_c50ee420",
         "filename": "kubernetes/report_master/report_master_deployment.yaml",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d8a3574b_c2b0257a",
+        "filename": "kubernetes/report_master/report_master_deployment.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-23T22:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78400828_c50ee420",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "57c814fd1e3cddadbf5fd7a1084979fa0291fdfe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ba0e60d_495540a9",
         "filename": "kubernetes/report_master/report_master_deployment.yaml",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2017-08-22T16:59:56Z",
       "side": 1,
       "message": "This comment is no longer accurate. How about two different comments: One that describes |port| and what other entries it must match and one that describes |targetPort| and what it describes.",
+      "range": {
+        "startLine": 75,
+        "startChar": 50,
+        "endLine": 76,
+        "endChar": 67
+      },
+      "revId": "57c814fd1e3cddadbf5fd7a1084979fa0291fdfe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "113a1fe8_9c2197b5",
+        "filename": "kubernetes/report_master/report_master_deployment.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-23T22:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ba0e60d_495540a9",
       "range": {
         "startLine": 75,
         "startChar": 50,
