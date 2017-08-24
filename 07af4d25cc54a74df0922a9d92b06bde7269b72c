@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e78c8466_bb08eb3b",
+        "filename": "README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-24T01:23:09Z",
+      "side": 1,
+      "message": "copy",
+      "range": {
+        "startLine": 474,
+        "startChar": 36,
+        "endLine": 474,
+        "endChar": 43
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02548e24_de9809b4",
+        "filename": "cobaltb.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-24T01:23:09Z",
+      "side": 1,
+      "message": "Add TODO(azani)?",
+      "range": {
+        "startLine": 533,
+        "startChar": 20,
+        "endLine": 533,
+        "endChar": 35
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85678b58_432219f2",
+        "filename": "cobaltb.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-24T01:23:09Z",
+      "side": 1,
+      "message": "Given that we pass the --job argument to \"cobaltb.py deploy\"\nit makes more sense for this flag to be --endpoint_name rather than being specific to report master.\n\nAlso, I\u0027m trying to following the README and set up a new cluster and I have no idea what kind of string to use here for the name. Should it be of the form\nreportmaster.endpoints.\u003cproject-id\u003e.cloud.goog? Let\u0027s add\nsome instructions in the help string.\n\nUPDATE: I tried to just make up a name for the endpoints name. I tried\n\"reportmaster.endpoints.rudominertest1.cloud.goog\".\n\nI typed:\n\nrun \n./cobaltb.py deploy endpoint --report_master_endpoint_name\u003dreportmaster.endpoints.rudominertest1.cloud.goog --job\u003dreport-master\n\nand I got \n\nERROR: (gcloud.service-management.deploy) You do not have permission to access service [reportmaster.endpoints.rudominertest1.cloud.goog] (or it may not exist): Service \u0027reportmaster.endpoints.rudominertest1.cloud.goog\u0027 not found or permission denied.",
+      "range": {
+        "startLine": 623,
+        "startChar": 25,
+        "endLine": 623,
+        "endChar": 52
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de86fa48_9bec0951",
+        "filename": "cobaltb.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-24T01:23:09Z",
+      "side": 1,
+      "message": ":)\n\nUse \"choices\" I guess so its right later when you add another (and still technically right now.)",
+      "range": {
+        "startLine": 1197,
+        "startChar": 70,
+        "endLine": 1197,
+        "endChar": 76
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a8983a_0fe6d700",
+        "filename": "kubernetes/report_master/report_master_deployment.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-24T01:23:09Z",
+      "side": 1,
+      "message": "Requests to this port are forwarded directly to the ReportMaster implementation on port 7000. \nThis will be deleted after all clients have been\nmoved over to accessing the ReportMaster through Cloud Endpoints.",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 70
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1183eec1_36dcccd6",
+        "filename": "kubernetes/report_master/report_master_deployment.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-24T01:23:09Z",
+      "side": 1,
+      "message": "The port which the ReportMaster implementation exposes\nwithin the cluster. This must match the value passed to\nthe implementation in the \"-port\" flag above and the value passed to the Endpoints process in the the \"-a\" flag above and the value used in ReportMaster\u0027s Dockerfile.",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 67
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29b265db_2d7d798e",
+        "filename": "kubernetes/report_master/report_master_deployment.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-24T01:23:09Z",
+      "side": 1,
+      "message": "Requests to this port are forwarded to the Endpoints\nimplementation on port 8000. All clients should access ReportMaster via this port.",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d389f7e_ab717d0d",
+        "filename": "kubernetes/report_master/report_master_deployment.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-24T01:23:09Z",
+      "side": 1,
+      "message": "The port which the Endpoints implementation exposes within\nthe cluster. This must match the value passed to the Endpoints process in the \u0027-P\u0027 flag above.",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a465197a_026508c7",
+        "filename": "kubernetes/report_master/report_master_endpoint.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-24T01:23:09Z",
+      "side": 1,
+      "message": "Cobalt Report Master gRPC API?",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8583b2b2_fd7ad26b",
+        "filename": "kubernetes/report_master/report_master_endpoint.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-24T01:23:09Z",
+      "side": 1,
+      "message": "what\u0027s this?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
