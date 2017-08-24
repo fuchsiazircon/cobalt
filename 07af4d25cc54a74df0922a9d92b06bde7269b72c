@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "4c5b85b7_2e99f6c9",
+        "filename": "cobaltb.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-24T17:17:26Z",
+      "side": 1,
+      "message": "Alex: This morning I have started making some Google Cloud projects whose names do not start with \"google.com:\". I have made one called fuchsia-cobalt and one called fuchsia-cobalt-testing. I suspect that when the project name does not have google.com then we will be able to use the endpoint name\nreportmaster.endpoints.\u003cproject_id\u003e.cloud.goog. In this case should we not even ask the user for the name and just assume this name? Or perhaps we could allow the flag as an override but keep it optional?",
+      "parentUuid": "85678b58_432219f2",
+      "range": {
+        "startLine": 623,
+        "startChar": 25,
+        "endLine": 623,
+        "endChar": 52
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de86fa48_9bec0951",
         "filename": "cobaltb.py",
         "patchSetId": 6
