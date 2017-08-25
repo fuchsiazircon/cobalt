@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "ca65fb84_f1f63ed7",
+        "filename": "cobaltb.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-25T18:47:26Z",
+      "side": 1,
+      "message": "Oh but I forgot the point is this: We don\u0027t want to submit this CL until we are confident that doing so will not break our ability to manage the current prod cluster. As it stands it will break. As a point of reference just this morning I had to redeploy the Report Master on prod because of\nhttps://fuchsia-review.googlesource.com/#/c/cobalt/+/54286/\n\nIf we had submitted this CL already I would have failed at\nthat and in fact would have left the Report Master down\nuntil I could revert.\n\nI guess all we need is to create an endpoint on the googleapis.com domain for our current prod cluster.\n\nMaybe what we should do is not try to get this to work for google.com: project IDs since we are moving away from that anyway. Maybe we *manually* create the right Endpoint service and just make sure the script works for the new project names. WDYT?",
+      "parentUuid": "85678b58_432219f2",
+      "range": {
+        "startLine": 623,
+        "startChar": 25,
+        "endLine": 623,
+        "endChar": 52
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de86fa48_9bec0951",
         "filename": "cobaltb.py",
         "patchSetId": 6
@@ -106,6 +130,30 @@
       "writtenOn": "2017-08-24T01:23:09Z",
       "side": 1,
       "message": ":)\n\nUse \"choices\" I guess so its right later when you add another (and still technically right now.)",
+      "range": {
+        "startLine": 1197,
+        "startChar": 70,
+        "endLine": 1197,
+        "endChar": 76
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6622660_f4f10e48",
+        "filename": "cobaltb.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-25T18:47:26Z",
+      "side": 1,
+      "message": "Missed this comment?",
+      "parentUuid": "de86fa48_9bec0951",
       "range": {
         "startLine": 1197,
         "startChar": 70,
