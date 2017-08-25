@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "accb9ecb_65336fec",
+        "filename": "README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-25T20:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e78c8466_bb08eb3b",
+      "range": {
+        "startLine": 474,
+        "startChar": 36,
+        "endLine": 474,
+        "endChar": 43
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02548e24_de9809b4",
         "filename": "cobaltb.py",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-24T01:23:09Z",
       "side": 1,
       "message": "Add TODO(azani)?",
+      "range": {
+        "startLine": 533,
+        "startChar": 20,
+        "endLine": 533,
+        "endChar": 35
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9998146_469fdd86",
+        "filename": "cobaltb.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-25T20:13:51Z",
+      "side": 1,
+      "message": "Deleting an endpoint makes uploading a new config for it and re-creating it non-trivial. So I\u0027m going to just omit this from this script.",
+      "parentUuid": "02548e24_de9809b4",
       "range": {
         "startLine": 533,
         "startChar": 20,
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "f0af9c57_dd100d07",
+        "filename": "cobaltb.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-25T20:13:51Z",
+      "side": 1,
+      "message": "I\u0027m scrapping this flag as agreed. We\u0027ll automatically generate a name.",
+      "parentUuid": "4c5b85b7_2e99f6c9",
+      "range": {
+        "startLine": 623,
+        "startChar": 25,
+        "endLine": 623,
+        "endChar": 52
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de86fa48_9bec0951",
         "filename": "cobaltb.py",
         "patchSetId": 6
@@ -189,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "64230c7a_320c4d79",
+        "filename": "kubernetes/report_master/report_master_deployment.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-25T20:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a8983a_0fe6d700",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 70
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1183eec1_36dcccd6",
         "filename": "kubernetes/report_master/report_master_deployment.yaml",
         "patchSetId": 6
@@ -200,6 +296,30 @@
       "writtenOn": "2017-08-24T01:23:09Z",
       "side": 1,
       "message": "The port which the ReportMaster implementation exposes\nwithin the cluster. This must match the value passed to\nthe implementation in the \"-port\" flag above and the value passed to the Endpoints process in the the \"-a\" flag above and the value used in ReportMaster\u0027s Dockerfile.",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 67
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f907567_9d95b4dc",
+        "filename": "kubernetes/report_master/report_master_deployment.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-25T20:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1183eec1_36dcccd6",
       "range": {
         "startLine": 77,
         "startChar": 3,
@@ -235,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "fdbd58ac_211a42f1",
+        "filename": "kubernetes/report_master/report_master_deployment.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-25T20:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29b265db_2d7d798e",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 16
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d389f7e_ab717d0d",
         "filename": "kubernetes/report_master/report_master_deployment.yaml",
         "patchSetId": 6
@@ -246,6 +390,30 @@
       "writtenOn": "2017-08-24T01:23:09Z",
       "side": 1,
       "message": "The port which the Endpoints implementation exposes within\nthe cluster. This must match the value passed to the Endpoints process in the \u0027-P\u0027 flag above.",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88ce079c_42e7090f",
+        "filename": "kubernetes/report_master/report_master_deployment.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-25T20:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d389f7e_ab717d0d",
       "range": {
         "startLine": 85,
         "startChar": 5,
@@ -281,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "e2bcf21a_30b2b9ea",
+        "filename": "kubernetes/report_master/report_master_endpoint.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-25T20:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a465197a_026508c7",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8583b2b2_fd7ad26b",
         "filename": "kubernetes/report_master/report_master_endpoint.yaml",
         "patchSetId": 6
@@ -292,6 +484,30 @@
       "writtenOn": "2017-08-24T01:23:09Z",
       "side": 1,
       "message": "what\u0027s this?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "07af4d25cc54a74df0922a9d92b06bde7269b72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48da6a97_6b65075a",
+        "filename": "kubernetes/report_master/report_master_endpoint.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-25T20:13:51Z",
+      "side": 1,
+      "message": "gone.",
+      "parentUuid": "8583b2b2_fd7ad26b",
       "range": {
         "startLine": 22,
         "startChar": 0,
