@@ -140,6 +140,99 @@
       "revId": "930a42bb1f2ae6bb469109e36217401e772370c0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6f6bf10_a37b18df",
+        "filename": "tools/container_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-27T18:32:55Z",
+      "side": 1,
+      "message": "Still says \"get\"",
+      "parentUuid": "2d4dd3de_a3975dbb",
+      "range": {
+        "startLine": 303,
+        "startChar": 5,
+        "endLine": 303,
+        "endChar": 8
+      },
+      "revId": "930a42bb1f2ae6bb469109e36217401e772370c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ef6a3f2_4e4acdee",
+        "filename": "tools/container_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-27T18:32:55Z",
+      "side": 1,
+      "message": "All invocations of gcloud need to pass the project name because the gcloud tool otherwise uses some state from your machine and the operation might apply to the wrong project. Please add\n\n \"--project\",\n      compound_project_name(cloud_project_prefix, cloud_project_name)",
+      "range": {
+        "startLine": 325,
+        "startChar": 42,
+        "endLine": 325,
+        "endChar": 48
+      },
+      "revId": "930a42bb1f2ae6bb469109e36217401e772370c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f90c45ea_4372e2b4",
+        "filename": "tools/container_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-27T18:32:55Z",
+      "side": 1,
+      "message": "All invocations of gcloud need to pass the project name because the gcloud tool otherwise uses some state from your machine and the operation might apply to the wrong project. Please add\n \"--project\",\n      compound_project_name(cloud_project_prefix, cloud_project_name)",
+      "range": {
+        "startLine": 493,
+        "startChar": 26,
+        "endLine": 493,
+        "endChar": 32
+      },
+      "revId": "930a42bb1f2ae6bb469109e36217401e772370c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e5a4155_386e1bb7",
+        "filename": "tools/container_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-27T18:32:55Z",
+      "side": 1,
+      "message": "All invocations of gcloud need to pass the project name because the gcloud tool otherwise uses some state from your machine and the operation might apply to the wrong project. Please add\n\n \"--project\",\n      compound_project_name(cloud_project_prefix, cloud_project_name)",
+      "range": {
+        "startLine": 567,
+        "startChar": 26,
+        "endLine": 567,
+        "endChar": 32
+      },
+      "revId": "930a42bb1f2ae6bb469109e36217401e772370c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
