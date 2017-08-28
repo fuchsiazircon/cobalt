@@ -22,6 +22,30 @@
       "revId": "190da01cec5135a50c3662a01f35467c44901373",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5031151_053261f5",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-28T20:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e39f70f_69a33425",
+      "range": {
+        "startLine": 107,
+        "startChar": 36,
+        "endLine": 107,
+        "endChar": 49
+      },
+      "revId": "190da01cec5135a50c3662a01f35467c44901373",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
