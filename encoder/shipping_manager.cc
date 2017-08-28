@@ -168,6 +168,11 @@ void ShippingManager::ShutDown() {
   VLOG(4) << "ShippingManager: shut-down requested.";
 }
 
+std::unique_ptr<EnvelopeMaker> ShippingManager::TakeActiveEnvelopeMaker() {
+  auto locked = lock();
+  return TakeActiveEnvelopeMakerLockHeld(locked->fields);
+}
+
 void ShippingManager::Run() {
   while (true) {
     auto locked = lock();
@@ -238,8 +243,8 @@ void ShippingManager::Run() {
 }
 
 // A lock on mutex_ should be held by the caller.
-void ShippingManager::PrepareForSendLockHeld(MutexProtectedFields* fields) {
-  fields->expedited_send_requested = false;
+std::unique_ptr<EnvelopeMaker> ShippingManager::TakeActiveEnvelopeMakerLockHeld(
+    MutexProtectedFields* fields) {
   std::unique_ptr<EnvelopeMaker> latest_envelope_maker(
       new EnvelopeMaker(envelope_maker_params_.analyzer_public_key_pem_,
                         envelope_maker_params_.analyzer_scheme_,
@@ -248,6 +253,13 @@ void ShippingManager::PrepareForSendLockHeld(MutexProtectedFields* fields) {
                         size_params_.max_bytes_per_observation_,
                         size_params_.max_bytes_per_envelope_));
   fields->active_envelope_maker.swap(latest_envelope_maker);
+  return latest_envelope_maker;
+}
+
+// A lock on mutex_ should be held by the caller.
+void ShippingManager::PrepareForSendLockHeld(MutexProtectedFields* fields) {
+  fields->expedited_send_requested = false;
+  auto latest_envelope_maker = TakeActiveEnvelopeMakerLockHeld(fields);
   fields->envelopes_to_send_total_bytes += latest_envelope_maker->size();
   envelopes_to_send_.emplace_front(std::move(latest_envelope_maker));
 }
