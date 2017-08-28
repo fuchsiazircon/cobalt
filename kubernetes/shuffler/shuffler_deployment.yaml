@@ -37,6 +37,16 @@ spec:
         name: shuffler
     spec:
       containers:
+      - name: endpoint
+        image: gcr.io/endpoints-release/endpoints-runtime:1
+        args: [
+          '-P', '6000',
+          '-s', '$$ENDPOINT_NAME$$',
+          '-v', '$$ENDPOINT_CONFIG_ID$$',
+          '-a', 'grpc://127.0.0.1:5001'
+          ]
+        ports:
+          - containerPort: 6000
       - name: shuffler
         # The URI of a Docker image in a Docker repository.
         image: $$SHUFFLER_IMAGE_URI$$
@@ -95,6 +105,18 @@ spec:
     # The port that this service should serve on. This should match the
     # port used several times above and the port specified in the Dockerfile.
   - port: 5001
+    protocol: TCP
+    name: shuffler-http2
+    # Requests to this port are forwarded to the Endpoints
+    # implementation on port 6000. All clients should access Shuffler via
+    # this port.
+  - port: 6001
+    # The port which the Endpoint implementation exposes within the cluster.
+    # This must match the value passed to the Endpoints process in the '-P' flag
+    # above.
+    targetPort: 6000
+    protocol: TCP
+    name: endpoint-http2
   selector:
     # This must match the metadata.labels section of the Deployment above.
     name: shuffler
