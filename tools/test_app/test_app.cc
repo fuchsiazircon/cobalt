@@ -46,6 +46,7 @@ using encoder::Encoder;
 using encoder::EnvelopeMaker;
 using encoder::ProjectContext;
 using encoder::send_retryer::SendRetryer;
+using encoder::ShippingManager;
 using encoder::ShufflerClient;
 using grpc::Channel;
 using grpc::ClientContext;
@@ -112,6 +113,13 @@ DEFINE_string(
     " encode and the encodings to use.");
 
 namespace {
+
+const size_t kMaxBytesPerObservation = 100 * 1024;
+const size_t kMaxBytesPerEnvelope = 1024 * 1024;
+const size_t kMaxBytesTotal = 10 * 1024 * 1024;
+const size_t kMinEnvelopeSendSize = 1024;
+const std::chrono::seconds kInitialRpcDeadline(FLAGS_deadline_seconds);
+const std::chrono::seconds kDeadlinePerSendAttempt(60);
 
 // Prints help for the interactive mode.
 void PrintHelp(std::ostream* ostream) {
@@ -293,23 +301,19 @@ class EnvelopeSender : public EnvelopeSenderInterface {
   // The mode is used only to determine whether to print error messages to
   // the logs or the the console.
   EnvelopeSender(std::unique_ptr<analyzer::Analyzer::Stub> analyzer_client,
-                 std::unique_ptr<encoder::ShufflerClient> shuffler_client,
                  TestApp::Mode mode)
-      : analyzer_client_(std::move(analyzer_client)),
-        shuffler_client_(std::move(shuffler_client)),
-        send_retryer_(new SendRetryer(shuffler_client_.get())),
-        mode_(mode) {}
+      : analyzer_client_(std::move(analyzer_client)), mode_(mode) {}
 
-  void Send(const EnvelopeMaker& envelope_maker, bool skip_shuffler) override {
+  void Send(ShippingManager* shipping_manager, bool skip_shuffler) override {
     if (skip_shuffler) {
-      SendToAnalyzer(envelope_maker);
+      SendToAnalyzer(shipping_manager);
     } else {
-      SendToShuffler(envelope_maker);
+      SendToShuffler(shipping_manager);
     }
   }
 
  private:
-  void SendToAnalyzer(const EnvelopeMaker& envelope_maker) {
+  void SendToAnalyzer(ShippingManager* shipping_manager) {
     if (!analyzer_client_) {
       if (mode_ == TestApp::kInteractive) {
         std::cout
@@ -322,7 +326,8 @@ class EnvelopeSender : public EnvelopeSenderInterface {
       return;
     }
 
-    if (envelope_maker.envelope().batch_size() == 0) {
+    auto envelope_maker = shipping_manager->TakeActiveEnvelopeMaker();
+    if (envelope_maker->envelope().batch_size() == 0) {
       if (mode_ == TestApp::kInteractive) {
         std::cout << "There are no Observations to send yet." << std::endl;
       } else {
@@ -334,7 +339,7 @@ class EnvelopeSender : public EnvelopeSenderInterface {
 
     Empty resp;
 
-    for (const ObservationBatch& batch : envelope_maker.envelope().batch()) {
+    for (const ObservationBatch& batch : envelope_maker->envelope().batch()) {
       if (mode_ == TestApp::kInteractive) {
       } else {
         VLOG(1) << "Sending to analyzer with deadline = "
@@ -366,71 +371,12 @@ class EnvelopeSender : public EnvelopeSenderInterface {
     }
   }
 
-  void SendToShuffler(const EnvelopeMaker& envelope_maker) {
-    if (!shuffler_client_) {
-      if (mode_ == TestApp::kInteractive) {
-        std::cout << "The flag -shuffler_uri was not specified so you cannot "
-                     "send to the shuffler. Try 'set skip_shuffler true'."
-                  << std::endl;
-      } else {
-        LOG(ERROR) << "-shuffler_uri was not specified.";
-      }
-      return;
-    }
-
-    if (envelope_maker.envelope().batch_size() == 0) {
-      if (mode_ == TestApp::kInteractive) {
-        std::cout << "There are no Observations to send yet." << std::endl;
-      } else {
-        LOG(ERROR) << "Not sending to Shuffler. No observations were "
-                      "successfully encoded.";
-      }
-      return;
-    }
-
-    if (mode_ == TestApp::kInteractive) {
-    } else {
-      VLOG(1) << "Sending to shuffler with deadline = "
-              << FLAGS_deadline_seconds << " seconds...";
-    }
-
-    // Encrypt the envelope.
-    EncryptedMessage encrypted_envelope;
-    if (!envelope_maker.MakeEncryptedEnvelope(&encrypted_envelope)) {
-      LOG(ERROR) << "Encryption of Envelope failed.";
-      return;
-    }
-
-    // Try to send to the Shuffler. Try multiple times with an initial
-    // RPC deadline of FLAGS_deadline_seconds and an overall deadline of
-    // FLAGS_deadline_seconds * 6.
-    auto status = send_retryer_->SendToShuffler(
-        std::chrono::seconds(FLAGS_deadline_seconds),
-        std::chrono::seconds(FLAGS_deadline_seconds * 6), nullptr,
-        encrypted_envelope);
-    if (status.ok()) {
-      if (mode_ == TestApp::kInteractive) {
-        std::cout << "Sent to Shuffler." << std::endl;
-      } else {
-        VLOG(1) << "Sent to Shuffler";
-      }
-      return;
-    } else {
-      if (mode_ == TestApp::kInteractive) {
-        std::cout << "Send to shuffler failed with status="
-                  << status.error_code() << " " << status.error_message()
-                  << std::endl;
-        return;
-      } else {
-        LOG(ERROR) << "Send to shuffler failed with status="
-                   << status.error_code() << " " << status.error_message();
-      }
-    }
+  void SendToShuffler(ShippingManager* shipping_manager) {
+    shipping_manager->RequestSendSoon();
+    shipping_manager->WaitUntilIdle(kDeadlinePerSendAttempt);
   }
 
   std::unique_ptr<analyzer::Analyzer::Stub> analyzer_client_;
-  std::unique_ptr<encoder::ShufflerClient> shuffler_client_;
-  std::unique_ptr<SendRetryer> send_retryer_;
   TestApp::Mode mode_;
 };
 
@@ -453,16 +399,31 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(int argc, char* argv[]) {
         FLAGS_analyzer_uri, CreateChannelCredentials(FLAGS_use_tls)));
   }
 
+  ////
   std::unique_ptr<encoder::ShufflerClient> shuffler_client;
   if (!FLAGS_shuffler_uri.empty()) {
     VLOG(1) << "Connecting to Shuffler at " << FLAGS_shuffler_uri;
     shuffler_client.reset(
         new ShufflerClient(FLAGS_shuffler_uri, FLAGS_use_tls));
   }
+  if (!shuffler_client_) {
+    if (mode_ == TestApp::kInteractive) {
+      std::cout << "The flag -shuffler_uri was not specified so you cannot "
+                   "send to the shuffler. Try 'set skip_shuffler true'."
+                << std::endl;
+    } else {
+      LOG(ERROR) << "-shuffler_uri was not specified.";
+    }
+    return;
+  }
+  std::unique_ptr<encoder::ShufflerClient> shuffler_client_;
+  std::unique_ptr<SendRetryer> send_retryer_;
+  send_retryer_.reset(new SendRetryer(suffler_client.get()));
+  ////
 
   auto mode = ParseMode();
-  std::shared_ptr<EnvelopeSender> envelope_sender(new EnvelopeSender(
-      std::move(analyzer), std::move(shuffler_client), mode));
+  std::shared_ptr<EnvelopeSender> envelope_sender(
+      new EnvelopeSender(std::move(analyzer), mode));
 
   auto analyzer_encryption_scheme = EncryptedMessage::NONE;
   std::string analyzer_public_key_pem = "";
@@ -495,6 +456,7 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(int argc, char* argv[]) {
 
 TestApp::TestApp(std::shared_ptr<ProjectContext> project_context,
                  std::shared_ptr<EnvelopeSenderInterface> sender,
+                 std::unique_ptr<encoder::ShufflerClient> shuffler_client,
                  const std::string& analyzer_public_key_pem,
                  EncryptedMessage::EncryptionScheme analyzer_scheme,
                  const std::string& shuffler_public_key_pem,
@@ -504,11 +466,22 @@ TestApp::TestApp(std::shared_ptr<ProjectContext> project_context,
       project_id_(project_context->project_id()),
       project_context_(project_context),
       envelope_sender_(sender),
-      ostream_(ostream) {
-  envelope_maker_.reset(
-      new EnvelopeMaker(analyzer_public_key_pem, analyzer_scheme,
-                        shuffler_public_key_pem, shuffler_scheme));
-}
+      ostream_(ostream),
+      shuffler_client_(std::move(shuffler_client)),
+      send_retryer_(new SendRetryer(shuffler_client_.get())),
+      shipping_manager_(new ShippingManager(
+          ShippingManager::SizeParams(kMaxBytesPerObservation,
+                                      kMaxBytesPerEnvelope, kMaxBytesTotal,
+                                      kMinEnvelopeSendSize),
+          ShippingManager::ScheduleParams(ShippingManager::kVeryLongTime,
+                                          std::chrono::seconds(0)),
+          ShippingManager::EnvelopeMakerParams(
+              analyzer_public_key_pem, analyzer_scheme, shuffler_public_key_pem,
+              shuffler_scheme),
+          ShippingManager::SendRetryerParams(kInitialRpcDeadline,
+                                             kDeadlinePerSendAttempt),
+          send_retryer_.get()));
+{ shipping_manager_->Start(); }
 
 void TestApp::Run() {
   switch (mode_) {
@@ -555,7 +528,7 @@ void TestApp::SendAndQuit() {
 
   Encode(encoding_config_ids, part_names, values);
 
-  envelope_sender_->Send(*envelope_maker_, skip_shuffler_);
+  envelope_sender_->Send(*shipping_manager_, skip_shuffler_);
 }
 
 void TestApp::CommandLoop() {
@@ -624,14 +597,19 @@ bool TestApp::EncodeAsNewClient(const std::vector<uint32_t> encoding_config_ids,
   }
 
   // Add the observation to the EnvelopeMaker.
-  envelope_maker_->AddObservation(*result.observation,
-                                  std::move(result.metadata));
+  auto status = shipping_manager_->AddObservation(*result.observation,
+                                                  std::move(result.metadata));
+  if (status != ShippingManager::kOk) {
+    LOG(ERROR) << "AddObservation() failed with status " << status
+               << ". metric_id=" << metric_;
+    return false;
+  }
   return true;
 }
 
 // Generates FLAGS_num_clients independent Observations by encoding the
 // string value specified by the argument and adds the Observations
-// to the EnvelopeMaker.
+// to the ShippingManager.
 void TestApp::EncodeString(const std::string value) {
   for (size_t i = 0; i < FLAGS_num_clients; i++) {
     if (!EncodeStringAsNewClient(value)) {
@@ -642,7 +620,7 @@ void TestApp::EncodeString(const std::string value) {
 
 // Generates a new ClientSecret, constructs a new Encoder using that secret,
 // uses this Encoder to encode the string value specified by the
-// argument, and adds the resulting Observation to the EnvelopeMaker.
+// argument, and adds the resulting Observation to the ShippingManager.
 bool TestApp::EncodeStringAsNewClient(const std::string value) {
   std::unique_ptr<Encoder> encoder(
       new Encoder(project_context_, ClientSecret::GenerateNewSecret()));
@@ -654,14 +632,21 @@ bool TestApp::EncodeStringAsNewClient(const std::string value) {
                << ". value=" << value;
     return false;
   }
-  envelope_maker_->AddObservation(*result.observation,
-                                  std::move(result.metadata));
+
+  // Add the observation to the ShippingManager.
+  auto status = shipping_manager_->AddObservation(*result.observation,
+                                                  std::move(result.metadata));
+  if (status != ShippingManager::kOk) {
+    LOG(ERROR) << "AddObservation() failed with status " << status
+               << ". metric_id=" << metric_;
+    return false;
+  }
   return true;
 }
 
 // Generates FLAGS_num_clients independent Observations by encoding the
 // int value specified by the argument and adds the Observations
-// to the EnvelopeMaker.
+// to the ShippingManager.
 void TestApp::EncodeInt(int64_t value) {
   for (size_t i = 0; i < FLAGS_num_clients; i++) {
     if (!EncodeIntAsNewClient(value)) {
@@ -672,7 +657,7 @@ void TestApp::EncodeInt(int64_t value) {
 
 // Generates a new ClientSecret, constructs a new Encoder using that secret,
 // uses this Encoder to encode the int value specified by the
-// argument, and adds the resulting Observation to the EnvelopeMaker.
+// argument, and adds the resulting Observation to the ShippingManager.
 bool TestApp::EncodeIntAsNewClient(int64_t value) {
   std::unique_ptr<Encoder> encoder(
       new Encoder(project_context_, ClientSecret::GenerateNewSecret()));
@@ -684,8 +669,14 @@ bool TestApp::EncodeIntAsNewClient(int64_t value) {
                << ". value=" << value;
     return false;
   }
-  envelope_maker_->AddObservation(*result.observation,
-                                  std::move(result.metadata));
+  // Add the observation to the ShippingManager.
+  auto status = shipping_manager_->AddObservation(*result.observation,
+                                                  std::move(result.metadata));
+  if (status != ShippingManager::kOk) {
+    LOG(ERROR) << "AddObservation() failed with status " << status
+               << ". metric_id=" << metric_;
+    return false;
+  }
   return true;
 }
 
@@ -708,8 +699,14 @@ bool TestApp::EncodeIndexAsNewClient(uint32_t index) {
                << ". index=" << index;
     return false;
   }
-  envelope_maker_->AddObservation(*result.observation,
-                                  std::move(result.metadata));
+  // Add the observation to the ShippingManager.
+  auto status = shipping_manager_->AddObservation(*result.observation,
+                                                  std::move(result.metadata));
+  if (status != ShippingManager::kOk) {
+    LOG(ERROR) << "AddObservation() failed with status " << status
+               << ". metric_id=" << metric_;
+    return false;
+  }
   return true;
 }
 
@@ -884,9 +881,7 @@ void TestApp::Send(const std::vector<std::string>& command) {
     *ostream_ << "The send command doesn't take any arguments." << std::endl;
     return;
   }
-  envelope_sender_->Send(*envelope_maker_, skip_shuffler_);
-
-  envelope_maker_->Clear();
+  envelope_sender_->Send(*shipping_manager_, skip_shuffler_);
 }
 
 void TestApp::Show(const std::vector<std::string>& command) {
