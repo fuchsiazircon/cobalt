@@ -213,9 +213,9 @@ std::shared_ptr<ProjectContext> GetTestProject() {
 // arguments for inspection by a test.
 class FakeEnvelopeSender : public EnvelopeSenderInterface {
  public:
-  void Send(const EnvelopeMaker& envelope_maker, bool skip_shuffler) override {
+  void Send(encoder::ShippingManager* shipping_manager, bool skip_shuffler) override {
     // Copy the EnvelopeMaker's Envelope.
-    envelope = Envelope(envelope_maker.envelope());
+    envelope = Envelope(shipping_manager->TakeActiveEnvelopeMaker()->envelope());
     this->skip_shuffler = skip_shuffler;
   }
 
