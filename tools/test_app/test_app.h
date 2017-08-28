@@ -37,6 +37,9 @@
 #include "analyzer/analyzer_service/analyzer.grpc.pb.h"
 #include "encoder/envelope_maker.h"
 #include "encoder/project_context.h"
+#include "encoder/send_retryer.h"
+#include "encoder/shuffler_client.h"
+#include "encoder/shipping_manager.h"
 #include "encoder/shuffler_client.h"
 
 namespace cobalt {
@@ -45,8 +48,13 @@ namespace cobalt {
 // be mocked in unit tests.
 class EnvelopeSenderInterface {
  public:
-  virtual void Send(const encoder::EnvelopeMaker& envelope_maker,
-                    bool skip_shuffler) = 0;
+  virtual void Send(encoder::ShippingManager* shipping_manager,
+                    bool skip_shuffler) = 0
+
+  // Gives direct access to the ShufflerClient owned by this
+  // EnvelopeSenderInterface. May return nullptr if the implementation does
+  // not use a ShnufflerClient.
+  ShufflerClient* shuffler_client() = 0;
 };
 
 // The Cobalt testing client application.
@@ -201,7 +209,8 @@ class TestApp {
   Mode mode_ = kInteractive;
   std::shared_ptr<encoder::ProjectContext> project_context_;
   std::shared_ptr<EnvelopeSenderInterface> envelope_sender_;
-  std::unique_ptr<encoder::EnvelopeMaker> envelope_maker_;
+  std::unique_ptr<encoder::send_retryer::SendRetryer> send_retryer_;
+  std::unique_ptr<encoder::ShippingManager> shipping_manager_;
   std::ostream* ostream_;
 };
 
