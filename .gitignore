@@ -5,5 +5,6 @@
 !production/fuchsia-cobalt-us-central1-b/shuffler_public.pem
 personal_cluster.json
 *bt_admin_service_account.json
+personal*
 /out/
 /sysroot/
