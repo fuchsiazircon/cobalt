@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42e946a2_658b1b43",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-28T20:48:23Z",
+      "side": 1,
+      "message": "\"a Cloud Endpoint\", no \"Report Master\"",
+      "range": {
+        "startLine": 1188,
+        "startChar": 32,
+        "endLine": 1188,
+        "endChar": 64
+      },
+      "revId": "5ba954ca2f403be487a8ba2305cbcc8d4bdf00e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
