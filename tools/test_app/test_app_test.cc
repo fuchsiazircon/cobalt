@@ -32,6 +32,7 @@ using config::EncodingRegistry;
 using config::MetricRegistry;
 using encoder::EnvelopeMaker;
 using encoder::ProjectContext;
+using encoder::ShufflerClientInterface;
 
 namespace {
 const uint32_t kCustomerId = 1;
@@ -213,14 +214,23 @@ std::shared_ptr<ProjectContext> GetTestProject() {
 // arguments for inspection by a test.
 class FakeEnvelopeSender : public EnvelopeSenderInterface {
  public:
-  void Send(const EnvelopeMaker& envelope_maker, bool skip_shuffler) override {
+  void Send(encoder::ShippingManager* shipping_manager,
+            bool skip_shuffler) override {
     // Copy the EnvelopeMaker's Envelope.
-    envelope = Envelope(envelope_maker.envelope());
+    envelope =
+        Envelope(shipping_manager->TakeActiveEnvelopeMaker()->envelope());
     this->skip_shuffler = skip_shuffler;
   }
 
   bool skip_shuffler;
   Envelope envelope;
+};
+
+class FakeShufflerClient : public ShufflerClientInterface {
+  grpc::Status SendToShuffler(const EncryptedMessage& encrypted_message,
+                              grpc::ClientContext* context = nullptr) override {
+    return grpc::Status::OK;
+  }
 };
 
 // Parses the |ciphertext| field of the given EncryptedMessage assuming
@@ -239,8 +249,11 @@ class TestAppTest : public ::testing::Test {
  public:
   TestAppTest()
       : fake_sender_(new FakeEnvelopeSender()),
-        test_app_(GetTestProject(), fake_sender_, "", EncryptedMessage::NONE,
-                  "", EncryptedMessage::NONE, &output_stream_) {}
+        test_app_(
+            GetTestProject(), fake_sender_,
+            std::unique_ptr<ShufflerClientInterface>(new FakeShufflerClient()),
+            "", EncryptedMessage::NONE, "", EncryptedMessage::NONE,
+            &output_stream_) {}
 
  protected:
   // Clears the contents of the TestApp's output stream and returns the
