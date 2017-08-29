@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2ab624fb_7fe9bf9f",
+        "filename": "kubernetes/shuffler/shuffler_deployment.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-29T00:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15959b73_cae9a48f",
+      "range": {
+        "startLine": 43,
+        "startChar": 17,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "5a65576225ecfde9261616f5ed8b14dba5f05fcf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cba31793_e7670a6f",
         "filename": "kubernetes/shuffler/shuffler_deployment.yaml",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-08-28T23:58:18Z",
       "side": 1,
       "message": "If we are doing the parallel thing to ReportMaster then this would be 5000.",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "5a65576225ecfde9261616f5ed8b14dba5f05fcf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28dfe28f_96fd48dd",
+        "filename": "kubernetes/shuffler/shuffler_deployment.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-29T00:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cba31793_e7670a6f",
       "range": {
         "startLine": 46,
         "startChar": 34,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "dba8333f_35c7cdac",
+        "filename": "kubernetes/shuffler/shuffler_deployment.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-29T00:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26d8a1af_d4d5de24",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "5a65576225ecfde9261616f5ed8b14dba5f05fcf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32ce91d0_da4d0037",
         "filename": "kubernetes/shuffler/shuffler_deployment.yaml",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2017-08-28T23:58:18Z",
       "side": 1,
       "message": "Why are we not do the parallel thing to what is done in report_master_deployment.yaml. Port 5001 should forward to port 5000.",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "5a65576225ecfde9261616f5ed8b14dba5f05fcf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f70dbe3_874a14ee",
+        "filename": "kubernetes/shuffler/shuffler_deployment.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-29T00:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32ce91d0_da4d0037",
       "range": {
         "startLine": 105,
         "startChar": 4,
