@@ -22,6 +22,30 @@
       "revId": "9408be45457705127bae6330877cc981dc6ef4b7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c3fdcb0_1b1a404f",
+        "filename": "tools/test_app/test_app.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-29T21:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6a5c915_f4bfe06a",
+      "range": {
+        "startLine": 382,
+        "startChar": 2,
+        "endLine": 383,
+        "endChar": 10
+      },
+      "revId": "9408be45457705127bae6330877cc981dc6ef4b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
