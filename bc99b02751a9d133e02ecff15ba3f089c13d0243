@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fcda2c5_ac376083",
+        "filename": "kubernetes/shuffler/shuffler_deployment.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-29T01:28:33Z",
+      "side": 1,
+      "message": "5000",
+      "range": {
+        "startLine": 106,
+        "startChar": 29,
+        "endLine": 106,
+        "endChar": 33
+      },
+      "revId": "bc99b02751a9d133e02ecff15ba3f089c13d0243",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b187e6b_63e5e118",
+        "filename": "kubernetes/shuffler/shuffler_deployment.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-29T01:28:33Z",
+      "side": 1,
+      "message": "8000",
+      "range": {
+        "startLine": 117,
+        "startChar": 29,
+        "endLine": 117,
+        "endChar": 33
+      },
+      "revId": "bc99b02751a9d133e02ecff15ba3f089c13d0243",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
