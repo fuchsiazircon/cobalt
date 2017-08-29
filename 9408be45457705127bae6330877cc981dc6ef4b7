@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6a5c915_f4bfe06a",
+        "filename": "tools/test_app/test_app.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-08-29T20:39:50Z",
+      "side": 1,
+      "message": "if (mode_ !\u003d TestApp::kInteractive) {",
+      "range": {
+        "startLine": 382,
+        "startChar": 2,
+        "endLine": 383,
+        "endChar": 10
+      },
+      "revId": "9408be45457705127bae6330877cc981dc6ef4b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
