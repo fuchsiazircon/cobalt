@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd8e27a2_b1619739",
+        "filename": "tools/container_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-29T23:13:37Z",
+      "side": 1,
+      "message": "Could you give an example. For instance\nzone\u003dus-central1-a\nregion\u003dus-central1\nif that is correct.",
+      "range": {
+        "startLine": 656,
+        "startChar": 5,
+        "endLine": 656,
+        "endChar": 19
+      },
+      "revId": "6f3ae735e43d9716e197c37101bb81114e0b43f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9477c7f_7c59043e",
+        "filename": "tools/container_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-08-29T23:13:37Z",
+      "side": 1,
+      "message": "Make a constant out of this since presumably it is used in multiple places and must be the same string in all places.",
+      "range": {
+        "startLine": 660,
+        "startChar": 5,
+        "endLine": 660,
+        "endChar": 19
+      },
+      "revId": "6f3ae735e43d9716e197c37101bb81114e0b43f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
