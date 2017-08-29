@@ -204,6 +204,9 @@ TEST_F(ShippingManagerTest, SendOne) {
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
 
   // Confirm it has been sent.
+  EXPECT_EQ(1u, shipping_manager_->num_send_attempts());
+  EXPECT_EQ(0u, shipping_manager_->num_failed_attempts());
+  EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
   CheckCallCount(1, 1);
 }
 
