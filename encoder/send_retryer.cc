@@ -41,13 +41,13 @@ bool ShouldRetry(const grpc::Status& status) {
 
 }  // namespace
 
-CancelHandle::CancelHandle() : context_(new grpc::ClientContext()) {}
-
 void CancelHandle::TryCancel() {
   std::lock_guard<std::mutex> lock(mutex_);
   cancelled_ = true;
   cancel_notifier_.notify_all();
-  context_->TryCancel();
+  if (context_) {
+    context_->TryCancel();
+  }
 }
 
 SendRetryer::SendRetryer(ShufflerClientInterface* shuffler_client)
@@ -77,6 +77,9 @@ grpc::Status SendRetryer::SendToShuffler(
     local_cancel_handle.reset(new CancelHandle());
     cancel_handle = local_cancel_handle.get();
   }
+
+  // Make a ClientContext for the first gRPC attempt.
+  cancel_handle->context_.reset(new grpc::ClientContext());
 
   // Initialize rpc_deadline to min(initial_rpc_deadline, kMaxRpcDeadline).
   std::chrono::seconds rpc_deadline = initial_rpc_deadline;
