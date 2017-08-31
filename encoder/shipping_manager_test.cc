@@ -111,13 +111,11 @@ struct FakeSendRetryer : public SendRetryerInterface {
     send_call_count++;
     observation_count +=
         recovered_envelope.batch(0).encrypted_observation_size();
-    send_called_notifier.notify_all();
     return status_to_return;
   }
 
   std::mutex mutex;
   grpc::Status status_to_return = grpc::Status::OK;
-  std::condition_variable send_called_notifier;
   int send_call_count = 0;
   int observation_count = 0;
 };
@@ -488,6 +486,200 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
 
   // All 16 Observations should have been sent in 4 envelopes as {5, 5, 5, 1}.
   CheckCallCount(4, 16);
+}
+
+// Test the version of the method RequestSendSoon() that takes a callback.
+// We test that the callback is invoked with success = true when the send
+// succeeds and with success = false when the send fails.
+TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
+  Init(kMaxSeconds, std::chrono::seconds::zero());
+
+  // Invoke RequestSendSoon() with a callback before any Observations are added.
+  bool captured_success_arg = false;
+  shipping_manager_->RequestSendSoon([&captured_success_arg](bool success) {
+    captured_success_arg = success;
+  });
+  // Check that the callback was invoked synchronously with success = true.
+  EXPECT_TRUE(captured_success_arg);
+
+
+  // Arrange for the first send to fail.
+  {
+    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
+    send_retryer_->status_to_return = grpc::Status::CANCELLED;
+  }
+
+  // Add an Observation, invoke RequestSendSoon() with a callback.
+  EXPECT_EQ(ShippingManager::kOk, AddObservation(25));
+  shipping_manager_->RequestSendSoon([&captured_success_arg](bool success) {
+    captured_success_arg = success;
+  });
+  shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
+
+  // Check that the callback was invoked with success = false.
+  CheckCallCount(1, 1);
+  EXPECT_EQ(1u, shipping_manager_->num_send_attempts());
+  EXPECT_EQ(1u, shipping_manager_->num_failed_attempts());
+  EXPECT_FALSE(captured_success_arg);
+
+  // Arrange for the next send to succeed.
+  {
+    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
+    send_retryer_->status_to_return = grpc::Status::OK;
+  }
+
+  // Don't add another Observation but invoke RequestSendSoon() with a callback.
+  shipping_manager_->RequestSendSoon([&captured_success_arg](bool success) {
+    captured_success_arg = success;
+  });
+  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+
+  // Check that the callback was invoked with success = true.
+  CheckCallCount(2, 2);
+  EXPECT_EQ(2u, shipping_manager_->num_send_attempts());
+  EXPECT_EQ(1u, shipping_manager_->num_failed_attempts());
+  EXPECT_TRUE(captured_success_arg);
+
+  // Arrange for the next send to fail.
+  {
+    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
+    send_retryer_->status_to_return = grpc::Status::CANCELLED;
+  }
+
+  // Invoke RequestSendSoon without a callback just so that there is an
+  // Observation cached in the inner EnvelopeMaker.
+  EXPECT_EQ(ShippingManager::kOk, AddObservation(25));
+  shipping_manager_->RequestSendSoon();
+  shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
+  CheckCallCount(3, 3);
+  EXPECT_EQ(3u, shipping_manager_->num_send_attempts());
+  EXPECT_EQ(2u, shipping_manager_->num_failed_attempts());
+
+  // Arrange for the next send to succeed.
+  {
+    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
+    send_retryer_->status_to_return = grpc::Status::OK;
+  }
+
+  // Add an Observation, invoke RequestSendSoon() with a callback.
+  EXPECT_EQ(ShippingManager::kOk, AddObservation(25));
+  shipping_manager_->RequestSendSoon([&captured_success_arg](bool success) {
+    captured_success_arg = success;
+  });
+  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+
+  // Check that the callback was invoked with success = true.
+  CheckCallCount(4, 5);
+  EXPECT_EQ(4u, shipping_manager_->num_send_attempts());
+  EXPECT_EQ(2u, shipping_manager_->num_failed_attempts());
+  EXPECT_TRUE(captured_success_arg);
+}
+
+// We test the following scenario: Suppose the worker thread is busy sending
+// one batch of Observations and concurrently we invoke AddObservation()
+// and RequestSendSoon() with a callback. The success status given to that
+// callback must reflect the success of the later send that includes the
+// newly added Observation and not the success of the send that was occurring
+// concurrently. To confirm this we arrange for the first send to succeed
+// and the second send to fail and check that the callback receives a |false|.
+TEST_F(ShippingManagerTest,
+       RequestSendSoonWithCallbackWhileWorkerThreadIsBusy) {
+  Init(kMaxSeconds, std::chrono::seconds::zero());
+  // Step 1. Arrange that there is one Observation in the inner EnvelopeMaker
+  // by arranging for the first send attempt to fail.
+  {
+    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
+    send_retryer_->status_to_return = grpc::Status::CANCELLED;
+  }
+  EXPECT_EQ(ShippingManager::kOk, AddObservation(25));
+  shipping_manager_->RequestSendSoon();
+  shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
+  CheckCallCount(1, 1);
+  EXPECT_EQ(1u, shipping_manager_->num_send_attempts());
+  EXPECT_EQ(1u, shipping_manager_->num_failed_attempts());
+
+  // Arrange for the next send attempt to succeed.
+  {
+    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
+    send_retryer_->status_to_return = grpc::Status::OK;
+  }
+
+  // Step2. Invoke RequestSendSoon() in the state where there is one
+  // Observation in the inner EnvelopeMaker and no Observations in the
+  // outer Envelope. The callback should be invoked with success = true.
+  bool success1;
+
+  // We arrange for the test thread to wait until the worker thread has started
+  // executing callback 1 and then for the worker thread to block inside of
+  // callback 1 until the test thread tells it to continue.
+  bool callback_1_started = false;
+  std::condition_variable callback_1_started_notifier;
+  bool callback_1_can_terminate = false;
+  std::condition_variable callback_1_can_terminate_notifier;
+
+  shipping_manager_->RequestSendSoon(
+      [this, &success1, &callback_1_started, &callback_1_started_notifier,
+       &callback_1_can_terminate,
+       &callback_1_can_terminate_notifier](bool success) {
+        {
+          std::unique_lock<std::mutex> lock(send_retryer_->mutex);
+          success1 = success;
+          callback_1_started = true;
+          callback_1_started_notifier.notify_all();
+          callback_1_can_terminate_notifier.wait(
+              lock,
+              [&callback_1_can_terminate] { return callback_1_can_terminate; });
+        }
+      });
+
+  // Step 3. Wait for the worker thread to be blocking inside of callback 1.
+  // Arrange for the next send attempt to fail.
+  {
+    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
+    callback_1_started_notifier.wait(
+        lock, [&callback_1_started] { return callback_1_started; });
+    send_retryer_->status_to_return = grpc::Status::CANCELLED;
+  }
+
+  // Step 4. Add an Observation to the outer EnvelopeMaker while the
+  // worker thread is busy processing an earlier EnvelopeMaker.
+  EXPECT_EQ(ShippingManager::kOk, AddObservation(25));
+
+  // Step 5. Invoke RequestSendSoon() with one Observation in the outer
+  // EnvelopeMaker while the worker thread is busy processing the inner
+  // EnvelopeMaker. The callback should be invoked with success = false.
+
+  // We arrange for the test thread to wait until the worker thread has
+  // finished invoking callback 2.
+  bool callback_2_terminated = false;
+  std::condition_variable callback_2_terminated_notifier;
+
+  bool success2;
+  shipping_manager_->RequestSendSoon(
+      [this, &success2, &callback_2_terminated,
+       &callback_2_terminated_notifier](bool success) {
+        {
+          std::unique_lock<std::mutex> lock(send_retryer_->mutex);
+          success2 = success;
+          callback_2_terminated = true;
+          callback_2_terminated_notifier.notify_all();
+        }
+      });
+
+  // Now release the worker thread by allowing callback 1 to terminate, and
+  // then wait for callback 2 to terminate.
+  {
+    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
+    callback_1_can_terminate = true;
+    callback_1_can_terminate_notifier.notify_all();
+    callback_2_terminated_notifier.wait(
+        lock, [&callback_2_terminated] { return callback_2_terminated; });
+  }
+
+  // Check that callback 1 was invoked with success=true and callback 2
+  // was invoked with success = false.
+  EXPECT_TRUE(success1);
+  EXPECT_FALSE(success2);
 }
 
 }  // namespace encoder
