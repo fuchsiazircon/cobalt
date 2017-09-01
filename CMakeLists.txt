@@ -28,7 +28,7 @@ add_definitions(-DHAVE_GLOG=1)
 
 project(cobalt)
 
-SET (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -Wall -Wsign-compare -Wignored-qualifiers -std=c++11 -stdlib=libstdc++ -fcolor-diagnostics")
+SET (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -Wall -Wsign-compare -Wignored-qualifiers -std=c++11 -stdlib=libstdc++ -fcolor-diagnostics -D_GLIBCXX_USE_CXX11_ABI=0")
 
 enable_language(C)
 enable_language(CXX)
