@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f30b9016_62cda827",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-07T23:59:44Z",
+      "side": 1,
+      "message": "Elaborate on this. Give reference to instructions further down the page for production.",
+      "range": {
+        "startLine": 515,
+        "startChar": 26,
+        "endLine": 515,
+        "endChar": 54
+      },
+      "revId": "e483aa9e861cafcdabfca4a749ae3c171cb8e99d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14be2346_a664cdfe",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-07T23:59:44Z",
+      "side": 1,
+      "message": "Change to \"and deploy them\" or \"will generate a self-signed certificate\"",
+      "range": {
+        "startLine": 515,
+        "startChar": 21,
+        "endLine": 515,
+        "endChar": 23
+      },
+      "revId": "e483aa9e861cafcdabfca4a749ae3c171cb8e99d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3113cd58_af5b448d",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-07T23:59:44Z",
+      "side": 1,
+      "message": "don\u0027t need this phrase",
+      "range": {
+        "startLine": 516,
+        "startChar": 33,
+        "endLine": 516,
+        "endChar": 45
+      },
+      "revId": "e483aa9e861cafcdabfca4a749ae3c171cb8e99d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0aa89b92_35607237",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-07T23:59:44Z",
+      "side": 1,
+      "message": "Would you mind documenting the process somewhere? Maybe just a short Google Doc?",
+      "range": {
+        "startLine": 656,
+        "startChar": 46,
+        "endLine": 656,
+        "endChar": 80
+      },
+      "revId": "e483aa9e861cafcdabfca4a749ae3c171cb8e99d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1de09832_d760eaa1",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-07T23:59:44Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 657,
+        "startChar": 33,
+        "endLine": 657,
+        "endChar": 45
+      },
+      "revId": "e483aa9e861cafcdabfca4a749ae3c171cb8e99d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a0367a6_ca256abe",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-07T23:59:44Z",
+      "side": 1,
+      "message": "add comment about name please",
+      "range": {
+        "startLine": 59,
+        "startChar": 68,
+        "endLine": 59,
+        "endChar": 79
+      },
+      "revId": "e483aa9e861cafcdabfca4a749ae3c171cb8e99d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b57972f4_e3e1abd9",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-07T23:59:44Z",
+      "side": 1,
+      "message": "Add a print statement so the user knows the files are being written there? Or does the openssl command already do that?",
+      "range": {
+        "startLine": 388,
+        "startChar": 2,
+        "endLine": 388,
+        "endChar": 36
+      },
+      "revId": "e483aa9e861cafcdabfca4a749ae3c171cb8e99d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c25c01e_e244e08c",
+        "filename": "tools/container_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-07T23:59:44Z",
+      "side": 1,
+      "message": "Combine this function with the previous function so we don\u0027t need two functions that do almost the same thing?",
+      "range": {
+        "startLine": 280,
+        "startChar": 2,
+        "endLine": 280,
+        "endChar": 79
+      },
+      "revId": "e483aa9e861cafcdabfca4a749ae3c171cb8e99d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
