@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+add_subdirectory(config_parser/src)
+
 add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/encodings.pb.cc
                    OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/encodings.pb.h
                    OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/metrics.pb.cc
@@ -32,14 +34,17 @@ add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/encodings.pb.cc
 set(ENCODINGS_PB_GO "${GO_PROTO_GEN_SRC_DIR}/config/encodings.pb.go")
 set(METRICS_PB_GO "${GO_PROTO_GEN_SRC_DIR}/config/metrics.pb.go")
 set(REPORT_CONFIGS_PB_GO "${GO_PROTO_GEN_SRC_DIR}/config/report_configs.pb.go")
+set(CONFIG_PB_GO "${GO_PROTO_GEN_SRC_DIR}/config/config.pb.go")
 
-add_custom_command(OUTPUT ${ENCODINGS_PB_GO} ${METRICS_PB_GO} ${REPORT_CONFIGS_PB_GO}
+add_custom_command(OUTPUT ${CONFIG_PB_GO} ${ENCODINGS_PB_GO} ${METRICS_PB_GO} ${REPORT_CONFIGS_PB_GO}
     COMMAND ${GO_PROTOC}
+        ${CMAKE_CURRENT_SOURCE_DIR}/config.proto
         ${CMAKE_CURRENT_SOURCE_DIR}/encodings.proto
         ${CMAKE_CURRENT_SOURCE_DIR}/metrics.proto
         ${CMAKE_CURRENT_SOURCE_DIR}/report_configs.proto
         -I ${CMAKE_SOURCE_DIR}
-        --go_out=plugins=Mencodings.proto=config,Mmetrics.proto=config,Mreport_configs.proto=config:${GO_PROTO_GEN_SRC_DIR}
+        --go_out=plugins=Mencodings.proto=config,Mmetrics.proto=config,Mreport_configs.proto=config,Mconfig.proto=config:${GO_PROTO_GEN_SRC_DIR}
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/config.proto
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/encodings.proto
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/metrics.proto
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/report_configs.proto)
