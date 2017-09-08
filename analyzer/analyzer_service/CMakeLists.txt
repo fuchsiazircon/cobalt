@@ -15,16 +15,20 @@
 # Defines the output of the command that runs protoc on the .proto files located
 # in the report_master directory.
 
-protobuf_generate_cpp(PROTO_SRCS PROTO_HDRS analyzer.proto)
-
-# generate the gRPC service.  CMake doesn't support it by default.
+set(PROTO_SRCS
+    "${CMAKE_CURRENT_BINARY_DIR}/analyzer.pb.cc"
+    "${CMAKE_CURRENT_BINARY_DIR}/analyzer.pb.h"
+)
 set(PROTO_GRPC "${CMAKE_CURRENT_BINARY_DIR}/analyzer.grpc.pb.cc")
-add_custom_command(OUTPUT ${PROTO_GRPC}
-    COMMAND protoc ${CMAKE_CURRENT_SOURCE_DIR}/analyzer.proto
+add_custom_command(OUTPUT ${PROTO_GRPC} ${PROTO_SRCS}
+    COMMAND ${PROTOC} ${CMAKE_CURRENT_SOURCE_DIR}/analyzer.proto
                 -I ${CMAKE_SOURCE_DIR}
+                -I ${PROTOBUF_INCLUDE_DIR}
+                --cpp_out=${CMAKE_BINARY_DIR}
                 --grpc_out=${CMAKE_BINARY_DIR}
-                --plugin=protoc-gen-grpc=`which grpc_cpp_plugin`
+                --plugin=protoc-gen-grpc=${GRPC_CPP_PLUGIN}
     DEPENDS analyzer.proto
+    DEPENDS build_external_projects
 )
 
 add_custom_target(build_analyzer_protos
@@ -38,9 +42,10 @@ set(ANALYZER_PB_GO "${GO_PROTO_GEN_SRC_DIR}/analyzer/analyzer_service/analyzer.p
 set_source_files_properties(${OBSERVATION_PB_GO} PROPERTIES GENERATED TRUE)
 
 add_custom_command(OUTPUT "${ANALYZER_PB_GO}"
-    COMMAND ${GO_PROTOC}
+    COMMAND ${PROTOC}
             ${CMAKE_CURRENT_SOURCE_DIR}/analyzer.proto
             -I ${CMAKE_SOURCE_DIR}
+            -I ${PROTOBUF_INCLUDE_DIR}
             --go_out=plugins=grpc,Mobservation.proto=cobalt,Mencrypted_message.proto=cobalt:${GO_PROTO_GEN_SRC_DIR}
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/analyzer.proto
     DEPENDS ${OBSERVATION_PB_GO}
@@ -54,6 +59,7 @@ set_source_files_properties(${COBALT_PROTO_SRCS} PROPERTIES GENERATED TRUE)
 set_source_files_properties(${CONFIG_PROTO_SRCS} PROPERTIES GENERATED TRUE)
 
 add_library(analyzer_grpc_client
+            ${COBALT_PROTO_SRCS} ${CONFIG_PROTO_SRCS}
             ${PROTO_GRPC} ${PROTO_SRCS})
 
 # Build the analyzer-service library
@@ -64,20 +70,17 @@ target_link_libraries(analyzer_service_lib
                       analyzer_grpc_client
                       analyzer_store
                       encrypted_message_util
-                      pem_util
-                      glog
-                      ${PROTOBUF_LIBRARY})
+                      pem_util)
 
 # Build the analyzer_service executable
 add_executable(analyzer_service main.cc)
 target_link_libraries(analyzer_service analyzer_service_lib)
+add_cobalt_dependencies(analyzer_service)
 
 # Build the tests
 add_executable(analyzer_service_tests
                ${CMAKE_SOURCE_DIR}/analyzer/store/memory_store.cc
                analyzer_service_test.cc)
 target_link_libraries(analyzer_service_tests
-                      analyzer_service_lib
-                      gtest gtest_main)
-set_target_properties(analyzer_service_tests PROPERTIES
-                      RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS})
+                      analyzer_service_lib)
+add_cobalt_test_dependencies(analyzer_service_tests ${DIR_GTESTS})
