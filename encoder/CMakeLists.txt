@@ -18,6 +18,7 @@ set_source_files_properties(${CONFIG_PROTO_SRCS} PROPERTIES GENERATED TRUE)
 # client_secret library
 add_library(client_secret client_secret.cc)
 target_link_libraries(client_secret cobalt_crypto)
+add_cobalt_dependencies(client_secret)
 
 # encoder library
 add_library(encoder
@@ -31,7 +32,6 @@ target_link_libraries(encoder
                       client_secret
                       encrypted_message_util
                       forculus_encrypter
-                      glog
                       rappor_encoder
                       shuffler_grpc_client)
 
@@ -40,7 +40,8 @@ add_executable(encoder_tests
                send_retryer_test.cc shipping_manager_test.cc
                shuffler_client_test.cc)
 target_link_libraries(encoder_tests
-                      gtest gtest_main client_secret encoder
-                      ${PROTOBUF_LIBRARY})
+                      client_secret
+                      encoder)
 set_target_properties(encoder_tests PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS})
+add_cobalt_test_dependencies(encoder_tests)
