@@ -16,7 +16,12 @@ include_directories(BEFORE PRIVATE "${CMAKE_SOURCE_DIR}/third_party/boringssl/in
 
 add_library(cobalt_crypto base64.cc cipher.cc errors.cc hash.cc mac.cc
             random.cc)
-target_link_libraries(cobalt_crypto crypto)
+target_link_libraries(cobalt_crypto
+                      crypto
+                      glog
+                      gflags)
+add_dependencies(cobalt_crypto build_external_projects)
+add_dependencies(cobalt_crypto build_protos)
 
 # Build an executable test binary. Include gtest headers at compile time
 # and gtest libraries at link time. Write the executable to the

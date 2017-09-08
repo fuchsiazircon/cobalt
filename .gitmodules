@@ -35,3 +35,21 @@
 	path = config/config_parser/src/third_party/github.com/go-yaml/yaml
 	url = https://fuchsia.googlesource.com/third_party/github.com/go-yaml/yaml
 	branch = v2
+[submodule "third_party/protobuf"]
+	path = third_party/protobuf
+	url = https://fuchsia.googlesource.com/third_party/protobuf/
+[submodule "third_party/googleapis"]
+	path = third_party/googleapis
+	url = https://github.com/googleapis/googleapis
+[submodule "third_party/grpc"]
+	path = third_party/grpc
+	url = https://fuchsia.googlesource.com/third_party/grpc
+[submodule "third_party/zlip"]
+	path = third_party/zlib
+	url = https://fuchsia.googlesource.com/third_party/zlib
+[submodule "third_party/c-ares"]
+	path = third_party/cares
+	url = https://fuchsia.googlesource.com/third_party/c-ares
+[submodule "third_party/benchmark"]
+	path = third_party/benchmark
+	url = https://fuchsia.googlesource.com/third_party/benchmark
