@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "433502f7_d7587873",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-08T06:40:54Z",
+      "side": 1,
+      "message": "oops I guess it is option (a) that we want given my previous complaint about this needing to be singular if \"deploy it\" is singular.",
+      "parentUuid": "cfa3b78f_49f1f6ad",
+      "range": {
+        "startLine": 514,
+        "startChar": 53,
+        "endLine": 514,
+        "endChar": 64
+      },
+      "revId": "67bc32be0c8592d150b610c43808a61971fe732a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a6ee40d_a4367f1d",
         "filename": "tools/container_util.py",
         "patchSetId": 3
