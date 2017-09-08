@@ -15,6 +15,9 @@
 set_source_files_properties(${COBALT_PROTO_SRCS} PROPERTIES GENERATED TRUE)
 
 add_library(datetime_util datetime_util.cc)
+target_link_libraries(datetime_util
+                      ${PROTOBUF_LIBRARY})
+add_dependencies(datetime_util build_protos)
 
 add_library(encrypted_message_util
             encrypted_message_util.cc
@@ -22,13 +25,16 @@ add_library(encrypted_message_util
 target_link_libraries(encrypted_message_util
                       cobalt_crypto
                       glog
+                      gflags
                       ${PROTOBUF_LIBRARY})
+add_dependencies(encrypted_message_util build_protos)
 
 add_library(pem_util
             pem_util.cc)
 target_link_libraries(pem_util
                       cobalt_crypto
-                      glog)
+                      glog
+                      gflags)
 
 add_executable(util_tests
                datetime_util_test.cc

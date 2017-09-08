@@ -17,4 +17,6 @@ add_executable(key_generator
                key_generator_main.cc)
 target_link_libraries(key_generator
                       cobalt_crypto
-                      glog)
+                      glog
+                      gflags)
+add_dependencies(key_generator glog_lib gflags_lib )

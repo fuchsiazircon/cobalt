@@ -28,6 +28,8 @@ add_definitions(-DHAVE_GLOG=1)
 
 project(cobalt)
 
+include(ExternalProject)
+
 SET (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -Wall -Wsign-compare -Wignored-qualifiers -std=c++11 -stdlib=libstdc++ -fcolor-diagnostics")
 
 enable_language(C)
@@ -40,30 +42,101 @@ SET (DIR_GTESTS_BT_EMULATOR "${CMAKE_BINARY_DIR}/gtests_btemulator")
 SET (DIR_GTESTS_CLOUD_BT "${CMAKE_BINARY_DIR}/gtests_cloud_bt")
 SET (DIR_PERF_TESTS "${CMAKE_BINARY_DIR}/perf_tests")
 
-# Note - we specify the exact library version because dev environments have
-# protobuf.so.8 (v2) preinstalled in a higher priority search path.  Instead we
-# want to link against protobuf v3
-set(PROTOBUF_LIBRARY ${DIR_SYSROOT}/lib/libprotobuf.so.10 grpc++ grpc)
-set(PROTOBUF_INCLUDE_DIR ${DIR_SYSROOT}/include)
-set(PROTOBUF_IMPORT_DIRS ${CMAKE_SOURCE_DIR})
-
-# If using protoc installed by setup.sh, cmake will warn us that it doesn't know
-# how to generate protoc (because it lives in the out directory).  Suppress that
-# warning.
-if(POLICY CMP0058)
-    cmake_policy(SET CMP0058 NEW)
-endif()
-
 link_directories(${DIR_SYSROOT}/lib)
 
 include_directories(${CMAKE_SOURCE_DIR})
 include_directories(${CMAKE_BINARY_DIR})
 include_directories(BEFORE SYSTEM ${DIR_SYSROOT}/include)
 
-# Defines a command to run protoc on the top-level .proto files.
-find_package(Protobuf REQUIRED QUIET)
-protobuf_generate_cpp(COBALT_PROTO_SRCS COBALT_PROTO_HDRS
-                      encrypted_message.proto observation.proto)
+# Build googletest as an external project.
+set(GTEST_INSTALL_DIR ${CMAKE_BINARY_DIR}/third_party/googletest/googletest)
+set(GTEST_INCLUDE_DIR ${GTEST_INSTALL_DIR}/include)
+SET(GTEST_LIB_DIR ${GTEST_INSTALL_DIR}/lib)
+ExternalProject_Add(gtest_lib
+                    SOURCE_DIR  ${CMAKE_SOURCE_DIR}/third_party/googletest/googletest
+                    PREFIX      ${GTEST_INSTALL_DIR}
+                    INSTALL_DIR ${GTEST_INSTALL_DIR}
+                    CMAKE_ARGS  -DCMAKE_INSTALL_PREFIX:PATH=${GTEST_INSTALL_DIR}
+                                -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
+                                -Wno-sign-compare -Wno-ignored-qualifiers
+                   )
+include_directories(BEFORE SYSTEM ${GTEST_INCLUDE_DIR})
+link_directories(${GTEST_LIB_DIR})
+
+# Build gflags as an external project.
+set(GFLAGS_INSTALL_DIR ${CMAKE_BINARY_DIR}/third_party/gflags)
+set(GFLAGS_INCLUDE_DIR ${GFLAGS_INSTALL_DIR}/include)
+SET(GFLAGS_LIB_DIR ${GFLAGS_INSTALL_DIR}/lib)
+ExternalProject_Add(gflags_lib
+                    SOURCE_DIR  ${CMAKE_SOURCE_DIR}/third_party/gflags
+                    PREFIX      ${GFLAGS_INSTALL_DIR}
+                    INSTALL_DIR ${GFLAGS_INSTALL_DIR}
+                    CMAKE_ARGS  -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
+                                -DCMAKE_INSTALL_PREFIX:PATH=${GFLAGS_INSTALL_DIR}
+                                -Wno-sign-compare -Wno-ignored-qualifiers
+                                -Wno-deprecated-register -Wno-unused-function
+                                -Wno-unused-local-typedef
+                   )
+include_directories(BEFORE SYSTEM ${GFLAGS_INCLUDE_DIR})
+link_directories(${GFLAGS_LIB_DIR})
+
+# Build glog as an external project.
+set(GLOG_INSTALL_DIR ${CMAKE_BINARY_DIR}/third_party/glog)
+set(GLOG_INCLUDE_DIR ${GLOG_INSTALL_DIR}/include)
+SET(GLOG_LIB_DIR ${GLOG_INSTALL_DIR}/lib)
+ExternalProject_Add(glog_lib
+                    SOURCE_DIR  ${CMAKE_SOURCE_DIR}/third_party/glog
+                    PREFIX      ${GLOG_INSTALL_DIR}
+                    INSTALL_DIR ${GLOG_INSTALL_DIR}
+                    CMAKE_ARGS  -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
+                                -Dgflags_DIR=${GFLAGS_INSTALL_DIR}
+                                -DCMAKE_INSTALL_PREFIX:PATH=${GLOG_INSTALL_DIR}
+                                -Wno-sign-compare -Wno-ignored-qualifiers
+                                -Wno-deprecated-register -Wno-unused-function
+                                -Wno-unused-local-typedef
+                    DEPENDS     gflags_lib
+                   )
+include_directories(BEFORE SYSTEM ${GLOG_INCLUDE_DIR})
+link_directories(${GLOG_LIB_DIR})
+
+# Build protobuf as an external project.
+set(PROTOBUF_INSTALL_DIR ${CMAKE_BINARY_DIR}/third_party/protobuf)
+set(PROTOBUF_INCLUDE_DIR ${PROTOBUF_INSTALL_DIR}/include)
+set(PROTOBUF_LIB_DIR ${PROTOBUF_INSTALL_DIR}/lib)
+set(PROTOC ${PROTOBUF_INSTALL_DIR}/bin/protoc)
+set(PROTOBUF_LIBRARY protobuf_full grpc grpc++)
+ExternalProject_Add(protobuf_lib
+                    SOURCE_DIR  ${CMAKE_SOURCE_DIR}/third_party/protobuf
+                    PREFIX      ${PROTOBUF_INSTALL_DIR}
+                    INSTALL_DIR ${PROTOBUF_INSTALL_DIR}
+                    CMAKE_ARGS  -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
+                                -DCMAKE_CXX_FLAGS=${CMAKE_CXX_FLAGS}
+                                -DCMAKE_INSTALL_PREFIX:PATH=${PROTOBUF_INSTALL_DIR}
+                                -Wno-sign-compare -Wno-ignored-qualifiers
+                                -Wno-deprecated-register -Wno-unused-function
+                                -Wno-unused-local-typedef
+                                -Wno-missing-field-initializers
+                                -Wno-enum-compare-switch
+                   )
+include_directories(BEFORE SYSTEM ${PROTOBUF_INCLUDE_DIR})
+link_directories(${PROTOBUF_LIB_DIR})
+
+set(COBALT_PROTO_SRCS
+    "${CMAKE_BINARY_DIR}/encrypted_message.pb.cc"
+    "${CMAKE_BINARY_DIR}/encrypted_message.pb.h"
+    "${CMAKE_BINARY_DIR}/observation.pb.cc"
+    "${CMAKE_BINARY_DIR}/observation.pb.h"
+)
+
+add_custom_command(OUTPUT ${COBALT_PROTO_SRCS}
+    COMMAND ${PROTOC} ${CMAKE_CURRENT_SOURCE_DIR}/encrypted_message.proto
+                      ${CMAKE_CURRENT_SOURCE_DIR}/observation.proto
+        -I ${CMAKE_SOURCE_DIR}
+        --cpp_out=${CMAKE_BINARY_DIR}
+    DEPENDS encrypted_message.proto
+    DEPENDS observation.proto
+    DEPENDS protobuf_lib
+)
 
 # Defines the output of the command that runs protoc on the .proto files located
 # in the config directory.
@@ -89,24 +162,25 @@ set(GO_TESTS "${CMAKE_BINARY_DIR}/go_tests")
 file(MAKE_DIRECTORY ${GO_TESTS})
 
 # Generate Go bindings for some of the top-level .proto files.
-set(GO_PROTOC ${GO_PATH} protoc)
 set(GO_PROTO_GEN_SRC_DIR "${CMAKE_BINARY_DIR}/go-proto-gen/src")
 file(MAKE_DIRECTORY ${GO_PROTO_GEN_SRC_DIR})
 set(ENCRYPTED_MESSAGE_PB_GO "${GO_PROTO_GEN_SRC_DIR}/cobalt/encrypted_message.pb.go")
 set(OBSERVATION_PB_GO "${GO_PROTO_GEN_SRC_DIR}/cobalt/observation.pb.go")
 
 add_custom_command(OUTPUT ${ENCRYPTED_MESSAGE_PB_GO} ${OBSERVATION_PB_GO}
-    COMMAND ${GO_PROTOC}
+    COMMAND ${PROTOC}
         ${CMAKE_CURRENT_SOURCE_DIR}/encrypted_message.proto
         ${CMAKE_CURRENT_SOURCE_DIR}/observation.proto
         -I ${CMAKE_SOURCE_DIR}
         --go_out=plugins=Mobservation.proto=cobalt,Mencrypted_message.proto=cobalt:${GO_PROTO_GEN_SRC_DIR}/cobalt
     DEPENDS ${CMAKE_SOURCE_DIR}/encrypted_message.proto
     DEPENDS ${CMAKE_SOURCE_DIR}/observation.proto
+    DEPENDS protobuf_lib
 )
 
 add_custom_target(build_go_protos
                   DEPENDS  ${ENCRYPTED_MESSAGE_PB_GO} ${OBSERVATION_PB_GO})
+
 
 # Project directories
 add_subdirectory(algorithms)
@@ -121,7 +195,5 @@ add_subdirectory(util)
 # Turn off extra warnings on third_party code we don't control.
 add_compile_options(-Wno-sign-compare -Wno-ignored-qualifiers)
 add_subdirectory(third_party/boringssl)
-add_subdirectory(third_party/googletest)
 
-add_compile_options(-Wno-deprecated-register -Wno-unused-function -Wno-unused-local-typedef)
-add_subdirectory(third_party/glog)
+

@@ -20,8 +20,14 @@ set_source_files_properties(${CONFIG_PROTO_SRCS} PROPERTIES GENERATED TRUE)
 
 add_library(forculus_utils ${CONFIG_PROTO_SRCS}
             forculus_utils.cc polynomial_computations.cc field_element.cc)
-target_link_libraries(forculus_utils datetime_util ${PROTOBUF_LIBRARY})
+target_link_libraries(forculus_utils
+                      datetime_util
+                      ${PROTOBUF_LIBRARY}
+                      gflags
+                      glog)
 add_dependencies(forculus_utils build_protos)
+add_dependencies(forculus_utils gflags_lib)
+add_dependencies(forculus_utils glog_lib)
 
 add_library(forculus_encrypter forculus_encrypter.cc
             ${COBALT_PROTO_SRCS} ${CONFIG_PROTO_SRCS})
@@ -47,6 +53,7 @@ target_link_libraries(forculus_tests
                       gtest gtest_main)
 set_target_properties(forculus_tests PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS})
+add_dependencies(forculus_tests gtest_lib)
 
 
 # Build performance test binary
@@ -57,3 +64,4 @@ target_link_libraries(forculus_performance_test
                       gtest gtest_main)
 set_target_properties(forculus_performance_test PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY ${DIR_PERF_TESTS})
+add_dependencies(forculus_performance_test gtest_lib)
