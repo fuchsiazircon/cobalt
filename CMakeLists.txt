@@ -28,6 +28,8 @@ add_definitions(-DHAVE_GLOG=1)
 
 project(cobalt)
 
+include(ExternalProject)
+
 SET (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -Wall -Wsign-compare -Wignored-qualifiers -std=c++11 -stdlib=libstdc++ -fcolor-diagnostics")
 
 enable_language(C)
@@ -108,6 +110,20 @@ add_custom_command(OUTPUT ${ENCRYPTED_MESSAGE_PB_GO} ${OBSERVATION_PB_GO}
 add_custom_target(build_go_protos
                   DEPENDS  ${ENCRYPTED_MESSAGE_PB_GO} ${OBSERVATION_PB_GO})
 
+
+# Build googletest as an external project.
+set(GTEST_INSTALL_DIR ${CMAKE_BINARY_DIR}/third_party/googletest/googletest)
+set(GTEST_INCLUDE_DIR ${GTEST_INSTALL_DIR}/include)
+SET(GTEST_LIB_DIR ${GTEST_INSTALL_DIR}/lib)
+ExternalProject_Add(gtest_lib
+                    SOURCE_DIR ${CMAKE_SOURCE_DIR}/third_party/googletest/googletest
+                    CMAKE_ARGS -DCMAKE_INSTALL_PREFIX:PATH=${GTEST_INSTALL_DIR}
+                               -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
+                               -Wno-sign-compare -Wno-ignored-qualifiers
+                   )
+include_directories(${GTEST_INCLUDE_DIR})
+link_directories(${GTEST_LIB_DIR})
+
 # Project directories
 add_subdirectory(algorithms)
 add_subdirectory(analyzer)
@@ -121,7 +137,5 @@ add_subdirectory(util)
 # Turn off extra warnings on third_party code we don't control.
 add_compile_options(-Wno-sign-compare -Wno-ignored-qualifiers)
 add_subdirectory(third_party/boringssl)
-add_subdirectory(third_party/googletest)
-
 add_compile_options(-Wno-deprecated-register -Wno-unused-function -Wno-unused-local-typedef)
 add_subdirectory(third_party/glog)
