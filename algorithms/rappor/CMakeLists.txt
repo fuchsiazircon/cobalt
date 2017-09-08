@@ -20,7 +20,13 @@ set_source_files_properties(${CONFIG_PROTO_SRCS} PROPERTIES GENERATED TRUE)
 
 add_library(rappor_config_validator rappor_config_validator.cc ${CONFIG_PROTO_SRCS})
 target_link_libraries(rappor_config_validator
-                      client_secret glog ${PROTOBUF_LIBRARY})
+                      client_secret
+                      gflags
+                      glog
+                      ${PROTOBUF_LIBRARY})
+add_dependencies(forculus_utils build_protos)
+add_dependencies(forculus_utils gflags_lib)
+add_dependencies(forculus_utils glog_lib)
 
 add_library(rappor_encoder rappor_encoder.cc
             ${COBALT_PROTO_SRCS} ${CONFIG_PROTO_SRCS})
@@ -42,3 +48,4 @@ add_executable(rappor_tests
 target_link_libraries(rappor_tests rappor_encoder rappor_analyzer rappor_analyzer gtest gtest_main)
 set_target_properties(rappor_tests PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS})
+add_dependencies(rappor_tests gtest_lib)

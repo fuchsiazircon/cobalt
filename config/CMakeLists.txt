@@ -54,7 +54,9 @@ add_library(analyzer_config
 
 target_link_libraries(analyzer_config
                       glog
+                      gflags
                       ${PROTOBUF_LIBRARY})
+add_dependencies(analyzer_config glog_lib gflags_lib)
 
 # Build the config_gen tool
 add_executable(config_gen config_gen.cc ${CONFIG_PROTO_SRCS})
@@ -68,6 +70,8 @@ add_executable(config_tests
 target_link_libraries(config_tests
                       analyzer_config
                       gtest gtest_main
-                      ${PROTOBUF_LIBRARY})
+                      ${PROTOBUF_LIBRARY}
+                      pthread)
 set_target_properties(config_tests PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS})
+add_dependencies(config_tests gtest_lib)
