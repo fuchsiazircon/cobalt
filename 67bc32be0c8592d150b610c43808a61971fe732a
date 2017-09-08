@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfa3b78f_49f1f6ad",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-08T06:39:38Z",
+      "side": 1,
+      "message": "grammar:\na self-signed certificate\nor\nself-signed certificates",
+      "range": {
+        "startLine": 514,
+        "startChar": 53,
+        "endLine": 514,
+        "endChar": 64
+      },
+      "revId": "67bc32be0c8592d150b610c43808a61971fe732a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a6ee40d_a4367f1d",
+        "filename": "tools/container_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-08T06:39:38Z",
+      "side": 1,
+      "message": "trailing whitespace",
+      "range": {
+        "startLine": 296,
+        "startChar": 61,
+        "endLine": 296,
+        "endChar": 62
+      },
+      "revId": "67bc32be0c8592d150b610c43808a61971fe732a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
