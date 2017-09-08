@@ -22,7 +22,7 @@ add_custom_command(OUTPUT ${SHUFFLER_PB_GO}
                           ${SHUFFLER_DB_PB_GO}
                           ${CMAKE_CURRENT_BINARY_DIR}/shuffler.grpc.pb.cc
                           ${CMAKE_CURRENT_BINARY_DIR}/shuffler.pb.cc
-    COMMAND ${GO_PROTOC}
+    COMMAND ${PROTOC}
             ${CMAKE_CURRENT_SOURCE_DIR}/shuffler.proto
             ${CMAKE_CURRENT_SOURCE_DIR}/config.proto
             ${CMAKE_CURRENT_SOURCE_DIR}/shuffler_db.proto
@@ -30,26 +30,27 @@ add_custom_command(OUTPUT ${SHUFFLER_PB_GO}
             -I ${CMAKE_CURRENT_SOURCE_DIR}
             -I ${CMAKE_SOURCE_DIR}/third_party/go/src
             --go_out=plugins=grpc,Mobservation.proto=cobalt,Mencrypted_message.proto=cobalt:${GO_PROTO_GEN_SRC_DIR}
-            --plugin=protoc-gen-grpc=`which grpc_cpp_plugin`
+            --plugin=protoc-gen-grpc=${GRPC_CPP_PLUGIN}
             --grpc_out=${CMAKE_BINARY_DIR}
             --cpp_out=${CMAKE_BINARY_DIR}
     DEPENDS shuffler.proto
     DEPENDS shuffler_db.proto
     DEPENDS config.proto
-    DEPENDS ${ENCRYPED_MESSAGE_PB_GO}
-    DEPENDS ${OBSERVATION_PB_GO}
+    DEPENDS ${COBALT_PB_GO_FILES}
     DEPENDS ${ANALYZER_PB_GO}
+    DEPENDS build_external_projects
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
 # generate the descriptor set to configure cloud endpoints.
 set(SHUFFLER_PROTO_DESCRIPTOR "${CMAKE_CURRENT_BINARY_DIR}/shuffler.descriptor")
 add_custom_command(OUTPUT ${SHUFFLER_PROTO_DESCRIPTOR}
-    COMMAND protoc -I ${CMAKE_SOURCE_DIR}
+    COMMAND ${PROTOC} -I ${CMAKE_SOURCE_DIR}
                 --include_imports
                 --include_source_info ${CMAKE_CURRENT_SOURCE_DIR}/shuffler.proto
                 --descriptor_set_out ${SHUFFLER_PROTO_DESCRIPTOR}
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/shuffler.proto
+    DEPENDS build_external_projects
 )
 
 # Build shuffler executables
@@ -91,6 +92,7 @@ add_custom_command(OUTPUT ${SHUFFLER_BIN}
 
 # Build the protobuf/gRPC c++ library for accessing the shuffler
 add_library(shuffler_grpc_client shuffler.grpc.pb.cc shuffler.pb.cc)
+add_cobalt_dependencies(shuffler_grpc_client)
 
 # Build dispatcher unit tests
 set(DISPATCHER_TEST_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/dispatcher/dispatcher_test.go")
