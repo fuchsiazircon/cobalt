@@ -26,13 +26,16 @@ add_library(analyzer_store
             report_store.cc
             ${COBALT_PROTO_SRCS}
             ${REPORT_PROTO_SRCS})
-
 target_link_libraries(analyzer_store
                       analyzer_config
                       cobalt_crypto
                       glog
+                      gflags
                       googleapis
                       ${PROTOBUF_LIBRARY})
+add_dependencies(analyzer_store build_protos)
+add_dependencies(analyzer_store gflags_lib)
+add_dependencies(analyzer_store glog_lib)
 
 add_library(report_store_testutils report_store_test_utils.cc)
 target_link_libraries(report_store_testutils analyzer_store)
@@ -47,6 +50,7 @@ target_link_libraries(analyzer_store_tests
                       report_store_testutils)
 set_target_properties(analyzer_store_tests PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS})
+add_dependencies(analyzer_store_tests gtest_lib)
 
 # Versions of our tests that expect the existence of a running local instance of
 # the Bigtable Emulator process.
@@ -60,6 +64,7 @@ target_link_libraries(bigtable_emulator_tests
                       report_store_testutils)
 set_target_properties(bigtable_emulator_tests PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS_BT_EMULATOR})
+add_dependencies(bigtable_emulator_tests gtest_lib)
 
 # Versions of our tests that connect to the real Cloud Bigtable. See
 # notes in bigtabe_cloud_helper.h for how this works.
@@ -73,3 +78,4 @@ target_link_libraries(bigtable_cloud_tests
                       report_store_testutils)
 set_target_properties(bigtable_cloud_tests PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS_CLOUD_BT})
+add_dependencies(bigtable_cloud_tests gtest_lib)

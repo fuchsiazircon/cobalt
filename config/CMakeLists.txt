@@ -18,14 +18,15 @@ add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/encodings.pb.cc
                    OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/metrics.pb.h
                    OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/report_configs.pb.cc
                    OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/report_configs.pb.h
-    COMMAND protoc ${CMAKE_CURRENT_SOURCE_DIR}/encodings.proto
-                   ${CMAKE_CURRENT_SOURCE_DIR}/metrics.proto
-                   ${CMAKE_CURRENT_SOURCE_DIR}/report_configs.proto
+    COMMAND ${PROTOC} ${CMAKE_CURRENT_SOURCE_DIR}/encodings.proto
+                     ${CMAKE_CURRENT_SOURCE_DIR}/metrics.proto
+                     ${CMAKE_CURRENT_SOURCE_DIR}/report_configs.proto
         -I ${CMAKE_SOURCE_DIR}
         --cpp_out=${CMAKE_BINARY_DIR}
     DEPENDS encodings.proto
     DEPENDS metrics.proto
     DEPENDS report_configs.proto
+    DEPENDS protobuf_lib
 )
 
 # Generate Go bindings for the config .proto files.
@@ -34,15 +35,17 @@ set(METRICS_PB_GO "${GO_PROTO_GEN_SRC_DIR}/config/metrics.pb.go")
 set(REPORT_CONFIGS_PB_GO "${GO_PROTO_GEN_SRC_DIR}/config/report_configs.pb.go")
 
 add_custom_command(OUTPUT ${ENCODINGS_PB_GO} ${METRICS_PB_GO} ${REPORT_CONFIGS_PB_GO}
-    COMMAND ${GO_PROTOC}
+    COMMAND ${PROTOC}
         ${CMAKE_CURRENT_SOURCE_DIR}/encodings.proto
         ${CMAKE_CURRENT_SOURCE_DIR}/metrics.proto
         ${CMAKE_CURRENT_SOURCE_DIR}/report_configs.proto
         -I ${CMAKE_SOURCE_DIR}
+        -I ${PROTOBUF_INCLUDE_DIR}
         --go_out=plugins=Mencodings.proto=config,Mmetrics.proto=config,Mreport_configs.proto=config:${GO_PROTO_GEN_SRC_DIR}
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/encodings.proto
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/metrics.proto
-    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/report_configs.proto)
+    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/report_configs.proto
+    DEPENDS protobuf_lib)
 
 add_custom_target(build_config_go_protos
                   DEPENDS  ${REPORT_CONFIGS_PB_GO})
@@ -54,7 +57,9 @@ add_library(analyzer_config
 
 target_link_libraries(analyzer_config
                       glog
+                      gflags
                       ${PROTOBUF_LIBRARY})
+add_dependencies(analyzer_config glog_lib gflags_lib)
 
 # Build the config_gen tool
 add_executable(config_gen config_gen.cc ${CONFIG_PROTO_SRCS})
@@ -68,6 +73,8 @@ add_executable(config_tests
 target_link_libraries(config_tests
                       analyzer_config
                       gtest gtest_main
-                      ${PROTOBUF_LIBRARY})
+                      ${PROTOBUF_LIBRARY}
+                      pthread)
 set_target_properties(config_tests PROPERTIES
                       RUNTIME_OUTPUT_DIRECTORY ${DIR_GTESTS})
+add_dependencies(config_tests gtest_lib)

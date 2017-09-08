@@ -35,3 +35,6 @@
 	path = config/config_parser/src/third_party/github.com/go-yaml/yaml
 	url = https://fuchsia.googlesource.com/third_party/github.com/go-yaml/yaml
 	branch = v2
+[submodule "third_party/protobuf"]
+	path = third_party/protobuf
+	url = https://fuchsia.googlesource.com/third_party/protobuf/

@@ -21,32 +21,39 @@ set(REPORT_PROTO_HDRS
     "${CMAKE_CURRENT_BINARY_DIR}/report_internal.pb.h")
 add_custom_command(OUTPUT ${REPORT_PROTO_HDRS}
                    OUTPUT ${REPORT_PROTO_SRCS}
-    COMMAND protoc ${CMAKE_CURRENT_SOURCE_DIR}/report_master.proto
-                   ${CMAKE_CURRENT_SOURCE_DIR}/report_internal.proto
+    COMMAND ${PROTOC} ${CMAKE_CURRENT_SOURCE_DIR}/report_master.proto
+                      ${CMAKE_CURRENT_SOURCE_DIR}/report_internal.proto
         -I ${CMAKE_SOURCE_DIR}
+        -I ${PROTOBUF_INCLUDE_DIR}
         --cpp_out=${CMAKE_BINARY_DIR}
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/report_master.proto
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/report_internal.proto
+    DEPENDS protobuf_lib
 )
 
 # generate the gRPC service.  CMake doesn't support it by default.
 set(PROTO_GRPC "${CMAKE_CURRENT_BINARY_DIR}/report_master.grpc.pb.cc")
 add_custom_command(OUTPUT ${PROTO_GRPC}
-    COMMAND protoc ${CMAKE_CURRENT_SOURCE_DIR}/report_master.proto
+    COMMAND ${PROTOC} ${CMAKE_CURRENT_SOURCE_DIR}/report_master.proto
                 -I ${CMAKE_SOURCE_DIR}
+                -I ${PROTOBUF_INCLUDE_DIR}
                 --grpc_out=${CMAKE_BINARY_DIR}
                 --plugin=protoc-gen-grpc=`which grpc_cpp_plugin`
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/report_master.proto
+    DEPENDS protobuf_lib
 )
 
 # generate the descriptor set to configure cloud endpoints.
 set(PROTO_DESCRIPTOR "${CMAKE_CURRENT_BINARY_DIR}/report_master.descriptor")
 add_custom_command(OUTPUT ${PROTO_DESCRIPTOR}
-    COMMAND protoc -I ${CMAKE_SOURCE_DIR}
+    COMMAND ${PROTOC}
+                -I ${CMAKE_SOURCE_DIR}
+                -I ${PROTOBUF_INCLUDE_DIR}
                 --include_imports
                 --include_source_info ${CMAKE_CURRENT_SOURCE_DIR}/report_master.proto
                 --descriptor_set_out ${PROTO_DESCRIPTOR}
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/report_master.proto
+    DEPENDS protobuf_lib
 )
 
 set(REPORT_PROTO_SRCS ${REPORT_PROTO_SRCS} ${PROTO_GRPC} ${PROTO_DESCRIPTOR})
@@ -65,9 +72,10 @@ set_source_files_properties(${OBSERVATION_PB_GO} PROPERTIES GENERATED TRUE)
 set_source_files_properties(${ENCODINGS_PB_GO} PROPERTIES GENERATED TRUE)
 
 add_custom_command(OUTPUT "${REPORT_MASTER_PB_GO}"
-    COMMAND ${GO_PROTOC}
+    COMMAND ${PROTOC}
             ${CMAKE_CURRENT_SOURCE_DIR}/report_master.proto
             -I ${CMAKE_SOURCE_DIR}
+            -I ${PROTOBUF_INCLUDE_DIR}
             --go_out=plugins=grpc,Mobservation.proto=cobalt,Mencrypted_message.proto=cobalt:${GO_PROTO_GEN_SRC_DIR}
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/report_master.proto
     DEPENDS ${OBSERVATION_PB_GO}
