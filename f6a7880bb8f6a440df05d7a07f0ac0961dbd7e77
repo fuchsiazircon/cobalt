@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "855d0db1_8773392b",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-11T22:39:07Z",
+      "side": 1,
+      "message": "Please update the readme to describe these new fields.",
+      "range": {
+        "startLine": 725,
+        "startChar": 3,
+        "endLine": 728,
+        "endChar": 24
+      },
+      "revId": "f6a7880bb8f6a440df05d7a07f0ac0961dbd7e77",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e4a8cb9_7d76b576",
+        "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-11T22:39:07Z",
+      "side": 1,
+      "message": "It\u0027s weird to be appending an empty string to the list of arguments. How about building a list and appending to it if useTls is true.",
+      "range": {
+        "startLine": 500,
+        "startChar": 2,
+        "endLine": 500,
+        "endChar": 12
+      },
+      "revId": "f6a7880bb8f6a440df05d7a07f0ac0961dbd7e77",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
