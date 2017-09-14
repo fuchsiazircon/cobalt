@@ -517,7 +517,7 @@ ComputeCounts <- function(reports, cohorts, params) {
   #   params: A list of parameters for the problem
   #
   # Returns:
-  #   An mx(k+1) array containing the number of times each bit was set
+  #   An zx(k+1) array containing the number of times each bit was set
   #       in each cohort.
 
   # Check that the cohorts are evenly assigned. We assume that if there
