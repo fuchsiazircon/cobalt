@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "680a8c97_fb52903d",
+        "filename": "setup.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-09-15T17:56:26Z",
+      "side": 1,
+      "message": "7",
+      "range": {
+        "startLine": 22,
+        "startChar": 57,
+        "endLine": 22,
+        "endChar": 58
+      },
+      "revId": "ca9ee691cad9d653b025257e7b2da67b897ff9e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6efce10f_abe2de55",
+        "filename": "kubernetes/report_master/report_master_deployment.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-09-15T17:56:26Z",
+      "side": 0,
+      "message": "Any reason we\u0027re disabling SSL in this CL?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "33d0ea76ceaae004fb9b5d37db0de9867c6ae0b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1309cc7e_69f03899",
+        "filename": "kubernetes/shuffler/shuffler_deployment.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-09-15T17:56:26Z",
+      "side": 0,
+      "message": "Any reason we\u0027re disabling SSL in this CL?",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "33d0ea76ceaae004fb9b5d37db0de9867c6ae0b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
