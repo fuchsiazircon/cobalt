@@ -118,14 +118,10 @@ REPORT_MASTER_IMAGE_NAME = "report-master"
 SHUFFLER_IMAGE_NAME = "shuffler"
 
 COBALT_COMMON_SO_FILES = [os.path.join(SYS_ROOT_DIR, 'lib', f) for f in
-    ["libgoogleapis.so",
-     "libgrpc.so.1",
-     "libgrpc++.so.1",
-     "libprotobuf.so.10",
-     "libunwind.so.1",
-    ]]
+    ["libunwind.so.1"]]
 
-ROOTS_PEM = os.path.join(SYS_ROOT_DIR, 'share', 'grpc', 'roots.pem')
+ROOTS_PEM = os.path.join(SRC_ROOT_DIR, 'third_party', 'grpc', 'etc',
+                         'roots.pem')
 
 ANALYZER_CONFIG_FILE_NAMES = [
     "registered_encodings.txt",
@@ -135,8 +131,6 @@ ANALYZER_CONFIG_FILE_NAMES = [
 
 ANALYZER_PRIVATE_KEY_SECRET_NAME = "analyzer-private-key"
 SHUFFLER_PRIVATE_KEY_SECRET_NAME = "shuffler-private-key"
-SHUFFLER_CERTIFICATE_SECRET_NAME = "shuffler-certificate-secret"
-REPORT_MASTER_CERTIFICATE_SECRET_NAME = "report-master-certificate-secret"
 
 def _ensure_dir(dir_path):
   """Ensures that the directory at |dir_path| exists. If not it is created.
@@ -270,53 +264,10 @@ def _form_context_name(cloud_project_prefix, cloud_project_name, cluster_zone,
   return "gke_%s_%s_%s" % (compound_project_name(cloud_project_prefix,
       cloud_project_name), cluster_zone, cluster_name)
 
-def _create_secret_from_files(secret_name, files, context):
-  """Creates a Kubernetes secret from a set of files.
-
-  Args:
-    secret_name: {string} Name given to the secret.
-    files: {dict<string, string>} Maps keys (the reference used to access a
-      secret in Kubernetes) to local file paths.
-    context: {string} Specifies the project and cluster in which the secret is
-      to be created. (See _form_context_name)
-  """
-  cmd = ["kubectl", "create", "secret", "generic",
-      secret_name,
-      "--context", context]
-  for data_key, file_path in files.items():
-    cmd.extend(["--from-file", "%s=%s"%(data_key, file_path)])
-
-  subprocess.check_call(cmd)
-
-def create_cert_secret_for_shuffler(cloud_project_prefix, cloud_project_name,
-    cluster_zone, cluster_name, path_to_cert, path_to_key):
-  context = _form_context_name(cloud_project_prefix, cloud_project_name,
-      cluster_zone, cluster_name)
-  # The Cloud Endpoints expects the names "nginx.crt" and "nginx.key".
-  _create_secret_from_files(SHUFFLER_CERTIFICATE_SECRET_NAME,
-      {'nginx.crt': path_to_cert,
-       'nginx.key': path_to_key}, context)
-
-def create_cert_secret_for_report_master(cloud_project_prefix,
-    cloud_project_name, cluster_zone, cluster_name, path_to_cert, path_to_key):
-  context = _form_context_name(cloud_project_prefix, cloud_project_name,
-      cluster_zone, cluster_name)
-  # The Cloud Endpoints expects the names "nginx.crt" and "nginx.key".
-  _create_secret_from_files(REPORT_MASTER_CERTIFICATE_SECRET_NAME,
-      {'nginx.crt': path_to_cert,
-       'nginx.key': path_to_key}, context)
-
-def delete_cert_secret_for_shuffler(cloud_project_prefix, cloud_project_name,
-    cluster_zone, cluster_name):
-  context = _form_context_name(cloud_project_prefix, cloud_project_name,
-      cluster_zone, cluster_name)
-  _delete_secret(SHUFFLER_CERTIFICATE_SECRET_NAME, context)
-
-def delete_cert_secret_for_report_master(cloud_project_prefix,
-    cloud_project_name, cluster_zone, cluster_name):
-  context = _form_context_name(cloud_project_prefix, cloud_project_name,
-      cluster_zone, cluster_name)
-  _delete_secret(REPORT_MASTER_CERTIFICATE_SECRET_NAME, context)
+def _create_secret_from_file(secret_name, data_key, file_path, context):
+  subprocess.call(["kubectl", "create", "secret", "generic", secret_name,
+    "--from-file", "%s=%s"%(data_key, file_path),
+    "--context", context])
 
 def _delete_secret(secret_name, context):
   subprocess.call(["kubectl", "delete", "secret",  secret_name,
@@ -326,15 +277,17 @@ def create_analyzer_private_key_secret(cloud_project_prefix,
     cloud_project_name, cluster_zone, cluster_name, path_to_pem):
   context = _form_context_name(cloud_project_prefix, cloud_project_name,
       cluster_zone, cluster_name)
-  _create_secret_from_files(ANALYZER_PRIVATE_KEY_SECRET_NAME,
-      {ANALYZER_PRIVATE_KEY_PEM_NAME: path_to_pem}, context)
+  _create_secret_from_file(ANALYZER_PRIVATE_KEY_SECRET_NAME,
+                           ANALYZER_PRIVATE_KEY_PEM_NAME,
+                           path_to_pem, context)
 
 def create_shuffler_private_key_secret(cloud_project_prefix,
     cloud_project_name, cluster_zone, cluster_name, path_to_pem):
   context = _form_context_name(cloud_project_prefix, cloud_project_name,
       cluster_zone, cluster_name)
-  _create_secret_from_files(SHUFFLER_PRIVATE_KEY_SECRET_NAME,
-      {SHUFFLER_PRIVATE_KEY_PEM_NAME: path_to_pem}, context)
+  _create_secret_from_file(SHUFFLER_PRIVATE_KEY_SECRET_NAME,
+                           SHUFFLER_PRIVATE_KEY_PEM_NAME,
+                           path_to_pem, context)
 
 def delete_analyzer_private_key_secret(cloud_project_prefix,
     cloud_project_name, cluster_zone, cluster_name):
@@ -488,14 +441,12 @@ def start_report_master(cloud_project_prefix,
   # These are the token replacements that must be made inside the deployment
   # template file.
   token_substitutions = {
-      '$$REPORT_MASTER_IMAGE_URI$$': image_uri,
-      '$$BIGTABLE_PROJECT_NAME$$': bigtable_project_name,
-      '$$BIGTABLE_INSTANCE_NAME$$': bigtable_instance_name,
-      '$$REPORT_MASTER_STATIC_IP_ADDRESS$$': static_ip_address,
+      '$$REPORT_MASTER_IMAGE_URI$$' : image_uri,
+      '$$BIGTABLE_PROJECT_NAME$$' : bigtable_project_name,
+      '$$BIGTABLE_INSTANCE_NAME$$' :bigtable_instance_name,
+      '$$REPORT_MASTER_STATIC_IP_ADDRESS$$' : static_ip_address,
       '$$ENDPOINT_NAME$$': endpoint_name,
-      '$$ENDPOINT_CONFIG_ID$$': endpoint_config_id,
-      '$$REPORT_MASTER_CERTIFICATE_SECRET_NAME$$':
-      REPORT_MASTER_CERTIFICATE_SECRET_NAME}
+      '$$ENDPOINT_CONFIG_ID$$': endpoint_config_id}
   _start_gke_service(REPORT_MASTER_DEPLOYMENT_TEMPLATE_FILE,
                      REPORT_MASTER_DEPLOYMENT_FILE,
                      token_substitutions, context)
@@ -553,8 +504,7 @@ def start_shuffler(cloud_project_prefix,
       '$$SHUFFLER_PRIVATE_KEY_SECRET_NAME$$' : SHUFFLER_PRIVATE_KEY_SECRET_NAME,
       '$$DANGER_DANGER_DELETE_ALL_DATA_AT_STARTUP$$' : delete_all_data,
       '$$ENDPOINT_NAME$$': endpoint_name,
-      '$$ENDPOINT_CONFIG_ID$$': endpoint_config_id,
-      '$$SHUFFLER_CERTIFICATE_SECRET_NAME$$': SHUFFLER_CERTIFICATE_SECRET_NAME}
+      '$$ENDPOINT_CONFIG_ID$$': endpoint_config_id}
   _start_gke_service(SHUFFLER_DEPLOYMENT_TEMPLATE_FILE,
                      SHUFFLER_DEPLOYMENT_FILE,
                      token_substitutions, context)
@@ -584,7 +534,7 @@ def stop_shuffler(cloud_project_prefix,
       cluster_zone, cluster_name)
   _stop_gke_service(SHUFFLER_IMAGE_NAME, context)
 
-def login(cloud_project_prefix, cloud_project_name):
+def login():
   subprocess.check_call(["gcloud", "auth", "login", "--project",
     compound_project_name(cloud_project_prefix, cloud_project_name)])
 
@@ -620,7 +570,7 @@ def get_public_uris(cluster_name,
 
   The returned dictionary will have keys "analyzer",
   "report_master", "shuffler". The value for each key will either
-  be None or a string containing an <ip-address>:<port> pair.
+  be None or a string representing a URI.
 
   """
 
