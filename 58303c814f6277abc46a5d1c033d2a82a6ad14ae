@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "846638b8_f3cf009c",
+        "filename": "cobaltb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-09-18T22:01:43Z",
+      "side": 1,
+      "message": "nit: I suspect this will now fit on the line above.",
+      "range": {
+        "startLine": 432,
+        "startChar": 4,
+        "endLine": 432,
+        "endChar": 13
+      },
+      "revId": "58303c814f6277abc46a5d1c033d2a82a6ad14ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a92a8189_b23b9396",
+        "filename": "self-signed-with-ip.cnf",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-09-18T22:01:43Z",
+      "side": 1,
+      "message": "nit: Maybe use the same format we\u0027ve been using in other files for tokens: $$NAME$$",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "58303c814f6277abc46a5d1c033d2a82a6ad14ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
