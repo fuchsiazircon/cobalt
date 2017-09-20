@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+add_subdirectory(config_parser)
+
 # Generate the C++ bindings for the config .proto files.
 # Also compile the generated C++ files into a static library.
 cobalt_make_protobuf_cpp_lib(config_proto_lib
@@ -23,7 +25,7 @@ cobalt_make_protobuf_cpp_lib(config_proto_lib
 cobalt_protobuf_generate_go(generate_config_pb_go_files
                             CONFIG_PB_GO_FILES
                             false
-                            encodings metrics report_configs)
+                            config encodings metrics report_configs)
 
 # Build the analyzer_config library
 add_library(analyzer_config
