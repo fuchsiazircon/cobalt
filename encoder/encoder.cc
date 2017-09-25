@@ -22,6 +22,7 @@
 #include "algorithms/rappor/rappor_encoder.h"
 #include "config/encodings.pb.h"
 #include "config/metrics.pb.h"
+#include "util/crypto_util/random.h"
 #include "util/datetime_util.h"
 
 namespace cobalt {
@@ -247,6 +248,7 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
 
   // Create a new Observation and ObservationMetadata.
   result.observation.reset(new Observation());
+  result.observation->set_random_id(random_.RandomUint64());
   result.metadata.reset(new ObservationMetadata());
   result.metadata->set_customer_id(customer_id_);
   result.metadata->set_project_id(project_id_);
