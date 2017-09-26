@@ -30,10 +30,3 @@ INSTANTIATE_TYPED_TEST_CASE_P(BigtableStoreCloudTest, DataStoreTest,
 }  // namespace store
 }  // namespace analyzer
 }  // namespace cobalt
-
-int main(int argc, char** argv) {
-  google::ParseCommandLineFlags(&argc, &argv, true);
-  google::InitGoogleLogging(argv[0]);
-  ::testing::InitGoogleTest(&argc, argv);
-  return RUN_ALL_TESTS();
-}
