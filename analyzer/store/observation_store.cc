@@ -172,7 +172,7 @@ std::string RangeLimitKey(uint32_t customer_id, uint32_t project_id,
 // Generates a new row key for a row for the given Observation.
 std::string GenerateNewRowKey(const ObservationMetadata& metadata,
                               const Observation& observation) {
-  int64_t random;
+  uint64_t random;
   if (observation.random_id().size() >= sizeof(random)) {
     std::memcpy(&random, observation.random_id().data(), sizeof(random));
     VLOG(5) << "ObservationStore: received random_id from client: " << random;
