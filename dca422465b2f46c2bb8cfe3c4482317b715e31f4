@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61259da7_88965d67",
+        "filename": "analyzer/store/bigtable_store_cloud_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-09-26T22:48:14Z",
+      "side": 0,
+      "message": "Why is this being deleted?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "dca422465b2f46c2bb8cfe3c4482317b715e31f4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
