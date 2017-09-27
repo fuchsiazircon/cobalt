@@ -22,6 +22,30 @@
       "revId": "dca422465b2f46c2bb8cfe3c4482317b715e31f4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fba5ae6_7a802eb9",
+        "filename": "analyzer/store/bigtable_store_cloud_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-27T00:51:04Z",
+      "side": 0,
+      "message": "Actually I was wrong--this is not necessary. Reverted.",
+      "parentUuid": "61259da7_88965d67",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "dca422465b2f46c2bb8cfe3c4482317b715e31f4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }

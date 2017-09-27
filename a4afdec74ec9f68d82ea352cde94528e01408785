@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "21833b45_e6434651",
+        "filename": "analyzer/store/observation_store_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-27T00:51:04Z",
+      "side": 1,
+      "message": "As discussed offline, if the client sends a random_id that is non-zero but not the expected length then there really is no right answer for what to do. We may as well not try to pick a right answer for now. So as we agreed I will leave this as is but log a warning.",
+      "parentUuid": "1370a3d9_3912a2b8",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 27
+      },
+      "revId": "a4afdec74ec9f68d82ea352cde94528e01408785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "135cdf64_7ca44128",
         "filename": "analyzer/store/observation_store_test.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-26T22:48:14Z",
       "side": 1,
       "message": "Can you also add a test for what happens if the random id is \"too long\"?",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "a4afdec74ec9f68d82ea352cde94528e01408785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "553c8181_f6374032",
+        "filename": "analyzer/store/observation_store_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-27T00:51:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "135cdf64_7ca44128",
       "range": {
         "startLine": 91,
         "startChar": 2,
