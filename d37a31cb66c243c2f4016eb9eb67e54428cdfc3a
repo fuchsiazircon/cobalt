@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1f8a729_054a2a88",
+        "filename": "cobaltb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-09-28T16:00:06Z",
+      "side": 0,
+      "message": "Do you still need this warning somewhere? Is it possible to deploy this with self-signed certificates now?",
+      "range": {
+        "startLine": 1493,
+        "startChar": 0,
+        "endLine": 1493,
+        "endChar": 66
+      },
+      "revId": "d37a31cb66c243c2f4016eb9eb67e54428cdfc3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
