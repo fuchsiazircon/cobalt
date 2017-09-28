@@ -22,6 +22,30 @@
       "revId": "d37a31cb66c243c2f4016eb9eb67e54428cdfc3a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b06fffd_bb72aef6",
+        "filename": "cobaltb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-09-28T16:06:19Z",
+      "side": 0,
+      "message": "I suppose it is always possible for somebody to mistakenly use a self-signed cert on our production cluster and that would be something we would not want to happen. But the reason Alex had the warning message is that it used to be the case that passing \"--dev-generate\" would silently and invisibly create a new self-signed cert and upload it and he was worried that that would be easy to do by accident. Now one is forced to explicitly specify the certs one is uploading so the concern that lead to the warning is gone.",
+      "parentUuid": "b1f8a729_054a2a88",
+      "range": {
+        "startLine": 1493,
+        "startChar": 0,
+        "endLine": 1493,
+        "endChar": 66
+      },
+      "revId": "d37a31cb66c243c2f4016eb9eb67e54428cdfc3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
