@@ -46,7 +46,7 @@ void PopulateRapporCandidateList(uint32_t num_candidates,
   }
 }
 
-// Makes a RapporConfig with the given data (and num_hashes=2).
+// Makes a RapporConfig with the given data.
 RapporConfig Config(uint32_t num_bloom_bits, uint32_t num_cohorts,
                     uint32_t num_hashes, double p, double q) {
   RapporConfig config;
