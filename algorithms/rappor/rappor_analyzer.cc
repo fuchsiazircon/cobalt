@@ -45,9 +45,50 @@ grpc::Status RapporAnalyzer::Analyze(
     return status;
   }
 
+  // This is the righ-hand side vector b from the equation Ax = b that
+  // we are estimating. See comments on the declaration of
+  // ExtractEstimatedBitCountRatios() for a description of this vector.
+  Eigen::VectorXf est_bit_count_ratios;
+  status = ExtractEstimatedBitCountRatios(&est_bit_count_ratios);
+  if (!status.ok()) {
+    return status;
+  }
+
   //////////////////////////////////////////////////////
   // TODO(azani, mironov) Put LASSO analysis here.
   /////////////////////////////////////////////////////
+
+  return grpc::Status::OK;
+}
+
+grpc::Status RapporAnalyzer::ExtractEstimatedBitCountRatios(
+    Eigen::VectorXf* est_bit_count_ratios) {
+  CHECK(est_bit_count_ratios);
+
+  if (!config_->valid()) {
+    return grpc::Status(grpc::FAILED_PRECONDITION,
+                        "Invalid RapporConfig passed to constructor.");
+  }
+
+  const uint32_t num_bits = config_->num_bits();
+  const uint32_t num_cohorts = config_->num_cohorts();
+
+  est_bit_count_ratios->resize(num_cohorts * num_bits);
+
+  const std::vector<CohortCounts>& estimated_counts =
+      bit_counter_.EstimateCounts();
+  CHECK(estimated_counts.size() == num_cohorts);
+
+  int cohort_block_base = 0;
+  for (auto& cohort_data : estimated_counts) {
+    CHECK(cohort_data.count_estimates.size() == num_bits);
+    for (size_t bit_index = 0; bit_index < num_bits; bit_index++) {
+      (*est_bit_count_ratios)(cohort_block_base + bit_index) =
+          cohort_data.count_estimates[bit_index] /
+          (double)cohort_data.num_observations;
+    }
+    cohort_block_base += num_bits;
+  }
 
   return grpc::Status::OK;
 }
