@@ -415,5 +415,39 @@ TEST_F(RapporAnalyzerTest, ExtractEstimatedBitCountRatiosSmallNonRandomTest) {
   EXPECT_EQ(kExpectedVectorString, stream.str());
 }
 
+TEST_F(RapporAnalyzerTest, AnalyzeTest) {
+  static const uint32_t kNumCandidates = 10;
+  static const uint32_t kNumCohorts = 3;
+  static const uint32_t kNumHashes = 2;
+  static const uint32_t kNumBloomBits = 8;
+  SetAnalyzer(kNumCandidates, kNumBloomBits, kNumCohorts, kNumHashes);
+
+  for (auto i = 0; i < 100; i++) {
+    // Construct a new encoder with a new ClientSecret so that a random
+    // cohort is selected.
+    RapporEncoder encoder(config_, ClientSecret::GenerateNewSecret());
+
+    // Encode the current candidate string using |encoder|.
+    ValuePart value_part;
+    value_part.set_string_value(CandidateString(5));
+    RapporObservation observation;
+    encoder.Encode(value_part, &observation);
+    EXPECT_TRUE(analyzer_->AddObservation(observation));
+  }
+
+  std::vector<CandidateResult> results;
+  ASSERT_TRUE(analyzer_->Analyze(&results).ok());
+
+  ASSERT_EQ(10u, results.size());
+  std::vector<double> count_estimates(10);
+  for (size_t i = 0; i < 10; i++) {
+    count_estimates[i] = results[i].count_estimate;
+  }
+  std::vector<double> expected_count_estimates = {
+      -0.00476422, 0.0147808,  0.00699518, -0.0172021, 0.00730426,
+      9.98786,     0.00800687, 0.0151896,  -0.0108761, -0.00406157};
+  EXPECT_EQ(expected_count_estimates, count_estimates);
+}
+
 }  // namespace rappor
 }  // namespace cobalt
