@@ -17,7 +17,9 @@
 #include <glog/logging.h>
 
 #include "algorithms/rappor/rappor_encoder.h"
-
+#include "third_party/lossmin/lossmin/losses/inner-product-loss-function.h"
+#include "third_party/lossmin/lossmin/minimizers/gradient-evaluator.h"
+#include "third_party/lossmin/lossmin/minimizers/parallel-boosting-with-momentum.h"
 #include "util/crypto_util/hash.h"
 
 namespace cobalt {
@@ -54,9 +56,39 @@ grpc::Status RapporAnalyzer::Analyze(
     return status;
   }
 
-  //////////////////////////////////////////////////////
-  // TODO(azani, mironov) Put LASSO analysis here.
-  /////////////////////////////////////////////////////
+  ///////////////////////////////////////////////////////////////////////////
+  // TODO(mironov) Replace the code below with a legitimite LASSO analysis.
+  ///////////////////////////////////////////////////////////////////////////
+
+  LOG(ERROR) << std::endl
+             << candidate_matrix_.block(0, 0, candidate_matrix_.rows(),
+                                        candidate_matrix_.cols());
+
+  LOG(ERROR) << std::endl << est_bit_count_ratios;
+
+  lossmin::LinearRegressionLossFunction loss_function;
+  lossmin::GradientEvaluator grad_eval(candidate_matrix_, est_bit_count_ratios,
+                                       &loss_function);
+  lossmin::ParallelBoostingWithMomentum minimizer(0.0, 0.0, grad_eval);
+  minimizer.Setup();
+
+  const int num_candidates = candidate_matrix_.cols();
+  lossmin::Weights est_candidate_weights(num_candidates, 1);
+  std::vector<float> loss_not_used;
+  if (!minimizer.Run(10000, &est_candidate_weights, &loss_not_used)) {
+    std::string message =
+        "ParallelBoostingWithMomentum did not converge after 10,000 epochs.";
+    LOG(ERROR) << message;
+    return grpc::Status(grpc::INTERNAL, message);
+  }
+  LOG(ERROR) << "Learned Weights:" << std::endl
+             << est_candidate_weights << std::endl;
+
+  results_out->resize(num_candidates);
+  for (auto i = 0; i < num_candidates; i++) {
+    results_out->at(i).count_estimate =
+        est_candidate_weights(i) * num_candidates;
+  }
 
   return grpc::Status::OK;
 }
