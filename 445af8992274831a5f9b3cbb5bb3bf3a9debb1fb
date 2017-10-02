@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bef6f82f_7a70c3eb",
+        "filename": "algorithms/rappor/rappor_analyzer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-02T21:25:13Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 150,
+        "startChar": 35,
+        "endLine": 150,
+        "endChar": 49
+      },
+      "revId": "445af8992274831a5f9b3cbb5bb3bf3a9debb1fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
