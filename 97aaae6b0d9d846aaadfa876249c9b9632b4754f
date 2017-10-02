@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79939d1b_50b4cb02",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-02T20:20:37Z",
+      "side": 1,
+      "message": "Typo: Note",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 8
+      },
+      "revId": "97aaae6b0d9d846aaadfa876249c9b9632b4754f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a48cc3c_fed9986b",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-02T20:20:37Z",
+      "side": 1,
+      "message": "You can call SetSeed on minimizer to have reproducible runs which will be useful for tests.",
+      "range": {
+        "startLine": 105,
+        "startChar": 40,
+        "endLine": 105,
+        "endChar": 49
+      },
+      "revId": "97aaae6b0d9d846aaadfa876249c9b9632b4754f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
