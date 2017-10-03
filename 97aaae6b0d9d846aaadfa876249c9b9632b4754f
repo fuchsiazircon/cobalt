@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "540ddd3d_70db1af6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-10-03T17:04:41Z",
+      "side": 1,
+      "message": "Nit: typo.",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "97aaae6b0d9d846aaadfa876249c9b9632b4754f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "946cc27e_ec3843be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-10-03T17:04:41Z",
+      "side": 1,
+      "message": "Nit: typo",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "97aaae6b0d9d846aaadfa876249c9b9632b4754f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79939d1b_50b4cb02",
         "filename": "algorithms/rappor/rappor_analyzer.cc",
         "patchSetId": 7
@@ -22,6 +68,29 @@
       "revId": "97aaae6b0d9d846aaadfa876249c9b9632b4754f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4baddee2_a297cd6a",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-10-03T17:04:41Z",
+      "side": 1,
+      "message": "I know next to nothing about lossmin or even the Parallel Boosting with Momentum algorithm, but I just wondered if you tried to raise the convergence threshold manually (as is done here: https://cs.corp.google.com/piper///depot/google3/nlp/saft/clients/perfectzoom/email-summary-model-trainer.cc?rcl\u003d170646549\u0026l\u003d177) to see if it might help debug the l1\u003e0 case. Default appears to be 1e-5.",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "97aaae6b0d9d846aaadfa876249c9b9632b4754f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
