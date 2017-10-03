@@ -131,8 +131,15 @@ grpc::Status RapporAnalyzer::ExtractEstimatedBitCountRatios(
   CHECK(est_bit_count_ratios);
 
   if (!config_->valid()) {
-    return grpc::Status(grpc::FAILED_PRECONDITION,
+    return grpc::Status(grpc::INVALID_ARGUMENT,
                         "Invalid RapporConfig passed to constructor.");
+  }
+
+  if (candidate_map_.candidate_list == nullptr ||
+      candidate_map_.candidate_list->candidates_size() == 0) {
+    return grpc::Status(grpc::INVALID_ARGUMENT,
+                        "Cannot perform RAPPOR analysis because no candidate "
+                        "list was specified.");
   }
 
   const uint32_t num_bits = config_->num_bits();

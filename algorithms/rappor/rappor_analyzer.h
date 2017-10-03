@@ -63,6 +63,10 @@ class RapporAnalyzer {
   // config. If the config is not valid then all calls to AddObservation()
   // will return false.
   // Does not take ownership of |candidates|.
+  //
+  // If |candidates| is NULL or empty then AddObservation() may still succeed
+  // but Analyze() will return INVALID_ARGUMENT.
+  //
   // TODO(rudominer) Enhance this API to also accept DP release parameters.
   explicit RapporAnalyzer(const RapporConfig& config,
                           const RapporCandidateList* candidates);
