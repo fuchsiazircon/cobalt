@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "231fdf64_9f0f05e8",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-10-03T00:47:05Z",
+      "side": 1,
+      "message": "Nit: typo",
+      "range": {
+        "startLine": 48,
+        "startChar": 17,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "445af8992274831a5f9b3cbb5bb3bf3a9debb1fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8804cdb_a0a018ba",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 8612
+      },
+      "writtenOn": "2017-10-03T00:47:05Z",
+      "side": 1,
+      "message": "Interestingly, some of the R analysis code that we run checks to see if the distribution of reports / cohort is \"roughly the same.\" If not, it throws an error, and I think in one case, Ilya and I wrote a patch to just skip those cohorts. I believe there was one instance when one bad client ended up sending 7000+ reports on a reboot loop or something and one cohort was totally skewed.\n\nThis write-up is nice, and I was just curious if you could use a similar idea to use the report distr. across cohorts as some sort of sanity check of whether code is being run properly \"out in the wild.\" Just my $0.02.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 61
+      },
+      "revId": "445af8992274831a5f9b3cbb5bb3bf3a9debb1fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bef6f82f_7a70c3eb",
         "filename": "algorithms/rappor/rappor_analyzer.h",
         "patchSetId": 6
