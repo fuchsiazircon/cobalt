@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb1f809b_6d5fc3b4",
+        "filename": "config/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:32:38Z",
+      "side": 1,
+      "message": "Do you want to use the RegisteredMetrics, RegisteredEncodings, and RegisteredReports types here? That is what the ASCII protos currently encode. Or maybe now that we are switching to YAML we no longer need those types?",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "08393dd94c0239913920097bc8681c7f873daf71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97f87dde_d1d79398",
+        "filename": "config/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:32:38Z",
+      "side": 1,
+      "message": "I suggest improving the error message by prepending: \"Error while parsing the yaml for a list of Cobalt customer definitions: \"",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "08393dd94c0239913920097bc8681c7f873daf71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62a11595_baba076a",
+        "filename": "config/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:32:38Z",
+      "side": 1,
+      "message": "What could we say to help the user find the problem? Something like: \"The \u0027customer_name\u0027 field is missing from the fourth entry in the list of Cobalt customer definitions.\"",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "08393dd94c0239913920097bc8681c7f873daf71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65f0fa7c_1d9a0247",
+        "filename": "config/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:32:38Z",
+      "side": 1,
+      "message": "Maybe this should not be an error. How about a warning?",
+      "range": {
+        "startLine": 72,
+        "startChar": 22,
+        "endLine": 72,
+        "endChar": 52
+      },
+      "revId": "08393dd94c0239913920097bc8681c7f873daf71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "476c1e9b_a5b5be8a",
+        "filename": "config/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:32:38Z",
+      "side": 1,
+      "message": "This could fail, right?",
+      "range": {
+        "startLine": 75,
+        "startChar": 20,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "08393dd94c0239913920097bc8681c7f873daf71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c550334_6f28370a",
+        "filename": "config/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:32:38Z",
+      "side": 1,
+      "message": "Can we improve this message?\nThe definition of the fourth project for customer fuchsia is invalid. It should be a yaml map.",
+      "range": {
+        "startLine": 103,
+        "startChar": 21,
+        "endLine": 103,
+        "endChar": 59
+      },
+      "revId": "08393dd94c0239913920097bc8681c7f873daf71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51f0bef6_1d4f2e40",
+        "filename": "config/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:32:38Z",
+      "side": 1,
+      "message": "This message is too vague to be actionable. Can we add some context to help the user find the problem?",
+      "range": {
+        "startLine": 176,
+        "startChar": 27,
+        "endLine": 176,
+        "endChar": 77
+      },
+      "revId": "08393dd94c0239913920097bc8681c7f873daf71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8df07c67_2c6cdd5b",
+        "filename": "config/config_parser/src/config_parser/project_list_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:32:38Z",
+      "side": 1,
+      "message": "trailing whitespace here and below",
+      "range": {
+        "startLine": 349,
+        "startChar": 12,
+        "endLine": 349,
+        "endChar": 13
+      },
+      "revId": "08393dd94c0239913920097bc8681c7f873daf71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
