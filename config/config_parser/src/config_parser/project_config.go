@@ -14,7 +14,11 @@
 
 package config_parser
 
-import "config"
+import (
+	"config"
+	"fmt"
+	"yamlpb"
+)
 
 type projectConfig struct {
 	customerName    string
@@ -25,4 +29,29 @@ type projectConfig struct {
 	metricConfigs   []config.Metric
 	encodingConfigs []config.EncodingConfig
 	reportConfigs   []config.ReportConfig
+}
+
+// Parses a list of metric configs from a YAML representation of a
+// RegistedEncodings protobuf message and uses that data to populate the
+// metricsConfig field of the provided projectConfig.
+func parseMetricConfigs(y string, c *projectConfig) (err error) {
+	r := config.RegisteredMetrics{}
+	if err := yamlpb.UnmarshalString(y, &r); err != nil {
+		return err
+	}
+
+	ids := map[uint32]bool{}
+	for _, e := range r.Element {
+		if ids[e.Id] {
+			return fmt.Errorf("Metric id %v is repeated. Metric ids must be unique.", e.Id)
+		}
+		ids[e.Id] = true
+		// TODO(azani): Probably check more things.
+
+		e.CustomerId = c.customerId
+		e.ProjectId = c.projectId
+		c.metricConfigs = append(c.metricConfigs, *e)
+	}
+
+	return nil
 }
