@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "122f6bee_31965b54",
+        "filename": "config/config_parser/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:01:55Z",
+      "side": 1,
+      "message": "Does this work? Don\u0027t you have to set the value of YAMLPB_TEST_PB_GO first?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "cc006ec5bbb81b3babf295232f568b42028a5a42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8914ed93_4514ad36",
+        "filename": "config/config_parser/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:01:55Z",
+      "side": 1,
+      "message": "The macro below will perform this operation. You don\u0027t need this line. Furthermore this isn\u0027t the value that will be used.The variable will be set to:\n${GO_PROTO_GEN_SRC_DIR}/config/config/parser/src/yamlpb/yamlpb_test",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "revId": "cc006ec5bbb81b3babf295232f568b42028a5a42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f77cd74b_84a1c014",
+        "filename": "config/config_parser/src/yamlpb/yamlpb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:01:55Z",
+      "side": 1,
+      "message": "Please add more such as:\n\nWe do this by first unmarshaling to a JSON object using jsonpb and then translating....",
+      "range": {
+        "startLine": 15,
+        "startChar": 53,
+        "endLine": 15,
+        "endChar": 70
+      },
+      "revId": "cc006ec5bbb81b3babf295232f568b42028a5a42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d374e0f4_72fea9d8",
+        "filename": "config/config_parser/src/yamlpb/yamlpb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:01:55Z",
+      "side": 1,
+      "message": "Would that direction be called unmarshaling?",
+      "range": {
+        "startLine": 15,
+        "startChar": 24,
+        "endLine": 15,
+        "endChar": 34
+      },
+      "revId": "cc006ec5bbb81b3babf295232f568b42028a5a42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "972909ed_b58bec7b",
+        "filename": "config/config_parser/src/yamlpb/yamlpb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:01:55Z",
+      "side": 1,
+      "message": "grammar",
+      "range": {
+        "startLine": 81,
+        "startChar": 45,
+        "endLine": 81,
+        "endChar": 50
+      },
+      "revId": "cc006ec5bbb81b3babf295232f568b42028a5a42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "672b1c6a_033e2b74",
+        "filename": "config/config_parser/src/yamlpb/yamlpb_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:01:55Z",
+      "side": 1,
+      "message": "test_pb?",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "cc006ec5bbb81b3babf295232f568b42028a5a42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cae01e92_c13dc3db",
+        "filename": "config/config_parser/src/yamlpb/yamlpb_test.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T20:01:55Z",
+      "side": 1,
+      "message": "I think the preferred convention is for the go package to have the same name as the simple name of the directory where the go file lives. The generated go file will (as you have the code currently) be called yamlpb so that would mean you should put this in the yamlpb package. Also for the package statement above.",
+      "range": {
+        "startLine": 20,
+        "startChar": 21,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "cc006ec5bbb81b3babf295232f568b42028a5a42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
