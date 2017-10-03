@@ -14,15 +14,58 @@
 
 package config_parser
 
-import "config"
+import (
+	"config"
+	"fmt"
+	"yamlpb"
+)
 
 type projectConfig struct {
-	customerName    string
-	customerId      uint32
-	projectName     string
-	projectId       uint32
-	contact         string
-	metricConfigs   []config.Metric
-	encodingConfigs []config.EncodingConfig
-	reportConfigs   []config.ReportConfig
+	customerName  string
+	customerId    uint32
+	projectName   string
+	projectId     uint32
+	contact       string
+	projectConfig config.Config
+}
+
+// Parse the configuration for a specific project from the YAML string provided
+// into the config field in projectConfig.
+func parseConfigs(y string, c *projectConfig) (err error) {
+	if err := yamlpb.UnmarshalString(y, &c.projectConfig); err != nil {
+		return err
+	}
+
+	// TODO(azani): Validate that metrics and encodings referred to exist.
+	metricIds := map[uint32]bool{}
+	encodingIds := map[uint32]bool{}
+	reportIds := map[uint32]bool{}
+	for i, e := range c.projectConfig.EncodingConfigs {
+		if encodingIds[e.Id] {
+			return fmt.Errorf("Encoding id '%v' is repeated in encoding config entry number %v. Encoding ids must be unique.", e.Id, i)
+		}
+		encodingIds[e.Id] = true
+		e.CustomerId = c.customerId
+		e.ProjectId = c.projectId
+	}
+
+	for i, e := range c.projectConfig.MetricConfigs {
+		if metricIds[e.Id] {
+			return fmt.Errorf("Metric id '%v' is repeated in metric config entry number %v. Metric ids must be unique.", e.Id, i)
+		}
+		metricIds[e.Id] = true
+		e.CustomerId = c.customerId
+		e.ProjectId = c.projectId
+	}
+
+	for i, e := range c.projectConfig.ReportConfigs {
+		if reportIds[e.Id] {
+			return fmt.Errorf("Report id '%v' is repeated in report config entry number %v. Report ids must be unique.", e.Id, i)
+		}
+		reportIds[e.Id] = true
+		e.CustomerId = c.customerId
+		e.ProjectId = c.projectId
+	}
+
+	return nil
 }
