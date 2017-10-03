@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "66d006de_c10b4700",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T21:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79939d1b_50b4cb02",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 8
+      },
+      "revId": "97aaae6b0d9d846aaadfa876249c9b9632b4754f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4baddee2_a297cd6a",
         "filename": "algorithms/rappor/rappor_analyzer.cc",
         "patchSetId": 7
@@ -118,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "0d5ebd8a_43d27e7f",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T21:11:28Z",
+      "side": 1,
+      "message": "OK thanks. No I did not know about this. Let\u0027s leave this comment as a suggestion to Ilya for round two of this code.",
+      "parentUuid": "4baddee2_a297cd6a",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "97aaae6b0d9d846aaadfa876249c9b9632b4754f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a48cc3c_fed9986b",
         "filename": "algorithms/rappor/rappor_analyzer.cc",
         "patchSetId": 7
@@ -129,6 +177,30 @@
       "writtenOn": "2017-10-02T20:20:37Z",
       "side": 1,
       "message": "You can call SetSeed on minimizer to have reproducible runs which will be useful for tests.",
+      "range": {
+        "startLine": 105,
+        "startChar": 40,
+        "endLine": 105,
+        "endChar": 49
+      },
+      "revId": "97aaae6b0d9d846aaadfa876249c9b9632b4754f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afc82848_45d0a6e3",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-03T21:11:28Z",
+      "side": 1,
+      "message": "That did not cause the output of the experiments to be deterministic. Not sure why. (Well one of the experiments uses randomness on the client-side so in that case it is expected. But the experiment that did not use randomness on the client side was still not deterministic.)",
+      "parentUuid": "2a48cc3c_fed9986b",
       "range": {
         "startLine": 105,
         "startChar": 40,
