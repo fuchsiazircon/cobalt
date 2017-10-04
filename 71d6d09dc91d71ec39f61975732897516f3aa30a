@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed366218_470dec16",
+        "filename": "config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-04T15:51:24Z",
+      "side": 1,
+      "message": "How about ProjectConfig or ProjectConfiguration or CobaltProjectConfig? And change the name of the file accordingly. Also please add a comment.",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "71d6d09dc91d71ec39f61975732897516f3aa30a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e4128d2_258f59e8",
+        "filename": "config/config_parser/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-04T15:51:24Z",
+      "side": 1,
+      "message": "where is this defined?",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "71d6d09dc91d71ec39f61975732897516f3aa30a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2d67094_41e051b5",
+        "filename": "config/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-04T15:51:24Z",
+      "side": 1,
+      "message": "Top-of-file comments please that tell me what this file is for.",
+      "revId": "71d6d09dc91d71ec39f61975732897516f3aa30a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52b4f1db_edac45c0",
+        "filename": "config/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-04T15:51:24Z",
+      "side": 1,
+      "message": "one",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 41
+      },
+      "revId": "71d6d09dc91d71ec39f61975732897516f3aa30a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c158c902_a4f186f0",
+        "filename": "config/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-04T15:51:24Z",
+      "side": 1,
+      "message": "parseProjectConfig?",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "71d6d09dc91d71ec39f61975732897516f3aa30a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
