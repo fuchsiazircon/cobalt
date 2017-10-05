@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "907413a5_88b509ac",
+        "filename": "config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-05T22:26:52Z",
+      "side": 1,
+      "message": "I\u0027m happy to rename it, but how about CobaltConfig? Right now, I\u0027m creating one per project, but I am actually going to merge all of them into one mega CobaltConfig object that will be the object dumped to disk.",
+      "parentUuid": "ed366218_470dec16",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "71d6d09dc91d71ec39f61975732897516f3aa30a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e4128d2_258f59e8",
         "filename": "config/config_parser/CMakeLists.txt",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-04T15:51:24Z",
       "side": 1,
       "message": "where is this defined?",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "71d6d09dc91d71ec39f61975732897516f3aa30a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdc20c69_2fafaaf2",
+        "filename": "config/config_parser/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-05T22:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e4128d2_258f59e8",
       "range": {
         "startLine": 49,
         "startChar": 14,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "b30e7654_28d6c036",
+        "filename": "config/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-05T22:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d67094_41e051b5",
+      "revId": "71d6d09dc91d71ec39f61975732897516f3aa30a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52b4f1db_edac45c0",
         "filename": "config/config_parser/src/config_parser/project_config.go",
         "patchSetId": 4
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "2ceb1b2f_e53d319e",
+        "filename": "config/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-05T22:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52b4f1db_edac45c0",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 41
+      },
+      "revId": "71d6d09dc91d71ec39f61975732897516f3aa30a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c158c902_a4f186f0",
         "filename": "config/config_parser/src/config_parser/project_config.go",
         "patchSetId": 4
@@ -99,6 +189,30 @@
       "writtenOn": "2017-10-04T15:51:24Z",
       "side": 1,
       "message": "parseProjectConfig?",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "71d6d09dc91d71ec39f61975732897516f3aa30a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49e3ecc4_3e86568d",
+        "filename": "config/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-05T22:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c158c902_a4f186f0",
       "range": {
         "startLine": 34,
         "startChar": 5,
