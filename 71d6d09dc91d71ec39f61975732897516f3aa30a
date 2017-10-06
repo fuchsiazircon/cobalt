@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "9f8b462c_17f63720",
+        "filename": "config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-06T00:15:49Z",
+      "side": 1,
+      "message": "Of course. My bad.",
+      "parentUuid": "e9321ad8_38d72738",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "71d6d09dc91d71ec39f61975732897516f3aa30a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e4128d2_258f59e8",
         "filename": "config/config_parser/CMakeLists.txt",
         "patchSetId": 4
