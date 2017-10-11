@@ -15,10 +15,14 @@ title: Cobalt Report Master gRPC API
 apis:
 - name: cobalt.analyzer.ReportMaster
 
-# API usage restrictions.
-usage:
+authentication:
+  providers:
+  - id: google_auth
+    issuer: https://securetoken.google.com
   rules:
-  # All methods can be called without an API Key.
-  # TODO(azani): Restrict access.
-  - selector: "*"
-    allow_unregistered_calls: true
+    - selector: "*"
+      allow_without_credential: false
+      oauth:
+        canonical_scopes: https://www.googleapis.com/auth/userinfo.email
+      requirements:
+        - provider_id: google_auth
