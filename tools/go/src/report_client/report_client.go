@@ -34,7 +34,10 @@ import (
 	"golang.org/x/net/context"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
+	grpcOauth "google.golang.org/grpc/credentials/oauth"
 )
+
+var _ = grpcOauth.NewOauthAccess
 
 // The ReportMasterStub interface provides an abstraction layer that allows
 // us to mock out the gRPC stub in tests.
@@ -101,6 +104,8 @@ func NewReportClient(customerId uint32, projectId uint32, uri string, tls bool, 
 	} else {
 		opts = append(opts, grpc.WithInsecure())
 	}
+
+	//opts = append(opts, grpc.PerRPCCredentials(grpcOauth.NewOauthAccess(someToken)))
 	opts = append(opts, grpc.WithBlock())
 	opts = append(opts, grpc.WithTimeout(10*time.Second))
 

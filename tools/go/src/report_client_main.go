@@ -327,6 +327,7 @@ func (c *ReportClientCLI) ExecuteCommand() {
 }
 
 func main() {
+	report_client.Auth()
 	flag.Parse()
 
 	_, port, err := net.SplitHostPort(*reportMasterURI)
