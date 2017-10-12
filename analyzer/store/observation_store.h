@@ -32,6 +32,10 @@ namespace store {
 // store by ReportGenerator.
 class ObservationStore {
  public:
+  // Reserved metric part name for the synthetic metric part in which the
+  // SystemProfile associated with an Observation is stored.
+  static const char kSystemProfilePartName[];
+
   // Constructs an ObservationStore that wraps an underlying data store.
   explicit ObservationStore(std::shared_ptr<DataStore> store);
 
@@ -94,7 +98,10 @@ class ObservationStore {
   //
   // If |parts| is not empty then the returned Observations will only contain
   // the specified parts. If |parts| is empty there will be no restriction
-  // on observation parts.
+  // on observation parts. Note that the Cobalt system itself adds some
+  // synthetic metric parts that may also be returned by this query. The
+  // list of such synthetic metric part names is:
+  // (i) kSystemProfilePartName - If present, contains the client SystemProfile.
   //
   // |max_results| must be positive and at most |max_results| will be returned.
   // The number of returned results may be less than |max_results| for
