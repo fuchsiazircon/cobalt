@@ -200,26 +200,25 @@ bool ParseEncryptedObservationPart(ObservationPart* observation_part,
 
 }  // namespace internal
 
+const char ObservationStore::kSystemProfilePartName[] = "_CobaltSystemProfile";
+
 ObservationStore::ObservationStore(std::shared_ptr<DataStore> store)
     : store_(store) {}
 
 Status ObservationStore::AddObservation(const ObservationMetadata& metadata,
                                         const Observation& observation) {
-  DataStore::Row row;
-  row.key = GenerateNewRowKey(metadata, observation);
-  for (const auto& pair : observation.parts()) {
-    std::string serialized_observation_part;
-    pair.second.SerializeToString(&serialized_observation_part);
-    // TODO(rudominer) Consider ways to avoid having so many copies of the
-    // part names.
-    row.column_values[pair.first] = std::move(serialized_observation_part);
-  }
-  return store_->WriteRow(DataStore::kObservations, std::move(row));
+  std::vector<Observation> observations;
+  observations.emplace_back(observation);
+  return AddObservationBatch(metadata, observations);
 }
 
 Status ObservationStore::AddObservationBatch(
     const ObservationMetadata& metadata,
     const std::vector<Observation>& observations) {
+  std::string serialized_system_profile;
+  if (metadata.has_system_profile()) {
+    metadata.system_profile().SerializeToString(&serialized_system_profile);
+  }
   std::vector<DataStore::Row> rows;
   for (const Observation& observation : observations) {
     DataStore::Row row;
@@ -230,6 +229,9 @@ Status ObservationStore::AddObservationBatch(
       // TODO(rudominer) Consider ways to avoid having so many copies of the
       // part names.
       row.column_values[pair.first] = std::move(serialized_observation_part);
+    }
+    if (!serialized_system_profile.empty()) {
+      row.column_values[kSystemProfilePartName] = serialized_system_profile;
     }
 
     rows.emplace_back(std::move(row));
