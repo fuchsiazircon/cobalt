@@ -16,6 +16,24 @@
       "revId": "febac630655e8765f8c99faf159e9fe8cb843e55",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "810a325b_e94d6d51",
+        "filename": "encoder/shuffler_client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-19T23:48:06Z",
+      "side": 1,
+      "message": "Probably not given that this can be seen by everyone in the world and only Googlers can follow that link.",
+      "parentUuid": "c745e4ff_dee13227",
+      "revId": "febac630655e8765f8c99faf159e9fe8cb843e55",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
