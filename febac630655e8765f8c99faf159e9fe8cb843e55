@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c745e4ff_dee13227",
+        "filename": "encoder/shuffler_client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-19T23:46:14Z",
+      "side": 1,
+      "message": "Want to add this link?\nhttps://groups.google.com/a/google.com/forum/#!topic/endpoints-users/zZwdR7jaQHY",
+      "revId": "febac630655e8765f8c99faf159e9fe8cb843e55",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
