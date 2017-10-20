@@ -27,6 +27,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"time"
 )
 
 const (
@@ -39,7 +40,8 @@ const (
 
 func getTokenSource(ctx context.Context, c *oauth2.Config) oauth2.TokenSource {
 	r := getRefreshToken(ctx, c)
-	return c.TokenSource(ctx, r)
+	s := c.TokenSource(ctx, r)
+	return jwtSource{s: s}
 }
 
 func getOauthConfig() *oauth2.Config {
@@ -70,11 +72,14 @@ func getRefreshTokenFromFile() *oauth2.Token {
 func getRefreshToken(ctx context.Context, c *oauth2.Config) *oauth2.Token {
 	t := getRefreshTokenFromFile()
 	if t != nil {
+		// Force the bearer token to expire immediately.
+		t.Expiry = time.Unix(0, 0)
 		return t
 	}
 
 	code := getCodeFromServer(c)
 	t = getRefreshTokenFromCode(ctx, c, code)
+
 	f, err := os.OpenFile(getRefreshTokenFilePath(), os.O_RDWR|os.O_CREATE, 0600)
 	if err != nil {
 		glog.Fatal(err)
@@ -153,4 +158,30 @@ func (h *handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 	// TODO(azani): Detect error.
 	h.c <- r.Form["code"][0]
+}
+
+func toJwt(t *oauth2.Token) error {
+	if t.Extra("id_token") == nil {
+		return fmt.Errorf("No id_token found in Extra. You probably need to set an id scope.")
+	}
+	t.AccessToken = t.Extra("id_token").(string)
+	return nil
+}
+
+type jwtSource struct {
+	s oauth2.TokenSource
+}
+
+func (s jwtSource) Token() (t *oauth2.Token, err error) {
+	t, err = s.s.Token()
+	if err != nil {
+		return nil, err
+	}
+
+	err = toJwt(t)
+	if err != nil {
+		return nil, err
+	}
+
+	return t, err
 }

@@ -15,10 +15,17 @@ title: Cobalt Report Master gRPC API
 apis:
 - name: cobalt.analyzer.ReportMaster
 
+usage:
+  rules:
+  # All methods can be called without an API Key.
+  - selector: "*"
+    allow_unregistered_calls: true
+
 authentication:
   providers:
   - id: google_auth
-    issuer: https://securetoken.google.com
+    issuer: https://accounts.google.com
+    audiences: 765057533134-k4a7jrpqcmvq0tcr80bc9g574burspcb.apps.googleusercontent.com
   rules:
     - selector: "*"
       allow_without_credential: false
