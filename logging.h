@@ -6,9 +6,18 @@
 #define COBALT_LOGGING_H_
 
 #ifdef HAVE_GLOG
-#include <glog/logging.h>
+#include "third_party/glog"
+
+#define INIT_LOGGING(val) \
+{ \
+  google::InitGoogleLogging(val); \
+  google::InstallFailureSignalHandler(); \
+}
+
 #elif defined(__Fuchsia__)
 #include "lib/fxl/logging.h"
+
+#define INIT_LOGGING(val)
 
 #define VLOG(verboselevel) FXL_VLOG(verboselevel)
 #define LOG(level) FXL_LOG(level)
