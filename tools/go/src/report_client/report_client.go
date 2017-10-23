@@ -34,6 +34,7 @@ import (
 	"golang.org/x/net/context"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
+	"google.golang.org/grpc/credentials/oauth"
 )
 
 // The ReportMasterStub interface provides an abstraction layer that allows
@@ -98,9 +99,15 @@ func NewReportClient(customerId uint32, projectId uint32, uri string, tls bool, 
 			creds = credentials.NewClientTLSFromCert(nil, "")
 		}
 		opts = append(opts, grpc.WithTransportCredentials(creds))
+
+		// If TLS is enabled, we can also do authentication.
+		c := getOauthConfig()
+		ts := getTokenSource(context.Background(), c)
+		opts = append(opts, grpc.WithPerRPCCredentials(oauth.TokenSource{ts}))
 	} else {
 		opts = append(opts, grpc.WithInsecure())
 	}
+
 	opts = append(opts, grpc.WithBlock())
 	opts = append(opts, grpc.WithTimeout(10*time.Second))
 
