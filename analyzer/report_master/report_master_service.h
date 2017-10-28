@@ -19,6 +19,7 @@
 #include <string>
 #include <vector>
 
+#include "analyzer/report_master/auth_enforcer.h"
 #include "analyzer/report_master/report_executor.h"
 #include "analyzer/report_master/report_master.grpc.pb.h"
 #include "analyzer/store/observation_store.h"
@@ -37,7 +38,8 @@ class ReportMasterService final : public ReportMaster::Service {
       int port, std::shared_ptr<store::ObservationStore> observation_store,
       std::shared_ptr<store::ReportStore> report_store,
       std::shared_ptr<config::AnalyzerConfig> analyzer_config,
-      std::shared_ptr<grpc::ServerCredentials> server_credentials);
+      std::shared_ptr<grpc::ServerCredentials> server_credentials,
+      std::shared_ptr<AuthEnforcer> auth_enforcer);
 
   // Starts the service
   void Start();
@@ -146,6 +148,7 @@ class ReportMasterService final : public ReportMaster::Service {
   std::unique_ptr<ReportExecutor> report_executor_;
   std::shared_ptr<grpc::ServerCredentials> server_credentials_;
   std::unique_ptr<grpc::Server> server_;
+  std::shared_ptr<AuthEnforcer> auth_enforcer_;
 };
 
 }  // namespace analyzer
