@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fa2cd44_e79a7456",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": "Please switch to this copyright notice instead:\n\n// Copyright 2017 The Fuchsia Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.",
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c15cc9f_0b2e3973",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": "Since we are only supporting Google authentication let\u0027s say so. Please add a comment to the effect that we are hard-coding the use of the Google authentication service and that this application has been registered with that service.",
+      "range": {
+        "startLine": 15,
+        "startChar": 24,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d62f464_9e4d2389",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": "Please clarify that said web server is a go routine implemented in this file.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7f6c6ea_fd4281bc",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": "use crypto/rand instead",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e163459b_7b22ed85",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": "\"registered in\"",
+      "range": {
+        "startLine": 63,
+        "startChar": 37,
+        "endLine": 63,
+        "endChar": 52
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e28f425_578c3aec",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": "Since this is open source code maybe don\u0027t mention the project name here. How about\n\n\"The clientId and clientSecret have been registered with the Google authentication service. They are uniquely associated with this application.\"",
+      "range": {
+        "startLine": 63,
+        "startChar": 57,
+        "endLine": 63,
+        "endChar": 87
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d85489e_0f04a861",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": "Did you experiment with not sending the clientSecret? I think technically in the \"public client\" model it should not be necessary to send the client secret. However I don\u0027t see any way to tell the Google auth service that this is a public client so perhaps it demands that you always send it. How about a comment here such as:\n\nIn the public client OAuth model the \"client secret\" is not really a secret and is not used for security. But the Google\nauth service requires us to send it.",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1dff325e_73c31101",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": "It would be better to start the server first, trying multiple ports until you find one that is available, and then use that port. The problem with using a hard-coded port is that if something else is already listening on that port then the browser will give the grant code to that thing.",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "987e6d3f_3d9cd411",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": ":). Funny. Now let\u0027s actually use some more appropriate language.",
+      "range": {
+        "startLine": 226,
+        "startChar": 14,
+        "endLine": 226,
+        "endChar": 68
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2be7c3_718f2670",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": "Please add a comment regarding why this transformation is necessary.",
+      "range": {
+        "startLine": 240,
+        "startChar": 58,
+        "endLine": 240,
+        "endChar": 66
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e70857da_cf04bff8",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": "nil",
+      "range": {
+        "startLine": 257,
+        "startChar": 10,
+        "endLine": 257,
+        "endChar": 14
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "352777cb_6d3938be",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": "Who is \"You\"? Is this intended to be seen by an end-user?",
+      "range": {
+        "startLine": 264,
+        "startChar": 49,
+        "endLine": 264,
+        "endChar": 52
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44802f3f_9c118bc7",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": "please fix typo",
+      "range": {
+        "startLine": 74,
+        "startChar": 14,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2be5887_6dfdcf2f",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": "How about also checking a flag -skip_oath.\nThis defaults to false but can be set to true for example to run locally with tls.",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a337dfa7_c5cef7ca",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:17Z",
+      "side": 1,
+      "message": "You don\u0027t use |c| anywhere else so you may as well combine this into a single function call. Also I would also avoid the temp variables. Also there is no advantage to invoking context.Background() here. So I would change all this to\nopts \u003d append(opts, grpc.WithPerRPCCredentials(oath.TokenSource(getTokenSource()))",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 47
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
