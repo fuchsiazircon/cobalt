@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7b752b9_d5ac5b5e",
+        "filename": "encoder/system_data_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T23:04:06Z",
+      "side": 1,
+      "message": "Done (for signature). For vendor I\u0027ve left it as is because there should be very few vendor strings we deal with.",
+      "parentUuid": "612e096a_c367aa54",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "27ef63097f8a66019f9c9c078c21b5ad8840cec6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "631b2d5e_7ed67b62",
         "filename": "encoder/system_data_test.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-10-17T23:33:20Z",
       "side": 1,
       "message": "signature",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "27ef63097f8a66019f9c9c078c21b5ad8840cec6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ffccda9_5fdab5cd",
+        "filename": "encoder/system_data_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T23:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "631b2d5e_7ed67b62",
       "range": {
         "startLine": 30,
         "startChar": 18,
