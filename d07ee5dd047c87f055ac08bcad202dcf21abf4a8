@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c12600d3_b426913c",
+        "filename": "kubernetes/report_master/report_master_endpoint.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-30T18:29:53Z",
+      "side": 1,
+      "message": "Add comment such as:\nThis is the OAuth 2.0 Client ID for the report_client application. It is registered with Google and it is hard-coded into the report_client\u0027s Go code.",
+      "revId": "d07ee5dd047c87f055ac08bcad202dcf21abf4a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
