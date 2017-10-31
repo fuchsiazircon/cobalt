@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "498d5c64_ce90309b",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fa2cd44_e79a7456",
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c15cc9f_0b2e3973",
         "filename": "tools/go/src/report_client/oauth.go",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2017-10-30T18:29:17Z",
       "side": 1,
       "message": "Since we are only supporting Google authentication let\u0027s say so. Please add a comment to the effect that we are hard-coding the use of the Google authentication service and that this application has been registered with that service.",
+      "range": {
+        "startLine": 15,
+        "startChar": 24,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "390fe9a2_aef071c7",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c15cc9f_0b2e3973",
       "range": {
         "startLine": 15,
         "startChar": 24,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d533c637_02203c1b",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d62f464_9e4d2389",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7f6c6ea_fd4281bc",
         "filename": "tools/go/src/report_client/oauth.go",
         "patchSetId": 1
@@ -76,6 +142,30 @@
       "writtenOn": "2017-10-30T18:29:17Z",
       "side": 1,
       "message": "use crypto/rand instead",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bccf8966_56657abe",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7f6c6ea_fd4281bc",
       "range": {
         "startLine": 54,
         "startChar": 2,
@@ -134,6 +224,54 @@
     },
     {
       "key": {
+        "uuid": "0d996378_12ae86ab",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e163459b_7b22ed85",
+      "range": {
+        "startLine": 63,
+        "startChar": 37,
+        "endLine": 63,
+        "endChar": 52
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "273fb900_c08df8e9",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e28f425_578c3aec",
+      "range": {
+        "startLine": 63,
+        "startChar": 57,
+        "endLine": 63,
+        "endChar": 87
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d85489e_0f04a861",
         "filename": "tools/go/src/report_client/oauth.go",
         "patchSetId": 1
@@ -145,6 +283,30 @@
       "writtenOn": "2017-10-30T18:29:17Z",
       "side": 1,
       "message": "Did you experiment with not sending the clientSecret? I think technically in the \"public client\" model it should not be necessary to send the client secret. However I don\u0027t see any way to tell the Google auth service that this is a public client so perhaps it demands that you always send it. How about a comment here such as:\n\nIn the public client OAuth model the \"client secret\" is not really a secret and is not used for security. But the Google\nauth service requires us to send it.",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86aef119_b07f0754",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "I did try. Long story short, we need a client secret in order to get a refresh token.",
+      "parentUuid": "1d85489e_0f04a861",
       "range": {
         "startLine": 67,
         "startChar": 1,
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "9d59d050_16282ba4",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "Instead, I\u0027m now trying to listen on port \"0\" which will cause the OS to assign the web server a currently-available port and use that port.\n\nActually, that doesn\u0027t solve the above problem entirely. Some malicious process running on the user\u0027s machine could monitor the report_client, kill it after it opens the port and then start listening on the OS-assigned port. Of course, such a process could probably just read the refresh token after we write it to disk, so maybe that\u0027s not a big deal...",
+      "parentUuid": "1dff325e_73c31101",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "987e6d3f_3d9cd411",
         "filename": "tools/go/src/report_client/oauth.go",
         "patchSetId": 1
@@ -191,6 +377,30 @@
       "writtenOn": "2017-10-30T18:29:17Z",
       "side": 1,
       "message": ":). Funny. Now let\u0027s actually use some more appropriate language.",
+      "range": {
+        "startLine": 226,
+        "startChar": 14,
+        "endLine": 226,
+        "endChar": 68
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49be16bc_7a6056b2",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "987e6d3f_3d9cd411",
       "range": {
         "startLine": 226,
         "startChar": 14,
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "5e6da7f8_f8da0e2c",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f2be7c3_718f2670",
+      "range": {
+        "startLine": 240,
+        "startChar": 58,
+        "endLine": 240,
+        "endChar": 66
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e70857da_cf04bff8",
         "filename": "tools/go/src/report_client/oauth.go",
         "patchSetId": 1
@@ -237,6 +471,30 @@
       "writtenOn": "2017-10-30T18:29:17Z",
       "side": 1,
       "message": "nil",
+      "range": {
+        "startLine": 257,
+        "startChar": 10,
+        "endLine": 257,
+        "endChar": 14
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16d1062a_f4e49b18",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e70857da_cf04bff8",
       "range": {
         "startLine": 257,
         "startChar": 10,
@@ -272,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "fa723dec_6d975384",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "\"You\" is really me.",
+      "parentUuid": "352777cb_6d3938be",
+      "range": {
+        "startLine": 264,
+        "startChar": 49,
+        "endLine": 264,
+        "endChar": 52
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44802f3f_9c118bc7",
         "filename": "tools/go/src/report_client/report_client.go",
         "patchSetId": 1
@@ -283,6 +565,30 @@
       "writtenOn": "2017-10-30T18:29:17Z",
       "side": 1,
       "message": "please fix typo",
+      "range": {
+        "startLine": 74,
+        "startChar": 14,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8829c4c_34ce06b7",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44802f3f_9c118bc7",
       "range": {
         "startLine": 74,
         "startChar": 14,
@@ -318,6 +624,30 @@
     },
     {
       "key": {
+        "uuid": "d3ba7b9f_49e29a3e",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2be5887_6dfdcf2f",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a337dfa7_c5cef7ca",
         "filename": "tools/go/src/report_client/report_client.go",
         "patchSetId": 1
@@ -329,6 +659,30 @@
       "writtenOn": "2017-10-30T18:29:17Z",
       "side": 1,
       "message": "You don\u0027t use |c| anywhere else so you may as well combine this into a single function call. Also I would also avoid the temp variables. Also there is no advantage to invoking context.Background() here. So I would change all this to\nopts \u003d append(opts, grpc.WithPerRPCCredentials(oath.TokenSource(getTokenSource()))",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 47
+      },
+      "revId": "7c5f2893c210913bd8e5531cc96b013bbb08813e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98bee496_0b035334",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T22:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a337dfa7_c5cef7ca",
       "range": {
         "startLine": 104,
         "startChar": 1,
