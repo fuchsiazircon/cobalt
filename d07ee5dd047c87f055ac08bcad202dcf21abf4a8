@@ -16,6 +16,24 @@
       "revId": "d07ee5dd047c87f055ac08bcad202dcf21abf4a8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e84e67f_90d2728a",
+        "filename": "kubernetes/report_master/report_master_endpoint.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T23:37:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c12600d3_b426913c",
+      "revId": "d07ee5dd047c87f055ac08bcad202dcf21abf4a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
