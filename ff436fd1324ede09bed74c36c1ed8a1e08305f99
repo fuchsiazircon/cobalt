@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cea5265_d230f200",
+        "filename": "analyzer/report_master/report_master_service_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-10-31T19:00:07Z",
+      "side": 1,
+      "message": "If you know how to check the number of methods on a service, that would be very helpful. That way I could make that test fail if a new method was added in order to remind the implementer to also test that this new method must also have the authorization checking code added.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 53
+      },
+      "revId": "ff436fd1324ede09bed74c36c1ed8a1e08305f99",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
