@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d1e792e_db85f82a",
+        "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-31T22:52:51Z",
+      "side": 1,
+      "message": "ReportMaster",
+      "range": {
+        "startLine": 355,
+        "startChar": 93,
+        "endLine": 355,
+        "endChar": 99
+      },
+      "revId": "8c6115f62a12fe9c8663e2178a0e00591b9b274a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ece6ab9f_60ac228f",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-31T22:52:51Z",
+      "side": 1,
+      "message": "Kind of confusing wording imho. How about:\n\nStarting a local web server did not succeed.",
+      "range": {
+        "startLine": 179,
+        "startChar": 14,
+        "endLine": 179,
+        "endChar": 64
+      },
+      "revId": "8c6115f62a12fe9c8663e2178a0e00591b9b274a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "445a3d46_a0b20bfc",
+        "filename": "tools/go/src/report_client/oauth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-31T22:52:51Z",
+      "side": 1,
+      "message": "This would probably be confusing for a user to see. How about something like:\n\nOAuth login failed: No id_token found in Extra.",
+      "range": {
+        "startLine": 269,
+        "startChar": 21,
+        "endLine": 269,
+        "endChar": 99
+      },
+      "revId": "8c6115f62a12fe9c8663e2178a0e00591b9b274a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b028056_77bf742e",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-31T22:52:51Z",
+      "side": 1,
+      "message": "Maybe update comment now due to skipOath flag. Something like:\n\n// Use OAth authentication.",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "8c6115f62a12fe9c8663e2178a0e00591b9b274a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
