@@ -2,6 +2,190 @@
   "comments": [
     {
       "key": {
+        "uuid": "6ad8e945_d2945c85",
+        "filename": "analyzer/report_master/auth_enforcer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-31T20:47:30Z",
+      "side": 1,
+      "message": "New copyright",
+      "range": {
+        "startLine": 3,
+        "startChar": 21,
+        "endLine": 3,
+        "endChar": 28
+      },
+      "revId": "ff436fd1324ede09bed74c36c1ed8a1e08305f99",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5296aef4_05c85bad",
+        "filename": "analyzer/report_master/auth_enforcer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-31T20:47:30Z",
+      "side": 1,
+      "message": "Service",
+      "range": {
+        "startLine": 22,
+        "startChar": 69,
+        "endLine": 22,
+        "endChar": 75
+      },
+      "revId": "ff436fd1324ede09bed74c36c1ed8a1e08305f99",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da96735c_c1e1cada",
+        "filename": "analyzer/report_master/auth_enforcer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-31T20:47:30Z",
+      "side": 1,
+      "message": "comment please",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "ff436fd1324ede09bed74c36c1ed8a1e08305f99",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ac95391_7a5b85ee",
+        "filename": "analyzer/report_master/auth_enforcer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-31T20:47:30Z",
+      "side": 1,
+      "message": "wrong name",
+      "range": {
+        "startLine": 54,
+        "startChar": 35,
+        "endLine": 54,
+        "endChar": 53
+      },
+      "revId": "ff436fd1324ede09bed74c36c1ed8a1e08305f99",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ddf71dd_a71b2b43",
+        "filename": "analyzer/report_master/auth_enforcer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-31T20:47:30Z",
+      "side": 1,
+      "message": "There are one of two techniques I have been using for making an internal helper function testable:\n(1) Make it a private static method and make the test a friend class.\n(2) Put it in an inner namespace named \"internal\" declared in a separate .h file named foo_internal.h.\n\nOption (2) is pretty heavy-weight. I\u0027d vote for option (1) here.\n\nSee also\nhttps://g3doc.corp.google.com/third_party/gtest/g3doc/advanced.md?cl\u003dhead#testing-private-code",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 40
+      },
+      "revId": "ff436fd1324ede09bed74c36c1ed8a1e08305f99",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50d07341_2fe9880c",
+        "filename": "analyzer/report_master/auth_enforcer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-31T20:47:30Z",
+      "side": 1,
+      "message": "Switch to new copyright header:\n\n// Copyright 2017 The Fuchsia Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.",
+      "range": {
+        "startLine": 3,
+        "startChar": 22,
+        "endLine": 3,
+        "endChar": 28
+      },
+      "revId": "ff436fd1324ede09bed74c36c1ed8a1e08305f99",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "202ff6e4_698ae671",
+        "filename": "analyzer/report_master/auth_enforcer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-31T20:47:30Z",
+      "side": 1,
+      "message": "Let\u0027s use PermissionDenied and Unathenticated",
+      "range": {
+        "startLine": 29,
+        "startChar": 21,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "ff436fd1324ede09bed74c36c1ed8a1e08305f99",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "015bf0df_41d833cf",
+        "filename": "analyzer/report_master/report_master_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-10-31T20:47:30Z",
+      "side": 1,
+      "message": "Let\u0027s use this same pattern with all of the methods:\nCheck auth and then call a secondary method. But I suggest a few changes:\n(a) Call the secondary method FooNoAuth or FooAfterAuth or FooAuthenticated instead of FooInternal.\n(b) Make FooNoAuth public so it can be used from other classes.\n(c) Consider having FooNoAuth() not take the context. I do not feel strongly about that.",
+      "range": {
+        "startLine": 321,
+        "startChar": 2,
+        "endLine": 321,
+        "endChar": 57
+      },
+      "revId": "ff436fd1324ede09bed74c36c1ed8a1e08305f99",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cea5265_d230f200",
         "filename": "analyzer/report_master/report_master_service_test.cc",
         "patchSetId": 3
