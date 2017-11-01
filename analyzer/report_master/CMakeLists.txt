@@ -42,6 +42,7 @@ add_library(analyzer_report_master_lib
             report_executor.cc
             report_generator.cc
             report_master_service.cc
+            report_scheduler
             ${COBALT_PROTO_HDRS} ${CONFIG_PROTO_HDRS} ${REPORT_PROTO_HDRS} )
 target_link_libraries(analyzer_report_master_lib
                       analyzer_config
