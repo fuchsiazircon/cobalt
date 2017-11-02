@@ -50,13 +50,20 @@ class ObservationStore {
     QueryResult() {}
 
     // Move constructor.
-    QueryResult(QueryResult&& other) : day_index(other.day_index) {
+    QueryResult(QueryResult&& other)
+        : day_index(other.day_index),
+          system_profile(std::move(other.system_profile)) {
       observation.Swap(&other.observation);
     }
 
     // The day_index will be between the |start_day_index| and the
     // |end_day_index| passed to QueryObservations().
     uint32_t day_index;
+
+    // The profile of the client system from which the Observation was sent.
+    // This will be NULL if either it was not requested in QueryObservations()
+    // or if the client did not send it.
+    std::unique_ptr<SystemProfile> system_profile;
 
     // The observation will only contain the parts requested in the
     // invocation of QueryObservations().
@@ -96,6 +103,11 @@ class ObservationStore {
   // the specified parts. If |parts| is empty there will be no restriction
   // on observation parts.
   //
+  // |include_system_profiles| Determines whether the SystemProfile associated
+  // with each Observation should be included in the result. The
+  // |system_profile| field of QueryResult may be NULL even if this parameter is
+  // true, if the client did not include a SystemProfile with the Observation.
+  //
   // |max_results| must be positive and at most |max_results| will be returned.
   // The number of returned results may be less than |max_results| for
   // several reasons. The caller must look at whether or not the
@@ -117,6 +129,7 @@ class ObservationStore {
                                   uint32_t metric_id, uint32_t start_day_index,
                                   uint32_t end_day_index,
                                   std::vector<std::string> parts,
+                                  bool include_system_profiles,
                                   size_t max_results,
                                   std::string pagination_token);
 

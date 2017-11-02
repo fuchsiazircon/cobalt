@@ -42,6 +42,14 @@ using internal::ParseEncryptedObservationPart;
 using internal::RangeLimitKey;
 using internal::RangeStartKey;
 
+namespace {
+// The name of the column in which we store the serialized SystemProfile
+// of each Observation. This column cannot be confused with a metric part
+// column because metric parts names are not allowed to begin with an
+// underscore.
+static const char kSystemProfileColumnName[] = "_CobaltSystemProfile"
+}  // namespace
+
 // The internal namespace contains private implementation functions that need
 // to be accessible to unit tests. The functions are declared in
 // observation_store_internal.h.
@@ -110,11 +118,15 @@ std::string RowKey(uint32_t customer_id, uint32_t project_id,
   return out;
 }
 
-// Returns a 32-bit hash of |observation| appropriate for use as the <hash>
-// component of a row key. See comments on RowKey() above.
-uint32_t HashObservation(const Observation& observation) {
+// Returns a 32-bit hash of (|observation|, |metadata|) appropriate for use as
+// the <hash> component of a row key. See comments on RowKey() above.
+uint32_t HashObservation(const Observation& observation,
+                         const ObservationMetadata metadata) {
   std::string serialized_observation;
   observation.SerializeToString(&serialized_observation);
+  std::string serialized_metadta;
+  metadata.SerializeToString(&serialized_metadta);
+  serialized_observation += serialized_metadta;
   byte hash_bytes[DIGEST_SIZE];
   Hash(reinterpret_cast<const byte*>(serialized_observation.data()),
        serialized_observation.size(), hash_bytes);
@@ -189,7 +201,7 @@ std::string GenerateNewRowKey(const ObservationMetadata& metadata,
   }
   return RowKey(metadata.customer_id(), metadata.project_id(),
                 metadata.metric_id(), metadata.day_index(), random,
-                HashObservation(observation));
+                HashObservation(observation, metadata));
 }
 
 bool ParseEncryptedObservationPart(ObservationPart* observation_part,
@@ -205,21 +217,18 @@ ObservationStore::ObservationStore(std::shared_ptr<DataStore> store)
 
 Status ObservationStore::AddObservation(const ObservationMetadata& metadata,
                                         const Observation& observation) {
-  DataStore::Row row;
-  row.key = GenerateNewRowKey(metadata, observation);
-  for (const auto& pair : observation.parts()) {
-    std::string serialized_observation_part;
-    pair.second.SerializeToString(&serialized_observation_part);
-    // TODO(rudominer) Consider ways to avoid having so many copies of the
-    // part names.
-    row.column_values[pair.first] = std::move(serialized_observation_part);
-  }
-  return store_->WriteRow(DataStore::kObservations, std::move(row));
+  std::vector<Observation> observations;
+  observations.emplace_back(observation);
+  return AddObservationBatch(metadata, observations);
 }
 
 Status ObservationStore::AddObservationBatch(
     const ObservationMetadata& metadata,
     const std::vector<Observation>& observations) {
+  std::string serialized_system_profile;
+  if (metadata.has_system_profile()) {
+    metadata.system_profile().SerializeToString(&serialized_system_profile);
+  }
   std::vector<DataStore::Row> rows;
   for (const Observation& observation : observations) {
     DataStore::Row row;
@@ -231,6 +240,9 @@ Status ObservationStore::AddObservationBatch(
       // part names.
       row.column_values[pair.first] = std::move(serialized_observation_part);
     }
+    if (!serialized_system_profile.empty()) {
+      row.column_values[kSystemProfilePartName] = serialized_system_profile;
+    }
 
     rows.emplace_back(std::move(row));
   }
@@ -241,8 +253,8 @@ Status ObservationStore::AddObservationBatch(
 ObservationStore::QueryResponse ObservationStore::QueryObservations(
     uint32_t customer_id, uint32_t project_id, uint32_t metric_id,
     uint32_t start_day_index, uint32_t end_day_index,
-    std::vector<std::string> parts, size_t max_results,
-    std::string pagination_token) {
+    std::vector<std::string> parts, bool include_system_profiles,
+    size_t max_results, std::string pagination_token) {
   ObservationStore::QueryResponse query_response;
   std::string start_row;
   bool inclusive = true;
@@ -267,6 +279,10 @@ ObservationStore::QueryResponse ObservationStore::QueryObservations(
   if (limit_row <= start_row) {
     query_response.status = kInvalidArguments;
     return query_response;
+  }
+
+  if (include_system_profiles) {
+    parts.emplace_back();
   }
 
   DataStore::ReadResponse read_response = store_->ReadRows(

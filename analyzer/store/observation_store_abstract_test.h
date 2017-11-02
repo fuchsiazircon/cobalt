@@ -55,13 +55,21 @@ class ObservationStoreAbstractTest : public ::testing::Test {
     EXPECT_EQ(kOK, data_store_->DeleteAllRows(DataStore::kObservations));
   }
 
+  // If vendor_name is non-empty then we add a SystemProfile to the
+  // ObservationMetadata with the given vendor_name, otherwise we do not
+  // add a SystemProfile to the ObservationMetadata.
   void AddObservationBatch(uint32_t metric_id, uint32_t day_index,
-                           size_t num_parts, size_t num_observations) {
+                           size_t num_parts, size_t num_observations,
+                           const std::string& vendor_name) {
     ObservationMetadata metadata;
     metadata.set_customer_id(kCustomerId);
     metadata.set_project_id(kProjectId);
     metadata.set_metric_id(metric_id);
     metadata.set_day_index(day_index);
+    if (!vendor_name.empty()) {
+      metadata.mutable_system_profile()->mutable_cpu()->set_vendor_name(
+          vendor_name);
+    }
     std::vector<Observation> observations;
     for (size_t i = 0; i < num_observations; i++) {
       Observation observation;
@@ -94,7 +102,7 @@ class ObservationStoreAbstractTest : public ::testing::Test {
                        int num_parts) {
     for (uint32_t day_index = first_day_index; day_index <= last_day_index;
          day_index++) {
-      AddObservationBatch(metric_id, day_index, num_parts, num_per_day);
+      AddObservationBatch(metric_id, day_index, num_parts, num_per_day, "");
     }
   }
 
@@ -126,7 +134,8 @@ class ObservationStoreAbstractTest : public ::testing::Test {
   void CheckFullResults(
       const std::vector<ObservationStore::QueryResult>& full_results,
       size_t expected_num_results, size_t expected_num_results_per_day,
-      size_t expected_num_parts, uint32_t expected_first_day_index) {
+      size_t expected_num_parts, uint32_t expected_first_day_index,
+      const std::string& expected_vendor_name) {
     EXPECT_EQ(expected_num_results, full_results.size());
     uint result_index = 0;
     uint32_t expected_day_index = expected_first_day_index;
@@ -474,8 +483,16 @@ TYPED_TEST_P(ObservationStoreAbstractTest, QueryWithInvalidArguments) {
   EXPECT_EQ(kOK, query_response.status);
 }
 
+TYPED_TEST_P(ObservationStoreAbstractTest, SystemProfile) {
+  uint32_t metric_id = 1;
+  uint32_t day_index = 1;
+  uint32_t num_parts = 1;
+  uint32_t num_per_day = 10;
+  AddObservationBatch(metric_id, day_index, num_parts, num_per_day, "");
+}
+
 REGISTER_TYPED_TEST_CASE_P(ObservationStoreAbstractTest, AddAndQuery,
-                           QueryWithInvalidArguments);
+                           QueryWithInvalidArguments, SystemProfile);
 
 }  // namespace store
 }  // namespace analyzer
