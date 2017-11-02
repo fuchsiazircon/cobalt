@@ -2,10 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_ENCODER_CLOCK_H_
-#define COBALT_ENCODER_CLOCK_H_
+#ifndef COBALT_UTIL_CLOCK_H_
+#define COBALT_UTIL_CLOCK_H_
 
 #include <chrono>
+
+namespace cobalt {
+namespace util {
 
 // Allows us to mock out a clock for tests.
 class ClockInterface {
@@ -48,4 +51,7 @@ class IncrementingClock : public ClockInterface {
       std::chrono::system_clock::duration(1);
 };
 
-#endif  // COBALT_ENCODER_CLOCK_H_
+}  // namespace util
+}  // namespace cobalt
+
+#endif  // COBALT_UTIL_CLOCK_H_
