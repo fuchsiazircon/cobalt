@@ -55,13 +55,21 @@ class ObservationStoreAbstractTest : public ::testing::Test {
     EXPECT_EQ(kOK, data_store_->DeleteAllRows(DataStore::kObservations));
   }
 
+  // If vendor_name is non-empty then we add a SystemProfile to the
+  // ObservationMetadata with the given vendor_name, otherwise we do not
+  // add a SystemProfile to the ObservationMetadata.
   void AddObservationBatch(uint32_t metric_id, uint32_t day_index,
-                           size_t num_parts, size_t num_observations) {
+                           size_t num_parts, size_t num_observations,
+                           const std::string& vendor_name) {
     ObservationMetadata metadata;
     metadata.set_customer_id(kCustomerId);
     metadata.set_project_id(kProjectId);
     metadata.set_metric_id(metric_id);
     metadata.set_day_index(day_index);
+    if (!vendor_name.empty()) {
+      metadata.mutable_system_profile()->mutable_cpu()->set_vendor_name(
+          vendor_name);
+    }
     std::vector<Observation> observations;
     for (size_t i = 0; i < num_observations; i++) {
       Observation observation;
@@ -94,7 +102,7 @@ class ObservationStoreAbstractTest : public ::testing::Test {
                        int num_parts) {
     for (uint32_t day_index = first_day_index; day_index <= last_day_index;
          day_index++) {
-      AddObservationBatch(metric_id, day_index, num_parts, num_per_day);
+      AddObservationBatch(metric_id, day_index, num_parts, num_per_day, "");
     }
   }
 
@@ -102,7 +110,7 @@ class ObservationStoreAbstractTest : public ::testing::Test {
   // the results have been obtained. Returns the full list of results.
   std::vector<ObservationStore::QueryResult> QueryFullResults(
       uint32_t metric_id, uint32_t first_day_index, int32_t last_day_index,
-      int num_parts, size_t max_results) {
+      int num_parts, bool include_system_profile, size_t max_results) {
     std::vector<std::string> parts;
     for (int part_index = 0; part_index < num_parts; part_index++) {
       parts.push_back(PartName(part_index));
@@ -113,7 +121,8 @@ class ObservationStoreAbstractTest : public ::testing::Test {
       ObservationStore::QueryResponse query_response =
           observation_store_->QueryObservations(
               kCustomerId, kProjectId, metric_id, first_day_index,
-              last_day_index, parts, max_results, pagination_token);
+              last_day_index, parts, include_system_profile, max_results,
+              pagination_token);
       EXPECT_EQ(kOK, query_response.status);
       for (auto& result : query_response.results) {
         full_results.emplace_back(std::move(result));
@@ -126,13 +135,21 @@ class ObservationStoreAbstractTest : public ::testing::Test {
   void CheckFullResults(
       const std::vector<ObservationStore::QueryResult>& full_results,
       size_t expected_num_results, size_t expected_num_results_per_day,
-      size_t expected_num_parts, uint32_t expected_first_day_index) {
+      size_t expected_num_parts, uint32_t expected_first_day_index,
+      const std::string& expected_vendor_name) {
     EXPECT_EQ(expected_num_results, full_results.size());
     uint result_index = 0;
     uint32_t expected_day_index = expected_first_day_index;
     for (const auto& result : full_results) {
-      EXPECT_EQ(expected_day_index, result.day_index);
+      EXPECT_EQ(expected_day_index, result.metadata.day_index());
       EXPECT_EQ(expected_num_parts, result.observation.parts().size());
+      if (expected_vendor_name.empty()) {
+        EXPECT_FALSE(result.metadata.has_system_profile());
+      } else {
+        EXPECT_TRUE(result.metadata.has_system_profile());
+        EXPECT_EQ(expected_vendor_name,
+                  result.metadata.system_profile().cpu().vendor_name());
+      }
       for (size_t part_index = 0; part_index < expected_num_parts;
            part_index++) {
         std::string expected_part_name = PartName(part_index);
@@ -201,8 +218,11 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   // Ask for 2 parts.
   // Impose a maximum of 100 results.
   int requested_num_parts = 2;
+  bool include_system_profile = false;
+  std::string expected_vendor_name = "";
   std::vector<ObservationStore::QueryResult> full_results =
-      this->QueryFullResults(metric_id, 50, 150, requested_num_parts, 100);
+      this->QueryFullResults(metric_id, 50, 150, requested_num_parts,
+                             include_system_profile, 100);
 
   // Expect to find 1000 results as 100 results per day for 10 days starting
   // with day 100.
@@ -213,36 +233,37 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   int expected_num_parts = 2;
   this->CheckFullResults(full_results, expected_num_results,
                          expected_num_results_per_day, expected_num_parts,
-                         expected_first_day_index);
+                         expected_first_day_index, expected_vendor_name);
 
   //------------------------------------------------------------
 
   // Query for observations for days in the range [0, UINT32_MAX].
-  full_results = this->QueryFullResults(metric_id, 0, UINT32_MAX,
-                                        requested_num_parts, 100);
+  full_results =
+      this->QueryFullResults(metric_id, 0, UINT32_MAX, requested_num_parts,
+                             include_system_profile, 100);
 
   // Expect the same results as above.
   this->CheckFullResults(full_results, expected_num_results,
                          expected_num_results_per_day, expected_num_parts,
-                         expected_first_day_index);
+                         expected_first_day_index, expected_vendor_name);
 
   //------------------------------------------------------------
 
   // Query for observations for days in the range [100, 105].
-  full_results =
-      this->QueryFullResults(metric_id, 100, 105, requested_num_parts, 100);
+  full_results = this->QueryFullResults(
+      metric_id, 100, 105, requested_num_parts, include_system_profile, 100);
 
   // Expect to find 600 results as 100 results per day for 6 days.
   expected_num_results = 600;
   this->CheckFullResults(full_results, expected_num_results,
                          expected_num_results_per_day, expected_num_parts,
-                         expected_first_day_index);
+                         expected_first_day_index, expected_vendor_name);
 
   //------------------------------------------------------------
 
   // Query for observations for days in the range [105, 110].
-  full_results =
-      this->QueryFullResults(metric_id, 105, 110, requested_num_parts, 100);
+  full_results = this->QueryFullResults(
+      metric_id, 105, 110, requested_num_parts, include_system_profile, 100);
 
   // Expect to find 500 results as 100 results per day for 5 days starting
   // with day 105.
@@ -250,7 +271,7 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   expected_first_day_index = 105;
   this->CheckFullResults(full_results, expected_num_results,
                          expected_num_results_per_day, expected_num_parts,
-                         expected_first_day_index);
+                         expected_first_day_index, expected_vendor_name);
 
   //------------------------------------------------------------
 
@@ -259,8 +280,8 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   requested_num_parts = 0;
 
   // Query for observations for days in the range [105, 110].
-  full_results =
-      this->QueryFullResults(metric_id, 105, 110, requested_num_parts, 100);
+  full_results = this->QueryFullResults(
+      metric_id, 105, 110, requested_num_parts, include_system_profile, 100);
 
   // Expect to find 500 results as 100 results per day for 5 days starting
   // with day 105.
@@ -268,7 +289,7 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   expected_first_day_index = 105;
   this->CheckFullResults(full_results, expected_num_results,
                          expected_num_results_per_day, expected_num_parts,
-                         expected_first_day_index);
+                         expected_first_day_index, expected_vendor_name);
 
   //------------------------------------------------------------
 
@@ -278,8 +299,8 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   expected_num_parts = 1;
 
   // Query for observations for days in the range [105, 110].
-  full_results =
-      this->QueryFullResults(metric_id, 105, 110, requested_num_parts, 100);
+  full_results = this->QueryFullResults(
+      metric_id, 105, 110, requested_num_parts, include_system_profile, 100);
 
   // Expect to find 500 results as 100 results per day for 5 days starting
   // with day 105.
@@ -287,7 +308,7 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   expected_first_day_index = 105;
   this->CheckFullResults(full_results, expected_num_results,
                          expected_num_results_per_day, expected_num_parts,
-                         expected_first_day_index);
+                         expected_first_day_index, expected_vendor_name);
 
   /////////////////////////////////////////////////////////////////
   // Queries for metric 2
@@ -295,8 +316,8 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   metric_id = 2;
 
   // Query for observations for days in the range [50, 150].
-  full_results =
-      this->QueryFullResults(metric_id, 50, 150, requested_num_parts, 100);
+  full_results = this->QueryFullResults(metric_id, 50, 150, requested_num_parts,
+                                        include_system_profile, 100);
 
   // Expect to find 2000 results as 200 results per day for 10 days starting
   // with day 101.
@@ -307,36 +328,37 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   expected_first_day_index = 101;
   this->CheckFullResults(full_results, expected_num_results,
                          expected_num_results_per_day, expected_num_parts,
-                         expected_first_day_index);
+                         expected_first_day_index, expected_vendor_name);
 
   //------------------------------------------------------------
 
   // Query for observations for days in the range [0, UINT32_MAX].
-  full_results = this->QueryFullResults(metric_id, 0, UINT32_MAX,
-                                        requested_num_parts, 100);
+  full_results =
+      this->QueryFullResults(metric_id, 0, UINT32_MAX, requested_num_parts,
+                             include_system_profile, 100);
 
   // Expect the same results as above.
   this->CheckFullResults(full_results, expected_num_results,
                          expected_num_results_per_day, expected_num_parts,
-                         expected_first_day_index);
+                         expected_first_day_index, expected_vendor_name);
 
   //------------------------------------------------------------
 
   // Query for observations for days in the range [100, 105].
-  full_results =
-      this->QueryFullResults(metric_id, 100, 105, requested_num_parts, 100);
+  full_results = this->QueryFullResults(
+      metric_id, 100, 105, requested_num_parts, include_system_profile, 100);
 
   // Expect to find 1000 results as 200 results per day for 5 days.
   expected_num_results = 1000;
   this->CheckFullResults(full_results, expected_num_results,
                          expected_num_results_per_day, expected_num_parts,
-                         expected_first_day_index);
+                         expected_first_day_index, expected_vendor_name);
 
   //------------------------------------------------------------
 
   // Query for observations for days in the range [105, 110].
-  full_results =
-      this->QueryFullResults(metric_id, 105, 110, requested_num_parts, 100);
+  full_results = this->QueryFullResults(
+      metric_id, 105, 110, requested_num_parts, include_system_profile, 100);
 
   // Expect to find 1200 results as 200 results per day for 6 days starting
   // with day 105.
@@ -344,7 +366,7 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   expected_first_day_index = 105;
   this->CheckFullResults(full_results, expected_num_results,
                          expected_num_results_per_day, expected_num_parts,
-                         expected_first_day_index);
+                         expected_first_day_index, expected_vendor_name);
 
   //------------------------------------------------------------
 
@@ -353,8 +375,8 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   requested_num_parts = 0;
 
   // Query for observations for days in the range [105, 110].
-  full_results =
-      this->QueryFullResults(metric_id, 105, 110, requested_num_parts, 100);
+  full_results = this->QueryFullResults(
+      metric_id, 105, 110, requested_num_parts, include_system_profile, 100);
 
   // Expect to find 1200 results as 200 results per day for 6 days starting
   // with day 105.
@@ -362,7 +384,7 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   expected_first_day_index = 105;
   this->CheckFullResults(full_results, expected_num_results,
                          expected_num_results_per_day, expected_num_parts,
-                         expected_first_day_index);
+                         expected_first_day_index, expected_vendor_name);
 
   //------------------------------------------------------------
 
@@ -370,8 +392,8 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   requested_num_parts = 1;
 
   // Query for observations for days in the range [105, 110].
-  full_results =
-      this->QueryFullResults(metric_id, 105, 110, requested_num_parts, 100);
+  full_results = this->QueryFullResults(
+      metric_id, 105, 110, requested_num_parts, include_system_profile, 100);
 
   // Expect to find 1200 results as 200 results per day for 6 days starting
   // with day 105.
@@ -379,7 +401,7 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   expected_first_day_index = 105;
   this->CheckFullResults(full_results, expected_num_results,
                          expected_num_results_per_day, expected_num_parts,
-                         expected_first_day_index);
+                         expected_first_day_index, expected_vendor_name);
 
   /////////////////////////////////////////////////////////////////
   // Queries for metric 3
@@ -387,8 +409,9 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
 
   // For metric 3 expect to find 0 results.
   metric_id = 3;
-  full_results = this->QueryFullResults(metric_id, 0, UINT32_MAX,
-                                        requested_num_parts, 100);
+  full_results =
+      this->QueryFullResults(metric_id, 0, UINT32_MAX, requested_num_parts,
+                             include_system_profile, 100);
   EXPECT_EQ(0u, full_results.size());
 
   /////////////////////////////////////////////////////////////////
@@ -397,8 +420,9 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
 
   // For metric 0 expect to find 0 results.
   metric_id = 0;
-  full_results = this->QueryFullResults(metric_id, 0, UINT32_MAX,
-                                        requested_num_parts, 100);
+  full_results =
+      this->QueryFullResults(metric_id, 0, UINT32_MAX, requested_num_parts,
+                             include_system_profile, 100);
   EXPECT_EQ(0u, full_results.size());
 
   /////////////////////////////////////////////////////////////////
@@ -407,16 +431,17 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   metric_id = 1;
   EXPECT_EQ(kOK, this->DeleteAllForMetric(metric_id));
   // For metric 1 expect to find 0 results.
-  full_results = this->QueryFullResults(metric_id, 0, UINT32_MAX,
-                                        requested_num_parts, 100);
+  full_results =
+      this->QueryFullResults(metric_id, 0, UINT32_MAX, requested_num_parts,
+                             include_system_profile, 100);
   EXPECT_EQ(0u, full_results.size());
 
   // For metric 2 the results should be the same as above.
   metric_id = 2;
 
   // Query for observations for days in the range [50, 150].
-  full_results =
-      this->QueryFullResults(metric_id, 50, 150, requested_num_parts, 100);
+  full_results = this->QueryFullResults(metric_id, 50, 150, requested_num_parts,
+                                        include_system_profile, 100);
 
   // Expect to find 2000 results as 200 results per day for 10 days starting
   // with day 101.
@@ -427,7 +452,7 @@ TYPED_TEST_P(ObservationStoreAbstractTest, AddAndQuery) {
   expected_first_day_index = 101;
   this->CheckFullResults(full_results, expected_num_results,
                          expected_num_results_per_day, expected_num_parts,
-                         expected_first_day_index);
+                         expected_first_day_index, expected_vendor_name);
 }
 
 TYPED_TEST_P(ObservationStoreAbstractTest, QueryWithInvalidArguments) {
@@ -446,7 +471,7 @@ TYPED_TEST_P(ObservationStoreAbstractTest, QueryWithInvalidArguments) {
   ObservationStore::QueryResponse query_response =
       this->observation_store_->QueryObservations(
           customer_id, project_id, metric_id, first_day_index, last_day_index,
-          parts, 0, pagination_token);
+          parts, false, 0, pagination_token);
 
   EXPECT_EQ(kInvalidArguments, query_response.status);
 
@@ -456,21 +481,21 @@ TYPED_TEST_P(ObservationStoreAbstractTest, QueryWithInvalidArguments) {
                                       first_day_index, 0, 0);
   query_response = this->observation_store_->QueryObservations(
       customer_id, project_id, metric_id, first_day_index, last_day_index,
-      parts, 100, pagination_token);
+      parts, false, 100, pagination_token);
   EXPECT_EQ(kOK, query_response.status);
 
   // Try to use a last_day_index < first_day_index. Expect kInvalidArguments.
   last_day_index = first_day_index - 1;
   query_response = this->observation_store_->QueryObservations(
       customer_id, project_id, metric_id, first_day_index, last_day_index,
-      parts, 100, "");
+      parts, false, 100, "");
   EXPECT_EQ(kInvalidArguments, query_response.status);
 
   // Switch to last_day_index = first_day_index. Expect kOK.
   last_day_index = first_day_index;
   query_response = this->observation_store_->QueryObservations(
       customer_id, project_id, metric_id, first_day_index, last_day_index,
-      parts, 100, "");
+      parts, false, 100, "");
   EXPECT_EQ(kOK, query_response.status);
 }
 
