@@ -130,7 +130,7 @@ class ReportStoreAbstractTest : public ::testing::Test {
                         const std::vector<uint32_t>& variable_indices,
                         ReportId* report_id) {
     return this->report_store_->StartNewReport(kFirstDayIndex, kLastDayIndex,
-                                               one_off, report_type,
+                                               one_off, "", report_type,
                                                variable_indices, report_id);
   }
 
@@ -310,8 +310,8 @@ TYPED_TEST_P(ReportStoreAbstractTest, CreateAndStartDependentReport) {
 
   // Invoke CreateDependentReport() to create a report with sequence_num=2
   // that analyzes variable 1.
-  EXPECT_EQ(kOK, this->report_store_->CreateDependentReport(1, HISTOGRAM, {1},
-                                                            &report_id2));
+  EXPECT_EQ(kOK, this->report_store_->CreateDependentReport(1, "", HISTOGRAM,
+                                                            {1}, &report_id2));
 
   // Check that report_id2 had its sequence_num set correctly.
   EXPECT_EQ(1u, report_id2.sequence_num());
@@ -362,8 +362,8 @@ TYPED_TEST_P(ReportStoreAbstractTest, ReportRows) {
   // And report 2a which is an associated sub-report with report 2.
   ReportId report_id2a(report_id2);
   std::vector<uint32_t> variable_indices = {1};
-  EXPECT_EQ(kOK, this->report_store_->CreateDependentReport(1, HISTOGRAM, {1},
-                                                            &report_id2a));
+  EXPECT_EQ(kOK, this->report_store_->CreateDependentReport(1, "", HISTOGRAM,
+                                                            {1}, &report_id2a));
   EXPECT_EQ(kOK, this->report_store_->StartDependentReport(report_id2a));
 
   // Add rows to all three reports.
