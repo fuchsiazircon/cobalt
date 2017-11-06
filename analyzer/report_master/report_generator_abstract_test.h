@@ -187,7 +187,8 @@ class ReportGeneratorAbstractTest : public ::testing::Test {
 
     // Make the ReportGenerator
     report_generator_.reset(new ReportGenerator(
-        analyzer_config, observation_store_, report_store_));
+        analyzer_config, observation_store_, report_store_,
+        std::unique_ptr<ReportExporter>(new ReportExporter())));
   }
 
   // Makes an Observation with two string parts, both of which have the
@@ -248,7 +249,7 @@ class ReportGeneratorAbstractTest : public ::testing::Test {
     // [kDayIndex, kDayIndex].
     EXPECT_EQ(store::kOK,
               report_store_->StartNewReport(
-                  testing::kDayIndex, testing::kDayIndex, true, HISTOGRAM,
+                  testing::kDayIndex, testing::kDayIndex, true, "", HISTOGRAM,
                   {(uint32_t)variable_index}, &report_id_));
 
     // Generate the report
