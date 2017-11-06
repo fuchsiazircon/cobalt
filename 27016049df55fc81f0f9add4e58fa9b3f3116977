@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4f956bd0_66285175",
+        "filename": "config/config_parser/src/config_parser/config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-11-06T20:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94880583_63ab7135",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "27016049df55fc81f0f9add4e58fa9b3f3116977",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14b02cb8_3e51c5fc",
         "filename": "config/config_parser/src/config_parser/config_reader.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-03T21:34:15Z",
       "side": 1,
       "message": "This seems like a factory:\n\nnewConfigDirReader(configDir string) (r *configDirReader, err error)",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 26
+      },
+      "revId": "27016049df55fc81f0f9add4e58fa9b3f3116977",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fecda6e5_5c602145",
+        "filename": "config/config_parser/src/config_parser/config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-11-06T20:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14b02cb8_3e51c5fc",
       "range": {
         "startLine": 54,
         "startChar": 5,
