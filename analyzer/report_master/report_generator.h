@@ -73,7 +73,7 @@ class ReportGenerator {
   //
   // The |sequence_num| field of the |report_id| specifies the position of this
   // report in its dependency chain. If |sequence_num| is greater than zero
-  // than all previous reports in the chain (that is reports with smaller
+  // then all previous reports in the chain (that is reports with smaller
   // sequence numbers) must already have been completed.
   //
   // The ReportGenerator will read the Observations to be analyzed from the
