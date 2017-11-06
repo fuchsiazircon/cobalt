@@ -33,9 +33,9 @@ TEST(ReportMasterServiceFriendTest, AuthEnforcerTest) {
   std::shared_ptr<grpc::ServerCredentials> server_credentials;
   std::shared_ptr<AuthEnforcer> auth_enforcer(new NegativeEnforcer());
 
-  ReportMasterService service(0, observation_store, report_store,
-                              analyzer_config, server_credentials,
-                              auth_enforcer);
+  ReportMasterService service(
+      0, observation_store, report_store, analyzer_config, server_credentials,
+      auth_enforcer, std::unique_ptr<ReportExporter>(new ReportExporter));
 
   StartReportRequest start_request;
   StartReportResponse start_response;

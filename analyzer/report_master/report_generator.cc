@@ -88,10 +88,12 @@ grpc::Status CheckStatusFromGet(Status status, const ReportId& report_id) {
 ReportGenerator::ReportGenerator(
     std::shared_ptr<config::AnalyzerConfig> analyzer_config,
     std::shared_ptr<ObservationStore> observation_store,
-    std::shared_ptr<ReportStore> report_store)
+    std::shared_ptr<ReportStore> report_store,
+    std::unique_ptr<ReportExporter> report_exporter)
     : analyzer_config_(analyzer_config),
       observation_store_(observation_store),
-      report_store_(report_store) {}
+      report_store_(report_store),
+      report_exporter_(std::move(report_exporter)) {}
 
 grpc::Status ReportGenerator::GenerateReport(const ReportId& report_id) {
   // Fetch ReportMetadata
@@ -171,8 +173,9 @@ grpc::Status ReportGenerator::GenerateReport(const ReportId& report_id) {
   switch (metadata.report_type()) {
     case HISTOGRAM:
       return GenerateHistogramReport(
-          report_id, *report_config, *metric, std::move(variables),
-          metadata.first_day_index(), metadata.last_day_index());
+          report_id, *report_config, metadata.export_name(), *metric,
+          std::move(variables), metadata.first_day_index(),
+          metadata.last_day_index());
     case JOINT: {
       std::ostringstream stream;
       stream << "Report type JOINT is not yet implemented "
@@ -195,8 +198,9 @@ grpc::Status ReportGenerator::GenerateReport(const ReportId& report_id) {
 
 grpc::Status ReportGenerator::GenerateHistogramReport(
     const ReportId& report_id, const ReportConfig& report_config,
-    const Metric& metric, std::vector<Variable> variables,
-    uint32_t start_day_index, uint32_t end_day_index) {
+    const std::string& export_name, const Metric& metric,
+    std::vector<Variable> variables, uint32_t start_day_index,
+    uint32_t end_day_index) {
   if (start_day_index > end_day_index) {
     std::ostringstream stream;
     stream << "Invalid arguments: start_day_index=" << start_day_index << ">"
@@ -305,7 +309,9 @@ grpc::Status ReportGenerator::GenerateHistogramReport(
     }
   }
 
-  return grpc::Status::OK;
+  // Export the report using the ReportExporter.
+  return report_exporter_->ExportHistogramReport(report_config, export_name,
+                                                 report_rows);
 }
 
 grpc::Status ReportGenerator::BuildVariableList(
