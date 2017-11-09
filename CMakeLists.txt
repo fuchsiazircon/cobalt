@@ -554,6 +554,81 @@ endmacro()
 # Third-party directories that we include using the simpler add_subdirectory method
 include_directories(BEFORE SYSTEM "${CMAKE_CURRENT_SOURCE_DIR}/third_party/lossmin")
 add_subdirectory(third_party/lossmin/lossmin)
+add_subdirectory(third_party/curl)
+link_directories(${CMAKE_BINARY_DIR}/third_party/curl)
+include_directories(${CMAKE_BINARY_DIR}/third_party/curl)
+
+# Build jsoncpp as an external project.
+set(JSONCPP_INSTALL_DIR ${CMAKE_BINARY_DIR}/third_party/jsoncpp)
+set(JSONCPP_INCLUDE_DIR ${JSONCPP_INSTALL_DIR}/include)
+set(JSONCPP_LIB_DIR ${JSONCPP_INSTALL_DIR}/lib)
+ExternalProject_Add(jsoncpp_external_project
+                    SOURCE_DIR  ${CMAKE_SOURCE_DIR}/third_party/jsoncpp
+                    PREFIX      ${JSONCPP_INSTALL_DIR}
+                    INSTALL_DIR ${JSONCPP_INSTALL_DIR}
+                    CMAKE_ARGS  -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
+                                -DCMAKE_CXX_FLAGS=${CMAKE_CXX_FLAGS}
+                                -DCMAKE_INSTALL_PREFIX:PATH=${JSONCPP_INSTALL_DIR}
+                                -Wno-sign-compare
+                                -Wno-ignored-qualifiers
+                                -Wno-deprecated-register
+                                -Wno-unused-function
+                                -Wno-unused-local-typedef
+                                -Wno-missing-field-initializers
+                                -Wno-enum-compare-switch
+                                -Wno-unused-local-typedef
+                   )
+include_directories(BEFORE SYSTEM ${JSONCPP_INCLUDE_DIR})
+link_directories(${JSONCPP_LIB_DIR})
+
+
+# Build google_api_cpp_client as an external project.
+#set(GOOGLE_API_CPP_CLIENT_INSTALL_DIR ${CMAKE_BINARY_DIR}/third_party/google_api_cpp_client)
+#set(GOOGLE_API_CPP_CLIENT_INCLUDE_DIR ${GOOGLE_API_CPP_CLIENT_INSTALL_DIR}/src/google_api_cpp_client_external_project-build/include)
+#set(GOOGLE_API_CPP_CLIENT_LIB_DIR ${GOOGLE_API_CPP_CLIENT_INSTALL_DIR}/src/google_api_cpp_client_external_project-build/lib)
+#ExternalProject_Add(google_api_cpp_client_external_project
+#                    SOURCE_DIR  ${CMAKE_SOURCE_DIR}/third_party/google_api_cpp_client
+#                    PREFIX      ${GOOGLE_API_CPP_CLIENT_INSTALL_DIR}
+#                    INSTALL_DIR ${GOOGLE_API_CPP_CLIENT_INSTALL_DIR}
+#                    CMAKE_ARGS  -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
+#                                -DCMAKE_CXX_FLAGS=${CMAKE_CXX_FLAGS}
+#                                -DCMAKE_INSTALL_PREFIX:PATH=${GOOGLE_API_CPP_CLIENT_INSTALL_DIR}
+#                                -DCURL_INCLUDE_DIRS=${CMAKE_SOURCE_DIR}/third_party/curl/include
+#                                -DCURL_INCLUDE_DIRS=${CMAKE_BINARY_DIR}/third_party/curl
+#                                -DGFLAGS_INCLUDE_DIRS=${GFLAGS_INCLUDE_DIR}
+#                                -DGLOG_INCLUDE_DIRS=${GLOG_INCLUDE_DIR}
+#                                -DGTEST_INCLUDE_DIRS=${GTEST_INCLUDE_DIR}
+#                                -DJSONCPP_INCLUDE_DIRS=${JSONCPP_INCLUDE_DIR}
+#                                -DOTHER_INCLUDE_DIRS=${BORINGSSL_INCLUDE_DIR}
+#                                -Dgoogleapis_build_samples=OFF
+#                                -Dgoogleapis_build_service_apis=ON
+#                                -Wno-sign-compare
+#                                -Wno-ignored-qualifiers
+#                                -Wno-deprecated-register
+#                                -Wno-unused-function
+#                                -Wno-unused-local-typedef
+#                                -Wno-missing-field-initializers
+#                                -Wno-enum-compare-switch
+#                                -Wno-unused-local-typedef
+#                    DEPENDS     gflags_external_project
+#                    DEPENDS     glog_external_project
+#                    DEPENDS     gtest_external_project
+#                    DEPENDS     jsoncpp_external_project
+#                   )
+#include_directories(${GOOGLE_API_CPP_CLIENT_INCLUDE_DIR})
+include_directories(${CMAKE_SOURCE_DIR}/third_party/google_api_cpp_client/src)
+include_directories(${CMAKE_SOURCE_DIR}/third_party/google_api_cpp_client/service_apis/storage)
+#link_directories(${GOOGLE_API_CPP_CLIENT_LIB_DIR})
+set(CURL_INCLUDE_DIRS ${CMAKE_SOURCE_DIR}/third_party/curl/include)
+set(CURL_INCLUDE_DIRS ${CMAKE_BINARY_DIR}/third_party/curl)
+set(GFLAGS_INCLUDE_DIRS ${GFLAGS_INCLUDE_DIR})
+set(GLOG_INCLUDE_DIRS ${GLOG_INCLUDE_DIR})
+set(GTEST_INCLUDE_DIRS ${GTEST_INCLUDE_DIR})
+set(JSONCPP_INCLUDE_DIRS ${JSONCPP_INCLUDE_DIR})
+set(OTHER_INCLUDE_DIRS ${BORINGSSL_INCLUDE_DIR})
+set(googleapis_build_samples false)
+set(googleapis_build_service_apis true)
+add_subdirectory(third_party/google_api_cpp_client)
 
 # Project directories
 add_subdirectory(algorithms)
