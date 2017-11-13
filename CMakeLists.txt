@@ -554,6 +554,8 @@ endmacro()
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/third_party/lossmin)
 include_directories(${CMAKE_BINARY_DIR}/third_party/curl)
 include_directories(${CMAKE_SOURCE_DIR}/third_party/jsoncpp/include)
+include_directories(${CMAKE_SOURCE_DIR}/third_party/google-api-cpp-client/src)
+include_directories(${CMAKE_SOURCE_DIR}/third_party/google-api-cpp-client/service_apis/storage)
 
 # Project directories
 add_subdirectory(algorithms)
