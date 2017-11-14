@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eda41f4b_49d436c1",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-11-14T00:32:55Z",
+      "side": 1,
+      "message": "include \"cobalt\" somehow?",
+      "range": {
+        "startLine": 68,
+        "startChar": 35,
+        "endLine": 68,
+        "endChar": 41
+      },
+      "revId": "275bedbf148d02c316a4e69781e8e2cb5f33d21f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
