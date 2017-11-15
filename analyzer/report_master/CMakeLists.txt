@@ -40,6 +40,7 @@ add_library(analyzer_report_master_lib
             auth_enforcer.cc
             histogram_analysis_engine.cc
             report_executor.cc
+            report_exporter.cc
             report_generator.cc
             report_master_service.cc
             ${COBALT_PROTO_HDRS} ${CONFIG_PROTO_HDRS} ${REPORT_PROTO_HDRS} )
