@@ -40,6 +40,7 @@ add_library(analyzer_report_master_lib
             auth_enforcer.cc
             histogram_analysis_engine.cc
             report_executor.cc
+            report_exporter.cc
             report_generator.cc
             report_master_service.cc
             report_serializer.cc
