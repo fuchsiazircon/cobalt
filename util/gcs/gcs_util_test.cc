@@ -24,22 +24,20 @@ namespace gcs {
 TEST(GcUtilTest, SmokeTest) {
   GcsUtil gcs_util;
   /*
-   setenv("GRPC_DEFAULT_SSL_ROOTS_FILE_PATH",
-          "<cobalt_root_dir>/third_party/grpc/etc/roots.pem", 1);
-   setenv("GOOGLE_APPLICATION_CREDENTIALS",
-          "<path to some service account key file>",
-          1);
-   ASSERT_TRUE(gcs_util.InitFromDefaultPaths());
-   std::string data("Glory glory hallelulyah!");
-   //ASSERT_TRUE(gcs_util.Ping("fuchsia-cobalt-testing"));
-   ASSERT_TRUE(gcs_util.Upload("rudominer-cobalt-test-1", "glory", "text/plain",
-                               data.data(), data.size()));
-   ASSERT_TRUE(gcs_util.Upload("rudominer-cobalt-test-1", "glory2",
-   "text/plain",
-                               data.data(), data.size()));
-   ASSERT_TRUE(gcs_util.Ping("fuchsia-cobalt-testing"));
-   ASSERT_TRUE(gcs_util.Ping("fuchsia-cobalt-testing"));
-   */
+  setenv("GRPC_DEFAULT_SSL_ROOTS_FILE_PATH",
+         "<cobalt_root_dir>/third_party/grpc/etc/roots.pem", 1);
+  setenv("GOOGLE_APPLICATION_CREDENTIALS",
+         "<path to some service account key file>", 1);
+  ASSERT_TRUE(gcs_util.InitFromDefaultPaths());
+  std::string data("Glory glory hallelulyah!");
+  ASSERT_TRUE(gcs_util.Ping("rudominer-cobalt-test-1"));
+  ASSERT_TRUE(gcs_util.Upload("rudominer-cobalt-test-1", "glory", "text/plain",
+                              data.data(), data.size()));
+  ASSERT_TRUE(gcs_util.Upload("rudominer-cobalt-test-1", "glory2", "text/plain",
+                              data.data(), data.size()));
+  ASSERT_TRUE(gcs_util.Ping("rudominer-cobalt-test-1"));
+  ASSERT_TRUE(gcs_util.Ping("rudominer-cobalt-test-1"));
+  */
 }
 
 }  // namespace gcs
