@@ -23,6 +23,7 @@
 #include <vector>
 
 #include "./observation.pb.h"
+#include "analyzer/report_master/report_exporter.h"
 #include "encoder/client_secret.h"
 #include "encoder/encoder.h"
 #include "encoder/project_context.h"
@@ -127,6 +128,28 @@ element {
 }
 
 )";
+
+// An implementation of GcsUploadInterface that saves its parameters and
+// returns OK.
+struct FakeGcsUploader : public GcsUploadInterface {
+  grpc::Status UploadToGCS(const std::string& bucket, const std::string& path,
+                           const std::string& mime_type,
+                           const std::string& serialized_report) override {
+    this->upload_was_invoked = true;
+    this->bucket = bucket;
+    this->path = path;
+    this->mime_type = mime_type;
+    this->serialized_report = serialized_report;
+    return grpc::Status::OK;
+  }
+
+  bool upload_was_invoked = false;
+  std::string bucket;
+  std::string path;
+  std::string mime_type;
+  std::string serialized_report;
+};
+
 }  // namespace testing
 
 // ReportGeneratorAbstractTest is templatized on the parameter
@@ -140,7 +163,8 @@ class ReportGeneratorAbstractTest : public ::testing::Test {
   ReportGeneratorAbstractTest()
       : data_store_(StoreFactoryClass::NewStore()),
         observation_store_(new store::ObservationStore(data_store_)),
-        report_store_(new store::ReportStore(data_store_)) {
+        report_store_(new store::ReportStore(data_store_)),
+        fake_uploader_(new testing::FakeGcsUploader()) {
     report_id_.set_customer_id(testing::kCustomerId);
     report_id_.set_project_id(testing::kProjectId);
     report_id_.set_report_config_id(testing::kReportConfigId);
@@ -186,8 +210,11 @@ class ReportGeneratorAbstractTest : public ::testing::Test {
                                    report_config_registry));
 
     // Make the ReportGenerator
-    report_generator_.reset(new ReportGenerator(
-        analyzer_config, observation_store_, report_store_));
+    std::unique_ptr<ReportExporter> report_exporter(
+        new ReportExporter(fake_uploader_));
+    report_generator_.reset(
+        new ReportGenerator(analyzer_config, observation_store_, report_store_,
+                            std::move(report_exporter)));
   }
 
   // Makes an Observation with two string parts, both of which have the
@@ -357,6 +384,7 @@ class ReportGeneratorAbstractTest : public ::testing::Test {
   std::shared_ptr<store::ObservationStore> observation_store_;
   std::shared_ptr<store::ReportStore> report_store_;
   std::unique_ptr<ReportGenerator> report_generator_;
+  std::shared_ptr<testing::FakeGcsUploader> fake_uploader_;
 };
 
 TYPED_TEST_CASE_P(ReportGeneratorAbstractTest);
