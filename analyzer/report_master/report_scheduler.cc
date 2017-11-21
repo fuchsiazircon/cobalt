@@ -1,0 +1,208 @@
+// Copyright 2017 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "analyzer/report_master/report_scheduler.h"
+
+#include <utility>
+
+#include "config/encodings.pb.h"
+#include "config/metrics.pb.h"
+#include "gflags/gflags.h"
+#include "glog/logging.h"
+#include "util/datetime_util.h"
+
+namespace cobalt {
+namespace analyzer {
+
+using util::SystemClock;
+using util::TimeToDayIndex;
+
+DEFINE_uint32(daily_report_makeup_days, 30,
+              "The number of days in the past that the ReportMaster should "
+              "look to find missed scheduled reports to make up. Must be less "
+              "than 1000 or we will CHECK fail.");
+
+namespace {
+// Returns a human-readable respresentation of the report config ID.
+// Used in forming error messages.
+std::string IdString(const ReportConfig& report_config) {
+  std::ostringstream stream;
+  stream << "(" << report_config.customer_id() << ","
+         << report_config.project_id() << "," << report_config.id() << ")";
+  return stream.str();
+}
+}  // namespace
+
+ReportScheduler::ReportScheduler(
+    std::shared_ptr<config::AnalyzerConfig> analyzer_config,
+    std::shared_ptr<store::ReportStore> report_store,
+    ReportMasterService* report_master_service,
+    std::chrono::milliseconds sleep_interval)
+    : analyzer_config_(analyzer_config),
+      report_store_(report_store),
+      report_master_service_(report_master_service),
+      clock_(new SystemClock()),
+      sleep_interval_(sleep_interval) {
+  CHECK(FLAGS_daily_report_makeup_days < 1000);
+}
+
+ReportScheduler::~ReportScheduler() {
+  {
+    std::lock_guard<std::mutex> lock(mutex_);
+    shut_down_ = true;
+    if (!scheduler_thread_.joinable()) {
+      return;
+    }
+  }
+  scheduler_thread_.join();
+}
+
+void ReportScheduler::Start() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  shut_down_ = false;
+  std::thread t([this] { this->Run(); });
+  scheduler_thread_ = std::move(t);
+}
+
+void ReportScheduler::Run() {
+  while (!shut_down_) {
+    Sleep();
+    if (shut_down_) {
+      return;
+    }
+    ProcessReports();
+  }
+}
+
+void ReportScheduler::Sleep() {
+  // Note: We invoke the real system clock here, not clock_->now().
+  // This is because even in a test we want to use the real system clock to
+  // compute wakeup_time because std::condition_varaible::wait_until() always
+  // uses the real system clock. A test is able to control the sleep time by
+  // setting the value of sleep_interval_.
+  auto wakeup_time = std::chrono::system_clock::now() + sleep_interval_;
+  VLOG(3) << "ReportScheduler sleeping for " << sleep_interval_.count() << "ms";
+  std::unique_lock<std::mutex> lock(mutex_);
+  // Sleep until wakeup_time or shut_down_ = true.
+  shut_down_notifier_.wait_until(lock, wakeup_time,
+                                 [this] { return this->shut_down_.load(); });
+}
+
+void ReportScheduler::ProcessReports() {
+  std::time_t current_time =
+      std::chrono::system_clock::to_time_t(clock_->now());
+  uint32_t current_day_index = TimeToDayIndex(current_time, Metric::UTC);
+  for (const ReportConfig& report_config :
+       *analyzer_config_->report_configs()) {
+    if (shut_down_) {
+      return;
+    }
+    ProcessOneReport(report_config, current_day_index);
+  }
+}
+
+void ReportScheduler::ProcessOneReport(const ReportConfig& report_config,
+                                       uint32_t current_day_index) {
+  switch (report_config.aggregation_epoch_type()) {
+    case DAY:
+      ProcessDailyReport(report_config, current_day_index);
+      return;
+
+    case WEEK:
+      ProcessWeeklyReport(report_config, current_day_index);
+      return;
+
+    case MONTH:
+      ProcessMonthlyReport(report_config, current_day_index);
+      return;
+
+    default: {
+      LOG(ERROR) << "Unrecognized aggregatoin_epoch_type: "
+                 << report_config.aggregation_epoch_type() << "In ReportConfig "
+                 << IdString(report_config);
+      return;
+    }
+  }
+}
+
+void ReportScheduler::ProcessDailyReport(const ReportConfig& report_config,
+                                         uint32_t current_day_index) {
+  for (uint32_t day_index = current_day_index - FLAGS_daily_report_makeup_days;
+       day_index <= current_day_index; day_index++) {
+    if (shut_down_) {
+      return;
+    }
+    if (ShouldStartDailyReportNow(report_config, day_index,
+                                  current_day_index)) {
+      StartReportNow(report_config, day_index, day_index);
+    }
+  }
+}
+
+void ReportScheduler::ProcessWeeklyReport(const ReportConfig& report_config,
+                                          uint32_t current_day_index) {
+  LOG(ERROR)
+      << "Scheduling of weekly reports is not yet implemented. ReportConfig: "
+      << IdString(report_config);
+  return;
+}
+
+void ReportScheduler::ProcessMonthlyReport(const ReportConfig& report_config,
+                                           uint32_t current_day_index) {
+  LOG(ERROR)
+      << "Scheduling of monthly reports is not yet implemented. ReportConfig: "
+      << IdString(report_config);
+  return;
+}
+
+bool ReportScheduler::ShouldStartDailyReportNow(
+    const ReportConfig& report_config, uint32_t day_index,
+    uint32_t current_day_index) {
+  if (day_index > current_day_index) {
+    return false;
+  }
+  if (report_config.report_delay_days() > 100) {
+    // TODO(rudominer) LOG(ERROR). And change name of report_delay_days to
+    // report_finalization_buffer_days and add comment that it must be
+    // less than 100 and add validation at config validation time.
+    return false;
+  }
+  if (day_index > current_day_index - report_config.report_delay_days()) {
+    return !report_history_->InProgress(report_config, day_index, day_index);
+  }
+  return !report_history_->CompletedSuccessfully(report_config, day_index,
+                                                 day_index);
+  return false;
+}
+
+void ReportScheduler::StartReportNow(const ReportConfig& report_config,
+                                     uint32_t first_day_index,
+                                     uint32_t last_day_index) {
+  StartReportRequest start_request;
+  start_request.set_customer_id(report_config.customer_id());
+  start_request.set_project_id(report_config.project_id());
+  start_request.set_report_config_id(report_config.id());
+  start_request.set_first_day_index(first_day_index);
+  start_request.set_last_day_index(last_day_index);
+  StartReportResponse start_response;
+  const std::string export_name =
+      ReportExportName(report_config, first_day_index, last_day_index);
+  // This is not a one-off report generation. Rather it is scheduled.
+  bool one_off = false;
+  auto status = report_master_service_->StartReportNoAuth(
+      &start_request, one_off, export_name, &start_response);
+}
+
+std::string ReportScheduler::ReportExportName(const ReportConfig& report_config,
+                                              uint32_t first_day_index,
+                                              uint32_t last_day_index) {
+  std::ostringstream stream;
+  stream << "report_" << report_config.customer_id() << "_"
+         << report_config.project_id() << "_" << report_config.id() << "_"
+         << first_day_index << "_" << last_day_index;
+  return stream.str();
+}
+
+}  // namespace analyzer
+}  // namespace cobalt
