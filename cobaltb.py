@@ -103,7 +103,7 @@ def _compound_project_name(args):
 def _setup(args):
   subprocess.check_call(["git", "submodule", "init"])
   subprocess.check_call(["git", "submodule", "update"])
-  subprocess.check_call(["./setup.sh", "-d"])
+  subprocess.check_call(["./setup.sh"])
 
 def _build(args):
   ensureDir(OUT_DIR)
