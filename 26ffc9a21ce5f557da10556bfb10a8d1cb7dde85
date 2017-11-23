@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6d31f4a_9938d1f2",
+        "filename": "setup.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-11-23T03:15:26Z",
+      "side": 1,
+      "message": "Petr, where is the cipd script supposed to come from? This fails on my machine locally and also on the CQ with \n./setup.sh: line 45: /home/rudominer/cobalt/src/cipd: No such file or directory",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "26ffc9a21ce5f557da10556bfb10a8d1cb7dde85",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
