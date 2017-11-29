@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f4de118_d497a3dc",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-11-29T23:05:25Z",
+      "side": 1,
+      "message": "We should surround string values in quotation marks and escape quotes.",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "539bfd66_045b9add",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-11-29T23:05:25Z",
+      "side": 1,
+      "message": "We could put a base64 encoding of blobs.",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "276ceb21_da2b479a",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-11-29T23:05:25Z",
+      "side": 1,
+      "message": "spelling: Unrecognized",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d55963c2_94be5ded",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-11-29T23:05:25Z",
+      "side": 1,
+      "message": "nit: We might end up wanting to change the delimiter character to tabs or maybe even allow our users to choose it. Maybe let\u0027s use a constant somewhere?",
+      "range": {
+        "startLine": 228,
+        "startChar": 19,
+        "endLine": 228,
+        "endChar": 22
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3356c06_aaafc090",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-11-29T23:05:25Z",
+      "side": 1,
+      "message": "nit: Could we put the data type?",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 13
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed5b919d_38f82ad2",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-11-29T23:05:25Z",
+      "side": 1,
+      "message": "Let\u0027s put the variable name in quotation.",
+      "range": {
+        "startLine": 239,
+        "startChar": 17,
+        "endLine": 239,
+        "endChar": 61
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8010cf6_40c6c7a9",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-11-29T23:05:25Z",
+      "side": 1,
+      "message": "According to https://github.com/grpc/grpc/blob/master/doc/statuscodes.md UNIMPLEMENTED seems to refer to the grpc method not being implemented or the wrong number of arguments being passed or some such.\n\nShould we maybe use \"FAILED_PRECONDITION\" or something else?\n\nFeel free to ignore this comment if you think I\u0027m reading the above more restrictively than you think is warranted.",
+      "range": {
+        "startLine": 317,
+        "startChar": 22,
+        "endLine": 317,
+        "endChar": 41
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e760b78_e26245c9",
+        "filename": "analyzer/report_master/report_serializer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-11-29T23:05:25Z",
+      "side": 1,
+      "message": "Maybe turn this into an abstract interface and create a CSVReportSerializer that implements ReportSerializer.",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
