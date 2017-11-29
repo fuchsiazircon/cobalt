@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76beb974_91f986a2",
+        "filename": "analyzer/report_master/report_history_cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-11-29T23:48:55Z",
+      "side": 1,
+      "message": "ignorable: Should we perhaps make this utility available to the rest of our code?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "aa68bd3e8edd9bf7d425253dc97e559c759d7ac5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
