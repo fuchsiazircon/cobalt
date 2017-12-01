@@ -22,6 +22,30 @@
       "revId": "221e2a4b3c29f5ef17b913028df36020c24f1edd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b47d0fe_79a5f27a",
+        "filename": "kubernetes/report_master/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-12-01T01:07:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03e3622e_664bfd40",
+      "range": {
+        "startLine": 27,
+        "startChar": 28,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "221e2a4b3c29f5ef17b913028df36020c24f1edd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
