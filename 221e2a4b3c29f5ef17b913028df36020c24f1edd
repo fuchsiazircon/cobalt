@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03e3622e_664bfd40",
+        "filename": "kubernetes/report_master/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-01T00:58:47Z",
+      "side": 1,
+      "message": "Can you use the form git\u003d\u003cversion\u003e\nto pin a particular version. Otherwise this is non-deterministic.",
+      "range": {
+        "startLine": 27,
+        "startChar": 28,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "221e2a4b3c29f5ef17b913028df36020c24f1edd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
