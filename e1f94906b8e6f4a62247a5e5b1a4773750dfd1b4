@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5b0a60db_9ed3ace6",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-01T03:18:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f4de118_d497a3dc",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "539bfd66_045b9add",
         "filename": "analyzer/report_master/report_serializer.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-29T23:05:25Z",
       "side": 1,
       "message": "We could put a base64 encoding of blobs.",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8db2ebfa_4b2d567c",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-01T03:18:12Z",
+      "side": 1,
+      "message": "We now Base64 encode the Sha256 of the blob.",
+      "parentUuid": "539bfd66_045b9add",
       "range": {
         "startLine": 47,
         "startChar": 13,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6645de60_a1f3a59c",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-01T03:18:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "276ceb21_da2b479a",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d55963c2_94be5ded",
         "filename": "analyzer/report_master/report_serializer.cc",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2017-11-29T23:05:25Z",
       "side": 1,
       "message": "nit: We might end up wanting to change the delimiter character to tabs or maybe even allow our users to choose it. Maybe let\u0027s use a constant somewhere?",
+      "range": {
+        "startLine": 228,
+        "startChar": 19,
+        "endLine": 228,
+        "endChar": 22
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae3ed33_1c51449e",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-01T03:18:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d55963c2_94be5ded",
       "range": {
         "startLine": 228,
         "startChar": 19,
@@ -140,6 +236,54 @@
     },
     {
       "key": {
+        "uuid": "e7e9f506_3f36110a",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-01T03:18:12Z",
+      "side": 1,
+      "message": "I didn\u0027t do that but I did something different. Quotation marks are not allowed in the column header.",
+      "parentUuid": "ed5b919d_38f82ad2",
+      "range": {
+        "startLine": 239,
+        "startChar": 17,
+        "endLine": 239,
+        "endChar": 61
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b5027d_47bad47d",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-01T03:18:12Z",
+      "side": 1,
+      "message": "You want to put the data type as part of the column header? That doesn\u0027t seem like a good idea to me. These column headers are considered to be field names and will be used in Dremel queries.",
+      "parentUuid": "b3356c06_aaafc090",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 13
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8010cf6_40c6c7a9",
         "filename": "analyzer/report_master/report_serializer.cc",
         "patchSetId": 4
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "0ecf71e9_b14a0c21",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-01T03:18:12Z",
+      "side": 1,
+      "message": "Thanks for thinking about that so carefully. I would say your reading may be correct but its fine to abuse the status code here because we are not returning it to any user. It will only be used to print an error message to our log files.",
+      "parentUuid": "d8010cf6_40c6c7a9",
+      "range": {
+        "startLine": 317,
+        "startChar": 22,
+        "endLine": 317,
+        "endChar": 41
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e760b78_e26245c9",
         "filename": "analyzer/report_master/report_serializer.h",
         "patchSetId": 4
@@ -174,6 +342,30 @@
       "writtenOn": "2017-11-29T23:05:25Z",
       "side": 1,
       "message": "Maybe turn this into an abstract interface and create a CSVReportSerializer that implements ReportSerializer.",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "e1f94906b8e6f4a62247a5e5b1a4773750dfd1b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2378ee9d_78ddeec9",
+        "filename": "analyzer/report_master/report_serializer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-01T03:18:12Z",
+      "side": 1,
+      "message": "A ReportSerializer() needs to know how to serialize reports based on their serialization spec within their ReportConfig. See the implementation of ReportSerializer::SerializeReport().\nA CSV serialization spec is currently the only kind of serialization spec but in the future we may have others.\n\nIn other words we need two things:\n(1) A thing that takes a report of any kind and dispatches to the kind of thing that knows how to serialize a report of that kind.\n(2) A thing that knows how to serialize CSV reports.\n\nI am thinking about ReportSerializer() as being (1). Then for (2) rather than creating a separate class I just created a method within ReportSerializer.\n\nSo if we had both CSVReportSerializer and ReportSerializer it wouldn\u0027t be the case that ReportSerializer was abstract. We would have an instance of ReportSerializer that would delegate to an instance of CSVReportSerializer.\n\nNow if you look at the signatures of ReportSerializer::SerializeReport() and ReportSerializer::SerializeReportToCSV() you can see that they are slightly different: SerializeReportToCSV() does not take the ReportExportConfig argument because that argument was only used by SerializeReport() in order to figure out where to dispatch. So It seems like CSVReportSerializer would not be a *subclass* of ReportSerializer.\n\nSo its true that I could make another class called CSVReportSerializer that implements the method SerializeReportToCSV() and then the switch statement in ReportSerializer::SerializeReport() could delegate to that method rather than delegating to another method within ReportSerializer as it currently does. I actually did consider this but it seemed like abstraction without benefit. WDYT?",
+      "parentUuid": "2e760b78_e26245c9",
       "range": {
         "startLine": 26,
         "startChar": 6,
