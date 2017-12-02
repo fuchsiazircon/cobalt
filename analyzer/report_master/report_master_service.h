@@ -99,6 +99,13 @@ class ReportMasterService final : public ReportMaster::Service {
       const QueryReportsRequest* request,
       grpc::WriterInterface<QueryReportsResponse>* writer);
 
+  // If there is a ReportScheduler running and invoking StartReportNoAuth()
+  // on this instance of ReportMasterService, then invoke this method to
+  // give ownership of that ReportScheduler to the ReportMasterService.
+  void set_report_scheduler(std::unique_ptr<ReportScheduler> report_scheduler) {
+    report_scheduler_ = std::move(report_scheduler);
+  }
+
  private:
   // Makes all instantiations of ReportMasterServiceAbstractTest friends.
   template <class X>
@@ -201,6 +208,13 @@ class ReportMasterService final : public ReportMaster::Service {
   std::shared_ptr<grpc::ServerCredentials> server_credentials_;
   std::unique_ptr<grpc::Server> server_;
   std::shared_ptr<AuthEnforcer> auth_enforcer_;
+  // The ReportScheduler contains a pointer back to this ReportMasterService.
+  // The ReportMasterService does not use the ReportScheduler, rather
+  // the ReportScheduler uses the ReportMasterService. But we want all objects
+  // to be owned by the ReportMasterService so that is why this
+  // pointer is here. This may be null if set_report_scheduler() was
+  // never invoked with a non-null ReportScheduler.
+  std::unique_ptr<ReportScheduler> report_scheduler_;
 };
 
 }  // namespace analyzer
