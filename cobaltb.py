@@ -104,6 +104,10 @@ def _setup(args):
   subprocess.check_call(["git", "submodule", "init"])
   subprocess.check_call(["git", "submodule", "update"])
   subprocess.check_call(["./setup.sh"])
+  if (args.dev):
+    subprocess.check_call(["./dev_setup.sh"])
+  else:
+    print "Not running dev-specific setup. Pass -dev for that."
 
 def _build(args):
   ensureDir(OUT_DIR)
@@ -899,6 +903,10 @@ def main():
   sub_parser = subparsers.add_parser('setup', parents=[parent_parser],
     help='Sets up the build environment.')
   sub_parser.set_defaults(func=_setup)
+  sub_parser.add_argument('-dev',
+      help='Set this when running setup on a developer\'s machine as opposed '
+      'to on a build bot. This causes a few additional setup steps to occur.',
+      action='store_true')
 
   ########################################################
   # build command
