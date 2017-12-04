@@ -43,7 +43,7 @@ std::string IdString(const ReportConfig& report_config) {
 ReportScheduler::ReportScheduler(
     std::shared_ptr<config::ReportRegistry> report_registry,
     std::shared_ptr<store::ReportStore> report_store,
-    ReportStarterInterface* report_starter,
+    std::shared_ptr<ReportStarterInterface> report_starter,
     std::chrono::milliseconds sleep_interval)
     : clock_(new SystemClock()),
       report_registry_(report_registry),
