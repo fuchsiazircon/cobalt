@@ -22,6 +22,30 @@
       "revId": "aa68bd3e8edd9bf7d425253dc97e559c759d7ac5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4db858d9_a241dfde",
+        "filename": "analyzer/report_master/report_history_cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-04T02:35:11Z",
+      "side": 1,
+      "message": "Sorry I did ignore this but not on purpose. What you are suggesting is a good idea. I have probably written this function three or four times now. I\u0027ll look into refactoring that in a later CL.",
+      "parentUuid": "76beb974_91f986a2",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "aa68bd3e8edd9bf7d425253dc97e559c759d7ac5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
