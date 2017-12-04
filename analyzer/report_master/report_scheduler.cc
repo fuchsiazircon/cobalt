@@ -43,7 +43,7 @@ std::string IdString(const ReportConfig& report_config) {
 ReportScheduler::ReportScheduler(
     std::shared_ptr<config::ReportRegistry> report_registry,
     std::shared_ptr<store::ReportStore> report_store,
-    ReportStarterInterface* report_starter,
+    std::shared_ptr<ReportStarterInterface> report_starter,
     std::chrono::milliseconds sleep_interval)
     : clock_(new SystemClock()),
       report_registry_(report_registry),
@@ -108,7 +108,13 @@ void ReportScheduler::ProcessReports() {
 
 void ReportScheduler::ProcessOneReport(const ReportConfig& report_config,
                                        uint32_t current_day_index) {
-  switch (report_config.aggregation_epoch_type()) {
+  VLOG(4) << "ReportScheduler processing report_config "
+          << IdString(report_config);
+  if (!report_config.has_scheduling()) {
+    VLOG(4) << "Skpping report_config " << IdString(report_config)
+            << " because it has no SchedulingConfig.";
+  }
+  switch (report_config.scheduling().aggregation_epoch_type()) {
     case DAY:
       ProcessDailyReport(report_config, current_day_index);
       return;
@@ -138,6 +144,9 @@ void ReportScheduler::ProcessDailyReport(const ReportConfig& report_config,
       FLAGS_daily_report_makeup_days >= report_config.report_delay_days()
           ? FLAGS_daily_report_makeup_days
           : report_config.report_delay_days();
+  VLOG(4) << "ReportScheduler considering days in the interval ["
+          << current_day_index - lookback_days << ", " << current_day_index
+          << "]";
   for (uint32_t day_index = current_day_index - lookback_days;
        day_index <= current_day_index; day_index++) {
     if (shut_down_) {
@@ -146,6 +155,10 @@ void ReportScheduler::ProcessDailyReport(const ReportConfig& report_config,
     if (ShouldStartDailyReportNow(report_config, day_index,
                                   current_day_index)) {
       StartReportNow(report_config, day_index, day_index);
+    } else {
+      VLOG(4) << "ShouldStartDailyReportNow() returned false for report_config "
+              << IdString(report_config) << " day_index=" << day_index
+              << " current_day_index=" << current_day_index;
     }
   }
 }
@@ -198,6 +211,8 @@ bool ReportScheduler::ShouldStartDailyReportNow(
 void ReportScheduler::StartReportNow(const ReportConfig& report_config,
                                      uint32_t first_day_index,
                                      uint32_t last_day_index) {
+  VLOG(4) << "ReportScheduler starting report " << IdString(report_config)
+          << " [" << first_day_index << ", " << last_day_index << "]";
   const std::string export_name =
       ReportExportName(report_config, first_day_index, last_day_index);
   ReportId report_id;
