@@ -31,6 +31,10 @@ class ReportStarterInterface {
   virtual ~ReportStarterInterface() = default;
 };
 
+// Forward declare ReportMasterService because report_master_serivce.h and
+// report_scheduler.h include each other.
+class ReportMasterService;
+
 // An implementation of ReportStarterInterface that delegates to an instance
 // of ReportMasterService. This is the implementation used in production.
 class ReportStarter : public ReportStarterInterface {
