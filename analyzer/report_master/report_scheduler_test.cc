@@ -178,7 +178,7 @@ class ReportSchedulerTest : public ::testing::Test {
     report_store_.reset(new ReportStore(data_store_));
     report_starter_.reset(new FakeReportStarter(report_store_));
     scheduler_.reset(new ReportScheduler(report_registry_, report_store_,
-                                         report_starter_.get(),
+                                         report_starter_,
                                          std::chrono::milliseconds(1)));
     clock_.reset(new IncrementingClock());
     clock_->set_time(util::FromUnixSeconds(kStartingTimeSeconds));
@@ -327,7 +327,7 @@ class ReportSchedulerTest : public ::testing::Test {
   std::shared_ptr<DataStore> data_store_;
   std::shared_ptr<ReportStore> report_store_;
   std::shared_ptr<ReportRegistry> report_registry_;
-  std::unique_ptr<FakeReportStarter> report_starter_;
+  std::shared_ptr<FakeReportStarter> report_starter_;
   std::unique_ptr<ReportScheduler> scheduler_;
   std::shared_ptr<IncrementingClock> clock_;
 
