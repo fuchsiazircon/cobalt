@@ -43,7 +43,7 @@ std::string IdString(const ReportConfig& report_config) {
 ReportScheduler::ReportScheduler(
     std::shared_ptr<config::ReportRegistry> report_registry,
     std::shared_ptr<store::ReportStore> report_store,
-    ReportStarterInterface* report_starter,
+    std::shared_ptr<ReportStarterInterface> report_starter,
     std::chrono::milliseconds sleep_interval)
     : clock_(new SystemClock()),
       report_registry_(report_registry),
@@ -107,8 +107,15 @@ void ReportScheduler::ProcessReports() {
 }
 
 void ReportScheduler::ProcessOneReport(const ReportConfig& report_config,
-                                       uint32_t current_day_index) {
-  switch (report_config.aggregation_epoch_type()) {
+                                       int32_t current_day_index) {
+  VLOG(4) << "ReportScheduler processing report_config "
+          << IdString(report_config);
+  if (!report_config.has_scheduling()) {
+    VLOG(4) << "Skpping report_config " << IdString(report_config)
+            << " because it has no SchedulingConfig.";
+    return;
+  }
+  switch (report_config.scheduling().aggregation_epoch_type()) {
     case DAY:
       ProcessDailyReport(report_config, current_day_index);
       return;
@@ -123,22 +130,33 @@ void ReportScheduler::ProcessOneReport(const ReportConfig& report_config,
 
     default: {
       LOG(ERROR) << "Unrecognized aggregatoin_epoch_type: "
-                 << report_config.aggregation_epoch_type() << "In ReportConfig "
-                 << IdString(report_config);
+                 << report_config.scheduling().aggregation_epoch_type()
+                 << "In ReportConfig " << IdString(report_config);
       return;
     }
   }
 }
 
 void ReportScheduler::ProcessDailyReport(const ReportConfig& report_config,
-                                         uint32_t current_day_index) {
+                                         int32_t current_day_index) {
   // Look back a number of days equal to the maximum of daily_report_makeup_days
   // and report_finalization_days.
-  uint32_t lookback_days =
-      FLAGS_daily_report_makeup_days >= report_config.report_delay_days()
-          ? FLAGS_daily_report_makeup_days
-          : report_config.report_delay_days();
-  for (uint32_t day_index = current_day_index - lookback_days;
+  auto scheduling = report_config.scheduling();
+  if (report_config.scheduling().report_finalization_days() > 20) {
+    LOG(ERROR) << "Invalid ReportConfig: " << IdString(report_config)
+               << " report_finalization_days too large: "
+               << report_config.scheduling().report_finalization_days();
+    return;
+  }
+
+  uint32_t finalization_days = scheduling.report_finalization_days();
+  uint32_t lookback_days = FLAGS_daily_report_makeup_days >= finalization_days
+                               ? FLAGS_daily_report_makeup_days
+                               : finalization_days;
+  VLOG(4) << "ReportScheduler considering days in the interval ["
+          << (int)current_day_index - (int)lookback_days << ", "
+          << current_day_index << "]";
+  for (int32_t day_index = current_day_index - lookback_days;
        day_index <= current_day_index; day_index++) {
     if (shut_down_) {
       return;
@@ -146,12 +164,16 @@ void ReportScheduler::ProcessDailyReport(const ReportConfig& report_config,
     if (ShouldStartDailyReportNow(report_config, day_index,
                                   current_day_index)) {
       StartReportNow(report_config, day_index, day_index);
+    } else {
+      VLOG(4) << "ShouldStartDailyReportNow() returned false for report_config "
+              << IdString(report_config) << " day_index=" << day_index
+              << " current_day_index=" << current_day_index;
     }
   }
 }
 
 void ReportScheduler::ProcessWeeklyReport(const ReportConfig& report_config,
-                                          uint32_t current_day_index) {
+                                          int32_t current_day_index) {
   LOG(ERROR)
       << "Scheduling of weekly reports is not yet implemented. ReportConfig: "
       << IdString(report_config);
@@ -159,7 +181,7 @@ void ReportScheduler::ProcessWeeklyReport(const ReportConfig& report_config,
 }
 
 void ReportScheduler::ProcessMonthlyReport(const ReportConfig& report_config,
-                                           uint32_t current_day_index) {
+                                           int32_t current_day_index) {
   LOG(ERROR)
       << "Scheduling of monthly reports is not yet implemented. ReportConfig: "
       << IdString(report_config);
@@ -167,21 +189,17 @@ void ReportScheduler::ProcessMonthlyReport(const ReportConfig& report_config,
 }
 
 bool ReportScheduler::ShouldStartDailyReportNow(
-    const ReportConfig& report_config, uint32_t day_index,
-    uint32_t current_day_index) {
+    const ReportConfig& report_config, int32_t day_index,
+    int32_t current_day_index) {
   if (day_index > current_day_index) {
     LOG(ERROR) << "Unexpected condition: " << day_index
                << " = day_index > current_day_index = " << current_day_index
                << " for ReportConfig " << IdString(report_config);
     return false;
   }
-  if (report_config.report_delay_days() > 100) {
-    LOG(ERROR) << "Invalid ReportConfig: " << IdString(report_config)
-               << " report_delay_days too large: "
-               << report_config.report_delay_days();
-    return false;
-  }
-  if (day_index > current_day_index - report_config.report_delay_days()) {
+  if (day_index >
+      current_day_index -
+          (int32_t)report_config.scheduling().report_finalization_days()) {
     // We want to generate the report repeatedly during the report finalization
     // period, but we don't want to start it again now if we previously started
     // it and that hasn't completed.
@@ -196,8 +214,10 @@ bool ReportScheduler::ShouldStartDailyReportNow(
 }
 
 void ReportScheduler::StartReportNow(const ReportConfig& report_config,
-                                     uint32_t first_day_index,
-                                     uint32_t last_day_index) {
+                                     int32_t first_day_index,
+                                     int32_t last_day_index) {
+  VLOG(4) << "ReportScheduler starting report " << IdString(report_config)
+          << " [" << first_day_index << ", " << last_day_index << "]";
   const std::string export_name =
       ReportExportName(report_config, first_day_index, last_day_index);
   ReportId report_id;
@@ -217,8 +237,8 @@ void ReportScheduler::StartReportNow(const ReportConfig& report_config,
 }
 
 std::string ReportScheduler::ReportExportName(const ReportConfig& report_config,
-                                              uint32_t first_day_index,
-                                              uint32_t last_day_index) {
+                                              int32_t first_day_index,
+                                              int32_t last_day_index) {
   std::ostringstream stream;
   stream << "report_" << report_config.customer_id() << "_"
          << report_config.project_id() << "_" << report_config.id() << "_"
@@ -237,8 +257,8 @@ ReportStarter::ReportStarter(ReportMasterService* report_master_service)
     : report_master_service_(report_master_service) {}
 
 grpc::Status ReportStarter::StartReport(const ReportConfig& report_config,
-                                        uint32_t first_day_index,
-                                        uint32_t last_day_index,
+                                        int32_t first_day_index,
+                                        int32_t last_day_index,
                                         const std::string& export_name,
                                         ReportId* report_id_out) {
   StartReportRequest start_request;

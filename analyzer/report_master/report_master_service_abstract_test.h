@@ -194,6 +194,8 @@ element {
   variable {
     metric_part: "Part1"
   }
+  scheduling {
+  }
 }
 
 # ReportConfig 2 specifies a report with 2 variables: Both parts of Metric 2.
@@ -299,6 +301,7 @@ class ReportMasterServiceAbstractTest : public ::testing::Test {
     EXPECT_EQ(config::kOK, report_parse_result.second);
     std::shared_ptr<config::ReportRegistry> report_config_registry(
         report_parse_result.first.release());
+    report_config_registry_ = report_config_registry;
 
     // Make a ProjectContext
     project_.reset(new encoder::ProjectContext(
@@ -307,7 +310,7 @@ class ReportMasterServiceAbstractTest : public ::testing::Test {
     // Make an AnalyzerConfig
     std::shared_ptr<config::AnalyzerConfig> analyzer_config(
         new config::AnalyzerConfig(encoding_config_registry, metric_registry,
-                                   report_config_registry));
+                                   report_config_registry_));
 
     std::shared_ptr<AuthEnforcer> auth_enforcer(new NullEnforcer());
     report_master_service_.reset(new ReportMasterService(
@@ -608,6 +611,7 @@ class ReportMasterServiceAbstractTest : public ::testing::Test {
   std::shared_ptr<store::ReportStore> report_store_;
   std::unique_ptr<ReportMasterService> report_master_service_;
   std::shared_ptr<util::IncrementingClock> clock_;
+  std::shared_ptr<config::ReportRegistry> report_config_registry_;
 };
 
 TYPED_TEST_CASE_P(ReportMasterServiceAbstractTest);
@@ -829,8 +833,8 @@ TYPED_TEST_P(ReportMasterServiceAbstractTest, E2EWithIndexLabels) {
     auto count = report.rows().rows(i).histogram().count_estimate();
     auto label = report.rows().rows(i).histogram().label();
     auto expected_count = (index < 50 ? index + 1 : 0);
-    EXPECT_EQ(expected_count, count) << "i=" << i << ", index=" << index
-                                     << ", count=" << count;
+    EXPECT_EQ(expected_count, count)
+        << "i=" << i << ", index=" << index << ", count=" << count;
     switch (index) {
       case 0:
         EXPECT_EQ("Event A", label);
@@ -903,8 +907,60 @@ TYPED_TEST_P(ReportMasterServiceAbstractTest, QueryReportsTest) {
   }
 }
 
+// TODO
+TYPED_TEST_P(ReportMasterServiceAbstractTest, EnableReportScheduling) {
+  /// We construct a ReportScheduler that uses our ReportMasterService as
+  // its ReportStarter.
+  std::shared_ptr<ReportStarter> report_starter(
+      new ReportStarter(this->report_master_service_.get()));
+  std::unique_ptr<ReportScheduler> report_scheduler(
+      new ReportScheduler(this->report_config_registry_, this->report_store_,
+                          report_starter, std::chrono::milliseconds(1)));
+
+  // We arrange that the ReportScheduler loops every 1 ms and that each ms
+  // it simulates 4 hours of time passing.
+  std::shared_ptr<util::IncrementingClock> clock(new util::IncrementingClock());
+  std::chrono::system_clock::time_point start_time =
+      util::FromUnixSeconds(kFixedTimeSeconds);
+  clock->set_time(start_time);
+  clock->set_increment(std::chrono::seconds(60 * 60 * 4));
+  report_scheduler->SetClockForTesting(clock);
+
+  // We arrange for the scheduler thread to notify this thread after 10
+  // days of simulated time has occurred.
+  std::mutex mu;
+  std::condition_variable cv;
+  bool done = false;
+  std::chrono::system_clock::time_point stop_time =
+      start_time + std::chrono::hours(24 * 10);
+
+  clock->set_callback(
+      [&cv, &mu, &done,
+       stop_time](std::chrono::system_clock::time_point simulated_time) {
+        if (simulated_time > stop_time) {
+          std::lock_guard<std::mutex> lock(mu);
+          done = true;
+          cv.notify_all();
+        }
+      });
+
+  // Start the scheduler thread.
+  report_scheduler->Start();
+
+  // We wait for the scheduler thread to notify this thread that 10 days of
+  // simulated time has occurred.
+  {
+    std::unique_lock<std::mutex> lock(mu);
+    cv.wait(lock, [&done] { return done; });
+  }
+
+  // We delete the ReportScheduler, which stops the scheduler thread.
+  report_scheduler.reset();
+}
+
 REGISTER_TYPED_TEST_CASE_P(ReportMasterServiceAbstractTest, StartAndGetReports,
-                           E2EWithIndexLabels, QueryReportsTest);
+                           E2EWithIndexLabels, QueryReportsTest,
+                           EnableReportScheduling);
 
 }  // namespace analyzer
 }  // namespace cobalt

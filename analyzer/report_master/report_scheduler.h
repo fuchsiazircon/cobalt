@@ -23,13 +23,17 @@ namespace analyzer {
 class ReportStarterInterface {
  public:
   virtual grpc::Status StartReport(const ReportConfig& report_config,
-                                   uint32_t first_day_index,
-                                   uint32_t last_day_index,
+                                   int32_t first_day_index,
+                                   int32_t last_day_index,
                                    const std::string& export_name,
                                    ReportId* report_id_out) = 0;
 
   virtual ~ReportStarterInterface() = default;
 };
+
+// Forward declare ReportMasterService because report_master_serivce.h and
+// report_scheduler.h include each other.
+class ReportMasterService;
 
 // An implementation of ReportStarterInterface that delegates to an instance
 // of ReportMasterService. This is the implementation used in production.
@@ -49,9 +53,9 @@ class ReportStarter : public ReportStarterInterface {
 // ReportScheduler periodically runs reports according to their configured
 // schedules.
 //
-// A ReportConfig contains two fields that are relevant to report scheduling:
+// A ReportConfig contains a ReportSchedulingConfig that contains two fields
+// that influence report scheduling:
 // |aggreggation_epoch_type| and |report_finalization_days|.
-// TODO(rudominer) Rename |report_delay_days| to |report_finalization_days|.
 //
 // There are three aggregation epoch types: DAY, WEEK and MONTH. The DAY type
 // means that each report aggregates the set of Observations from a single day,
@@ -117,8 +121,6 @@ class ReportScheduler {
   // to determine whether a report needs to be run.
   //
   // |report_starter| is used to start the asynchronous generation of reports.
-  // ReportScheduler does not take ownership of report_starter, which must
-  // remain valid until after ReportScheduler is destructed.
   //
   // |sleep_interval| determines the frequency with which ReportScheduler
   // re-reads the registered reports in |analyzer_config| and checks
@@ -126,7 +128,7 @@ class ReportScheduler {
   // minutes.
   ReportScheduler(std::shared_ptr<config::ReportRegistry> report_registry,
                   std::shared_ptr<store::ReportStore> report_store,
-                  ReportStarterInterface* report_starter,
+                  std::shared_ptr<ReportStarterInterface> report_starter,
                   std::chrono::milliseconds sleep_interval =
                       std::chrono::milliseconds(1000 * 60 * 17));
 
@@ -137,6 +139,10 @@ class ReportScheduler {
   // Starts the scheduler thread. Destruct this object to stop the thread.
   // This method must be invoked exactly once.
   void Start();
+
+  void SetClockForTesting(std::shared_ptr<util::ClockInterface> clock) {
+    clock_ = clock;
+  }
 
  private:
   friend class ReportSchedulerTest;
@@ -159,39 +165,37 @@ class ReportScheduler {
   // Invokes ProcessDailyReport, ProcessWeeklyReport or ProcessMonthlyReport
   // as appropriate.
   void ProcessOneReport(const ReportConfig& report_config,
-                        uint32_t current_day_index);
+                        int32_t current_day_index);
 
   // Process one daily report. For each day over the previous 31 days
   // (this may be overridden by FLAGS_daily_report_makeup_days), invokes
   // ShouldStartDailyReportNow() and if that method returns true then invokes
   // StartReportNow().
   void ProcessDailyReport(const ReportConfig& report_config,
-                          uint32_t current_day_index);
+                          int32_t current_day_index);
 
   // Not currently implemented.
   void ProcessWeeklyReport(const ReportConfig& report_config,
-                           uint32_t current_day_index);
+                           int32_t current_day_index);
   // Not currently implemented.
   void ProcessMonthlyReport(const ReportConfig& report_config,
-                            uint32_t current_day_index);
+                            int32_t current_day_index);
 
   // Determines if a report for the given ReportConfig should be run
   // for the given day_index assume the current day index is given
   // by |current_day_index|.
   bool ShouldStartDailyReportNow(const ReportConfig& report_config,
-                                 uint32_t day_index,
-                                 uint32_t current_day_index);
+                                 int32_t day_index, int32_t current_day_index);
 
   // Uses the ReportStarter passed in to the constructor to start the
   // specified report for the specified interval of days.
   void StartReportNow(const ReportConfig& report_config,
-                      uint32_t first_day_index, uint32_t last_day_index);
+                      int32_t first_day_index, int32_t last_day_index);
 
   // Generates the name by which the report with the specified parameters
   // should be exported.
   std::string ReportExportName(const ReportConfig& report_config,
-                               uint32_t first_day_index,
-                               uint32_t last_day_index);
+                               int32_t first_day_index, int32_t last_day_index);
 
   // The clock is abstracted so that friend tests can set a non-system clock.
   std::shared_ptr<util::ClockInterface> clock_;
@@ -200,7 +204,7 @@ class ReportScheduler {
   std::thread scheduler_thread_;
 
   std::shared_ptr<config::ReportRegistry> report_registry_;
-  ReportStarterInterface* report_starter_;  // not owned
+  std::shared_ptr<ReportStarterInterface> report_starter_;
   std::unique_ptr<ReportHistoryCache> report_history_;
 
   // How much time to sleep during the Sleep() method.
