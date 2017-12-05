@@ -31,6 +31,10 @@ class ReportStarterInterface {
   virtual ~ReportStarterInterface() = default;
 };
 
+// Forward declare ReportMasterService because report_master_serivce.h and
+// report_scheduler.h include each other.
+class ReportMasterService;
+
 // An implementation of ReportStarterInterface that delegates to an instance
 // of ReportMasterService. This is the implementation used in production.
 class ReportStarter : public ReportStarterInterface {
@@ -49,9 +53,9 @@ class ReportStarter : public ReportStarterInterface {
 // ReportScheduler periodically runs reports according to their configured
 // schedules.
 //
-// A ReportConfig contains two fields that are relevant to report scheduling:
+// A ReportConfig contains a ReportSchedulingConfig that contains two fields
+// that influence report scheduling:
 // |aggreggation_epoch_type| and |report_finalization_days|.
-// TODO(rudominer) Rename |report_delay_days| to |report_finalization_days|.
 //
 // There are three aggregation epoch types: DAY, WEEK and MONTH. The DAY type
 // means that each report aggregates the set of Observations from a single day,
@@ -117,8 +121,6 @@ class ReportScheduler {
   // to determine whether a report needs to be run.
   //
   // |report_starter| is used to start the asynchronous generation of reports.
-  // ReportScheduler does not take ownership of report_starter, which must
-  // remain valid until after ReportScheduler is destructed.
   //
   // |sleep_interval| determines the frequency with which ReportScheduler
   // re-reads the registered reports in |analyzer_config| and checks
@@ -126,7 +128,7 @@ class ReportScheduler {
   // minutes.
   ReportScheduler(std::shared_ptr<config::ReportRegistry> report_registry,
                   std::shared_ptr<store::ReportStore> report_store,
-                  ReportStarterInterface* report_starter,
+                  std::shared_ptr<ReportStarterInterface> report_starter,
                   std::chrono::milliseconds sleep_interval =
                       std::chrono::milliseconds(1000 * 60 * 17));
 
@@ -137,6 +139,10 @@ class ReportScheduler {
   // Starts the scheduler thread. Destruct this object to stop the thread.
   // This method must be invoked exactly once.
   void Start();
+
+  void SetClockForTesting(std::shared_ptr<util::ClockInterface> clock) {
+    clock_ = clock;
+  }
 
  private:
   friend class ReportSchedulerTest;
@@ -200,7 +206,7 @@ class ReportScheduler {
   std::thread scheduler_thread_;
 
   std::shared_ptr<config::ReportRegistry> report_registry_;
-  ReportStarterInterface* report_starter_;  // not owned
+  std::shared_ptr<ReportStarterInterface> report_starter_;
   std::unique_ptr<ReportHistoryCache> report_history_;
 
   // How much time to sleep during the Sleep() method.
