@@ -8,6 +8,9 @@ infra/cmake/${platform} version:3.10.0
 # Clang
 fuchsia/clang/${platform} git_revision:597fe911c137f5d3ccd6678925a0848d2cc1455e
 
+# sysroot
+fuchsia/sysroot/${platform} git_revision:a96053c799a0f1ad0b7e8ab8199edbfa18adcbb6
+
 # Ninja
 @Subdir bin
 infra/ninja/${platform} version:1.8.2
