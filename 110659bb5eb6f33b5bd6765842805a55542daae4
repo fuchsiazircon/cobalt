@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea70ac26_5cd05e47",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2017-12-06T08:03:43Z",
+      "side": 1,
+      "message": "You want -DCMAKE_SYSROOT\u003d${CMAKE_SOURCE_DIR}/sysroot.",
+      "range": {
+        "startLine": 29,
+        "startChar": 85,
+        "endLine": 29,
+        "endChar": 122
+      },
+      "revId": "110659bb5eb6f33b5bd6765842805a55542daae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b9b9333_cc86df84",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5050
+      },
+      "writtenOn": "2017-12-06T08:03:43Z",
+      "side": 1,
+      "message": "This is primarily dependent on your C++ library. If you use libstdc++ you need a version that supports C++14 which the one in our sysroot doesn\u0027t (it\u0027s too old), but libc++ that\u0027s shipped as part of our toolchain does.",
+      "range": {
+        "startLine": 29,
+        "startChar": 123,
+        "endLine": 29,
+        "endChar": 133
+      },
+      "revId": "110659bb5eb6f33b5bd6765842805a55542daae4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
