@@ -50,9 +50,17 @@ spec:
           - containerPort: 443
         volumeMounts:
           - mountPath: /etc/nginx/ssl
-            # The name must match the volumes.name for
-            # report-master-certificate-storage.
+            # The name must match the volumes.name corresponding to the
+            # secret $$REPORT_MASTER_CERTIFICATE_SECRET_NAME$$ below.
             name: report-master-certificate-storage
+            readOnly: true
+            # The mount path below must match the directory part of the
+            # path to which the environment variable
+            # COBALT_GCS_SERVICE_ACCOUNT_CREDENTIALS is set in the Dockerfile.
+          - mountPath: /var/lib/cobalt_gcs_service_account
+            # The name must match the volumes.name corresponding to the
+            # secret $$REPORT_MASTER_GCS_SERVICE_ACCOUNT_SECRET_NAME$$ below.
+            name: report-master-gcs-service-account-key-storage
             readOnly: true
       - name: report-master
         # The URI of a Docker image in a Docker repository.
@@ -78,6 +86,9 @@ spec:
         - name: report-master-certificate-storage
           secret:
             secretName: $$REPORT_MASTER_CERTIFICATE_SECRET_NAME$$
+        - name: report-master-gcs-service-account-key-storage
+          secret:
+            secretName: $$REPORT_MASTER_GCS_SERVICE_ACCOUNT_SECRET_NAME$$
 ---
 # The defintion of the Service
 apiVersion: v1

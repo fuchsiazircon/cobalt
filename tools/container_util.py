@@ -132,10 +132,18 @@ ANALYZER_CONFIG_FILE_NAMES = [
     "registered_reports.txt"
 ]
 
+# The names of Kubernetes secrets.
 ANALYZER_PRIVATE_KEY_SECRET_NAME = "analyzer-private-key"
 SHUFFLER_PRIVATE_KEY_SECRET_NAME = "shuffler-private-key"
 SHUFFLER_CERTIFICATE_SECRET_NAME = "shuffler-certificate-secret"
 REPORT_MASTER_CERTIFICATE_SECRET_NAME = "report-master-certificate-secret"
+REPORT_MASTER_GCS_SERVICE_ACCOUNT_SECRET_NAME = \
+    "report-master-gcs-service-account-secret"
+
+# This must match the file name that is set in the environment variable
+# COBALT_GCS_SERVICE_ACCOUNT_CREDENTIALS in the file
+# //kubernetes/report_master/Dockerfile
+REPORT_MASTER_GCS_SERVICE_ACCOUNT_JSON_FILE_NAME = "gcs_service_account.json"
 
 def _ensure_dir(dir_path):
   """Ensures that the directory at |dir_path| exists. If not it is created.
@@ -348,6 +356,15 @@ def delete_shuffler_private_key_secret(cloud_project_prefix,
       cluster_zone, cluster_name)
   _delete_secret(SHUFFLER_PRIVATE_KEY_SECRET_NAME, context)
 
+
+def create_report_master_gcs_service_account_secret(cloud_project_prefix,
+    cloud_project_name, cluster_zone, cluster_name, path_to_secret_json_file):
+  context = _form_context_name(cloud_project_prefix, cloud_project_name,
+      cluster_zone, cluster_name)
+  _create_secret_from_files(REPORT_MASTER_GCS_SERVICE_ACCOUNT_SECRET_NAME,
+      {REPORT_MASTER_GCS_SERVICE_ACCOUNT_JSON_FILE_NAME:
+          path_to_secret_json_file}, context)
+
 def _start_gke_service(deployment_template_file, deployment_file,
                        token_substitutions, context):
   # Generate the kubernetes deployment file by performing token replacement.
@@ -495,7 +512,9 @@ def start_report_master(cloud_project_prefix,
       '$$ENDPOINT_NAME$$': endpoint_name,
       '$$ENDPOINT_CONFIG_ID$$': endpoint_config_id,
       '$$REPORT_MASTER_CERTIFICATE_SECRET_NAME$$':
-      REPORT_MASTER_CERTIFICATE_SECRET_NAME}
+      REPORT_MASTER_CERTIFICATE_SECRET_NAME,
+      '$$REPORT_MASTER_GCS_SERVICE_ACCOUNT_SECRET_NAME$$':
+      REPORT_MASTER_GCS_SERVICE_ACCOUNT_SECRET_NAME}
   _start_gke_service(REPORT_MASTER_DEPLOYMENT_TEMPLATE_FILE,
                      REPORT_MASTER_DEPLOYMENT_FILE,
                      token_substitutions, context)

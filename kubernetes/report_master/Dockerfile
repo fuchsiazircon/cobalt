@@ -35,5 +35,12 @@ RUN /usr/local/bin/config_parser_bin \
       --repo_url https://cobalt-analytics.googlesource.com/config \
       --output_file /etc/cobalt/config.proto
 
+# The directory part of the path must match the mountPath entry
+# in report_master_deployment.yaml. The filename part must match the
+# variable REPORT_MASTER_GCS_SERVICE_ACCOUNT_JSON_FILE_NAME in the
+# file //util/container_util.py
+ENV COBALT_GCS_SERVICE_ACCOUNT_CREDENTIALS \
+    /var/lib/cobalt_gcs_service_account/gcs_service_account.json
+
 ENTRYPOINT ["analyzer_report_master"]
 EXPOSE 7000

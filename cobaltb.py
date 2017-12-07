@@ -650,6 +650,10 @@ def _deploy_delete_certificate(args):
     print('Unknown job "%s". I only know how to delete certificates for the '
           '"report-master" or the "shuffler".' % args.job)
 
+def _deploy_upload_service_account_keys(args):
+  # TOODO(rudominer) implement this.
+  pass
+
 def _default_shuffler_config_file(cluster_settings):
   if cluster_settings['shuffler_config_file'] :
     return  os.path.join(THIS_DIR, cluster_settings['shuffler_config_file'])
@@ -1533,6 +1537,23 @@ def main():
       help='The job whose certificate you wish to delete. Valid choices: '
            '"report-master", "shuffler". Required.')
   sub_parser.set_defaults(func=_deploy_delete_certificate)
+
+  sub_parser = deploy_subparsers.add_parser('upload_service_account_key',
+      parents=[parent_parser], help='Creates a |secret| object in the '
+      'cluster to store the private key for the ReportMaster\'s '
+      'service account. This is the credential that allows the ReportMaster '
+      'to export reports to Google Cloud Storage. The service account and '
+      'private key must first be created manually through the Google Cloud '
+      'console for the relevant project. The service account must separately '
+      'be granted write permission to any Google Cloud Storage bucket to '
+      'which Cobalt will export reports. Then the private key json file '
+      'should be temporarily downloaded to your machine. This command is used '
+      'to upload it as a Kubernetes secret. After it is uploaded the json '
+      'file should be deleted from your local machine.')
+  sub_parser.set_defaults(func=_deploy_upload_service_account_keys)
+  _add_gke_deployment_args(sub_parser, cluster_settings)
+  sub_parser.add_argument('--service_account_key_json',
+      help='Path to the private key json file to upload. Required.')
 
   args = parser.parse_args()
   global _verbose_count
