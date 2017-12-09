@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "dde212c6_276c0aaa",
+        "filename": "analyzer/report_master/report_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-12-09T05:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce2962a7_8641ad30",
+      "range": {
+        "startLine": 116,
+        "startChar": 25,
+        "endLine": 116,
+        "endChar": 48
+      },
+      "revId": "0c20307b5de684918bca9a966405059efef3e03d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b12f673c_215346a3",
+        "filename": "analyzer/report_master/report_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-12-09T05:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a810633_f3715fe3",
+      "range": {
+        "startLine": 116,
+        "startChar": 51,
+        "endLine": 116,
+        "endChar": 56
+      },
+      "revId": "0c20307b5de684918bca9a966405059efef3e03d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21a052ef_4155ce3c",
         "filename": "config/CMakeLists.txt",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-12-09T05:13:49Z",
       "side": 1,
       "message": "I would just add this to the analyzer_config library unless you have a reason to make a separate library.",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "0c20307b5de684918bca9a966405059efef3e03d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cda155e_febbe1e7",
+        "filename": "config/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-12-09T05:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21a052ef_4155ce3c",
       "range": {
         "startLine": 39,
         "startChar": 12,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ce0f4124_c3808be2",
+        "filename": "config/analyzer_config_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-12-09T05:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71671e64_cc937d38",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "0c20307b5de684918bca9a966405059efef3e03d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ba36a8e_8afb42e0",
         "filename": "config/analyzer_config_manager.h",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2017-12-09T05:13:49Z",
       "side": 1,
       "message": "// Copyright 2017 The Fuchsia Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "0c20307b5de684918bca9a966405059efef3e03d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c0ed686_7950a115",
+        "filename": "config/analyzer_config_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-12-09T05:41:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba36a8e_8afb42e0",
       "range": {
         "startLine": 1,
         "startChar": 1,
