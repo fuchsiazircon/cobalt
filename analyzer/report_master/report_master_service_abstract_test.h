@@ -351,6 +351,10 @@ class ReportMasterServiceAbstractTest : public ::testing::Test {
         new config::AnalyzerConfig(encoding_config_registry, metric_registry,
                                    report_config_registry_));
 
+    // Make an AnalyzerConfigManager
+    std::shared_ptr<config::AnalyzerConfigManager> analyzer_config_manager(
+        new config::AnalyzerConfigManager(analyzer_config));
+
     std::shared_ptr<AuthEnforcer> auth_enforcer(new NullEnforcer());
 
     fake_uploader_.reset(new FakeGcsUploader());
@@ -358,7 +362,7 @@ class ReportMasterServiceAbstractTest : public ::testing::Test {
         new ReportExporter(fake_uploader_));
 
     report_master_service_.reset(new ReportMasterService(
-        0, observation_store_, report_store_, analyzer_config,
+        0, observation_store_, report_store_, analyzer_config_manager,
         grpc::InsecureServerCredentials(), auth_enforcer,
         std::move(report_exporter)));
 

@@ -49,6 +49,7 @@ add_library(analyzer_report_master_lib
             ${COBALT_PROTO_HDRS} ${CONFIG_PROTO_HDRS} ${REPORT_PROTO_HDRS} )
 target_link_libraries(analyzer_report_master_lib
                       analyzer_config
+                      analyzer_config_manager
                       analyzer_store
                       cobalt_crypto
                       gcs_util
