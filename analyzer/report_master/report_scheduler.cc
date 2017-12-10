@@ -38,6 +38,17 @@ std::string IdString(const ReportConfig& report_config) {
   return stream.str();
 }
 
+// Builds a string of the form YYYYMMDD to represent the date corresponding to
+// the given day_index. This is the standard format used at Google for the
+// suffix of a file name for files containing data for dated tables.
+std::string DateSuffix(uint32_t day_index) {
+  util::CalendarDate cd = util::DayIndexToCalendarDate(day_index);
+  std::ostringstream stream;
+  stream << cd.year << (cd.month / 10) << (cd.month % 10)
+         << (cd.day_of_month / 10) << (cd.day_of_month % 10);
+  return stream.str();
+}
+
 }  // namespace
 
 ReportScheduler::ReportScheduler(
@@ -245,7 +256,10 @@ std::string ReportScheduler::ReportExportName(const ReportConfig& report_config,
   std::ostringstream stream;
   stream << "report_" << report_config.customer_id() << "_"
          << report_config.project_id() << "_" << report_config.id() << "_"
-         << first_day_index << "_" << last_day_index;
+         << DateSuffix(first_day_index);
+  if (last_day_index != first_day_index) {
+    stream << "_" << DateSuffix(last_day_index);
+  }
   return stream.str();
 }
 
