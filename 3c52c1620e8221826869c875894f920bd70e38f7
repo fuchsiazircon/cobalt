@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c7d4d1d_c81dfae7",
+        "filename": "analyzer/report_master/report_scheduler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-12-11T23:01:53Z",
+      "side": 1,
+      "message": "Maybe let\u0027s use setfill and setw from iomanip instead?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 57
+      },
+      "revId": "3c52c1620e8221826869c875894f920bd70e38f7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
