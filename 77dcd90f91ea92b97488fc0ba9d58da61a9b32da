@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "911f6485_7d1f5381",
+        "filename": "config/analyzer_config_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-12T01:03:18Z",
+      "side": 1,
+      "message": "As discussed offline, this will be not just the initial config but the config file to read from when Update() is invoked also.",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 18,
+        "endChar": 41
+      },
+      "revId": "77dcd90f91ea92b97488fc0ba9d58da61a9b32da",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
