@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56cdf642_212e6807",
+        "filename": ".gitmodules",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-12T01:05:26Z",
+      "side": 1,
+      "message": "I think since the repo name is \"config\" this should be third_party/config.",
+      "range": {
+        "startLine": 83,
+        "startChar": 24,
+        "endLine": 83,
+        "endChar": 37
+      },
+      "revId": "bea63e0bae55778fb3c026bf633857a4c253b0b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
