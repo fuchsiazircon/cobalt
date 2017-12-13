@@ -22,6 +22,30 @@
       "revId": "8d0e8655348605b175bf485d6ad72e45cfe1294a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42e86b67_d523d29f",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-12-13T07:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315fd3a6_0a5c380d",
+      "range": {
+        "startLine": 946,
+        "startChar": 35,
+        "endLine": 946,
+        "endChar": 66
+      },
+      "revId": "8d0e8655348605b175bf485d6ad72e45cfe1294a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
