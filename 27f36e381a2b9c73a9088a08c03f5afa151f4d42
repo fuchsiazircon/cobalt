@@ -45,6 +45,29 @@
       "revId": "27f36e381a2b9c73a9088a08c03f5afa151f4d42",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3d2a817_87e2d5da",
+        "filename": "config/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-13T17:04:00Z",
+      "side": 1,
+      "message": "I would have expected three things different about this:\n\n(1) Different directory\n(2) Different file name\n(3) Different file extension.\n\n${CMAKE_CURRENT_BINARY_DIR}/cobalt_config.binproto\n\n(1) We tend to keep outputs in out directories corresponding to their associated source.\n(2) We name proto-related files by the main proto message in the file, in this case it is CobaltConfig.\n(3) I\u0027m not sure about \".binproto\" but \".proto\" seems wrong.",
+      "range": {
+        "startLine": 54,
+        "startChar": 18,
+        "endLine": 54,
+        "endChar": 51
+      },
+      "revId": "27f36e381a2b9c73a9088a08c03f5afa151f4d42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
