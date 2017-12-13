@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf390592_0c4d2321",
+        "filename": "encoder/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-13T23:43:21Z",
+      "side": 0,
+      "message": "Do we need a change to the BUILD.gn file in the util dir?",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "ac019e66960f0c02fd9e65cb16786ce409a4065c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

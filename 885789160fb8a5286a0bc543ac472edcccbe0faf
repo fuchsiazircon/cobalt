@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4a85847_747863bc",
+        "filename": ".gitmodules",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-13T23:43:21Z",
+      "side": 1,
+      "message": "I don\u0027t think this really does anything. The submodule is associated with a commit anyway.",
+      "range": {
+        "startLine": 4,
+        "startChar": 1,
+        "endLine": 4,
+        "endChar": 16
+      },
+      "revId": "885789160fb8a5286a0bc543ac472edcccbe0faf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
