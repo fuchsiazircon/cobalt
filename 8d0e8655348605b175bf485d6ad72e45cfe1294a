@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "315fd3a6_0a5c380d",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-13T06:28:21Z",
+      "side": 1,
+      "message": "grammar typo. Also how about a bit more detail. Something like: Pulls the current version Cobalt\u0027s config from its remote repo.",
+      "range": {
+        "startLine": 946,
+        "startChar": 35,
+        "endLine": 946,
+        "endChar": 66
+      },
+      "revId": "8d0e8655348605b175bf485d6ad72e45cfe1294a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
