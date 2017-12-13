@@ -1,6 +1,7 @@
 [submodule "third_party/boringssl"]
 	path = third_party/boringssl
 	url = https://fuchsia.googlesource.com/third_party/boringssl
+	branch = cobalt
 [submodule "third_party/googletest"]
 	path = third_party/googletest
 	url = https://fuchsia.googlesource.com/third_party/googletest/
