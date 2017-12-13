@@ -6,7 +6,6 @@ import("//third_party/protobuf/proto_library.gni")
 
 static_library("encoder") {
   sources = [
-    "clock.h",
     "encoder.cc",
     "encoder.h",
     "envelope_maker.cc",
