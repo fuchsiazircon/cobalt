@@ -26,6 +26,9 @@ COPY registered_encodings.txt /etc/cobalt/
 COPY registered_metrics.txt /etc/cobalt/
 COPY registered_reports.txt /etc/cobalt/
 
+# Copy the serialized CobaltConfig proto.
+COPY config.proto /etc/cobalt/
+
 # Install the config parser.
 COPY config_parser_bin /usr/local/bin/
 
