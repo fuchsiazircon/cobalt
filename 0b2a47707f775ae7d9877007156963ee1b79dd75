@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c137565f_e72ec0f0",
+        "filename": "kubernetes/report_master/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-13T17:08:27Z",
+      "side": 1,
+      "message": "Don\u0027t you need a corresponding change to container_util.py? How does config.proto (which according to my comments in the other CL should probably be called cobalt_config.binproto) get to the deployment directory?",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "0b2a47707f775ae7d9877007156963ee1b79dd75",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
