@@ -48,3 +48,15 @@ add_executable(config_tests
 target_link_libraries(config_tests
                       analyzer_config)
 add_cobalt_test_dependencies(config_tests ${DIR_GTESTS})
+
+set(CONFIG_PARSER_BINARY "${CMAKE_BINARY_DIR}/config/config_parser_bin")
+set(CONFIG_DIR "${CMAKE_SOURCE_DIR}/third_party/config")
+set(CONFIG_PROTO "${CMAKE_BINARY_DIR}/config.proto")
+add_custom_command(OUTPUT ${CONFIG_PROTO}
+    COMMAND ${CONFIG_PARSER_BINARY} --config_dir ${CONFIG_DIR} --output_file ${CONFIG_PROTO}
+    DEPENDS ${CONFIG_PARSER_BINARY}
+)
+
+add_custom_target(build_config_proto ALL
+    DEPENDS ${CONFIG_PROTO}
+)
