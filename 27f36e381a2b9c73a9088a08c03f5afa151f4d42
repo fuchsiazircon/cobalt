@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d77f3463_a998b4e2",
+        "filename": "config/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-13T16:53:15Z",
+      "side": 1,
+      "message": "Use a variable for the \"config_parser_bin\" part so that you can refer to it in the target in which it is created in //config/config_parser/CMakeLists.txt.\n\nAlso, is there an obstacle to naming the binary config_parser and putting the binary in the out folder that corresponds to its source code? In other words to putting the binary at:\n\n//out/config/config_parser/config_parser\n\nIf there is no obstacle to this I would prefer it as it is parallel to our other binaries. We don\u0027t put the suffix \"_bin\" in our other binaries.\n\nAnother naming option is to name the binary \"parse_config\" instead of \"config_parser_bin\" so then it would be at \n//out/config/config_parser/parse_config",
+      "range": {
+        "startLine": 52,
+        "startChar": 53,
+        "endLine": 52,
+        "endChar": 70
+      },
+      "revId": "27f36e381a2b9c73a9088a08c03f5afa151f4d42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d706194_eaf00638",
+        "filename": "config/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2017-12-13T16:53:15Z",
+      "side": 1,
+      "message": "${CMAKE_CURRENT_BINARY_DIR}",
+      "range": {
+        "startLine": 52,
+        "startChar": 26,
+        "endLine": 52,
+        "endChar": 52
+      },
+      "revId": "27f36e381a2b9c73a9088a08c03f5afa151f4d42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
