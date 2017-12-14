@@ -118,7 +118,9 @@ def _build(args):
   ensureDir(OUT_DIR)
   savedir = os.getcwd()
   os.chdir(OUT_DIR)
-  subprocess.check_call([args.cmake_path, '-G', 'Ninja','..'])
+  subprocess.check_call([args.cmake_path,
+      '-DCMAKE_TOOLCHAIN_FILE=../Toolchain-cobalt.cmake',
+      '-G', 'Ninja','..'])
   subprocess.check_call([args.ninja_path])
   os.chdir(savedir)
 
