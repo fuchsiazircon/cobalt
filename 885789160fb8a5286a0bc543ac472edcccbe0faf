@@ -22,6 +22,30 @@
       "revId": "885789160fb8a5286a0bc543ac472edcccbe0faf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cacfb095_301e671c",
+        "filename": ".gitmodules",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5230
+      },
+      "writtenOn": "2017-12-14T00:02:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4a85847_747863bc",
+      "range": {
+        "startLine": 4,
+        "startChar": 1,
+        "endLine": 4,
+        "endChar": 16
+      },
+      "revId": "885789160fb8a5286a0bc543ac472edcccbe0faf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
