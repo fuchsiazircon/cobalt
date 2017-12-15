@@ -51,7 +51,7 @@ AnalyzerConfigManager::CreateFromFlagsOrDie() {
                << FLAGS_cobalt_config_proto_path;
   }
 
-  auto config = AnalyzerConfig::CreateFromCobaltConfigProto(cobalt_config);
+  auto config = AnalyzerConfig::CreateFromCobaltConfigProto(&cobalt_config);
   if (!config) {
     LOG(FATAL) << "Error creating the initial AnalyzerConfig: "
                << FLAGS_cobalt_config_proto_path;
