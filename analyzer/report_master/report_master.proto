@@ -194,6 +194,7 @@ message ReportRow {
   oneof row_type {
     HistogramReportRow histogram = 1;
     JointReportRow joint = 2;
+    RawReportRow raw = 3;
   }
 }
 
@@ -225,6 +226,16 @@ message HistogramReportRow {
 // A single row of a Joint report.
 message JointReportRow {
   // TODO(rudominer) Implement Joint reports.
+}
+
+// A single row of a Raw report. It is a copy of a subset of the unencoded
+// values from one of the input Observations.
+message RawReportRow {
+  // Each of these values is a copy of the ValuePart from one of the
+  // ObservationParts of one of the input Observations. The ObservationPart must
+  // have used the NoOp encoding. The order of the values here corresponds to
+  // the order of the |variable|s in the ReportConfig.
+  repeated ValuePart values = 1;
 }
 
 

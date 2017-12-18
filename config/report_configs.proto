@@ -94,6 +94,15 @@ enum ReportType {
   //
   // Only the String RAPPOR and Basic RAPPOR encoding types are supported.
   JOINT = 1;
+
+  // A raw report is a report on any number of variables in which each
+  // input ObservationPart must use the NoOp encoding so that it contains an
+  // unencoded ValuePart, and in which the output is essentially just a copy of
+  // the input: There will be one output report row for each input observation
+  // and each output report row will contain the ValueParts from the input
+  // ObservationParts, in the order specified by the |variable|s in the
+  // ReportConfig.
+  RAW = 2;
 }
 
 // A specification of how and where to export a Cobalt report to some external

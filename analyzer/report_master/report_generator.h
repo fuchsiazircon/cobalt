@@ -137,6 +137,25 @@ class ReportGenerator {
                                        uint32_t end_day_index,
                                        std::vector<ReportRow>* report_rows);
 
+
+  // This is a helper function for GenerateReport().
+  //
+  // Generates the Raw report with the given |report_id|, copying from the set
+  // of Observations from the period [first_day_index, last_day_index].
+  // |report_config| must be the associated ReportConfig,
+  // |metric| must be the associated Metric and |variables|
+  // must be a vector of size >=1 containing the variables to be copied. Each
+  // of the ObservationParts for these variables must have been encoded using
+  // the NoOp encoding. On success, the generated report will be saved to the
+  // ReportStore and also returned in the variable |report_rows|.
+  grpc::Status GenerateRawReport(const ReportId& report_id,
+                                       const ReportConfig& report_config,
+                                       const Metric& metric,
+                                       std::vector<Variable> variables,
+                                       uint32_t start_day_index,
+                                       uint32_t end_day_index,
+                                       std::vector<ReportRow>* report_rows);
+
   std::shared_ptr<config::AnalyzerConfigManager> config_manager_;
   std::shared_ptr<store::ObservationStore> observation_store_;
   std::shared_ptr<store::ReportStore> report_store_;

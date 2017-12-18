@@ -189,6 +189,11 @@ grpc::Status ReportGenerator::GenerateReport(const ReportId& report_id) {
       status = grpc::Status(grpc::UNIMPLEMENTED, message);
       break;
     }
+    case RAW : {
+      status = GenerateRawReport(
+          report_id, *report_config, *metric, std::move(variables),
+          metadata.first_day_index(), metadata.last_day_index(), &report_rows);
+    }
     default: {
       std::ostringstream stream;
       stream << "Invalid ReportMetadata: unrecognized ReportType: "
