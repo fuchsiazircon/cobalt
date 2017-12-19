@@ -14,7 +14,7 @@
 namespace cobalt {
 namespace analyzer {
 
-using util::gcs::GcsUtil;
+using util::googleapis::GcsUtil;
 
 namespace {
 

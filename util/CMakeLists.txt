@@ -29,4 +29,4 @@ target_link_libraries(util_tests
 add_cobalt_test_dependencies(util_tests ${DIR_GTESTS})
 
 add_subdirectory(crypto_util)
-add_subdirectory(gcs)
+add_subdirectory(googleapis)

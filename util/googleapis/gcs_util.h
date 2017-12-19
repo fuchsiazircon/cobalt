@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_UTIL_GCS_GCS_UTIL_H_
-#define COBALT_UTIL_GCS_GCS_UTIL_H_
+#ifndef COBALT_UTIL_GOOGLEAPIS_GCS_UTIL_H_
+#define COBALT_UTIL_GOOGLEAPIS_GCS_UTIL_H_
 
 #include <memory>
 #include <string>
@@ -11,13 +11,14 @@
 
 namespace cobalt {
 namespace util {
-namespace gcs {
+namespace googleapis {
 
 // A utility for uploading files to Google Cloud Storage.
 //
 // Usage:
 //   - construct an instance of GcsUtil
 //   - Invoke one of the two Init..() methods.
+//   - Invoke Ping() once.
 //   - Repeatedly invoke Upload() to upload files.
 //
 // The implementation uses the library in google-api-cpp-client which in
@@ -90,8 +91,8 @@ class GcsUtil {
   std::unique_ptr<Impl> impl_;
 };
 
-}  // namespace gcs
+}  // namespace googleapis
 }  // namespace util
 }  // namespace cobalt
 
-#endif  // COBALT_UTIL_GCS_GCS_UTIL_H_
+#endif  // COBALT_UTIL_GOOGLEAPIS_GCS_UTIL_H_

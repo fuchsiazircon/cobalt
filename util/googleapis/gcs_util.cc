@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-#include "util/gcs/gcs_util.h"
+#include "util/googleapis/gcs_util.h"
 
 #include "glog/logging.h"
 
@@ -28,16 +28,17 @@ using googleapis::client::HttpTransportLayerConfig;
 using googleapis::client::NewUnmanagedInMemoryDataReader;
 using googleapis::client::OAuth2Credential;
 using googleapis::client::OAuth2ServiceAccountFlow;
+using googleapis::StringPiece;
 
 namespace cobalt {
 namespace util {
-namespace gcs {
+namespace googleapis {
 
 struct GcsUtil::Impl {
-  googleapis::client::OAuth2Credential oauth_credential_;
+  ::googleapis::client::OAuth2Credential oauth_credential_;
   std::unique_ptr<google_storage_api::StorageService> storage_service_;
-  std::unique_ptr<googleapis::client::OAuth2ServiceAccountFlow> oauth_flow_;
-  std::unique_ptr<googleapis::client::HttpTransportLayerConfig> http_config_;
+  std::unique_ptr<::googleapis::client::OAuth2ServiceAccountFlow> oauth_flow_;
+  std::unique_ptr<::googleapis::client::HttpTransportLayerConfig> http_config_;
 };
 
 GcsUtil::GcsUtil() : impl_(new Impl()) {}
@@ -57,12 +58,13 @@ bool GcsUtil::InitFromDefaultPaths() {
   std::string ca_certs_path(p);
 
   // When ReportMaster is deployed to Google Container Engine, the environment
-  // variable "COBALT_GCS_SERVICE_ACCOUNT_CREDENTIALS" is set in the
+  // variable "COBALT_REPORT_WRITER_SERVICE_ACCOUNT_CREDENTIALS" is set in the
   // file //kubernets/report_master/Dockerfile
-  p = std::getenv("COBALT_GCS_SERVICE_ACCOUNT_CREDENTIALS");
+  p = std::getenv("COBALT_REPORT_WRITER_SERVICE_ACCOUNT_CREDENTIALS");
   if (!p) {
-    LOG(ERROR) << "The environment variable "
-                  "COBALT_GCS_SERVICE_ACCOUNT_CREDENTIALS is not set.";
+    LOG(ERROR)
+        << "The environment variable "
+           "COBALT_REPORT_WRITER_SERVICE_ACCOUNT_CREDENTIALS is not set.";
     return false;
   }
   std::string service_account_json_path(p);
@@ -79,7 +81,7 @@ bool GcsUtil::Init(const std::string ca_certs_path,
       ca_certs_path);
 
   // Set up OAuth 2.0 flow for a service account.
-  googleapis::util::Status status;
+  ::googleapis::util::Status status;
   impl_->oauth_flow_.reset(new OAuth2ServiceAccountFlow(
       impl_->http_config_->NewDefaultTransport(&status)));
   if (!status.ok()) {
@@ -119,7 +121,7 @@ bool GcsUtil::Upload(const std::string& bucket, const std::string& path,
                      const std::string mime_type, const char* data,
                      size_t num_bytes) {
   // Build the request.
-  googleapis::StringPiece str;
+  StringPiece str;
   str.set(data, num_bytes);
   std::unique_ptr<ObjectsResource_InsertMethod> request(
       impl_->storage_service_->get_objects().NewInsertMethod(
@@ -134,7 +136,8 @@ bool GcsUtil::Upload(const std::string& bucket, const std::string& path,
   if (status.ok()) {
     return true;
   }
-  LOG(ERROR) << "Error attempting upload: " << status.ToString();
+  LOG(ERROR) << "Error attempting upload: " << status.ToString()
+             << " response=|" << value << "|";
   return false;
 }
 
@@ -153,6 +156,6 @@ bool GcsUtil::Ping(const std::string& bucket) {
   return false;
 }
 
-}  // namespace gcs
+}  // namespace googleapis
 }  // namespace util
 }  // namespace cobalt
