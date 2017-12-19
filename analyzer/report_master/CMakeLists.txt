@@ -51,7 +51,7 @@ target_link_libraries(analyzer_report_master_lib
                       analyzer_config
                       analyzer_store
                       cobalt_crypto
-                      gcs_util
+                      cobalt_googleapis_client
                       pem_util
                       forculus_analyzer
                       rappor_analyzer

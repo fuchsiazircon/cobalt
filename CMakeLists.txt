@@ -320,6 +320,7 @@ ExternalProject_Add(google_api_cpp_client_external_project
                    )
 include_directories(${GOOGLE_API_CPP_CLIENT_INCLUDE_DIR})
 include_directories(${CMAKE_SOURCE_DIR}/third_party/google-api-cpp-client/src)
+include_directories(${CMAKE_SOURCE_DIR}/third_party/google-api-cpp-client/service_apis/bigquery)
 include_directories(${CMAKE_SOURCE_DIR}/third_party/google-api-cpp-client/service_apis/storage)
 link_directories(${GOOGLE_API_CPP_CLIENT_LIB_DIR})
 

@@ -6,14 +6,14 @@
 #include <string>
 #include <vector>
 
-#include "util/gcs/gcs_util.h"
+#include "util/googleapis/gcs_util.h"
 
 #include "glog/logging.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
 
 namespace cobalt {
 namespace util {
-namespace gcs {
+namespace googleapis {
 
 // The guts of this test have been commented out so that on our CI and CQ
 // bots all we are doing is testing that GcsUtil compiles. A developer may
@@ -46,6 +46,6 @@ TEST(GcUtilTest, SmokeTest) {
   */
 }
 
-}  // namespace gcs
+}  // namespace googleapis
 }  // namespace util
 }  // namespace cobalt
