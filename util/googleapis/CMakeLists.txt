@@ -5,10 +5,12 @@
 # A utility library for interacting with Google Cloud Storage
 
 add_compile_options(-Wno-unused-local-typedef)
-add_library(gcs_util
+add_library(cobalt_googleapis_client
+            bigquery_util.cc
             gcs_util.cc)
-target_link_libraries(gcs_util
+target_link_libraries(cobalt_googleapis_client
                       pem_util
+                      google_bigquery_api
                       google_storage_api
                       googleapis_curl_http
                       googleapis_http
@@ -22,11 +24,12 @@ target_link_libraries(gcs_util
                       googleapis_internal
                       jsoncpp
                       curl)
-add_cobalt_dependencies(gcs_util)
+add_cobalt_dependencies(cobalt_googleapis_client)
 
-add_executable(gcs_util_tests
+add_executable(cobalt_googleapis_client_tests
+               bigquery_util_test.cc
                gcs_util_test.cc)
-target_link_libraries(gcs_util_tests
-                      gcs_util)
-add_cobalt_test_dependencies(gcs_util_tests
+target_link_libraries(cobalt_googleapis_client_tests
+                      cobalt_googleapis_client)
+add_cobalt_test_dependencies(cobalt_googleapis_client_tests
                              ${DIR_GTESTS})
