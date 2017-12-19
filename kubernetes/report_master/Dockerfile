@@ -26,12 +26,18 @@ COPY cobalt_config.binproto /etc/cobalt
 # Install the config parser.
 COPY config_parser /usr/local/bin/
 
+# The name of this environment variable must much the name used in the code
+# in //util/googleapis. This environment variable is used to communicate the
+# path to the private key json file for the service account that the
+# ReportMaster uses in order to export reports to various Google Cloud
+# repositories such as Google Cloud Storage and Bigquery.
+#
 # The directory part of this path must match the mountPath entry
 # in report_master_deployment.yaml corresponding to the name
 # report-master-gcs-service-account-key-storage. The filename part must match
 # the variable REPORT_MASTER_GCS_SERVICE_ACCOUNT_JSON_FILE_NAME in the
 # file //util/container_util.py
-ENV COBALT_GCS_SERVICE_ACCOUNT_CREDENTIALS \
+ENV COBALT_REPORT_WRITER_SERVICE_ACCOUNT_CREDENTIALS \
     /var/lib/cobalt/gcskey/gcs_service_account.json
 
 ENTRYPOINT ["analyzer_report_master"]

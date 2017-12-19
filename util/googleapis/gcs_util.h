@@ -2,30 +2,29 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_UTIL_GCS_GCS_UTIL_H_
-#define COBALT_UTIL_GCS_GCS_UTIL_H_
+#ifndef COBALT_UTIL_GOOGLEAPIS_GCS_UTIL_H_
+#define COBALT_UTIL_GOOGLEAPIS_GCS_UTIL_H_
 
 #include <memory>
 #include <string>
 #include <vector>
 
+#include "grpc++/grpc++.h"
+
 namespace cobalt {
 namespace util {
-namespace gcs {
+namespace googleapis {
 
 // A utility for uploading files to Google Cloud Storage.
 //
 // Usage:
 //   - construct an instance of GcsUtil
 //   - Invoke one of the two Init..() methods.
+//   - Invoke Ping() once.
 //   - Repeatedly invoke Upload() to upload files.
 //
-// The implementation uses the library in google-api-cpp-client which in
-// in turn uses libcurl for HTTP transport. From experimentation it appears
-// that often times the first upload after the instance is created will fail
-// with a timeout. We do not understand why. Subsequent uploads succeed. One
-// workaround is to invoke the Ping() method prior to the first upload. This
-// appears to succeed. We do not understand why. See
+// The reason for invoking Ping() once is as a workaround for a bug in
+// a third-party library:
 // https://github.com/google/google-api-cpp-client/issues/48
 class GcsUtil {
  public:
@@ -64,14 +63,18 @@ class GcsUtil {
   // uploaded to the given |path| within the given |bucket|. This will succeed
   // only if the bucket already exists and the service account specified when
   // this instance was initalized has write permission on the bucket.
-  // Returns true on success. On failure, logs an Error and returns false.
   //
   // |path| Will be used as the full path of the uploaded file. It must
   // follow the Google Cloud Storage Object name requirements. For best
   // results it should contain only letters, numbers, underscores, dashes
   // and forward slashes.
-  bool Upload(const std::string& bucket, const std::string& path,
-              const std::string mime_type, const char* data, size_t num_bytes);
+  //
+  // |timeout_seconds| is passed to the Http layer.
+  //
+  // Returns OK on success or an error status otherwise.
+  grpc::Status Upload(const std::string& bucket, const std::string& path,
+                      const std::string mime_type, const char* data,
+                      size_t num_bytes, uint32_t timeout_seconds);
 
   // Attempts to connect with Google Cloud Storage and query for the metadata
   // for the specified bucket. This will succeed only if the service
@@ -79,19 +82,20 @@ class GcsUtil {
   // on the bucket. Returns true on success. On failure, logs an Error and
   // returns.
   //
-  // NOTE: For reasons not fully understood, it appears it is sometimes
-  // necessary to perform a Ping() prior to the first Upload. In testing we
-  // have observed that Upload will timeout unless at least one Ping() is
-  // performed first. We do not understand why.
+  // The reason for the existence of this method is as a workaround for
+  // https://github.com/google/google-api-cpp-client/issues/48
   bool Ping(const std::string& bucket);
 
  private:
+  // Invoked by the two public Init*() methods.
+  bool InitStorageService();
+
   struct Impl;
   std::unique_ptr<Impl> impl_;
 };
 
-}  // namespace gcs
+}  // namespace googleapis
 }  // namespace util
 }  // namespace cobalt
 
-#endif  // COBALT_UTIL_GCS_GCS_UTIL_H_
+#endif  // COBALT_UTIL_GOOGLEAPIS_GCS_UTIL_H_

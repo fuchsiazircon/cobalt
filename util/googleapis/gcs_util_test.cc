@@ -6,14 +6,15 @@
 #include <string>
 #include <vector>
 
-#include "util/gcs/gcs_util.h"
+#include "util/crypto_util/random.h"
+#include "util/googleapis/gcs_util.h"
 
 #include "glog/logging.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
 
 namespace cobalt {
 namespace util {
-namespace gcs {
+namespace googleapis {
 
 // The guts of this test have been commented out so that on our CI and CQ
 // bots all we are doing is testing that GcsUtil compiles. A developer may
@@ -26,26 +27,31 @@ namespace gcs {
 // appropriately in order to test uploading. Since GcsUtil is a very thin
 // wrapper around google-api-cpp-client there is almost nothing we could
 // mock out for a unit test.
-TEST(GcUtilTest, SmokeTest) {
+TEST(GcsUtilTest, SmokeTest) {
   GcsUtil gcs_util;
-  /*
   setenv("GRPC_DEFAULT_SSL_ROOTS_FILE_PATH",
-         "<cobalt_root_dir>/third_party/grpc/etc/roots.pem", 1);
-  setenv("GOOGLE_APPLICATION_CREDENTIALS",
-         "<path to some service account key file>", 1);
-  std::string bucket_name = "<put real bucket name here>"
+         "/home/rudominer/cobalt/src/third_party/grpc/etc/roots.pem", 1);
+  setenv("COBALT_REPORT_WRITER_SERVICE_ACCOUNT_CREDENTIALS",
+         "/home/rudominer/cobalt/src/personal_bt_admin_service_account.json",
+         1);
+  std::string bucket_name = "rudominer-cobalt-test-1";
   ASSERT_TRUE(gcs_util.InitFromDefaultPaths());
-  std::string data("Glory glory hallelulyah!");
   ASSERT_TRUE(gcs_util.Ping(bucket_name));
-  ASSERT_TRUE(gcs_util.Upload(bucket_name, "glory", "text/plain",
-                              data.data(), data.size()));
-  ASSERT_TRUE(gcs_util.Upload(bucket_name, "glory2", "text/plain",
-                              data.data(), data.size()));
-  ASSERT_TRUE(gcs_util.Ping(bucket_name));
-  ASSERT_TRUE(gcs_util.Ping(bucket_name));
-  */
+  std::string data(1024, 'x');
+  crypto::Random random;
+  for (int i = 0; i < 20; i++) {
+    data.resize(data.size() * 2);
+    random.RandomString(&data);
+    std::string file_name = "big_file_" + std::to_string(data.size());
+    LOG(INFO) << "Attempting to upload a file of size " << data.size();
+    ASSERT_TRUE(gcs_util
+                    .Upload(bucket_name, file_name, "application/octet-stream",
+                            data.data(), data.size(), 120)
+                    .ok());
+    LOG(INFO) << "Successfully uploaded a file of size " << data.size();
+  }
 }
 
-}  // namespace gcs
+}  // namespace googleapis
 }  // namespace util
 }  // namespace cobalt

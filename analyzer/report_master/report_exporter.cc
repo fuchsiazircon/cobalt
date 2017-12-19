@@ -14,7 +14,7 @@
 namespace cobalt {
 namespace analyzer {
 
-using util::gcs::GcsUtil;
+using util::googleapis::GcsUtil;
 
 namespace {
 
@@ -129,15 +129,22 @@ grpc::Status GcsUploader::UploadToGCS(const std::string& bucket,
     }
   }
   int seconds_to_sleep = 1;
+  int timeout_seconds = 60;
   for (int i = 0; i < 5; i++) {
-    if (gcs_util_->Upload(bucket, path, mime_type, serialized_report.data(),
-                          serialized_report.size())) {
+    auto status =
+        gcs_util_->Upload(bucket, path, mime_type, serialized_report.data(),
+                          serialized_report.size(), timeout_seconds);
+    if (status.ok()) {
       return grpc::Status::OK;
+    }
+    if (status.error_code() == grpc::DEADLINE_EXCEEDED) {
+      timeout_seconds *= 2;
     }
     if (i < 4) {
       LOG(WARNING) << "Upload to GCS at " << bucket << "|" << path
-                   << " failed. Sleeping for " << seconds_to_sleep
-                   << " seconds before trying again.";
+                   << " failed with: " << status.error_message() << " ("
+                   << status.error_code() << "). Sleeping for "
+                   << seconds_to_sleep << " seconds before trying again.";
       std::this_thread::sleep_for(std::chrono::seconds(seconds_to_sleep));
       seconds_to_sleep *= 2;
     }

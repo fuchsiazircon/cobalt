@@ -13,7 +13,7 @@
 #include "analyzer/report_master/report_internal.pb.h"
 #include "config/report_configs.pb.h"
 #include "grpc++/grpc++.h"
-#include "util/gcs/gcs_util.h"
+#include "util/googleapis/gcs_util.h"
 
 namespace cobalt {
 namespace analyzer {
@@ -42,7 +42,7 @@ class GcsUploader : public GcsUploadInterface {
  private:
   grpc::Status PingBucket(const std::string& bucket);
 
-  std::unique_ptr<util::gcs::GcsUtil> gcs_util_;
+  std::unique_ptr<util::googleapis::GcsUtil> gcs_util_;
 };
 
 // A ReportExporter is used by the ReportMaster to export serialized reports
