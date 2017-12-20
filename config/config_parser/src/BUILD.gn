@@ -1,0 +1,52 @@
+# Copyright 2017 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/go/go_binary.gni")
+import("//build/host.gni")
+
+# Only compile the config parser for the host architecture.
+if (current_toolchain == host_toolchain) {
+  go_binary("config_parser") {
+    gopackage = "config_parser"
+    go_dependencies = [
+      {
+        package = "config_parser"
+        source = "//third_party/cobalt/config/config_parser/src/config_parser"
+      },
+      {
+        package = "yamlpb"
+        source = "//third_party/cobalt/config/config_parser/src/yamlpb"
+      },
+      {
+        package = "github.com/golang/glog"
+        source = "//third_party/golibs/github.com/golang/glog"
+      },
+      {
+        package = "github.com/golang/protobuf/jsonpb"
+        source = "//third_party/golibs/github.com/golang/protobuf/jsonpb"
+      },
+      {
+        package = "github.com/golang/protobuf/proto"
+        source = "//third_party/golibs/github.com/golang/protobuf/proto"
+      },
+      {
+        package = "github.com/go-yaml/yaml"
+        source = "//third_party/golibs/github.com/go-yaml/yaml"
+      },
+    ]
+
+    deps = [
+      "//third_party/cobalt/config:cobalt_config_proto",
+    ]
+  }
+
+  install_host_tools("host") {
+    deps = [
+      ":config_parser",
+    ]
+    outputs = [
+      "config_parser",
+    ]
+  }
+}
