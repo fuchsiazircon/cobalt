@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94fca091_c5a0c976",
+        "filename": "config/config_parser/src/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2017-12-20T01:52:34Z",
+      "side": 1,
+      "message": "Don\u0027t put the whole file inside an if.  If it\u0027s important that this never be built for target, then just use assert(current_toolchain \u003d\u003d host_toolchain) at the top of the file.",
+      "revId": "b7339132db83139554083aca9c19401281d3d513",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
