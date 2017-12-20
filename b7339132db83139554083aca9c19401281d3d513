@@ -16,6 +16,24 @@
       "revId": "b7339132db83139554083aca9c19401281d3d513",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6806541c_6747f4ac",
+        "filename": "config/config_parser/src/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2017-12-20T19:54:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94fca091_c5a0c976",
+      "revId": "b7339132db83139554083aca9c19401281d3d513",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
