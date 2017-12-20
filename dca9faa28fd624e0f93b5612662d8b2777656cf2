@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa3235a4_e6c3b461",
+        "filename": "config/config_parser/src/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2017-12-20T21:47:52Z",
+      "side": 1,
+      "message": "drop extra blank line",
+      "revId": "dca9faa28fd624e0f93b5612662d8b2777656cf2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5101366d_39dc2086",
+        "filename": "config/config_parser/src/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2017-12-20T21:47:52Z",
+      "side": 1,
+      "message": "Why is it there if it\u0027s commented out?",
+      "revId": "dca9faa28fd624e0f93b5612662d8b2777656cf2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
