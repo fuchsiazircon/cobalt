@@ -10,6 +10,7 @@
 
 #include "analyzer/report_master/report_serializer.h"
 #include "glog/logging.h"
+#include "grpc++/grpc++.h"
 
 namespace cobalt {
 namespace analyzer {
@@ -32,14 +33,23 @@ ReportExporter::ReportExporter(std::shared_ptr<GcsUploadInterface> uploader)
 
 grpc::Status ReportExporter::ExportReport(
     const ReportConfig& report_config, const ReportMetadataLite& metadata,
-    const std::vector<ReportRow>& report_rows) {
+    ReportRowIterator* report_rows) {
   if (metadata.export_name().empty()) {
     // If we were not told to export this report, there is nothing to do.
     return grpc::Status::OK;
   }
 
   grpc::Status overall_status = grpc::Status::OK;
+  bool first_export = true;
   for (const auto& export_config : report_config.export_configs()) {
+    if (first_export) {
+      first_export = false;
+    } else {
+      auto status = report_rows.Reset();
+      if (!status.ok()) {
+        return status;
+      }
+    }
     auto status =
         ExportReportOnce(report_config, metadata, export_config, report_rows);
     if (!status.ok()) {
@@ -52,7 +62,7 @@ grpc::Status ReportExporter::ExportReport(
 grpc::Status ReportExporter::ExportReportOnce(
     const ReportConfig& report_config, const ReportMetadataLite& metadata,
     const ReportExportConfig& export_config,
-    const std::vector<ReportRow>& report_rows) {
+    ReportRowIterator* report_rows) {
   std::string serialized_report;
   std::string mime_type;
   ReportSerializer serializer;

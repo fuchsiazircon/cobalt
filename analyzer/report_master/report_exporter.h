@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "analyzer/report_master/report_internal.pb.h"
+#include "analyzer/report_master/report_rows.h"
 #include "config/report_configs.pb.h"
 #include "grpc++/grpc++.h"
 #include "util/gcs/gcs_util.h"
@@ -102,7 +103,7 @@ class ReportExporter {
   // was successful. Otherwise logs an error and returns some other status.
   grpc::Status ExportReport(const ReportConfig& report_config,
                             const ReportMetadataLite& metadata,
-                            const std::vector<ReportRow>& report_rows);
+                            ReportRowIterator* report_rows);
 
  private:
   friend class ReportExporterTest;
@@ -112,7 +113,7 @@ class ReportExporter {
   grpc::Status ExportReportOnce(const ReportConfig& report_config,
                                 const ReportMetadataLite& metadata,
                                 const ReportExportConfig& export_config,
-                                const std::vector<ReportRow>& report_rows);
+                                ReportRowIterator* report_rows);
 
   grpc::Status ExportReportToGCS(const ReportConfig& report_config,
                                  const GCSExportLocation& location,

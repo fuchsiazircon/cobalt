@@ -121,10 +121,16 @@ bool GcsUtil::Upload(const std::string& bucket, const std::string& path,
   // Build the request.
   googleapis::StringPiece str;
   str.set(data, num_bytes);
+  return Upload(bucket, path, mime_type, NewUnmanagedInMemoryDataReader(str));
+}
+
+bool GcsUtil::Upload(const std::string& bucket, const std::string& path,
+                     const std::string mime_type, DataReader* data_reader) {
+  // Build the request.
   std::unique_ptr<ObjectsResource_InsertMethod> request(
       impl_->storage_service_->get_objects().NewInsertMethod(
           &(impl_->oauth_credential_), bucket, nullptr, mime_type.c_str(),
-          NewUnmanagedInMemoryDataReader(str)));
+          data_reader));
   request->set_name(path);
 
   // Execute the request.
@@ -135,6 +141,21 @@ bool GcsUtil::Upload(const std::string& bucket, const std::string& path,
     return true;
   }
   LOG(ERROR) << "Error attempting upload: " << status.ToString();
+  return false;
+}
+
+bool GcsUtil::Ping(const std::string& bucket) {
+  // Construct the request.
+  std::unique_ptr<BucketsResource_GetMethod> request(
+      impl_->storage_service_->get_buckets().NewGetMethod(
+          &(impl_->oauth_credential_), bucket));
+
+  // Execute the request.
+  auto status = request->Execute();
+  if (status.ok()) {
+    return true;
+  }
+  LOG(ERROR) << "Error attempting to ping bucket: " << status.ToString();
   return false;
 }
 
