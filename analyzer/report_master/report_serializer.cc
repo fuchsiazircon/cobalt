@@ -8,6 +8,7 @@
 #include <cmath>
 #include <memory>
 #include <sstream>
+#include <streambuf>
 
 #include "glog/logging.h"
 #include "util/crypto_util/base64.h"
@@ -182,126 +183,137 @@ std::string DayIndexToDateString(uint32_t day_index) {
   return stream.str();
 }
 
-}  // namespace
-
-grpc::Status ReportSerializer::SerializeReport(
-    const ReportConfig& report_config, const ReportMetadataLite& metadata,
-    const ReportExportConfig& export_config,
-    const std::vector<ReportRow>& report_rows,
-    std::string* serialized_report_out, std::string* mime_type_out) {
-  auto serialization_case = export_config.export_serialization_case();
-  switch (serialization_case) {
-    case ReportExportConfig::kCsv:
-      return SerializeReportToCSV(report_config, metadata, report_rows,
-                                  serialized_report_out, mime_type_out);
-
-    case ReportExportConfig::EXPORT_SERIALIZATION_NOT_SET: {
-      std::ostringstream stream;
-      stream << "Invalid ReportExportConfig: No export_serialization is set. "
-                "In ReportConfig "
-             << IdString(report_config);
-      std::string message = stream.str();
-      LOG(ERROR) << message;
-      return grpc::Status(grpc::INVALID_ARGUMENT, message);
-    }
-    default: {
-      std::ostringstream stream;
-      stream
-          << "Invalid ReportExportConfig: Unrecognized export_serialization: "
-          << serialization_case << " In ReportConfig "
-          << IdString(report_config);
-      std::string message = stream.str();
-      LOG(ERROR) << message;
-      return grpc::Status(grpc::INVALID_ARGUMENT, message);
-    }
-  }
+grpc::Status AppendCSVJointReportRow(
+    const JointReportRow& report_row, size_t num_columns,
+    const std::vector<std::string>& fixed_leftmost_column_values,
+    std::ostream* stream) {
+  return grpc::Status(grpc::UNIMPLEMENTED,
+                      "Joint reports are not implemented.");
 }
 
-// Implementation note: In the current version of Cobalt the CSV files we are
-// producing will be saved to Google Cloud Storage and read by a Google
-// Data Studio data connector. Consequently we want to ensure that the
-// CSV files we produce adhere to the format specified here:
-//
-// https://support.google.com/datastudio/answer/7511998?hl=en&ref_topic=7332552#file-format
-//
-// We summarize the salient points:
-//
-// - Each row must have the same number of columns, even if data is missing for
-//   a particular cell in the table
-// - Every CSV file in the same folder must have the same format
-// - The column separator must be a comma.
-// - If there are commas within the actual data in a field, that field must be
-//   surrounded by quotes. If your data includes double quotes, you can use a
-//   single quote character to surround the field.
-// - The first line in your file must be a header row.
-// - Field names must be unique, so you can't have duplicate values in your
-//   header row.
-// - Column names must:
-//     - Contain only letters, numbers, or underscores.
-//     - Start with a letter or underscore
-//     - Be at most 128 characters long
-// - Each line in the file must end with a line break.
-// - The GCS connector does not support line breaks in your data even if these
-//   are escaped by quotes.
-//
-// These formatting rules will be followed by this method and by the other
-// methods below used by this method.
-grpc::Status ReportSerializer::SerializeReportToCSV(
-    const ReportConfig& report_config, const ReportMetadataLite& metadata,
-    const std::vector<ReportRow>& report_rows,
-    std::string* serialized_report_out, std::string* mime_type_out) {
-  *mime_type_out = "text/csv";
-  std::ostringstream stream;
-  size_t num_columns;
-  std::vector<std::string> fixed_leftmost_column_values;
-  auto status = AppendCSVHeaderRow(report_config, metadata, &num_columns,
-                                   &fixed_leftmost_column_values, &stream);
-  if (!status.ok()) {
-    return status;
+grpc::Status AppendCSVHistogramReportRow(
+    const HistogramReportRow& report_row, size_t num_columns,
+    const std::vector<std::string>& fixed_leftmost_column_values,
+    std::ostream* stream) {
+  size_t num_fixed_values = fixed_leftmost_column_values.size();
+  if (num_columns != 3 + num_fixed_values) {
+    std::ostringstream error_stream;
+    error_stream << "Histogram reports always contain 3 columns in addition to "
+                    "the fixed leftmost columns but num_columns="
+                 << num_columns << " and num_fixed_values=" << num_fixed_values;
+    std::string message = error_stream.str();
+    LOG(ERROR) << message;
+    return grpc::Status(grpc::INTERNAL, message);
   }
-  for (const ReportRow& row : report_rows) {
-    auto status = AppendCSVReportRow(report_config, metadata, row, num_columns,
-                                     fixed_leftmost_column_values, &stream);
-    if (!status.ok()) {
-      return status;
-    }
+  if (ShouldSkipRow(report_row)) {
+    return grpc::Status::OK;
   }
-  *serialized_report_out = stream.str();
+  for (const std::string& v : fixed_leftmost_column_values) {
+    (*stream) << v << kSeparator;
+  }
+  if (!report_row.label().empty()) {
+    (*stream) << ToCSVString(report_row.label());
+  } else {
+    (*stream) << ValueToString(report_row.value());
+  }
+  (*stream) << kSeparator << CountEstimateToString(report_row.count_estimate());
+  (*stream) << kSeparator << StdErrToString(report_row.std_error())
+            << std::endl;
   return grpc::Status::OK;
 }
 
-grpc::Status ReportSerializer::AppendCSVHeaderRow(
+grpc::Status AppendCSVReportRow(
     const ReportConfig& report_config, const ReportMetadataLite& metadata,
-    size_t* num_columns_out,
-    std::vector<std::string>* fixed_leftmost_column_values_out,
-    std::ostringstream* stream) {
-  switch (metadata.report_type()) {
-    case HISTOGRAM:
-      return AppendCSVHistogramHeaderRow(
-          report_config, metadata, num_columns_out,
-          fixed_leftmost_column_values_out, stream);
+    const ReportRow& report_row, size_t num_columns,
+    const std::vector<std::string>& fixed_leftmost_column_values,
+    std::ostream* stream) {
+  auto row_type = report_row.row_type_case();
+  auto report_type = metadata.report_type();
+  switch (report_type) {
+    case HISTOGRAM: {
+      if (row_type != ReportRow::kHistogram) {
+        std::ostringstream error_stream;
+        error_stream << "Expecting a HISTOGRAM row but the row_type="
+                     << row_type << ". For ReportConfig "
+                     << IdString(report_config);
+        std::string message = error_stream.str();
+        LOG(ERROR) << message;
+        return grpc::Status(grpc::INTERNAL, message);
+      }
+      return AppendCSVHistogramReportRow(report_row.histogram(), num_columns,
+                                         fixed_leftmost_column_values, stream);
       break;
+    }
 
-    case JOINT:
-      return AppendCSVJointHeaderRow(report_config, metadata, num_columns_out,
-                                     fixed_leftmost_column_values_out, stream);
+    case JOINT: {
+      if (row_type != ReportRow::kJoint) {
+        std::ostringstream error_stream;
+        error_stream << "Expecting a JOINT row but the row_type=" << row_type
+                     << ". For ReportConfig " << IdString(report_config);
+        std::string message = error_stream.str();
+        LOG(ERROR) << message;
+        return grpc::Status(grpc::INTERNAL, message);
+      }
+      return AppendCSVJointReportRow(report_row.joint(), num_columns,
+                                     fixed_leftmost_column_values, stream);
       break;
+    }
 
     default: {
       std::ostringstream error_stream;
-      error_stream << "Unrecognized report type: " << metadata.report_type();
+      error_stream << "Unrecognized row_type: " << row_type;
       std::string message = error_stream.str();
       LOG(ERROR) << message;
       return grpc::Status(grpc::INVALID_ARGUMENT, message);
     }
   }
+  return grpc::Status::OK;
 }
 
-grpc::Status ReportSerializer::AppendCSVHistogramHeaderRow(
+grpc::Status AppendCSVHeaderRowVariableNames(const ReportConfig& report_config,
+                                             const ReportMetadataLite& metadata,
+                                             std::ostream* stream) {
+  CHECK(stream);
+  bool first_column = true;
+  for (int index : metadata.variable_indices()) {
+    if (first_column) {
+      first_column = false;
+    } else {
+      (*stream) << kSeparator;
+    }
+    if (index >= report_config.variable_size() || index < 0) {
+      std::ostringstream error_stream;
+      error_stream
+          << "Invalid ReportMetadataLite: Variable index out-of-bounds: "
+          << index << ". For ReportConfig " << IdString(report_config);
+      std::string message = error_stream.str();
+      LOG(ERROR) << message;
+      return grpc::Status(grpc::INVALID_ARGUMENT, message);
+    }
+    (*stream) << EscapeMetricPartNameForCSVColumHeader(
+        report_config.variable(index).metric_part());
+  }
+  return grpc::Status::OK;
+}
+
+grpc::Status AppendCSVJointHeaderRow(
     const ReportConfig& report_config, const ReportMetadataLite& metadata,
     size_t* num_columns_out,
     std::vector<std::string>* fixed_leftmost_column_values_out,
-    std::ostringstream* stream) {
+    std::ostream* stream) {
+  std::ostringstream error_stream;
+  error_stream << "JOINT reports are not yet implemented. For ReportConfig"
+               << IdString(report_config);
+  std::string message = error_stream.str();
+  LOG(ERROR) << message;
+  return grpc::Status(grpc::UNIMPLEMENTED, message);
+}
+
+grpc::Status AppendCSVHistogramHeaderRow(
+    const ReportConfig& report_config, const ReportMetadataLite& metadata,
+    size_t* num_columns_out,
+    std::vector<std::string>* fixed_leftmost_column_values_out,
+    std::ostream* stream) {
   CHECK(fixed_leftmost_column_values_out);
   fixed_leftmost_column_values_out->clear();
   if (metadata.variable_indices_size() != 1) {
@@ -342,85 +354,140 @@ grpc::Status ReportSerializer::AppendCSVHistogramHeaderRow(
   return grpc::Status::OK;
 }
 
-grpc::Status ReportSerializer::AppendCSVJointHeaderRow(
+grpc::Status AppendCSVHeaderRow(
     const ReportConfig& report_config, const ReportMetadataLite& metadata,
     size_t* num_columns_out,
     std::vector<std::string>* fixed_leftmost_column_values_out,
-    std::ostringstream* stream) {
-  std::ostringstream error_stream;
-  error_stream << "JOINT reports are not yet implemented. For ReportConfig"
-               << IdString(report_config);
-  std::string message = error_stream.str();
-  LOG(ERROR) << message;
-  return grpc::Status(grpc::UNIMPLEMENTED, message);
-}
+    std::ostream* stream) {
+  switch (metadata.report_type()) {
+    case HISTOGRAM:
+      return AppendCSVHistogramHeaderRow(
+          report_config, metadata, num_columns_out,
+          fixed_leftmost_column_values_out, stream);
+      break;
 
-grpc::Status ReportSerializer::AppendCSVHeaderRowVariableNames(
-    const ReportConfig& report_config, const ReportMetadataLite& metadata,
-    std::ostringstream* stream) {
-  CHECK(stream);
-  bool first_column = true;
-  for (int index : metadata.variable_indices()) {
-    if (first_column) {
-      first_column = false;
-    } else {
-      (*stream) << kSeparator;
-    }
-    if (index >= report_config.variable_size() || index < 0) {
+    case JOINT:
+      return AppendCSVJointHeaderRow(report_config, metadata, num_columns_out,
+                                     fixed_leftmost_column_values_out, stream);
+      break;
+
+    default: {
       std::ostringstream error_stream;
-      error_stream
-          << "Invalid ReportMetadataLite: Variable index out-of-bounds: "
-          << index << ". For ReportConfig " << IdString(report_config);
+      error_stream << "Unrecognized report type: " << metadata.report_type();
       std::string message = error_stream.str();
       LOG(ERROR) << message;
       return grpc::Status(grpc::INVALID_ARGUMENT, message);
     }
-    (*stream) << EscapeMetricPartNameForCSVColumHeader(
-        report_config.variable(index).metric_part());
+  }
+}
+
+grpc::Status AppendSomeCSVReportRows(
+    const ReportConfig& report_config, const ReportMetadataLite& metadata,
+    size_t num_columns, size_t max_num_bytes,
+    const std::vector<std::string>& fixed_leftmost_column_values,
+    ReportRowIterator* row_iterator, std::ostream* report_stream) {
+  const ReportRow* row;
+  auto start = report_stream->tellp();
+  while (true) {
+    auto status = row_iterator->NextRow(&row);
+    if (status.error_code() == grpc::NOT_FOUND) {
+      break;
+    }
+    if (!status.ok()) {
+      return status;
+    }
+    status = AppendCSVReportRow(report_config, metadata, *row, num_columns,
+                                fixed_leftmost_column_values, report_stream);
+    if (!status.ok()) {
+      return status;
+    }
+    size_t size_so_far = static_cast<size_t>(report_stream->tellp() - start);
+    if (size_so_far >= max_num_bytes) {
+      break;
+    }
   }
   return grpc::Status::OK;
 }
 
-grpc::Status ReportSerializer::AppendCSVReportRow(
+// Implementation note: In the current version of Cobalt the CSV files we are
+// producing will be saved to Google Cloud Storage and read by a Google
+// Data Studio data connector. Consequently we want to ensure that the
+// CSV files we produce adhere to the format specified here:
+//
+// https://support.google.com/datastudio/answer/7511998?hl=en&ref_topic=7332552#file-format
+//
+// We summarize the salient points:
+//
+// - Each row must have the same number of columns, even if data is missing for
+//   a particular cell in the table
+// - Every CSV file in the same folder must have the same format
+// - The column separator must be a comma.
+// - If there are commas within the actual data in a field, that field must be
+//   surrounded by quotes. If your data includes double quotes, you can use a
+//   single quote character to surround the field.
+// - The first line in your file must be a header row.
+// - Field names must be unique, so you can't have duplicate values in your
+//   header row.
+// - Column names must:
+//     - Contain only letters, numbers, or underscores.
+//     - Start with a letter or underscore
+//     - Be at most 128 characters long
+// - Each line in the file must end with a line break.
+// - The GCS connector does not support line breaks in your data even if these
+//   are escaped by quotes.
+//
+// These formatting rules will be followed by this method and by the other
+// methods used by this method.
+grpc::Status SerializeReportToCSVStart(
     const ReportConfig& report_config, const ReportMetadataLite& metadata,
-    const ReportRow& report_row, size_t num_columns,
-    const std::vector<std::string>& fixed_leftmost_column_values,
-    std::ostringstream* stream) {
-  auto row_type = report_row.row_type_case();
-  auto report_type = metadata.report_type();
-  switch (report_type) {
-    case HISTOGRAM: {
-      if (row_type != ReportRow::kHistogram) {
-        std::ostringstream stream;
-        stream << "Expecting a HISTOGRAM row but the row_type=" << row_type
-               << ". For ReportConfig " << IdString(report_config);
-        std::string message = stream.str();
-        LOG(ERROR) << message;
-        return grpc::Status(grpc::INTERNAL, message);
-      }
-      return AppendCSVHistogramReportRow(report_row.histogram(), num_columns,
-                                         fixed_leftmost_column_values, stream);
-      break;
-    }
+    size_t max_num_bytes, size_t* num_columns_out,
+    std::vector<std::string>* fixed_leftmost_column_values_out,
+    ReportRowIterator* row_iterator, std::ostream* report_stream,
+    std::string* mime_type_out) {
+  *mime_type_out = "text/csv";
+  auto status =
+      AppendCSVHeaderRow(report_config, metadata, num_columns_out,
+                         fixed_leftmost_column_values_out, report_stream);
+  if (!status.ok()) {
+    return status;
+  }
+  return AppendSomeCSVReportRows(
+      report_config, metadata, *num_columns_out, max_num_bytes,
+      *fixed_leftmost_column_values_out, row_iterator, report_stream);
+}
 
-    case JOINT: {
-      if (row_type != ReportRow::kJoint) {
-        std::ostringstream stream;
-        stream << "Expecting a JOINT row but the row_type=" << row_type
-               << ". For ReportConfig " << IdString(report_config);
-        std::string message = stream.str();
-        LOG(ERROR) << message;
-        return grpc::Status(grpc::INTERNAL, message);
-      }
-      return AppendCSVJointReportRow(report_row.joint(), num_columns,
-                                     fixed_leftmost_column_values, stream);
-      break;
-    }
+grpc::Status SerializeReportStart(
+    const ReportConfig& report_config, const ReportMetadataLite& metadata,
+    const ReportExportConfig& export_config, size_t max_num_bytes,
+    size_t* num_columns_out,
+    std::vector<std::string>* fixed_leftmost_column_values_out,
+    ReportRowIterator* row_iterator, std::ostream* report_stream,
+    std::string* mime_type_out) {
+  auto serialization_case = export_config.export_serialization_case();
+  switch (serialization_case) {
+    case ReportExportConfig::kCsv:
+      return SerializeReportToCSVStart(
+          report_config, metadata, max_num_bytes, num_columns_out,
+          fixed_leftmost_column_values_out, row_iterator, report_stream,
+          mime_type_out);
 
+    case ReportExportConfig::EXPORT_SERIALIZATION_NOT_SET: {
+      std::ostringstream error_stream;
+      error_stream
+          << "Invalid ReportExportConfig: No export_serialization is set. "
+             "In ReportConfig "
+          << IdString(report_config);
+      std::string message = error_stream.str();
+      LOG(ERROR) << message;
+      return grpc::Status(grpc::INVALID_ARGUMENT, message);
+    }
     default: {
-      std::ostringstream stream;
-      stream << "Unrecognized row_type: " << row_type;
-      std::string message = stream.str();
+      std::ostringstream error_stream;
+      error_stream
+          << "Invalid ReportExportConfig: Unrecognized export_serialization: "
+          << serialization_case << " In ReportConfig "
+          << IdString(report_config);
+      std::string message = error_stream.str();
       LOG(ERROR) << message;
       return grpc::Status(grpc::INVALID_ARGUMENT, message);
     }
@@ -428,43 +495,127 @@ grpc::Status ReportSerializer::AppendCSVReportRow(
   return grpc::Status::OK;
 }
 
-grpc::Status ReportSerializer::AppendCSVHistogramReportRow(
-    const HistogramReportRow& report_row, size_t num_columns,
-    const std::vector<std::string>& fixed_leftmost_column_values,
-    std::ostringstream* stream) {
-  size_t num_fixed_values = fixed_leftmost_column_values.size();
-  if (num_columns != 3 + num_fixed_values) {
-    std::ostringstream error_stream;
-    error_stream << "Histogram reports always contain 3 columns in addition to "
-                    "the fixed leftmost columns but num_columns="
-                 << num_columns << " and num_fixed_values=" << num_fixed_values;
-    std::string message = error_stream.str();
-    LOG(ERROR) << message;
-    return grpc::Status(grpc::INTERNAL, message);
+class ReportStreambuf : public std::streambuf {
+ public:
+  ReportStreambuf(const ReportConfig& report_config,
+                  const ReportMetadataLite& metadata, size_t max_size,
+                  ReportRowIterator* row_iterator)
+      : report_config_(report_config),
+        metadata_(metadata),
+        max_size_(max_size),
+        buffer_(1024),
+        row_iterator_(row_iterator) {
+    setg(0, 0, 0);
+    setp(buffer_.data(), buffer_.data() + buffer_.size());
   }
-  if (ShouldSkipRow(report_row)) {
-    return grpc::Status::OK;
+
+  virtual ~ReportStreambuf() {}
+
+  grpc::Status StartSerializingReport(const ReportExportConfig& export_config,
+                                      std::string* mime_type_out) {
+    std::ostream stream(this);
+    auto status = SerializeReportStart(
+        report_config_, metadata_, export_config, max_size_, &num_columns_,
+        &fixed_leftmost_column_values_, row_iterator_, &stream, mime_type_out);
+    if (status.ok()) {
+      setg(buffer_.data(), buffer_.data(), pptr());
+    }
+    return status;
   }
-  for (const std::string& v : fixed_leftmost_column_values) {
-    (*stream) << v << kSeparator;
+
+ protected:
+  int overflow(int value) override {
+    size_t previous_size = buffer_.size();
+    size_t new_size = previous_size + previous_size;
+    buffer_.resize(new_size);
+    setp(buffer_.data() + previous_size, buffer_.data() + new_size);
+    if (!traits_type::eq_int_type(value, traits_type::eof())) {
+      sputc(value);
+    }
+    return traits_type::not_eof(value);
   }
-  if (!report_row.label().empty()) {
-    (*stream) << ToCSVString(report_row.label());
-  } else {
-    (*stream) << ValueToString(report_row.value());
+
+  int underflow() override {
+    if (!row_iterator_->HasMoreRows()) {
+      setg(0, 0, 0);
+      return traits_type::eof();
+    }
+    setp(buffer_.data(), buffer_.data() + buffer_.size());
+    std::ostream stream(this);
+    auto status = AppendSomeCSVReportRows(
+        report_config_, metadata_, num_columns_, max_size_,
+        fixed_leftmost_column_values_, row_iterator_, &stream);
+    if (status.ok()) {
+      setg(buffer_.data(), buffer_.data(), pptr());
+      return sgetc();
+    }
+    return traits_type::eof();
   }
-  (*stream) << kSeparator << CountEstimateToString(report_row.count_estimate());
-  (*stream) << kSeparator << StdErrToString(report_row.std_error())
-            << std::endl;
+
+  pos_type seekoff(off_type off, std::ios_base::seekdir dir,
+                   std::ios_base::openmode which) override {
+    return pptr() - buffer_.data();
+  }
+
+ private:
+  const ReportConfig report_config_;
+  const ReportMetadataLite metadata_;
+  const size_t max_size_;
+  std::vector<char> buffer_;
+  ReportRowIterator* row_iterator_;  // not owned
+  size_t num_columns_;
+  std::vector<std::string> fixed_leftmost_column_values_;
+};
+
+class ReportIstream : public std::istream {
+ public:
+  explicit ReportIstream(std::unique_ptr<ReportStreambuf> report_stream_buf)
+      : std::istream(report_stream_buf.get()),
+        report_stream_buf_(std::move(report_stream_buf)) {}
+
+  virtual ~ReportIstream() {}
+
+ private:
+  std::unique_ptr<ReportStreambuf> report_stream_buf_;
+};
+
+}  // namespace
+
+grpc::Status ReportSerializer::SerializeReport(
+    const ReportConfig& report_config, const ReportMetadataLite& metadata,
+    const ReportExportConfig& export_config,
+    const std::vector<ReportRow>& report_rows,
+    std::string* serialized_report_out, std::string* mime_type_out) {
+  CHECK(serialized_report_out);
+  CHECK(mime_type_out);
+  ReportRowVectorIterator row_iterator(&report_rows);
+  std::unique_ptr<std::istream> report_stream;
+  auto status =
+      StartSerializingReport(report_config, metadata, export_config,
+                             &row_iterator, &report_stream, mime_type_out);
+  if (!status.ok()) {
+    return status;
+  }
+  serialized_report_out->assign(std::istreambuf_iterator<char>(*report_stream),
+                                {});
   return grpc::Status::OK;
 }
 
-grpc::Status ReportSerializer::AppendCSVJointReportRow(
-    const JointReportRow& report_row, size_t num_columns,
-    const std::vector<std::string>& fixed_leftmost_column_values,
-    std::ostringstream* stream) {
-  return grpc::Status(grpc::UNIMPLEMENTED,
-                      "Joint reports are not implemented.");
+grpc::Status ReportSerializer::StartSerializingReport(
+    const ReportConfig& report_config, const ReportMetadataLite& metadata,
+    const ReportExportConfig& export_config, ReportRowIterator* row_iterator,
+    std::unique_ptr<std::istream>* report_stream, std::string* mime_type_out,
+    size_t max_buffer_size) {
+  CHECK(report_stream);
+  CHECK(mime_type_out);
+  std::unique_ptr<ReportStreambuf> streambuf(new ReportStreambuf(
+      report_config, metadata, max_buffer_size, row_iterator));
+  auto status = streambuf->StartSerializingReport(export_config, mime_type_out);
+  if (!status.ok()) {
+    return status;
+  }
+  report_stream->reset(new ReportIstream(std::move(streambuf)));
+  return grpc::Status::OK;
 }
 
 }  // namespace analyzer

@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "analyzer/report_master/report_internal.pb.h"
+#include "analyzer/report_master/report_rows.h"
 #include "config/report_configs.pb.h"
 #include "grpc++/grpc++.h"
 
@@ -21,8 +22,8 @@ namespace analyzer {
 // This is used by ReportExporter.
 //
 // Usage:
-// Construct an instance and then invoke SerializeReport(). Currently
-// an instance has no state.
+// Construct an instance and then invoke SerializeReport() or
+// StartSerializingReport(). Currently an instance has no state.
 class ReportSerializer {
  public:
   // Serializes a report according to the given parameters, as described below.
@@ -57,50 +58,46 @@ class ReportSerializer {
                                std::string* serialized_report_out,
                                std::string* mime_type_out);
 
- private:
-  grpc::Status SerializeReportToCSV(const ReportConfig& report_config,
-                                    const ReportMetadataLite& metadata,
-                                    const std::vector<ReportRow>& report_rows,
-                                    std::string* serialized_report_out,
-                                    std::string* mime_type_out);
-
-  grpc::Status AppendCSVHeaderRow(
+  // Starts to serailize a report according to the given parameters, as
+  // described below. Constrcts an input stream from which the full serialized
+  // report may be read.
+  //
+  // report_config: The metric part names within the ReportVariables of this
+  // ReportConfig are used as the column headers for the value columns of the
+  // serialized report. Note that the |report_type| is not taken from here but
+  // rather from |metadata|. This is because the report being serialized may be
+  // an auxilliary report rather than the primary report for the ReportConfig.
+  //
+  // metadata: The |report_type| is taken from here. Also the list of
+  // |variable_indices| determines which ReportVariables from |report_config|
+  // are used, and their order.
+  //
+  // export_config: The serialization type (e.g. CSV) is taken from here.
+  //
+  // row_iterator: An iterator that will yield the actual row data to be
+  // serialized. The type of the rows returned by the iterator
+  // must correspond to the |report_type| from |metadata|. The caller maintains
+  // ownership of |row_iterator| and it must remain valid even after this
+  // call returns, as long as |report_stream| is being used. This is
+  // because as the serialized report is being read from |**report_stream|,
+  // ReportRows are being read from |*row_iterator| and serialized.
+  //
+  // report_stream: On success, *report_stream will point to a stream from
+  // which the serialized report may be read. The report will be serialized
+  // as it is being read from this stream.
+  //
+  // mime_type_out: On success, the string pointed to will contain the MIME
+  // type of the generated report.
+  //
+  // Returns OK on success. Logs an ERROR and returns a different status
+  // if the data contained in the arguments is not self-consistent.
+  // If OK is returned then the serialized report may be read from
+  // **report_stream until EOF, as long as row_iterator remains valid.
+  grpc::Status StartSerializingReport(
       const ReportConfig& report_config, const ReportMetadataLite& metadata,
-      size_t* num_columns_out,
-      std::vector<std::string>* fixed_leftmost_column_values_out,
-      std::ostringstream* stream);
-
-  grpc::Status AppendCSVHistogramHeaderRow(
-      const ReportConfig& report_config, const ReportMetadataLite& metadata,
-      size_t* num_columns_out,
-      std::vector<std::string>* fixed_leftmost_column_values_out,
-      std::ostringstream* stream);
-
-  grpc::Status AppendCSVJointHeaderRow(
-      const ReportConfig& report_config, const ReportMetadataLite& metadata,
-      size_t* num_columns_out,
-      std::vector<std::string>* fixed_leftmost_column_values_out,
-      std::ostringstream* stream);
-
-  grpc::Status AppendCSVHeaderRowVariableNames(
-      const ReportConfig& report_config, const ReportMetadataLite& metadata,
-      std::ostringstream* stream);
-
-  grpc::Status AppendCSVReportRow(
-      const ReportConfig& report_config, const ReportMetadataLite& metadata,
-      const ReportRow& report_row, size_t num_columns,
-      const std::vector<std::string>& fixed_leftmost_column_values,
-      std::ostringstream* stream);
-
-  grpc::Status AppendCSVHistogramReportRow(
-      const HistogramReportRow& report_row, size_t num_columns,
-      const std::vector<std::string>& fixed_leftmost_column_values,
-      std::ostringstream* stream);
-
-  grpc::Status AppendCSVJointReportRow(
-      const JointReportRow& report_row, size_t num_columns,
-      const std::vector<std::string>& fixed_leftmost_column_values,
-      std::ostringstream* stream);
+      const ReportExportConfig& export_config, ReportRowIterator* row_iterator,
+      std::unique_ptr<std::istream>* report_stream, std::string* mime_type_out,
+      size_t max_buffer_size = 10);
 };
 
 }  // namespace analyzer
