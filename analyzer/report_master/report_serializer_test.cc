@@ -145,11 +145,11 @@ class ReportSerializerTest : public ::testing::Test {
                                const std::vector<ReportRow>& report_rows,
                                std::string* serialized_report_out,
                                std::string* mime_type_out) {
-    ReportSerializer serializer;
+    ReportSerializer serializer(report_config, metadata,
+                                report_config.export_configs(0));
     CHECK_EQ(report_config.export_configs_size(), 1);
-    return serializer.SerializeReport(
-        report_config, metadata, report_config.export_configs(0), report_rows,
-        serialized_report_out, mime_type_out);
+    return serializer.SerializeReport(report_rows, serialized_report_out,
+                                      mime_type_out);
   }
 
   std::shared_ptr<ReportRegistry> report_registry_;
