@@ -123,7 +123,7 @@ ReportRow HistogramReportStringValueRow(const std::string& value,
 struct FakeGcsUploader : public GcsUploadInterface {
   grpc::Status UploadToGCS(const std::string& bucket, const std::string& path,
                            const std::string& mime_type,
-                           std::istream* report_stream) override {
+                           ReportStream* report_stream) override {
     this->upload_was_invoked = true;
     this->bucket = bucket;
     this->path = path;
@@ -167,8 +167,9 @@ class ReportExporterTest : public ::testing::Test {
     report_rows.push_back(HistogramReportStringValueRow("banana", 15, 0.1));
     report_rows.push_back(HistogramReportStringValueRow("cantaloup", 7.1, 0));
     auto metadata = BuildHistogramMetadata(export_name);
+    ReportRowVectorIterator row_iterator(&report_rows);
     return report_exporter_->ExportReport(*report_config, metadata,
-                                          report_rows);
+                                          &row_iterator);
   }
 
  protected:
