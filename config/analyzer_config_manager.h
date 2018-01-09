@@ -6,6 +6,7 @@
 #define COBALT_CONFIG_ANALYZER_CONFIG_MANAGER_H_
 
 #include <memory>
+#include <mutex>
 
 #include "config/analyzer_config.h"
 
@@ -20,12 +21,26 @@ class AnalyzerConfigManager {
   // Get a pointer to the current analyzer config. Do not cache.
   std::shared_ptr<AnalyzerConfig> GetCurrent();
 
+  void Update();
+
   static std::shared_ptr<AnalyzerConfigManager> CreateFromFlagsOrDie();
+
+  explicit AnalyzerConfigManager(std::shared_ptr<AnalyzerConfig> config,
+                                 std::string cobalt_config_proto_path,
+                                 std::string config_update_repository_path,
+                                 std::string config_parser_bin_path);
 
   explicit AnalyzerConfigManager(std::shared_ptr<AnalyzerConfig> config);
 
  private:
+  static std::unique_ptr<AnalyzerConfig> GetConfigFromFile(
+      std::string config_path);
+
   std::shared_ptr<AnalyzerConfig> ptr_;
+  std::mutex m_;
+  const std::string cobalt_config_proto_path_;
+  const std::string update_repository_path_;
+  const std::string config_parser_bin_path_;
 };
 
 }  // namespace config

@@ -4,8 +4,10 @@
 
 #include "config/analyzer_config_manager.h"
 
+#include <cstdlib>
 #include <fstream>
 #include <memory>
+#include <mutex>
 #include <utility>
 
 #include "config/analyzer_config.h"
@@ -19,6 +21,21 @@ namespace config {
 DEFINE_string(cobalt_config_proto_path, "",
               "Location on disk of the serialized CobaltConfig proto from "
               "which the Report Master's configuration is to be read.");
+DEFINE_string(config_update_repository_path, "",
+              "Repository from which the configuration must be updated.");
+DEFINE_string(config_parser_bin_path, "/usr/local/bin/config_parser",
+              "Location on disk of the configuration parser.");
+
+AnalyzerConfigManager::AnalyzerConfigManager(
+    std::shared_ptr<AnalyzerConfig> config,
+    std::string cobalt_config_proto_path,
+    std::string config_update_repository_path,
+    std::string config_parser_bin_path)
+    : cobalt_config_proto_path_(cobalt_config_proto_path),
+      update_repository_path_(config_update_repository_path),
+      config_parser_bin_path_(config_parser_bin_path) {
+  ptr_ = config;
+}
 
 AnalyzerConfigManager::AnalyzerConfigManager(
     std::shared_ptr<AnalyzerConfig> config) {
@@ -26,6 +43,7 @@ AnalyzerConfigManager::AnalyzerConfigManager(
 }
 
 std::shared_ptr<AnalyzerConfig> AnalyzerConfigManager::GetCurrent() {
+  std::lock_guard<std::mutex> lock(m_);
   return ptr_;
 }
 
@@ -37,28 +55,62 @@ AnalyzerConfigManager::CreateFromFlagsOrDie() {
         new AnalyzerConfigManager(std::move(config)));
   }
 
+  auto config = GetConfigFromFile(FLAGS_cobalt_config_proto_path);
+  if (!config) {
+    LOG(FATAL) << "Could not load the initial configuration.";
+  }
+
+  return std::shared_ptr<AnalyzerConfigManager>(new AnalyzerConfigManager(
+      std::move(config), FLAGS_config_update_repository_path,
+      FLAGS_config_parser_bin_path, FLAGS_cobalt_config_proto_path));
+}
+
+void AnalyzerConfigManager::Update() {
+  if (update_repository_path_.size() == 0) {
+    return;
+  }
+
+  LOG(INFO) << "Updating configuration from " << update_repository_path_;
+
+  std::string cmd = config_parser_bin_path_ +
+                    " -repo_url=" + update_repository_path_ +
+                    " -output_file=" + cobalt_config_proto_path_;
+
+  int status = std::system(cmd.c_str());
+  if (status != 0) {
+    LOG(ERROR) << "Error updating configuration.";
+    return;
+  }
+
+  auto config = GetConfigFromFile(cobalt_config_proto_path_);
+  std::lock_guard<std::mutex> lock(m_);
+  ptr_.reset(config.release());
+}
+
+std::unique_ptr<AnalyzerConfig> AnalyzerConfigManager::GetConfigFromFile(
+    std::string config_path) {
   // If a file containing a serialized CobaltConfig is specified, we load the
   // initial configuration from that file.
   std::ifstream config_file_stream;
-  config_file_stream.open(FLAGS_cobalt_config_proto_path);
+  config_file_stream.open(config_path);
   if (!config_file_stream) {
-    LOG(FATAL) << "Could not open initial config proto: "
-               << FLAGS_cobalt_config_proto_path;
+    LOG(ERROR) << "Could not open config proto: " << config_path;
+    return nullptr;
   }
 
   CobaltConfig cobalt_config;
   if (!cobalt_config.ParseFromIstream(&config_file_stream)) {
-    LOG(FATAL) << "Could not parse the initial config proto: "
-               << FLAGS_cobalt_config_proto_path;
+    LOG(ERROR) << "Could not parse config proto: " << config_path;
+    return nullptr;
   }
 
   auto config = AnalyzerConfig::CreateFromCobaltConfigProto(&cobalt_config);
   if (!config) {
-    LOG(FATAL) << "Error creating the initial AnalyzerConfig: "
-               << FLAGS_cobalt_config_proto_path;
+    LOG(ERROR) << "Error creating AnalyzerConfig: " << config_path;
+    return nullptr;
   }
-  return std::shared_ptr<AnalyzerConfigManager>(
-      new AnalyzerConfigManager(std::move(config)));
+
+  return config;
 }
 
 }  // namespace config
