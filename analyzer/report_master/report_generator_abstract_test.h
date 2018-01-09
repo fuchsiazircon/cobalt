@@ -289,7 +289,7 @@ class ReportGeneratorAbstractTest : public ::testing::Test {
     EXPECT_EQ(store::kOK,
               report_store_->StartNewReport(
                   testing::kDayIndex, testing::kDayIndex, true, export_name,
-                  HISTOGRAM, {(uint32_t)variable_index}, &report_id_));
+                  true, HISTOGRAM, {(uint32_t)variable_index}, &report_id_));
 
     // Generate the report
     EXPECT_TRUE(report_generator_->GenerateReport(report_id_).ok());

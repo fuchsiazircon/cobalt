@@ -37,7 +37,8 @@ service ReportMaster {
 
   // Requests that the ReportMaster start to generate a new one-off report. The
   // |report_id| returned in the response may be used to query the progress
-  // and results.
+  // and results. Note: This method may not be used to start a RAW_DUMP
+  // report. Those may only be started via Cobalt's Report Scheduler.
   rpc StartReport (StartReportRequest) returns
       (StartReportResponse) {}
 
@@ -162,6 +163,12 @@ message ReportMetadata {
   // Any human-readable messages directed toward the report consumer that
   // were produced by the server during the generation of the report.
   repeated InfoMessage info_messages = 15;
+
+  // Are the rows of this report stored in the ReportStore? In some cases
+  // the ReportMaster will generate a report soley for the purpose of
+  // serializing and exporting the report rows and will not store the
+  // report rows in the Report Store.
+  bool in_store = 16;
 }
 
 // The request message for QueryReports.
@@ -194,10 +201,11 @@ message ReportRow {
   oneof row_type {
     HistogramReportRow histogram = 1;
     JointReportRow joint = 2;
+    RawDumpReportRow raw_dump = 999999;
   }
 }
 
-// A single row of a Histogram report.
+// A single row of a HISTOGRAM report.
 message HistogramReportRow {
   // The value for this row.
   ValuePart value = 1;
@@ -222,9 +230,19 @@ message HistogramReportRow {
   float std_error = 3;
 }
 
-// A single row of a Joint report.
+// A single row of a JOINT report.
 message JointReportRow {
   // TODO(rudominer) Implement Joint reports.
+}
+
+// A single row of a RAW_DUMP report. It contains a copy of some of the
+// unencoded values from an input Observation.
+message RawDumpReportRow {
+  // Each of these values is a copy of the ValuePart from one of the
+  // ObservationParts of one of the input Observations. The ObservationPart must
+  // have used the NoOp encoding. The order of the values here corresponds to
+  // the order of the |variable|s in the ReportConfig.
+  repeated ValuePart values = 1;
 }
 
 
