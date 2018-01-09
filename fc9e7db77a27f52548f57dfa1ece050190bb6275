@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fdfabea_dcec0c7a",
+        "filename": "config/config_parser/src/config_parser/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-09T18:39:48Z",
+      "side": 1,
+      "message": "Please add a comment line that explains to someone not an expert in Go what is going on below.",
+      "revId": "fc9e7db77a27f52548f57dfa1ece050190bb6275",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc5885e1_c28e82e5",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-09T18:39:48Z",
+      "side": 1,
+      "message": "Good value for now. It would be fine with me to increase this to 5 or 10  minutes in the future if we find there are legitimate circumstances where git might take more than one minute but it will eventually succeed.",
+      "range": {
+        "startLine": 26,
+        "startChar": 43,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "fc9e7db77a27f52548f57dfa1ece050190bb6275",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
