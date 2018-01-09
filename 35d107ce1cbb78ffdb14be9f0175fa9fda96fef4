@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d939d3d8_c8549aa4",
+        "filename": "analyzer/report_master/report_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-09T23:22:51Z",
+      "side": 1,
+      "message": "Can you add something about the value of \"in_store\" to that log line?",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 6
+      },
+      "revId": "35d107ce1cbb78ffdb14be9f0175fa9fda96fef4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
