@@ -109,6 +109,7 @@ void ReportScheduler::Sleep() {
 }
 
 void ReportScheduler::ProcessReports() {
+  config_manager_->Update();
   uint32_t current_day_index = CurrentDayIndex();
   std::shared_ptr<config::ReportRegistry> report_registry =
       config_manager_->GetCurrent()->report_registry();
