@@ -13,17 +13,30 @@ import (
 	"net/url"
 	"os"
 	"os/exec"
+	"time"
 )
 
 // Clones the specified repository to the specified destination.
-func cloneRepo(repoUrl string, destination string) error {
+func cloneRepo(repoUrl string, destination string, gitTimeout time.Duration) error {
 	cmd := exec.Command("git", "clone",
 		// Truncate the history to the latest commit.
 		"--depth", "1",
 		repoUrl, destination)
+
 	// *exec.ExitError is the documented return type of Cmd.Run().
-	if err := cmd.Run(); err != nil {
+	if err := cmd.Start(); err != nil {
 		return err
+	}
+
+	done := make(chan error)
+	go func() { done <- cmd.Wait() }()
+
+	select {
+	case err := <-done:
+		return err
+	case <-time.After(gitTimeout):
+		cmd.Process.Kill()
+		return fmt.Errorf("git took too long to run.")
 	}
 
 	return nil
@@ -46,7 +59,8 @@ func checkUrl(repoUrl string) (err error) {
 // ReadConfigFromRepo clones repoUrl into a temporary directory and reads the
 // configuration from it. For the organization expected of the repository, see
 // ReadConfigFromDir in config_reader.go.
-func ReadConfigFromRepo(repoUrl string) (c config.CobaltConfig, err error) {
+// gitTimeout is the maximum amount of time to wait for a git command to finish.
+func ReadConfigFromRepo(repoUrl string, gitTimeout time.Duration) (c config.CobaltConfig, err error) {
 	if err = checkUrl(repoUrl); err != nil {
 		return c, err
 	}
@@ -58,7 +72,7 @@ func ReadConfigFromRepo(repoUrl string) (c config.CobaltConfig, err error) {
 
 	defer os.RemoveAll(repoPath)
 
-	if err := cloneRepo(repoUrl, repoPath); err != nil {
+	if err := cloneRepo(repoUrl, repoPath, gitTimeout); err != nil {
 		return c, fmt.Errorf("Error cloning repository (%v): %v", repoUrl, err)
 	}
 
