@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a12d9bc3_23590140",
+        "filename": "config/analyzer_config_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-09T01:47:52Z",
+      "side": 1,
+      "message": "Can you elaborate? I wouldn\u0027t know what kind of value to use for this flag? What is a repository? Can you give an example of a repository string to show what the format should be?",
+      "range": {
+        "startLine": 25,
+        "startChar": 15,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "2a65f6522cedd60f452c99a159624c5190ee5a2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c76aed3c_b7499f11",
+        "filename": "config/analyzer_config_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-09T01:47:52Z",
+      "side": 1,
+      "message": ".empty()",
+      "range": {
+        "startLine": 69,
+        "startChar": 30,
+        "endLine": 69,
+        "endChar": 41
+      },
+      "revId": "2a65f6522cedd60f452c99a159624c5190ee5a2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ab73c7f_64917e3f",
+        "filename": "config/analyzer_config_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-09T01:47:52Z",
+      "side": 1,
+      "message": "I would LOG(INFO) here.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 11
+      },
+      "revId": "2a65f6522cedd60f452c99a159624c5190ee5a2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63af5191_20eeb4a0",
+        "filename": "config/analyzer_config_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-09T01:47:52Z",
+      "side": 1,
+      "message": "I see several problems with this.\n(1) This might block forever\n(2) Please understand the parent child relationship: What happens if the parent dies? Does the child inherit the same permissions as the parent?\n(3) Please understand the question: Does this open us up to any vulnerability? What if an adversary is able to pass an arbitrary string here?\n\nSome other strategies to consider:\n(a) Invoke system() from another thread.\n(b) Use fork and exec instead.\n\nI think it would be good if when the parent process crashes the child process crashes.\n\nI think it would be good if when the child process takes too long the parent process could kill it.",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 40
+      },
+      "revId": "2a65f6522cedd60f452c99a159624c5190ee5a2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e94f46f2_67fbb1e6",
+        "filename": "config/analyzer_config_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-09T01:47:52Z",
+      "side": 1,
+      "message": "Please document this. What does it do? From where does it get the new config data?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "2a65f6522cedd60f452c99a159624c5190ee5a2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a17fe3da_4d2c55ba",
+        "filename": "config/analyzer_config_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-09T01:47:52Z",
+      "side": 1,
+      "message": "You don\u0027t need explicit. That is only for the case that the constructor has a single argument.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "2a65f6522cedd60f452c99a159624c5190ee5a2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe5d47de_23765c0d",
+        "filename": "config/analyzer_config_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-09T01:47:52Z",
+      "side": 1,
+      "message": "Should this constructor be private? Is it only ever invoked from CreateFromFlagsOrDie()?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "2a65f6522cedd60f452c99a159624c5190ee5a2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "738c0ae4_3273c853",
+        "filename": "config/analyzer_config_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-09T01:47:52Z",
+      "side": 1,
+      "message": "Can you document this constructor? What does it do that is different from the other constructor? Please document the arguments.",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "2a65f6522cedd60f452c99a159624c5190ee5a2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dfd0971_91019e12",
+        "filename": "config/analyzer_config_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-09T01:47:52Z",
+      "side": 1,
+      "message": "ReadConfigFromFile? or ReadConfigFromBinProtoFile?\n\nAlso please document this and say what the contents of the file should be?",
+      "range": {
+        "startLine": 36,
+        "startChar": 41,
+        "endLine": 36,
+        "endChar": 58
+      },
+      "revId": "2a65f6522cedd60f452c99a159624c5190ee5a2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2363e76d_b2479a43",
+        "filename": "config/analyzer_config_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-09T01:47:52Z",
+      "side": 1,
+      "message": "What does this mutex protect?",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "2a65f6522cedd60f452c99a159624c5190ee5a2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
