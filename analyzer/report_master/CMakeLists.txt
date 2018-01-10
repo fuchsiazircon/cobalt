@@ -39,12 +39,13 @@ cobalt_generate_protobuf_descriptors(generate_report_master_descriptor
 add_library(analyzer_report_master_lib
             auth_enforcer.cc
             histogram_analysis_engine.cc
+            raw_dump_reports.cc
             report_executor.cc
             report_exporter.cc
             report_generator.cc
             report_history_cache.cc
             report_master_service.cc
-            report_rows.cc
+            report_row_iterator.cc
             report_scheduler.cc
             report_serializer.cc
             report_stream.cc
@@ -71,11 +72,12 @@ add_executable(analyzer_report_master_tests
                ${CMAKE_SOURCE_DIR}/analyzer/store/memory_store.cc
                auth_enforcer_test.cc
                histogram_analysis_engine_test.cc
+               raw_dump_reports_test.cc
                report_executor_test.cc
                report_exporter_test.cc
                report_generator_test.cc
                report_history_cache_test.cc
-               report_rows_test.cc
+               report_row_iterator_test.cc
                report_scheduler_test.cc
                report_master_service_test.cc
                report_serializer_test.cc
