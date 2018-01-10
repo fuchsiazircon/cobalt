@@ -1,0 +1,168 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include <memory>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "analyzer/report_master/raw_dump_reports.h"
+#include "glog/logging.h"
+
+namespace cobalt {
+namespace analyzer {
+
+using config::AnalyzerConfig;
+using store::ObservationStore;
+
+RawDumpReportRowIterator::RawDumpReportRowIterator(
+    uint32_t customer_id, uint32_t project_id, uint32_t metric_id,
+    std::string report_id_string, uint32_t start_day_index,
+    uint32_t end_day_index, std::vector<std::string> parts,
+    bool include_system_profiles,
+    std::shared_ptr<store::ObservationStore> observation_store,
+    std::shared_ptr<AnalyzerConfig> analyzer_config)
+    : customer_id_(customer_id),
+      project_id_(project_id),
+      metric_id_(metric_id),
+      report_id_string_(std::move(report_id_string)),
+      start_day_index_(start_day_index),
+      end_day_index_(end_day_index),
+      parts_(std::move(parts)),
+      include_system_profiles_(include_system_profiles),
+      observation_store_(observation_store),
+      analyzer_config_(analyzer_config) {}
+
+grpc::Status RawDumpReportRowIterator::Reset() {
+  have_query_response_ = false;
+  have_next_row_ = false;
+  eof_ = false;
+  result_index_ = -1;
+  return grpc::Status::OK;
+}
+
+grpc::Status RawDumpReportRowIterator::NextRow(const ReportRow** row) {
+  TryEnsureHaveNextRow();
+  if (have_next_row_) {
+    current_row_.Swap(&next_row_);
+    have_next_row_ = false;
+    *row = &current_row_;
+    return grpc::Status::OK;
+  }
+  if (query_response_.status != store::kOK) {
+    return grpc::Status(grpc::INTERNAL,
+                        "QueryObservations() returned error status.");
+  }
+  return grpc::Status(grpc::NOT_FOUND, "eof");
+}
+
+bool RawDumpReportRowIterator::HasMoreRows() {
+  TryEnsureHaveNextRow();
+  return have_next_row_;
+}
+
+void RawDumpReportRowIterator::TryEnsureHaveNextRow() {
+  ValidateState();
+  if (have_next_row_ || eof_) {
+    return;
+  }
+  if (!have_query_response_) {
+    QueryObservations("");
+  }
+  if (query_response_.status != store::kOK) {
+    have_next_row_ = false;
+    return;
+  }
+  // Keep trying to build next_row_ until we succeed or reach OEF or encounter
+  // a query error. In the case that we encounter an invalid input row (one
+  // that cannot be converted to next_row_) then we LOG(ERROR) but keep going.
+  while (true) {
+    // Advance to the next input result.
+    result_index_++;
+    // If we have used up all the results in the current query_response_
+    // then perform another query.
+    if (result_index_ >= static_cast<int>(query_response_.results.size())) {
+      if (query_response_.pagination_token.empty()) {
+        eof_ = true;
+        return;
+      }
+      QueryObservations(query_response_.pagination_token);
+      if (query_response_.status != store::kOK) {
+        return;
+      }
+      if (query_response_.results.empty()) {
+        eof_ = true;
+        return;
+      }
+      result_index_ = 0;
+    }
+    TryBuildNextRow();
+    if (have_next_row_) {
+      return;
+    }
+  }
+}
+
+void RawDumpReportRowIterator::TryBuildNextRow() {
+  have_next_row_ = false;
+  if (!have_query_response_ ||
+      result_index_ >= static_cast<int>(query_response_.results.size())) {
+    LOG(ERROR) << "Internal logic error. TryBuildNextRow() invoked with no "
+                  "available input row.";
+    return;
+  }
+  next_row_.Clear();
+  RawDumpReportRow* dump = next_row_.mutable_raw_dump();
+  for (const auto& part_name : parts_) {
+    ObservationPart& observation_part =
+        (*query_response_.results[result_index_]
+              .observation.mutable_parts())[part_name];
+    if (observation_part.value_case() != ObservationPart::kUnencoded) {
+      LOG(ERROR) << "Encountered an ObservationPart that did not use the no-op "
+                    "encoding while processing a RAW_DUMP report."
+                 << " For report_id=" << report_id_string_
+                 << ", part=" << part_name
+                 << ". value_case=" << observation_part.value_case();
+      return;
+    }
+    dump->add_values()->Swap(
+        observation_part.mutable_unencoded()->mutable_unencoded_value());
+    // TODO(rudominer) Check the data type against the MetricConfig here.
+  }
+
+  have_next_row_ = true;
+}
+
+void RawDumpReportRowIterator::QueryObservations(std::string pagination_token) {
+  static const size_t kMaxResultsPerQuery = 1000;
+  query_response_ = observation_store_->QueryObservations(
+      customer_id_, project_id_, metric_id_, start_day_index_, end_day_index_,
+      parts_, include_system_profiles_, kMaxResultsPerQuery, pagination_token);
+  if (query_response_.status != store::kOK) {
+    LOG(ERROR) << "QueryObservations() returned error status: "
+               << query_response_.status
+               << ". For report_id=" << report_id_string_;
+  }
+  have_query_response_ = true;
+}
+
+void RawDumpReportRowIterator::ValidateState() {
+  bool valid = true;
+  if (parts_.empty()) {
+    LOG(ERROR)
+        << "Config for RAW_DUMP report did not specify any variables to dump."
+           ". For report_id="
+        << report_id_string_;
+    valid = false;
+  }
+  if (!valid) {
+    have_next_row_ = false;
+    eof_ = false;
+    have_query_response_ = true;
+    query_response_.status = store::kOperationFailed;
+  }
+}
+
+}  // namespace analyzer
+}  // namespace cobalt
