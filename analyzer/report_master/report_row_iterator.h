@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_ANALYZER_REPORT_MASTER_REPORT_ROWS_H_
-#define COBALT_ANALYZER_REPORT_MASTER_REPORT_ROWS_H_
+#ifndef COBALT_ANALYZER_REPORT_MASTER_REPORT_ROW_ITERATOR_H_
+#define COBALT_ANALYZER_REPORT_MASTER_REPORT_ROW_ITERATOR_H_
 
 #include <vector>
 
@@ -29,6 +29,10 @@ class ReportRowIterator {
   //   return. In this case the state of |*row| is undefined.
   // - INVALID_ARGUMENT if |row| is NULL.
   // - Some other status if any other error occurs.
+  //
+  // If OK is returned then |*row| is valid only until NextRow() is invoked
+  // again, or this object is destroyed. If the caller wishes to access the
+  // returned ReportRow after that then it must be copied.
   virtual grpc::Status NextRow(const ReportRow** row) = 0;
 
   // Returns whether or not the iterator has more rows to return.
@@ -67,4 +71,4 @@ class ReportRowVectorIterator : public ReportRowIterator {
 }  // namespace analyzer
 }  // namespace cobalt
 
-#endif  // COBALT_ANALYZER_REPORT_MASTER_REPORT_ROWS_H_
+#endif  // COBALT_ANALYZER_REPORT_MASTER_REPORT_ROW_ITERATOR_H_

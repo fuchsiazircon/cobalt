@@ -21,7 +21,7 @@
 #include <vector>
 
 #include "analyzer/report_master/histogram_analysis_engine.h"
-#include "analyzer/report_master/report_rows.h"
+#include "analyzer/report_master/report_row_iterator.h"
 #include "glog/logging.h"
 
 namespace cobalt {
