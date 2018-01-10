@@ -29,6 +29,10 @@ class ReportRowIterator {
   //   return. In this case the state of |*row| is undefined.
   // - INVALID_ARGUMENT if |row| is NULL.
   // - Some other status if any other error occurs.
+  //
+  // If OK is returned then |*row| is valid only until NextRow() is invoked
+  // again, or this object is destroyed. If the caller wishes to access the
+  // returned ReportRow after that then it must be copied.
   virtual grpc::Status NextRow(const ReportRow** row) = 0;
 
   // Returns whether or not the iterator has more rows to return.
@@ -62,6 +66,37 @@ class ReportRowVectorIterator : public ReportRowIterator {
 
   const std::vector<ReportRow>* rows_;  // not owned
   std::vector<ReportRow>::const_iterator pos_;
+};
+
+class RawDumpReportRowIterator : public ReportRowIterator {
+ public:
+  RawDumpReportRowIterator(uint32_t customer_id, uint32_t project_id,
+                           uint32_t metric_id, uint32_t start_day_index,
+                           uint32_t end_day_index,
+                           std::vector<std::string> parts,
+                           bool include_system_profiles);
+
+  virtual ~RawDumpReportRowIterator() = default;
+
+  grpc::Status Reset() override;
+
+  grpc::Status NextRow(const ReportRow** row) override;
+
+  bool HasMoreRows() override;
+
+ private:
+  uint32_t customer_id_;
+  uint32_t project_id_;
+  uint32_t metric_id_;
+  uint32_t start_day_index_;
+  uint32_t end_day_index_;
+  std::vector<std::string> parts_;
+  bool include_system_profiles_;
+  std::unique_ptr<QueryResponse> query_response_;
+  size_t result_index_;
+  bool eof_;
+  ReportRow next_row_;
+  std::shared_ptr<ObservationStore> observation_store_;
 };
 
 }  // namespace analyzer
