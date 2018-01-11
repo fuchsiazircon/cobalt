@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5245863a_574b5e98",
+        "filename": "config/analyzer_config_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-11T02:28:21Z",
+      "side": 1,
+      "message": "awkward grammar",
+      "range": {
+        "startLine": 28,
+        "startChar": 39,
+        "endLine": 28,
+        "endChar": 74
+      },
+      "revId": "18b63ce5a38e08201ccb905e7a0025041cf24007",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91ba24f1_28a02662",
+        "filename": "config/analyzer_config_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-11T02:28:21Z",
+      "side": 1,
+      "message": "spawning?",
+      "range": {
+        "startLine": 102,
+        "startChar": 25,
+        "endLine": 102,
+        "endChar": 32
+      },
+      "revId": "18b63ce5a38e08201ccb905e7a0025041cf24007",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0445f1a_5b7a7a01",
+        "filename": "config/analyzer_config_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-11T02:28:21Z",
+      "side": 1,
+      "message": "LOG(INFO) Here so that if something goes wrong and we wait forever we will know why.",
+      "revId": "18b63ce5a38e08201ccb905e7a0025041cf24007",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8a3e388_2a6a9057",
+        "filename": "config/analyzer_config_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-11T02:28:21Z",
+      "side": 1,
+      "message": "I think we want to be as conservative as possible here. \n\nI think we should stop waiting as eagerly as possible: waitpid(pid, \u0026status, WUNTRACED \u0026 WCONTINUED)\n\nand we should not loop here.\n\nThis will mean we will consider the spawn a failure if the Go process is either stopped or stopped and resumed. But is there any good reason why this should happen?\n\nWhat I am concerned about is getting into a state where this blocks forever. What if the Go process is stopped and never resumed while we are waiting for it?",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 55
+      },
+      "revId": "18b63ce5a38e08201ccb905e7a0025041cf24007",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90e94ce8_8ea11262",
+        "filename": "config/analyzer_config_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-11T02:28:21Z",
+      "side": 1,
+      "message": "Sorry for being picky about words but this description is not doing it for me. How about something along the lines of:\n\nUpdates the cached configuration from the external Git repository specified in the constructor. This may block for up to |timeout_seconds| seconds. Returns true if the update operation succeeded. Otherwise the previous cached configuration is maintained.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "18b63ce5a38e08201ccb905e7a0025041cf24007",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bb8b463_cecae169",
+        "filename": "config/analyzer_config_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-11T02:28:21Z",
+      "side": 1,
+      "message": "Could we please have timeout_seconds as a parameter here? Then the value could be a constant in ReportScheduler. Also this should return a boolean indicating whether or not it succeeded, no?",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "18b63ce5a38e08201ccb905e7a0025041cf24007",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
