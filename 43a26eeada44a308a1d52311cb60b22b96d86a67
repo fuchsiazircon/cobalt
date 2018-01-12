@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f7fc321a_75a24510",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-12T01:06:44Z",
+      "side": 1,
+      "message": "Not really honestly. I found an answer on StackOverflow that told me what to do. I did it and it worked. Based upon the fix, it was obviously some sort of DNS thing, but that\u0027s as far as I got...",
+      "parentUuid": "f0036e3d_2e1c7e10",
+      "range": {
+        "startLine": 660,
+        "startChar": 56,
+        "endLine": 660,
+        "endChar": 65
+      },
+      "revId": "43a26eeada44a308a1d52311cb60b22b96d86a67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "073d0158_fe796771",
         "filename": "kubernetes/report_master/Dockerfile",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-12T00:54:40Z",
       "side": 1,
       "message": "Is this right even though we are now using Debian?",
+      "range": {
+        "startLine": 19,
+        "startChar": 36,
+        "endLine": 19,
+        "endChar": 45
+      },
+      "revId": "43a26eeada44a308a1d52311cb60b22b96d86a67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8562d394_5d4dc962",
+        "filename": "kubernetes/report_master/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-12T01:06:44Z",
+      "side": 1,
+      "message": "No... But the new thing is...",
+      "parentUuid": "073d0158_fe796771",
       "range": {
         "startLine": 19,
         "startChar": 36,
