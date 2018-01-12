@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0036e3d_2e1c7e10",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-12T00:54:40Z",
+      "side": 1,
+      "message": "If you understand this any more deeply I would appreciate you adding a few more words of explanation about what is going on with it.",
+      "range": {
+        "startLine": 660,
+        "startChar": 56,
+        "endLine": 660,
+        "endChar": 65
+      },
+      "revId": "43a26eeada44a308a1d52311cb60b22b96d86a67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "073d0158_fe796771",
+        "filename": "kubernetes/report_master/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-12T00:54:40Z",
+      "side": 1,
+      "message": "Is this right even though we are now using Debian?",
+      "range": {
+        "startLine": 19,
+        "startChar": 36,
+        "endLine": 19,
+        "endChar": 45
+      },
+      "revId": "43a26eeada44a308a1d52311cb60b22b96d86a67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
