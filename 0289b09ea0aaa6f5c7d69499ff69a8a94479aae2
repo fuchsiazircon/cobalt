@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11f97b5c_8b714ceb",
+        "filename": "config/production/registered_reports.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-19T00:28:20Z",
+      "side": 1,
+      "message": "could you please add\nreport_type: HISTOGRAM.",
+      "revId": "0289b09ea0aaa6f5c7d69499ff69a8a94479aae2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
