@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d96aff8_6f21b570",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-01-22T18:11:55Z",
+      "side": 1,
+      "message": "When I ran the build on my machine, it failed with some issues relating to cross-device links.\n\nI created https://fuchsia-review.googlesource.com/c/cobalt/+/114005 to fix it.",
+      "revId": "ac3befe3bb2fbefed9c017aabdca96bdab05b54c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99ee5d54_400d919a",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-01-22T18:11:55Z",
+      "side": 1,
+      "message": "Might be nice to clarify that jiri won\u0027t work with a stand-alone cobalt checkout.",
+      "revId": "ac3befe3bb2fbefed9c017aabdca96bdab05b54c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
