@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9403b39_d902f8ad",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-01-22T18:37:54Z",
+      "side": 1,
+      "message": "I think it might be clearer if we change this link to be: https://fuchsia.googlesource.com/docs/+/master/CONTRIBUTING.md#using-gerrit-commands",
+      "range": {
+        "startLine": 92,
+        "startChar": 15,
+        "endLine": 92,
+        "endChar": 77
+      },
+      "revId": "e383433ed4f5c511dbca5f70e7db301bae2800a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
