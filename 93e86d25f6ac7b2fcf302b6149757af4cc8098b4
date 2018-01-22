@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c19b44c1_a2086497",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-22T18:22:35Z",
+      "side": 1,
+      "message": "Can you add a TODO to do this in an atomic way? Assign the TODO to me.",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 31
+      },
+      "revId": "93e86d25f6ac7b2fcf302b6149757af4cc8098b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
