@@ -22,6 +22,30 @@
       "revId": "e383433ed4f5c511dbca5f70e7db301bae2800a5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f17fd9_9a681330",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-22T18:56:54Z",
+      "side": 1,
+      "message": "Ah, you are right that that page contains a bunch of other information that is not relevant to stand-alone Cobalt and it is confusing to link to it as a whole. I hadn\u0027t realized that. But actually I chose to link not to the section you mentioned but to an earlier section on using Jiri. Note that the paragraph at the top about generating a cookie is important. While reworking the README I experimented with starting over from a clean cloudtop devel machine and I ran into this issue myself. I needed that paragraph on generating a cookie.",
+      "parentUuid": "b9403b39_d902f8ad",
+      "range": {
+        "startLine": 92,
+        "startChar": 15,
+        "endLine": 92,
+        "endChar": 77
+      },
+      "revId": "e383433ed4f5c511dbca5f70e7db301bae2800a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
