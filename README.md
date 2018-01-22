@@ -90,7 +90,9 @@ The code for the end-to-end test is written in Go and is in the
 ## Contributing
 Cobalt uses the Gerrit code review tool. See the
 [contributing](https://fuchsia.googlesource.com/docs/+/master/CONTRIBUTING.md)
-documentation for Fuchsia for more info.
+documentation for Fuchsia for more info, but note that the stand-alone Cobalt
+build currently does not use Jiri. Use the command
+`git push origin HEAD:refs/for/master`.
 
 ## Source Layout
 The source layout is related to Cobalt's process architecture. Here we
