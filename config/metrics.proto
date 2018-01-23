@@ -17,6 +17,35 @@ package cobalt;
 
 option go_package = "config";
 
+enum BucketingScale {
+  // The buckets should be of equal size.
+  LINEAR = 0;
+
+  // The bucket size should increase exponentially.
+  EXPONENTIAL = 1;
+}
+
+// The first bucket is defined as all elements below |floor|. Then, follows
+// |num_buckets| - 2 buckets. The size of the (i-1)th bucket being
+// |initial_step| * |step_multiplier| ^ (i-1)
+// Everything after the |num_buckets|-1th bucket falls in the last bucket.
+//
+// Example: floor = 10, num_buckets = 5, initial_step = 2, step_multiplier = 1.
+// [,10), [10,12), [12,14), [14,16), [16,]
+//
+// Example: floor = 10, num_buckets = 5, initial_step = 2, step_multiplier = 2.
+// [,10), [10,12), [12,16), [16,24), [24,]
+message IntegerBuckets {
+  int64 floor = 1;
+  uint32 num_buckets = 2;
+  uint32 initial_step = 3;
+
+  // Must be at least one. A step multiplier of 1 means that all steps are the
+  // same and so the buckets are linear. If step_multiplier > 1 then the buckets
+  // sizes grow geometrically.
+  uint32 step_multiplier = 4;
+};
+
 // A |Metric| is composed of one or more |MetricParts|. A |MetricPart| has a
 // name which is specified as the key in the |parts| field of |Metric|, a
 // description and a data type which specifies the type of a |ValuePart| that
@@ -65,6 +94,10 @@ message MetricPart {
 
   // The data-type for this MetricPart.
   DataType data_type = 2;
+
+  // This may only be set if |data_type| is |INT|. If this is set, the metric
+  // will accept bucketed observations.
+  IntegerBuckets int_buckets = 3;
 }
 
 // A Metric represents a real-world value to be observed and reported by Cobalt.

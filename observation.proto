@@ -23,11 +23,24 @@ import "encrypted_message.proto";
 // Messages created in the Encoder and consumed in the Analyzer
 ///////////////////////////////////////////////////////////////
 
+// A BucketDistribution is a compressed representation of a set of
+// bucketed observation values.
+message BucketDistribution {
+  // |count| and |index| are parallel arrays representing a mapping from
+  // buckets to counts for those buckets.
+  // |count| and |index| must be the same size.
+  repeated uint64 count = 1;
+
+  repeated uint32 index = 2;
+};
+
 // A client-given value of a |MetricPart| to be encoded and collected by Cobalt.
 // An Encoder encodes a |ValuePart| and produces an |ObservationPart|. An
 // analyzer decodes an |ObservationPart| to recover the |ValuePart|. Cobalt
 // supports different types of values but the type must match the type declared
 // in the |MetricPart| definition.
+// |bucket_distribution| is an exception as it can be used as long as the
+// |MetricPart| definition has |int_buckets| set.
 message ValuePart {
   oneof data {
     // A human-readable, UTF8 string.
@@ -46,6 +59,12 @@ message ValuePart {
 
     // A double-precision floating point value.
     double double_value = 5;
+
+    // A mapping from buckets to counts of buckets. You may include only one
+    // BucketDistribution per observation.
+    // This can only be used if the corresponding metric part has |int_buckets|
+    // set.
+    BucketDistribution bucket_distribution = 999999;
   }
 }
 
