@@ -119,6 +119,12 @@ std::string ToString(const ValuePart& value) {
     case ValuePart::kBlobValue:
       stream << "<blob of length " << value.blob_value().size() << ">";
       break;
+    case ValuePart::kBucketIndexValue:
+      stream << value.bucket_index_value();
+      break;
+    case ValuePart::kDistributionValue:
+      stream << "<distribution value>";
+      break;
     case ValuePart::DATA_NOT_SET:
       stream << "<ERROR: Invalid ValuePart message!>";
   }
