@@ -23,6 +23,37 @@ import "encrypted_message.proto";
 // Messages created in the Encoder and consumed in the Analyzer
 ///////////////////////////////////////////////////////////////
 
+// Represents a range of integer values.
+message IntRange {
+  int64 min = 1;
+  int64 max = 2;
+};
+
+// Represents a range of double-precision floating point values.
+message DoubleRange {
+  double min = 1;
+  double max = 2;
+};
+
+// A Distribution is a compressed representation of a set of observations.
+message Distribution {
+  // |count| and |bucket| are parallel arrays representing a mapping from
+  // values or ranges of values to counts for those values.
+  repeated uint64 count = 1;
+
+  oneof bucket {
+    // |value| is set if the bucket refers to an exact value.
+    repeated ValuePart value = 2;
+
+    // |int_range| is set if the bucket refers to a range of integer values.
+    repeated IntRange int_range = 3;
+
+    // |double_range| is set if the bucket refers to a range of double-precision
+    // floating point values.
+    repeated DoubleRange double_range = 4;
+  }
+};
+
 // A client-given value of a |MetricPart| to be encoded and collected by Cobalt.
 // An Encoder encodes a |ValuePart| and produces an |ObservationPart|. An
 // analyzer decodes an |ObservationPart| to recover the |ValuePart|. Cobalt
@@ -46,6 +77,9 @@ message ValuePart {
 
     // A double-precision floating point value.
     double double_value = 5;
+
+    // A mapping from values to counts of values.
+    Distribution distribution_value = 6;
   }
 }
 
