@@ -17,6 +17,51 @@ package cobalt;
 
 option go_package = "config";
 
+enum BucketingScale {
+  // The buckets should be of equal size.
+  LINEAR = 0;
+
+  // The bucket size should increase exponentially.
+  EXPONENTIAL = 1;
+}
+
+// IntBucketConfig defines a division of the number line in |bucket_number|
+// buckets. The first bucket always contains elements less than |lower_bound|.
+// The last bucket always contains elements larger than |upper_bound|.
+//
+// Buckets are left-closed interval. i.e. The second bucket includes all x such
+// that |lower_bound| <= x < |lower_bound| + step (see how step is computed
+// lower).
+//
+// If |scale| is |LINEAR|, the buckets are all of size
+// step = (|upper_bound|-|lower_bound|) / (|bucket_number| - 2)
+// If step * (|bucket_number| - 2) < |upper_bound| - |lower_bound|
+// Then, the penultimate bucket is extended to the right up to |upper_bound|.
+// It is an error to specify |upper_bound| - |lower_bound| < |bucket_number| + 1
+//
+// If |scale| is |EXPONENTIAL|, the bucket ranges are computed recursively.
+// Let a(|bucket_number|) = (|upper_bound| + |lower_bound|) / 2 round down.
+// The penultimate bucket is [a(|bucket_number|), |upper_bound|)
+// Let a(i-1) = (|lower_bound| + ai) / 2 round down.
+// The ith bucket is [a(i), a(i+1))
+// It is an error to specify
+// |upper_bound| - |lower_bound| < 2^(|bucket_number| + 1)
+message IntBucketingConfig {
+  // The lowest bucket will contain observations whose value is below
+  // |lower_bound|.
+  int64 lower_bound = 1;
+
+  // The highest bucket will contain observations whose value is above
+  // |upper_bound|.
+  int64 upper_bound = 2;
+
+  // The number of buckets.
+  uint32 bucket_number = 3;
+
+  // How the bucket step should scale.
+  BucketingScale scale = 4;
+};
+
 // A |Metric| is composed of one or more |MetricParts|. A |MetricPart| has a
 // name which is specified as the key in the |parts| field of |Metric|, a
 // description and a data type which specifies the type of a |ValuePart| that
@@ -65,6 +110,9 @@ message MetricPart {
 
   // The data-type for this MetricPart.
   DataType data_type = 2;
+
+  // If this is set, the metric will accept bucketed observations.
+  IntBucketingConfig int_bucketing = 3;
 }
 
 // A Metric represents a real-world value to be observed and reported by Cobalt.

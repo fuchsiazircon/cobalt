@@ -23,6 +23,15 @@ import "encrypted_message.proto";
 // Messages created in the Encoder and consumed in the Analyzer
 ///////////////////////////////////////////////////////////////
 
+// A Distribution is a compressed representation of a set of observation values.
+message Distribution {
+  // |count| and |bucket| are parallel arrays representing a mapping from
+  // values to counts for those values.
+  repeated uint64 count = 1;
+
+  repeated ValuePart value = 2;
+};
+
 // A client-given value of a |MetricPart| to be encoded and collected by Cobalt.
 // An Encoder encodes a |ValuePart| and produces an |ObservationPart|. An
 // analyzer decodes an |ObservationPart| to recover the |ValuePart|. Cobalt
@@ -46,6 +55,14 @@ message ValuePart {
 
     // A double-precision floating point value.
     double double_value = 5;
+
+    // This is only valid if the related metric part has an associated bucketing
+    // configuration.
+    uint32 bucket_index = 6;
+
+    // A mapping from values to counts of values. You may include only one
+    // distribution value per observation.
+    Distribution distribution_value = 100;
   }
 }
 
