@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ae7d044_593330ed",
+        "filename": "config/metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T01:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d86f97f_5ee7adf3",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "336896431a20c763e48721c08ddc57dcde7f6fc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b64e03df_f7eaf469",
         "filename": "config/metrics.proto",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-24T01:15:59Z",
       "side": 1,
       "message": "Suggestion: Do this instead.\n\nmessage IntegerBuckets {\n  int64 floor \u003d 1;\n  uint32 num_buckets \u003d 2;\n  uint32 initial_step \u003d 3;\n\n  // Must be at least one. A step multiplier\n  // of 1 means that all steps are the same\n  // and so the buckets are linear. If\n  // step_multiplier \u003e 1 then the buckets\n  // sizes grow geometrically.\n  uint32 step_multiplier \u003d 4;\n}",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "336896431a20c763e48721c08ddc57dcde7f6fc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58cb9f41_f944cc77",
+        "filename": "config/metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T01:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b64e03df_f7eaf469",
       "range": {
         "startLine": 56,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "dc58ee7c_95684965",
+        "filename": "config/metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T01:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58c9a880_238af789",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "336896431a20c763e48721c08ddc57dcde7f6fc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a99775d5_5d12bcc0",
         "filename": "config/metrics.proto",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2018-01-24T01:15:59Z",
       "side": 1,
       "message": "This may be set only if data_type \u003d INT. If this is set then....",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 66
+      },
+      "revId": "336896431a20c763e48721c08ddc57dcde7f6fc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2de3c21_f28455ba",
+        "filename": "config/metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T01:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a99775d5_5d12bcc0",
       "range": {
         "startLine": 114,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ada66df6_d16cb51c",
+        "filename": "config/metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T01:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac6174dd_561bfe09",
+      "range": {
+        "startLine": 115,
+        "startChar": 21,
+        "endLine": 115,
+        "endChar": 34
+      },
+      "revId": "336896431a20c763e48721c08ddc57dcde7f6fc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fd76c2b_d8675d1d",
         "filename": "observation.proto",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2018-01-24T01:15:59Z",
       "side": 1,
       "message": "its not called bucket below. Also you are using the word bucket to mean something slightly different so probably don\u0027t use it here.",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "336896431a20c763e48721c08ddc57dcde7f6fc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18c08069_3c16820e",
+        "filename": "observation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T01:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fd76c2b_d8675d1d",
       "range": {
         "startLine": 28,
         "startChar": 18,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "baf9f139_c5ef7a27",
+        "filename": "observation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T01:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58a47080_c5f0e168",
+      "range": {
+        "startLine": 29,
+        "startChar": 32,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "336896431a20c763e48721c08ddc57dcde7f6fc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42f3c82a_54e2bbf0",
         "filename": "observation.proto",
         "patchSetId": 3
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "b8a71af4_52e4e920",
+        "filename": "observation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T01:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42f3c82a_54e2bbf0",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 31
+      },
+      "revId": "336896431a20c763e48721c08ddc57dcde7f6fc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6eab2ca9_f99266e9",
         "filename": "observation.proto",
         "patchSetId": 3
@@ -197,6 +389,30 @@
       "writtenOn": "2018-01-24T01:15:59Z",
       "side": 1,
       "message": "value_distribution",
+      "range": {
+        "startLine": 65,
+        "startChar": 17,
+        "endLine": 65,
+        "endChar": 35
+      },
+      "revId": "336896431a20c763e48721c08ddc57dcde7f6fc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "002e92e7_b6ada88c",
+        "filename": "observation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T01:33:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6eab2ca9_f99266e9",
       "range": {
         "startLine": 65,
         "startChar": 17,
