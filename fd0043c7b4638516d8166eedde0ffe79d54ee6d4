@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3175ebe8_66f5ff24",
+        "filename": "config/metrics.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T21:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be1afce8_822b931a",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "fd0043c7b4638516d8166eedde0ffe79d54ee6d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60be1134_e8719972",
         "filename": "config/metrics.proto",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-24T02:30:22Z",
       "side": 1,
       "message": "IntegerBuckets is used to define a partition of the integers into a finite number of buckets. \nLet n \u003d num_buckets, n\u003e\u003d3. Then there are n buckets\nindexed 0,...,n-1. Bucket 0 is defined to be\n(-infinity, floor]. Buckets 1 through n - 2 are\n{you fill in the words here}\nBucket n-1 is [m, infinity) where m is the right endpoint of bucket n - 1.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 74
+      },
+      "revId": "fd0043c7b4638516d8166eedde0ffe79d54ee6d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03a99cc0_86384592",
+        "filename": "config/metrics.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T21:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60be1134_e8719972",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "56c1d2d7_3c176827",
+        "filename": "config/metrics.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T21:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36117883_10556934",
+      "range": {
+        "startLine": 34,
+        "startChar": 37,
+        "endLine": 34,
+        "endChar": 42
+      },
+      "revId": "fd0043c7b4638516d8166eedde0ffe79d54ee6d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e06376ea_4e469874",
+        "filename": "config/metrics.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T21:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "476f3954_917fef29",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "fd0043c7b4638516d8166eedde0ffe79d54ee6d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "329150c0_1884313d",
         "filename": "config/metrics.proto",
         "patchSetId": 4
@@ -105,6 +201,30 @@
       "writtenOn": "2018-01-24T02:30:22Z",
       "side": 1,
       "message": "Comment:\n|num_buckets| must be at least 3.",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "fd0043c7b4638516d8166eedde0ffe79d54ee6d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b40c9725_c97da8ea",
+        "filename": "config/metrics.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T21:32:40Z",
+      "side": 1,
+      "message": "No longer true.",
+      "parentUuid": "329150c0_1884313d",
       "range": {
         "startLine": 40,
         "startChar": 9,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "76ffa795_5205f3f1",
+        "filename": "config/metrics.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T21:32:40Z",
+      "side": 1,
+      "message": "Also enforced by the type: uint32",
+      "parentUuid": "b53e814f_acddeca7",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "fd0043c7b4638516d8166eedde0ffe79d54ee6d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86b89d60_540a8c42",
         "filename": "config/metrics.proto",
         "patchSetId": 4
@@ -151,6 +295,30 @@
       "writtenOn": "2018-01-24T02:30:22Z",
       "side": 1,
       "message": "a ValuePart for this MetricPart may contain a BucketDistribution instead of an int. In that case the\nValuePart represents many integer observations rather than a single integer observation.\n\nAlex, do you want to say that only one MetricPart within a Metric may have this set? It may be confusing to allow multiple MetricParts to have IntegerBuckets if only one ValuePart can contain a BucketDistribution. I think it is unlikely that restriction will be a problem.",
+      "range": {
+        "startLine": 98,
+        "startChar": 67,
+        "endLine": 99,
+        "endChar": 39
+      },
+      "revId": "fd0043c7b4638516d8166eedde0ffe79d54ee6d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45b01fe4_627172c9",
+        "filename": "config/metrics.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T21:32:40Z",
+      "side": 1,
+      "message": "Sure. We can always lose the restriction later if need be.",
+      "parentUuid": "86b89d60_540a8c42",
       "range": {
         "startLine": 98,
         "startChar": 67,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "d0bf1d4a_796944fe",
+        "filename": "observation.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T21:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eef94e6c_af5f6cd9",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "fd0043c7b4638516d8166eedde0ffe79d54ee6d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4167c1ba_b972d84c",
         "filename": "observation.proto",
         "patchSetId": 4
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "289b84e3_382f2988",
+        "filename": "observation.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T21:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4167c1ba_b972d84c",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "fd0043c7b4638516d8166eedde0ffe79d54ee6d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48083814_f27465ed",
         "filename": "observation.proto",
         "patchSetId": 4
@@ -220,6 +436,30 @@
       "writtenOn": "2018-01-24T02:30:22Z",
       "side": 1,
       "message": "A distribution over an indexed set of buckets. An Observation may include at most one part whose value is a BucketDistribution. When Cobalt generates a report such an Observation will be treated mathematically as if it were many Observations.",
+      "range": {
+        "startLine": 63,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "fd0043c7b4638516d8166eedde0ffe79d54ee6d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae79e79b_6bcfcdbe",
+        "filename": "observation.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T21:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48083814_f27465ed",
       "range": {
         "startLine": 63,
         "startChar": 7,
