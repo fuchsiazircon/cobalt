@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f14606df_71062cd3",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T23:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "406ad873_bb09fd74",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 77
+      },
+      "revId": "c6585502e023288f218c4740496bf561e710d6f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f9489a5_e67fe486",
         "filename": "config/metrics.proto",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-24T23:04:23Z",
       "side": 1,
       "message": "Must be at least 1.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "c6585502e023288f218c4740496bf561e710d6f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c40fe8f_4c890e3a",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T23:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f9489a5_e67fe486",
       "range": {
         "startLine": 38,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6d79fe2e_0e5452cb",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T23:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b9af09d_12722cb4",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "c6585502e023288f218c4740496bf561e710d6f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89887fce_84c3acd1",
         "filename": "config/metrics.proto",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2018-01-24T23:04:23Z",
       "side": 1,
       "message": "MetricPart per Metric",
+      "range": {
+        "startLine": 129,
+        "startChar": 14,
+        "endLine": 129,
+        "endChar": 41
+      },
+      "revId": "c6585502e023288f218c4740496bf561e710d6f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64285cc3_e3b5f976",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T23:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89887fce_84c3acd1",
       "range": {
         "startLine": 129,
         "startChar": 14,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "fc293882_067d283e",
+        "filename": "observation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T23:23:27Z",
+      "side": 1,
+      "message": "Did what we discussed offline.",
+      "parentUuid": "2cfaa0b7_be008d28",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "c6585502e023288f218c4740496bf561e710d6f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebfd0db4_7499ab15",
         "filename": "observation.proto",
         "patchSetId": 6
@@ -128,6 +248,30 @@
       "writtenOn": "2018-01-24T23:04:23Z",
       "side": 1,
       "message": "blank line before this line.",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "c6585502e023288f218c4740496bf561e710d6f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a58064b_ca7bc2d8",
+        "filename": "observation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-24T23:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebfd0db4_7499ab15",
       "range": {
         "startLine": 69,
         "startChar": 7,
