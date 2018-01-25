@@ -158,6 +158,10 @@ class Encoder {
   Result EncodeBlob(uint32_t metric_id, uint32_t encoding_config_id,
                     const void* data, size_t num_bytes);
 
+  Result EncodeIntBucketDistribution(
+      uint32_t metric_id, uint32_t encoding_config_id,
+      const std::map<uint32_t, uint64_t>& distribution);
+
   /////////////////////////////////////////////////////////////////////////////
   //                            The advanced API
   //
@@ -208,6 +212,10 @@ class Encoder {
     void AddBlobPart(uint32_t encoding_config_id, const std::string& part_name,
                      const void* data, size_t num_bytes);
 
+    void AddIntBucketDistributionPart(
+        uint32_t encoding_config_id, const std::string& part_name,
+        const std::map<uint32_t, uint64_t>& distribution);
+
    private:
     friend class Encoder;
 
@@ -248,7 +256,7 @@ class Encoder {
   // Helper function that performs Forculus encoding on |value| using the
   // given metadata and writes the result into |observation_part|.
   Status EncodeForculus(uint32_t metric_id, uint32_t encoding_config_id,
-                        MetricPart::DataType data_type, const ValuePart& value,
+                        const ValuePart& value,
                         const EncodingConfig* encoding_config,
                         const std::string& part_name, uint32_t day_index,
                         ObservationPart* observation_part);
@@ -256,7 +264,7 @@ class Encoder {
   // Helper function that performs RAPPOR encoding on |value| using the
   // given metadata and writes the result into |observation_part|.
   Status EncodeRappor(uint32_t metric_id, uint32_t encoding_config_id,
-                      MetricPart::DataType data_type, const ValuePart& value,
+                      const ValuePart& value,
                       const EncodingConfig* encoding_config,
                       const std::string& part_name,
                       ObservationPart* observation_part);
@@ -264,7 +272,6 @@ class Encoder {
   // Helper function that performs Basic RAPPOR encoding on |value| using the
   // given metadata and writes the result into |observation_part|.
   Status EncodeBasicRappor(uint32_t metric_id, uint32_t encoding_config_id,
-                           MetricPart::DataType data_type,
                            const ValuePart& value,
                            const EncodingConfig* encoding_config,
                            const std::string& part_name,
@@ -275,6 +282,10 @@ class Encoder {
   Status EncodeNoOp(uint32_t metric_id, const ValuePart& value,
                     const std::string& part_name,
                     ObservationPart* observation_part);
+
+  bool CheckCompatibleTypes(uint32_t metric_id, const std::string& part_name,
+                            const MetricPart& metric_part,
+                            const Value::ValuePartData& value_part_data);
 
   uint32_t customer_id_, project_id_;
   std::shared_ptr<ProjectContext> project_;
