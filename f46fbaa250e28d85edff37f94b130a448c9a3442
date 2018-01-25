@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a799fe6_5e6945f1",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-25T21:42:49Z",
+      "side": 1,
+      "message": "comments",
+      "range": {
+        "startLine": 161,
+        "startChar": 8,
+        "endLine": 161,
+        "endChar": 20
+      },
+      "revId": "f46fbaa250e28d85edff37f94b130a448c9a3442",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ccdd23_7cad017a",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-25T21:42:49Z",
+      "side": 1,
+      "message": "comments",
+      "range": {
+        "startLine": 215,
+        "startChar": 16,
+        "endLine": 215,
+        "endChar": 22
+      },
+      "revId": "f46fbaa250e28d85edff37f94b130a448c9a3442",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
