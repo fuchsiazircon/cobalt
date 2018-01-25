@@ -33,6 +33,29 @@ using rappor::BasicRapporEncoder;
 using rappor::RapporEncoder;
 using util::TimeToDayIndex;
 
+namespace {
+std::string DataCaseToString(ValuePart::DataCase data_case) {
+  switch (data_case) {
+    case ValuePart::kStringValue:
+      return "STRING";
+    case ValuePart::kIntValue:
+      return "INT";
+    case ValuePart::kBlobValue:
+      return "BLOB";
+    case ValuePart::kIndexValue:
+      return "INDEX";
+    case ValuePart::kDoubleValue:
+      return "DOUBLE";
+    case ValuePart::kIntBucketDistribution:
+      return "INT_BUCKET_DISTRIBUTION";
+    case ValuePart::DATA_NOT_SET:
+      return "<DATA_NOT_SET>";
+  }
+  return "UNKNOWN_TYPE";
+}
+
+} // namespace
+
 Encoder::Encoder(std::shared_ptr<ProjectContext> project,
                  ClientSecret client_secret)
     : customer_id_(project->customer_id()),
@@ -41,28 +64,20 @@ Encoder::Encoder(std::shared_ptr<ProjectContext> project,
       client_secret_(std::move(client_secret)) {}
 
 Encoder::Status Encoder::EncodeForculus(
-    uint32_t metric_id, uint32_t encoding_config_id,
-    MetricPart::DataType data_type, const ValuePart& value,
+    uint32_t metric_id, uint32_t encoding_config_id, const ValuePart& value,
     const EncodingConfig* encoding_config, const std::string& part_name,
     uint32_t day_index, ObservationPart* observation_part) {
-  switch (data_type) {
-    case MetricPart::INT: {
-      LOG(ERROR) << "Forculus doesn't support INTs: (" << customer_id_ << ", "
-                 << project_id_ << ", " << encoding_config_id << ")";
-      return kInvalidArguments;
-    }
-    case MetricPart::DOUBLE: {
-      LOG(ERROR) << "Forculus doesn't support DOUBLEs: (" << customer_id_
-                 << ", " << project_id_ << ", " << encoding_config_id << ")";
-      return kInvalidArguments;
-    }
-    case MetricPart::INDEX: {
-      LOG(ERROR) << "Forculus doesn't support INDEXes: (" << customer_id_
-                 << ", " << project_id_ << ", " << encoding_config_id << ")";
-      return kInvalidArguments;
-    }
-    default:
+  switch (value.data_case()) {
+    case ValuePart::kStringValue:
+    case ValuePart::kBlobValue:
       break;
+    default: {
+      LOG(ERROR) << "Forculus doesn't support "
+                 << DataCaseToString(value.data_case()) << "s: ("
+                 << customer_id_ << ", " << project_id_ << ", "
+                 << encoding_config_id << ")";
+      return kInvalidArguments;
+    }
   }
   ForculusObservation* forculus_observation =
       observation_part->mutable_forculus();
@@ -87,34 +102,15 @@ Encoder::Status Encoder::EncodeForculus(
 
 Encoder::Status Encoder::EncodeRappor(uint32_t metric_id,
                                       uint32_t encoding_config_id,
-                                      MetricPart::DataType data_type,
                                       const ValuePart& value,
                                       const EncodingConfig* encoding_config,
                                       const std::string& part_name,
                                       ObservationPart* observation_part) {
-  switch (data_type) {
-    case MetricPart::INT: {
-      LOG(ERROR) << "RAPPOR doesn't support INTs: (" << customer_id_ << ", "
-                 << project_id_ << ", " << encoding_config_id << ")";
-      return kInvalidArguments;
-    }
-    case MetricPart::DOUBLE: {
-      LOG(ERROR) << "RAPPOR doesn't support DOUBLEs: (" << customer_id_ << ", "
-                 << project_id_ << ", " << encoding_config_id << ")";
-      return kInvalidArguments;
-    }
-    case MetricPart::INDEX: {
-      LOG(ERROR) << "RAPPOR doesn't support INDEXes: (" << customer_id_ << ", "
-                 << project_id_ << ", " << encoding_config_id << ")";
-      return kInvalidArguments;
-    }
-    case MetricPart::BLOB: {
-      LOG(ERROR) << "RAPPOR doesn't support Blobs: (" << customer_id_ << ", "
-                 << project_id_ << ", " << encoding_config_id << ")";
-      return kInvalidArguments;
-    }
-    default:
-      break;
+  if (value.data_case() != ValuePart::kStringValue) {
+    LOG(ERROR) << "RAPPOR doesn't support "
+               << DataCaseToString(value.data_case()) << "s: (" << customer_id_
+               << ", " << project_id_ << ", " << encoding_config_id << ")";
+    return kInvalidArguments;
   }
   RapporObservation* rappor_observation = observation_part->mutable_rappor();
   RapporEncoder rappor_encoder(encoding_config->rappor(), client_secret_);
@@ -134,23 +130,21 @@ Encoder::Status Encoder::EncodeRappor(uint32_t metric_id,
 }
 
 Encoder::Status Encoder::EncodeBasicRappor(
-    uint32_t metric_id, uint32_t encoding_config_id,
-    MetricPart::DataType data_type, const ValuePart& value,
+    uint32_t metric_id, uint32_t encoding_config_id, const ValuePart& value,
     const EncodingConfig* encoding_config, const std::string& part_name,
     ObservationPart* observation_part) {
-  switch (data_type) {
-    case MetricPart::DOUBLE: {
-      LOG(ERROR) << "Basic RAPPOR doesn't support DOUBLEs: (" << customer_id_
-                 << ", " << project_id_ << ", " << encoding_config_id << ")";
-      return kInvalidArguments;
-    }
-    case MetricPart::BLOB: {
-      LOG(ERROR) << "Basic RAPPOR doesn't support Blobs: (" << customer_id_
-                 << ", " << project_id_ << ", " << encoding_config_id << ")";
-      return kInvalidArguments;
-    }
-    default:
+  switch (value.data_case()) {
+    case ValuePart::kStringValue:
+    case ValuePart::kIntValue:
+    case ValuePart::kIndexValue:
       break;
+    default: {
+      LOG(ERROR) << "Basic RAPPOR doesn't support "
+                 << DataCaseToString(value.data_case()) << "s: ("
+                 << customer_id_ << ", " << project_id_ << ", "
+                 << encoding_config_id << ")";
+      return kInvalidArguments;
+    }
   }
   BasicRapporObservation* basic_rappor_observation =
       observation_part->mutable_basic_rappor();
@@ -180,6 +174,37 @@ Encoder::Status Encoder::EncodeNoOp(uint32_t metric_id, const ValuePart& value,
   observation_part->mutable_unencoded()->set_allocated_unencoded_value(
       new ValuePart(value));
   return kOK;
+}
+
+// Check that the specified metric_part and value_part_data are compatible.
+// If the are not, return false and emit an error message.
+// Else, return true.
+// The part_name and metric_id are used to construct error messages.
+bool Encoder::CheckCompatibleTypes(
+    uint32_t metric_id, const std::string& part_name,
+    const MetricPart& metric_part,
+    const Encoder::Value::ValuePartData& value_part_data) {
+  // Check that the data_type of the ValuePart matches the data_type of the
+  // MetricPart.
+  if (metric_part.data_type() != value_part_data.data_type) {
+    LOG(ERROR) << "Metric part (" << customer_id_ << ", " << project_id_ << ", "
+               << metric_id << ")-" << part_name << " is not of type "
+               << value_part_data.data_type << ".";
+    return false;
+  }
+
+  // Check that if the ValuePart is an int_bucket_distribution, the MetricPart
+  // has int_buckets set.
+  if (value_part_data.value_part.data_case() ==
+      ValuePart::kIntBucketDistribution) {
+    if (!metric_part.has_int_buckets()) {
+      LOG(ERROR) << "Metric part (" << customer_id_ << ", " << project_id_
+                 << ", " << metric_id << ")-" << part_name << " does not have "
+                 << "int_buckets set.";
+      return false;
+    }
+  }
+  return true;
 }
 
 Encoder::Result Encoder::EncodeString(uint32_t metric_id,
@@ -229,6 +254,16 @@ Encoder::Result Encoder::EncodeBlob(uint32_t metric_id,
   // An empty part name is a signal to the function Encoder::Encode() that the
   // metric has only a single part.
   value.AddBlobPart(encoding_config_id, "", data, num_bytes);
+  return Encode(metric_id, value);
+}
+
+Encoder::Result Encoder::EncodeIntBucketDistribution(
+    uint32_t metric_id, uint32_t encoding_config_id,
+    const std::map<uint32_t, uint64_t>& distribution) {
+  Value value;
+  // An empty part name is a signal to the function Encoder::Encode() that the
+  // metric has only a single part.
+  value.AddIntBucketDistributionPart(encoding_config_id, "", distribution);
   return Encode(metric_id, value);
 }
 
@@ -316,12 +351,10 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
     }
     const MetricPart& metric_part = metric_part_iterator->second;
 
-    // Check that the data type of the ValuePart matches the data_type of the
+    // Check that the data type of the ValuePart is valid for the specified
     // MetricPart.
-    if (metric_part.data_type() != value_part_data.data_type) {
-      LOG(ERROR) << "Metric part (" << customer_id_ << ", " << project_id_
-                 << ", " << metric_id << ")-" << part_name << " is not of type "
-                 << value_part_data.data_type << ".";
+    if (!CheckCompatibleTypes(metric_id, part_name, metric_part,
+                              value_part_data)) {
       result.status = kInvalidArguments;
       return result;
     }
@@ -348,25 +381,23 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
     switch (encoding_config->config_case()) {
       case EncodingConfig::kForculus: {
         status = EncodeForculus(metric_id, value_part_data.encoding_config_id,
-                                value_part_data.data_type,
                                 value_part_data.value_part, encoding_config,
                                 part_name, day_index, &observation_part);
         break;
       }
 
       case EncodingConfig::kRappor: {
-        status =
-            EncodeRappor(metric_id, value_part_data.encoding_config_id,
-                         value_part_data.data_type, value_part_data.value_part,
-                         encoding_config, part_name, &observation_part);
+        status = EncodeRappor(metric_id, value_part_data.encoding_config_id,
+                              value_part_data.value_part, encoding_config,
+                              part_name, &observation_part);
         break;
       }
 
       case EncodingConfig::kBasicRappor: {
-        status = EncodeBasicRappor(
-            metric_id, value_part_data.encoding_config_id,
-            value_part_data.data_type, value_part_data.value_part,
-            encoding_config, part_name, &observation_part);
+        status =
+            EncodeBasicRappor(metric_id, value_part_data.encoding_config_id,
+                              value_part_data.value_part, encoding_config,
+                              part_name, &observation_part);
         break;
       }
 
@@ -428,6 +459,16 @@ void Encoder::Value::AddBlobPart(uint32_t encoding_config_id,
                                  size_t num_bytes) {
   AddPart(encoding_config_id, part_name, MetricPart::BLOB)
       .set_blob_value(data, num_bytes);
+}
+
+void Encoder::Value::AddIntBucketDistributionPart(
+    uint32_t encoding_config_id, const std::string& part_name,
+    const std::map<uint32_t, uint64_t>& value) {
+  auto distribution = AddPart(encoding_config_id, part_name, MetricPart::INT)
+                          .mutable_int_bucket_distribution();
+  for (auto it = value.begin(); it != value.end(); it++) {
+    (*distribution->mutable_counts())[it->first] = it->second;
+  }
 }
 
 }  // namespace encoder
