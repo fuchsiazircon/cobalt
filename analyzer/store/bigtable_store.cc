@@ -29,6 +29,7 @@
 #include "analyzer/store/bigtable_flags.h"
 #include "analyzer/store/bigtable_names.h"
 #include "util/crypto_util/base64.h"
+#include "util/logging.h"
 
 using google::bigtable::admin::v2::BigtableTableAdmin;
 using google::bigtable::admin::v2::DropRowRangeRequest;
@@ -190,11 +191,13 @@ Status BigtableStore::WriteRows(DataStore::Table table,
   for (size_t attempt = 0; attempt < kMaxAttempts; attempt++) {
     status = DoWriteRows(table, rows);
     if (status.ok()) {
+      LOG_BOOL_METRIC(INFO, "bigtable-store-write-rows-success", true);
       return kOK;
     }
     if (!ShouldRetry(status)) {
-      LOG(ERROR) << "Non-retryable error: "
-                 << ErrorMessage(status, "WriteRows");
+      LOG_BOOL_METRIC(INFO, "bigtable-store-write-rows-success", false)
+        << "Non-retryable error: "
+        << ErrorMessage(status, "WriteRows");
       return GrpcStatusToStoreStatus(status);
     }
     if (attempt < kMaxAttempts - 1) {
@@ -203,8 +206,9 @@ Status BigtableStore::WriteRows(DataStore::Table table,
       sleepmillis *= 2;
     }
   }
-  LOG(ERROR) << "Retried " << kMaxAttempts << " times without success. "
-             << ErrorMessage(status, "WriteRows");
+  LOG_BOOL_METRIC(INFO, "bigtable-store-write-rows-success", false)
+    << "Retried " << kMaxAttempts << " times without success. "
+    << ErrorMessage(status, "WriteRows");
   return GrpcStatusToStoreStatus(status);
 }
 
