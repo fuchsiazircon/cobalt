@@ -29,6 +29,7 @@
 #include "analyzer/store/bigtable_flags.h"
 #include "analyzer/store/bigtable_names.h"
 #include "util/crypto_util/base64.h"
+#include "util/logging.h"
 
 using google::bigtable::admin::v2::BigtableTableAdmin;
 using google::bigtable::admin::v2::DropRowRangeRequest;
@@ -166,6 +167,8 @@ Status BigtableStore::WriteRow(DataStore::Table table, DataStore::Row row) {
   return WriteRows(table, std::move(rows));
 }
 
+#define WRITE_ROWS_SUCCESS(level, value) \
+  LOG_BOOL_METRIC(level, "bigtable-store-write-rows-success", value)
 Status BigtableStore::WriteRows(DataStore::Table table,
                                 std::vector<DataStore::Row> rows) {
   // We use the following simplistic strategy to perform retries with
@@ -190,11 +193,12 @@ Status BigtableStore::WriteRows(DataStore::Table table,
   for (size_t attempt = 0; attempt < kMaxAttempts; attempt++) {
     status = DoWriteRows(table, rows);
     if (status.ok()) {
+      WRITE_ROWS_SUCCESS(INFO, true);
       return kOK;
     }
     if (!ShouldRetry(status)) {
-      LOG(ERROR) << "Non-retryable error: "
-                 << ErrorMessage(status, "WriteRows");
+      WRITE_ROWS_SUCCESS(ERROR, false) << "Non-retryable error: "
+        << ErrorMessage(status, "WriteRows");
       return GrpcStatusToStoreStatus(status);
     }
     if (attempt < kMaxAttempts - 1) {
@@ -203,8 +207,8 @@ Status BigtableStore::WriteRows(DataStore::Table table,
       sleepmillis *= 2;
     }
   }
-  LOG(ERROR) << "Retried " << kMaxAttempts << " times without success. "
-             << ErrorMessage(status, "WriteRows");
+  WRITE_ROWS_SUCCESS(ERROR, false) << "Retried " << kMaxAttempts
+    << " times without success. " << ErrorMessage(status, "WriteRows");
   return GrpcStatusToStoreStatus(status);
 }
 
@@ -295,6 +299,8 @@ BigtableStore::ReadResponse BigtableStore::ReadRows(
                           column_names, max_rows);
 }
 
+#define READ_ROWS_SUCCESS(level, value) \
+  LOG_BOOL_METRIC(level, "bigtable-store-read-rows-success", value)
 BigtableStore::ReadResponse BigtableStore::ReadRowsInternal(
     Table table, std::string start_row_key, bool inclusive_start,
     std::string end_row_key, bool inclusive_end,
@@ -302,7 +308,7 @@ BigtableStore::ReadResponse BigtableStore::ReadRowsInternal(
   ReadResponse read_response;
   read_response.status = kOK;
   if (max_rows == 0) {
-    LOG(ERROR) << "max_rows=0";
+    READ_ROWS_SUCCESS(ERROR, false) << "max_rows=0";
     read_response.status = kInvalidArguments;
     return read_response;
   }
@@ -337,7 +343,8 @@ BigtableStore::ReadResponse BigtableStore::ReadRowsInternal(
       // Our column names are RegexEncoded.
       std::string encoded_column_name;
       if (!RegexEncode(column_name, &encoded_column_name)) {
-        LOG(ERROR) << "RegexEncode failed on '" << column_name << "'";
+        READ_ROWS_SUCCESS(ERROR, false) << "RegexEncode failed on '"
+          << column_name << "'";
         read_response.status = kOperationFailed;
         return read_response;
       }
@@ -398,6 +405,8 @@ BigtableStore::ReadResponse BigtableStore::ReadRowsInternal(
         // Update the current column.
         if (!RegexDecode(chunk.qualifier().value(),
                          &current_decoded_column_name)) {
+          READ_ROWS_SUCCESS(ERROR, false) << "RegexEncode failed on '"
+            << chunk.qualifier().value() << "'";
           read_response.status = kOperationFailed;
           return read_response;
         }
@@ -419,12 +428,13 @@ BigtableStore::ReadResponse BigtableStore::ReadRowsInternal(
   if (!status.ok()) {
     // TODO(rudominer) Consider doing a retry here. Consider if this
     // method should be asynchronous.
-    LOG(ERROR) << ErrorMessage(status, "ReadRows");
+    READ_ROWS_SUCCESS(ERROR, false) << ErrorMessage(status, "ReadRows");
     read_response.status = GrpcStatusToStoreStatus(status);
     return read_response;
   }
 
   read_response.status = kOK;
+  READ_ROWS_SUCCESS(INFO, true);
   return read_response;
 }
 
