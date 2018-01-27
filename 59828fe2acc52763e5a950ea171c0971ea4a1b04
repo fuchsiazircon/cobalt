@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27319c1e_822ad1f6",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-27T01:37:52Z",
+      "side": 1,
+      "message": "I like the way you have refactored encoder.cc. Given the way you have refactored it there is almost no reason left to have ValuePartData be a triple. We don\u0027t need the DataType. Can you please remove it. The only place left that it is used is in CheckValidValuePart. So in that method you will have to replace \nif (metric_part.data_type() !\u003d value_part_data.data_type) with a big switch statement. That switch statement already lives here\n\nhttps://fuchsia.googlesource.com/cobalt/+/master/analyzer/report_master/raw_dump_reports.cc#193\n\n(Ah: I think that switch statement needs to change now because of the int_bucket_distribution case. Falling through to the default seems wrong there. Can you please do another CL where you explicitly update RawDumpReportRowIterator to know about IntBucketDistributions. Maybe they should be handled the same way as blobs which is that they don\u0027t cause an error they just get serialized as \"\u003cblob\u003e\".)",
+      "range": {
+        "startLine": 222,
+        "startChar": 7,
+        "endLine": 222,
+        "endChar": 15
+      },
+      "revId": "59828fe2acc52763e5a950ea171c0971ea4a1b04",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
