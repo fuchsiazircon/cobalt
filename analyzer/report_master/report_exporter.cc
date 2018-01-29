@@ -11,6 +11,7 @@
 #include "analyzer/report_master/report_serializer.h"
 #include "analyzer/report_master/report_stream.h"
 #include "glog/logging.h"
+#include "util/log_based_metrics.h"
 
 namespace cobalt {
 namespace analyzer {
@@ -59,6 +60,8 @@ grpc::Status ReportExporter::ExportReport(const ReportConfig& report_config,
   return overall_status;
 }
 
+const char kExportReportFailure[] = "report-exporter-export-report-failure";
+
 grpc::Status ReportExporter::ExportReportOnce(
     const ReportConfig& report_config, const ReportMetadataLite& metadata,
     const ReportExportConfig& export_config, ReportRowIterator* row_iterator) {
@@ -79,7 +82,7 @@ grpc::Status ReportExporter::ExportReportOnce(
       std::ostringstream stream;
       stream << "Unrecognized export_location: " << location_case;
       std::string message = stream.str();
-      LOG(ERROR) << message;
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kExportReportFailure) << message;
       return grpc::Status(grpc::INTERNAL, message);
     }
   }
@@ -91,7 +94,7 @@ grpc::Status ReportExporter::ExportReportToGCS(
     ReportStream* report_stream) {
   if (location.bucket().empty()) {
     std::string message = "CSVExportLocation has empty |bucket|";
-    LOG(ERROR) << message;
+    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kExportReportFailure) << message;
     return grpc::Status(grpc::INVALID_ARGUMENT, message);
   }
 
@@ -115,6 +118,8 @@ std::string ReportExporter::GcsPath(const ReportConfig& report_config,
   return stream.str();
 }
 
+const char kUploadToGCSError[] = "gcs-uploader-upload-to-gcs-failure";
+
 grpc::Status GcsUploader::UploadToGCS(const std::string& bucket,
                                       const std::string& path,
                                       const std::string& mime_type,
@@ -124,7 +129,7 @@ grpc::Status GcsUploader::UploadToGCS(const std::string& bucket,
     if (!gcs_util_->InitFromDefaultPaths()) {
       gcs_util_.reset();
       std::string message = "Unable to initialize GcsUtil.";
-      LOG(ERROR) << message;
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kUploadToGCSError) << message;
       return grpc::Status(grpc::INTERNAL, message);
     }
     auto status = PingBucket(bucket);
@@ -155,9 +160,11 @@ grpc::Status GcsUploader::UploadToGCS(const std::string& bucket,
   stream << "Upload to GCS at " << bucket << "|" << path
          << " failed five times. Giving up.";
   std::string message = stream.str();
-  LOG(ERROR) << message;
+  LOG_STACKDRIVER_COUNT_METRIC(ERROR, kUploadToGCSError) << message;
   return grpc::Status(grpc::INTERNAL, message);
 }
+
+const char kPingBucketFailure[] = "gcs-uploader-ping-bucket-failure";
 
 grpc::Status GcsUploader::PingBucket(const std::string& bucket) {
   if (!gcs_util_) {
@@ -165,7 +172,7 @@ grpc::Status GcsUploader::PingBucket(const std::string& bucket) {
     if (!gcs_util_->InitFromDefaultPaths()) {
       gcs_util_.reset();
       std::string message = "Unable to initialize GcsUtil.";
-      LOG(ERROR) << message;
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kPingBucketFailure) << message;
       return grpc::Status(grpc::INTERNAL, message);
     }
   }
@@ -186,7 +193,7 @@ grpc::Status GcsUploader::PingBucket(const std::string& bucket) {
   std::ostringstream stream;
   stream << "Pinging " << bucket << " failed five times. Giving up.";
   std::string message = stream.str();
-  LOG(ERROR) << message;
+  LOG_STACKDRIVER_COUNT_METRIC(ERROR, kPingBucketFailure) << message;
   return grpc::Status(grpc::INTERNAL, message);
 }
 
