@@ -14,6 +14,7 @@
 #include "glog/logging.h"
 #include "util/clock.h"
 #include "util/datetime_util.h"
+#include "util/log_based_metrics.h"
 
 namespace cobalt {
 namespace analyzer {
@@ -110,6 +111,8 @@ void ReportHistoryCache::SetQueryPerformed(const ReportConfig& report_config) {
   query_performed_[QueryPerformedKey(report_config)] = true;
 }
 
+#define LOG_REFRESH_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(level, "report-history-cache-refresh-failure", 1)
 void ReportHistoryCache::Refresh(const ReportConfig& report_config,
                                  uint32_t first_day_index,
                                  uint32_t last_day_index) {
@@ -122,8 +125,8 @@ void ReportHistoryCache::Refresh(const ReportConfig& report_config,
     const ReportId& report_id = *(history->report_id_in_progress);
     auto status = report_store_->GetMetadata(report_id, &metadata);
     if (status != store::kOK) {
-      LOG(ERROR) << "Unable to GetMetadata for report "
-                 << ReportStore::ToString(report_id);
+      LOG_REFRESH_FAILURE(ERROR) << "Unable to GetMetadata for report "
+                                 << ReportStore::ToString(report_id);
       // Since we are unable to determine if the report is still in progress
       // we'll assume it is.
       return;
@@ -141,9 +144,9 @@ void ReportHistoryCache::Refresh(const ReportConfig& report_config,
         history->report_id_in_progress.reset();
         return;
       default:
-        LOG(ERROR) << "Unrecognized state for report "
-                   << ReportStore::ToString(report_id) << " : "
-                   << metadata.state();
+        LOG_REFRESH_FAILURE(ERROR)
+            << "Unrecognized state for report "
+            << ReportStore::ToString(report_id) << " : " << metadata.state();
         // Since this state is unexpected and possibly unrecoverable we
         // will abandon this in-progress report.
         history->report_id_in_progress.reset();
@@ -159,6 +162,9 @@ void ReportHistoryCache::Refresh(const ReportConfig& report_config,
   SetQueryPerformed(report_config);
 }
 
+#define LOG_QUERY_COMPLETED_REPORTS_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(                      \
+      level, "report-history-cache-query-completed-reports", 1)
 void ReportHistoryCache::QueryCompletedReports(
     const ReportConfig& report_config) {
   std::string pagination_token = "";
@@ -168,9 +174,9 @@ void ReportHistoryCache::QueryCompletedReports(
         report_config.id(), query_interval_start_time_seconds_, UINT64_MAX, 500,
         pagination_token);
     if (query_reports_response.status != store::kOK) {
-      LOG(ERROR) << "QueryReports failed for report_config="
-                 << IdString(report_config)
-                 << ". status=" << query_reports_response.status;
+      LOG_QUERY_COMPLETED_REPORTS_FAILURE(ERROR)
+          << "QueryReports failed for report_config=" << IdString(report_config)
+          << ". status=" << query_reports_response.status;
       return;
     }
     for (auto& result : query_reports_response.results) {

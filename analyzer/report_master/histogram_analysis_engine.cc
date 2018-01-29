@@ -23,6 +23,7 @@
 #include "algorithms/rappor/basic_rappor_analyzer.h"
 #include "algorithms/rappor/rappor_analyzer.h"
 #include "glog/logging.h"
+#include "util/log_based_metrics.h"
 
 namespace cobalt {
 namespace analyzer {
@@ -33,6 +34,9 @@ using rappor::BasicRapporAnalyzer;
 using rappor::RapporAnalyzer;
 using store::ObservationStore;
 using store::ReportStore;
+
+#define LOG_INCONSISTENT_ENCODING(level) \
+  LOG_INT_STACKDRIVER_METRIC(level, "check-consistent-encoding-failure", 1)
 
 namespace {
 // Checks that the type of encoding used by the observation_part is the
@@ -62,10 +66,11 @@ bool CheckConsistentEncoding(const EncodingConfig& encoding_config,
       LOG(FATAL) << "Unexpected case " << observation_part.value_case();
   }
   if (!consistent) {
-    LOG(ERROR) << "Bad ObservationPart! Value uses encoding "
-               << observation_part.value_case() << " but "
-               << encoding_config.config_case() << " expected."
-               << " For report_id=" << ReportStore::ToString(report_id);
+    LOG_INCONSISTENT_ENCODING(ERROR)
+        << "Bad ObservationPart! Value uses encoding "
+        << observation_part.value_case() << " but "
+        << encoding_config.config_case() << " expected."
+        << " For report_id=" << ReportStore::ToString(report_id);
   }
 
   return consistent;
@@ -73,6 +78,9 @@ bool CheckConsistentEncoding(const EncodingConfig& encoding_config,
 
 }  // namespace
 
+#define LOG_FORCULUS_PERFORM_ANALYSIS_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(level,                  \
+                             "forculus-adapter-perform-analysis-failure", 1)
 ////////////////////////////////////////////////////////////////////////////
 /// class ForculusAdapter
 //
@@ -95,8 +103,9 @@ class ForculusAdapter : public DecoderAdapter {
     for (const auto& pair : result_map) {
       ValuePart value_part;
       if (!value_part.ParseFromString(pair.first)) {
-        LOG(ERROR) << "Bad value. Could not parse as ValuePart: " << pair.first
-                   << "report_id=" << ReportStore::ToString(report_id_);
+        LOG_FORCULUS_PERFORM_ANALYSIS_FAILURE(ERROR)
+            << "Bad value. Could not parse as ValuePart: " << pair.first
+            << "report_id=" << ReportStore::ToString(report_id_);
         continue;
       }
       results->emplace_back();
@@ -137,13 +146,17 @@ class RapporAdapter : public DecoderAdapter {
     return analyzer_->AddObservation(obs.rappor());
   }
 
+#define LOG_RAPPOR_PERFORM_ANALYSIS_FAILURE(level)                             \
+  LOG_INT_STACKDRIVER_METRIC(level, "rappor-adapter-perform-analysis-failure", \
+                             1)
   grpc::Status PerformAnalysis(std::vector<ReportRow>* results) override {
     std::vector<rappor::CandidateResult> candidate_results;
     auto status = analyzer_->Analyze(&candidate_results);
     if (!status.ok()) {
-      LOG(ERROR) << "String RAPPOR analysis failed with status=("
-                 << status.error_code() << ") " << status.error_message()
-                 << " For report_id=" << ReportStore::ToString(report_id_);
+      LOG_RAPPOR_PERFORM_ANALYSIS_FAILURE(ERROR)
+          << "String RAPPOR analysis failed with status=("
+          << status.error_code() << ") " << status.error_message()
+          << " For report_id=" << ReportStore::ToString(report_id_);
       return status;
     }
     // If candidates_ is null or empty then analyzer_->Analyze() will return
@@ -222,6 +235,9 @@ class BasicRapporAdapter : public DecoderAdapter {
   const IndexLabels* index_labels_;  // not owned.
 };
 
+#define LOG_NO_OP_ADAPTER_PROCESS_OBSERVATION_PART_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(                                     \
+      level, "no-op-adapter-process-observation-part-failure", 1)
 ////////////////////////////////////////////////////////////////////////////
 /// class NoOpAdapter
 //
@@ -256,7 +272,7 @@ class NoOpAdapter : public DecoderAdapter {
           str << "index=" << value.index_value();
           break;
         case ValuePart::kDoubleValue:
-          str<< value.double_value();
+          str << value.double_value();
         default:
           str << "[UNKNOWN DATA TYPE]";
       }
@@ -265,9 +281,10 @@ class NoOpAdapter : public DecoderAdapter {
     // For safety we will accept only up to 10,000 different values.
     static const size_t kMaxNumValues = 10000;
     if (counts_.size() >= kMaxNumValues) {
-      LOG(ERROR) << "Report truncated! May not exceed " << kMaxNumValues
-                 << " different values."
-                 << " report_id=" << ReportStore::ToString(report_id_);
+      LOG_NO_OP_ADAPTER_PROCESS_OBSERVATION_PART_FAILURE(ERROR)
+          << "Report truncated! May not exceed " << kMaxNumValues
+          << " different values."
+          << " report_id=" << ReportStore::ToString(report_id_);
       return false;
     }
     counts_[serialized_value]++;
@@ -322,6 +339,9 @@ bool HistogramAnalysisEngine::ProcessObservationPart(
   return decoder->ProcessObservationPart(day_index, obs);
 }
 
+#define LOG_PERFORM_ANALYSIS_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(level,         \
+                             "histogram-analysis-engine-perform-analysis", 1)
 // Note that despite the comments in histogram_analysis_engine.h, version 0.1 of
 // Cobalt does not yet support reports that are heterogeneous with respect
 // to encoding. In this version the purpose of the HistogramAnalysisEngine is to
@@ -346,7 +366,7 @@ grpc::Status HistogramAnalysisEngine::PerformAnalysis(
               "support heterogeneous reports. report_id="
            << ReportStore::ToString(report_id_);
     std::string message = stream.str();
-    LOG(ERROR) << message;
+    LOG_RAPPOR_PERFORM_ANALYSIS_FAILURE(ERROR) << message;
     return grpc::Status(grpc::UNIMPLEMENTED, message);
   }
 
@@ -362,15 +382,18 @@ grpc::Status HistogramAnalysisEngine::PerformAnalysis(
   return decoders_.begin()->second->PerformAnalysis(results);
 }
 
+#define LOG_GET_DECODER_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(level, "histogram-analysis-engine-get-decoder", 1)
 DecoderAdapter* HistogramAnalysisEngine::GetDecoder(
     const ObservationPart& observation_part) {
   uint32_t encoding_config_id = observation_part.encoding_config_id();
   const EncodingConfig* encoding_config = analyzer_config_->EncodingConfig(
       report_id_.customer_id(), report_id_.project_id(), encoding_config_id);
   if (!encoding_config) {
-    LOG(ERROR) << "Bad ObservationPart! Contains invalid encoding_config_id "
-               << encoding_config_id
-               << " for report_id=" << ReportStore::ToString(report_id_);
+    LOG_GET_DECODER_FAILURE(ERROR)
+        << "Bad ObservationPart! Contains invalid encoding_config_id "
+        << encoding_config_id
+        << " for report_id=" << ReportStore::ToString(report_id_);
     return nullptr;
   }
   if (!CheckConsistentEncoding(*encoding_config, observation_part,
@@ -389,6 +412,9 @@ DecoderAdapter* HistogramAnalysisEngine::GetDecoder(
   return decoders_[encoding_config_id].get();
 }
 
+#define LOG_NEW_DECODER_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(          \
+      level, "histogram-analysis-engine-new-decoder-failure", 1)
 std::unique_ptr<DecoderAdapter> HistogramAnalysisEngine::NewDecoder(
     const EncodingConfig* encoding_config) {
   const IndexLabels* index_labels = nullptr;
@@ -404,12 +430,13 @@ std::unique_ptr<DecoderAdapter> HistogramAnalysisEngine::NewDecoder(
       if (report_variable_->has_rappor_candidates()) {
         rappor_candidates = &(report_variable_->rappor_candidates());
       } else {
-        LOG(ERROR) << "HistogramAnalysisEngine: Received an observation with "
-                      "encoding_config_id="
-                   << encoding_config->id()
-                   << " for String RAPPOR but no RAPPOR candidates are "
-                      "specified for report_id="
-                   << ReportStore::ToString(report_id_);
+        LOG_NEW_DECODER_FAILURE(ERROR)
+            << "HistogramAnalysisEngine: Received an observation with "
+               "encoding_config_id="
+            << encoding_config->id()
+            << " for String RAPPOR but no RAPPOR candidates are "
+               "specified for report_id="
+            << ReportStore::ToString(report_id_);
       }
       return std::unique_ptr<DecoderAdapter>(new RapporAdapter(
           report_id_, encoding_config->rappor(), rappor_candidates));
