@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07fa160e_2c8100c3",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-29T18:35:58Z",
+      "side": 1,
+      "message": "I would give all these macros names that include LOG and METRIC to make it more clear what they are about.",
+      "range": {
+        "startLine": 170,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 26
+      },
+      "revId": "1a9afeacb1cc82a47fd4d0453258361f65e9205b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fa6aec4_a4aa4d7f",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-29T18:35:58Z",
+      "side": 1,
+      "message": "I don\u0027t think we should do this because this will spam the logs. We don\u0027t want to mess up the logs for the benefit of logs-based metrics. Having good logs is at least as important as having these metrics. I think we should only use logs-based metrics in one of two cases:\n\n- For error cases that are not expected to happen often. I would expect almost all of these would be places where we would have put a LOG(ERROR) anyway and we are just replacing that with a structured log.\n- For some very limited set of success cases that we really want to count but in that cases we should use LOG_EVERY_N or something\nhttps://github.com/google/glog/blob/master/src/glog/logging.h.in#L176\nso as not to spam the logs.",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 37
+      },
+      "revId": "1a9afeacb1cc82a47fd4d0453258361f65e9205b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a492d6be_df4dd173",
+        "filename": "util/logging.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-29T18:35:58Z",
+      "side": 1,
+      "message": "This file needs the standard copyright header and inclusion guard. See the other .h files.\n\nThere is already a file called logging.h in the root directory.\nThis file is not about logging in general but more about StackDriver logs-based metrics. I would call this file something like\nstackdriver_logging.h\nor\nstackdriver_metrics.h\nor\nlog_based_metrics.h (this one is my first choice)\n\nPlease add some comments at the top of the file \ndescribing what this is all about,\nwith a link to documentation about StackDriver logs-based metrics.\n\nPlease pay attention to the following possible point of confusion: The word \"metric\" already has a meaning in Cobalt--it is the specification of a set of Observations for Cobalt to collect. Every place you use the word \"metric\" you should expect the reader to be confused unless you go out of the way to make sure he is not. Please use an expression like \"StackDriver metric\" \nor \"StackDriver logs-based metric\" and clarify that this is something different than a Cobalt metric.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "1a9afeacb1cc82a47fd4d0453258361f65e9205b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
