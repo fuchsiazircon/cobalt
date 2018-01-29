@@ -22,6 +22,30 @@
       "revId": "45b35331513c8df60ab163fc33dfda37e1b0d702",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fd17884_5731b89a",
+        "filename": "util/log_based_metrics.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-01-29T20:23:22Z",
+      "side": 1,
+      "message": "Yeah, I saw inconsistent headers, so I used the more explicit one :). Fixed.",
+      "parentUuid": "6ff9eb62_c941aa35",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "45b35331513c8df60ab163fc33dfda37e1b0d702",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "d1d3326c_6e252a23",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-01-29T20:23:22Z",
+      "side": 1,
+      "message": "Yeah, I think I probably could, but I\u0027m going to just start working with error counters, rather than success/failure booleans.",
+      "parentUuid": "0b875a9f_daabe05f",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 37
+      },
+      "revId": "1a9afeacb1cc82a47fd4d0453258361f65e9205b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a492d6be_df4dd173",
         "filename": "util/logging.h",
         "patchSetId": 6
