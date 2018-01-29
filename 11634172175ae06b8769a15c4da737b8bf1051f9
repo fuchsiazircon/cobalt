@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16957ec3_bb6426f4",
+        "filename": "analyzer/report_master/auth_enforcer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-29T22:46:17Z",
+      "side": 1,
+      "message": "These strings have to match strings that are registered in StackDriver? So if I want to set up a new cluster I need to know the list of these strings,right?\n\nWhat do you think is a good way to manage that?\n\nWhat about, make constants for these strings in one place?\nMaybe in log_based_metrics.h? wdyt?\n\nIf you do that, then I think I might argue that I would prefer to\nnot have these local macros. In other words rather than have\n\nLOG_GET_EMAIL_FROM_ENCODED_USER_INFO_FAILURE(ERROR)\n\nbelow I think I would rather see\n\nLOG_INT_STACKDRIVER_METRIC(ERROR, kAuthEnforcerGetEmailFailure, 1)\n\nThe latter seems easier to grok than the former to me.\n\nOr maybe make another macro in log_based_metrics.h so that you don\u0027t need to pass the \"1\". So then maybe below I would write\n\nLOG_STACKDRIVER_COUNT_METRIC(ERROR, kAuthEnforcerGetEmailFailure);\n\nwdyt?\n\nAnd analogous comments for all of the other files in this CL.",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 77
+      },
+      "revId": "11634172175ae06b8769a15c4da737b8bf1051f9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
