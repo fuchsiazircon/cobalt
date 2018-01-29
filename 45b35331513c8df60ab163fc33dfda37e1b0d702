@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ff9eb62_c941aa35",
+        "filename": "util/log_based_metrics.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-29T20:15:34Z",
+      "side": 1,
+      "message": "Sorry I should have said this last time. This is the old copyright header that we used in Cobalt early in the project. Many of our files still contain this.\nAfter Fuchsia settled on its Copyright header we switched to that and all new files use that. I switch over the old Copyright headers lazily when I bump into them. Also, use 2018. So the header should be:\n\n// Copyright 2018 The Fuchsia Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "45b35331513c8df60ab163fc33dfda37e1b0d702",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

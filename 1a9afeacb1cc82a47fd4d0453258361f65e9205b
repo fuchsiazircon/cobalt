@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "0b875a9f_daabe05f",
+        "filename": "analyzer/store/bigtable_store.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-29T20:15:34Z",
+      "side": 1,
+      "message": "I think you could still do an approximation of what you want by using LOG_EVERY_N",
+      "parentUuid": "4f61d86d_d7129c85",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 37
+      },
+      "revId": "1a9afeacb1cc82a47fd4d0453258361f65e9205b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a492d6be_df4dd173",
         "filename": "util/logging.h",
         "patchSetId": 6
