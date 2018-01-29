@@ -22,6 +22,30 @@
       "revId": "11634172175ae06b8769a15c4da737b8bf1051f9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da5edc9f_0284478a",
+        "filename": "analyzer/report_master/auth_enforcer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-01-29T22:51:32Z",
+      "side": 1,
+      "message": "The strings are extracted from the log messages with regex, so you don\u0027t need to know a list of these strings, you only need to know the format of the log message, and how to regex the parts you need. (this should ideally end up being only 1 log-based metrics rule)",
+      "parentUuid": "16957ec3_bb6426f4",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 77
+      },
+      "revId": "11634172175ae06b8769a15c4da737b8bf1051f9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
