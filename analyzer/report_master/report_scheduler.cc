@@ -14,6 +14,7 @@
 #include "glog/logging.h"
 #include "util/clock.h"
 #include "util/datetime_util.h"
+#include "util/log_based_metrics.h"
 
 namespace cobalt {
 namespace analyzer {
@@ -122,6 +123,9 @@ void ReportScheduler::ProcessReports() {
   }
 }
 
+#define LOG_PROCESS_REPORT_FAILURE(level, type) \
+  LOG_INT_STACKDRIVER_METRIC(                   \
+      level, "report-schedule-process-" type "-report-failure", 1)
 void ReportScheduler::ProcessOneReport(const ReportConfig& report_config,
                                        uint32_t current_day_index) {
   LOG(INFO) << "ReportScheduler processing report_config "
@@ -145,9 +149,10 @@ void ReportScheduler::ProcessOneReport(const ReportConfig& report_config,
       return;
 
     default: {
-      LOG(ERROR) << "Unrecognized aggregatoin_epoch_type: "
-                 << report_config.scheduling().aggregation_epoch_type()
-                 << "In ReportConfig " << IdString(report_config);
+      LOG_PROCESS_REPORT_FAILURE(ERROR, "one")
+          << "Unrecognized aggregatoin_epoch_type: "
+          << report_config.scheduling().aggregation_epoch_type()
+          << "In ReportConfig " << IdString(report_config);
       return;
     }
   }
@@ -159,9 +164,10 @@ void ReportScheduler::ProcessDailyReport(const ReportConfig& report_config,
   // and report_finalization_days.
   auto scheduling = report_config.scheduling();
   if (report_config.scheduling().report_finalization_days() > 20) {
-    LOG(ERROR) << "Invalid ReportConfig: " << IdString(report_config)
-               << " report_finalization_days too large: "
-               << report_config.scheduling().report_finalization_days();
+    LOG_PROCESS_REPORT_FAILURE(ERROR, "daily")
+        << "Invalid ReportConfig: " << IdString(report_config)
+        << " report_finalization_days too large: "
+        << report_config.scheduling().report_finalization_days();
     return;
   }
 
@@ -192,7 +198,7 @@ void ReportScheduler::ProcessDailyReport(const ReportConfig& report_config,
 
 void ReportScheduler::ProcessWeeklyReport(const ReportConfig& report_config,
                                           uint32_t current_day_index) {
-  LOG(ERROR)
+  LOG_PROCESS_REPORT_FAILURE(ERROR, "weekly")
       << "Scheduling of weekly reports is not yet implemented. ReportConfig: "
       << IdString(report_config);
   return;
@@ -200,7 +206,7 @@ void ReportScheduler::ProcessWeeklyReport(const ReportConfig& report_config,
 
 void ReportScheduler::ProcessMonthlyReport(const ReportConfig& report_config,
                                            uint32_t current_day_index) {
-  LOG(ERROR)
+  LOG_PROCESS_REPORT_FAILURE(ERROR, "monthly")
       << "Scheduling of monthly reports is not yet implemented. ReportConfig: "
       << IdString(report_config);
   return;
@@ -210,9 +216,10 @@ bool ReportScheduler::ShouldStartDailyReportNow(
     const ReportConfig& report_config, uint32_t day_index,
     uint32_t current_day_index) {
   if (day_index > current_day_index) {
-    LOG(ERROR) << "Unexpected condition: " << day_index
-               << " = day_index > current_day_index = " << current_day_index
-               << " for ReportConfig " << IdString(report_config);
+    LOG_PROCESS_REPORT_FAILURE(ERROR, "daily")
+        << "Unexpected condition: " << day_index
+        << " = day_index > current_day_index = " << current_day_index
+        << " for ReportConfig " << IdString(report_config);
     return false;
   }
   if (day_index > current_day_index -
@@ -230,6 +237,8 @@ bool ReportScheduler::ShouldStartDailyReportNow(
       report_config, day_index, day_index));
 }
 
+#define LOG_START_REPORT_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(level, "report-scheduler-start-report-failure", 1)
 void ReportScheduler::StartReportNow(const ReportConfig& report_config,
                                      uint32_t first_day_index,
                                      uint32_t last_day_index) {
@@ -245,7 +254,7 @@ void ReportScheduler::StartReportNow(const ReportConfig& report_config,
                                              last_day_index, export_name,
                                              in_store, &report_id);
   if (!status.ok()) {
-    LOG(ERROR)
+    LOG_START_REPORT_FAILURE(ERROR)
         << "ReportScheduler was unable to start a report for ReportConfig "
         << IdString(report_config) << " first_day_index=" << first_day_index
         << " last_day_index=" << last_day_index
