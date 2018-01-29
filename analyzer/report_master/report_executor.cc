@@ -25,6 +25,7 @@
 #include <vector>
 
 #include "glog/logging.h"
+#include "util/log_based_metrics.h"
 
 namespace cobalt {
 namespace analyzer {
@@ -36,11 +37,13 @@ namespace {
 // Enqueue requests.
 const size_t kMaxQueueSize = 50000;
 
+#define LOG_CHECK_REPORT_ID_CHAIN_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(level, "check-report-id-chain", 1)
 // Checks that report_id_chain is not empty and contains only complete
 // ReportIds.
 grpc::Status CheckReportIdChain(const std::vector<ReportId>& report_id_chain) {
   if (report_id_chain.empty()) {
-    LOG(ERROR) << "report_id_chain is empty";
+    LOG_CHECK_REPORT_ID_CHAIN_FAILURE(ERROR) << "report_id_chain is empty";
     return grpc::Status(grpc::INVALID_ARGUMENT, "report_id_chain is empty");
   }
   for (const ReportId& report_id : report_id_chain) {
@@ -53,7 +56,7 @@ grpc::Status CheckReportIdChain(const std::vector<ReportId>& report_id_chain) {
       std::ostringstream stream;
       stream << "Not a complete ReportId: " << ReportStore::ToString(report_id);
       std::string message = stream.str();
-      LOG(ERROR) << message;
+      LOG_CHECK_REPORT_ID_CHAIN_FAILURE(ERROR) << message;
       return grpc::Status(grpc::INVALID_ARGUMENT, message);
     }
   }
@@ -109,6 +112,9 @@ grpc::Status ReportExecutor::EnqueueReportGeneration(
   return Enqueue(std::move(report_id_chain));
 }
 
+#define LOG_CHECK_QUEUE_SIZE_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(level, \
+      "report-executor-check-queue-size-failure", 1)
 grpc::Status ReportExecutor::CheckQueueSize() {
   bool too_long = false;
   {
@@ -116,19 +122,21 @@ grpc::Status ReportExecutor::CheckQueueSize() {
     too_long = work_queue_.size() >= kMaxQueueSize;
   }
   if (too_long) {
-    LOG(ERROR) << "Work queue too long!";
+    LOG_CHECK_QUEUE_SIZE_FAILURE(ERROR) << "Work queue too long!";
     return grpc::Status(grpc::ABORTED,
                         "Can't enqueue reports: queue too long!");
   }
   return grpc::Status::OK;
 }
 
+#define LOG_ENQUEUE_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(level, "report-executor-enqueue-failure", 1)
 grpc::Status ReportExecutor::Enqueue(std::vector<ReportId> report_id_chain) {
   {
     std::lock_guard<std::mutex> lock(mutex_);
     if (shut_down_) {
       std::string message = "Shutting down. Not enqueuing.";
-      LOG(ERROR) << message;
+      LOG_ENQUEUE_FAILURE(ERROR) << message;
       return grpc::Status(grpc::ABORTED, message);
     }
     work_queue_.emplace_back(std::move(report_id_chain));
@@ -187,6 +195,9 @@ void ReportExecutor::WaitUntilIdle() {
   idle_notifier_.wait(lock, [this] { return (this->idle_); });
 }
 
+#define LOG_PROCESS_DEPENDENCY_CHAIN_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(level, \
+      "report-executor-process-dependency-chain", 1)
 void ReportExecutor::ProcessDependencyChain(
     const std::vector<ReportId>& chain) {
   DCHECK(!chain.empty());
@@ -202,7 +213,7 @@ void ReportExecutor::ProcessDependencyChain(
              << ReportStore::ToString(report_id)
              << " because an earlier report in its dependency chain failed.";
       std::string message = stream.str();
-      LOG(ERROR) << message;
+      LOG_PROCESS_DEPENDENCY_CHAIN_FAILURE(ERROR) << message;
       EndReport(report_id, false, message);
     } else {
       chain_failed = !ProcessReportId(report_id);
@@ -210,6 +221,9 @@ void ReportExecutor::ProcessDependencyChain(
   }
 }
 
+#define LOG_PROCESS_REPORT_ID_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(level, \
+      "report-executor-process-report-id-failure", 1)
 bool ReportExecutor::ProcessReportId(const ReportId& report_id) {
   ReportMetadataLite metadata;
   if (!GetMetadata(report_id, &metadata)) {
@@ -231,7 +245,8 @@ bool ReportExecutor::ProcessReportId(const ReportId& report_id) {
 
     default: {
       // Already in a terminal state.
-      LOG(ERROR) << "Unexpected state: " << metadata.state()
+      LOG_PROCESS_REPORT_ID_FAILURE(ERROR) << "Unexpected state: "
+                 << metadata.state()
                  << " for report_id=" << ReportStore::ToString(report_id);
       return false;
     }
@@ -245,33 +260,42 @@ bool ReportExecutor::ProcessReportId(const ReportId& report_id) {
   return EndReport(report_id, status.ok(), message) && status.ok();
 }
 
+#define LOG_GET_METADATA_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(level, "report-executor-get-metadata-failure", 1)
 bool ReportExecutor::GetMetadata(const ReportId& report_id,
                                  ReportMetadataLite* metadata_out) {
   auto status = report_store_->GetMetadata(report_id, metadata_out);
   if (status != store::kOK) {
-    LOG(ERROR) << "GetMetadata failed with status=" << status
-               << " for report_id=" << ReportStore::ToString(report_id);
+    LOG_GET_METADATA_FAILURE(ERROR) << "GetMetadata failed with status="
+               << status << " for report_id="
+               << ReportStore::ToString(report_id);
     return false;
   }
   return true;
 }
 
+#define LOG_START_DEPENDENT_REPORT_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(level, \
+      "report-executor-start-dependent-report-failure", 1)
 bool ReportExecutor::StartDependentReport(const ReportId& report_id) {
   auto status = report_store_->StartDependentReport(report_id);
   if (status != store::kOK) {
-    LOG(ERROR) << "StartDependentReport failed with status=" << status
+    LOG_START_DEPENDENT_REPORT_FAILURE(ERROR)
+               << "StartDependentReport failed with status=" << status
                << " for report_id=" << ReportStore::ToString(report_id);
     return false;
   }
   return true;
 }
 
+#define LOG_END_REPORT_FAILURE(level) \
+  LOG_INT_STACKDRIVER_METRIC(level, "report-executor-end-report-failure", 1)
 bool ReportExecutor::EndReport(const ReportId& report_id, bool success,
                                std::string message) {
   auto status =
       report_store_->EndReport(report_id, success, std::move(message));
   if (status != store::kOK) {
-    LOG(ERROR) << "EndReport failed with status=" << status
+    LOG_END_REPORT_FAILURE(ERROR) << "EndReport failed with status=" << status
                << " for report_id=" << ReportStore::ToString(report_id);
     return false;
   }
