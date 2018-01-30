@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5062f241_4f2229bd",
+        "filename": "shuffler/src/util/stackdriver/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-30T22:35:07Z",
+      "side": 1,
+      "message": "Zach, I didn\u0027t notice this string before in the C++ and now that I notice it it seems really long to me. What do you think about having something shorter but unlikely to be used otherwise such as \"$@LBSDM@$\" or some such thing?\n\nMy reason for suggesting this is that I want the logs to continue to be useful by themselves independently of the metrics and I\u0027m concerned that this long string will be a prefix of every single error message in the logs and make it harder to see the meat of the message. Thougths?",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 42
+      },
+      "revId": "cbb882072b208bf9e94e20e1feafff81fb2f8ae1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
