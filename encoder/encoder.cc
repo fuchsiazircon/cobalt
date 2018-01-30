@@ -11,12 +11,9 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
 #include "encoder/encoder.h"
-
 #include <ctime>
 #include <utility>
-
 #include "./logging.h"
 #include "algorithms/forculus/forculus_encrypter.h"
 #include "algorithms/rappor/rappor_encoder.h"
@@ -24,15 +21,12 @@
 #include "config/metrics.pb.h"
 #include "util/crypto_util/random.h"
 #include "util/datetime_util.h"
-
 namespace cobalt {
 namespace encoder {
-
 using forculus::ForculusEncrypter;
 using rappor::BasicRapporEncoder;
 using rappor::RapporEncoder;
 using util::TimeToDayIndex;
-
 namespace {
 std::string DataCaseToString(ValuePart::DataCase data_case) {
   switch (data_case) {
@@ -53,16 +47,13 @@ std::string DataCaseToString(ValuePart::DataCase data_case) {
   }
   return "UNKNOWN_TYPE";
 }
-
 }  // namespace
-
 Encoder::Encoder(std::shared_ptr<ProjectContext> project,
                  ClientSecret client_secret)
     : customer_id_(project->customer_id()),
       project_id_(project->project_id()),
       project_(project),
       client_secret_(std::move(client_secret)) {}
-
 Encoder::Status Encoder::EncodeForculus(
     uint32_t metric_id, uint32_t encoding_config_id, const ValuePart& value,
     const EncodingConfig* encoding_config, const std::string& part_name,
@@ -84,22 +75,18 @@ Encoder::Status Encoder::EncodeForculus(
   ForculusEncrypter forculus_encrypter(encoding_config->forculus(),
                                        customer_id_, project_id_, metric_id,
                                        part_name, client_secret_);
-
   switch (
       forculus_encrypter.EncryptValue(value, day_index, forculus_observation)) {
     case ForculusEncrypter::kOK:
       return kOK;
-
     case ForculusEncrypter::kInvalidConfig:
       return kInvalidConfig;
-
     case ForculusEncrypter::kEncryptionFailed:
       LOG(ERROR) << "Forculs encryption failed for encoding (" << customer_id_
                  << ", " << project_id_ << ", " << encoding_config_id << ")";
       return kEncodingFailed;
   }
 }
-
 Encoder::Status Encoder::EncodeRappor(uint32_t metric_id,
                                       uint32_t encoding_config_id,
                                       const ValuePart& value,
@@ -117,10 +104,8 @@ Encoder::Status Encoder::EncodeRappor(uint32_t metric_id,
   switch (rappor_encoder.Encode(value, rappor_observation)) {
     case rappor::kOK:
       return kOK;
-
     case rappor::kInvalidConfig:
       return kInvalidConfig;
-
     case rappor::kInvalidInput:
       LOG(ERROR) << "Invalid arguments to RapporEncoder for encoding ("
                  << customer_id_ << ", " << project_id_ << ", "
@@ -128,7 +113,6 @@ Encoder::Status Encoder::EncodeRappor(uint32_t metric_id,
       return kInvalidArguments;
   }
 }
-
 Encoder::Status Encoder::EncodeBasicRappor(
     uint32_t metric_id, uint32_t encoding_config_id, const ValuePart& value,
     const EncodingConfig* encoding_config, const std::string& part_name,
@@ -153,10 +137,8 @@ Encoder::Status Encoder::EncodeBasicRappor(
   switch (basic_rappor_encoder.Encode(value, basic_rappor_observation)) {
     case rappor::kOK:
       return kOK;
-
     case rappor::kInvalidConfig:
       return kInvalidConfig;
-
     case rappor::kInvalidInput:
       LOG(ERROR) << "Invalid arguments to BasicRapporEncoder for encoding ("
                  << customer_id_ << ", " << project_id_ << ", "
@@ -164,7 +146,6 @@ Encoder::Status Encoder::EncodeBasicRappor(
       return kInvalidArguments;
   }
 }
-
 Encoder::Status Encoder::EncodeNoOp(uint32_t metric_id, const ValuePart& value,
                                     const std::string& part_name,
                                     ObservationPart* observation_part) {
@@ -175,7 +156,6 @@ Encoder::Status Encoder::EncodeNoOp(uint32_t metric_id, const ValuePart& value,
       new ValuePart(value));
   return kOK;
 }
-
 // Check that the specified metric_part and value_part_data are compatible.
 // If they are not, return false and emit an error message.
 // Else, return true.
@@ -191,20 +171,16 @@ bool Encoder::CheckValidValuePart(
     case ValuePart::kStringValue:
       value_data_type = MetricPart::STRING;
       break;
-
     case ValuePart::kIntBucketDistribution:
     case ValuePart::kIntValue:
       value_data_type = MetricPart::INT;
       break;
-
     case ValuePart::kDoubleValue:
       value_data_type = MetricPart::DOUBLE;
       break;
-
     case ValuePart::kBlobValue:
       value_data_type = MetricPart::BLOB;
       break;
-
     case ValuePart::kIndexValue: {
       value_data_type = MetricPart::INDEX;
       break;
@@ -222,7 +198,6 @@ bool Encoder::CheckValidValuePart(
                << ".";
     return false;
   }
-
   // Check that the int bucket distribution value is allowed and valid.
   if (value_part_data.value_part.data_case() ==
       ValuePart::kIntBucketDistribution) {
@@ -232,10 +207,8 @@ bool Encoder::CheckValidValuePart(
       return false;
     }
   }
-
   return true;
 }
-
 // Check that the int bucket distribution value is allowed and valid.
 bool Encoder::CheckIntBucketDistribution(
     uint32_t metric_id, const std::string& part_name,
@@ -249,7 +222,6 @@ bool Encoder::CheckIntBucketDistribution(
                << "int_buckets set.";
     return false;
   }
-
   // Find the number of buckets.
   uint32_t num_buckets;
   switch (metric_part.int_buckets().buckets_case()) {
@@ -266,7 +238,6 @@ bool Encoder::CheckIntBucketDistribution(
   // In addition to the specified num_buckets, there are the underflow and
   // overflow buckets.
   num_buckets += 2;
-
   for (auto it = counts.begin(); it != counts.end(); ++it) {
     // Check that all the specified bucket indices are valid.
     if (it->first >= num_buckets) {
@@ -278,7 +249,6 @@ bool Encoder::CheckIntBucketDistribution(
   }
   return true;
 }
-
 Encoder::Result Encoder::EncodeString(uint32_t metric_id,
                                       uint32_t encoding_config_id,
                                       const std::string& string_value) {
@@ -288,7 +258,6 @@ Encoder::Result Encoder::EncodeString(uint32_t metric_id,
   value.AddStringPart(encoding_config_id, "", string_value);
   return Encode(metric_id, value);
 }
-
 Encoder::Result Encoder::EncodeInt(uint32_t metric_id,
                                    uint32_t encoding_config_id,
                                    int64_t int_value) {
@@ -298,7 +267,6 @@ Encoder::Result Encoder::EncodeInt(uint32_t metric_id,
   value.AddIntPart(encoding_config_id, "", int_value);
   return Encode(metric_id, value);
 }
-
 Encoder::Result Encoder::EncodeDouble(uint32_t metric_id,
                                       uint32_t encoding_config_id,
                                       double double_value) {
@@ -308,7 +276,6 @@ Encoder::Result Encoder::EncodeDouble(uint32_t metric_id,
   value.AddDoublePart(encoding_config_id, "", double_value);
   return Encode(metric_id, value);
 }
-
 Encoder::Result Encoder::EncodeIndex(uint32_t metric_id,
                                      uint32_t encoding_config_id,
                                      uint32_t index) {
@@ -318,7 +285,6 @@ Encoder::Result Encoder::EncodeIndex(uint32_t metric_id,
   value.AddIndexPart(encoding_config_id, "", index);
   return Encode(metric_id, value);
 }
-
 Encoder::Result Encoder::EncodeBlob(uint32_t metric_id,
                                     uint32_t encoding_config_id,
                                     const void* data, size_t num_bytes) {
@@ -328,7 +294,6 @@ Encoder::Result Encoder::EncodeBlob(uint32_t metric_id,
   value.AddBlobPart(encoding_config_id, "", data, num_bytes);
   return Encode(metric_id, value);
 }
-
 Encoder::Result Encoder::EncodeIntBucketDistribution(
     uint32_t metric_id, uint32_t encoding_config_id,
     const std::map<uint32_t, uint64_t>& distribution) {
@@ -338,10 +303,8 @@ Encoder::Result Encoder::EncodeIntBucketDistribution(
   value.AddIntBucketDistributionPart(encoding_config_id, "", distribution);
   return Encode(metric_id, value);
 }
-
 Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
   Result result;
-
   // Get the Metric.
   const Metric* metric = project_->Metric(metric_id);
   if (!metric) {
@@ -351,7 +314,6 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
     result.status = kInvalidArguments;
     return result;
   }
-
   // Check that the number of values provided equals the number of metric
   // parts.
   if (metric->parts().size() != value.parts_.size()) {
@@ -361,7 +323,6 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
     result.status = kInvalidArguments;
     return result;
   }
-
   // Compute the day_index.
   time_t current_time = current_time_;
   if (current_time <= 0) {
@@ -377,10 +338,8 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
     result.status = kInvalidConfig;
     return result;
   }
-
   // Create a new Observation and ObservationMetadata.
   result.observation.reset(new Observation());
-
   // Generate the random_id field. Currently we use 8 bytes but our
   // infrastructure allows us to change that in the future if we wish to. The
   // random_id is used by the Analyzer Service as part of a unique row key
@@ -389,18 +348,15 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
   result.observation->set_allocated_random_id(
       new std::string(kNumRandomBytes, 0));
   random_.RandomString(result.observation->mutable_random_id());
-
   result.metadata.reset(new ObservationMetadata());
   result.metadata->set_customer_id(customer_id_);
   result.metadata->set_project_id(project_id_);
   result.metadata->set_metric_id(metric_id);
   result.metadata->set_day_index(day_index);
-
   // Iterate through the provided values.
   for (const auto& key_value : value.parts_) {
     std::string part_name = key_value.first;
     const Value::ValuePartData& value_part_data = key_value.second;
-
     // Find the metric part with the specified name.
     google::protobuf::Map<std::basic_string<char>,
                           cobalt::MetricPart>::const_iterator
@@ -410,7 +366,6 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
       // part_name is the empty string then use that single metric part.
       metric_part_iterator = metric->parts().begin();
       part_name = metric_part_iterator->first;
-
     } else {
       metric_part_iterator = metric->parts().find(part_name);
       if (metric_part_iterator == metric->parts().cend()) {
@@ -422,7 +377,6 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
       }
     }
     const MetricPart& metric_part = metric_part_iterator->second;
-
     // Check that the data type of the ValuePart is valid for the specified
     // MetricPart.
     if (!CheckValidValuePart(metric_id, part_name, metric_part,
@@ -430,7 +384,6 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
       result.status = kInvalidArguments;
       return result;
     }
-
     // Get the EncodingConfig
     const EncodingConfig* encoding_config =
         project_->EncodingConfig(value_part_data.encoding_config_id);
@@ -442,12 +395,10 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
       result.status = kInvalidArguments;
       return result;
     }
-
     // Add an ObservationPart to the Observation with the part_name.
     ObservationPart& observation_part =
         (*result.observation->mutable_parts())[part_name];
     observation_part.set_encoding_config_id(value_part_data.encoding_config_id);
-
     // Perform the encoding.
     Status status = kOK;
     switch (encoding_config->config_case()) {
@@ -457,14 +408,12 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
                                 part_name, day_index, &observation_part);
         break;
       }
-
       case EncodingConfig::kRappor: {
         status = EncodeRappor(metric_id, value_part_data.encoding_config_id,
                               value_part_data.value_part, encoding_config,
                               part_name, &observation_part);
         break;
       }
-
       case EncodingConfig::kBasicRappor: {
         status =
             EncodeBasicRappor(metric_id, value_part_data.encoding_config_id,
@@ -472,13 +421,11 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
                               part_name, &observation_part);
         break;
       }
-
       case EncodingConfig::kNoOpEncoding: {
         status = EncodeNoOp(metric_id, value_part_data.value_part, part_name,
                             &observation_part);
         break;
       }
-
       default:
         status = kInvalidConfig;
         break;
@@ -491,7 +438,6 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
   result.status = kOK;
   return result;
 }
-
 ValuePart& Encoder::Value::AddPart(uint32_t encoding_config_id,
                                    const std::string& part_name) {
   // emplace() returns a pair whose first element is an iterator over
@@ -499,35 +445,29 @@ ValuePart& Encoder::Value::AddPart(uint32_t encoding_config_id,
   return parts_.emplace(part_name, ValuePartData(encoding_config_id))
       .first->second.value_part;
 }
-
 void Encoder::Value::AddStringPart(uint32_t encoding_config_id,
                                    const std::string& part_name,
                                    const std::string& value) {
   AddPart(encoding_config_id, part_name).set_string_value(value);
 }
-
 void Encoder::Value::AddIntPart(uint32_t encoding_config_id,
                                 const std::string& part_name, int64_t value) {
   AddPart(encoding_config_id, part_name).set_int_value(value);
 }
-
 void Encoder::Value::AddDoublePart(uint32_t encoding_config_id,
                                    const std::string& part_name, double value) {
   AddPart(encoding_config_id, part_name).set_double_value(value);
 }
-
 void Encoder::Value::AddIndexPart(uint32_t encoding_config_id,
                                   const std::string& part_name,
                                   uint32_t index) {
   AddPart(encoding_config_id, part_name).set_index_value(index);
 }
-
 void Encoder::Value::AddBlobPart(uint32_t encoding_config_id,
                                  const std::string& part_name, const void* data,
                                  size_t num_bytes) {
   AddPart(encoding_config_id, part_name).set_blob_value(data, num_bytes);
 }
-
 void Encoder::Value::AddIntBucketDistributionPart(
     uint32_t encoding_config_id, const std::string& part_name,
     const std::map<uint32_t, uint64_t>& value) {
@@ -537,6 +477,5 @@ void Encoder::Value::AddIntBucketDistributionPart(
     (*distribution->mutable_counts())[it->first] = it->second;
   }
 }
-
 }  // namespace encoder
 }  // namespace cobalt
