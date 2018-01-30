@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "93dc676d_a623b5a6",
+        "filename": "analyzer/report_master/auth_enforcer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-30T17:13:59Z",
+      "side": 1,
+      "message": "\"and adding a brief comment saying what they are for...\"\n\nI realized that is ambiguous. I mean a single comment for the whole group saying\n// These are the names of StackDriver logs-based metrics.\n\nI don\u0027t mean adding a separate comment to each string saying describing the metric. The string itself is self-documenting and also one can search in the file to see where it is used to understand what the metric is.",
+      "parentUuid": "7e66399a_d02d0a7d",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 46
+      },
+      "revId": "c6002740dc6e9b1fc22125be6d0f22d6f0ace06c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "328c5b0f_b11dbe52",
         "filename": "analyzer/report_master/report_scheduler.cc",
         "patchSetId": 11
