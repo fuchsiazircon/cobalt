@@ -118,6 +118,30 @@
       "revId": "11634172175ae06b8769a15c4da737b8bf1051f9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c91798e3_8c4b3713",
+        "filename": "analyzer/report_master/auth_enforcer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-30T17:05:14Z",
+      "side": 1,
+      "message": "Not sure if this is apparent but this comment of mine\n\"Or even LOG_METRIC_COUNT_ERROR(kGetEmailFailLogMetric)\"\nwas written last night before your patchset from this morning. I am happy with you current LOG_STACKDRIVER_COUNT_METRIC. I am not asking you to change that.",
+      "parentUuid": "2d9f64b2_20bfa907",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 77
+      },
+      "revId": "11634172175ae06b8769a15c4da737b8bf1051f9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
