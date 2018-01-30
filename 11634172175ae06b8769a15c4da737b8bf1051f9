@@ -94,6 +94,30 @@
       "revId": "11634172175ae06b8769a15c4da737b8bf1051f9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d9f64b2_20bfa907",
+        "filename": "analyzer/report_master/auth_enforcer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-30T17:01:30Z",
+      "side": 1,
+      "message": "Or even\n\nLOG_METRIC_COUNT_ERROR(kGetEmailFailLogMetric)",
+      "parentUuid": "54edfe51_b612f5b3",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 77
+      },
+      "revId": "11634172175ae06b8769a15c4da737b8bf1051f9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

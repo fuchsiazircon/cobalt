@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e66399a_d02d0a7d",
+        "filename": "analyzer/report_master/auth_enforcer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-30T17:01:30Z",
+      "side": 1,
+      "message": "Here and elsewhere: Please put the string constants in an anonymous namespace. \n\nAs an example see\nhttps://fuchsia.googlesource.com/cobalt/+/master/analyzer/store/report_store.cc#45\n\nSee style guide explanation here\nhttps://google.github.io/styleguide/cppguide.html#Unnamed_Namespaces_and_Static_Variables\n\nWould you mind also moving the string constant above, kUserInfoKey. That should have been in an anonymous namespace also.\n\nI think collecting the constants together at the top of the file into one group and adding a brief comment saying what they are for would be good too.",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 46
+      },
+      "revId": "c6002740dc6e9b1fc22125be6d0f22d6f0ace06c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "328c5b0f_b11dbe52",
+        "filename": "analyzer/report_master/report_scheduler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-30T17:01:30Z",
+      "side": 1,
+      "message": "Use const char kProcessReportFailure[] instead\n\nSee\nhttps://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 39
+      },
+      "revId": "c6002740dc6e9b1fc22125be6d0f22d6f0ace06c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
