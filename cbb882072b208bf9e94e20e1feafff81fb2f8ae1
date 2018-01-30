@@ -22,6 +22,30 @@
       "revId": "cbb882072b208bf9e94e20e1feafff81fb2f8ae1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ad492a1_2f782d07",
+        "filename": "shuffler/src/util/stackdriver/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-01-30T22:39:13Z",
+      "side": 1,
+      "message": "That\u0027s totally reasonable. I\u0027ve changed it here and in log_based_metrics.h",
+      "parentUuid": "5062f241_4f2229bd",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 42
+      },
+      "revId": "cbb882072b208bf9e94e20e1feafff81fb2f8ae1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
