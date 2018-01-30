@@ -46,6 +46,30 @@
       "revId": "11634172175ae06b8769a15c4da737b8bf1051f9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54edfe51_b612f5b3",
+        "filename": "analyzer/report_master/auth_enforcer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-01-30T08:33:25Z",
+      "side": 1,
+      "message": "OK. But still I don\u0027t see the advantage of making all of these local macros. I like the macros in log_based_metrics.h but the macros in the files themselves don\u0027t seem to add anything except the strings so just making string constants seems like less overhead for the same effect.\n\nWhat do you think about my suggestion of making another macro in log_based_metrics.h that hides the use of the \"1\". \n\nSo I reiterate my suggestion from above with the slight change that the\nstring constants can be in this file instead of in a central file.\n\nSo in this file you do\n\nconst char[] kGetEmailFailLogMetric \u003d \"google-email-enforcer-get-email-from-encoded-user-info-failure\";\n\nand then below you do\n\nLOG_STACKDRIVER_COUNT_METRIC(ERROR, kGetEmailFailLogMetric)\n\nwdyt?",
+      "parentUuid": "da5edc9f_0284478a",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 77
+      },
+      "revId": "11634172175ae06b8769a15c4da737b8bf1051f9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
