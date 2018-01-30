@@ -24,6 +24,7 @@
 #include "config/metrics.pb.h"
 #include "util/crypto_util/random.h"
 #include "util/datetime_util.h"
+#include "util/log_based_metrics.h"
 
 namespace cobalt {
 namespace encoder {
@@ -32,6 +33,18 @@ using forculus::ForculusEncrypter;
 using rappor::BasicRapporEncoder;
 using rappor::RapporEncoder;
 using util::TimeToDayIndex;
+
+// Stackdriver metric constants
+namespace {
+const char kEncodeForculusFailure[] = "encoder-encode-forculus-failure";
+const char kEncodeRapporFailure[] = "encoder-encode-rappor-failure";
+const char kEncodeBasicRapporFailure[] = "encoder-encode-basic-rappor-failure";
+const char kCheckValidValuePartFailure[] =
+    "encoder-check-valid-value-part-failure";
+const char kCheckIntBucketDistributionFailure[] =
+    "encoder-check-int-bucket-distribution-failure";
+const char kEncodeFailure[] = "encoder-encode-failure";
+}  // namespace
 
 namespace {
 std::string DataCaseToString(ValuePart::DataCase data_case) {
@@ -72,10 +85,10 @@ Encoder::Status Encoder::EncodeForculus(
     case ValuePart::kBlobValue:
       break;
     default: {
-      LOG(ERROR) << "Forculus doesn't support "
-                 << DataCaseToString(value.data_case()) << "s: ("
-                 << customer_id_ << ", " << project_id_ << ", "
-                 << encoding_config_id << ")";
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kEncodeForculusFailure)
+          << "Forculus doesn't support " << DataCaseToString(value.data_case())
+          << "s: (" << customer_id_ << ", " << project_id_ << ", "
+          << encoding_config_id << ")";
       return kInvalidArguments;
     }
   }
@@ -94,8 +107,9 @@ Encoder::Status Encoder::EncodeForculus(
       return kInvalidConfig;
 
     case ForculusEncrypter::kEncryptionFailed:
-      LOG(ERROR) << "Forculs encryption failed for encoding (" << customer_id_
-                 << ", " << project_id_ << ", " << encoding_config_id << ")";
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kEncodeForculusFailure)
+          << "Forculs encryption failed for encoding (" << customer_id_ << ", "
+          << project_id_ << ", " << encoding_config_id << ")";
       return kEncodingFailed;
   }
 }
@@ -107,9 +121,10 @@ Encoder::Status Encoder::EncodeRappor(uint32_t metric_id,
                                       const std::string& part_name,
                                       ObservationPart* observation_part) {
   if (value.data_case() != ValuePart::kStringValue) {
-    LOG(ERROR) << "RAPPOR doesn't support "
-               << DataCaseToString(value.data_case()) << "s: (" << customer_id_
-               << ", " << project_id_ << ", " << encoding_config_id << ")";
+    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kEncodeRapporFailure)
+        << "RAPPOR doesn't support " << DataCaseToString(value.data_case())
+        << "s: (" << customer_id_ << ", " << project_id_ << ", "
+        << encoding_config_id << ")";
     return kInvalidArguments;
   }
   RapporObservation* rappor_observation = observation_part->mutable_rappor();
@@ -122,9 +137,9 @@ Encoder::Status Encoder::EncodeRappor(uint32_t metric_id,
       return kInvalidConfig;
 
     case rappor::kInvalidInput:
-      LOG(ERROR) << "Invalid arguments to RapporEncoder for encoding ("
-                 << customer_id_ << ", " << project_id_ << ", "
-                 << encoding_config_id << ")";
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kEncodeRapporFailure)
+          << "Invalid arguments to RapporEncoder for encoding (" << customer_id_
+          << ", " << project_id_ << ", " << encoding_config_id << ")";
       return kInvalidArguments;
   }
 }
@@ -139,10 +154,10 @@ Encoder::Status Encoder::EncodeBasicRappor(
     case ValuePart::kIndexValue:
       break;
     default: {
-      LOG(ERROR) << "Basic RAPPOR doesn't support "
-                 << DataCaseToString(value.data_case()) << "s: ("
-                 << customer_id_ << ", " << project_id_ << ", "
-                 << encoding_config_id << ")";
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kEncodeBasicRapporFailure)
+          << "Basic RAPPOR doesn't support "
+          << DataCaseToString(value.data_case()) << "s: (" << customer_id_
+          << ", " << project_id_ << ", " << encoding_config_id << ")";
       return kInvalidArguments;
     }
   }
@@ -158,9 +173,10 @@ Encoder::Status Encoder::EncodeBasicRappor(
       return kInvalidConfig;
 
     case rappor::kInvalidInput:
-      LOG(ERROR) << "Invalid arguments to BasicRapporEncoder for encoding ("
-                 << customer_id_ << ", " << project_id_ << ", "
-                 << encoding_config_id << ")";
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kEncodeBasicRapporFailure)
+          << "Invalid arguments to BasicRapporEncoder for encoding ("
+          << customer_id_ << ", " << project_id_ << ", " << encoding_config_id
+          << ")";
       return kInvalidArguments;
   }
 }
@@ -210,16 +226,17 @@ bool Encoder::CheckValidValuePart(
       break;
     }
     case ValuePart::DATA_NOT_SET: {
-      LOG(ERROR) << "Metric part (" << customer_id_ << ", " << project_id_
-                 << ", " << metric_id << ")-" << part_name << " is not set.";
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kCheckValidValuePartFailure)
+          << "Metric part (" << customer_id_ << ", " << project_id_ << ", "
+          << metric_id << ")-" << part_name << " is not set.";
       return false;
     }
   }
   if (metric_part.data_type() != value_data_type) {
-    LOG(ERROR) << "Metric part (" << customer_id_ << ", " << project_id_ << ", "
-               << metric_id << ")-" << part_name << " is not of type "
-               << DataCaseToString(value_part_data.value_part.data_case())
-               << ".";
+    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kCheckValidValuePartFailure)
+        << "Metric part (" << customer_id_ << ", " << project_id_ << ", "
+        << metric_id << ")-" << part_name << " is not of type "
+        << DataCaseToString(value_part_data.value_part.data_case()) << ".";
     return false;
   }
 
@@ -244,9 +261,10 @@ bool Encoder::CheckIntBucketDistribution(
   // Check that if the ValuePart is an int_bucket_distribution, the MetricPart
   // has int_buckets set.
   if (!metric_part.has_int_buckets()) {
-    LOG(ERROR) << "Metric part (" << customer_id_ << ", " << project_id_ << ", "
-               << metric_id << ")-" << part_name << " does not have "
-               << "int_buckets set.";
+    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kCheckIntBucketDistributionFailure)
+        << "Metric part (" << customer_id_ << ", " << project_id_ << ", "
+        << metric_id << ")-" << part_name << " does not have "
+        << "int_buckets set.";
     return false;
   }
 
@@ -260,7 +278,8 @@ bool Encoder::CheckIntBucketDistribution(
       num_buckets = metric_part.int_buckets().linear().num_buckets();
       break;
     case IntegerBuckets::BUCKETS_NOT_SET:
-      LOG(ERROR) << "Buckets not set. This should never happen.";
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kCheckIntBucketDistributionFailure)
+          << "Buckets not set. This should never happen.";
       return false;
   }
   // In addition to the specified num_buckets, there are the underflow and
@@ -270,9 +289,10 @@ bool Encoder::CheckIntBucketDistribution(
   for (auto it = counts.begin(); it != counts.end(); ++it) {
     // Check that all the specified bucket indices are valid.
     if (it->first >= num_buckets) {
-      LOG(ERROR) << "Invalid bucket index " << it->first << " for Metric ("
-                 << customer_id_ << ", " << project_id_ << ", " << metric_id
-                 << ") - part " << part_name;
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kCheckIntBucketDistributionFailure)
+          << "Invalid bucket index " << it->first << " for Metric ("
+          << customer_id_ << ", " << project_id_ << ", " << metric_id
+          << ") - part " << part_name;
       return false;
     }
   }
@@ -346,8 +366,9 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
   const Metric* metric = project_->Metric(metric_id);
   if (!metric) {
     // No such metric.
-    LOG(ERROR) << "No such metric: (" << customer_id_ << ", " << project_id_
-               << ", " << metric_id << ")";
+    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kEncodeFailure)
+        << "No such metric: (" << customer_id_ << ", " << project_id_ << ", "
+        << metric_id << ")";
     result.status = kInvalidArguments;
     return result;
   }
@@ -355,9 +376,9 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
   // Check that the number of values provided equals the number of metric
   // parts.
   if (metric->parts().size() != value.parts_.size()) {
-    LOG(ERROR) << "Metric (" << customer_id_ << ", " << project_id_ << ", "
-               << metric_id << ") does not have " << value.parts_.size()
-               << " part(s)";
+    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kEncodeFailure)
+        << "Metric (" << customer_id_ << ", " << project_id_ << ", "
+        << metric_id << ") does not have " << value.parts_.size() << " part(s)";
     result.status = kInvalidArguments;
     return result;
   }
@@ -372,8 +393,9 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
   uint32_t day_index = TimeToDayIndex(current_time, metric->time_zone_policy());
   if (day_index == UINT32_MAX) {
     // Invalid Metric: No time_zone_policy.
-    LOG(ERROR) << "TimeZonePolicy unset for metric: (" << customer_id_ << ", "
-               << project_id_ << ", " << metric_id << ")";
+    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kEncodeFailure)
+        << "TimeZonePolicy unset for metric: (" << customer_id_ << ", "
+        << project_id_ << ", " << metric_id << ")";
     result.status = kInvalidConfig;
     return result;
   }
@@ -414,9 +436,9 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
     } else {
       metric_part_iterator = metric->parts().find(part_name);
       if (metric_part_iterator == metric->parts().cend()) {
-        LOG(ERROR) << "Metric (" << customer_id_ << ", " << project_id_ << ", "
-                   << metric_id << ") does not have a part named " << part_name
-                   << ".";
+        LOG_STACKDRIVER_COUNT_METRIC(ERROR, kEncodeFailure)
+            << "Metric (" << customer_id_ << ", " << project_id_ << ", "
+            << metric_id << ") does not have a part named " << part_name << ".";
         result.status = kInvalidArguments;
         return result;
       }
@@ -436,9 +458,9 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
         project_->EncodingConfig(value_part_data.encoding_config_id);
     if (!encoding_config) {
       // No such encoding config.
-      LOG(ERROR) << "No such encoding config: (" << customer_id_ << ", "
-                 << project_id_ << ", " << value_part_data.encoding_config_id
-                 << ")";
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kEncodeFailure)
+          << "No such encoding config: (" << customer_id_ << ", " << project_id_
+          << ", " << value_part_data.encoding_config_id << ")";
       result.status = kInvalidArguments;
       return result;
     }
