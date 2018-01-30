@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d13ef1e_afc3acfb",
+        "filename": "analyzer/store/bigtable_admin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-01-30T20:00:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "59667794_9baa3a1e",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "ebc2bd2b40363e57ba540a3f22d8bcd98a851e95",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12e846bb_197be1e4",
         "filename": "analyzer/store/memory_store.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-30T19:24:50Z",
       "side": 1,
       "message": "This is a testing-only class. Never run on the servers.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "ebc2bd2b40363e57ba540a3f22d8bcd98a851e95",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09a127c7_7c49052d",
+        "filename": "analyzer/store/memory_store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-01-30T20:00:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "12e846bb_197be1e4",
       "range": {
         "startLine": 27,
         "startChar": 3,
