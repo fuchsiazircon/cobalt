@@ -18,9 +18,16 @@
 
 #include <set>
 
+#include "util/log_based_metrics.h"
+
 namespace cobalt {
 namespace analyzer {
 namespace store {
+
+// Stackdriver metric constants
+namespace {
+const char kWriteRowsFailure[] = "memory-store-singleton-write-rows";
+}  // namespace
 
 MemoryStoreSingleton::ImplMapType& MemoryStoreSingleton::GetRows(
     Table which_table) {
@@ -56,7 +63,8 @@ Status MemoryStoreSingleton::WriteRows(Table table, std::vector<Row> rows) {
   for (Row& row : rows) {
     total_num_columns += row.column_values.size();
     if (total_num_columns > 100000) {
-      LOG(ERROR) << "Too much data. Only 100,000 columns total allowed.";
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kWriteRowsFailure)
+          << "Too much data. Only 100,000 columns total allowed.";
       return kInvalidArguments;
     }
     WriteRow(table, std::move(row));

@@ -21,6 +21,7 @@
 
 #include "analyzer/store/bigtable_flags.h"
 #include "analyzer/store/bigtable_names.h"
+#include "util/log_based_metrics.h"
 
 namespace cobalt {
 namespace analyzer {
@@ -31,6 +32,11 @@ using google::bigtable::admin::v2::ColumnFamily;
 using google::bigtable::admin::v2::CreateTableRequest;
 using google::bigtable::admin::v2::GetTableRequest;
 using grpc::ClientContext;
+
+// Stackdriver metric constants
+namespace {
+const char kCreateTableFailure[] = "bigtable-admin-create-table-failure";
+}  // namespace
 
 typedef google::bigtable::admin::v2::Table BtTable;
 
@@ -113,8 +119,9 @@ bool BigtableAdmin::CreateTableIfNecessary(std::string table_id) {
     // UNKNOWN. We found that we are able to detect the problem in this case
     // by looking for the text 'already exists'.
     if (error_message.find("already exists") == std::string::npos) {
-      LOG(ERROR) << "Can't create table: " << create_s.error_message()
-                 << " error code=" << create_s.error_code();
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kCreateTableFailure)
+          << "Can't create table: " << create_s.error_message()
+          << " error code=" << create_s.error_code();
       return false;
     }
   }
