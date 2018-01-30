@@ -70,6 +70,30 @@
       "revId": "11634172175ae06b8769a15c4da737b8bf1051f9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7170cae_c6c93111",
+        "filename": "analyzer/report_master/auth_enforcer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-01-30T16:33:34Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s fair. I\u0027ve switched all these to use constants rather than macros.",
+      "parentUuid": "54edfe51_b612f5b3",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 77
+      },
+      "revId": "11634172175ae06b8769a15c4da737b8bf1051f9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
