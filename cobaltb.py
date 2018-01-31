@@ -536,12 +536,86 @@ def _deploy_authenticate(args):
       args.cloud_project_name, args.cluster_zone)
 
 def _deploy_build(args):
+  if args.is_production_cluster:
+    print("Production configs must be built using './cobaltb.py deploy "
+    "production_build' which will build a clean version of the binaries, then "
+    "build the docker images in one step.")
+    return
   container_util.build_all_docker_images(
       shuffler_config_file=args.shuffler_config_file,
       cobalt_config_dir=args.cobalt_config_dir)
   if not _is_config_up_to_date():
     print("Docker image was built using an older config. You can update the "
           "config using the './cobaltb.py update_config' command.")
+
+def _deploy_production_build(args):
+  origin_url = subprocess.check_output(['git', 'remote', 'get-url',
+    'origin']).strip()
+  repo_dir = subprocess.check_output(['git', 'rev-parse',
+    '--show-toplevel']).strip()
+  clean_repo_dir = tempfile.mkdtemp('-cobalt-production-build')
+  shuffler_config_file = args.shuffler_config_file.replace(repo_dir,
+      clean_repo_dir)
+  cobalt_config_dir = args.cobalt_config_dir.replace(repo_dir,
+      clean_repo_dir)
+
+  try:
+    if not subprocess.check_call(['git', 'clone', origin_url,
+      clean_repo_dir]):
+      wd = os.getcwd()
+
+      os.chdir(clean_repo_dir)
+
+      tags = subprocess.check_output(['git', 'tag', '-l',
+        '--sort=-version:refname']).strip().split('\n')[:5]
+      tags += ["HEAD"]
+
+      ref = ""
+      while True:
+        print
+        print
+        print("Which version would you like to build for?")
+        for i, tag in enumerate(tags):
+          print("({}) {}".format(i, tag))
+
+        selection = raw_input("? ")
+        try:
+          selection = int(selection)
+          if selection < len(tags):
+            ref = tags[selection]
+            break
+        except:
+          print("Invalid selection")
+
+      if ref is 'HEAD':
+        ref = subprocess.check_output(['git', 'rev-parse', 'HEAD']).strip()
+
+      subprocess.check_call(['git', 'checkout', ref])
+      subprocess.check_call(['./cobaltb.py', 'setup'])
+      subprocess.check_call(['./cobaltb.py', 'build'])
+      container_util.build_all_docker_images(
+          shuffler_config_file=shuffler_config_file,
+          cobalt_config_dir=cobalt_config_dir)
+
+      subref = ''
+      for part in ref.split('.'):
+        if subref is not '':
+          subref += '.'
+        subref += part
+
+        container_util.push_shuffler_to_container_registry(
+            args.cloud_project_prefix, args.cloud_project_name, subref)
+        container_util.push_analyzer_service_to_container_registry(
+            args.cloud_project_prefix, args.cloud_project_name, subref)
+        container_util.push_report_master_to_container_registry(
+            args.cloud_project_prefix, args.cloud_project_name, subref)
+
+      os.chdir(wd)
+  finally:
+    print("Cleaning up")
+    shutil.rmtree(clean_repo_dir)
+
+
 
 def _deploy_push(args):
   if args.job == 'shuffler':
@@ -778,6 +852,10 @@ def _add_cloud_access_args(parser, cluster_settings):
       help='The zone in which your GKE "container cluster" is located. '
            'Default=%s' % cluster_settings['cluster_zone'],
       default=cluster_settings['cluster_zone'])
+  parser.add_argument('--is_production_cluster',
+      help='True if we are deploying to a production cluster '
+           'Default=%s' % cluster_settings['is_production'],
+      default=cluster_settings['is_production'])
 
 def _add_static_ip_args(parser, cluster_settings):
   parser.add_argument('--shuffler_static_ip',
@@ -853,6 +931,7 @@ def main():
     'shuffler_static_ip' : '',
     'shuffler_use_memstore' : '',
     'use_tls': '',
+    'is_production': True,
   }
   if production_cluster_json_file:
     _cluster_settings_from_json(cluster_settings, production_cluster_json_file)
@@ -1475,6 +1554,7 @@ def main():
       parents=[parent_parser], help='Rebuild all Docker images. '
           'You must have the Docker daemon running.')
   sub_parser.set_defaults(func=_deploy_build)
+  _add_cloud_access_args(sub_parser, cluster_settings)
   default_shuffler_config_file = _default_shuffler_config_file(
       cluster_settings)
   sub_parser.add_argument('--shuffler_config_file',
@@ -1482,6 +1562,20 @@ def main():
            'Default=%s' % default_shuffler_config_file,
       default=default_shuffler_config_file)
   default_cobalt_config_dir = _default_cobalt_config_dir(cluster_settings)
+  sub_parser.add_argument('--cobalt_config_dir',
+      help='Path of directory containing Cobalt configuration files. '
+           'Default=%s' % default_cobalt_config_dir,
+      default=default_cobalt_config_dir)
+
+  sub_parser = deploy_subparsers.add_parser('production_build',
+      parents=[parent_parser], help='Clean rebuild of binaries followed by '
+           'a build of all Docker images.')
+  sub_parser.set_defaults(func=_deploy_production_build)
+  _add_cloud_access_args(sub_parser, cluster_settings)
+  sub_parser.add_argument('--shuffler_config_file',
+      help='Path to the Shuffler configuration file. '
+           'Default=%s' % default_shuffler_config_file,
+      default=default_shuffler_config_file)
   sub_parser.add_argument('--cobalt_config_dir',
       help='Path of directory containing Cobalt configuration files. '
            'Default=%s' % default_cobalt_config_dir,
