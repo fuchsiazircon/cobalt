@@ -196,17 +196,17 @@ def _build_docker_image(image_name, deploy_dir, extra_args=None):
   subprocess.check_call(cmd)
 
 def build_all_docker_images(shuffler_config_file=SHUFFLER_CONFIG_FILE,
-      cobalt_config_dir=DEMO_CONFIG_DIR):
+      cobalt_config_dir=DEMO_CONFIG_DIR, tag='latest'):
   _build_cobalt_common_deploy_dir()
-  _build_docker_image(COBALT_COMMON_IMAGE_NAME,
+  _build_docker_image(COBALT_COMMON_IMAGE_NAME + ':' + tag,
                       COBALT_COMMON_DOCKER_BUILD_DIR)
 
   _build_analyzer_service_deploy_dir()
-  _build_docker_image(ANALYZER_SERVICE_IMAGE_NAME,
+  _build_docker_image(ANALYZER_SERVICE_IMAGE_NAME + ':' + tag,
                       ANALYZER_SERVICE_DOCKER_BUILD_DIR)
 
   _build_report_master_deploy_dir(cobalt_config_dir)
-  _build_docker_image(REPORT_MASTER_IMAGE_NAME,
+  _build_docker_image(REPORT_MASTER_IMAGE_NAME + ':' + tag,
                       REPORT_MASTER_DOCKER_BUILD_DIR)
 
   # Pass the full path of the config file to be copied into the deoply dir.
@@ -214,36 +214,42 @@ def build_all_docker_images(shuffler_config_file=SHUFFLER_CONFIG_FILE,
 
   # But pass only the basename to be found by Docker and copied into the image.
   config_file_name = os.path.basename(shuffler_config_file)
-  _build_docker_image(SHUFFLER_IMAGE_NAME, SHUFFLER_DOCKER_BUILD_DIR,
+  _build_docker_image(SHUFFLER_IMAGE_NAME + ':' + tag,
+      SHUFFLER_DOCKER_BUILD_DIR,
       extra_args=["--build-arg", "config_file=%s"%config_file_name])
 
-def _image_registry_uri(cloud_project_prefix, cloud_project_name, image_name):
+def _image_registry_uri(cloud_project_prefix, cloud_project_name, image_name,
+    tag='latest'):
   if not cloud_project_prefix:
-    return "%s/%s/%s" % (CONTAINER_REGISTRY_URI, cloud_project_name, image_name)
-  return "%s/%s/%s/%s" % (CONTAINER_REGISTRY_URI, cloud_project_prefix,
-                          cloud_project_name, image_name)
+    return "%s/%s/%s:%s" % (CONTAINER_REGISTRY_URI, cloud_project_name,
+        image_name, tag)
+  return "%s/%s/%s/%s:%s" % (CONTAINER_REGISTRY_URI, cloud_project_prefix,
+                          cloud_project_name, image_name, tag)
 
 def _push_to_container_registry(cloud_project_prefix, cloud_project_name,
-                                image_name):
+                                image_name, tag='latest'):
   registry_tag = _image_registry_uri(cloud_project_prefix, cloud_project_name,
-                                     image_name)
+                                     image_name, tag)
   subprocess.check_call(["docker", "tag", image_name, registry_tag])
   subprocess.check_call(["gcloud", "docker", "--", "push", registry_tag])
 
 def push_analyzer_service_to_container_registry(cloud_project_prefix,
-                                               cloud_project_name):
+                                               cloud_project_name,
+                                               tag='latest'):
   _push_to_container_registry(cloud_project_prefix, cloud_project_name,
-                              ANALYZER_SERVICE_IMAGE_NAME)
+                              ANALYZER_SERVICE_IMAGE_NAME, tag)
 
 def push_report_master_to_container_registry(cloud_project_prefix,
-                                             cloud_project_name):
+                                             cloud_project_name,
+                                             tag='latest'):
   _push_to_container_registry(cloud_project_prefix, cloud_project_name,
-                              REPORT_MASTER_IMAGE_NAME)
+                              REPORT_MASTER_IMAGE_NAME, tag)
 
 def push_shuffler_to_container_registry(cloud_project_prefix,
-                                        cloud_project_name):
+                                        cloud_project_name,
+                                        tag='latest'):
   _push_to_container_registry(cloud_project_prefix, cloud_project_name,
-                              SHUFFLER_IMAGE_NAME)
+                              SHUFFLER_IMAGE_NAME, tag)
 
 # A special value recognized by the function _replace_tokens_in_template. If
 # a line of a template file contains a token $$FOO$$ and if the provided
@@ -371,12 +377,22 @@ def create_report_master_gcs_service_account_secret(cloud_project_prefix,
 
 def _start_gke_service(deployment_template_file, deployment_file,
                        token_substitutions, context):
+  _modify_gke_service('create', deployment_template_file, deployment_file,
+      token_substitutions, context)
+
+def _restart_gke_service(deployment_template_file, deployment_file,
+                         token_substitutions, context):
+  _modify_gke_service('replace', deployment_template_file, deployment_file,
+      token_substitutions, context)
+
+def _modify_gke_service(create_or_replace, deployment_template_file,
+                        deployment_file, token_substitutions, context):
   # Generate the kubernetes deployment file by performing token replacement.
   _replace_tokens_in_template(deployment_template_file, deployment_file,
                               token_substitutions)
 
   # Invoke "kubectl create" on the deployment file we just generated.
-  subprocess.check_call(["kubectl", "create", "-f", deployment_file,
+  subprocess.check_call(["kubectl", create_or_replace, "-f", deployment_file,
                          "--context", context])
 
 def _build_report_master_endpoint_name(cloud_project_prefix,
@@ -428,7 +444,9 @@ def start_analyzer_service(cloud_project_prefix,
                            cloud_project_name,
                            cluster_zone, cluster_name,
                            bigtable_instance_id,
-                           static_ip_address):
+                           static_ip_address,
+                           restart,
+                           version):
   """ Starts the analyzer-service deployment and service.
   cloud_project_prefix {sring}: For example "google.com"
   cloud_project_name {sring}: For example "shuffler-test". The prefix and
@@ -440,7 +458,7 @@ def start_analyzer_service(cloud_project_prefix,
      reserved on the GKE cluster.
   """
   image_uri = _image_registry_uri(cloud_project_prefix, cloud_project_name,
-                                  ANALYZER_SERVICE_IMAGE_NAME)
+                                  ANALYZER_SERVICE_IMAGE_NAME, version)
 
   bigtable_project_name = compound_project_name(cloud_project_prefix,
                                                  cloud_project_name)
@@ -465,15 +483,22 @@ def start_analyzer_service(cloud_project_prefix,
       '$$ANALYZER_PRIVATE_PEM_NAME$$' : ANALYZER_PRIVATE_KEY_PEM_NAME,
       '$$ANALYZER_PRIVATE_KEY_SECRET_NAME$$' : ANALYZER_PRIVATE_KEY_SECRET_NAME,
       '$$ANALYZER_STATIC_IP_ADDRESS$$' : static_ip_address}
-  _start_gke_service(ANALYZER_SERVICE_DEPLOYMENT_TEMPLATE_FILE,
-                     ANALYZER_SERVICE_DEPLOYMENT_FILE,
-                     token_substitutions, context)
+  if restart:
+    _restart_gke_service(ANALYZER_SERVICE_DEPLOYMENT_TEMPLATE_FILE,
+                         ANALYZER_SERVICE_DEPLOYMENT_FILE,
+                         token_substitutions, context)
+  else:
+    _start_gke_service(ANALYZER_SERVICE_DEPLOYMENT_TEMPLATE_FILE,
+                       ANALYZER_SERVICE_DEPLOYMENT_FILE,
+                       token_substitutions, context)
 
 def start_report_master(cloud_project_prefix,
                         cloud_project_name,
                         cluster_zone, cluster_name,
                         bigtable_instance_id,
                         static_ip_address,
+                        restart,
+                        version,
                         enable_report_scheduling=False):
   """ Starts the report-master deployment and service.
   cloud_project_prefix {string}: For example "google.com"
@@ -487,7 +512,7 @@ def start_report_master(cloud_project_prefix,
   enable_report_scheduling {bool}: Should report scheduling be enabled?
   """
   image_uri = _image_registry_uri(cloud_project_prefix, cloud_project_name,
-                                  REPORT_MASTER_IMAGE_NAME)
+                                  REPORT_MASTER_IMAGE_NAME, version)
 
   bigtable_project_name = compound_project_name(cloud_project_prefix,
                                                  cloud_project_name)
@@ -526,15 +551,22 @@ def start_report_master(cloud_project_prefix,
       REPORT_MASTER_CERTIFICATE_SECRET_NAME,
       '$$REPORT_MASTER_GCS_SERVICE_ACCOUNT_SECRET_NAME$$':
       REPORT_MASTER_GCS_SERVICE_ACCOUNT_SECRET_NAME}
-  _start_gke_service(REPORT_MASTER_DEPLOYMENT_TEMPLATE_FILE,
-                     REPORT_MASTER_DEPLOYMENT_FILE,
-                     token_substitutions, context)
+  if restart:
+    _restart_gke_service(REPORT_MASTER_DEPLOYMENT_TEMPLATE_FILE,
+                         REPORT_MASTER_DEPLOYMENT_FILE,
+                         token_substitutions, context)
+  else:
+    _start_gke_service(REPORT_MASTER_DEPLOYMENT_TEMPLATE_FILE,
+                       REPORT_MASTER_DEPLOYMENT_FILE,
+                       token_substitutions, context)
 
 def start_shuffler(cloud_project_prefix,
                    cloud_project_name,
                    cluster_zone, cluster_name,
                    gce_pd_name,
                    static_ip_address,
+                   restart,
+                   version,
                    use_memstore=False,
                    danger_danger_delete_all_data_at_startup=False):
   """ Starts the shuffler deployment and service.
@@ -548,7 +580,7 @@ def start_shuffler(cloud_project_prefix,
       reserved on the GKE cluster.
   """
   image_uri = _image_registry_uri(cloud_project_prefix, cloud_project_name,
-                                  SHUFFLER_IMAGE_NAME)
+                                  SHUFFLER_IMAGE_NAME, version)
   # These are the token replacements that must be made inside the deployment
   # template file.
   use_memstore_string = 'false'
@@ -585,9 +617,14 @@ def start_shuffler(cloud_project_prefix,
       '$$ENDPOINT_NAME$$': endpoint_name,
       '$$ENDPOINT_CONFIG_ID$$': endpoint_config_id,
       '$$SHUFFLER_CERTIFICATE_SECRET_NAME$$': SHUFFLER_CERTIFICATE_SECRET_NAME}
-  _start_gke_service(SHUFFLER_DEPLOYMENT_TEMPLATE_FILE,
-                     SHUFFLER_DEPLOYMENT_FILE,
-                     token_substitutions, context)
+  if restart:
+    _restart_gke_service(SHUFFLER_DEPLOYMENT_TEMPLATE_FILE,
+                         SHUFFLER_DEPLOYMENT_FILE,
+                         token_substitutions, context)
+  else:
+    _start_gke_service(SHUFFLER_DEPLOYMENT_TEMPLATE_FILE,
+                       SHUFFLER_DEPLOYMENT_FILE,
+                       token_substitutions, context)
 
 def _stop_gke_service(name, context):
   subprocess.check_call(["kubectl", "delete", "service,deployment", name,
