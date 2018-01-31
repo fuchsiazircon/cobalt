@@ -105,6 +105,9 @@ class HistogramAnalysisEngine {
 
   // Contains the registry of EncodingConfigs.
   std::shared_ptr<config::AnalyzerConfig> analyzer_config_;
+
+  // Contains the metric part for the variable being analyzed.
+  MetricPart metric_part_;
 };
 
 // A DecoderAdapter offers a common interface for the HistogramAnalysisEngine to

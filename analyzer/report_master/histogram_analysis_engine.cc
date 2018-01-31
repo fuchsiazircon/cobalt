@@ -22,6 +22,7 @@
 #include "algorithms/forculus/forculus_analyzer.h"
 #include "algorithms/rappor/basic_rappor_analyzer.h"
 #include "algorithms/rappor/rappor_analyzer.h"
+#include "config/buckets.h"
 #include "glog/logging.h"
 
 namespace cobalt {
@@ -256,7 +257,7 @@ class NoOpAdapter : public DecoderAdapter {
           str << "index=" << value.index_value();
           break;
         case ValuePart::kDoubleValue:
-          str<< value.double_value();
+          str << value.double_value();
         default:
           str << "[UNKNOWN DATA TYPE]";
       }
@@ -303,6 +304,22 @@ class NoOpAdapter : public DecoderAdapter {
   const IndexLabels* index_labels_;  // not owned.
 };
 
+class NoOpIntBucketDistributionAdapter : public DecoderAdapter {
+ public:
+  NoOpIntBucketDistributionAdapter(
+      const ReportId& report_id, const cobalt::NoOpEncodingConfig& config,
+      const cobalt::config::IntegerBucketConfig& int_bucket_config)
+      : report_id_(report_id),
+        config_(config),
+        int_bucket_config_(int_bucket_config) {}
+
+ private:
+  ReportId report_id_;
+  cobalt::NoOpEncodingConfig config_;
+  std::map<uint32_t, size_t> counts_;
+  const cobalt::config::IntegerBucketConfig int_bucket_config_;
+};
+
 ////////////////////////////////////////////////////////////////////////////
 /// HistogramAnalysisEngine methods.
 ///////////////////////////////////////////////////////////////////////////
@@ -311,7 +328,36 @@ HistogramAnalysisEngine::HistogramAnalysisEngine(
     std::shared_ptr<AnalyzerConfig> analyzer_config)
     : report_id_(report_id),
       report_variable_(report_variable),
-      analyzer_config_(analyzer_config) {}
+      analyzer_config_(analyzer_config) {
+  const ReportConfig* report_config = analyzer_config_->ReportConfig(
+      report_id.customer_id(), report_id.customer_id(),
+      report_id.report_config_id());
+
+  if (!report_config) {
+    LOG(ERROR) << "Could not find Report (" << report_id.customer_id() << ", "
+               << report_id.project_id() << ", " << report_id.report_config_id()
+               << ").";
+    return;
+  }
+
+  const Metric* metric = analyzer_config_->Metric(report_config->customer_id(),
+                                                  report_config->project_id(),
+                                                  report_config->metric_id());
+
+  if (!metric) {
+    LOG(ERROR) << "Could not find Metric (" << report_config->customer_id()
+               << ", " << report_config->project_id() << ", "
+               << report_config->metric_id() << ").";
+    return;
+  }
+
+  auto iter = metric->parts().find(report_variable_->metric_part());
+  if (iter == metric->parts().end()) {
+    LOG(ERROR) << "Could not find part \"" << report_variable_->metric_part()
+               << "\" in Metric (" << metric->customer_id() << ", "
+               << metric->project_id() << ", " << metric->id() << ").";
+  }
+}
 
 bool HistogramAnalysisEngine::ProcessObservationPart(
     uint32_t day_index, const ObservationPart& obs) {
@@ -367,6 +413,8 @@ DecoderAdapter* HistogramAnalysisEngine::GetDecoder(
   uint32_t encoding_config_id = observation_part.encoding_config_id();
   const EncodingConfig* encoding_config = analyzer_config_->EncodingConfig(
       report_id_.customer_id(), report_id_.project_id(), encoding_config_id);
+  // TODO(azani): If int buckets are supported, use a
+  // NoOpIntBucketDistributionAdapter.
   if (!encoding_config) {
     LOG(ERROR) << "Bad ObservationPart! Contains invalid encoding_config_id "
                << encoding_config_id
