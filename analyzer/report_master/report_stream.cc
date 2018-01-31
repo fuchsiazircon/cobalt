@@ -67,7 +67,15 @@ class ReportStream::ReportStreambuf : public std::streambuf {
   pos_type seekoff(off_type off, std::ios_base::seekdir dir,
                    std::ios_base::openmode which) override;
 
+  pos_type seekpos(off_type off, std::ios_base::openmode which) override;
+
  private:
+  // Reset the stream to the begining.
+  grpc::Status Reset();
+
+  // A helper method invoked by Start() and Reset().
+  grpc::Status StartSerializingReport();
+
   std::vector<char> buffer_;
   size_t max_size_;
   ReportSerializer* report_serializer_;  // not owned
@@ -96,7 +104,15 @@ grpc::Status ReportStream::ReportStreambuf::Start(
     ReportStream* owning_istream) {
   CHECK(owning_istream);
   owning_istream_ = owning_istream;
+  return StartSerializingReport();
+}
 
+grpc::Status ReportStream::ReportStreambuf::Reset() {
+  row_iterator_->Reset();
+  return StartSerializingReport();
+}
+
+grpc::Status ReportStream::ReportStreambuf::StartSerializingReport() {
   // Make a temporary ostream to wrap this buffer.
   std::ostream ostream(this);
   // Give this ostream to ReportSerializer so it will write into this buffer.
@@ -213,7 +229,19 @@ ReportStream::ReportStreambuf::pos_type ReportStream::ReportStreambuf::seekoff(
     // get pointer gptr().
     return gptr() - buffer_.data();
   }
-  // We are not in the case of tellp() so do what the base class impl does.
+  // We are not in any of the other cases so do what the base class impl does.
+  return pos_type(-1);
+}
+
+ReportStream::ReportStreambuf::pos_type ReportStream::ReportStreambuf::seekpos(
+    off_type off, std::ios_base::openmode which) {
+  if (off == 0 && which == std::ios_base::in) {
+    // We are in the case of seekg(0);
+    Reset();
+    return 0;
+  }
+
+  // We are not in any of the other cases so do what the base class impl does.
   return pos_type(-1);
 }
 
