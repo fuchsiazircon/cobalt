@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b6afb485_ac4e08d1",
+        "filename": "config/buckets.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-31T22:11:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9fbb1db_a2c940a7",
+      "range": {
+        "startLine": 44,
+        "startChar": 21,
+        "endLine": 44,
+        "endChar": 77
+      },
+      "revId": "c9e124c6c18d46eb85d6e4f7e878b4ec9282c8eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d3cae96_24d362b0",
         "filename": "config/buckets.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-01-31T01:21:51Z",
       "side": 1,
       "message": "What else do you plan to put in this header?\nIf it will only ever be the one class then this should be integer_bucket_config.h\n\nIf there will also be other FooBucketConfigs then how about bucket_config.h\n\nIf there will be other miscellaneous classes having to do with buckets then buckets.h might be ok, but I find it a bit vague.",
+      "range": {
+        "startLine": 5,
+        "startChar": 22,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "c9e124c6c18d46eb85d6e4f7e878b4ec9282c8eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "473c28a1_8b37a818",
+        "filename": "config/buckets.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-31T22:11:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d3cae96_24d362b0",
       "range": {
         "startLine": 5,
         "startChar": 22,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fd4a7d9f_7f99c89d",
+        "filename": "config/buckets.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-31T22:11:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4a0da0f_992156e5",
+      "range": {
+        "startLine": 15,
+        "startChar": 23,
+        "endLine": 15,
+        "endChar": 73
+      },
+      "revId": "c9e124c6c18d46eb85d6e4f7e878b4ec9282c8eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c32b9b8b_9adbb7a4",
         "filename": "config/buckets.h",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2018-01-31T01:21:51Z",
       "side": 1,
       "message": "How about another accessor method\nuint32_t max_index()?\n\nHow about a comment here such as:\nRecall that index 0 is the index of the underflow bucket and max_index() is the index of the overflow bucket.",
+      "range": {
+        "startLine": 26,
+        "startChar": 38,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "c9e124c6c18d46eb85d6e4f7e878b4ec9282c8eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65a3c4af_94745710",
+        "filename": "config/buckets.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-31T22:11:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c32b9b8b_9adbb7a4",
       "range": {
         "startLine": 26,
         "startChar": 38,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "293d39d8_78166e7a",
+        "filename": "config/buckets.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-31T22:11:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9791c7b8_0e14248f",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "c9e124c6c18d46eb85d6e4f7e878b4ec9282c8eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85e61531_dabbe2e0",
         "filename": "config/buckets.h",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2018-01-31T01:21:51Z",
       "side": 1,
       "message": "This is fine but let\u0027s copy some of the more important words here. Like I would mention that there will be |num_buckets|+2 buckets instead of |num_buckets| bucekts.",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "c9e124c6c18d46eb85d6e4f7e878b4ec9282c8eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29ba7b4b_3637e260",
+        "filename": "config/buckets.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-31T22:11:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85e61531_dabbe2e0",
       "range": {
         "startLine": 43,
         "startChar": 5,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "7081a5ba_7e0b6887",
+        "filename": "config/buckets_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-31T22:11:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "753f8d6f_b5975438",
+      "range": {
+        "startLine": 15,
+        "startChar": 55,
+        "endLine": 15,
+        "endChar": 60
+      },
+      "revId": "c9e124c6c18d46eb85d6e4f7e878b4ec9282c8eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65dfcd2f_cf16bb94",
         "filename": "config/buckets_test.cc",
         "patchSetId": 3
@@ -174,6 +342,30 @@
       "writtenOn": "2018-01-31T01:21:51Z",
       "side": 1,
       "message": "Nice thorough testing!",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 3
+      },
+      "revId": "c9e124c6c18d46eb85d6e4f7e878b4ec9282c8eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a1bb5c4_2bd7f5a0",
+        "filename": "config/buckets_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-01-31T22:11:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "65dfcd2f_cf16bb94",
       "range": {
         "startLine": 27,
         "startChar": 0,
