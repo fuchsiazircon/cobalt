@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8452ac29_669eabd2",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-01T22:25:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac73c8e1_e385c6e2",
+      "range": {
+        "startLine": 551,
+        "startChar": 4,
+        "endLine": 551,
+        "endChar": 28
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54e7ffc4_ab77b541",
         "filename": "cobaltb.py",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983e2984_1d716e9d",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-01T22:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54e7ffc4_ab77b541",
+      "range": {
+        "startLine": 552,
+        "startChar": 2,
+        "endLine": 552,
+        "endChar": 12
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a5e8c606_3498c831",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-01T22:25:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8f6fc81d_f6e8ed17",
+      "range": {
+        "startLine": 557,
+        "startChar": 25,
+        "endLine": 557,
+        "endChar": 50
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10d7cb84_840c3f13",
         "filename": "cobaltb.py",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19564f1a_50522b25",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-01T22:25:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "10d7cb84_840c3f13",
+      "range": {
+        "startLine": 559,
+        "startChar": 22,
+        "endLine": 559,
+        "endChar": 52
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "8c6e1d05_c7ce9b3c",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-01T22:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d31977a2_308d9cb3",
+      "range": {
+        "startLine": 574,
+        "startChar": 6,
+        "endLine": 574,
+        "endChar": 17
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "633ac756_93471129",
         "filename": "cobaltb.py",
         "patchSetId": 8
@@ -137,6 +257,30 @@
       "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45076d90_d6ee2823",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-01T22:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "633ac756_93471129",
+      "range": {
+        "startLine": 585,
+        "startChar": 12,
+        "endLine": 585,
+        "endChar": 15
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "6093c99b_39ae1a04",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-01T22:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c86eaa8c_aa4c41cc",
+      "range": {
+        "startLine": 628,
+        "startChar": 24,
+        "endLine": 628,
+        "endChar": 28
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7f9a000_72cdc4b1",
         "filename": "cobaltb.py",
         "patchSetId": 8
@@ -174,6 +342,30 @@
       "writtenOn": "2018-02-01T20:37:05Z",
       "side": 1,
       "message": "Maybe _deploy_restart?\n\nAlso, should we have an option to restart all implemented here?",
+      "range": {
+        "startLine": 727,
+        "startChar": 22,
+        "endLine": 727,
+        "endChar": 26
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ec96a1d_da10d024",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-01T22:25:20Z",
+      "side": 1,
+      "message": "I considered naming it _deploy_restart, but I wanted it to be clear from the command that it wasn\u0027t an atomic operation and that instead would stop then start the job.",
+      "parentUuid": "e7f9a000_72cdc4b1",
       "range": {
         "startLine": 727,
         "startChar": 22,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "16f32328_588f1d5c",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-01T22:25:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99326a21_31f371fe",
+      "range": {
+        "startLine": 1699,
+        "startChar": 32,
+        "endLine": 1699,
+        "endChar": 37
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca99f2d8_da3ff3bb",
         "filename": "cobaltb.py",
         "patchSetId": 8
@@ -229,6 +445,30 @@
       "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4b96fbb_cd8cf408",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-01T22:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca99f2d8_da3ff3bb",
+      "range": {
+        "startLine": 1701,
+        "startChar": 29,
+        "endLine": 1701,
+        "endChar": 49
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "916d84fb_9e02f979",
+        "filename": "tools/container_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-01T22:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79fec0c5_3d2479b2",
+      "range": {
+        "startLine": 438,
+        "startChar": 27,
+        "endLine": 438,
+        "endChar": 34
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fd42d13_fb40c66c",
         "filename": "tools/container_util.py",
         "patchSetId": 8
@@ -275,6 +539,30 @@
       "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0742654_b8633cd9",
+        "filename": "tools/container_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-01T22:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fd42d13_fb40c66c",
+      "range": {
+        "startLine": 484,
+        "startChar": 24,
+        "endLine": 484,
+        "endChar": 31
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "d8dd41df_a7bc2da5",
+        "filename": "tools/container_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-01T22:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a2e116d_895774f4",
+      "range": {
+        "startLine": 546,
+        "startChar": 19,
+        "endLine": 546,
+        "endChar": 26
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8ad2364_9f43911d",
         "filename": "tools/container_util.py",
         "patchSetId": 8
@@ -321,6 +633,30 @@
       "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e0bcb31_5f2605d6",
+        "filename": "tools/container_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-01T22:25:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8ad2364_9f43911d",
+      "range": {
+        "startLine": 560,
+        "startChar": 55,
+        "endLine": 560,
+        "endChar": 62
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
