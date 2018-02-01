@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac73c8e1_e385c6e2",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T20:37:05Z",
+      "side": 1,
+      "message": "Let\u0027s stick with the same pattern as the others where the function called by the arg parser validates arguments and then calls a function that actually does the work.",
+      "range": {
+        "startLine": 551,
+        "startChar": 4,
+        "endLine": 551,
+        "endChar": 28
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54e7ffc4_ab77b541",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T20:37:05Z",
+      "side": 1,
+      "message": "Let\u0027s maybe make this a constant. You can actually rename \"origin\" or remove it entirely.",
+      "range": {
+        "startLine": 552,
+        "startChar": 2,
+        "endLine": 552,
+        "endChar": 12
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f6fc81d_f6e8ed17",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T20:37:05Z",
+      "side": 1,
+      "message": "Validate this arg at the top of the function.",
+      "range": {
+        "startLine": 557,
+        "startChar": 25,
+        "endLine": 557,
+        "endChar": 50
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10d7cb84_840c3f13",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T20:37:05Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 559,
+        "startChar": 22,
+        "endLine": 559,
+        "endChar": 52
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d31977a2_308d9cb3",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T20:37:05Z",
+      "side": 1,
+      "message": "Maybe break this loop into its own function. \"_get_ref\" or \"_select_ref\" or some such.",
+      "range": {
+        "startLine": 574,
+        "startChar": 6,
+        "endLine": 574,
+        "endChar": 17
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "633ac756_93471129",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T20:37:05Z",
+      "side": 1,
+      "message": "Can we make \"ref\" an optional argument and skip this loop if need be?",
+      "range": {
+        "startLine": 585,
+        "startChar": 12,
+        "endLine": 585,
+        "endChar": 15
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c86eaa8c_aa4c41cc",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T20:37:05Z",
+      "side": 1,
+      "message": "s/file/version ? or maybe build?",
+      "range": {
+        "startLine": 628,
+        "startChar": 24,
+        "endLine": 628,
+        "endChar": 28
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7f9a000_72cdc4b1",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T20:37:05Z",
+      "side": 1,
+      "message": "Maybe _deploy_restart?\n\nAlso, should we have an option to restart all implemented here?",
+      "range": {
+        "startLine": 727,
+        "startChar": 22,
+        "endLine": 727,
+        "endChar": 26
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99326a21_31f371fe",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T20:37:05Z",
+      "side": 1,
+      "message": "restart",
+      "range": {
+        "startLine": 1699,
+        "startChar": 32,
+        "endLine": 1699,
+        "endChar": 37
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca99f2d8_da3ff3bb",
+        "filename": "cobaltb.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T20:37:05Z",
+      "side": 1,
+      "message": "Since you\u0027re re-using the same arguments as start and stop, factor them out into a function.\n\nLook at _add_cloud_access_args for an example of how that can be done.",
+      "range": {
+        "startLine": 1701,
+        "startChar": 29,
+        "endLine": 1701,
+        "endChar": 49
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79fec0c5_3d2479b2",
+        "filename": "tools/container_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T20:37:05Z",
+      "side": 1,
+      "message": "update docstring.",
+      "range": {
+        "startLine": 438,
+        "startChar": 27,
+        "endLine": 438,
+        "endChar": 34
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fd42d13_fb40c66c",
+        "filename": "tools/container_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T20:37:05Z",
+      "side": 1,
+      "message": "update docstring.",
+      "range": {
+        "startLine": 484,
+        "startChar": 24,
+        "endLine": 484,
+        "endChar": 31
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a2e116d_895774f4",
+        "filename": "tools/container_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T20:37:05Z",
+      "side": 1,
+      "message": "update docstring.",
+      "range": {
+        "startLine": 546,
+        "startChar": 19,
+        "endLine": 546,
+        "endChar": 26
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8ad2364_9f43911d",
+        "filename": "tools/container_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T20:37:05Z",
+      "side": 1,
+      "message": "update docstring.",
+      "range": {
+        "startLine": 560,
+        "startChar": 55,
+        "endLine": 560,
+        "endChar": 62
+      },
+      "revId": "2991e1ff37ebb7662655560b011b01db73252b51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
