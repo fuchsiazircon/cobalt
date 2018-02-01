@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2ef5d0b_04fd6494",
+        "filename": "cobaltb.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T22:44:51Z",
+      "side": 0,
+      "message": "For this one, either leave as is, or break out the --job argument. We don\u0027t want to add a whole bunch of no-op args to this command.",
+      "range": {
+        "startLine": 1542,
+        "startChar": 12,
+        "endLine": 1542,
+        "endChar": 33
+      },
+      "revId": "668a53a05ac7360c6b1a9b218cec7bc4556d3827",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

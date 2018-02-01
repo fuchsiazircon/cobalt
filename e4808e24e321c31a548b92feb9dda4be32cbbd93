@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8403eba1_bc952801",
+        "filename": "cobaltb.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T22:44:51Z",
+      "side": 1,
+      "message": "nit: _add_deploy_start_args\n\nThis only adds arguments for the \"start\" case.",
+      "range": {
+        "startLine": 866,
+        "startChar": 4,
+        "endLine": 866,
+        "endChar": 31
+      },
+      "revId": "e4808e24e321c31a548b92feb9dda4be32cbbd93",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9da46077_1be2f6bd",
+        "filename": "tools/container_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-01T22:44:51Z",
+      "side": 1,
+      "message": "nit: Is version the name used by docker? Should this be \"tag\"?",
+      "range": {
+        "startLine": 588,
+        "startChar": 24,
+        "endLine": 588,
+        "endChar": 31
+      },
+      "revId": "e4808e24e321c31a548b92feb9dda4be32cbbd93",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
