@@ -42,6 +42,7 @@ const uint32_t kCustomerId = 1;
 const uint32_t kProjectId = 1;
 const uint32_t kStringMetricId = 1;
 const uint32_t kIndexMetricId = 2;
+const uint32_t kIntBucketsMetricId = 3;
 const uint32_t kForculusEncodingConfigId = 1;
 const uint32_t kBasicRapporStringEncodingConfigId = 2;
 const uint32_t kBasicRapporIndexEncodingConfigId = 3;
@@ -49,6 +50,7 @@ const uint32_t kStringRapporEncodingConfigId = 4;
 const uint32_t kNoOpEncodingConfigId = 5;
 const uint32_t kStringReportConfigId = 1;
 const uint32_t kIndexReportConfigId = 2;
+const uint32_t kIntBucketsReportConfigId = 3;
 const char kPartName[] = "Part1";
 const size_t kForculusThreshold = 20;
 
@@ -81,6 +83,27 @@ element {
     key: "Part1"
     value {
       data_type: INDEX
+    }
+  }
+}
+
+# Metric 3 has one INT part with linear buckets.
+element {
+  customer_id: 1
+  project_id: 1
+  id: 3
+  time_zone_policy: UTC
+  parts {
+    key: "Part1"
+    value {
+      data_type: INT
+      int_buckets: {
+        linear: {
+          floor: 0
+          num_buckets: 5
+          step_size: 10
+        }
+      }
     }
   }
 }
@@ -197,6 +220,16 @@ element {
   }
 }
 
+element {
+  customer_id: 1
+  project_id: 1
+  id: 3
+  metric_id: 3
+  variable {
+    metric_part: "Part1"
+  }
+}
+
 )";
 
 }  // namespace
@@ -221,17 +254,17 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
     std::shared_ptr<EncodingRegistry> encoding_registry(
         (encoding_parse_result.first.release()));
 
-    project_.reset(new ProjectContext(kCustomerId, kProjectId, metric_registry,
-                                      encoding_registry));
-
-    std::shared_ptr<AnalyzerConfig> analyzer_config(
-        new AnalyzerConfig(encoding_registry, metric_registry, nullptr));
-
     // Parse the report config string
     auto report_parse_result =
         ReportRegistry::FromString(kReportConfigText, nullptr);
     EXPECT_EQ(config::kOK, report_parse_result.second);
     report_registry_.reset((report_parse_result.first.release()));
+
+    project_.reset(new ProjectContext(kCustomerId, kProjectId, metric_registry,
+                                      encoding_registry));
+
+    std::shared_ptr<AnalyzerConfig> analyzer_config(new AnalyzerConfig(
+        encoding_registry, metric_registry, report_registry_));
 
     // Extract the ReportVariable from the ReportConfig.
     const auto* report_config =
@@ -280,6 +313,38 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
     return std::move(result.observation);
   }
 
+  std::unique_ptr<Observation> MakeBucketedIntObservation(
+      int64_t value, uint32_t encoding_config_id) {
+    // Construct a new Encoder with a new client secret.
+    Encoder encoder(project_, ClientSecret::GenerateNewSecret());
+    // Set a static current time so we know we have a static day_index.
+    encoder.set_current_time(kSomeTimestamp);
+
+    // Encode an observation.
+    Encoder::Result result =
+        encoder.EncodeInt(kIntBucketsMetricId, encoding_config_id, value);
+    EXPECT_EQ(Encoder::kOK, result.status);
+    EXPECT_TRUE(result.observation.get() != nullptr);
+    EXPECT_EQ(1, result.observation->parts_size());
+    return std::move(result.observation);
+  }
+
+  std::unique_ptr<Observation> MakeIntBucketDistributionObservation(
+      const std::map<uint32_t, uint64_t>& counts, uint32_t encoding_config_id) {
+    // Construct a new Encoder with a new client secret.
+    Encoder encoder(project_, ClientSecret::GenerateNewSecret());
+    // Set a static current time so we know we have a static day_index.
+    encoder.set_current_time(kSomeTimestamp);
+
+    // Encode an observation.
+    Encoder::Result result = encoder.EncodeIntBucketDistribution(
+        kIntBucketsMetricId, encoding_config_id, counts);
+    EXPECT_EQ(Encoder::kOK, result.status);
+    EXPECT_TRUE(result.observation.get() != nullptr);
+    EXPECT_EQ(1, result.observation->parts_size());
+    return std::move(result.observation);
+  }
+
   // Makes an Observation with one string part which has the given
   // |string_value|, using the encoding with the given encoding_config_id.
   // Then passes the ObservationPart into
@@ -300,6 +365,22 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
                                           uint32_t encoding_config_id) {
     std::unique_ptr<Observation> observation =
         MakeIndexObservation(index, encoding_config_id);
+    return analysis_engine_->ProcessObservationPart(
+        kDayIndex, observation->parts().at(kPartName));
+  }
+
+  bool MakeAndProcessBucketedIntObservationPart(int64_t value,
+                                                uint32_t encoding_config_id) {
+    std::unique_ptr<Observation> observation =
+        MakeBucketedIntObservation(value, encoding_config_id);
+    return analysis_engine_->ProcessObservationPart(
+        kDayIndex, observation->parts().at(kPartName));
+  }
+
+  bool MakeAndProcessIntBucketDistributionObservationPart(
+      const std::map<uint32_t, uint64_t>& counts, uint32_t encoding_config_id) {
+    std::unique_ptr<Observation> observation =
+        MakeIntBucketDistributionObservation(counts, encoding_config_id);
     return analysis_engine_->ProcessObservationPart(
         kDayIndex, observation->parts().at(kPartName));
   }
@@ -584,6 +665,30 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
     }
   }
 
+  void DoUnencodedIntBucketsTest() {
+    Init(kIntBucketsReportConfigId);
+
+    std::map<uint32_t, uint64_t> distribution1 = {
+        {0, 6}, {1, 9}, {2, 2}, {3, 7}, {4, 3}, {5, 1}, {6, 7}};
+    MakeAndProcessIntBucketDistributionObservationPart(distribution1,
+                                                       kNoOpEncodingConfigId);
+    // MakeAndProcessBucketedIntObservationPart(-10, kNoOpEncodingConfigId);
+    // MakeAndProcessBucketedIntObservationPart(0, kNoOpEncodingConfigId);
+    // MakeAndProcessBucketedIntObservationPart(10, kNoOpEncodingConfigId);
+    // MakeAndProcessBucketedIntObservationPart(6000, kNoOpEncodingConfigId);
+    std::map<uint32_t, uint64_t> distribution2 = {
+        {0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 6}, {6, 7}};
+    MakeAndProcessIntBucketDistributionObservationPart(distribution2,
+                                                       kNoOpEncodingConfigId);
+
+    // Perform the analysis.
+    std::vector<ReportRow> report_rows;
+    EXPECT_TRUE(analysis_engine_->PerformAnalysis(&report_rows).ok());
+
+    std::map<uint32_t, uint64_t> expected = {{0, 7}, {1, 11}, {2, 5}, {3, 11},
+                                             {4, 8}, {5, 7},  {6, 14}};
+  }
+
   // Tests HistogramAnalysisEngine in the case where it performs a NoOp
   // report using Observations of type INDEX. We test that the correct
   // human-readable labels from the ReportConfig are applied to the correct
@@ -662,6 +767,10 @@ TEST_F(HistogramAnalysisEngineTest, UnencodedStrings) {
 
 TEST_F(HistogramAnalysisEngineTest, UnencodedIndices) {
   DoUnencodedIndexTest();
+}
+
+TEST_F(HistogramAnalysisEngineTest, UnencodedIntBuckets) {
+  DoUnencodedIntBucketsTest();
 }
 
 TEST_F(HistogramAnalysisEngineTest, MixedEncoding) { DoMixedEncodingTest(); }
