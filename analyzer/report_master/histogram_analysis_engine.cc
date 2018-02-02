@@ -22,6 +22,7 @@
 #include "algorithms/forculus/forculus_analyzer.h"
 #include "algorithms/rappor/basic_rappor_analyzer.h"
 #include "algorithms/rappor/rappor_analyzer.h"
+#include "config/buckets_config.h"
 #include "glog/logging.h"
 #include "util/log_based_metrics.h"
 
@@ -329,6 +330,54 @@ class NoOpAdapter : public DecoderAdapter {
   const IndexLabels* index_labels_;  // not owned.
 };
 
+class NoOpIntBucketDistributionAdapter : public DecoderAdapter {
+ public:
+  NoOpIntBucketDistributionAdapter(
+      const ReportId& report_id, const cobalt::NoOpEncodingConfig& config,
+      std::unique_ptr<cobalt::config::IntegerBucketConfig> int_bucket_config)
+      : report_id_(report_id),
+        config_(config),
+        int_bucket_config_(std::move(int_bucket_config)) {}
+
+  bool ProcessObservationPart(uint32_t day_index,
+                              const ObservationPart& obs) override {
+    const auto& value = obs.unencoded().unencoded_value();
+    // If the value provided is an integer, we bucket it and increment the
+    // corresponding bucket.
+    if (ValuePart::kIntValue == value.data_case()) {
+      counts_[int_bucket_config_->BucketIndex(value.int_value())] += 1;
+      return true;
+    }
+
+    if (ValuePart::kIntBucketDistribution == value.data_case()) {
+      // First, we check that all the indices correspond to valid buckets.
+      for (auto iter = value.int_bucket_distribution().counts().begin();
+           value.int_bucket_distribution().counts().end() != iter; iter++) {
+        if (iter->first > int_bucket_config_->OverflowBucket()) {
+          return false;
+        }
+      }
+
+      for (auto iter = value.int_bucket_distribution().counts().begin();
+           value.int_bucket_distribution().counts().end() != iter; iter++) {
+        counts_[iter->first] += iter->second;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  grpc::Status PerformAnalysis(std::vector<ReportRow>* results) override {
+    return grpc::Status::OK;
+  }
+
+ private:
+  ReportId report_id_;
+  cobalt::NoOpEncodingConfig config_;
+  std::map<uint32_t, size_t> counts_;
+  std::unique_ptr<cobalt::config::IntegerBucketConfig> int_bucket_config_;
+};
+
 ////////////////////////////////////////////////////////////////////////////
 /// HistogramAnalysisEngine methods.
 ///////////////////////////////////////////////////////////////////////////
@@ -418,6 +467,18 @@ DecoderAdapter* HistogramAnalysisEngine::GetDecoder(
 
 std::unique_ptr<DecoderAdapter> HistogramAnalysisEngine::NewDecoder(
     const EncodingConfig* encoding_config) {
+  if (GetMetricPart() && GetMetricPart()->has_int_buckets()) {
+    switch (encoding_config->config_case()) {
+      case EncodingConfig::kNoOpEncoding: {
+        return std::unique_ptr<DecoderAdapter>(
+            new NoOpIntBucketDistributionAdapter(
+                report_id_, encoding_config->no_op_encoding(),
+                cobalt::config::IntegerBucketConfig::CreateFromProto(
+                    GetMetricPart()->int_buckets())));
+      }
+    }
+  }
+
   const IndexLabels* index_labels = nullptr;
   if (report_variable_->has_index_labels()) {
     index_labels = &(report_variable_->index_labels());
@@ -454,6 +515,49 @@ std::unique_ptr<DecoderAdapter> HistogramAnalysisEngine::NewDecoder(
       LOG(FATAL) << "Unexpected EncodingConfig type "
                  << encoding_config->config_case();
   }
+}
+
+std::shared_ptr<MetricPart> HistogramAnalysisEngine::GetMetricPart() {
+  if (metric_part_) {
+    return metric_part_;
+  }
+
+  // If there is no analyzer_config_ we just return a null pointer.
+  if (!analyzer_config_) {
+    return metric_part_;
+  }
+
+  const ReportConfig* report_config = analyzer_config_->ReportConfig(
+      report_id_.customer_id(), report_id_.customer_id(),
+      report_id_.report_config_id());
+
+  if (!report_config) {
+    LOG(ERROR) << "Could not find Report (" << report_id_.customer_id() << ", "
+               << report_id_.project_id() << ", "
+               << report_id_.report_config_id() << ").";
+    return metric_part_;
+  }
+
+  const Metric* metric = analyzer_config_->Metric(report_config->customer_id(),
+                                                  report_config->project_id(),
+                                                  report_config->metric_id());
+
+  if (!metric) {
+    LOG(ERROR) << "Could not find Metric (" << report_config->customer_id()
+               << ", " << report_config->project_id() << ", "
+               << report_config->metric_id() << ").";
+    return metric_part_;
+  }
+
+  auto iter = metric->parts().find(report_variable_->metric_part());
+  if (iter == metric->parts().end()) {
+    LOG(ERROR) << "Could not find part \"" << report_variable_->metric_part()
+               << "\" in Metric (" << metric->customer_id() << ", "
+               << metric->project_id() << ", " << metric->id() << ").";
+  }
+
+  metric_part_ = std::shared_ptr<MetricPart>(new MetricPart(iter->second));
+  return metric_part_;
 }
 
 }  // namespace analyzer

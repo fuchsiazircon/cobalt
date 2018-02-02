@@ -85,6 +85,27 @@ element {
   }
 }
 
+# Metric 3 has one INT part with linear buckets.
+element {
+  customer_id: 1
+  project_id: 1
+  id: 3
+  time_zone_policy: UTC
+  parts {
+    key: "Part1"
+    value {
+      data_type: INT
+      int_buckets: {
+        linear: {
+          floor: 0
+          num_buckets: 5
+          step_size: 10
+        }
+      }
+    }
+  }
+}
+
 )";
 
 const char* kEncodingConfigText = R"(
@@ -221,17 +242,17 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
     std::shared_ptr<EncodingRegistry> encoding_registry(
         (encoding_parse_result.first.release()));
 
-    project_.reset(new ProjectContext(kCustomerId, kProjectId, metric_registry,
-                                      encoding_registry));
-
-    std::shared_ptr<AnalyzerConfig> analyzer_config(
-        new AnalyzerConfig(encoding_registry, metric_registry, nullptr));
-
     // Parse the report config string
     auto report_parse_result =
         ReportRegistry::FromString(kReportConfigText, nullptr);
     EXPECT_EQ(config::kOK, report_parse_result.second);
     report_registry_.reset((report_parse_result.first.release()));
+
+    project_.reset(new ProjectContext(kCustomerId, kProjectId, metric_registry,
+                                      encoding_registry));
+
+    std::shared_ptr<AnalyzerConfig> analyzer_config(new AnalyzerConfig(
+        encoding_registry, metric_registry, report_registry_));
 
     // Extract the ReportVariable from the ReportConfig.
     const auto* report_config =
