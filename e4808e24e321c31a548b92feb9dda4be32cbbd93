@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bd9c52a1_568a77e6",
+        "filename": "cobaltb.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-02T17:36:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8403eba1_bc952801",
+      "range": {
+        "startLine": 866,
+        "startChar": 4,
+        "endLine": 866,
+        "endChar": 31
+      },
+      "revId": "e4808e24e321c31a548b92feb9dda4be32cbbd93",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9da46077_1be2f6bd",
         "filename": "tools/container_util.py",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "e4808e24e321c31a548b92feb9dda4be32cbbd93",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82b9a9d8_4967f13d",
+        "filename": "tools/container_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-02T17:36:27Z",
+      "side": 1,
+      "message": "I changed it to docker_tag, so that should be pretty clear.",
+      "parentUuid": "9da46077_1be2f6bd",
+      "range": {
+        "startLine": 588,
+        "startChar": 24,
+        "endLine": 588,
+        "endChar": 31
+      },
+      "revId": "e4808e24e321c31a548b92feb9dda4be32cbbd93",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
