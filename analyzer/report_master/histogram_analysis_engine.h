@@ -92,6 +92,10 @@ class HistogramAnalysisEngine {
   std::unique_ptr<DecoderAdapter> NewDecoder(
       const EncodingConfig* encoding_config);
 
+  // Returns a pointer to the metric part for the variable being analyzed.
+  // If no metric part is found for that variable, return a null pointer.
+  std::shared_ptr<MetricPart> GetMetricPart();
+
   // The ID of the Histogram report this HistogramAnalysisEngine is for.
   ReportId report_id_;
 
@@ -105,6 +109,10 @@ class HistogramAnalysisEngine {
 
   // Contains the registry of EncodingConfigs.
   std::shared_ptr<config::AnalyzerConfig> analyzer_config_;
+
+  // Contains the metric part for the variable being analyzed.
+  // Do not access directly. Use GetMetricPart instead.
+  std::shared_ptr<MetricPart> metric_part_;
 };
 
 // A DecoderAdapter offers a common interface for the HistogramAnalysisEngine to

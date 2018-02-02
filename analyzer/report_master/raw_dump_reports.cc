@@ -206,6 +206,7 @@ void RawDumpReportRowIterator::TryBuildNextRow() {
         break;
 
       case ValuePart::kIntValue:
+      case ValuePart::kIntBucketDistribution:
         value_data_type = MetricPart::INT;
         break;
 
