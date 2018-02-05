@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55651621_0509a44b",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T22:28:39Z",
+      "side": 1,
+      "message": "wowsa",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 75
+      },
+      "revId": "399886986d8fe8595e5c3383e58413f57e98736c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3ae08dc_6d7dbc18",
+        "filename": "analyzer/report_master/report_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T22:28:39Z",
+      "side": 1,
+      "message": "Que es esto?",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 3
+      },
+      "revId": "399886986d8fe8595e5c3383e58413f57e98736c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
