@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b7c7ec2_13bb4c0b",
+        "filename": "tools/production_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T20:07:00Z",
+      "side": 1,
+      "message": "Needs copyright\n\nAlso please add a short top-comment: What is the purpose\nof this file?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "67516ea27a433467f7c6c0c434891756e5d0a625",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
