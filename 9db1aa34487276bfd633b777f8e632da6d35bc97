@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "41ef8f65_17ce5487",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-05T21:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9b4e35c_0851b497",
+      "range": {
+        "startLine": 485,
+        "startChar": 4,
+        "endLine": 485,
+        "endChar": 10
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15559e71_aef39611",
         "filename": "analyzer/report_master/histogram_analysis_engine.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-05T17:29:11Z",
       "side": 1,
       "message": "Why make a copy? Can\u0027t you just pass a pointer?",
+      "range": {
+        "startLine": 490,
+        "startChar": 16,
+        "endLine": 491,
+        "endChar": 50
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1593a45_c47ff04a",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-05T21:31:19Z",
+      "side": 1,
+      "message": "I don\u0027t think a copy is made. CreateFromProto takes a const ref, uses it, but does not keep a copy of it. But I might be confused.",
+      "parentUuid": "15559e71_aef39611",
       "range": {
         "startLine": 490,
         "startChar": 16,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a91135f0_1ad3f48d",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-05T21:31:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "43add492_2c71f56a",
+      "range": {
+        "startLine": 535,
+        "startChar": 1,
+        "endLine": 538,
+        "endChar": 3
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1f0ead4_a722f2c8",
         "filename": "analyzer/report_master/histogram_analysis_engine.cc",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2018-02-05T17:29:11Z",
       "side": 1,
       "message": "Not necessary. This has already been checked in ReportGenerator::GenerateReport(). You can CHECK here if you really want to check it.",
+      "range": {
+        "startLine": 540,
+        "startChar": 2,
+        "endLine": 549,
+        "endChar": 3
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "433a4e33_1dea3663",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-05T21:31:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f1f0ead4_a722f2c8",
       "range": {
         "startLine": 540,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "4cad6a4b_e83a6705",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-05T21:31:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a5ca153c_5504b036",
+      "range": {
+        "startLine": 555,
+        "startChar": 1,
+        "endLine": 560,
+        "endChar": 3
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "814034d3_dbb93af2",
         "filename": "analyzer/report_master/histogram_analysis_engine.cc",
         "patchSetId": 5
@@ -128,6 +248,30 @@
       "writtenOn": "2018-02-05T17:29:11Z",
       "side": 1,
       "message": "Not necessary. This has already been checked in ReportGenerator::GenerateReport(). You can CHECK here if you really want to check it.",
+      "range": {
+        "startLine": 563,
+        "startChar": 2,
+        "endLine": 567,
+        "endChar": 3
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26ae4aba_cbfe08ee",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-05T21:31:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "814034d3_dbb93af2",
       "range": {
         "startLine": 563,
         "startChar": 2,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "347e374c_9d780b9b",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-05T21:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b6edf17_23601ac0",
+      "range": {
+        "startLine": 569,
+        "startChar": 37,
+        "endLine": 569,
+        "endChar": 65
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b0b5dd0_10bbdb8a",
         "filename": "analyzer/report_master/histogram_analysis_engine.h",
         "patchSetId": 5
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "968a68eb_869ee458",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-05T21:31:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b0b5dd0_10bbdb8a",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 30
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bfb840b_6a1565ee",
         "filename": "analyzer/report_master/raw_dump_reports.cc",
         "patchSetId": 5
@@ -197,6 +389,30 @@
       "writtenOn": "2018-02-05T17:29:11Z",
       "side": 1,
       "message": "There are other things to do in order to handle the interaction between raw dump reports and int buckets. Perhaps save that for another CL? This CL is about HISTOGRAM reports.",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 45
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bad1dd50_ee8753f7",
+        "filename": "analyzer/report_master/raw_dump_reports.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-05T21:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bfb840b_6a1565ee",
       "range": {
         "startLine": 209,
         "startChar": 6,
