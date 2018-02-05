@@ -140,6 +140,30 @@
     },
     {
       "key": {
+        "uuid": "0de98baa_9ec87281",
+        "filename": "cobaltb.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T16:48:37Z",
+      "side": 1,
+      "message": "Sorry, copy-paste-error. This comment was supposed to read\n\nPlease document that this is the way to deploy production builds in:\nhttps://g3doc.corp.google.com/company/teams/turquoise/eng/cobalt/managing_gke.md",
+      "parentUuid": "a7b97bed_1645067a",
+      "range": {
+        "startLine": 1595,
+        "startChar": 45,
+        "endLine": 1595,
+        "endChar": 61
+      },
+      "revId": "86267927d179058ef36cb6ddc4088c715ab4eed4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c54901b_d2e928bf",
         "filename": "production/fuchsia-cobalt-us-central1-c/cluster.json",
         "patchSetId": 13
