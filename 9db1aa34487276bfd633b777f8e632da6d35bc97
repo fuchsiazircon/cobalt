@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9b4e35c_0851b497",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T17:29:11Z",
+      "side": 1,
+      "message": "What should we do if we receive a basic RAPPOR observation for a metric that has int buckets? Do we have a way of making sense of that now. Currently I think it would make sense to reject this Observation. wdyt?\n\nOne way to architect that would be to not check the encoding here but instead always return a NoOpIntBucketDistributionAdapter if the Metric has int buckets. And then in the NoOpIntBucketDistributionAdapter reject the observation if it does not use the NoOp encoding.",
+      "range": {
+        "startLine": 485,
+        "startChar": 4,
+        "endLine": 485,
+        "endChar": 10
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15559e71_aef39611",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T17:29:11Z",
+      "side": 1,
+      "message": "Why make a copy? Can\u0027t you just pass a pointer?",
+      "range": {
+        "startLine": 490,
+        "startChar": 16,
+        "endLine": 491,
+        "endChar": 50
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43add492_2c71f56a",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T17:29:11Z",
+      "side": 1,
+      "message": "Not necessary. We assume this is not null elsewhere.\nYou can CHECK here if you really want to check it.",
+      "range": {
+        "startLine": 535,
+        "startChar": 1,
+        "endLine": 538,
+        "endChar": 3
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1f0ead4_a722f2c8",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T17:29:11Z",
+      "side": 1,
+      "message": "Not necessary. This has already been checked in ReportGenerator::GenerateReport(). You can CHECK here if you really want to check it.",
+      "range": {
+        "startLine": 540,
+        "startChar": 2,
+        "endLine": 549,
+        "endChar": 3
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5ca153c_5504b036",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T17:29:11Z",
+      "side": 1,
+      "message": "Not necessary. This has already been checked in ReportGenerator::GenerateReport(). You can CHECK here if you really want to check it.",
+      "range": {
+        "startLine": 555,
+        "startChar": 1,
+        "endLine": 560,
+        "endChar": 3
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "814034d3_dbb93af2",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T17:29:11Z",
+      "side": 1,
+      "message": "Not necessary. This has already been checked in ReportGenerator::GenerateReport(). You can CHECK here if you really want to check it.",
+      "range": {
+        "startLine": 563,
+        "startChar": 2,
+        "endLine": 567,
+        "endChar": 3
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b6edf17_23601ac0",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T17:29:11Z",
+      "side": 1,
+      "message": "Why copy? Currently you call this method three times in NewDecoder() and this new is invoked each time.\n\nI think you should get rid of this whole method. In its place you should add another parameter to the constructor of HistogramAnalysisEngine\n\nconst MetricPart* metric_part and a new member variable metric_part_.",
+      "range": {
+        "startLine": 569,
+        "startChar": 37,
+        "endLine": 569,
+        "endChar": 65
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b0b5dd0_10bbdb8a",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T17:29:11Z",
+      "side": 1,
+      "message": "Cant this just return a const MetricPart*? Why copy the MetricPart?",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 30
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bfb840b_6a1565ee",
+        "filename": "analyzer/report_master/raw_dump_reports.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T17:29:11Z",
+      "side": 1,
+      "message": "There are other things to do in order to handle the interaction between raw dump reports and int buckets. Perhaps save that for another CL? This CL is about HISTOGRAM reports.",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 45
+      },
+      "revId": "9db1aa34487276bfd633b777f8e632da6d35bc97",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
