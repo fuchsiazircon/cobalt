@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff861e19_1775c12b",
+        "filename": "cobaltb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T18:35:48Z",
+      "side": 1,
+      "message": "Yeah my comment wasn\u0027t very clear. I just meant that its not totally clear what \"enabled\" means. How about:\n\n\u0027Done pushing new build. To set this as the default\nbuild to be started, copy this...\"",
+      "range": {
+        "startLine": 563,
+        "startChar": 11,
+        "endLine": 563,
+        "endChar": 76
+      },
+      "revId": "762672aac587ec2be920db9f0d69cf1204351273",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3379518_66d385ce",
+        "filename": "tools/container_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T18:35:48Z",
+      "side": 1,
+      "message": "\u003eThe subprocess is necessary so we make sure we use the environment \n\u003efrom the clean checked out repo,\n\nAh, ok\n\n\n\u003eMaybe this should be extracted into a bash script \n\nPlease let\u0027s not use bash scripts if we can help it. I much prefer to keep\nall scripting in Python unless there is a good reason to do otherwise.\n\n\u003eand I actually moved it here on Alex\u0027s suggestion.\n\nAck. OK well then let\u0027s not put this method back into cobaltb.py since\nAlex didn\u0027t like that. We could either leave it here (I can live with it)\nor another option that I slightly prefer would be to create a new Python \nscript in this directory called production_deploy.py or something. \nYou might not like that because there won\u0027t be much in that file for\nnow. I\u0027ll leave that decision to you.",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 10
+      },
+      "revId": "762672aac587ec2be920db9f0d69cf1204351273",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8dfc74f_87f2784d",
+        "filename": "tools/container_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-05T18:35:48Z",
+      "side": 1,
+      "message": "What do you think about adding \u0027test\u0027?",
+      "range": {
+        "startLine": 280,
+        "startChar": 43,
+        "endLine": 280,
+        "endChar": 49
+      },
+      "revId": "762672aac587ec2be920db9f0d69cf1204351273",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
