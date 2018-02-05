@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe24796e_a197a8cb",
+        "filename": "cobaltb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-05T19:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff861e19_1775c12b",
+      "range": {
+        "startLine": 563,
+        "startChar": 11,
+        "endLine": 563,
+        "endChar": 76
+      },
+      "revId": "762672aac587ec2be920db9f0d69cf1204351273",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3379518_66d385ce",
         "filename": "tools/container_util.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1aa7f132_e6726f14",
+        "filename": "tools/container_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-05T19:57:23Z",
+      "side": 1,
+      "message": "I like the idea of making a separate file.",
+      "parentUuid": "d3379518_66d385ce",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 10
+      },
+      "revId": "762672aac587ec2be920db9f0d69cf1204351273",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8dfc74f_87f2784d",
         "filename": "tools/container_util.py",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2018-02-05T18:35:48Z",
       "side": 1,
       "message": "What do you think about adding \u0027test\u0027?",
+      "range": {
+        "startLine": 280,
+        "startChar": 43,
+        "endLine": 280,
+        "endChar": 49
+      },
+      "revId": "762672aac587ec2be920db9f0d69cf1204351273",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "799a50b7_9d3dc4e4",
+        "filename": "tools/container_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-05T19:57:23Z",
+      "side": 1,
+      "message": "Done, but we need to get https://fuchsia-review.googlesource.com/c/cobalt/+/119878 committed before I can verify that it works properly.",
+      "parentUuid": "e8dfc74f_87f2784d",
       "range": {
         "startLine": 280,
         "startChar": 43,
