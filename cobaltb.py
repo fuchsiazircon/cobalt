@@ -863,10 +863,7 @@ def _add_gke_deployment_args(parser, cluster_settings):
   _add_cloud_access_args(parser, cluster_settings)
   _add_static_ip_args(parser, cluster_settings)
 
-def _add_deploy_start_stop_args(parser, cluster_settings):
-  parser.add_argument('--job',
-      help='The job you wish to start or stop. Valid choices are "shuffler", '
-           '"analyzer-service", "report-master". Required.')
+def _add_deploy_start_args(parser, cluster_settings):
   parser.add_argument('--bigtable_instance_id',
       help='Specify a Cloud Bigtable instance within the specified Cloud '
            'project that the Analyzer should connect to. This is required '
@@ -1623,19 +1620,27 @@ def main():
       parents=[parent_parser], help='Start one of the jobs on GKE.')
   sub_parser.set_defaults(func=_deploy_start)
   _add_gke_deployment_args(sub_parser, cluster_settings)
-  _add_deploy_start_stop_args(sub_parser, cluster_settings)
+  parser.add_argument('--job',
+      help='The job you wish to start. Valid choices are "shuffler", '
+           '"analyzer-service", "report-master". Required.')
+  _add_deploy_start_args(sub_parser, cluster_settings)
 
   sub_parser = deploy_subparsers.add_parser('stop',
       parents=[parent_parser], help='Stop one of the jobs on GKE.')
   sub_parser.set_defaults(func=_deploy_stop)
   _add_gke_deployment_args(sub_parser, cluster_settings)
-  _add_deploy_start_stop_args(sub_parser, cluster_settings)
+  parser.add_argument('--job',
+      help='The job you wish to stop. Valid choices are "shuffler", '
+           '"analyzer-service", "report-master". Required.')
+  _add_deploy_start_args(sub_parser, cluster_settings)
 
   sub_parser = deploy_subparsers.add_parser('stopstart',
       parents=[parent_parser], help='Stop and start a job on GKE.')
   sub_parser.set_defaults(func=_deploy_stopstart)
   _add_gke_deployment_args(sub_parser, cluster_settings)
-  _add_deploy_start_stop_args(sub_parser, cluster_settings)
+  parser.add_argument('--job',
+      help='The job you wish to stop then start. Valid choices are "shuffler", '
+           '"analyzer-service", "report-master". Required.')
 
   sub_parser = deploy_subparsers.add_parser('upload_secret_keys',
       parents=[parent_parser], help='Creates |secret| objects in the '
