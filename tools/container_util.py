@@ -243,13 +243,12 @@ def _select_git_revision():
       print("Invalid selection")
 
 
-def build_and_push_production_docker_images(cloud_project_prefix,
-    cloud_project_name, production_dir, git_revision):
+def build_and_push_production_docker_images(cloud_project_name, production_dir,
+    git_revision):
   """ Builds and pushes production-ready docker images from a clean git repo.
-  cloud_project_prefix {sring}: For example "google.com"
-  cloud_project_name {sring}: For example "shuffler-test". The prefix and
-      name are used when forming the URI to the image in the registry and
-      also the bigtable project name.
+  cloud_project_name {sring}: For example "fuchsia-cobalt". The name is used
+      when forming the URI to the image in the registry and also the bigtable
+      project name.
   production_dir {string}: The directory of the production config files.
   git_revision {string}: A git revision passed in from the command line, if none
     is provided, the user will be prompted to select one.
@@ -288,6 +287,8 @@ def build_and_push_production_docker_images(cloud_project_prefix,
     if describe is not git_revision:
       tags_to_apply.append(describe)
     subrev = ''
+    # This will construct a series of tags based on the version. e.g. if the
+    # version is v1.2.3, it would create the tags 'v1', 'v1.2', and 'v1.2.3'
     for part in git_revision.split('.'):
       if subrev is not '':
         subrev += '.'
@@ -526,7 +527,7 @@ def start_analyzer_service(cloud_project_prefix,
                            cluster_zone, cluster_name,
                            bigtable_instance_id,
                            static_ip_address,
-                           version):
+                           docker_tag):
   """ Starts the analyzer-service deployment and service.
   cloud_project_prefix {sring}: For example "google.com"
   cloud_project_name {sring}: For example "shuffler-test". The prefix and
@@ -536,11 +537,11 @@ def start_analyzer_service(cloud_project_prefix,
       within the specified project to be used by the Analyzer Service.
   static_ip_address {string}: A static IP address that has already been
      reserved on the GKE cluster.
-  version {string}: The version of the docker image to use. If none is provided,
-    latest will be used.
+  docker_tag {string}: The docker_tag of the docker image to use. If none is
+    provided, latest will be used.
   """
   image_uri = _image_registry_uri(cloud_project_prefix, cloud_project_name,
-                                  ANALYZER_SERVICE_IMAGE_NAME, version)
+                                  ANALYZER_SERVICE_IMAGE_NAME, docker_tag)
 
   bigtable_project_name = compound_project_name(cloud_project_prefix,
                                                  cloud_project_name)
@@ -574,7 +575,7 @@ def start_report_master(cloud_project_prefix,
                         cluster_zone, cluster_name,
                         bigtable_instance_id,
                         static_ip_address,
-                        version,
+                        docker_tag,
                         enable_report_scheduling=False):
   """ Starts the report-master deployment and service.
   cloud_project_prefix {string}: For example "google.com"
@@ -585,12 +586,12 @@ def start_report_master(cloud_project_prefix,
       within the specified project to be used by the Report Master.
   static_ip_address {string}: A static IP address that has already been
       reserved on the GKE cluster.
-  version {string}: The version of the docker image to use. If none is provided,
-    latest will be used.
+  docker_tag {string}: The docker_tag of the docker image to use. If none is
+    provided, latest will be used.
   enable_report_scheduling {bool}: Should report scheduling be enabled?
   """
   image_uri = _image_registry_uri(cloud_project_prefix, cloud_project_name,
-                                  REPORT_MASTER_IMAGE_NAME, version)
+                                  REPORT_MASTER_IMAGE_NAME, docker_tag)
 
   bigtable_project_name = compound_project_name(cloud_project_prefix,
                                                  cloud_project_name)
@@ -638,7 +639,7 @@ def start_shuffler(cloud_project_prefix,
                    cluster_zone, cluster_name,
                    gce_pd_name,
                    static_ip_address,
-                   version,
+                   docker_tag,
                    use_memstore=False,
                    danger_danger_delete_all_data_at_startup=False):
   """ Starts the shuffler deployment and service.
@@ -650,11 +651,11 @@ def start_shuffler(cloud_project_prefix,
       storage so that the data persists between Shuffler updates.
   static_ip_address {string}: A static IP address that has already been
       reserved on the GKE cluster.
-  version {string}: The version of the docker image to use. If none is provided,
-    latest will be used.
+  docker_tag {string}: The docker_tag of the docker image to use. If none is
+    provided, latest will be used.
   """
   image_uri = _image_registry_uri(cloud_project_prefix, cloud_project_name,
-                                  SHUFFLER_IMAGE_NAME, version)
+                                  SHUFFLER_IMAGE_NAME, docker_tag)
   # These are the token replacements that must be made inside the deployment
   # template file.
   use_memstore_string = 'false'
