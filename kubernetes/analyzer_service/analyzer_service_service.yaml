@@ -1,0 +1,19 @@
+# Copyright 2018 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+#
+# The defintion of the AnalyzerService Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: analyzer-service
+spec:
+  ports:
+    # The port that this service should serve on. This should match the port
+    # used several times above and the one specified in Dockerfile.
+  - port: 6001
+  selector:
+    # This must match the metadata.labels section of the Deployment above.
+    name: analyzer-service
+  type: LoadBalancer
+  loadBalancerIP: $$ANALYZER_STATIC_IP_ADDRESS$$

@@ -21,15 +21,19 @@
 # passed to "kubectl create"
 
 # The defintion of the Deployment and Pod
-apiVersion: extensions/v1beta1
-kind: Deployment
+apiVersion: apps/v1beta1
+kind: StatefulSet
 metadata:
   name: report-master
   labels:
     name: report-master
 # Pod object
 spec:
+  serviceName: report-master
   replicas: 1
+  selector:
+    matchLabels:
+      name: report-master
   template:
     metadata:
       name: report-master
@@ -92,23 +96,3 @@ spec:
         - name: report-master-gcs-service-account-key-storage
           secret:
             secretName: $$REPORT_MASTER_GCS_SERVICE_ACCOUNT_SECRET_NAME$$
----
-# The defintion of the Service
-apiVersion: v1
-kind: Service
-metadata:
-  name: report-master
-spec:
-  ports:
-    # Requests to this port are forwarded to the Endpoints implementation
-    # on the same port. Requests made to this port protected by TLS.
-    # All clients should access Report Master via this port.
-  - port: 443
-    protocol: TCP
-    name: endpoint-https
-  selector:
-    # This must match the metadata.labels section of the Deployment above.
-    name: report-master
-  type: LoadBalancer
-  loadBalancerIP: $$REPORT_MASTER_STATIC_IP_ADDRESS$$
-
