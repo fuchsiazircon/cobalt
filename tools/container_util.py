@@ -592,7 +592,7 @@ def start_shuffler(cloud_project_prefix,
   # These are the token replacements that must be made inside the deployment
   # template file.
   token_substitutions = {'$$SHUFFLER_IMAGE_URI$$' : image_uri,
-      '$$GCE_PERSISTENT_DISK_NAME$$' : gce_pd_name,
+      # '$$GCE_PERSISTENT_DISK_NAME$$' : gce_pd_name,
       '$$SHUFFLER_USE_MEMSTORE$$' : use_memstore_string,
       '$$SHUFFLER_PRIVATE_PEM_NAME$$' : SHUFFLER_PRIVATE_KEY_PEM_NAME,
       '$$SHUFFLER_STATIC_IP_ADDRESS$$' : static_ip_address,

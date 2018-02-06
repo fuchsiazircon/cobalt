@@ -29,7 +29,7 @@ metadata:
     name: shuffler
 # Pod object
 spec:
-  replicas: 1
+  replicas: 2
   template:
     metadata:
       name: shuffler
@@ -95,10 +95,8 @@ spec:
             readOnly: true
       volumes:
         - name: shuffler-persistent-storage
-          gcePersistentDisk:
-            # The name of a GCE persistent disk that has already been created.
-            pdName: $$GCE_PERSISTENT_DISK_NAME$$
-            fsType: ext4
+          persistentVolumeClaim:
+            claimName: shuffler-persistent
         - name: shuffler-key-storage
           secret:
             secretName: $$SHUFFLER_PRIVATE_KEY_SECRET_NAME$$
