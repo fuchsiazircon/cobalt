@@ -21,15 +21,19 @@
 # passed to "kubectl create"
 
 # The defintion of the Deployment and Pod
-apiVersion: extensions/v1beta1
-kind: Deployment
+apiVersion: apps/v1beta1
+kind: StatefulSet
 metadata:
   name: analyzer-service
   labels:
     name: analyzer-service
 # Pod object
 spec:
-  replicas: 1
+  serviceName: analyzer-service
+  replicas: 2
+  selector:
+    matchLabels:
+      name: analyzer-service
   template:
     metadata:
       name: analyzer-service

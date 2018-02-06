@@ -21,15 +21,19 @@
 # passed to "kubectl create"
 
 # The defintion of the Deployment and Pod
-apiVersion: extensions/v1beta1
-kind: Deployment
+apiVersion: apps/v1beta1
+kind: StatefulSet
 metadata:
   name: shuffler
   labels:
     name: shuffler
 # Pod object
 spec:
-  replicas: 1
+  serviceName: shuffler
+  replicas: 2
+  selector:
+    matchLabels:
+      name: shuffler
   template:
     metadata:
       name: shuffler
@@ -86,7 +90,7 @@ spec:
         volumeMounts:
             # This name must match the volumes.name for
             # shuffler-persistent-storage below.
-          - name: shuffler-persistent-storage
+          - name: shuffler-persistent-disk
             mountPath: /var/lib/cobalt/db
              # This name must match the volumes.name for shuffler-key-storage
              # below.
@@ -94,17 +98,22 @@ spec:
             mountPath: /var/lib/cobalt/key
             readOnly: true
       volumes:
-        - name: shuffler-persistent-storage
-          gcePersistentDisk:
-            # The name of a GCE persistent disk that has already been created.
-            pdName: $$GCE_PERSISTENT_DISK_NAME$$
-            fsType: ext4
         - name: shuffler-key-storage
           secret:
             secretName: $$SHUFFLER_PRIVATE_KEY_SECRET_NAME$$
         - name: shuffler-certificate-storage
           secret:
             secretName: $$SHUFFLER_CERTIFICATE_SECRET_NAME$$
+  volumeClaimTemplates:
+    - metadata:
+        name: shuffler-persistent-disk
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: standard
+        resources:
+          requests:
+            storage: 10Gi
 ---
 # The defintion of the Service
 apiVersion: v1
