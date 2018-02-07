@@ -575,6 +575,7 @@ def start_report_master(cloud_project_prefix,
                         bigtable_instance_id,
                         static_ip_address,
                         version,
+                        update_repo_url,
                         enable_report_scheduling=False):
   """ Starts the report-master deployment and service.
   cloud_project_prefix {string}: For example "google.com"
@@ -587,6 +588,11 @@ def start_report_master(cloud_project_prefix,
       reserved on the GKE cluster.
   version {string}: The version of the docker image to use. If none is provided,
     latest will be used.
+  update_repo_url {string}: URL to a git repository containing a cobalt
+    configuration in its master branch. If this arg is not empty, the
+    configuration of report master will be updated by pulling from the specified
+    repository before scheduled reports are run.
+    (e.g. "https://cobalt-analytics.googlesource.com/config/")
   enable_report_scheduling {bool}: Should report scheduling be enabled?
   """
   image_uri = _image_registry_uri(cloud_project_prefix, cloud_project_name,
