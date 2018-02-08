@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c5e0f15_bfc9b1d6",
+        "filename": "cobaltb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-08T20:52:16Z",
+      "side": 1,
+      "message": "Suggestion: Let\u0027s maybe add a flag to bypass this in case we need to shut down a job for good?\n\nThe above really is a suggestion. Please use your own judgement as to whether this is necessary or even a good idea at all.",
+      "range": {
+        "startLine": 661,
+        "startChar": 4,
+        "endLine": 661,
+        "endChar": 16
+      },
+      "revId": "aca060599c37c974466811605f0d1d5d1bc95d58",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
