@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3e081937_aa3ff4c3",
+        "filename": "kubernetes/analyzer_service/analyzer_service_service.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-08T17:49:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0196a1f2_bedfffd1",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "f7c68817aeef22b57c9f4662ebe4c8fe6447d8b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9e039f8_cd2e62a0",
         "filename": "kubernetes/report_master/report_master_service.yaml",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-08T16:42:28Z",
       "side": 1,
       "message": "are protected",
+      "range": {
+        "startLine": 18,
+        "startChar": 51,
+        "endLine": 18,
+        "endChar": 60
+      },
+      "revId": "f7c68817aeef22b57c9f4662ebe4c8fe6447d8b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7802fe_35a595fa",
+        "filename": "kubernetes/report_master/report_master_service.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-08T17:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9e039f8_cd2e62a0",
       "range": {
         "startLine": 18,
         "startChar": 51,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f7755dbb_ea38f466",
+        "filename": "kubernetes/report_master/report_master_service.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-08T17:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbc19293_f175aecd",
+      "range": {
+        "startLine": 24,
+        "startChar": 68,
+        "endLine": 24,
+        "endChar": 74
+      },
+      "revId": "f7c68817aeef22b57c9f4662ebe4c8fe6447d8b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e22ae341_cc5f7af2",
         "filename": "kubernetes/shuffler/shuffler_service.yaml",
         "patchSetId": 9
@@ -82,6 +154,30 @@
       "writtenOn": "2018-02-08T16:42:28Z",
       "side": 1,
       "message": "inaccurate now",
+      "range": {
+        "startLine": 44,
+        "startChar": 68,
+        "endLine": 44,
+        "endChar": 73
+      },
+      "revId": "f7c68817aeef22b57c9f4662ebe4c8fe6447d8b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6c60961_8925faa6",
+        "filename": "kubernetes/shuffler/shuffler_service.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-08T17:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e22ae341_cc5f7af2",
       "range": {
         "startLine": 44,
         "startChar": 68,
