@@ -42,6 +42,8 @@ SRC_ROOT_DIR = os.path.join(THIS_DIR, os.pardir)
 OUT_DIR = os.path.abspath(os.path.join(SRC_ROOT_DIR, 'out'))
 SYS_ROOT_DIR = os.path.join(SRC_ROOT_DIR, 'sysroot')
 
+PROBER_PATH = os.path.abspath(os.path.join(OUT_DIR, 'prober', 'prober'))
+
 # The URI of the Google Container Registry.
 CONTAINER_REGISTRY_URI = 'us.gcr.io'
 
@@ -55,6 +57,7 @@ REPORT_MASTER_DOCKER_FILE = os.path.join(KUBE_SRC_DIR, 'report_master',
     'Dockerfile')
 SHUFFLER_DOCKER_FILE = os.path.join(KUBE_SRC_DIR, 'shuffler',
     'Dockerfile')
+PROBER_DOCKER_FILE = os.path.join(KUBE_SRC_DIR, 'prober', 'Dockerfile')
 
 # Binary of the config parser.
 CONFIG_PARSER_BINARY = os.path.join(OUT_DIR, 'config', 'config_parser',
@@ -85,6 +88,10 @@ SHUFFLER_DEPLOYMENT_TEMPLATE_FILE = os.path.join(KUBE_SRC_DIR, 'shuffler',
 SHUFFLER_SERVICE_TEMPLATE_FILE = os.path.join(KUBE_SRC_DIR, 'shuffler',
     SHUFFLER_SERVICE_YAML)
 
+PROBER_CRONJOB_YAML = 'prober_cronjob.yaml'
+PROBER_CRONJOB_TEMPLATE_FILE = os.path.join(KUBE_SRC_DIR, 'prober',
+    PROBER_CRONJOB_YAML)
+
 # Kubernetes output directory
 KUBE_OUT_DIR = os.path.join(OUT_DIR, 'kubernetes')
 
@@ -100,6 +107,7 @@ REPORT_MASTER_SERVICE_FILE = os.path.join(KUBE_OUT_DIR,
     REPORT_MASTER_SERVICE_YAML)
 SHUFFLER_DEPLOYMENT_FILE = os.path.join(KUBE_OUT_DIR, SHUFFLER_DEPLOYMENT_YAML)
 SHUFFLER_SERVICE_FILE = os.path.join(KUBE_OUT_DIR, SHUFFLER_SERVICE_YAML)
+PROBER_CRONJOB_FILE = os.path.join(KUBE_OUT_DIR, PROBER_CRONJOB_YAML)
 
 # Yaml file configuring the report master endpoint.
 REPORT_MASTER_ENDPOINT_CONFIG_YAML = 'report_master_endpoint.yaml'
@@ -134,12 +142,14 @@ REPORT_MASTER_DOCKER_BUILD_DIR = os.path.join(KUBE_OUT_DIR,
     'report_master')
 SHUFFLER_DOCKER_BUILD_DIR = os.path.join(KUBE_OUT_DIR,
     'shuffler')
+PROBER_DOCKER_BUILD_DIR = os.path.join(KUBE_OUT_DIR, 'prober')
 
 # Docker Image Names
 COBALT_COMMON_IMAGE_NAME = "cobalt-common"
 ANALYZER_SERVICE_IMAGE_NAME = "analyzer-service"
 REPORT_MASTER_IMAGE_NAME = "report-master"
 SHUFFLER_IMAGE_NAME = "shuffler"
+PROBER_IMAGE_NAME = "prober"
 
 COBALT_COMMON_SO_FILES = [os.path.join(SYS_ROOT_DIR, 'lib', f) for f in
     ["libc++.so.1", "libc++abi.so.1", "libunwind.so.1"]]
@@ -201,6 +211,10 @@ def _build_report_master_deploy_dir(cobalt_config_dir):
       _build_analyzer_config_file_list(cobalt_config_dir)
   _set_contents_of_dir(REPORT_MASTER_DOCKER_BUILD_DIR, files_to_copy)
 
+def _build_prober_deploy_dir():
+  files_to_copy = [PROBER_DOCKER_FILE, PROBER_PATH]
+  _set_contents_of_dir(PROBER_DOCKER_BUILD_DIR, files_to_copy)
+
 def _build_shuffler_deploy_dir(config_file):
   files_to_copy = [SHUFFLER_DOCKER_FILE, SHUFFLER_PATH, config_file]
   _set_contents_of_dir(SHUFFLER_DOCKER_BUILD_DIR, files_to_copy)
@@ -225,6 +239,10 @@ def build_all_docker_images(shuffler_config_file=SHUFFLER_CONFIG_FILE,
   _build_report_master_deploy_dir(cobalt_config_dir)
   _build_docker_image(REPORT_MASTER_IMAGE_NAME + ':' + tag,
                       REPORT_MASTER_DOCKER_BUILD_DIR)
+
+  _build_prober_deploy_dir()
+  _build_docker_image(PROBER_IMAGE_NAME + ':' + tag,
+                      PROBER_DOCKER_BUILD_DIR)
 
   # Pass the full path of the config file to be copied into the deoply dir.
   _build_shuffler_deploy_dir(shuffler_config_file)
@@ -276,6 +294,12 @@ def push_shuffler_to_container_registry(cloud_project_prefix,
                                         tag='latest'):
   _push_to_container_registry(cloud_project_prefix, cloud_project_name,
                               SHUFFLER_IMAGE_NAME, tag)
+
+def push_prober_to_container_registry(cloud_project_prefix,
+                                      cloud_project_name,
+                                      tag='latest'):
+  _push_to_container_registry(cloud_project_prefix, cloud_project_name,
+                              PROBER_IMAGE_NAME, tag)
 
 # A special value recognized by the function _replace_tokens_in_template. If
 # a line of a template file contains a token $$FOO$$ and if the provided
@@ -512,6 +536,18 @@ def start_analyzer_service(cloud_project_prefix,
                      ANALYZER_SERVICE_SERVICE_FILE,
                      service_substitutions, context)
 
+def start_prober(cloud_project_name, cluster_zone, cluster_name, docker_tag):
+  image_uri = _image_registry_uri('', cloud_project_name, PROBER_IMAGE_NAME,
+                                  docker_tag)
+  _validate_image_uri(image_uri)
+
+  context = _form_context_name('', cloud_project_name, cluster_zone, cluster_name)
+  substitutions = {
+      '$$PROBER_IMAGE_URI$$': image_uri}
+  _start_gke_service(PROBER_CRONJOB_TEMPLATE_FILE,
+                     PROBER_CRONJOB_FILE,
+                     substitutions, context)
+
 def start_report_master(cloud_project_prefix,
                         cloud_project_name,
                         cluster_zone, cluster_name,
@@ -695,6 +731,15 @@ def stop_shuffler(cloud_project_prefix,
   _validate_image_exists(cloud_project_prefix, cloud_project_name,
                          SHUFFLER_IMAGE_NAME, docker_tag)
   _stop_gke_service(SHUFFLER_IMAGE_NAME, context, components)
+
+def stop_prober(cloud_project_name,
+                cluster_zone, cluster_name,
+                components, docker_tag):
+  context = _form_context_name('', cloud_project_name, cluster_zone,
+      cluster_name)
+  _validate_image_exists('', cloud_project_name, PROBER_IMAGE_NAME, docker_tag)
+  _stop_gke_service(PROBER_IMAGE_NAME, context, ['cronjob'])
+
 
 def login(cloud_project_prefix, cloud_project_name):
   subprocess.check_call(["gcloud", "auth", "login", "--project",
