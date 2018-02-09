@@ -104,6 +104,8 @@ def build_and_push_production_docker_images(cloud_project_name, production_dir,
           cloud_project_name, tag)
       container_util.push_report_master_to_container_registry('',
           cloud_project_name, tag)
+      container_util.push_prober_to_container_registry('',
+          cloud_project_name, tag)
 
     os.chdir(wd)
 
