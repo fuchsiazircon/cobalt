@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44376b5e_94a884af",
+        "filename": "prober/src/prober_main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-09T22:04:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b43a4528_c99beb3a",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 6
+      },
+      "revId": "01e350139c2b7364cc96d9556122360c9997da9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e2f0a0d_f0cb7be6",
         "filename": "tools/process_starter.py",
         "patchSetId": 8
@@ -36,6 +60,24 @@
       "writtenOn": "2018-02-09T21:12:15Z",
       "side": 1,
       "message": "intentional?",
+      "revId": "01e350139c2b7364cc96d9556122360c9997da9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba52d2ff_df4d0e8c",
+        "filename": "tools/process_starter.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-09T22:04:21Z",
+      "side": 1,
+      "message": "Nope",
+      "parentUuid": "2e2f0a0d_f0cb7be6",
       "revId": "01e350139c2b7364cc96d9556122360c9997da9a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
