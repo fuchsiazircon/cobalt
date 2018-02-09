@@ -571,9 +571,10 @@ def _deploy_production_build(args):
           'the following json blob into the versions.json.')
     print
     print '{'
-    print '  "shuffler": "%s",' % full_ref
-    print '  "report-master": "%s",' % full_ref
     print '  "analyzer-service": "%s"' % full_ref
+    print '  "prober": "%s"' % full_ref
+    print '  "report-master": "%s",' % full_ref
+    print '  "shuffler": "%s",' % full_ref
     print '}'
 
 
@@ -588,18 +589,22 @@ def _deploy_push(args):
   elif args.job == 'report-master':
     container_util.push_report_master_to_container_registry(
         args.cloud_project_prefix, args.cloud_project_name)
+  elif args.job == 'prober':
+    container_util.push_prober_to_container_registry(
+        args.cloud_project_prefix, args.cloud_project_name)
   else:
     print('Unknown job "%s". I only know how to push "shuffler", '
-          '"analyzer-service" and "report-master".' % args.job)
+          '"analyzer-service", "report-master", and "prober".' % args.job)
 
 def _parse_bool(bool_string):
   return bool_string.lower() in ['true', 't', 'y', 'yes', '1']
 
 def _load_versions_file(args):
   versions = {
-      'shuffler': 'latest',
       'analyzer-service': 'latest',
+      'prober': 'latest',
       'report-master': 'latest',
+      'shuffler': 'latest',
   }
 
   try:
@@ -657,6 +662,10 @@ def _deploy_start(args):
         args.report_master_update_repo_url,
         enable_report_scheduling=_parse_bool(
             args.report_master_enable_scheduling))
+  elif args.job == 'prober':
+    container_util.start_prober(
+        args.cloud_project_name, args.cluster_zone, args.cluster_name,
+        version)
   else:
     print('Unknown job "%s". I only know how to start "shuffler", '
           '"analyzer-service" and "report-master".' % args.job)
@@ -677,9 +686,12 @@ def _deploy_stop(args):
     container_util.stop_report_master(args.cloud_project_prefix,
         args.cloud_project_name, args.cluster_zone, args.cluster_name,
         components, version)
+  elif args.job == 'prober':
+    container_util.stop_prober(args.cloud_project_name, args.cluster_zone,
+        args.cluster_name, components, version)
   else:
     print('Unknown job "%s". I only know how to stop "shuffler", '
-          '"analyzer-service" and "report-master".' % args.job)
+          '"analyzer-service", "report-master", and "prober".' % args.job)
 
 def _deploy_stopstart(args):
   _deploy_stop(args)
@@ -892,9 +904,6 @@ def _add_deploy_start_args(parser, cluster_settings):
            'if and only if you are starting one of the two Analyzer jobs. '
            'Default=%s' % cluster_settings['bigtable_instance_id'],
       default=cluster_settings['bigtable_instance_id'])
-  parser.add_argument('--deployed_versions_file',
-      help='A file with version numbers to use',
-      default=cluster_settings['deployed_versions_file'])
   default_report_master_enable_scheduling = \
       _default_report_master_enable_scheduling(cluster_settings)
   parser.add_argument('--report_master_enable_scheduling',
@@ -930,6 +939,9 @@ def _add_deploy_start_stop_args(parser, cluster_settings, verb):
       help='The components you wish to ' + verb + '. Valid choices are '
            '"service" and "statefulset". Default: "service,statefulset".',
       default='service,statefulset')
+  parser.add_argument('--deployed_versions_file',
+      help='A file with version numbers to use',
+      default=cluster_settings['deployed_versions_file'])
 
 def _is_config_up_to_date():
   savedDir = os.getcwd()
