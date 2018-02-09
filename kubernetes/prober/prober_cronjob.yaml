@@ -1,0 +1,30 @@
+# Copyright 2018 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# This file contans the definitions of the Shuffler's  Deployment object
+# (which includes an embedded defintion of its Pod object).
+#
+# The definitions contain some parameters (indicated by $$PARAMETER_NAME$$)
+# that will be replaced by the script tools/container_util.py prior to being
+# passed to "kubectl apply"
+
+# The defintion of the Deployment and Pod
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: prober
+# Pod object
+spec:
+  schedule: "*/5 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: prober
+            image: $$PROBER_IMAGE_URI$$
+            args:
+            - --luci_scheduler_uri=https://luci-scheduler.appspot.com/jobs/fuchsia/cobalt_client-x86_64-linux-debug
+            - --build_lookback_window=20
+          restartPolicy: OnFailure
