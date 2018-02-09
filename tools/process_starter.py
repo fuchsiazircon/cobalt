@@ -108,6 +108,7 @@ def start_bigtable_emulator(wait=True):
   cmd = [path]
   return execute_command(cmd, wait)
 
+
 SHUFFLER_PATH = os.path.abspath(os.path.join(OUT_DIR, 'shuffler', 'shuffler'))
 def start_shuffler(port=DEFAULT_SHUFFLER_PORT,
     analyzer_uri='localhost:%d' % DEFAULT_ANALYZER_SERVICE_PORT,
