@@ -588,18 +588,22 @@ def _deploy_push(args):
   elif args.job == 'report-master':
     container_util.push_report_master_to_container_registry(
         args.cloud_project_prefix, args.cloud_project_name)
+  elif args.job == 'prober':
+    container_util.push_prober_to_container_registry(
+        args.cloud_project_prefix, args.cloud_project_name)
   else:
     print('Unknown job "%s". I only know how to push "shuffler", '
-          '"analyzer-service" and "report-master".' % args.job)
+          '"analyzer-service", "report-master", and "prober".' % args.job)
 
 def _parse_bool(bool_string):
   return bool_string.lower() in ['true', 't', 'y', 'yes', '1']
 
 def _load_versions_file(args):
   versions = {
-      'shuffler': 'latest',
       'analyzer-service': 'latest',
+      'prober': 'latest',
       'report-master': 'latest',
+      'shuffler': 'latest',
   }
 
   try:
@@ -657,6 +661,10 @@ def _deploy_start(args):
         args.report_master_update_repo_url,
         enable_report_scheduling=_parse_bool(
             args.report_master_enable_scheduling))
+  elif args.job == 'prober':
+    container_util.start_prober(
+        args.cloud_project_name, args.cluster_zone, args.cluster_name,
+        version)
   else:
     print('Unknown job "%s". I only know how to start "shuffler", '
           '"analyzer-service" and "report-master".' % args.job)
