@@ -22,6 +22,30 @@
       "revId": "9eb1be2243b69fa0c24e1e8ba54da8390ec2975d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1376f78_b822728e",
+        "filename": "kubernetes/report_master/report_master_deployment.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-10T01:13:50Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure. I imagine it might depend upon the value that the token takes after replacement...",
+      "parentUuid": "a186b2e3_507cfcd9",
+      "range": {
+        "startLine": 69,
+        "startChar": 15,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "9eb1be2243b69fa0c24e1e8ba54da8390ec2975d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
