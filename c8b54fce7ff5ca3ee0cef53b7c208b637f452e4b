@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e55c4976_e1c4578b",
+        "filename": "config/analyzer_config_manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-10T06:54:19Z",
+      "side": 1,
+      "message": "I think I understand why you have done this and I think it is a good idea. But a comment about intention would be good here.",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "c8b54fce7ff5ca3ee0cef53b7c208b637f452e4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a832f3e3_5a3f767f",
+        "filename": "config/analyzer_config_manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-10T06:54:19Z",
+      "side": 1,
+      "message": "This trailing comma is not a problem?  Huh, didn\u0027t know that.",
+      "range": {
+        "startLine": 105,
+        "startChar": 48,
+        "endLine": 105,
+        "endChar": 49
+      },
+      "revId": "c8b54fce7ff5ca3ee0cef53b7c208b637f452e4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
