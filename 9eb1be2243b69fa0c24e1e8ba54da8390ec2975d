@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a186b2e3_507cfcd9",
+        "filename": "kubernetes/report_master/report_master_deployment.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-10T00:46:27Z",
+      "side": 1,
+      "message": "Does this need to be in quotes at all? Since this is yaml, it\u0027ll be interpreted as a string even without the quotes. This file is kinda inconsistent about this.",
+      "range": {
+        "startLine": 69,
+        "startChar": 15,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "9eb1be2243b69fa0c24e1e8ba54da8390ec2975d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
