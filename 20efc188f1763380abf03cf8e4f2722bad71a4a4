@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46ec2b88_a3a76c61",
+        "filename": "cobaltb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-12T23:12:03Z",
+      "side": 1,
+      "message": "we don\u0027t need this anymore, do we?",
+      "range": {
+        "startLine": 863,
+        "startChar": 5,
+        "endLine": 863,
+        "endChar": 19
+      },
+      "revId": "20efc188f1763380abf03cf8e4f2722bad71a4a4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "764cb620_77523dbf",
+        "filename": "cobaltb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-12T23:12:03Z",
+      "side": 1,
+      "message": "we don\u0027t need this anymore, do we?",
+      "range": {
+        "startLine": 1131,
+        "startChar": 2,
+        "endLine": 1131,
+        "endChar": 47
+      },
+      "revId": "20efc188f1763380abf03cf8e4f2722bad71a4a4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
