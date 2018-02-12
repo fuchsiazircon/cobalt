@@ -123,6 +123,16 @@ def _build(args):
   subprocess.check_call([args.ninja_path])
   os.chdir(savedir)
 
+def _check_config(args):
+  config_parser_bin = os.path.join(OUT_DIR, 'config', 'config_parser',
+      'config_parser')
+  if not os.path.isfile(config_parser_bin):
+    print('%s could not be found. Run "%s build" and try again.'
+        % (config_parser_bin, sys.argv[0]))
+    return
+  subprocess.check_call([config_parser_bin, '-config_dir', args.config_dir,
+      '-check_only'])
+
 def _lint(args):
   status = 0
   status += cpplint.main()
@@ -850,6 +860,12 @@ def _cluster_settings_from_json(cluster_settings, json_file_path):
       os.path.dirname(json_file_path),
       cluster_settings['deployed_versions_file'])
 
+def _add_build_args(parser, cluster_settings):
+  parser.add_argument('--cmake_path', default='cmake',
+                      help='Path to CMake binary')
+  parser.add_argument('--ninja_path', default='ninja',
+                      help='Path to Ninja binary')
+
 
 def _add_cloud_project_args(parser, cluster_settings):
   parser.add_argument('--cloud_project_prefix',
@@ -1107,14 +1123,23 @@ def main():
   sub_parser.set_defaults(func=_update_config)
 
   ########################################################
+  # check_config command
+  ########################################################
+  sub_parser = subparsers.add_parser('check_config',
+    parents=[parent_parser], help="Pulls the current version Cobalt's config "
+                                  "from its remote repo.")
+  _add_build_args(sub_parser, cluster_settings)
+  sub_parser.add_argument('--config_dir',
+      help='Path to the configuration directory to be checked.',
+      default=CONFIG_SUBMODULE_PATH)
+  sub_parser.set_defaults(func=_check_config)
+
+  ########################################################
   # build command
   ########################################################
   sub_parser = subparsers.add_parser('build', parents=[parent_parser],
     help='Builds Cobalt.')
-  sub_parser.add_argument('--cmake_path', default='cmake',
-                          help='Path to CMake binary')
-  sub_parser.add_argument('--ninja_path', default='ninja',
-                          help='Path to Ninja binary')
+  _add_build_args(sub_parser, cluster_settings)
   sub_parser.set_defaults(func=_build)
 
   ########################################################
