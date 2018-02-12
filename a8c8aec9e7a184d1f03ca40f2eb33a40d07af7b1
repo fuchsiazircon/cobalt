@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d2fdba98_4bfbe2d3",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-12T23:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b518b584_81e98494",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 14
+      },
+      "revId": "a8c8aec9e7a184d1f03ca40f2eb33a40d07af7b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af3687e_b7da825f",
         "filename": "cobaltb.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-12T22:44:48Z",
       "side": 1,
       "message": "Wrong description.",
+      "range": {
+        "startLine": 1127,
+        "startChar": 35,
+        "endLine": 1128,
+        "endChar": 56
+      },
+      "revId": "a8c8aec9e7a184d1f03ca40f2eb33a40d07af7b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0b0d97d_d1ab0aab",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-02-12T23:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af3687e_b7da825f",
       "range": {
         "startLine": 1127,
         "startChar": 35,
