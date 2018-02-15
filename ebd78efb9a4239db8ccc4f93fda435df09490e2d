@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0707c485_9940ee92",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 8890
+      },
+      "writtenOn": "2018-02-15T00:07:31Z",
+      "side": 1,
+      "message": "sys.platform.startswith(\u0027linux\u0027)\n\nseems to be safer, according to https://stackoverflow.com/a/10429736. Apparently the trailing number can change.",
+      "revId": "ebd78efb9a4239db8ccc4f93fda435df09490e2d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
