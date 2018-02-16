@@ -52,6 +52,33 @@ void PopuluateCpuInfo(SystemProfile::CPU* cpu) {
   }
 }
 
+#elif defined(__aarch64__)
+
+#include <sys/auxv.h>
+
+#ifndef HWCAP_CPUID
+#define HWCAP_CPUID (1 << 11)
+#endif
+
+#define read_cpuid(reg) ({ \
+    uint64_t __val; \
+    __asm__ volatile("mrs %0, " #reg : "=r" (__val)); \
+    __val; \
+})
+
+uint32_t CpuidId() {
+  unsigned long hwcaps = getauxval(AT_HWCAP);
+
+  if (!(hwcaps & HWCAP_CPUID)) {
+    return 0;
+  }
+  return read_cpuid(MIDR_EL1);
+}
+
+void PopulateCpuInfo(SystemProfile::CPU* cpu) {
+  cpu->set_signature(CpuidId());
+}
+
 #endif
 
 }  // namespace
@@ -81,7 +108,7 @@ void SystemData::PopulateSystemProfile() {
 #elif defined(__aarch64__)
 
   system_profile_.set_arch(SystemProfile::ARM_64);
-  // TODO(rudominer) Implement CpuInfo on ARM.
+  PopulateCpuInfo(system_profile_.mutable_cpu());
 
 #else
 
