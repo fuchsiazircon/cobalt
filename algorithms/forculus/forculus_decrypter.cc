@@ -27,10 +27,10 @@ using crypto::SymmetricCipher;
 
 ForculusDecrypter::ForculusDecrypter(uint32_t threshold,
                                      std::string ciphertext) :
-  threshold_(threshold), num_seen_(0), ciphertext_(std::move(ciphertext)) {}
+  threshold_(threshold), num_seen_(), ciphertext_(std::move(ciphertext)) {}
 
 ForculusDecrypter::Status ForculusDecrypter::AddObservation(
-    const ForculusObservation& obs) {
+    const ForculusObservation& obs, std::string group_by) {
   if (obs.ciphertext() != ciphertext_) {
     return kWrongCiphertext;
   }
@@ -45,7 +45,7 @@ ForculusDecrypter::Status ForculusDecrypter::AddObservation(
       return kInconsistentPoints;
     }
   }
-  num_seen_++;
+  num_seen_[group_by]++;
   return kOK;
 }
 

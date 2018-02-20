@@ -61,7 +61,7 @@ void AddObservations(ForculusAnalyzer* forculus_analyzer, uint32_t day_index,
     auto observation = Encrypt(day_index, epoch_type, plaintext);
     // Each client adds the same observation |num_copies_per_client| times.
     for (int i = 0; i < num_copies_per_client; i++) {
-       EXPECT_TRUE(forculus_analyzer->AddObservation(day_index, observation));
+       EXPECT_TRUE(forculus_analyzer->AddObservation(day_index, observation, ""));
     }
   }
 }
@@ -114,15 +114,15 @@ TEST(ForculusAnalyzerTest, NoErrors) {
   EXPECT_EQ(3u, results.size());
 
   // Check plaintext1
-  EXPECT_EQ(kThreshold * 5 + kThreshold * 5, results[plaintext1]->total_count);
+  EXPECT_EQ(kThreshold * 5 + kThreshold * 5, results[plaintext1]->total_counts[""]);
   EXPECT_EQ(2u, results[plaintext1]->num_epochs);
 
   // Check plaintext2
-  EXPECT_EQ((kThreshold + 1) * 6, results[plaintext2]->total_count);
+  EXPECT_EQ((kThreshold + 1) * 6, results[plaintext2]->total_counts[""]);
   EXPECT_EQ(1u, results[plaintext2]->num_epochs);
 
   // Check plaintext4
-  EXPECT_EQ((kThreshold + 2) * 8, results[plaintext4]->total_count);
+  EXPECT_EQ((kThreshold + 2) * 8, results[plaintext4]->total_counts[""]);
   EXPECT_EQ(1u, results[plaintext4]->num_epochs);
 
   // Plaintext3 should not be decrypted.
@@ -223,49 +223,49 @@ TEST(ForculusAnalyzerTest, WithErrors) {
   obs.set_point_y("1 y fake");
 
   // Add an observation.
-  EXPECT_TRUE(forculus_analyzer.AddObservation(0, obs));
+  EXPECT_TRUE(forculus_analyzer.AddObservation(0, obs, ""));
   EXPECT_EQ(1u, forculus_analyzer.num_observations());
   EXPECT_EQ(0u, forculus_analyzer.observation_errors());
 
   // Now add another observation with the same ciphertext and x-value
   // but a different y-value. This causes an error.
   obs.set_point_y("2 y fake");
-  EXPECT_FALSE(forculus_analyzer.AddObservation(0, obs));
+  EXPECT_FALSE(forculus_analyzer.AddObservation(0, obs, ""));
   EXPECT_EQ(1u, forculus_analyzer.num_observations());
   EXPECT_EQ(1u, forculus_analyzer.observation_errors());
 
   // The whole ciphertext is considered corupt now so even changing to
   // a differnt x value still yields an error.
   obs.set_point_x("2 x fake");
-  EXPECT_FALSE(forculus_analyzer.AddObservation(0, obs));
+  EXPECT_FALSE(forculus_analyzer.AddObservation(0, obs, ""));
   EXPECT_EQ(1u, forculus_analyzer.num_observations());
   EXPECT_EQ(2u, forculus_analyzer.observation_errors());
 
   // Adding an observation for a different epoch succeeds.
   obs.set_point_x("1 x fake");
   obs.set_point_y("1 y fake");
-  EXPECT_TRUE(forculus_analyzer.AddObservation(1, obs));
+  EXPECT_TRUE(forculus_analyzer.AddObservation(1, obs, ""));
   EXPECT_EQ(2u, forculus_analyzer.num_observations());
   EXPECT_EQ(2u, forculus_analyzer.observation_errors());
 
   // Adding a second obseration for epoch 1 also succeeds.
   obs.set_point_x("2 x fake");
   obs.set_point_y("2 y fake");
-  EXPECT_TRUE(forculus_analyzer.AddObservation(1, obs));
+  EXPECT_TRUE(forculus_analyzer.AddObservation(1, obs, ""));
   EXPECT_EQ(3u, forculus_analyzer.num_observations());
   EXPECT_EQ(2u, forculus_analyzer.observation_errors());
 
   // Adding a third obseration for epoch 1 invokes a decryption which fails.
   obs.set_point_x("3 x fake");
   obs.set_point_y("3 y fake");
-  EXPECT_FALSE(forculus_analyzer.AddObservation(1, obs));
+  EXPECT_FALSE(forculus_analyzer.AddObservation(1, obs, ""));
   EXPECT_EQ(3u, forculus_analyzer.num_observations());
   EXPECT_EQ(3u, forculus_analyzer.observation_errors());
 
   // Adding a fourth obseration for epoch 1 also fails.
   obs.set_point_x("4 x fake");
   obs.set_point_y("4 y fake");
-  EXPECT_FALSE(forculus_analyzer.AddObservation(1, obs));
+  EXPECT_FALSE(forculus_analyzer.AddObservation(1, obs, ""));
   EXPECT_EQ(3u, forculus_analyzer.num_observations());
   EXPECT_EQ(4u, forculus_analyzer.observation_errors());
 
