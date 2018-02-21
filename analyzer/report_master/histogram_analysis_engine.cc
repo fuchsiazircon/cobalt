@@ -218,28 +218,31 @@ class BasicRapporAdapter : public DecoderAdapter {
 
   bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs,
                               std::string group_by) override {
-    return analyzer_->AddObservation(obs.basic_rappor());
+    return analyzer_->AddObservation(obs.basic_rappor(), group_by);
   }
 
   grpc::Status PerformAnalysis(std::vector<ReportRow>* results) override {
-    auto category_results = analyzer_->Analyze();
-    for (auto& category_result : category_results) {
-      results->emplace_back();
-      HistogramReportRow* row = results->back().mutable_histogram();
-      row->mutable_value()->Swap(&category_result.category);
-      // If the value is of type INDEX, meaning that it represents an index
-      // into some enumerated set defined outside of the Cobalt configuration,
-      // then check whether we were given an index label for this index and
-      // if so attach the label to the report row.
-      if (index_labels_ != nullptr &&
-          row->value().data_case() == ValuePart::kIndexValue) {
-        auto iter = index_labels_->labels().find(row->value().index_value());
-        if (iter != index_labels_->labels().end()) {
-          row->set_label(iter->second);
+    auto grouped_category_results = analyzer_->Analyze();
+    for (auto& category_results : grouped_category_results) {
+      for (auto& category_result : category_results.second) {
+        results->emplace_back();
+        HistogramReportRow* row = results->back().mutable_histogram();
+        row->set_group_by(category_results.first);
+        row->mutable_value()->Swap(&category_result.category);
+        // If the value is of type INDEX, meaning that it represents an index
+        // into some enumerated set defined outside of the Cobalt configuration,
+        // then check whether we were given an index label for this index and
+        // if so attach the label to the report row.
+        if (index_labels_ != nullptr &&
+            row->value().data_case() == ValuePart::kIndexValue) {
+          auto iter = index_labels_->labels().find(row->value().index_value());
+          if (iter != index_labels_->labels().end()) {
+            row->set_label(iter->second);
+          }
         }
+        row->set_count_estimate(category_result.count_estimate);
+        row->set_std_error(category_result.std_error);
       }
-      row->set_count_estimate(category_result.count_estimate);
-      row->set_std_error(category_result.std_error);
     }
     // TODO(rudominer) We are not using some of the data that the
     // BasicRapporAnalyzer can return to us such as observation_errors().
