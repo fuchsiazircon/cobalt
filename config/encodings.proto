@@ -161,3 +161,10 @@ message EncodingConfig {
 message RegisteredEncodings {
   repeated EncodingConfig element = 1;
 }
+
+enum SystemProfileField {
+  OS = 0;
+  ARCH = 1;
+  CPU_VENDOR = 2;
+  CPU_SIGNATURE = 3;
+}

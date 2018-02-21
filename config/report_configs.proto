@@ -209,6 +209,9 @@ message ReportConfig {
   // should also be set in order to enable the automatic generation of
   // reports.
   repeated ReportExportConfig export_configs = 11;
+
+  // This is the list of SystemProfileFields to use for correlating the report.
+  repeated SystemProfileField system_profile_field = 12;
 }
 
 // Constains the list of all ReportConfig that are registered in the
