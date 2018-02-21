@@ -42,7 +42,8 @@ BasicRapporAnalyzer::BasicRapporAnalyzer(const BasicRapporConfig& config)
   num_encoding_bytes_ = (config_->num_bits() + 7) / 8;
 }
 
-bool BasicRapporAnalyzer::AddObservation(const BasicRapporObservation& obs) {
+bool BasicRapporAnalyzer::AddObservation(const BasicRapporObservation& obs,
+                                         std::string group_by) {
   if (!config_->valid()) {
     LOG_STACKDRIVER_COUNT_METRIC(ERROR, kAddObservationFailure)
         << "BasicRapporConfig is invalid";

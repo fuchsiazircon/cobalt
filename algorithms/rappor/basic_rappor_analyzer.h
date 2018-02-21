@@ -40,7 +40,7 @@ class BasicRapporAnalyzer {
   // Returns true to indicate the observation was added without error and
   // so num_observations() was incremented or false to indicate there was
   // an error and so observation_errors() was incremented.
-  bool AddObservation(const BasicRapporObservation& obs);
+  bool AddObservation(const BasicRapporObservation& obs, std::string group_by);
 
   // The number of times that AddObservation() was invoked minus the value
   // of observation_errors().
@@ -53,7 +53,7 @@ class BasicRapporAnalyzer {
   size_t observation_errors() const { return observation_errors_; }
 
   // The number of categories being analyzed.
-  size_t num_categories() const { return category_counts_.size();}
+  size_t num_categories() const { return category_counts_.size(); }
 
   struct CategoryResult {
     ValuePart category;
