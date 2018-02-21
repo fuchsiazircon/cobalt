@@ -109,27 +109,32 @@ class ForculusAdapter : public DecoderAdapter {
                   const cobalt::ForculusConfig& config)
       : report_id_(report_id), analyzer_(new ForculusAnalyzer(config)) {}
 
-  bool ProcessObservationPart(uint32_t day_index,
-                              const ObservationPart& obs) override {
-    return analyzer_->AddObservation(day_index, obs.forculus(), "");
+  bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs,
+                              cobalt::SystemProfile profile) override {
+    std::string grouping;
+    profile.SerializeToString(&grouping);
+    return analyzer_->AddObservation(day_index, obs.forculus(), grouping);
   }
 
   grpc::Status PerformAnalysis(std::vector<ReportRow>* results) override {
     auto result_map = analyzer_->TakeResults();
     results->clear();
     for (const auto& pair : result_map) {
-      ValuePart value_part;
-      if (!value_part.ParseFromString(pair.first)) {
-        LOG_STACKDRIVER_COUNT_METRIC(ERROR,
-                                     kForculusAdapterPerformAnalysisFailure)
-            << "Bad value. Could not parse as ValuePart: " << pair.first
-            << "report_id=" << ReportStore::ToString(report_id_);
-        continue;
+      for (const auto& count : pair.second->total_counts) {
+        ValuePart value_part;
+        if (!value_part.ParseFromString(pair.first)) {
+          LOG_STACKDRIVER_COUNT_METRIC(ERROR,
+                                       kForculusAdapterPerformAnalysisFailure)
+              << "Bad value. Could not parse as ValuePart: " << pair.first
+              << "report_id=" << ReportStore::ToString(report_id_);
+          continue;
+        }
+        results->emplace_back();
+        HistogramReportRow* row = results->back().mutable_histogram();
+        row->mutable_value()->Swap(&value_part);
+        row->set_count_estimate(count.second);
+        row->mutable_system_profile()->ParseFromString(count.first);
       }
-      results->emplace_back();
-      HistogramReportRow* row = results->back().mutable_histogram();
-      row->mutable_value()->Swap(&value_part);
-      row->set_count_estimate(pair.second->total_counts[""]);
       // TODO(rudominer) We are not using some of the data that the
       // ForculusAnalyzer can return to us such as observation_errors().
       // Consider adding monitoring around this.
@@ -159,9 +164,11 @@ class RapporAdapter : public DecoderAdapter {
         analyzer_(new RapporAnalyzer(config, candidates)),
         candidates_(candidates) {}
 
-  bool ProcessObservationPart(uint32_t day_index,
-                              const ObservationPart& obs) override {
-    return analyzer_->AddObservation(obs.rappor(), "");
+  bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs,
+                              cobalt::SystemProfile profile) override {
+    std::string grouping;
+    profile.SerializeToString(&grouping);
+    return analyzer_->AddObservation(obs.rappor(), grouping);
   }
 
   grpc::Status PerformAnalysis(std::vector<ReportRow>* results) override {
@@ -185,6 +192,7 @@ class RapporAdapter : public DecoderAdapter {
       v.set_string_value(candidates_->candidates(candidate_index++));
       row->mutable_value()->Swap(&v);
       row->set_count_estimate(candidate_result.count_estimate);
+      row->mutable_system_profile()->ParseFromString(candidate_result.group);
       row->set_std_error(candidate_result.std_error);
     }
     // TODO(rudominer) We are not using some of the data that the
@@ -213,30 +221,35 @@ class BasicRapporAdapter : public DecoderAdapter {
         analyzer_(new BasicRapporAnalyzer(config)),
         index_labels_(index_labels) {}
 
-  bool ProcessObservationPart(uint32_t day_index,
-                              const ObservationPart& obs) override {
-    return analyzer_->AddObservation(obs.basic_rappor(), "");
+  bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs,
+                              cobalt::SystemProfile profile) override {
+    std::string grouping;
+    profile.SerializeToString(&grouping);
+    return analyzer_->AddObservation(obs.basic_rappor(), grouping);
   }
 
   grpc::Status PerformAnalysis(std::vector<ReportRow>* results) override {
-    auto category_results = analyzer_->Analyze()[""];
-    for (auto& category_result : category_results) {
-      results->emplace_back();
-      HistogramReportRow* row = results->back().mutable_histogram();
-      row->mutable_value()->Swap(&category_result.category);
-      // If the value is of type INDEX, meaning that it represents an index
-      // into some enumerated set defined outside of the Cobalt configuration,
-      // then check whether we were given an index label for this index and
-      // if so attach the label to the report row.
-      if (index_labels_ != nullptr &&
-          row->value().data_case() == ValuePart::kIndexValue) {
-        auto iter = index_labels_->labels().find(row->value().index_value());
-        if (iter != index_labels_->labels().end()) {
-          row->set_label(iter->second);
+    auto grouped_category_results = analyzer_->Analyze();
+    for (auto& category_results : grouped_category_results) {
+      for (auto& category_result : category_results.second) {
+        results->emplace_back();
+        HistogramReportRow* row = results->back().mutable_histogram();
+        row->mutable_system_profile()->ParseFromString(category_results.first);
+        row->mutable_value()->Swap(&category_result.category);
+        // If the value is of type INDEX, meaning that it represents an index
+        // into some enumerated set defined outside of the Cobalt configuration,
+        // then check whether we were given an index label for this index and
+        // if so attach the label to the report row.
+        if (index_labels_ != nullptr &&
+            row->value().data_case() == ValuePart::kIndexValue) {
+          auto iter = index_labels_->labels().find(row->value().index_value());
+          if (iter != index_labels_->labels().end()) {
+            row->set_label(iter->second);
+          }
         }
+        row->set_count_estimate(category_result.count_estimate);
+        row->set_std_error(category_result.std_error);
       }
-      row->set_count_estimate(category_result.count_estimate);
-      row->set_std_error(category_result.std_error);
     }
     // TODO(rudominer) We are not using some of the data that the
     // BasicRapporAnalyzer can return to us such as observation_errors().
@@ -263,8 +276,8 @@ class NoOpAdapter : public DecoderAdapter {
               const IndexLabels* index_labels)
       : report_id_(report_id), config_(config), index_labels_(index_labels) {}
 
-  bool ProcessObservationPart(uint32_t day_index,
-                              const ObservationPart& obs) override {
+  bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs,
+                              cobalt::SystemProfile profile) override {
     std::string serialized_value;
     if (!obs.unencoded().unencoded_value().SerializeToString(
             &serialized_value)) {
@@ -348,8 +361,8 @@ class NoOpIntBucketDistributionAdapter : public DecoderAdapter {
         config_(config),
         int_bucket_config_(std::move(int_bucket_config)) {}
 
-  bool ProcessObservationPart(uint32_t day_index,
-                              const ObservationPart& obs) override {
+  bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs,
+                              cobalt::SystemProfile profile) override {
     if (obs.value_case() != ObservationPart::kUnencoded) {
       LOG_STACKDRIVER_COUNT_METRIC(
           ERROR, kNoOpIntBucketDistributionAdapterProcessObservationPartFailure)
@@ -416,12 +429,13 @@ HistogramAnalysisEngine::HistogramAnalysisEngine(
       analyzer_config_(analyzer_config) {}
 
 bool HistogramAnalysisEngine::ProcessObservationPart(
-    uint32_t day_index, const ObservationPart& obs) {
+    uint32_t day_index, const ObservationPart& obs,
+    cobalt::SystemProfile profile) {
   DecoderAdapter* decoder = GetDecoder(obs);
   if (!decoder) {
     return false;
   }
-  return decoder->ProcessObservationPart(day_index, obs);
+  return decoder->ProcessObservationPart(day_index, obs, profile);
 }
 
 // Note that despite the comments in histogram_analysis_engine.h, version 0.1 of
