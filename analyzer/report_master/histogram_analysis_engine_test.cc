@@ -369,7 +369,7 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
     std::unique_ptr<Observation> observation =
         MakeStringObservation(string_value, encoding_config_id);
     return analysis_engine_->ProcessObservationPart(
-        kDayIndex, observation->parts().at(kPartName));
+        kDayIndex, observation->parts().at(kPartName), "");
   }
 
   // Makes an Observation with one INDEX part which has the given
@@ -381,7 +381,7 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
     std::unique_ptr<Observation> observation =
         MakeIndexObservation(index, encoding_config_id);
     return analysis_engine_->ProcessObservationPart(
-        kDayIndex, observation->parts().at(kPartName));
+        kDayIndex, observation->parts().at(kPartName), "");
   }
 
   // Makes an Observation with one INT part which has the given |value|, using
@@ -393,7 +393,7 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
     std::unique_ptr<Observation> observation =
         MakeBucketedIntObservation(value, encoding_config_id);
     return analysis_engine_->ProcessObservationPart(
-        kDayIndex, observation->parts().at(kPartName));
+        kDayIndex, observation->parts().at(kPartName), "");
   }
 
   // Makes an Observation with one IntBucketDistribution part which has the
@@ -406,7 +406,7 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
     std::unique_ptr<Observation> observation =
         MakeIntBucketDistributionObservation(counts, encoding_config_id);
     return analysis_engine_->ProcessObservationPart(
-        kDayIndex, observation->parts().at(kPartName));
+        kDayIndex, observation->parts().at(kPartName), "");
   }
 
   // Invokes MakeAndProcessStringObservationPart many times using the Forculus
