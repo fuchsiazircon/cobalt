@@ -47,7 +47,8 @@ ForculusAnalyzer::ForculusAnalyzer(const cobalt::ForculusConfig& config)
     : config_(config) {}
 
 bool ForculusAnalyzer::AddObservation(uint32_t day_index,
-                                      const ForculusObservation& obs) {
+                                      const ForculusObservation& obs,
+                                      std::string group_by) {
   // Compute the epoch_index from the day_index.
   uint32_t epoch_index =
       EpochIndexFromDayIndex(day_index, config_.epoch_type());
@@ -61,14 +62,14 @@ bool ForculusAnalyzer::AddObservation(uint32_t day_index,
     // new ForculusDecrypter and a new entry.
     std::unique_ptr<ForculusDecrypter> decrypter(
         new ForculusDecrypter(config_.threshold(), obs.ciphertext()));
-    decrypter->AddObservation(obs);
+    decrypter->AddObservation(obs, group_by);
     decryption_map_.emplace(group_key, DecrypterResult(std::move(decrypter)));
   } else {
     // There is already an entry in encryption map.
     DecrypterResult& decrypter_result = decryption_map_iter->second;
     if (decrypter_result.result_info) {
       // The ciphertext has already been decrypted. Just increment the count.
-      decrypter_result.result_info->total_count++;
+      decrypter_result.result_info->total_counts[group_by]++;
     } else {
       // The ciphertext has not yet been decrypted. Add this additional
       // observation and let's see if that pushes us over the threshold.
@@ -81,7 +82,7 @@ bool ForculusAnalyzer::AddObservation(uint32_t day_index,
         observation_errors_++;
         return false;
       }
-      if (decrypter_result.decrypter->AddObservation(obs) !=
+      if (decrypter_result.decrypter->AddObservation(obs, group_by) !=
           ForculusDecrypter::kOK) {
         // Delete the Decrypter object. It is in an inconsistent state.
         LOG_STACKDRIVER_COUNT_METRIC(ERROR, kAddObservationFailure)
@@ -103,7 +104,8 @@ bool ForculusAnalyzer::AddObservation(uint32_t day_index,
           observation_errors_++;
           return false;
         }
-        uint32_t num_seen = decrypter_result.decrypter->num_seen();
+        std::map<std::string, uint32_t> num_seen =
+            decrypter_result.decrypter->num_seen();
 
         // Delete the Decrypter object. It has done its job and we don't need
         // it anymore.
@@ -128,7 +130,9 @@ bool ForculusAnalyzer::AddObservation(uint32_t day_index,
           // recovered text was seen in a different epoch.
           auto& result_info = results_iter->second;
           result_info->num_epochs++;
-          result_info->total_count += num_seen;
+          for (const auto& count : num_seen) {
+            result_info->total_counts[count.first] += count.second;
+          }
           // Keep a non-owned pointer to result_info in the decrypter_map
           // so we can find it quickly the next time we get another observation
           // with the same group_key.
