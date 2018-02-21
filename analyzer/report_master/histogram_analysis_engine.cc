@@ -109,27 +109,30 @@ class ForculusAdapter : public DecoderAdapter {
                   const cobalt::ForculusConfig& config)
       : report_id_(report_id), analyzer_(new ForculusAnalyzer(config)) {}
 
-  bool ProcessObservationPart(uint32_t day_index,
-                              const ObservationPart& obs) override {
-    return analyzer_->AddObservation(day_index, obs.forculus(), "");
+  bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs,
+                              std::string group_by) override {
+    return analyzer_->AddObservation(day_index, obs.forculus(), group_by);
   }
 
   grpc::Status PerformAnalysis(std::vector<ReportRow>* results) override {
     auto result_map = analyzer_->TakeResults();
     results->clear();
     for (const auto& pair : result_map) {
-      ValuePart value_part;
-      if (!value_part.ParseFromString(pair.first)) {
-        LOG_STACKDRIVER_COUNT_METRIC(ERROR,
-                                     kForculusAdapterPerformAnalysisFailure)
-            << "Bad value. Could not parse as ValuePart: " << pair.first
-            << "report_id=" << ReportStore::ToString(report_id_);
-        continue;
+      for (const auto& count : pair.second->total_counts) {
+        ValuePart value_part;
+        if (!value_part.ParseFromString(pair.first)) {
+          LOG_STACKDRIVER_COUNT_METRIC(ERROR,
+                                       kForculusAdapterPerformAnalysisFailure)
+              << "Bad value. Could not parse as ValuePart: " << pair.first
+              << "report_id=" << ReportStore::ToString(report_id_);
+          continue;
+        }
+        results->emplace_back();
+        HistogramReportRow* row = results->back().mutable_histogram();
+        row->mutable_value()->Swap(&value_part);
+        row->set_count_estimate(count.second);
+        row->set_group_by(count.first);
       }
-      results->emplace_back();
-      HistogramReportRow* row = results->back().mutable_histogram();
-      row->mutable_value()->Swap(&value_part);
-      row->set_count_estimate(pair.second->total_counts[""]);
       // TODO(rudominer) We are not using some of the data that the
       // ForculusAnalyzer can return to us such as observation_errors().
       // Consider adding monitoring around this.
@@ -159,8 +162,8 @@ class RapporAdapter : public DecoderAdapter {
         analyzer_(new RapporAnalyzer(config, candidates)),
         candidates_(candidates) {}
 
-  bool ProcessObservationPart(uint32_t day_index,
-                              const ObservationPart& obs) override {
+  bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs,
+                              std::string group_by) override {
     return analyzer_->AddObservation(obs.rappor());
   }
 
@@ -213,8 +216,8 @@ class BasicRapporAdapter : public DecoderAdapter {
         analyzer_(new BasicRapporAnalyzer(config)),
         index_labels_(index_labels) {}
 
-  bool ProcessObservationPart(uint32_t day_index,
-                              const ObservationPart& obs) override {
+  bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs,
+                              std::string group_by) override {
     return analyzer_->AddObservation(obs.basic_rappor());
   }
 
@@ -263,8 +266,8 @@ class NoOpAdapter : public DecoderAdapter {
               const IndexLabels* index_labels)
       : report_id_(report_id), config_(config), index_labels_(index_labels) {}
 
-  bool ProcessObservationPart(uint32_t day_index,
-                              const ObservationPart& obs) override {
+  bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs,
+                              std::string group_by) override {
     std::string serialized_value;
     if (!obs.unencoded().unencoded_value().SerializeToString(
             &serialized_value)) {
@@ -348,8 +351,8 @@ class NoOpIntBucketDistributionAdapter : public DecoderAdapter {
         config_(config),
         int_bucket_config_(std::move(int_bucket_config)) {}
 
-  bool ProcessObservationPart(uint32_t day_index,
-                              const ObservationPart& obs) override {
+  bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs,
+                              std::string group_by) override {
     if (obs.value_case() != ObservationPart::kUnencoded) {
       LOG_STACKDRIVER_COUNT_METRIC(
           ERROR, kNoOpIntBucketDistributionAdapterProcessObservationPartFailure)
@@ -415,13 +418,14 @@ HistogramAnalysisEngine::HistogramAnalysisEngine(
       metric_part_(metric_part),
       analyzer_config_(analyzer_config) {}
 
-bool HistogramAnalysisEngine::ProcessObservationPart(
-    uint32_t day_index, const ObservationPart& obs) {
+bool HistogramAnalysisEngine::ProcessObservationPart(uint32_t day_index,
+                                                     const ObservationPart& obs,
+                                                     std::string group_by) {
   DecoderAdapter* decoder = GetDecoder(obs);
   if (!decoder) {
     return false;
   }
-  return decoder->ProcessObservationPart(day_index, obs);
+  return decoder->ProcessObservationPart(day_index, obs, group_by);
 }
 
 // Note that despite the comments in histogram_analysis_engine.h, version 0.1 of

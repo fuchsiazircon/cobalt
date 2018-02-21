@@ -34,24 +34,24 @@ import "google/protobuf/timestamp.proto";
 // fetch both one-off, manually-requested reports and regularly scheduled
 // reports.
 service ReportMaster {
-
   // Requests that the ReportMaster start to generate a new one-off report. The
   // |report_id| returned in the response may be used to query the progress
   // and results. Note: This method may not be used to start a RAW_DUMP
   // report. Those may only be started via Cobalt's Report Scheduler.
-  rpc StartReport (StartReportRequest) returns
-      (StartReportResponse) {}
+  rpc StartReport(StartReportRequest) returns (StartReportResponse) {
+  }
 
   // Fetches a report and its metadata by ID. If the report generation is not
   // yet complete then only the metadata is returned.
-  rpc GetReport(GetReportRequest) returns (Report) {}
+  rpc GetReport(GetReportRequest) returns (Report) {
+  }
 
   // Queries for the list of all reports that exist in the system for the
   // specified ReportConfig that were created over the specified time span.
   // Uses server streaming to return the results. The results are returned in
   // chronological order of report creation time.
-  rpc QueryReports(QueryReportsRequest)
-      returns (stream QueryReportsResponse) {}
+  rpc QueryReports(QueryReportsRequest) returns (stream QueryReportsResponse) {
+  }
 }
 
 // The request message for StartReport.
@@ -115,7 +115,7 @@ message ReportMetadata {
   // ReportConfig this is a report for.
   uint32 customer_id = 2;
   uint32 project_id = 3;
-  uint32 report_config_id= 4;
+  uint32 report_config_id = 4;
 
   // The current state of the report generation.
   ReportState state = 5;
@@ -228,6 +228,10 @@ message HistogramReportRow {
   // because 1.96 ~= z_{.025} meaning that P(Z > 1.96) ~= 0.025 where
   // Z ~ Normal(0, 1).
   float std_error = 3;
+
+  // The string that a particular row was grouped by. Should be a string encoded
+  // SystemProfile
+  string group_by = 5;
 }
 
 // A single row of a JOINT report.
@@ -244,7 +248,6 @@ message RawDumpReportRow {
   // the order of the |variable|s in the ReportConfig.
   repeated ValuePart values = 1;
 }
-
 
 // What state is the report generation in?
 enum ReportState {
@@ -271,7 +274,3 @@ message InfoMessage {
   google.protobuf.Timestamp timestamp = 1;
   string message = 2;
 }
-
-
-
-
