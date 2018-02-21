@@ -193,7 +193,6 @@ message ReportConfig {
   // be consistent with the type of report.
   repeated ReportVariable variable = 8;
 
-
   DifferentialPrivacyConfig dp_config = 9;
 
   // If this field is set it means that the ReportMaster should generate reports
@@ -209,6 +208,9 @@ message ReportConfig {
   // should also be set in order to enable the automatic generation of
   // reports.
   repeated ReportExportConfig export_configs = 11;
+
+  // This is the list of SystemProfileFields to use for correlating the report.
+  repeated SystemProfileField system_profile_field = 12;
 }
 
 // Constains the list of all ReportConfig that are registered in the
@@ -217,4 +219,3 @@ message ReportConfig {
 message RegisteredReports {
   repeated ReportConfig element = 1;
 }
-
