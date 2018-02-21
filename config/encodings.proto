@@ -33,7 +33,6 @@ enum EpochType {
   MONTH = 2;
 }
 
-
 ///////////////////////////////////////////////////////////////
 // Messages that describe the configuration of an encoding.
 // These are registered in the Cobalt Config Database and consumed
@@ -160,4 +159,11 @@ message EncodingConfig {
 // from a text file.
 message RegisteredEncodings {
   repeated EncodingConfig element = 1;
+}
+
+enum SystemProfileField {
+  OS = 0;
+  ARCH = 1;
+  CPU_VENDOR = 2;
+  CPU_SIGNATURE = 3;
 }
