@@ -38,12 +38,12 @@ ForculusObservation Encrypt(const std::string& plaintext) {
 
   // Construct an Encrypter.
   ForculusEncrypter encrypter(config, 0, 0, 0, "",
-      ClientSecret::GenerateNewSecret());
+                              ClientSecret::GenerateNewSecret());
 
   // Invoke Encrypt() and check the status.
   ForculusObservation obs;
   EXPECT_EQ(ForculusEncrypter::kOK,
-      encrypter.Encrypt(plaintext, kDayIndex, &obs));
+            encrypter.Encrypt(plaintext, kDayIndex, &obs));
   return obs;
 }
 
@@ -57,12 +57,12 @@ ForculusObservation EncryptValue(const ValuePart& value) {
 
   // Construct an Encrypter.
   ForculusEncrypter encrypter(config, 0, 0, 0, "",
-      ClientSecret::GenerateNewSecret());
+                              ClientSecret::GenerateNewSecret());
 
   // Invoke EncryptValue() and check the status.
   ForculusObservation obs;
   EXPECT_EQ(ForculusEncrypter::kOK,
-      encrypter.EncryptValue(value, kDayIndex, &obs));
+            encrypter.EncryptValue(value, kDayIndex, &obs));
   return obs;
 }
 
@@ -78,11 +78,17 @@ TEST(ForculusDecrypterTest, TestSuccessfulDecryption) {
     } else {
       EXPECT_EQ(decrypter->ciphertext(), observation.ciphertext());
     }
-    decrypter->AddObservation(observation);
+    if (i < 5) {
+      decrypter->AddObservation(observation, "group1");
+    } else {
+      decrypter->AddObservation(observation, "group2");
+    }
   }
   std::string recovered_text;
   EXPECT_EQ(ForculusDecrypter::kOK, decrypter->Decrypt(&recovered_text));
   EXPECT_EQ(plaintext, recovered_text);
+  EXPECT_EQ(5u, decrypter->num_seen()["group1"]);
+  EXPECT_EQ(kThreshold - 5u, decrypter->num_seen()["group2"]);
 }
 
 // This function is similar to TestSuccesfulDecryption above except that it
@@ -97,7 +103,7 @@ void DoDecryptValueTest(const ValuePart& value) {
     } else {
       EXPECT_EQ(decrypter->ciphertext(), observation.ciphertext());
     }
-    decrypter->AddObservation(observation);
+    decrypter->AddObservation(observation, "");
   }
   std::string recovered_text;
   EXPECT_EQ(ForculusDecrypter::kOK, decrypter->Decrypt(&recovered_text));
@@ -105,19 +111,19 @@ void DoDecryptValueTest(const ValuePart& value) {
   recovered_value.ParseFromString(recovered_text);
   switch (value.data_case()) {
     case ValuePart::kStringValue:
-    EXPECT_EQ(value.string_value(), recovered_value.string_value());
-    break;
+      EXPECT_EQ(value.string_value(), recovered_value.string_value());
+      break;
 
     case ValuePart::kIntValue:
-    EXPECT_EQ(value.int_value(), recovered_value.int_value());
-    break;
+      EXPECT_EQ(value.int_value(), recovered_value.int_value());
+      break;
 
     case ValuePart::kBlobValue:
-    EXPECT_EQ(value.blob_value(), recovered_value.blob_value());
-    break;
+      EXPECT_EQ(value.blob_value(), recovered_value.blob_value());
+      break;
 
     default:
-    EXPECT_TRUE(false) << "unexpected case";
+      EXPECT_TRUE(false) << "unexpected case";
   }
 }
 
@@ -159,13 +165,13 @@ TEST(ForculusDecrypterTest, TestErrors) {
 
   // It is ok to add the same observation twice. It will be ignored the
   // second time.
-  EXPECT_EQ(ForculusDecrypter::kOK, decrypter.AddObservation(obs1));
-  EXPECT_EQ(ForculusDecrypter::kOK, decrypter.AddObservation(obs1));
+  EXPECT_EQ(ForculusDecrypter::kOK, decrypter.AddObservation(obs1, ""));
+  EXPECT_EQ(ForculusDecrypter::kOK, decrypter.AddObservation(obs1, ""));
   EXPECT_EQ(1u, decrypter.size());
 
   // Trying to add Obervation 2 will yield kInconsistentPoints.
   EXPECT_EQ(ForculusDecrypter::kInconsistentPoints,
-      decrypter.AddObservation(obs2));
+            decrypter.AddObservation(obs2, ""));
 
   // Trying to decrypt now will yield kNontEnoughPoints.
   std::string plaintext;
@@ -176,12 +182,12 @@ TEST(ForculusDecrypterTest, TestErrors) {
   obs2.set_ciphertext("A different ciphertext");
   obs2.set_point_x("23456");
   EXPECT_EQ(ForculusDecrypter::kWrongCiphertext,
-      decrypter.AddObservation(obs2));
+            decrypter.AddObservation(obs2, ""));
 
   // Fix observation 2 and we can successfully add it.
   obs2.set_ciphertext("A ciphertext");
   obs2.set_point_x("23456");
-  EXPECT_EQ(ForculusDecrypter::kOK, decrypter.AddObservation(obs2));
+  EXPECT_EQ(ForculusDecrypter::kOK, decrypter.AddObservation(obs2, ""));
   EXPECT_EQ(2u, decrypter.size());
 
   // Still not enough points.
@@ -190,15 +196,14 @@ TEST(ForculusDecrypterTest, TestErrors) {
   // Change observation 2 to a third point and add it.
   obs2.set_ciphertext("A ciphertext");
   obs2.set_point_x("45678");
-  EXPECT_EQ(ForculusDecrypter::kOK, decrypter.AddObservation(obs2));
+  EXPECT_EQ(ForculusDecrypter::kOK, decrypter.AddObservation(obs2, ""));
   EXPECT_EQ(3u, decrypter.size());
 
   // Now there are enough points to try to decrypt but the decryption will
   // fail because the ciphertext is not a real ciphertext.
   EXPECT_EQ(ForculusDecrypter::kDecryptionFailed,
-      decrypter.Decrypt(&plaintext));
+            decrypter.Decrypt(&plaintext));
 }
 
 }  // namespace forculus
 }  // namespace cobalt
-
