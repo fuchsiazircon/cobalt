@@ -71,7 +71,7 @@ void AddObservations(ForculusAnalyzer* forculus_analyzer,
         Encrypt(plaintext, encryption_wall_time, encryption_cpu_time);
     auto c_start = std::clock();
     auto t_start = std::chrono::high_resolution_clock::now();
-    EXPECT_TRUE(forculus_analyzer->AddObservation(0, observation));
+    EXPECT_TRUE(forculus_analyzer->AddObservation(0, observation, ""));
     std::clock_t c_end = std::clock();
     auto t_end = std::chrono::high_resolution_clock::now();
     *decryption_wall_time +=
