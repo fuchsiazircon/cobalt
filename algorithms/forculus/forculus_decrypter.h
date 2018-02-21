@@ -76,7 +76,7 @@ class ForculusDecrypter {
   // Returns kInconsistentPoints if the observation has the same x-value as
   // a previous observation but a different y-value. Returns kWrongCiphertext
   // if the observation has the wrong ciphertext.
-  Status AddObservation(const ForculusObservation& obs);
+  Status AddObservation(const ForculusObservation& obs, std::string group_by);
 
   // Returns the number of distinct (x, y) values that have been successfully
   // added. The Decrypt() method may only be invoked after the size is at
@@ -87,7 +87,7 @@ class ForculusDecrypter {
   // kOK. This value differs from the value returned by size() in that if
   // the same (x, y)-value is added twice it will incrument |num_seen| but
   // not |size|.
-  uint32_t num_seen() {
+  std::map<std::string, uint32_t> num_seen() {
     return num_seen_;
   }
 
@@ -106,7 +106,7 @@ class ForculusDecrypter {
 
  private:
   uint32_t threshold_;
-  uint32_t num_seen_;
+  std::map<std::string, uint32_t> num_seen_;
 
   std::string ciphertext_;
 

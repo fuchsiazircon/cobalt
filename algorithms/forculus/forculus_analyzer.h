@@ -73,7 +73,8 @@ class ForculusAnalyzer {
   // so num_observations() was incremented or false to indicate there was
   // an error and so observation_errors() was incremented.
   bool AddObservation(uint32_t day_index,
-                      const ForculusObservation& obs);
+                      const ForculusObservation& obs,
+                      std::string group_by);
 
   // The number of times that AddObservation() was invoked minus the value
   // observation_errors().
@@ -91,8 +92,8 @@ class ForculusAnalyzer {
 
   // A ResultInfo contains info about one particular recovered plaintext.
   struct ResultInfo {
-    explicit ResultInfo(size_t total_count) :
-        total_count(total_count), num_epochs(1) {}
+    explicit ResultInfo(std::map<std::string, uint32_t> total_counts) :
+        total_counts(total_counts), num_epochs(1) {}
 
     // The total number of observations added to this ForculusAnalyzer that
     // decrypted to the plaintext. This is not the number of *distinct encoder
@@ -101,7 +102,7 @@ class ForculusAnalyzer {
     // 100 will be included in the count. (But the number of observations from
     // distinct encoder clients must have been at least equal to the threshold
     // or the value would not have been decrypted at all.)
-    size_t total_count;
+    std::map<std::string, uint32_t> total_counts;
 
     // The number of different epochs that were analyzed that contributed
     // to total_count. For example if the report period were one week and
