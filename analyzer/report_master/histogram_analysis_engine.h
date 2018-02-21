@@ -74,7 +74,8 @@ class HistogramAnalysisEngine {
   //
   // Returns true if the ObservationPart was processed without error or false
   // otherwise.
-  bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs);
+  bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs,
+                              std::string group_by);
 
   // Performs the appropriate analyses on the ObservationParts introduced
   // via ProcessObservationPart(). If the set of observations was heterogeneous
@@ -122,7 +123,8 @@ class DecoderAdapter {
   virtual ~DecoderAdapter() = default;
 
   virtual bool ProcessObservationPart(uint32_t day_index,
-                                      const ObservationPart& obs) = 0;
+                                      const ObservationPart& obs,
+                                      std::string group_by) = 0;
 
   virtual grpc::Status PerformAnalysis(std::vector<ReportRow>* results) = 0;
 };
