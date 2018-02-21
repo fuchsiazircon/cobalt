@@ -228,6 +228,10 @@ message HistogramReportRow {
   // because 1.96 ~= z_{.025} meaning that P(Z > 1.96) ~= 0.025 where
   // Z ~ Normal(0, 1).
   float std_error = 3;
+
+  // The string that a particular row was grouped by. Should be a string encoded
+  // SystemProfile
+  string group_by = 5;
 }
 
 // A single row of a JOINT report.
