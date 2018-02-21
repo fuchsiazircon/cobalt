@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package cobalt;
+
+option go_package = "config";
+
+// This enum will be used to select which field in the SystemProfile will be
+// used for grouping reports.
+enum SystemProfileField {
+  OS = 0;
+  ARCH = 1;
+  BOARD_NAME = 2;
+}

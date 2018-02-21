@@ -20,13 +20,15 @@ add_subdirectory(config_parser)
 cobalt_make_protobuf_cpp_lib(config_proto_lib
                              CONFIG_PROTO_HDRS
                              false
-                             encodings metrics report_configs cobalt_config)
+                             encodings metrics report_configs cobalt_config
+                             metadata)
 
 # Generate Go bindings for the config .proto files.
 cobalt_protobuf_generate_go(generate_config_pb_go_files
                             CONFIG_PB_GO_FILES
                             false
-                            cobalt_config encodings metrics report_configs)
+                            cobalt_config encodings metrics report_configs
+                            metadata)
 
 add_library(buckets_config
             buckets_config.cc
