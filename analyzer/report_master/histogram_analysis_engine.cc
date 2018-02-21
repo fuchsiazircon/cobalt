@@ -111,7 +111,7 @@ class ForculusAdapter : public DecoderAdapter {
 
   bool ProcessObservationPart(uint32_t day_index,
                               const ObservationPart& obs) override {
-    return analyzer_->AddObservation(day_index, obs.forculus());
+    return analyzer_->AddObservation(day_index, obs.forculus(), "");
   }
 
   grpc::Status PerformAnalysis(std::vector<ReportRow>* results) override {
@@ -129,7 +129,7 @@ class ForculusAdapter : public DecoderAdapter {
       results->emplace_back();
       HistogramReportRow* row = results->back().mutable_histogram();
       row->mutable_value()->Swap(&value_part);
-      row->set_count_estimate(pair.second->total_count);
+      row->set_count_estimate(pair.second->total_counts[""]);
       // TODO(rudominer) We are not using some of the data that the
       // ForculusAnalyzer can return to us such as observation_errors().
       // Consider adding monitoring around this.
