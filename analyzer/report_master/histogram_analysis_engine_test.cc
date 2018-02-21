@@ -368,8 +368,9 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
                                            uint32_t encoding_config_id) {
     std::unique_ptr<Observation> observation =
         MakeStringObservation(string_value, encoding_config_id);
+    cobalt::SystemProfile profile;
     return analysis_engine_->ProcessObservationPart(
-        kDayIndex, observation->parts().at(kPartName));
+        kDayIndex, observation->parts().at(kPartName), profile);
   }
 
   // Makes an Observation with one INDEX part which has the given
@@ -380,8 +381,9 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
                                           uint32_t encoding_config_id) {
     std::unique_ptr<Observation> observation =
         MakeIndexObservation(index, encoding_config_id);
+    cobalt::SystemProfile profile;
     return analysis_engine_->ProcessObservationPart(
-        kDayIndex, observation->parts().at(kPartName));
+        kDayIndex, observation->parts().at(kPartName), profile);
   }
 
   // Makes an Observation with one INT part which has the given |value|, using
@@ -392,8 +394,9 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
                                                 uint32_t encoding_config_id) {
     std::unique_ptr<Observation> observation =
         MakeBucketedIntObservation(value, encoding_config_id);
+    cobalt::SystemProfile profile;
     return analysis_engine_->ProcessObservationPart(
-        kDayIndex, observation->parts().at(kPartName));
+        kDayIndex, observation->parts().at(kPartName), profile);
   }
 
   // Makes an Observation with one IntBucketDistribution part which has the
@@ -405,8 +408,9 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
       const std::map<uint32_t, uint64_t>& counts, uint32_t encoding_config_id) {
     std::unique_ptr<Observation> observation =
         MakeIntBucketDistributionObservation(counts, encoding_config_id);
+    cobalt::SystemProfile profile;
     return analysis_engine_->ProcessObservationPart(
-        kDayIndex, observation->parts().at(kPartName));
+        kDayIndex, observation->parts().at(kPartName), profile);
   }
 
   // Invokes MakeAndProcessStringObservationPart many times using the Forculus
