@@ -88,7 +88,7 @@ class BasicRapporAnalyzerTest : public ::testing::Test {
     value.set_string_value(CategoryName(category));
     for (int i = 0; i < num_observations; i++) {
       EXPECT_EQ(kOK, encoder_->Encode(value, &obs));
-      EXPECT_TRUE(analyzer_->AddObservation(obs));
+      EXPECT_TRUE(analyzer_->AddObservation(obs, ""));
     }
   }
 
@@ -96,7 +96,7 @@ class BasicRapporAnalyzerTest : public ::testing::Test {
   // the operation to result in an error.
   void AddObservationExpectFalse(std::string binary_string) {
     EXPECT_FALSE(analyzer_->AddObservation(
-        BasicRapporObservationFromString(binary_string)));
+        BasicRapporObservationFromString(binary_string), ""));
     CheckState(add_good_observation_call_count_,
                ++add_bad_observation_call_count_);
   }
@@ -105,7 +105,7 @@ class BasicRapporAnalyzerTest : public ::testing::Test {
   // the operation to succeed.
   void AddObservation(std::string binary_string) {
     EXPECT_TRUE(analyzer_->AddObservation(
-        BasicRapporObservationFromString(binary_string)));
+        BasicRapporObservationFromString(binary_string), ""));
     CheckState(++add_good_observation_call_count_,
                add_bad_observation_call_count_);
   }
@@ -121,25 +121,25 @@ class BasicRapporAnalyzerTest : public ::testing::Test {
   // Checks that analyzer_ has the expected number observations and errors.
   void CheckState(size_t expected_num_observations,
                   size_t expected_observation_errors) {
-    EXPECT_EQ(expected_num_observations, analyzer_->num_observations());
+    EXPECT_EQ(expected_num_observations, analyzer_->num_observations()[""]);
     EXPECT_EQ(expected_observation_errors, analyzer_->observation_errors());
   }
 
   // Checks that analyzer_ has the expected raw count.
   void ExpectRawCount(size_t index, size_t expected_count) {
-    EXPECT_EQ(expected_count, analyzer_->raw_category_counts()[index]);
+    EXPECT_EQ(expected_count, analyzer_->raw_category_counts().at("")[index]);
   }
 
   // Checks that analyzer_ has the expected raw counts.
   void ExpectRawCounts(std::vector<size_t> expected_counts) {
-    EXPECT_EQ(expected_counts, analyzer_->raw_category_counts());
+    EXPECT_EQ(expected_counts, analyzer_->raw_category_counts().at(""));
   }
 
   // Invokes analyzer_->Analyze() and checks the count and std_error in
   // the given position.
   void AnalyzeAndCheckOnePosition(int position, double expected_estimate,
                                   double expected_std_err) {
-    auto results = analyzer_->Analyze();
+    auto results = analyzer_->Analyze()[""];
     EXPECT_FLOAT_EQ(expected_estimate, results[position].count_estimate)
         << "position=" << position;
     EXPECT_FLOAT_EQ(expected_std_err, results[position].std_error)
@@ -204,7 +204,7 @@ class BasicRapporAnalyzerTest : public ::testing::Test {
     EncodeAndAdd(1, n - y);
 
     // Analyze
-    auto results = analyzer_->Analyze();
+    auto results = analyzer_->Analyze()[""];
 
     (*accumulated_count_estimate) += results[0].count_estimate;
     (*accumulated_std_err_estimate) += results[0].std_error;
