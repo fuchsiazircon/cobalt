@@ -334,11 +334,12 @@ const (
 	basicRapporIndexEncodingConfigId   = 5
 	noOpEncodingConfigId               = 6
 
-	urlReportConfigId    = 1
-	hourReportConfigId   = 2
-	eventReportConfigId  = 4
-	moduleReportConfigId = 5
-	deviceReportConfigId = 6
+	urlReportConfigId        = 1
+	hourReportConfigId       = 2
+	eventReportConfigId      = 4
+	moduleReportConfigId     = 5
+	deviceReportConfigId     = 6
+	groupedUrlReportConfigId = 7
 
 	hourMetricPartName   = "hour"
 	urlMetricPartName    = "url"
@@ -439,10 +440,10 @@ func init() {
 				panic(fmt.Sprintf("Error deleting observations for metric [%v].", err))
 			}
 		}
-		fmt.Printf("*** Deleting reports from the Report Store at %s;%s for project (%d, %d), report configs %d, %d, %d, %d and %d.\n",
+		fmt.Printf("*** Deleting reports from the Report Store at %s;%s for project (%d, %d), report configs %d, %d, %d, %d, %d and %d.\n",
 			*bigtableProjectName, *bigtableInstanceId, customerId, projectId,
-			urlReportConfigId, hourReportConfigId, eventReportConfigId, moduleReportConfigId, deviceReportConfigId)
-		for _, reportConfigId := range []int{urlReportConfigId, hourReportConfigId, eventReportConfigId, moduleReportConfigId, deviceReportConfigId} {
+			urlReportConfigId, hourReportConfigId, eventReportConfigId, moduleReportConfigId, deviceReportConfigId, groupedUrlReportConfigId)
+		for _, reportConfigId := range []int{urlReportConfigId, hourReportConfigId, eventReportConfigId, moduleReportConfigId, deviceReportConfigId, groupedUrlReportConfigId} {
 			if err := invokeBigtableTool("delete_reports", 0, reportConfigId); err != nil {
 				panic(fmt.Sprintf("Error deleting reports [%v].", err))
 			}
@@ -585,6 +586,7 @@ func sendObservations(metricId uint32, values []ValuePart, skipShuffler bool, nu
 		"-shuffler_pk_pem_file", *shufflerPkPemFile,
 		"-logtostderr", fmt.Sprintf("-v=%d", *subProcessVerbosity),
 		"-metric", strconv.Itoa(int(metricId)),
+		"-override_system_profile", "os:FUCHSIA arch:X86_64 cpu:{ vendor_name:\"CobaltE2ETest\" }",
 		"-num_clients", strconv.Itoa(int(numClients)),
 		// We perform the generate-add-send operation repeateCount times. This
 		// allows us to test re-using the same instance of the Cobalt Client
@@ -795,6 +797,16 @@ www.FFFF.com,69.000
 	// Generate the report, fetch it as a CSV, check it.
 	csv := getCSVReport(urlReportConfigId, false, t)
 	if csv != expectedCSV {
+		t.Errorf("Got csv:[%s]", csv)
+	}
+
+	const groupedExpectedCSV = `www.CCCC.com,CobaltE2ETest,20.000
+www.DDDD.com,CobaltE2ETest,21.000
+www.EEEE.com,CobaltE2ETest,44.000
+www.FFFF.com,CobaltE2ETest,69.000
+`
+	csv = getCSVReport(groupedUrlReportConfigId, false, t)
+	if csv != groupedExpectedCSV {
 		t.Errorf("Got csv:[%s]", csv)
 	}
 }
