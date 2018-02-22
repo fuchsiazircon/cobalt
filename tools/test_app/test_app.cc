@@ -35,6 +35,7 @@
 #include "encoder/shuffler_client.h"
 #include "gflags/gflags.h"
 #include "glog/logging.h"
+#include "google/protobuf/text_format.h"
 #include "grpc++/grpc++.h"
 #include "util/pem_util.h"
 
@@ -58,6 +59,7 @@ using grpc::ClientContext;
 using grpc::Status;
 using shuffler::Shuffler;
 using util::PemUtil;
+using google::protobuf::TextFormat;
 
 // There are three modes of operation of the Cobalt TestClient program
 // determined by the value of this flag.
@@ -129,6 +131,8 @@ DEFINE_uint32(num_adds_per_observation, 1,
               "Number of times each Observation should be added to the "
               "envelope. Setting this to more than 1 allows us to test "
               "idempotency.");
+
+DEFINE_string(override_system_profile, "", "A textproto of a system profile override to use");
 
 namespace {
 
@@ -508,6 +512,11 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(int argc, char* argv[]) {
   }
 
   std::unique_ptr<SystemData> system_data(new SystemData());
+  if (!FLAGS_override_system_profile.empty()) {
+    SystemProfile profile;
+    CHECK(TextFormat::ParseFromString(FLAGS_override_system_profile, &profile)) << "Unable to parse supplied SystemProfile override. " << FLAGS_override_system_profile;
+    system_data->OverrideSystemProfile(profile);
+  }
 
   auto test_app = std::unique_ptr<TestApp>(new TestApp(
       project_context, analyzer_client, shuffler_client, std::move(system_data),
