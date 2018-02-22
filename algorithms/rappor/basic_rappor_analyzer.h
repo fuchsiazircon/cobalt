@@ -40,11 +40,11 @@ class BasicRapporAnalyzer {
   // Returns true to indicate the observation was added without error and
   // so num_observations() was incremented or false to indicate there was
   // an error and so observation_errors() was incremented.
-  bool AddObservation(const BasicRapporObservation& obs);
+  bool AddObservation(const BasicRapporObservation& obs, std::string group_by);
 
   // The number of times that AddObservation() was invoked minus the value
   // of observation_errors().
-  size_t num_observations() const { return num_observations_; }
+  std::map<std::string, size_t> num_observations() const { return num_observations_; }
 
   // The number of times that AddObservation() was invoked and the observation
   // was discarded due to an error. If this number is not zero it indicates
@@ -53,7 +53,7 @@ class BasicRapporAnalyzer {
   size_t observation_errors() const { return observation_errors_; }
 
   // The number of categories being analyzed.
-  size_t num_categories() const { return category_counts_.size();}
+  size_t num_categories() const { return category_counts_.size(); }
 
   struct CategoryResult {
     ValuePart category;
@@ -76,22 +76,24 @@ class BasicRapporAnalyzer {
   // AddObservation() and returns the results. The returned vector of
   // CategoryResults will have length equal to the number of categories
   // and will be in the category order specified in the config.
-  std::vector<CategoryResult> Analyze();
+  std::map<std::string, std::vector<CategoryResult>> Analyze();
 
  private:
   friend class BasicRapporAnalyzerTest;
 
   // Gives access to the raw counts for each category based on the observations
   // added via AddObservation(). This is mostly useful for tests.
-  const std::vector<size_t>& raw_category_counts() { return category_counts_; }
+  const std::map<std::string, std::vector<size_t>>& raw_category_counts() { return category_counts_; }
+
+  void EnsureCounterPresent(std::string group);
 
   std::unique_ptr<RapporConfigValidator> config_;
-  size_t num_observations_ = 0;
+  std::map<std::string, size_t> num_observations_;
   size_t observation_errors_ = 0;
 
   // The raw counts for each category based on the observations added
   // via AddObservation().
-  std::vector<size_t> category_counts_;
+  std::map<std::string, std::vector<size_t>> category_counts_;
 
   // The number of bytes used to encode observations. This is a function
   // of the |config_|.
