@@ -215,11 +215,11 @@ class BasicRapporAdapter : public DecoderAdapter {
 
   bool ProcessObservationPart(uint32_t day_index,
                               const ObservationPart& obs) override {
-    return analyzer_->AddObservation(obs.basic_rappor());
+    return analyzer_->AddObservation(obs.basic_rappor(), "");
   }
 
   grpc::Status PerformAnalysis(std::vector<ReportRow>* results) override {
-    auto category_results = analyzer_->Analyze();
+    auto category_results = analyzer_->Analyze()[""];
     for (auto& category_result : category_results) {
       results->emplace_back();
       HistogramReportRow* row = results->back().mutable_histogram();
