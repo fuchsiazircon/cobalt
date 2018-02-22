@@ -34,6 +34,8 @@ namespace rappor {
 // RapporAnalyzer::Analyze() populates a vector of CandidateResults, one for
 // each candidate.
 struct CandidateResult {
+  std::string group;
+
   double count_estimate;
 
   double std_error;
@@ -49,7 +51,7 @@ struct CandidateResult {
 //     be analyzed. The observations must all be for the same metric part and
 //     must have been encoded using the same encoding configuration. More
 //     precisely this means they must be associated with the same customer_id,
-//     project_id, metric_id, encoding_config_id and metric_part_name.
+//     project_id, metric_id, encoding_config_validator_id and metric_part_name.
 //
 // (3) Invoke Analyze() to perform the string RAPPOR analysis and obtain the
 //     results.
@@ -75,7 +77,7 @@ class RapporAnalyzer {
   // been encoded using the RapporConfig passed to the constructor.
   //
   // Returns true to indicate the observation was added without error.
-  bool AddObservation(const RapporObservation& obs);
+  bool AddObservation(const RapporObservation& obs, std::string group_by);
 
   // Performs the string RAPPOR analysis and writes the results to
   // |results_out|. Return OK for success or an error status.
@@ -88,7 +90,7 @@ class RapporAnalyzer {
   grpc::Status Analyze(std::vector<CandidateResult>* results_out);
 
   // Gives access to the underlying BloomBitCounter.
-  const BloomBitCounter& bit_counter() { return bit_counter_; }
+  const std::map<std::string, BloomBitCounter>& bit_counters() { return bit_counters_; }
 
  private:
   friend class RapporAnalyzerTest;
@@ -96,6 +98,8 @@ class RapporAnalyzer {
   // Builds the RAPPOR CandidateMap and the associated sparse matrix based on
   // the data passed to the constructor.
   grpc::Status BuildCandidateMap();
+
+  void EnsureBloomBitCounter(std::string group);
 
   // An instance of Hashes is implicitly associated with a given
   // (candidate, cohort) pair and gives the list of hash values for that pair
@@ -154,11 +158,12 @@ class RapporAnalyzer {
   // See the note at the bottom of rappor_anlayzer.cc for a justification of
   // this formula.
   grpc::Status ExtractEstimatedBitCountRatios(
-      Eigen::VectorXf* est_bit_count_ratios);
+      Eigen::VectorXf* est_bit_count_ratios, std::string group_by);
 
-  BloomBitCounter bit_counter_;
+  std::map<std::string, BloomBitCounter> bit_counters_;
 
-  std::shared_ptr<RapporConfigValidator> config_;
+  RapporConfig config_;
+  std::shared_ptr<RapporConfigValidator> config_validator_;
 
   CandidateMap candidate_map_;
 
