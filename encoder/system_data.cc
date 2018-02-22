@@ -56,7 +56,12 @@ void PopuluateCpuInfo(SystemProfile::CPU* cpu) {
 
 }  // namespace
 
+
 SystemData::SystemData() { PopulateSystemProfile(); }
+
+void SystemData::OverrideSystemProfile(SystemProfile profile) {
+  system_profile_ = profile;
+}
 
 void SystemData::PopulateSystemProfile() {
 #if defined(__linux__)
