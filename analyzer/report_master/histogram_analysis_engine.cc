@@ -164,7 +164,7 @@ class RapporAdapter : public DecoderAdapter {
 
   bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs,
                               std::string group_by) override {
-    return analyzer_->AddObservation(obs.rappor());
+    return analyzer_->AddObservation(obs.rappor(), "");
   }
 
   grpc::Status PerformAnalysis(std::vector<ReportRow>* results) override {
