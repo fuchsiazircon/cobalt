@@ -35,6 +35,8 @@ class SystemData : public SystemDataInterface {
     return system_profile_;
   }
 
+  void OverrideSystemProfile(SystemProfile profile);
+
  private:
   void PopulateSystemProfile();
 
