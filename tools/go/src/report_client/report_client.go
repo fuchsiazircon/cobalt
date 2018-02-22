@@ -25,6 +25,7 @@ import (
 	"io"
 	"math"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -270,6 +271,8 @@ type ReportRowStrings struct {
 	// is useful to a user and we might want to omit it in a printed
 	// report. This is determined by heuristic.
 	isEmpty bool
+
+	groupBy string
 }
 
 // Returns a ReportRowStrings for the given ReportRow.
@@ -302,6 +305,25 @@ func HistogramReportRowToStrings(row *report_master.HistogramReportRow) ReportRo
 	// give the user little useful information and so it may be better to not print
 	// the row. To indicate this we mark the row as "empty."
 	rowStrings.isEmpty = rowUsesIndex && row.Label == "" && rowStrings.countEstimate == "0.000"
+
+	profile := row.SystemProfile
+	if profile != nil {
+		if profile.Os != cobalt.SystemProfile_UNKNOWN_OS {
+			rowStrings.groupBy += cobalt.SystemProfile_OS_name[int32(profile.Os)]
+		}
+		if profile.Arch != cobalt.SystemProfile_UNKNOWN_ARCH {
+			rowStrings.groupBy += cobalt.SystemProfile_ARCH_name[int32(profile.Arch)]
+		}
+		if profile.GetCpu() != nil {
+			rowStrings.groupBy += profile.GetCpu().VendorName
+			if profile.GetCpu().Signature != 0 {
+				rowStrings.groupBy += strconv.FormatInt(int64(profile.GetCpu().Signature), 10)
+			}
+		}
+		if profile.BoardName != "" {
+			rowStrings.groupBy += profile.BoardName
+		}
+	}
 
 	return rowStrings
 }
@@ -396,12 +418,33 @@ func CompareValueParts(v1, v2 *cobalt.ValuePart) int {
 
 }
 
+func compareSystemProfile(a, b *cobalt.SystemProfile) int {
+	if a.Os > b.Os {
+		return 1
+	} else if a.Os < b.Os {
+		return -1
+	}
+
+	if a.Arch > b.Arch {
+		return 1
+	} else if a.Arch < b.Arch {
+		return -1
+	}
+
+	return strings.Compare(a.BoardName, b.BoardName)
+}
+
 func compareHistogramRows(a, b *report_master.HistogramReportRow) int {
 	if a == nil || b == nil {
 		return 1
 	}
 	// We just compare the two values.
-	return CompareValueParts(a.GetValue(), b.GetValue())
+	val := CompareValueParts(a.GetValue(), b.GetValue())
+	if val != 0 {
+		return val
+	}
+
+	return compareSystemProfile(a.GetSystemProfile(), b.GetSystemProfile())
 }
 
 // ByValues implements the sort.Interface interface.
@@ -448,6 +491,9 @@ func ReportToStrings(report *report_master.Report, includeStdErr bool, supressEm
 			}
 			currentRow := []string{}
 			currentRow = append(currentRow, rowStrings.rowKey)
+			if rowStrings.groupBy != "" {
+				currentRow = append(currentRow, rowStrings.groupBy)
+			}
 			currentRow = append(currentRow, rowStrings.countEstimate)
 			if includeStdErr {
 				currentRow = append(currentRow, rowStrings.stdError)
