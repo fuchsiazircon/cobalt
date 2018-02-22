@@ -89,9 +89,9 @@ class RapporAnalyzerTest : public ::testing::Test {
 
     const uint32_t num_candidates =
         analyzer_->candidate_map_.candidate_list->candidates_size();
-    const uint32_t num_cohorts = analyzer_->config_->num_cohorts();
-    const uint32_t num_hashes = analyzer_->config_->num_hashes();
-    const uint32_t num_bits = analyzer_->config_->num_bits();
+    const uint32_t num_cohorts = analyzer_->config_validator_->num_cohorts();
+    const uint32_t num_hashes = analyzer_->config_validator_->num_hashes();
+    const uint32_t num_bits = analyzer_->config_validator_->num_bits();
 
     // Expect the number of candidates to be correct,
     EXPECT_EQ(num_candidates,
@@ -154,7 +154,7 @@ class RapporAnalyzerTest : public ::testing::Test {
   // for the given |candidate_index| and |cohort_index|.
   std::string BuildBitString(uint16_t candidate_index, uint16_t cohort_index) {
     return BuildBinaryString(
-        analyzer_->config_->num_bits(),
+        analyzer_->config_validator_->num_bits(),
         analyzer_->candidate_map_.candidate_cohort_maps[candidate_index]
             .cohort_hashes[cohort_index]
             .bit_indices);
@@ -166,12 +166,12 @@ class RapporAnalyzerTest : public ::testing::Test {
 
   void AddObservation(uint32_t cohort, std::string binary_string) {
     EXPECT_TRUE(analyzer_->AddObservation(
-        RapporObservationFromString(cohort, binary_string)));
+        RapporObservationFromString(cohort, binary_string), ""));
   }
 
   void ExtractEstimatedBitCountRatios(Eigen::VectorXf* est_bit_count_ratios) {
     EXPECT_TRUE(
-        analyzer_->ExtractEstimatedBitCountRatios(est_bit_count_ratios).ok());
+        analyzer_->ExtractEstimatedBitCountRatios(est_bit_count_ratios, "").ok());
   }
 
   // Invokes the Analyze() method using the given parameters. Checks that
@@ -196,7 +196,7 @@ class RapporAnalyzerTest : public ::testing::Test {
       value_part.set_string_value(CandidateString(index));
       RapporObservation observation;
       encoder.Encode(value_part, &observation);
-      EXPECT_TRUE(analyzer_->AddObservation(observation));
+      EXPECT_TRUE(analyzer_->AddObservation(observation, ""));
     }
 
     std::vector<CandidateResult> results;
