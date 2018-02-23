@@ -139,6 +139,8 @@ message SystemProfile {
 
     // The signature reported by CPUID (from EAX).
     uint32 signature = 2;
+
+    string board_name = 3;
   }
 
   OS os = 1;
