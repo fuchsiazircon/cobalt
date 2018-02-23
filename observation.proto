@@ -139,6 +139,10 @@ message SystemProfile {
 
     // The signature reported by CPUID (from EAX).
     uint32 signature = 2;
+
+    // This is a string representing either the board name of the device, or if
+    // the board is not recognized, then a string representation of signature.
+    string board_name = 3;
   }
 
   OS os = 1;
