@@ -16,6 +16,11 @@ namespace {
 
 #if defined(__x86_64__)
 
+const std::map<int, std::string> kKnownCPUSignatures = {
+    {0x806e9, "Eve"},
+    {0x306c4, "QEMU"},
+};
+
 // Invokes the cpuid instruction on X86. |info_type| specifies which query
 // we are performing. This is written into register EAX prior to invoking
 // cpuid. (The sub-type specifier in register ECX is alwyas set to zero.)  The
@@ -49,6 +54,12 @@ void PopuluateCpuInfo(SystemProfile::CPU* cpu) {
     // |signature|.
     Cpuid(1, cpu_info);
     cpu->set_signature(cpu_info[0]);
+    auto name = kKnownCPUSignatures.find(cpu_info[0]);
+    if (name == kKnownCPUSignatures.end()) {
+      cpu->set_board_name(std::to_string(cpu_info[0]));
+    } else {
+      cpu->set_board_name(name->second);
+    }
   }
 }
 
