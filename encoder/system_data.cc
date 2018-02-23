@@ -16,6 +16,23 @@ namespace {
 
 #if defined(__x86_64__)
 
+// This identifies board names for x86 Systems.
+// If the signature of the CPU matches a known signature, then we use the name,
+// otherwise we encode the signature as a string so we can easily identify when
+// new signatures start to become popular.
+std::string getBoardName(int signature) {
+  std::map<int, std::string> knownCPUSignatures = {
+      {0x806e9, "Eve"},
+  };
+
+  auto name = knownCPUSignatures.find(signature);
+  if (name == knownCPUSignatures.end()) {
+    return std::to_string(signature);
+  } else {
+    return name->second;
+  }
+}
+
 // Invokes the cpuid instruction on X86. |info_type| specifies which query
 // we are performing. This is written into register EAX prior to invoking
 // cpuid. (The sub-type specifier in register ECX is alwyas set to zero.)  The
@@ -49,6 +66,7 @@ void PopuluateCpuInfo(SystemProfile::CPU* cpu) {
     // |signature|.
     Cpuid(1, cpu_info);
     cpu->set_signature(cpu_info[0]);
+    cpu->set_board_name(getBoardName(cpu_info[0]));
   }
 }
 
