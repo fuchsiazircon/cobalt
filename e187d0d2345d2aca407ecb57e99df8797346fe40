@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26eebce2_1e4c257d",
+        "filename": "config/encodings.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T21:44:54Z",
+      "side": 1,
+      "message": "This should be in observations.proto instead of here because it has nothing to do with encodings.",
+      "range": {
+        "startLine": 164,
+        "startChar": 5,
+        "endLine": 164,
+        "endChar": 23
+      },
+      "revId": "e187d0d2345d2aca407ecb57e99df8797346fe40",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7276b931_9b8888d9",
+        "filename": "config/encodings.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T21:44:54Z",
+      "side": 1,
+      "message": "Should this now be replaced by BOARD_NAME?",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 20
+      },
+      "revId": "e187d0d2345d2aca407ecb57e99df8797346fe40",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd3d0297_d6d2a5fe",
+        "filename": "config/report_configs.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T21:44:54Z",
+      "side": 1,
+      "message": "The list of SystemProfileFields to include in each row of the report.",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 79
+      },
+      "revId": "e187d0d2345d2aca407ecb57e99df8797346fe40",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44da8046_cdf115cb",
+        "filename": "config/report_configs.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T21:44:54Z",
+      "side": 1,
+      "message": "Please move this up under the list of variables because this plays the same role as them. Then add a comment to the top of the proto about the next field ID.\n\nAlso, I thought you were planning to put this field also in the Metric definition where it is used to mean which SystemProfile fields should be sent in the Observation. Did you do that somewhere?",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 213,
+        "endChar": 56
+      },
+      "revId": "e187d0d2345d2aca407ecb57e99df8797346fe40",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80d07890_18afdff8",
+        "filename": "third_party/config",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T21:44:54Z",
+      "side": 1,
+      "message": "I can\u0027t find this hash. The current HEAD is \nbad1f91d614e0e48812307a27885f85c00051165",
+      "range": {
+        "startLine": 1,
+        "startChar": 18,
+        "endLine": 1,
+        "endChar": 58
+      },
+      "revId": "e187d0d2345d2aca407ecb57e99df8797346fe40",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
