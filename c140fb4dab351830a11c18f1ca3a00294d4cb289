@@ -262,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "99a33c2f_c97876bf",
+        "filename": "encoder/system_data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T17:41:54Z",
+      "side": 1,
+      "message": "Please disregard this last block of comment text. It was sent erroneously and is no-longer relevant.\n\n\u003e Currently you are sending the signature anyway in the signature\n \u003e field so you could if you wanted do the logic\n \u003e if board_name \u003d\u003d \"unknown\" print signature\n \u003e else print board_name\n \u003e on the server when serializing a report.\n \u003e \n \u003e The conversation with Julien was around privacy. I think the idea\n \u003e is that",
+      "parentUuid": "cf6f6796_ca088b55",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 55
+      },
+      "revId": "c140fb4dab351830a11c18f1ca3a00294d4cb289",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9360d365_9269e85c",
         "filename": "observation.proto",
         "patchSetId": 2
