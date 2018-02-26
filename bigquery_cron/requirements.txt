@@ -1,0 +1,2 @@
+google-cloud-bigquery==0.30.0
+google-cloud-storage==1.7.0

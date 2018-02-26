@@ -185,6 +185,13 @@ def start_analyzer_service(port=DEFAULT_ANALYZER_SERVICE_PORT,
     cmd.append("-vmodule=%s"%vmodule)
   return execute_command(cmd, wait)
 
+
+BIGQUERY_CRON_PATH = os.path.abspath(os.path.join(OUT_DIR, 'bigquery_cron',
+    'bigquery_cron', 'bigquery_cron'))
+def start_bigquery_cron():
+  pass  # TODO(miguelfrde): implement
+
+
 REPORT_MASTER_PATH = os.path.abspath(os.path.join(OUT_DIR, 'analyzer',
     'report_master', 'analyzer_report_master'))
 def start_report_master(port=DEFAULT_REPORT_MASTER_PORT,
