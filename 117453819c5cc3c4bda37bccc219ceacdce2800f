@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd506c5f_50555ec3",
+        "filename": "analyzer/report_master/report_master.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T21:47:40Z",
+      "side": 1,
+      "message": "A HistogramReportRow in general stores its data as typed objects instead\nof serialized strings. Serialization comes later.\nI think instead of this we should have the new field:\n\n// The SystemProfile for this row. This will be populated just in case\n// the ReportConfig for this report specified at least one\n// |system_profile_field| and in that case only the specified fields of\n// SystemProfile will be populated.\nSystemProfile system_profile \u003d 5;\n\n\nAlso can you please move this field up to just below |value| because it plays the same role as |value|, namely it is one of dimensions of the (now multi-dimensional) value. Also please add a comment \"Next field id: 6\" to the top\nof the proto message.",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 22
+      },
+      "revId": "117453819c5cc3c4bda37bccc219ceacdce2800f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
