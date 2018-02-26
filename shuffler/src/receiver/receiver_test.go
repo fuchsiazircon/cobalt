@@ -43,12 +43,16 @@ func makeEnvelope(numBatches int, numObservationsPerBatch int) envelopeData {
 	var expectedBucketKeys []shufflerpb.ObservationMetadata
 	for i := 1; i <= numBatches; i++ {
 		metadata := storage.NewObservationMetaData(i)
+		metadata.SystemProfile.Arch = shufflerpb.SystemProfile_X86_64
 		expectedBucketKeys = append(expectedBucketKeys, *metadata)
-		// We set the SystemProfile in the ObservationMetadata to nil to simulate
-		// the fact that this is what the Encoder sends to the Shuffler in an
-		// Envelope. We want to test that the Receiver will correctly copy the SystemProfile
-		// from the Envelope into each ObservationMetadata.
-		metadata.SystemProfile = nil
+		// We set the SystemProfile in the ObservationMetadata to a value that is
+		// disjoint from the SystemProfile for the whole batch to simulate the fact
+		// that the Encoder only sends fields that are not common across all
+		// buckets. We want to test that the receiver will correctly merge the
+		// SystemProfile into each ObservationMetadata.
+		metadata.SystemProfile = &shufflerpb.SystemProfile{
+			Arch: shufflerpb.SystemProfile_X86_64,
+		}
 		batch = append(batch, &shufflerpb.ObservationBatch{
 			MetaData:             metadata,
 			EncryptedObservation: storage.MakeRandomEncryptedMsgs(numObservationsPerBatch),
