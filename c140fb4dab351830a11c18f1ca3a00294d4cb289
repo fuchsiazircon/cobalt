@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "53d9677b_d9afa61a",
+        "filename": "encoder/system_data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-26T17:21:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0dd332da_9364b77a",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 55
+      },
+      "revId": "c140fb4dab351830a11c18f1ca3a00294d4cb289",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9360d365_9269e85c",
         "filename": "observation.proto",
         "patchSetId": 2
