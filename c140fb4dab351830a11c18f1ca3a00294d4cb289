@@ -238,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "cf6f6796_ca088b55",
+        "filename": "encoder/system_data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T17:31:54Z",
+      "side": 1,
+      "message": "Currently you are sending the signature anyway in the signature field so you could if you wanted do the logic\n  if board_name \u003d\u003d \"unknown\" print signature\n  else print board_name\non the server when serializing a report.\n\nThe conversation with Julien was around privacy. I think the idea is that",
+      "parentUuid": "5c3ba1bb_a61c087d",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 55
+      },
+      "revId": "c140fb4dab351830a11c18f1ca3a00294d4cb289",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9360d365_9269e85c",
         "filename": "observation.proto",
         "patchSetId": 2
