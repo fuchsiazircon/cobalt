@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40e486d6_a4ed60c6",
+        "filename": "encoder/system_data_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T21:14:26Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a test failure? You can\u0027t have an unexpected board name if you are writing the board name yourself.",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "58507bd1ca3d66a914b08843d0cb0ea7b90d2049",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
