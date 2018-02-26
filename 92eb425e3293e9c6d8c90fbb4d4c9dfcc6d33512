@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c70ab73_e2d7c331",
+        "filename": "config/metadata.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T23:01:54Z",
+      "side": 1,
+      "message": "// A specification of a field from SystemProfile. These are used in a\n// Metric to specify which fields should be included in collected\n// Observations and they are used in a ReportConfig to specify which\n// fields should be included in each row of a generated report.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 29
+      },
+      "revId": "92eb425e3293e9c6d8c90fbb4d4c9dfcc6d33512",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c611666d_866f1952",
+        "filename": "config/metadata.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T23:01:54Z",
+      "side": 1,
+      "message": "I\u0027d rather not introduce yet another proto file. Especially not just for this. You are going to be using this in metrics.proto and report_configs.proto. Why not just put this enum in metrics.proto and include metrics.proto in report_configs.proto?",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "92eb425e3293e9c6d8c90fbb4d4c9dfcc6d33512",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f77146a_f09b7611",
+        "filename": "third_party/config",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T23:01:54Z",
+      "side": 1,
+      "message": "Does this change have to be part of this CL? Can\u0027t this CL just be about adding the new field to ReportConfig? You\u0027re not actually using this anywhere, are you?",
+      "range": {
+        "startLine": 1,
+        "startChar": 18,
+        "endLine": 1,
+        "endChar": 58
+      },
+      "revId": "92eb425e3293e9c6d8c90fbb4d4c9dfcc6d33512",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

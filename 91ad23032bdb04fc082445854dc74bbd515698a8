@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb2cb776_7d55433e",
+        "filename": "config/encodings.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T23:01:54Z",
+      "side": 0,
+      "message": "Remove this file from the CL?",
+      "revId": "91ad23032bdb04fc082445854dc74bbd515698a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
