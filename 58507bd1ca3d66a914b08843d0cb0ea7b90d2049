@@ -22,6 +22,30 @@
       "revId": "58507bd1ca3d66a914b08843d0cb0ea7b90d2049",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da648cc3_3cbb263a",
+        "filename": "encoder/system_data_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-26T21:52:25Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "40e486d6_a4ed60c6",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "58507bd1ca3d66a914b08843d0cb0ea7b90d2049",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
