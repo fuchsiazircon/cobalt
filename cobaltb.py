@@ -392,6 +392,10 @@ def _start_analyzer_service(args):
       # we use verbose_count at least 3.
       verbose_count=max(3, _verbose_count))
 
+def _start_bigquery_cron(args):
+  pass  # TODO(miguelfrde): implement
+
+
 def _start_report_master(args):
   bigtable_project_name = ''
   bigtable_instance_id = ''
@@ -614,6 +618,9 @@ def _deploy_push(args):
   elif args.job == 'analyzer-service':
     container_util.push_analyzer_service_to_container_registry(
         args.cloud_project_prefix, args.cloud_project_name)
+  elif args.job == 'bigquery-cron':
+    container_util.push_bigquery_cron_to_container_registry(
+        args.cloud_project_prefix, args.cloud_project_name)
   elif args.job == 'report-master':
     container_util.push_report_master_to_container_registry(
         args.cloud_project_prefix, args.cloud_project_name)
@@ -672,6 +679,8 @@ def _deploy_start(args):
         args.analyzer_service_static_ip,
         components,
         version)
+  elif args.job == 'bigquery-cron':
+    container_util.start_bigquery_cron()  # TODO(miguelfrde): implement
   elif args.job == 'report-master':
     if args.bigtable_instance_id == '':
         print '--bigtable_instance_id must be specified'
@@ -1312,6 +1321,10 @@ def main():
            'Default=%s.' % DEFAULT_ANALYZER_SERVICE_PORT,
       default=DEFAULT_ANALYZER_SERVICE_PORT,
       )
+
+  sub_parser = start_subparsers.add_parser('bigquery_cron',
+      parents=[parent_parser], help='Start the BigQuery cron running locally')
+  sub_parser.set_defaults(func=_start_bigquery_cron)
 
   sub_parser = start_subparsers.add_parser('report_master',
       parents=[parent_parser], help='Start the Analyzer ReportMaster Service '

@@ -28,6 +28,7 @@ import tempfile
 import process_starter
 from process_starter import ANALYZER_PRIVATE_KEY_PEM_NAME
 from process_starter import ANALYZER_SERVICE_PATH
+from process_starter import BIGQUERY_CRON_PATH
 from process_starter import DEFAULT_ANALYZER_SERVICE_PORT
 from process_starter import DEFAULT_REPORT_MASTER_PORT
 from process_starter import DEFAULT_SHUFFLER_PORT
@@ -51,6 +52,8 @@ COBALT_COMMON_DOCKER_FILE= os.path.join(KUBE_SRC_DIR, 'cobalt_common',
     'Dockerfile')
 ANALYZER_SERVICE_DOCKER_FILE = os.path.join(KUBE_SRC_DIR, 'analyzer_service',
     'Dockerfile')
+BIGQUERY_CRON_DOCKER_FILE = os.path.join(KUBE_SRC_DIR, 'bigquery-cron',
+    'Dockerfile')
 REPORT_MASTER_DOCKER_FILE = os.path.join(KUBE_SRC_DIR, 'report_master',
     'Dockerfile')
 SHUFFLER_DOCKER_FILE = os.path.join(KUBE_SRC_DIR, 'shuffler',
@@ -70,6 +73,9 @@ ANALYZER_SERVICE_DEPLOYMENT_TEMPLATE_FILE = os.path.join(KUBE_SRC_DIR,
     'analyzer_service', ANALYZER_SERVICE_DEPLOYMENT_YAML)
 ANALYZER_SERVICE_SERVICE_TEMPLATE_FILE = os.path.join(KUBE_SRC_DIR,
     'analyzer_service', ANALYZER_SERVICE_SERVICE_YAML)
+
+BIGQUERY_CRON_YAML = os.path.join(
+    KUBE_SRC_DIR, 'bigquery-cron', 'bigquery_cron.yaml')
 
 REPORT_MASTER_DEPLOYMENT_YAML = 'report_master_deployment.yaml'
 REPORT_MASTER_SERVICE_YAML = 'report_master_service.yaml'
@@ -130,6 +136,8 @@ COBALT_COMMON_DOCKER_BUILD_DIR = os.path.join(KUBE_OUT_DIR,
     'cobalt_common')
 ANALYZER_SERVICE_DOCKER_BUILD_DIR = os.path.join(KUBE_OUT_DIR,
     'analyzer_service')
+BIGQUERY_CRON_DOCKER_BUILD_DIR = os.path.join(KUBE_OUT_DIR,
+    'bigquery_cron')
 REPORT_MASTER_DOCKER_BUILD_DIR = os.path.join(KUBE_OUT_DIR,
     'report_master')
 SHUFFLER_DOCKER_BUILD_DIR = os.path.join(KUBE_OUT_DIR,
@@ -138,6 +146,7 @@ SHUFFLER_DOCKER_BUILD_DIR = os.path.join(KUBE_OUT_DIR,
 # Docker Image Names
 COBALT_COMMON_IMAGE_NAME = "cobalt-common"
 ANALYZER_SERVICE_IMAGE_NAME = "analyzer-service"
+BIGQUERY_CRON_IMAGE_NAME = "bigquery-cron"
 REPORT_MASTER_IMAGE_NAME = "report-master"
 SHUFFLER_IMAGE_NAME = "shuffler"
 
@@ -195,6 +204,10 @@ def _build_analyzer_service_deploy_dir():
   files_to_copy = [ANALYZER_SERVICE_DOCKER_FILE, ANALYZER_SERVICE_PATH]
   _set_contents_of_dir(ANALYZER_SERVICE_DOCKER_BUILD_DIR, files_to_copy)
 
+def _build_bigquery_deploy_dir():
+  files_to_copy = [BIGQUERY_CRON_DOCKER_FILE, BIGQUERY_CRON_PATH]
+  _set_contents_of_dir(BIGQUERY_DOCKER_BUILD_DIR, files_to_copy)
+
 def _build_report_master_deploy_dir(cobalt_config_dir):
   files_to_copy = [REPORT_MASTER_DOCKER_FILE, REPORT_MASTER_PATH,
       CONFIG_PARSER_BINARY, CONFIG_BINARY_PROTO] + \
@@ -221,6 +234,10 @@ def build_all_docker_images(shuffler_config_file=SHUFFLER_CONFIG_FILE,
   _build_analyzer_service_deploy_dir()
   _build_docker_image(ANALYZER_SERVICE_IMAGE_NAME + ':' + tag,
                       ANALYZER_SERVICE_DOCKER_BUILD_DIR)
+
+  _build_bigquery_deploy_dir()
+  _build_docker_image(BIGQUERY_CRON_IMAGE_NAME + ':' + tag,
+                      BIGQUERY_DOCKER_BUILD_DIR)
 
   _build_report_master_deploy_dir(cobalt_config_dir)
   _build_docker_image(REPORT_MASTER_IMAGE_NAME + ':' + tag,
@@ -264,6 +281,12 @@ def push_analyzer_service_to_container_registry(cloud_project_prefix,
                                                tag='latest'):
   _push_to_container_registry(cloud_project_prefix, cloud_project_name,
                               ANALYZER_SERVICE_IMAGE_NAME, tag)
+
+def push_bigquery_cron_to_container_registry(cloud_project_prefix,
+                                             cloud_project_name,
+                                             tag='latest'):
+  _push_to_container_registry(cloud_project_prefix, cloud_project_name,
+                              BIGQUERY_CRON_IMAGE_NAME, tag)
 
 def push_report_master_to_container_registry(cloud_project_prefix,
                                              cloud_project_name,
@@ -512,6 +535,10 @@ def start_analyzer_service(cloud_project_prefix,
                      ANALYZER_SERVICE_SERVICE_FILE,
                      service_substitutions, context)
 
+def start_bigquery_cron():
+  # TODO(miguelfrde): implement
+
+
 def start_report_master(cloud_project_prefix,
                         cloud_project_name,
                         cluster_zone, cluster_name,
@@ -671,6 +698,9 @@ def stop_analyzer_service(cloud_project_prefix,
   _validate_image_exists(cloud_project_prefix, cloud_project_name,
                          ANALYZER_SERVICE_IMAGE_NAME, docker_tag)
   _stop_gke_service(ANALYZER_SERVICE_IMAGE_NAME, context, components)
+
+def stop_bigquery_cron():
+  pass  # TODO(miguelfrde): implement
 
 def stop_report_master(cloud_project_prefix,
                        cloud_project_name,

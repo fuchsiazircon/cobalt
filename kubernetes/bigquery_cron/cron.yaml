@@ -1,0 +1,17 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: bigquery-cron
+spec:
+  schedule: "0 12 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: bigquery-cron
+            image: $$BIGQUERY_CRON_IMAGE_URI$$
+            args:
+            - /bin/python
+            - cron.py
+          restartPolicy: OnFailure
