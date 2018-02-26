@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bd9f8c9_e3d112f4",
+        "filename": "encoder/system_data.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T16:54:56Z",
+      "side": 1,
+      "message": "Please add a comment about how we only expect this function to be invoked once and so we are not worried about building this map every time this function is invoked.",
+      "range": {
+        "startLine": 24,
+        "startChar": 29,
+        "endLine": 24,
+        "endChar": 48
+      },
+      "revId": "d5a6484d8de1b3e68edb9df4fb3f94b9bbfe956b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "765f5366_a2011958",
+        "filename": "observation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T16:54:56Z",
+      "side": 1,
+      "message": "It doesn\u0027t make sense to me to put board_name inside of the \"CPU\" message because the board name is not a property of the CPU.\n\nHere are two options:\n\nOption A:\n\n(1) Make |board_name| a member of SystemProfile.\n(2) If you can figure out the board name then populate |board_name|\nand don\u0027t populate |cpu|.\n(3) Otherwise populate |cpu| and don\u0027t populate |board_name|.\n(4) Add a comment saying this.\n(5) At report serialization time emit a column named \"system_board\"\nand for the value of that column emit |board_name| if it is present\nor |cpu.signature| otherwise.\n\nOption B:\n\n(1) Make |board_name| a member of SystemProfile.\n(2) Stop populating |cpu| in all cases and mark the field deprecated.\n(3) If you can figure out the board name then populate |board_name|\nwith it. If you cannot figure out the board name then populate\n|board_name| with the string \"unknown:\u003csignature\u003e\" where \u003csignautre\u003e is\na string representation of the CPU signature.\n\nNote that the prefix \"unknown\" is important because, since you are overloading the meaning of the field |board_name|, it unambiguously marks the field as having the second meaning and not the first meaning.",
+      "range": {
+        "startLine": 145,
+        "startChar": 11,
+        "endLine": 145,
+        "endChar": 22
+      },
+      "revId": "d5a6484d8de1b3e68edb9df4fb3f94b9bbfe956b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "0dd332da_9364b77a",
+        "filename": "encoder/system_data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T16:54:56Z",
+      "side": 1,
+      "message": "See my comments in observations.proto regarding this.",
+      "parentUuid": "5c3ba1bb_a61c087d",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 55
+      },
+      "revId": "c140fb4dab351830a11c18f1ca3a00294d4cb289",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9360d365_9269e85c",
         "filename": "observation.proto",
         "patchSetId": 2
