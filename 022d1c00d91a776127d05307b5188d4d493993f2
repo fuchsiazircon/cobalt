@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0424269_1436e893",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T23:54:01Z",
+      "side": 1,
+      "message": "Maybe you should move this to HistogramAnalysisEngine::ProcessObservationPart() since all of the DecoderAdapters will need to do this.",
+      "range": {
+        "startLine": 169,
+        "startChar": 3,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "022d1c00d91a776127d05307b5188d4d493993f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e9d1639_d1b14325",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T23:54:01Z",
+      "side": 1,
+      "message": "Pass by const ref.",
+      "range": {
+        "startLine": 225,
+        "startChar": 30,
+        "endLine": 225,
+        "endChar": 59
+      },
+      "revId": "022d1c00d91a776127d05307b5188d4d493993f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b0e63b1_3bc38340",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T23:54:01Z",
+      "side": 1,
+      "message": "Use set_allocated_system_profile() to give the row ownership of the pointer to the SystemProfile you passed in.\nhttps://developers.google.com/protocol-buffers/docs/reference/cpp-generated#embeddedmessage",
+      "range": {
+        "startLine": 237,
+        "startChar": 13,
+        "endLine": 237,
+        "endChar": 37
+      },
+      "revId": "022d1c00d91a776127d05307b5188d4d493993f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e4ddbfd_2ac38573",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T23:54:01Z",
+      "side": 1,
+      "message": "Pass by const ref. If you pass by value you are making a copy.\n\nAlso, you are not using this parameter.",
+      "range": {
+        "startLine": 280,
+        "startChar": 30,
+        "endLine": 280,
+        "endChar": 59
+      },
+      "revId": "022d1c00d91a776127d05307b5188d4d493993f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2edb627d_be74a30e",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T23:54:01Z",
+      "side": 1,
+      "message": "Pass by const ref. If you pass by value you are making a copy.\n\nAlso, you are not using this parameter.",
+      "range": {
+        "startLine": 365,
+        "startChar": 30,
+        "endLine": 365,
+        "endChar": 59
+      },
+      "revId": "022d1c00d91a776127d05307b5188d4d493993f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e7966bc_3991dd29",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T23:54:01Z",
+      "side": 1,
+      "message": "Pass by const ref. If you pass by value you are making a copy.",
+      "range": {
+        "startLine": 78,
+        "startChar": 30,
+        "endLine": 78,
+        "endChar": 59
+      },
+      "revId": "022d1c00d91a776127d05307b5188d4d493993f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2784569f_3ea59649",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T23:54:01Z",
+      "side": 1,
+      "message": "Pass by const ref. If you pass by value you are making a copy.",
+      "range": {
+        "startLine": 127,
+        "startChar": 38,
+        "endLine": 127,
+        "endChar": 67
+      },
+      "revId": "022d1c00d91a776127d05307b5188d4d493993f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76fb25c6_1ce0df4d",
+        "filename": "analyzer/report_master/report_generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T23:54:01Z",
+      "side": 1,
+      "message": "FilterSystemProfile?\n\nAlso add a comment for the function.\n\nAlso move this to the anonymous namespace.",
+      "range": {
+        "startLine": 257,
+        "startChar": 14,
+        "endLine": 257,
+        "endChar": 33
+      },
+      "revId": "022d1c00d91a776127d05307b5188d4d493993f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d33a3ba_7f333f12",
+        "filename": "analyzer/report_master/report_generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-26T23:54:01Z",
+      "side": 1,
+      "message": "I would just pass the ReportConfig.",
+      "range": {
+        "startLine": 259,
+        "startChar": 4,
+        "endLine": 259,
+        "endChar": 48
+      },
+      "revId": "022d1c00d91a776127d05307b5188d4d493993f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
