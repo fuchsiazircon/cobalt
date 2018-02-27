@@ -368,8 +368,9 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
                                            uint32_t encoding_config_id) {
     std::unique_ptr<Observation> observation =
         MakeStringObservation(string_value, encoding_config_id);
+    auto profile = std::make_unique<SystemProfile>();
     return analysis_engine_->ProcessObservationPart(
-        kDayIndex, observation->parts().at(kPartName));
+        kDayIndex, observation->parts().at(kPartName), std::move(profile));
   }
 
   // Makes an Observation with one INDEX part which has the given
@@ -380,8 +381,9 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
                                           uint32_t encoding_config_id) {
     std::unique_ptr<Observation> observation =
         MakeIndexObservation(index, encoding_config_id);
+    auto profile = std::make_unique<SystemProfile>();
     return analysis_engine_->ProcessObservationPart(
-        kDayIndex, observation->parts().at(kPartName));
+        kDayIndex, observation->parts().at(kPartName), std::move(profile));
   }
 
   // Makes an Observation with one INT part which has the given |value|, using
@@ -392,8 +394,9 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
                                                 uint32_t encoding_config_id) {
     std::unique_ptr<Observation> observation =
         MakeBucketedIntObservation(value, encoding_config_id);
+    auto profile = std::make_unique<SystemProfile>();
     return analysis_engine_->ProcessObservationPart(
-        kDayIndex, observation->parts().at(kPartName));
+        kDayIndex, observation->parts().at(kPartName), std::move(profile));
   }
 
   // Makes an Observation with one IntBucketDistribution part which has the
@@ -405,8 +408,9 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
       const std::map<uint32_t, uint64_t>& counts, uint32_t encoding_config_id) {
     std::unique_ptr<Observation> observation =
         MakeIntBucketDistributionObservation(counts, encoding_config_id);
+    auto profile = std::make_unique<SystemProfile>();
     return analysis_engine_->ProcessObservationPart(
-        kDayIndex, observation->parts().at(kPartName));
+        kDayIndex, observation->parts().at(kPartName), std::move(profile));
   }
 
   // Invokes MakeAndProcessStringObservationPart many times using the Forculus
@@ -773,17 +777,6 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
     }
   }
 
-  void DoMixedEncodingTest() {
-    Init(kStringReportConfigId);
-    MakeAndProcessForculusObservations();
-    MakeAndProcessBasicRapporStringObservations();
-
-    // Perform the analysis.
-    std::vector<ReportRow> report_rows;
-    EXPECT_EQ(grpc::UNIMPLEMENTED,
-              analysis_engine_->PerformAnalysis(&report_rows).error_code());
-  }
-
   ReportId report_id_;
   std::shared_ptr<ProjectContext> project_;
   std::shared_ptr<ReportRegistry> report_registry_;
@@ -813,8 +806,6 @@ TEST_F(HistogramAnalysisEngineTest, UnencodedIndices) {
 TEST_F(HistogramAnalysisEngineTest, UnencodedIntBuckets) {
   DoUnencodedIntBucketsTest();
 }
-
-TEST_F(HistogramAnalysisEngineTest, MixedEncoding) { DoMixedEncodingTest(); }
 
 }  // namespace analyzer
 }  // namespace cobalt
