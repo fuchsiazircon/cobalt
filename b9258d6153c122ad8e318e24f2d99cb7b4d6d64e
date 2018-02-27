@@ -22,6 +22,30 @@
       "revId": "b9258d6153c122ad8e318e24f2d99cb7b4d6d64e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef10833b_e4c1dc66",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-27T19:21:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbdbc041_d75aa0c3",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 63
+      },
+      "revId": "b9258d6153c122ad8e318e24f2d99cb7b4d6d64e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
