@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dca0acee_e15ff59b",
+        "filename": "config/metadata.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-27T16:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c70ab73_e2d7c331",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 29
+      },
+      "revId": "92eb425e3293e9c6d8c90fbb4d4c9dfcc6d33512",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c611666d_866f1952",
         "filename": "config/metadata.proto",
         "patchSetId": 14
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-26T23:01:54Z",
       "side": 1,
       "message": "I\u0027d rather not introduce yet another proto file. Especially not just for this. You are going to be using this in metrics.proto and report_configs.proto. Why not just put this enum in metrics.proto and include metrics.proto in report_configs.proto?",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "92eb425e3293e9c6d8c90fbb4d4c9dfcc6d33512",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "926dc2a6_aa4f2cdd",
+        "filename": "config/metadata.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-02-27T16:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c611666d_866f1952",
       "range": {
         "startLine": 9,
         "startChar": 5,
