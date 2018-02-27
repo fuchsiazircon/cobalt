@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c7e41f9_cda8a029",
+        "filename": "config/metrics.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T17:36:25Z",
+      "side": 1,
+      "message": "Don\u0027t mean to be picky but is this sentence here intentionally or is it just left over from a copy-paste? It seems superfluous and a little confusing given the rest of the comment.",
+      "range": {
+        "startLine": 23,
+        "startChar": 29,
+        "endLine": 24,
+        "endChar": 55
+      },
+      "revId": "2f2d73e93f05cec7df8c5a6c1742afbee0a939a6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
