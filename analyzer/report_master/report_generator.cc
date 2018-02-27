@@ -91,6 +91,25 @@ grpc::Status CheckStatusFromGet(Status status, const ReportId& report_id) {
   }
 }
 
+SystemProfile FilterSystemProfile(const SystemProfile& profile,
+                                  ReportConfig config) {
+  SystemProfile filtered_profile;
+  for (int field : config.system_profile_field()) {
+    switch (field) {
+      case SystemProfileField::OS:
+        filtered_profile.set_os(profile.os());
+        break;
+      case SystemProfileField::ARCH:
+        filtered_profile.set_arch(profile.arch());
+        break;
+      case SystemProfileField::BOARD_NAME:
+        filtered_profile.set_board_name(profile.board_name());
+        break;
+    }
+  }
+  return filtered_profile;
+}
+
 }  // namespace
 
 ReportGenerator::ReportGenerator(
@@ -284,8 +303,7 @@ grpc::Status ReportGenerator::GenerateHistogramReport(
   std::vector<std::string> parts(1);
   parts[0] = variables[0].report_variable->metric_part();
 
-  // TODO(rudominer) Support reports that include the SystemProfile.
-  bool include_system_profile = false;
+  bool include_system_profile = report_config.system_profile_field_size() > 0;
 
   // We iteratively query in batches of size 1000.
   static const size_t kMaxResultsPerIteration = 1000;
@@ -316,12 +334,14 @@ grpc::Status ReportGenerator::GenerateHistogramReport(
       CHECK_EQ(1, query_result.observation.parts_size());
       const auto& observation_part =
           query_result.observation.parts().at(parts[0]);
+      auto system_profile = FilterSystemProfile(
+          query_result.metadata.system_profile(), report_config);
       // Process each ObservationPart using the HistogramAnalysisEngine.
       // TODO(rudominer) This method returns false when the Observation was
       // bad in some way. This should be kept track of through a monitoring
       // counter.
       analysis_engine.ProcessObservationPart(query_result.metadata.day_index(),
-                                             observation_part);
+                                             observation_part, system_profile);
     }
   } while (!query_response.pagination_token.empty());
 

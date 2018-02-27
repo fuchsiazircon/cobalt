@@ -34,6 +34,14 @@ namespace analyzer {
 // Forward declaration.
 class DecoderAdapter;
 
+struct GroupedAdapter {
+  std::unique_ptr<DecoderAdapter> decoder;
+  cobalt::SystemProfile system_profile;
+};
+
+using EncodingConfigId = uint32_t;
+using GroupBy = std::string;
+
 // A HistogramAnalysisEngine is responsible for performing the analysis that
 // leads to the generation of a Histogram report.
 //
@@ -74,7 +82,8 @@ class HistogramAnalysisEngine {
   //
   // Returns true if the ObservationPart was processed without error or false
   // otherwise.
-  bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs);
+  bool ProcessObservationPart(uint32_t day_index, const ObservationPart& obs,
+                              const cobalt::SystemProfile& profile);
 
   // Performs the appropriate analyses on the ObservationParts introduced
   // via ProcessObservationPart(). If the set of observations was heterogeneous
@@ -86,7 +95,8 @@ class HistogramAnalysisEngine {
  private:
   // Returns the DecoderAdapter appropriate for decoding the given
   // |observation_part|.
-  DecoderAdapter* GetDecoder(const ObservationPart& observation_part);
+  DecoderAdapter* GetDecoder(const ObservationPart& observation_part,
+                             const SystemProfile& profile);
 
   // Constructs a new DecoderAdapter appropriate for the given
   // |encoding_config|.
@@ -105,7 +115,7 @@ class HistogramAnalysisEngine {
   // The keys to this map are encoding-config IDs and the values are the
   // DecoderAdapters adapting to the decoder/analyzer that knows how to
   // decode the correspodning encoding.
-  std::map<uint32_t, std::unique_ptr<DecoderAdapter>> decoders_;
+  std::map<EncodingConfigId, std::map<GroupBy, GroupedAdapter>> decoders_;
 
   // Contains the registry of EncodingConfigs.
   std::shared_ptr<config::AnalyzerConfig> analyzer_config_;
