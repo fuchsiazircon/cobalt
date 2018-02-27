@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbdbc041_d75aa0c3",
+        "filename": "shuffler/src/receiver/receiver_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T17:46:17Z",
+      "side": 1,
+      "message": "Can you test both the old and new code path? With this you are testing the new code path but no longer testing the old one.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 63
+      },
+      "revId": "b9258d6153c122ad8e318e24f2d99cb7b4d6d64e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
