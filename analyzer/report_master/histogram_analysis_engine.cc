@@ -416,8 +416,9 @@ HistogramAnalysisEngine::HistogramAnalysisEngine(
       analyzer_config_(analyzer_config) {}
 
 bool HistogramAnalysisEngine::ProcessObservationPart(
-    uint32_t day_index, const ObservationPart& obs) {
-  DecoderAdapter* decoder = GetDecoder(obs);
+    uint32_t day_index, const ObservationPart& obs,
+    std::unique_ptr<SystemProfile> profile) {
+  DecoderAdapter* decoder = GetDecoder(obs, std::move(profile));
   if (!decoder) {
     return false;
   }
@@ -432,26 +433,6 @@ grpc::Status HistogramAnalysisEngine::PerformAnalysis(
     std::vector<ReportRow>* results) {
   CHECK(results);
 
-  if (decoders_.size() > 1) {
-    std::ostringstream stream;
-    stream << "Analysis aborted because more than one encoding_config_id was "
-              "found among the observations: ";
-    bool first = true;
-    for (const auto& pair : decoders_) {
-      if (!first) {
-        stream << ", ";
-      }
-      stream << pair.first;
-      first = false;
-    }
-    stream << ". This version of Cobalt does not "
-              "support heterogeneous reports. report_id="
-           << ReportStore::ToString(report_id_);
-    std::string message = stream.str();
-    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kPerformAnalysisFailure) << message;
-    return grpc::Status(grpc::UNIMPLEMENTED, message);
-  }
-
   if (decoders_.size() == 0) {
     LOG(INFO)
         << "Empty HISTOGRAM report. No valid observations found for report_id="
@@ -459,11 +440,51 @@ grpc::Status HistogramAnalysisEngine::PerformAnalysis(
     return grpc::Status::OK;
   }
 
-  return decoders_.begin()->second->PerformAnalysis(results);
+  grpc::Status status;
+  for (auto& grouped_decoders : decoders_) {
+    if (grouped_decoders.second.size() > 1) {
+      std::ostringstream stream;
+      stream << "Analysis aborted because more than one encoding_config_id was "
+                "found among the observations: ";
+      bool first = true;
+      for (const auto& id : grouped_decoders.second) {
+        if (!first) {
+          stream << ", ";
+        }
+        stream << id.first;
+        first = false;
+      }
+      stream << ". This version of Cobalt does not support heterogeneous "
+                "reports. report_id="
+             << ReportStore::ToString(report_id_);
+      std::string message = stream.str();
+      LOG_STACKDRIVER_COUNT_METRIC(ERROR, kPerformAnalysisFailure) << message;
+      return grpc::Status(grpc::UNIMPLEMENTED, message);
+    }
+
+    auto group = grouped_decoders.second.begin();
+    std::vector<ReportRow> sub_results;
+    status = group->second.decoder->PerformAnalysis(&sub_results);
+    if (!status.ok()) {
+      return status;
+    }
+
+    for (auto& row : sub_results) {
+      if (row.has_histogram()) {
+        *row.mutable_histogram()->mutable_system_profile() =
+            *group->second.profile;
+      }
+    }
+
+    results->insert(results->end(), sub_results.begin(), sub_results.end());
+  }
+
+  return status;
 }
 
 DecoderAdapter* HistogramAnalysisEngine::GetDecoder(
-    const ObservationPart& observation_part) {
+    const ObservationPart& observation_part,
+    std::unique_ptr<SystemProfile> profile) {
   uint32_t encoding_config_id = observation_part.encoding_config_id();
   const EncodingConfig* encoding_config = analyzer_config_->EncodingConfig(
       report_id_.customer_id(), report_id_.project_id(), encoding_config_id);
@@ -479,15 +500,20 @@ DecoderAdapter* HistogramAnalysisEngine::GetDecoder(
     return nullptr;
   }
 
-  auto iter = decoders_.find(encoding_config_id);
-  if (iter != decoders_.end()) {
-    return iter->second.get();
-  }
-  // This is the first time we have seen the |encoding_config_id|. Make
-  // a new decoder/analyzer for it.
-  decoders_[encoding_config_id] = NewDecoder(encoding_config);
+  std::string group_by;
+  profile->SerializeToString(&group_by);
 
-  return decoders_[encoding_config_id].get();
+  auto iter = decoders_[group_by].find(encoding_config_id);
+  if (iter != decoders_[group_by].end()) {
+    return iter->second.decoder.get();
+  }
+
+  // This is the first time we have seen the pair (|group_by|,
+  // |encoding_config_id|). Make a new decoder/analyzer for it.
+  decoders_[group_by][encoding_config_id].decoder = NewDecoder(encoding_config);
+  decoders_[group_by][encoding_config_id].profile = std::move(profile);
+
+  return decoders_[group_by][encoding_config_id].decoder.get();
 }
 
 std::unique_ptr<DecoderAdapter> HistogramAnalysisEngine::NewDecoder(
