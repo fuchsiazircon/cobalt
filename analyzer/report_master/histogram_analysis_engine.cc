@@ -416,8 +416,9 @@ HistogramAnalysisEngine::HistogramAnalysisEngine(
       analyzer_config_(analyzer_config) {}
 
 bool HistogramAnalysisEngine::ProcessObservationPart(
-    uint32_t day_index, const ObservationPart& obs) {
-  DecoderAdapter* decoder = GetDecoder(obs);
+    uint32_t day_index, const ObservationPart& obs,
+    std::unique_ptr<SystemProfile> profile) {
+  DecoderAdapter* decoder = GetDecoder(obs, std::move(profile));
   if (!decoder) {
     return false;
   }
@@ -459,11 +460,30 @@ grpc::Status HistogramAnalysisEngine::PerformAnalysis(
     return grpc::Status::OK;
   }
 
-  return decoders_.begin()->second->PerformAnalysis(results);
+  grpc::Status status;
+  for (auto& group : decoders_.begin()->second) {
+    std::vector<ReportRow> sub_results;
+    status = group.second.decoder->PerformAnalysis(&sub_results);
+    if (!status.ok()) {
+      return status;
+    }
+
+    for (auto& row : sub_results) {
+      if (row.has_histogram()) {
+        *row.mutable_histogram()->mutable_system_profile() =
+            *group.second.profile;
+      }
+    }
+
+    results->insert(results->end(), sub_results.begin(), sub_results.end());
+  }
+
+  return status;
 }
 
 DecoderAdapter* HistogramAnalysisEngine::GetDecoder(
-    const ObservationPart& observation_part) {
+    const ObservationPart& observation_part,
+    std::unique_ptr<SystemProfile> profile) {
   uint32_t encoding_config_id = observation_part.encoding_config_id();
   const EncodingConfig* encoding_config = analyzer_config_->EncodingConfig(
       report_id_.customer_id(), report_id_.project_id(), encoding_config_id);
@@ -479,15 +499,20 @@ DecoderAdapter* HistogramAnalysisEngine::GetDecoder(
     return nullptr;
   }
 
-  auto iter = decoders_.find(encoding_config_id);
-  if (iter != decoders_.end()) {
-    return iter->second.get();
-  }
-  // This is the first time we have seen the |encoding_config_id|. Make
-  // a new decoder/analyzer for it.
-  decoders_[encoding_config_id] = NewDecoder(encoding_config);
+  std::string group_by;
+  profile->SerializeToString(&group_by);
 
-  return decoders_[encoding_config_id].get();
+  auto iter = decoders_[group_by].find(encoding_config_id);
+  if (iter != decoders_[group_by].end()) {
+    return iter->second.decoder.get();
+  }
+
+  // This is the first time we have seen the pair (|group_by|,
+  // |encoding_config_id|). Make a new decoder/analyzer for it.
+  decoders_[group_by][encoding_config_id].decoder = NewDecoder(encoding_config);
+  decoders_[group_by][encoding_config_id].profile = std::move(profile);
+
+  return decoders_[group_by][encoding_config_id].decoder.get();
 }
 
 std::unique_ptr<DecoderAdapter> HistogramAnalysisEngine::NewDecoder(
