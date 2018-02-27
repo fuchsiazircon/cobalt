@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b93e1d9_c4ec703e",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T23:22:38Z",
+      "side": 1,
+      "message": "I will leave this up to you as I think it is largely a matter of taste. But in my opinion the typedef GroupBy is not doing anything useful and is distracting. I would prefer to see just string here.",
+      "range": {
+        "startLine": 501,
+        "startChar": 2,
+        "endLine": 502,
+        "endChar": 39
+      },
+      "revId": "2bd5629e89c2f557fa1e054bee06bca5672c9b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "131d1fe6_a2c2be03",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T23:22:38Z",
+      "side": 1,
+      "message": "Fix comment.",
+      "range": {
+        "startLine": 509,
+        "startChar": 5,
+        "endLine": 509,
+        "endChar": 67
+      },
+      "revId": "2bd5629e89c2f557fa1e054bee06bca5672c9b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0427165_63316911",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T23:22:38Z",
+      "side": 1,
+      "message": "This can be a std::unique_ptr move instead of a protobuf copy.",
+      "range": {
+        "startLine": 512,
+        "startChar": 59,
+        "endLine": 512,
+        "endChar": 66
+      },
+      "revId": "2bd5629e89c2f557fa1e054bee06bca5672c9b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "005b66ec_a27a3f24",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T23:22:38Z",
+      "side": 1,
+      "message": "Move this to the private section of the class so it is not part of the public interface.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "2bd5629e89c2f557fa1e054bee06bca5672c9b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5be5f531_6549a01b",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T23:22:38Z",
+      "side": 1,
+      "message": "Add comment about what this is and what it is used for.\nI don\u0027t love the name but I\u0027ll leave it to you. I think I would go with DecoderProfilePair or some such.",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "2bd5629e89c2f557fa1e054bee06bca5672c9b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf0f6761_a3284306",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T23:22:38Z",
+      "side": 1,
+      "message": "Make this std::unique_ptr\u003ccobalt::SystemProfile\u003e and then you won\u0027t have to copy the SystemProfile to make one of these.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 39
+      },
+      "revId": "2bd5629e89c2f557fa1e054bee06bca5672c9b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf19a417_19092f4b",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T23:22:38Z",
+      "side": 1,
+      "message": "Comment. What is this for?\n\nPersonally I would not have made either of these typedefs but its fine if you want to.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "2bd5629e89c2f557fa1e054bee06bca5672c9b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa4df9e6_57597ee1",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T23:22:38Z",
+      "side": 1,
+      "message": "make this a std::unique_ptr\u003ccobalt::SystemProfile\u003e and then you can pass ownership into the |decoders_| map rather than copying it in the case where you add a new entry to the map.",
+      "range": {
+        "startLine": 86,
+        "startChar": 36,
+        "endLine": 86,
+        "endChar": 66
+      },
+      "revId": "2bd5629e89c2f557fa1e054bee06bca5672c9b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baab56a2_37381c9f",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T23:22:38Z",
+      "side": 1,
+      "message": "Fix comment.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 39
+      },
+      "revId": "2bd5629e89c2f557fa1e054bee06bca5672c9b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0eb9750_5c2ed595",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T23:22:38Z",
+      "side": 1,
+      "message": "I think we are going to need to go with the other order:\n\nstd::map\u003cGroupBy, std::map\u003cEncodingConfigId, GroupedAdapter\u003e\u003e decoders_;\n\nThe reason is this:\n\nSupposed we support multiple encoding config IDs. In this case we need to\n*sum* the values over the multiple encoding config IDs for *each* value of GroupBy.",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 63
+      },
+      "revId": "2bd5629e89c2f557fa1e054bee06bca5672c9b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a75980e9_de68276a",
+        "filename": "analyzer/report_master/report_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T23:22:38Z",
+      "side": 1,
+      "message": "comment",
+      "range": {
+        "startLine": 94,
+        "startChar": 13,
+        "endLine": 94,
+        "endChar": 34
+      },
+      "revId": "2bd5629e89c2f557fa1e054bee06bca5672c9b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f15d11b_1e3a1356",
+        "filename": "analyzer/report_master/report_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T23:22:38Z",
+      "side": 1,
+      "message": "const ref",
+      "range": {
+        "startLine": 95,
+        "startChar": 33,
+        "endLine": 95,
+        "endChar": 46
+      },
+      "revId": "2bd5629e89c2f557fa1e054bee06bca5672c9b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "032c9764_62ca84b9",
+        "filename": "analyzer/report_master/report_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-02-27T23:22:38Z",
+      "side": 1,
+      "message": "Change this to\n\nfiltered_profile.set_allocated_board_name(profile.release_boar_name());\n\nin order to move the string from |profile| to |filtered_profile| rather than copying the string.\n\nYou will also have to change |profile| to being passed by (non-const) pointer and so according to the style guide you should move it to the end of the parameter list.\n\nAlso mention in the comments for the function that data is being swapped out of |profile|.",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 62
+      },
+      "revId": "2bd5629e89c2f557fa1e054bee06bca5672c9b9a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
