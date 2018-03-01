@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f704ba1_84d298f5",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T20:57:52Z",
+      "side": 1,
+      "message": "Add comment: This should always be true since this is the HistogramAnalysisEngine.",
+      "range": {
+        "startLine": 473,
+        "startChar": 6,
+        "endLine": 473,
+        "endChar": 32
+      },
+      "revId": "f7e142895df68d962840148863c75a901e553ce6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "628a4680_a5c9d46b",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T20:57:52Z",
+      "side": 1,
+      "message": "Comment:\nThis is the first time we are seeing this SystemProfile. Creat a new DecoderGroup and move the SystemProfile into it.",
+      "range": {
+        "startLine": 508,
+        "startChar": 4,
+        "endLine": 508,
+        "endChar": 61
+      },
+      "revId": "f7e142895df68d962840148863c75a901e553ce6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "303f2248_1675f941",
+        "filename": "analyzer/report_master/histogram_analysis_engine_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T20:57:52Z",
+      "side": 1,
+      "message": "Can you actually add a test of your new logic please?\n\nSo add a test in which more than one SystemProfile is used.",
+      "range": {
+        "startLine": 373,
+        "startChar": 8,
+        "endLine": 373,
+        "endChar": 42
+      },
+      "revId": "f7e142895df68d962840148863c75a901e553ce6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63c1429d_f4901598",
+        "filename": "analyzer/report_master/report_generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T20:57:52Z",
+      "side": 1,
+      "message": "Not really accurate description.\n\nConstructs a new SystemProfile by moving the subset of the fields specified by the ReportConfig out of |profile|.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 16
+      },
+      "revId": "f7e142895df68d962840148863c75a901e553ce6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02a5a693_2186017d",
+        "filename": "analyzer/report_master/report_generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T20:57:52Z",
+      "side": 1,
+      "message": "Just pass this as SystemProfile*.\n\nYou don\u0027t need to transfer ownership of it.",
+      "range": {
+        "startLine": 97,
+        "startChar": 32,
+        "endLine": 97,
+        "endChar": 70
+      },
+      "revId": "f7e142895df68d962840148863c75a901e553ce6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14823dd2_10b1c42f",
+        "filename": "analyzer/report_master/report_generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T20:57:52Z",
+      "side": 1,
+      "message": "Just pass this as\nquery_result.metadata.mutable_system_profile()",
+      "range": {
+        "startLine": 343,
+        "startChar": 45,
+        "endLine": 343,
+        "endChar": 64
+      },
+      "revId": "f7e142895df68d962840148863c75a901e553ce6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
