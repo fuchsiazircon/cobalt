@@ -66,6 +66,13 @@ void PopulateBoardName(SystemProfile& profile) {
   }
 }
 
+#elif defined(__aarch64__)
+
+void PopulateBoardName(SystemProfile& profile) {
+  // TODO(zmbush): Update this to actually determine board name.
+  profile.set_board_name("Generic Arm");
+}
+
 #endif
 
 }  // namespace
@@ -95,7 +102,7 @@ void SystemData::PopulateSystemProfile() {
 #elif defined(__aarch64__)
 
   system_profile_.set_arch(SystemProfile::ARM_64);
-  // TODO(rudominer) Implement CpuInfo on ARM.
+  PopulateBoardName(system_profile_);
 
 #else
 
