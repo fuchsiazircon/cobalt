@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "c2ceafdb_742d0e5a",
+        "filename": "analyzer/report_master/report_generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T22:10:05Z",
+      "side": 1,
+      "message": "OK. That makes sense.",
+      "parentUuid": "7d90c450_a30e3229",
+      "range": {
+        "startLine": 97,
+        "startChar": 32,
+        "endLine": 97,
+        "endChar": 70
+      },
+      "revId": "f7e142895df68d962840148863c75a901e553ce6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14823dd2_10b1c42f",
         "filename": "analyzer/report_master/report_generator.cc",
         "patchSetId": 15

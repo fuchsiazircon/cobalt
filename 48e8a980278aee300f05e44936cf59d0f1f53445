@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e84c9c1_3196ea14",
+        "filename": "analyzer/report_master/histogram_analysis_engine_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T22:10:05Z",
+      "side": 1,
+      "message": "Format this file?",
+      "range": {
+        "startLine": 666,
+        "startChar": 1,
+        "endLine": 666,
+        "endChar": 3
+      },
+      "revId": "48e8a980278aee300f05e44936cf59d0f1f53445",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26b92b48_8106c83d",
+        "filename": "analyzer/report_master/histogram_analysis_engine_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T22:10:05Z",
+      "side": 1,
+      "message": "check that you have 3 \"foo\" rows and 3 \"bar\" rows?",
+      "range": {
+        "startLine": 719,
+        "startChar": 5,
+        "endLine": 720,
+        "endChar": 76
+      },
+      "revId": "48e8a980278aee300f05e44936cf59d0f1f53445",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
