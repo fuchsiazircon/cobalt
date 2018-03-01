@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0143ab8_c52a3ef1",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T18:05:03Z",
+      "side": 1,
+      "message": "As in the original code, you now know that grouped_decoders.second.size() \u003d\u003d 1 so you don\u0027t need a loop here. \n\nCan you confirm that there is no possibility that grouped_decoders.second.size() \u003d\u003d 0? Is there any way you could end up with an empty group? I don\u0027t think so.",
+      "range": {
+        "startLine": 465,
+        "startChar": 4,
+        "endLine": 465,
+        "endChar": 47
+      },
+      "revId": "1fffa9772a3dfc297aee57714c150b15b8be39ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
