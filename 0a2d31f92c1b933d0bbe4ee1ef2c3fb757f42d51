@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d74b77bd_8fe0d82e",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-01T17:30:13Z",
+      "side": 1,
+      "message": "I\u0027ve moved the check to the main loop.",
+      "parentUuid": "3142a571_260de511",
+      "range": {
+        "startLine": 436,
+        "startChar": 2,
+        "endLine": 437,
+        "endChar": 44
+      },
+      "revId": "0a2d31f92c1b933d0bbe4ee1ef2c3fb757f42d51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "122dc576_4908bb7c",
         "filename": "analyzer/report_master/histogram_analysis_engine.cc",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "19bdc542_b4e833cc",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-01T17:30:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "122dc576_4908bb7c",
+      "range": {
+        "startLine": 471,
+        "startChar": 4,
+        "endLine": 471,
+        "endChar": 49
+      },
+      "revId": "0a2d31f92c1b933d0bbe4ee1ef2c3fb757f42d51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21529df6_04d9e0f4",
         "filename": "analyzer/report_master/histogram_analysis_engine.h",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2018-03-01T16:53:59Z",
       "side": 1,
       "message": "Please add a description about the third parameter such as:\n\nThe SystemProfile describes the client system on which the ObservationPart was observed. We group the ObservationParts by the SystemProfile and perform a separate analysis for each group.",
+      "range": {
+        "startLine": 73,
+        "startChar": 27,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "0a2d31f92c1b933d0bbe4ee1ef2c3fb757f42d51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d530faa_d62320c6",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-01T17:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21529df6_04d9e0f4",
       "range": {
         "startLine": 73,
         "startChar": 27,
