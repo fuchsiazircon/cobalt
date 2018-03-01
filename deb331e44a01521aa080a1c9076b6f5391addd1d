@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcfcc365_18d715fd",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T01:43:25Z",
+      "side": 1,
+      "message": "This loop is over multiple encoding_config_ids for one fixed SystemProfile (group). Notice that prior to your change we only allow a single encoding_config_id. You deleted the statement \"if (decoders_.size() \u003e 1)\"\nso you are now handling something that we were not handling before, namely multiple encoding_config_ids.\n\nBut you are not handling it correctly because you are just appending the ReportRows from each encoding_config_id together into a single report. In other\nwords you have:\n\n{encoding_config\u003d1\n   \u003cvalue\u003d\"foo\", count\u003d7\u003e\n   \u003cvalue\u003d\"bar\", count\u003d8\u003e\n}\n{encoding_config\u003d2\n   \u003cvalue\u003d\"foo\", count\u003d4\u003e\n   \u003cvalue\u003d\"baz\", count\u003d5\u003e\n}\n\nand you are producing the report\n\n\n{\n   \u003cvalue\u003d\"foo\", count\u003d7\u003e\n   \u003cvalue\u003d\"bar\", count\u003d8\u003e\n   \u003cvalue\u003d\"foo\", count\u003d4\u003e\n   \u003cvalue\u003d\"baz\", count\u003d5\u003e\n}\n\nBut that is not what you want. What you want is to product the report\n\n{\n   \u003cvalue\u003d\"foo\", count\u003d11\u003e\n   \u003cvalue\u003d\"bar\", count\u003d8\u003e\n   \u003cvalue\u003d\"baz\", count\u003d5\u003e\n}\n\nSo you have two choices:\n\n(a) You can put the check for more than one encoding_config_id back (but now you would do that for each group) and you can return an error if it\noccurrs.\n\nor \n\n(b) You can implement support for multiple encoding_config_ids by *adding*\nreports together as in my example above.\n\nDoing (b) will be more work for you and might be a distraction from your\ncurrent project so I\u0027ll leave it to you which you want to do.",
+      "range": {
+        "startLine": 445,
+        "startChar": 3,
+        "endLine": 445,
+        "endChar": 49
+      },
+      "revId": "deb331e44a01521aa080a1c9076b6f5391addd1d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f576752_49832ad4",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T01:43:25Z",
+      "side": 1,
+      "message": "Please update this comment because now this method processes a triple not a pair.",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 57
+      },
+      "revId": "deb331e44a01521aa080a1c9076b6f5391addd1d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
