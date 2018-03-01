@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3142a571_260de511",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T16:53:59Z",
+      "side": 1,
+      "message": "No you don\u0027t need to do this. Below you are already iterating through each group. All you need to do is, for each group, check whether the number of decoders is greater than 1 and if so then return the error. I have added a comment on line 471 of Patchset 8 of this file.",
+      "range": {
+        "startLine": 436,
+        "startChar": 2,
+        "endLine": 437,
+        "endChar": 44
+      },
+      "revId": "0a2d31f92c1b933d0bbe4ee1ef2c3fb757f42d51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "122dc576_4908bb7c",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T16:53:59Z",
+      "side": 1,
+      "message": "Here you do:\n\nif (grouped_decoders.second.size() \u003e 1) {\n  //return an error as in the original code.\n}",
+      "range": {
+        "startLine": 471,
+        "startChar": 4,
+        "endLine": 471,
+        "endChar": 49
+      },
+      "revId": "0a2d31f92c1b933d0bbe4ee1ef2c3fb757f42d51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21529df6_04d9e0f4",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-01T16:53:59Z",
+      "side": 1,
+      "message": "Please add a description about the third parameter such as:\n\nThe SystemProfile describes the client system on which the ObservationPart was observed. We group the ObservationParts by the SystemProfile and perform a separate analysis for each group.",
+      "range": {
+        "startLine": 73,
+        "startChar": 27,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "0a2d31f92c1b933d0bbe4ee1ef2c3fb757f42d51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
