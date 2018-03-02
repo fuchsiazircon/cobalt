@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a7a4d91_45eafa7e",
+        "filename": "encoder/system_data.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-02T20:37:35Z",
+      "side": 1,
+      "message": "comment",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "e0a8753ae95b0e8d8c2de938fc76e1f89fd50133",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "823696eb_e929b3e9",
+        "filename": "encoder/system_data.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-02T20:37:35Z",
+      "side": 1,
+      "message": "const ref",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 43
+      },
+      "revId": "e0a8753ae95b0e8d8c2de938fc76e1f89fd50133",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b40d7243_98c7a40f",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-02T20:37:35Z",
+      "side": 1,
+      "message": "This is not what the member of HistogramReportRow is called any more, right?.\n\nAlso please add a comment and move above isEmpty.",
+      "range": {
+        "startLine": 275,
+        "startChar": 1,
+        "endLine": 275,
+        "endChar": 9
+      },
+      "revId": "e0a8753ae95b0e8d8c2de938fc76e1f89fd50133",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d4eb12b_6c6b5079",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-02T20:37:35Z",
+      "side": 1,
+      "message": "Can you please make a method SystemProfileToString()",
+      "range": {
+        "startLine": 309,
+        "startChar": 1,
+        "endLine": 326,
+        "endChar": 2
+      },
+      "revId": "e0a8753ae95b0e8d8c2de938fc76e1f89fd50133",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52b5fd58_9f832261",
+        "filename": "tools/go/src/report_client/report_client.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-02T20:37:35Z",
+      "side": 1,
+      "message": "Could this just be strings.Compare(SystempProfileToStrying(a.GetSystemProfile(), b.GetSystemProfile())?",
+      "range": {
+        "startLine": 447,
+        "startChar": 8,
+        "endLine": 447,
+        "endChar": 72
+      },
+      "revId": "e0a8753ae95b0e8d8c2de938fc76e1f89fd50133",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
