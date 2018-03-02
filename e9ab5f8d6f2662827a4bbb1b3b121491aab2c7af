@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95ba89d9_754a7707",
+        "filename": "encoder/system_data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-02T20:55:31Z",
+      "side": 1,
+      "message": "Missing parenthesis.",
+      "range": {
+        "startLine": 78,
+        "startChar": 36,
+        "endLine": 78,
+        "endChar": 38
+      },
+      "revId": "e9ab5f8d6f2662827a4bbb1b3b121491aab2c7af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
