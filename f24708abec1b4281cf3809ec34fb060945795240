@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4cda4b3_db8f1413",
+        "filename": "analyzer/report_master/histogram_analysis_engine.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-02T21:41:17Z",
+      "side": 1,
+      "message": "string-encoded",
+      "range": {
+        "startLine": 120,
+        "startChar": 30,
+        "endLine": 120,
+        "endChar": 44
+      },
+      "revId": "f24708abec1b4281cf3809ec34fb060945795240",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
