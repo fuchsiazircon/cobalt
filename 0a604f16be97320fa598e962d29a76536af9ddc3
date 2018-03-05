@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f0b30f3b_708ceb77",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-05T22:55:19Z",
+      "side": 1,
+      "message": "Ah, that\u0027s too bad. I changed it to // Deprecated",
+      "parentUuid": "0f41db65_cf500e1c",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "0a604f16be97320fa598e962d29a76536af9ddc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f63277e6_06abc064",
         "filename": "encoder/encoder.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "320f8ca6_9a97159c",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-05T22:55:19Z",
+      "side": 1,
+      "message": "For some reason, when I use the [[deprecated]] attribute, clang-format freaks out and formats things this way.  ¯\\_(ツ)_/¯",
+      "parentUuid": "f63277e6_06abc064",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 97
+      },
+      "revId": "0a604f16be97320fa598e962d29a76536af9ddc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76c72e5e_d208213d",
         "filename": "encoder/encoder.h",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2018-03-05T22:49:07Z",
       "side": 1,
       "message": "Your reformatting in this file is not correct.",
+      "range": {
+        "startLine": 223,
+        "startChar": 79,
+        "endLine": 223,
+        "endChar": 97
+      },
+      "revId": "0a604f16be97320fa598e962d29a76536af9ddc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40fa50dd_2c4420d3",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-05T22:55:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "76c72e5e_d208213d",
       "range": {
         "startLine": 223,
         "startChar": 79,
