@@ -309,7 +309,7 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
   std::unique_ptr<Observation> MakeStringObservation(
       std::string string_value, uint32_t encoding_config_id) {
     // Construct a new Encoder with a new client secret.
-    Encoder encoder(project_, ClientSecret::GenerateNewSecret());
+    Encoder encoder(project_, ClientSecret::GenerateNewSecret(), nullptr);
     // Set a static current time so we know we have a static day_index.
     encoder.set_current_time(kSomeTimestamp);
 
@@ -327,7 +327,7 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
   std::unique_ptr<Observation> MakeIndexObservation(
       uint32_t index, uint32_t encoding_config_id) {
     // Construct a new Encoder with a new client secret.
-    Encoder encoder(project_, ClientSecret::GenerateNewSecret());
+    Encoder encoder(project_, ClientSecret::GenerateNewSecret(), nullptr);
     // Set a static current time so we know we have a static day_index.
     encoder.set_current_time(kSomeTimestamp);
 
@@ -345,7 +345,7 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
   std::unique_ptr<Observation> MakeBucketedIntObservation(
       int64_t value, uint32_t encoding_config_id) {
     // Construct a new Encoder with a new client secret.
-    Encoder encoder(project_, ClientSecret::GenerateNewSecret());
+    Encoder encoder(project_, ClientSecret::GenerateNewSecret(), nullptr);
     // Set a static current time so we know we have a static day_index.
     encoder.set_current_time(kSomeTimestamp);
 
@@ -364,7 +364,7 @@ class HistogramAnalysisEngineTest : public ::testing::Test {
   std::unique_ptr<Observation> MakeIntBucketDistributionObservation(
       const std::map<uint32_t, uint64_t>& counts, uint32_t encoding_config_id) {
     // Construct a new Encoder with a new client secret.
-    Encoder encoder(project_, ClientSecret::GenerateNewSecret());
+    Encoder encoder(project_, ClientSecret::GenerateNewSecret(), nullptr);
     // Set a static current time so we know we have a static day_index.
     encoder.set_current_time(kSomeTimestamp);
 
