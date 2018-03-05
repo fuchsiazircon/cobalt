@@ -48,18 +48,18 @@ using encoder::ClientSecret;
 using encoder::Encoder;
 using encoder::EnvelopeMaker;
 using encoder::ProjectContext;
-using encoder::send_retryer::SendRetryer;
 using encoder::ShippingManager;
 using encoder::ShufflerClient;
 using encoder::ShufflerClientInterface;
 using encoder::SystemData;
+using encoder::send_retryer::SendRetryer;
 using google::protobuf::Empty;
+using google::protobuf::TextFormat;
 using grpc::Channel;
 using grpc::ClientContext;
 using grpc::Status;
 using shuffler::Shuffler;
 using util::PemUtil;
-using google::protobuf::TextFormat;
 
 // There are three modes of operation of the Cobalt TestClient program
 // determined by the value of this flag.
@@ -132,7 +132,8 @@ DEFINE_uint32(num_adds_per_observation, 1,
               "envelope. Setting this to more than 1 allows us to test "
               "idempotency.");
 
-DEFINE_string(override_system_profile, "", "A textproto of a system profile override to use");
+DEFINE_string(override_system_profile, "",
+              "A textproto of a system profile override to use");
 
 namespace {
 
@@ -514,7 +515,9 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(int argc, char* argv[]) {
   std::unique_ptr<SystemData> system_data(new SystemData());
   if (!FLAGS_override_system_profile.empty()) {
     SystemProfile profile;
-    CHECK(TextFormat::ParseFromString(FLAGS_override_system_profile, &profile)) << "Unable to parse supplied SystemProfile override. " << FLAGS_override_system_profile;
+    CHECK(TextFormat::ParseFromString(FLAGS_override_system_profile, &profile))
+        << "Unable to parse supplied SystemProfile override. "
+        << FLAGS_override_system_profile;
     system_data->OverrideSystemProfile(profile);
   }
 
@@ -675,8 +678,8 @@ bool TestApp::EncodeAsNewClient(const std::vector<uint32_t> encoding_config_ids,
   }
 
   // Construct a new Encoder.
-  std::unique_ptr<Encoder> encoder(
-      new Encoder(project_context_, ClientSecret::GenerateNewSecret()));
+  std::unique_ptr<Encoder> encoder(new Encoder(
+      project_context_, ClientSecret::GenerateNewSecret(), system_data_.get()));
 
   // Use the Encoder to encode the Value.
   auto result = encoder->Encode(metric_, value);
@@ -728,8 +731,8 @@ void TestApp::EncodeString(const std::string value) {
 // uses this Encoder to encode the string value specified by the
 // argument, and adds the resulting Observation to the ShippingManager.
 bool TestApp::EncodeStringAsNewClient(const std::string value) {
-  std::unique_ptr<Encoder> encoder(
-      new Encoder(project_context_, ClientSecret::GenerateNewSecret()));
+  std::unique_ptr<Encoder> encoder(new Encoder(
+      project_context_, ClientSecret::GenerateNewSecret(), system_data_.get()));
   auto result = encoder->EncodeString(metric_, encoding_config_id_, value);
   if (result.status != Encoder::kOK) {
     LOG(ERROR) << "EncodeString() failed with status " << result.status
@@ -765,8 +768,8 @@ void TestApp::EncodeInt(int64_t value) {
 // uses this Encoder to encode the int value specified by the
 // argument, and adds the resulting Observation to the ShippingManager.
 bool TestApp::EncodeIntAsNewClient(int64_t value) {
-  std::unique_ptr<Encoder> encoder(
-      new Encoder(project_context_, ClientSecret::GenerateNewSecret()));
+  std::unique_ptr<Encoder> encoder(new Encoder(
+      project_context_, ClientSecret::GenerateNewSecret(), system_data_.get()));
   auto result = encoder->EncodeInt(metric_, encoding_config_id_, value);
   if (result.status != Encoder::kOK) {
     LOG(ERROR) << "EncodeInt() failed with status " << result.status
@@ -795,8 +798,8 @@ void TestApp::EncodeIndex(uint32_t index) {
 }
 
 bool TestApp::EncodeIndexAsNewClient(uint32_t index) {
-  std::unique_ptr<Encoder> encoder(
-      new Encoder(project_context_, ClientSecret::GenerateNewSecret()));
+  std::unique_ptr<Encoder> encoder(new Encoder(
+      project_context_, ClientSecret::GenerateNewSecret(), system_data_.get()));
   auto result = encoder->EncodeIndex(metric_, encoding_config_id_, index);
   if (result.status != Encoder::kOK) {
     LOG(ERROR) << "EncodeIndex() failed with status " << result.status

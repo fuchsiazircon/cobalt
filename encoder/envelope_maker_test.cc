@@ -180,7 +180,8 @@ class EnvelopeMakerTest : public ::testing::Test {
             &fake_system_data_, kAnalyzerPublicKey, EncryptedMessage::NONE,
             kShufflerPublicKey, EncryptedMessage::NONE)),
         project_(GetTestProject()),
-        encoder_(project_, ClientSecret::GenerateNewSecret()) {
+        encoder_(project_, ClientSecret::GenerateNewSecret(),
+                 &fake_system_data_) {
     // Set a static current time so we can test the day_index computation.
     encoder_.set_current_time(kSomeTimestamp);
   }
