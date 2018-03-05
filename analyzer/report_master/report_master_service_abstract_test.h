@@ -361,23 +361,22 @@ class ReportMasterServiceAbstractTest : public ::testing::Test {
               data_store_->DeleteAllRows(store::DataStore::kReportRows));
 
     // Parse the metric config string
-    auto metric_parse_result = config::FromString<RegisteredMetrics>(
-        kMetricConfigText, nullptr);
+    auto metric_parse_result =
+        config::FromString<RegisteredMetrics>(kMetricConfigText, nullptr);
     EXPECT_EQ(config::kOK, metric_parse_result.second);
     std::shared_ptr<config::MetricRegistry> metric_registry(
         metric_parse_result.first.release());
 
     // Parse the encoding config string
     auto encoding_parse_result =
-        config::FromString<RegisteredEncodings>(kEncodingConfigText,
-                                                        nullptr);
+        config::FromString<RegisteredEncodings>(kEncodingConfigText, nullptr);
     EXPECT_EQ(config::kOK, encoding_parse_result.second);
     std::shared_ptr<config::EncodingRegistry> encoding_config_registry(
         encoding_parse_result.first.release());
 
     // Parse the report config string
-    auto report_parse_result = config::FromString<RegisteredReports>(
-        kReportConfigText, nullptr);
+    auto report_parse_result =
+        config::FromString<RegisteredReports>(kReportConfigText, nullptr);
     EXPECT_EQ(config::kOK, report_parse_result.second);
     std::shared_ptr<config::ReportRegistry> report_config_registry(
         report_parse_result.first.release());
@@ -421,8 +420,8 @@ class ReportMasterServiceAbstractTest : public ::testing::Test {
                                                uint32_t encoding_config_id1,
                                                uint32_t encoding_config_id2) {
     // Construct a new Encoder with a new client secret.
-    encoder::Encoder encoder(project_,
-                             encoder::ClientSecret::GenerateNewSecret());
+    encoder::Encoder encoder(
+        project_, encoder::ClientSecret::GenerateNewSecret(), nullptr);
     // Set a static current time so we know we have a static day_index.
     encoder.set_current_time(kSomeTimestamp);
 
@@ -444,8 +443,8 @@ class ReportMasterServiceAbstractTest : public ::testing::Test {
   std::unique_ptr<Observation> MakeIndexObservation(
       uint32_t index, uint32_t metric_id, uint32_t encoding_config_id) {
     // Construct a new Encoder with a new client secret.
-    encoder::Encoder encoder(project_,
-                             encoder::ClientSecret::GenerateNewSecret());
+    encoder::Encoder encoder(
+        project_, encoder::ClientSecret::GenerateNewSecret(), nullptr);
     // Set a static current time so we know we have a static day_index.
     encoder.set_current_time(kSomeTimestamp);
 

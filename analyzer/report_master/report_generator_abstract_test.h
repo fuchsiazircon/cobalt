@@ -290,8 +290,8 @@ class ReportGeneratorAbstractTest : public ::testing::Test {
   std::unique_ptr<Observation> MakeObservation(std::string string_value,
                                                uint32_t encoding_config_id) {
     // Construct a new Encoder with a new client secret.
-    encoder::Encoder encoder(project_,
-                             encoder::ClientSecret::GenerateNewSecret());
+    encoder::Encoder encoder(
+        project_, encoder::ClientSecret::GenerateNewSecret(), nullptr);
     // Set a static current time so we know we have a static day_index.
     encoder.set_current_time(testing::kSomeTimestamp);
 
