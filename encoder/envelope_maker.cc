@@ -32,12 +32,7 @@ EnvelopeMaker::EnvelopeMaker(const SystemDataInterface* system_data,
       encrypt_to_analyzer_(analyzer_public_key_pem, analyzer_scheme),
       encrypt_to_shuffler_(shuffler_public_key_pem, shuffler_scheme),
       max_bytes_each_observation_(max_bytes_each_observation),
-      max_num_bytes_(max_num_bytes) {
-  if (system_data) {
-    envelope_.mutable_system_profile()->CopyFrom(
-        system_data->system_profile());
-  }
-}
+      max_num_bytes_(max_num_bytes) {}
 
 EnvelopeMaker::AddStatus EnvelopeMaker::AddObservation(
     const Observation& observation,
