@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9edbff8_52bf0c09",
+        "filename": "encoder/envelope_maker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-05T23:20:53Z",
+      "side": 0,
+      "message": "Shouldn\u0027t we take this parameter out of the interface and mark the field deprecated in the .proto file? \n\nMaybe we should do all that in a different CL to make this CL easier to review?",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "baa32c4bccade5be321f61a51f5aebff986eef0b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
