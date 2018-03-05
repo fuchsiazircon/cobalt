@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f41db65_cf500e1c",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-05T22:49:07Z",
+      "side": 1,
+      "message": "Apparently c++ 11 attributes are not allowed by the Google 3 style guide.\nhttps://engdoc.corp.google.com/eng/doc/devguide/cpp/cpp11.shtml?cl\u003dhead#whitelist\n\nSee also https://google.github.io/styleguide/cppguide.html#Deprecation_Comments",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "0a604f16be97320fa598e962d29a76536af9ddc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f63277e6_06abc064",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-05T22:49:07Z",
+      "side": 1,
+      "message": "Not properly formatted. Here and below. What are you using for formatting? You should be using Clang format with the Google style.",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 97
+      },
+      "revId": "0a604f16be97320fa598e962d29a76536af9ddc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76c72e5e_d208213d",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-05T22:49:07Z",
+      "side": 1,
+      "message": "Your reformatting in this file is not correct.",
+      "range": {
+        "startLine": 223,
+        "startChar": 79,
+        "endLine": 223,
+        "endChar": 97
+      },
+      "revId": "0a604f16be97320fa598e962d29a76536af9ddc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
