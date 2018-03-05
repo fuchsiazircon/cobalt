@@ -255,8 +255,8 @@ class ReportExecutorAbstractTest : public ::testing::Test {
                                                uint32_t encoding_config_id1,
                                                uint32_t encoding_config_id2) {
     // Construct a new Encoder with a new client secret.
-    encoder::Encoder encoder(project_,
-                             encoder::ClientSecret::GenerateNewSecret());
+    encoder::Encoder encoder(
+        project_, encoder::ClientSecret::GenerateNewSecret(), nullptr);
     // Set a static current time so we know we have a static day_index.
     encoder.set_current_time(kSomeTimestamp);
 
