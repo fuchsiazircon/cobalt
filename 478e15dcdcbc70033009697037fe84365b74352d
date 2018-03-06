@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ac8671e_984522c8",
+        "filename": "config/config_parser/src/config_parser/output.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T01:53:27Z",
+      "side": 1,
+      "message": "the contents of a C++ header file that contains a variable declaration for a string literal that contains the base64-encoding of the serialized proto.",
+      "range": {
+        "startLine": 37,
+        "startChar": 47,
+        "endLine": 37,
+        "endChar": 107
+      },
+      "revId": "478e15dcdcbc70033009697037fe84365b74352d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45516c1f_eaabc14d",
+        "filename": "config/config_parser/src/config_parser/output.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T01:53:27Z",
+      "side": 1,
+      "message": "inside of which the variable will be defined.",
+      "range": {
+        "startLine": 40,
+        "startChar": 44,
+        "endLine": 40,
+        "endChar": 82
+      },
+      "revId": "478e15dcdcbc70033009697037fe84365b74352d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33bc90f3_73145f22",
+        "filename": "config/config_parser/src/config_parser/output.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T01:53:27Z",
+      "side": 1,
+      "message": "const char x[] \u003d \"xxxxxx\";",
+      "range": {
+        "startLine": 57,
+        "startChar": 19,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "478e15dcdcbc70033009697037fe84365b74352d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "573169ed_018aee43",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T01:53:27Z",
+      "side": 1,
+      "message": "the contents of a C++ header file containing the definition of a string literal containing the base64...",
+      "range": {
+        "startLine": 32,
+        "startChar": 162,
+        "endLine": 32,
+        "endChar": 199
+      },
+      "revId": "478e15dcdcbc70033009697037fe84365b74352d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f12223_016b4bb1",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T01:53:27Z",
+      "side": 1,
+      "message": "Do you want a default? Or do you want to check for null below?",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 7
+      },
+      "revId": "478e15dcdcbc70033009697037fe84365b74352d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
