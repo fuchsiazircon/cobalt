@@ -22,6 +22,30 @@
       "revId": "0a94472381b42230f3a746e9d5c5a633091ffd98",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f197c90_f4d0bc1f",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-06T20:25:42Z",
+      "side": 0,
+      "message": "This seems like a clearer way to do things to me. 1 CL adds the SystemProfile information to the Batches, and the next removes it from the Envelope.",
+      "parentUuid": "517fa230_fe1a7e86",
+      "range": {
+        "startLine": 157,
+        "startChar": 3,
+        "endLine": 157,
+        "endChar": 58
+      },
+      "revId": "0a94472381b42230f3a746e9d5c5a633091ffd98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
