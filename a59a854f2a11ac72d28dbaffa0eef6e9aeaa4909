@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94f5d0c7_e3550310",
+        "filename": "config/metrics.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T20:32:54Z",
+      "side": 1,
+      "message": "in the metadata for each observation. When sent to the Shuffler this will be sent only once per ObservationBatcth.",
+      "range": {
+        "startLine": 171,
+        "startChar": 48,
+        "endLine": 171,
+        "endChar": 68
+      },
+      "revId": "a59a854f2a11ac72d28dbaffa0eef6e9aeaa4909",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
