@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68cf03ef_492ce358",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T20:10:17Z",
+      "side": 1,
+      "message": "auto\u0026 or else you are making a copy here.",
+      "range": {
+        "startLine": 404,
+        "startChar": 10,
+        "endLine": 404,
+        "endChar": 14
+      },
+      "revId": "0a94472381b42230f3a746e9d5c5a633091ffd98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6edee33_ae315d63",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T20:10:17Z",
+      "side": 1,
+      "message": "The Encoder does not take ownership...",
+      "range": {
+        "startLine": 87,
+        "startChar": 64,
+        "endLine": 87,
+        "endChar": 80
+      },
+      "revId": "0a94472381b42230f3a746e9d5c5a633091ffd98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2a875f_3bef08c8",
+        "filename": "encoder/encoder_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T20:10:17Z",
+      "side": 1,
+      "message": "Test with another metric that has 2 fields or all 3 fields?",
+      "range": {
+        "startLine": 179,
+        "startChar": 25,
+        "endLine": 179,
+        "endChar": 36
+      },
+      "revId": "0a94472381b42230f3a746e9d5c5a633091ffd98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aad2a6bb_e898f4fe",
+        "filename": "encoder/encoder_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T20:10:17Z",
+      "side": 1,
+      "message": "If there are no SystemProfileFields specified in the Metric then the SystemProfile should not be present. Is that correct? Can you test for that?",
+      "range": {
+        "startLine": 386,
+        "startChar": 5,
+        "endLine": 386,
+        "endChar": 28
+      },
+      "revId": "0a94472381b42230f3a746e9d5c5a633091ffd98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "272fa411_252e033a",
+        "filename": "encoder/shipping_manager_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T20:10:17Z",
+      "side": 1,
+      "message": "This needs to change now, right?",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 32
+      },
+      "revId": "0a94472381b42230f3a746e9d5c5a633091ffd98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
