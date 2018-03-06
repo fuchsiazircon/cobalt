@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "d9a840e3_160d13ac",
+        "filename": "encoder/encoder_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-06T22:38:17Z",
+      "side": 1,
+      "message": "Good point. I\u0027ve added the test.",
+      "parentUuid": "b6039fe9_a2693812",
+      "range": {
+        "startLine": 386,
+        "startChar": 5,
+        "endLine": 386,
+        "endChar": 28
+      },
+      "revId": "0a94472381b42230f3a746e9d5c5a633091ffd98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "272fa411_252e033a",
         "filename": "encoder/shipping_manager_test.cc",
         "patchSetId": 12
