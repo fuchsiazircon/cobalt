@@ -140,11 +140,11 @@ void ReportScheduler::ProcessReports() {
 
 void ReportScheduler::ProcessOneReport(const ReportConfig& report_config,
                                        uint32_t current_day_index) {
-  LOG(INFO) << "ReportScheduler processing report_config "
-            << IdString(report_config);
+  // LOG(INFO) << "ReportScheduler processing report_config "
+  //        << IdString(report_config);
   if (!report_config.has_scheduling()) {
-    LOG(INFO) << "Skpping report_config " << IdString(report_config)
-              << " because it has no SchedulingConfig.";
+    // LOG(INFO) << "Skpping report_config " << IdString(report_config)
+    // << " because it has no SchedulingConfig.";
     return;
   }
   switch (report_config.scheduling().aggregation_epoch_type()) {
@@ -258,8 +258,8 @@ void ReportScheduler::StartReportNow(const ReportConfig& report_config,
   // except when it is a RAW_DUMP report.
   bool in_store = (report_config.report_type() != RAW_DUMP);
   ReportId report_id;
-  LOG(INFO) << "ReportScheduler starting report " << IdString(report_config)
-            << " [" << first_day_index << ", " << last_day_index << "]";
+  // LOG(INFO) << "ReportScheduler starting report " << IdString(report_config)
+  //    << " [" << first_day_index << ", " << last_day_index << "]";
   auto status = report_starter_->StartReport(report_config, first_day_index,
                                              last_day_index, export_name,
                                              in_store, &report_id);
