@@ -22,6 +22,30 @@
       "revId": "baa32c4bccade5be321f61a51f5aebff986eef0b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27854b4a_3502d756",
+        "filename": "encoder/envelope_maker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-06T18:23:52Z",
+      "side": 0,
+      "message": "I\u0027ve done this in https://fuchsia-review.googlesource.com/c/cobalt/+/129562",
+      "parentUuid": "b9edbff8_52bf0c09",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "baa32c4bccade5be321f61a51f5aebff986eef0b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
