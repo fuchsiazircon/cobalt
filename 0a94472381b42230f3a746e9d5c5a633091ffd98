@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "b6039fe9_a2693812",
+        "filename": "encoder/encoder_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T21:38:11Z",
+      "side": 1,
+      "message": "I don\u0027t see where that log is. In your new code in encoder.cc if metric-\u003esystem_profile_field() is empty then the for loop won\u0027t execute and so  result.metadata-\u003emutable_system_profile() won\u0027t be invoked.",
+      "parentUuid": "8a3b11a1_eeaf569c",
+      "range": {
+        "startLine": 386,
+        "startChar": 5,
+        "endLine": 386,
+        "endChar": 28
+      },
+      "revId": "0a94472381b42230f3a746e9d5c5a633091ffd98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "272fa411_252e033a",
         "filename": "encoder/shipping_manager_test.cc",
         "patchSetId": 12
