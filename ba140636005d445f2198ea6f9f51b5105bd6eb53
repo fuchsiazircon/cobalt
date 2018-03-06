@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f284fc44_a6277731",
+        "filename": "observation.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T20:10:01Z",
+      "side": 1,
+      "message": "Please also change the comment and explain why it is deprecated.",
+      "range": {
+        "startLine": 223,
+        "startChar": 36,
+        "endLine": 223,
+        "endChar": 53
+      },
+      "revId": "ba140636005d445f2198ea6f9f51b5105bd6eb53",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
