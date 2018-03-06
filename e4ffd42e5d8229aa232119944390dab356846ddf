@@ -117,6 +117,30 @@
       "revId": "e4ffd42e5d8229aa232119944390dab356846ddf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21e93968_96c0fb46",
+        "filename": "tools/test_app/test_app.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-06T22:45:00Z",
+      "side": 1,
+      "message": "Ah lame, I wasn\u0027t aware that was the way it was implemented. Fixed.",
+      "parentUuid": "848e35a4_9c3a56d4",
+      "range": {
+        "startLine": 136,
+        "startChar": 15,
+        "endLine": 136,
+        "endChar": 62
+      },
+      "revId": "e4ffd42e5d8229aa232119944390dab356846ddf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
