@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dff78f46_40ef6d39",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-06T21:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68cf03ef_492ce358",
+      "range": {
+        "startLine": 404,
+        "startChar": 10,
+        "endLine": 404,
+        "endChar": 14
+      },
+      "revId": "0a94472381b42230f3a746e9d5c5a633091ffd98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6edee33_ae315d63",
         "filename": "encoder/encoder.h",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-06T20:10:17Z",
       "side": 1,
       "message": "The Encoder does not take ownership...",
+      "range": {
+        "startLine": 87,
+        "startChar": 64,
+        "endLine": 87,
+        "endChar": 80
+      },
+      "revId": "0a94472381b42230f3a746e9d5c5a633091ffd98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d74aaf8_fe944410",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-06T21:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6edee33_ae315d63",
       "range": {
         "startLine": 87,
         "startChar": 64,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a481594d_92c94efa",
+        "filename": "encoder/encoder_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-06T21:30:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6d2a875f_3bef08c8",
+      "range": {
+        "startLine": 179,
+        "startChar": 25,
+        "endLine": 179,
+        "endChar": 36
+      },
+      "revId": "0a94472381b42230f3a746e9d5c5a633091ffd98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aad2a6bb_e898f4fe",
         "filename": "encoder/encoder_test.cc",
         "patchSetId": 12
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "8a3b11a1_eeaf569c",
+        "filename": "encoder/encoder_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-06T21:30:30Z",
+      "side": 1,
+      "message": "The way I\u0027ve been implementing it is that if no SystemProfileFields are specified, then the SystemProfile will be present, but only contain default values.",
+      "parentUuid": "aad2a6bb_e898f4fe",
+      "range": {
+        "startLine": 386,
+        "startChar": 5,
+        "endLine": 386,
+        "endChar": 28
+      },
+      "revId": "0a94472381b42230f3a746e9d5c5a633091ffd98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "272fa411_252e033a",
         "filename": "encoder/shipping_manager_test.cc",
         "patchSetId": 12
@@ -105,6 +201,30 @@
       "writtenOn": "2018-03-06T20:10:17Z",
       "side": 1,
       "message": "This needs to change now, right?",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 32
+      },
+      "revId": "0a94472381b42230f3a746e9d5c5a633091ffd98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e50cc8d_4cb44d16",
+        "filename": "encoder/shipping_manager_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-06T21:30:30Z",
+      "side": 1,
+      "message": "It will change in a subsequent CL when the system_profile is no longer added to the envelope.",
+      "parentUuid": "272fa411_252e033a",
       "range": {
         "startLine": 109,
         "startChar": 14,
