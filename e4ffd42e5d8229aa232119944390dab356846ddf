@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f418edf0_180b8be0",
+        "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
+        "patchSetId": 49
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T20:19:35Z",
+      "side": 1,
+      "message": "Comment please.",
+      "range": {
+        "startLine": 588,
+        "startChar": 4,
+        "endLine": 588,
+        "endChar": 25
+      },
+      "revId": "e4ffd42e5d8229aa232119944390dab356846ddf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64cae2f6_e901d584",
+        "filename": "tools/test_app/test_app.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T20:19:35Z",
+      "side": 1,
+      "message": "I\u0027d like to get away from textproto if possible. How about just a board_name?",
+      "range": {
+        "startLine": 136,
+        "startChar": 15,
+        "endLine": 136,
+        "endChar": 62
+      },
+      "revId": "e4ffd42e5d8229aa232119944390dab356846ddf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
