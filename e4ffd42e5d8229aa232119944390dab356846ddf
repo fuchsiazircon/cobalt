@@ -93,6 +93,30 @@
       "revId": "e4ffd42e5d8229aa232119944390dab356846ddf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "848e35a4_9c3a56d4",
+        "filename": "tools/test_app/test_app.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-06T21:33:31Z",
+      "side": 1,
+      "message": "Yeah but its not a per-binary thing its a per-proto thing. So if you want to support parsing a SystemProfile from an ASCII proto then you need to build a version of system_profile.pb.h in which SystemProfile inherits from Message instead of from MessageLite. This would mean we would need to build two different versions of system_profile.pb.h, one for this test and one for the real code. This is actually very awkward to do using GN (maybe using CMake too, not sure.) I know this because I am currently in the middle of of a project to get rid of ASCII proto from the Encoder tests just for this reason.",
+      "parentUuid": "744af514_93a646c1",
+      "range": {
+        "startLine": 136,
+        "startChar": 15,
+        "endLine": 136,
+        "endChar": 62
+      },
+      "revId": "e4ffd42e5d8229aa232119944390dab356846ddf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
