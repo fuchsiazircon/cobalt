@@ -20,6 +20,7 @@
 #include "./logging.h"
 #include "config/config_text_parser.h"
 #include "encoder/client_secret.h"
+#include "encoder/encoder_test_config.h"
 #include "encoder/project_context.h"
 #include "third_party/gflags/include/gflags/gflags.h"
 
