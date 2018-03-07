@@ -1,0 +1,31 @@
+metric_configs:
+- id: 1
+  name: "Daily rare event counts"
+  description: "Daily counts of several events that are expected to occur rarely if ever."
+  time_zone_policy: UTC
+  parts:
+    "Event name":
+      description: "Which rare event occurred?"
+- id: 2
+  name: "Module views"
+  description: "Tracks each incidence of viewing a module by its URL."
+  time_zone_policy: UTC
+  parts:
+    "url":
+      description: "The URL of the module being launched."
+
+encoding_configs:
+- id: 1
+  basic_rappor:
+    prob_0_becomes_1: 0.0
+    prob_1_stays_1: 1.0
+    string_categories:
+      category:
+      - "Ledger-startup"
+      - "Commits-received-out-of-order"
+      - "Commits-merged"
+      - "Merged-commits-merged"
+- id: 2
+  forculus:
+    threshold: 2
+    epoch_type: MONTH
