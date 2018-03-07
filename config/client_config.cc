@@ -1,0 +1,93 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "config/client_config.h"
+
+#include <memory>
+#include <string>
+#include <utility>
+
+#include "./logging.h"
+#include "config/cobalt_config.pb.h"
+#include "config/encoding_config.h"
+#include "config/encodings.pb.h"
+#include "config/metric_config.h"
+#include "config/metrics.pb.h"
+
+namespace cobalt {
+namespace config {
+
+namespace {
+std::string ErrorMessage(Status status) {
+  switch (status) {
+    case kOK:
+      return "No error";
+
+    case kFileOpenError:
+      return "Unable to open file: ";
+
+    case kParsingError:
+      return "Error while parsing file: ";
+
+    case kDuplicateRegistration:
+      return "Duplicate ID found in file: ";
+
+    default:
+      return "Unknown problem with: ";
+  }
+}
+}  // namespace
+
+std::unique_ptr<ClientConfig> ClientConfig::CreateFromCobaltConfigBase64(
+    const std::string& cobalt_config_base64) {
+  return nullptr;
+}
+
+std::unique_ptr<ClientConfig> ClientConfig::CreateFromCobaltConfigStream(
+    std::istream cobalt_config_stream) {
+  return nullptr;
+}
+
+std::unique_ptr<ClientConfig> ClientConfig::CreateFromCobaltConfig(
+    CobaltConfig* config) {
+  RegisteredEncodings registered_encodings;
+  registered_encodings.mutable_element()->Swap(
+      config->mutable_encoding_configs());
+  auto encodings = EncodingRegistry::TakeFrom(&registered_encodings, nullptr);
+  if (encodings.second != config::kOK) {
+    LOG(ERROR) << "Invalid EncodingConfigs. " << ErrorMessage(encodings.second);
+    return std::unique_ptr<ClientConfig>(nullptr);
+  }
+
+  RegisteredMetrics registered_metrics;
+  registered_metrics.mutable_element()->Swap(config->mutable_metric_configs());
+  auto metrics = MetricRegistry::TakeFrom(&registered_metrics, nullptr);
+  if (metrics.second != config::kOK) {
+    LOG(ERROR) << "Error getting Metrics from registry. "
+               << ErrorMessage(metrics.second);
+    return std::unique_ptr<ClientConfig>(nullptr);
+  }
+
+  return std::unique_ptr<ClientConfig>(new ClientConfig(
+      std::shared_ptr<config::EncodingRegistry>(encodings.first.release()),
+      std::shared_ptr<config::MetricRegistry>(metrics.first.release())));
+}
+
+const EncodingConfig* ClientConfig::EncodingConfig(
+    uint32_t customer_id, uint32_t project_id, uint32_t encoding_config_id) {
+  return encoding_configs_->Get(customer_id, project_id, encoding_config_id);
+}
+
+const Metric* ClientConfig::Metric(uint32_t customer_id, uint32_t project_id,
+                                   uint32_t metric_id) {
+  return metrics_->Get(customer_id, project_id, metric_id);
+}
+
+ClientConfig::ClientConfig(
+    std::shared_ptr<config::EncodingRegistry> encoding_configs,
+    std::shared_ptr<config::MetricRegistry> metrics)
+    : encoding_configs_(encoding_configs), metrics_(metrics) {}
+
+}  // namespace config
+}  // namespace cobalt
