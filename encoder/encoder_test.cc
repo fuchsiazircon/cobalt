@@ -18,16 +18,16 @@
 
 #include "./gtest.h"
 #include "./logging.h"
-#include "config/config_text_parser.h"
+#include "config/client_config.h"
 #include "encoder/client_secret.h"
+#include "encoder/encoder_test_config.h"
 #include "encoder/project_context.h"
 #include "third_party/gflags/include/gflags/gflags.h"
 
 namespace cobalt {
 namespace encoder {
 
-using config::EncodingRegistry;
-using config::MetricRegistry;
+using config::ClientConfig;
 
 namespace {
 
@@ -41,174 +41,6 @@ const time_t kSomeTimestamp = 1480647356;
 const uint32_t kUtcDayIndex = 17137;
 // This is the day index for Thurs Dec 1, 2016
 const uint32_t kPacificDayIndex = 17136;
-
-const char* kMetricConfigText = R"(
-# Metric 1 has one string part, and local time_zone_policy.
-element {
-  customer_id: 1
-  project_id: 1
-  id: 1
-  time_zone_policy: LOCAL
-  parts {
-    key: "Part1"
-    value {
-    }
-  }
-}
-
-# Metric 2 has one integer part, and UTC time_zone_policy.
-element {
-  customer_id: 1
-  project_id: 1
-  id: 2
-  time_zone_policy: UTC
-  parts {
-    key: "Part1"
-    value {
-      data_type: INT
-    }
-  }
-}
-
-
-# Metric 3 has one blob part, and local time_zone_policy.
-element {
-  customer_id: 1
-  project_id: 1
-  id: 3
-  time_zone_policy: LOCAL
-  parts {
-    key: "Part1"
-    value {
-      data_type: BLOB
-    }
-  }
-}
-
-# Metric 4 has one String part and one int part, and UTC time_zone_policy.
-element {
-  customer_id: 1
-  project_id: 1
-  id: 4
-  time_zone_policy: UTC
-  parts {
-    key: "city"
-    value {
-    }
-  }
-  parts {
-    key: "rating"
-    value {
-      data_type: INT
-    }
-  }
-}
-
-# Metric 5 is missing a time_zone_policy
-element {
-  customer_id: 1
-  project_id: 1
-  id: 5
-  parts {
-    key: "Part1"
-    value {
-    }
-  }
-}
-
-# Metric 6 has an INDEX part.
-element {
-  customer_id: 1
-  project_id: 1
-  id: 6
-  time_zone_policy: UTC
-  parts {
-    key: "Part1"
-    value {
-      data_type: INDEX
-    }
-  }
-}
-
-# Metric 7 has a DOUBLE part.
-element {
-  customer_id: 1
-  project_id: 1
-  id: 7
-  time_zone_policy: UTC
-  parts {
-    key: "Part1"
-    value {
-      data_type: DOUBLE
-    }
-  }
-}
-
-# Metric 8 has an int distribution part.
-element {
-  customer_id: 1
-  project_id: 1
-  id: 8
-  time_zone_policy: UTC
-  parts {
-    key: "Part1"
-    value {
-      data_type: INT
-      int_buckets: {
-        linear: {
-          floor: 0
-          num_buckets: 10
-          step_size: 5
-        }
-      }
-    }
-  }
-}
-
-# Metric 9 has a single string part and a system_profile_field selector.
-element {
-  customer_id: 1
-  project_id: 1
-  id: 9
-  time_zone_policy: LOCAL
-  parts {
-    key: "Part1"
-    value {
-    }
-  }
-  system_profile_field: [BOARD_NAME]
-}
-
-# Metric 10 has a single string part and 2 system_profile_field selector.
-element {
-  customer_id: 1
-  project_id: 1
-  id: 10
-  time_zone_policy: LOCAL
-  parts {
-    key: "Part1"
-    value {
-    }
-  }
-  system_profile_field: [BOARD_NAME, ARCH]
-}
-
-# Metric 11 has a single string part and 3 system_profile_field selector.
-element {
-  customer_id: 1
-  project_id: 1
-  id: 11
-  time_zone_policy: LOCAL
-  parts {
-    key: "Part1"
-    value {
-    }
-  }
-  system_profile_field: [BOARD_NAME, ARCH, OS]
-}
-
-
-)";
 
 const char* kEncodingConfigText = R"(
 # EncodingConfig 1 is Forculus.
@@ -312,22 +144,14 @@ element {
 // Returns a ProjectContext obtained by parsing the above configuration
 // text strings.
 std::shared_ptr<ProjectContext> GetTestProject() {
-  // Parse the metric config string
-  auto metric_parse_result =
-      config::FromString<RegisteredMetrics>(kMetricConfigText, nullptr);
-  EXPECT_EQ(config::kOK, metric_parse_result.second);
-  std::shared_ptr<MetricRegistry> metric_registry(
-      metric_parse_result.first.release());
-
-  // Parse the encoding config string
-  auto encoding_parse_result =
-      config::FromString<RegisteredEncodings>(kEncodingConfigText, nullptr);
-  EXPECT_EQ(config::kOK, encoding_parse_result.second);
-  std::shared_ptr<EncodingRegistry> encoding_registry(
-      encoding_parse_result.first.release());
+  // Parse the base64-encoded CobaltConfig in encoder_test_config.h
+  std::unique_ptr<ClientConfig> client_config =
+      ClientConfig::CreateFromCobaltConfigBase64(my_config_bytes);
+  EXPECT_NE(nullptr, client_config);
 
   return std::shared_ptr<ProjectContext>(new ProjectContext(
-      kCustomerId, kProjectId, metric_registry, encoding_registry));
+      kCustomerId, kProjectId,
+      std::shared_ptr<ClientConfig>(client_config.release())));
 }
 
 class FakeSystemData : public SystemDataInterface {
@@ -414,6 +238,7 @@ void CheckSinglePartResult(
 
 void CheckSystemProfileValid(const Encoder::Result& result,
                              const Metric* metric) {
+  ASSERT_EQ(Encoder::kOK, result.status);
   if (metric->system_profile_field_size() == 0) {
     EXPECT_FALSE(result.metadata->has_system_profile());
     return;
@@ -465,11 +290,14 @@ Observation DoEncodeStringTest(
   // expected to have a single part.
   Encoder::Result result =
       encoder.EncodeString(metric_id, encoding_config_id, value);
-
   CheckSinglePartResult(result, metric_id, encoding_config_id, expect_utc,
                         expected_encoding);
   CheckSystemProfileValid(result, project->Metric(metric_id));
-
+  // In case the encode operation failed
+  // we CHECK fail here because Google Test doesn't allow us to FAIL() from
+  // a method that has a return value and if we do nothing the following line
+  // will cause Protobuf to CHECK fail in a more mysterious way.
+  CHECK(result.status == Encoder::kOK);
   return *result.observation;
 }
 
