@@ -372,6 +372,14 @@ macro(add_cobalt_dependencies target_name)
   add_base_dependencies(${target_name})
 endmacro()
 
+
+macro(compile_test_config_yaml OUTFILE)
+  add_custom_command(OUTPUT ${OUTFILE}
+    COMMAND ${CONFIG_PARSER_BINARY} -config_file=${INPUT_YAML} -customer_id=${CUSTOMER_ID} -project_id=${PROJECT_ID} -out_format=cpp -var_name=${STRING_VAR_NAME} -output_file=${ENCODER_TEST_CONFIG_H}
+    DEPENDS ${INPUT_YAML}
+  )
+endmacro()
+
 # Runs the protoc compiler on a set of .proto files to generate c++ files.
 # Compiles the c++ files into a static library.
 #
