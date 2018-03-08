@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8aba4272_b6c95786",
+        "filename": "analyzer/report_master/raw_dump_reports.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-08T01:19:15Z",
+      "side": 1,
+      "message": "TODO: I need to filter the system profile here. I need to extract the filter function from ReportGenerator.",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 80
+      },
+      "revId": "831c4771980495e4a6391d5ccd0c0a9945cc0450",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
