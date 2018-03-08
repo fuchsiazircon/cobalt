@@ -27,6 +27,12 @@ enum SystemProfileField {
   BOARD_NAME = 2;
 }
 
+// A container to just hold the system_profile_fields without needing the entire
+// Metric config.
+message SystemProfileFields {
+  repeated SystemProfileField system_profile_field = 1;
+}
+
 // ExponentialIntegerBuckets is used to define a partition of the integers into
 // a finite number of buckets of exponentially-increasing size.
 //
