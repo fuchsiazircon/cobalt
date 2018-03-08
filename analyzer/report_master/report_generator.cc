@@ -308,7 +308,11 @@ grpc::Status ReportGenerator::GenerateHistogramReport(
   std::vector<std::string> parts(1);
   parts[0] = variables[0].report_variable->metric_part();
 
-  bool include_system_profile = report_config.system_profile_field_size() > 0;
+  SystemProfileFields included_system_profile_fields;
+  if (report_config.system_profile_field_size() > 0) {
+    *included_system_profile_fields.mutable_system_profile_field() =
+        report_config.system_profile_field();
+  }
 
   // We iteratively query in batches of size 1000.
   static const size_t kMaxResultsPerIteration = 1000;
@@ -319,7 +323,7 @@ grpc::Status ReportGenerator::GenerateHistogramReport(
     query_response = observation_store_->QueryObservations(
         report_config.customer_id(), report_config.project_id(),
         report_config.metric_id(), first_day_index, last_day_index, parts,
-        include_system_profile, kMaxResultsPerIteration,
+        included_system_profile_fields, kMaxResultsPerIteration,
         query_response.pagination_token);
 
     if (query_response.status != store::kOK) {
@@ -416,14 +420,17 @@ grpc::Status ReportGenerator::GenerateRawDumpReport(
     parts[i] = variables[i].report_variable->metric_part();
   }
 
-  // TODO(rudominer) Support reports that include the SystemProfile.
-  bool include_system_profile = false;
+  SystemProfileFields included_system_profile_fields;
+  if (report_config.system_profile_field_size() > 0) {
+    *included_system_profile_fields.mutable_system_profile_field() =
+        report_config.system_profile_field();
+  }
 
   CHECK(row_iterator);
   row_iterator->reset(new RawDumpReportRowIterator(
       report_config.customer_id(), report_config.project_id(),
       report_config.metric_id(), first_day_index, last_day_index,
-      std::move(parts), include_system_profile,
+      std::move(parts), included_system_profile_fields,
       ReportStore::ToString(report_id), observation_store_,
       config_manager_->GetCurrent()));
 

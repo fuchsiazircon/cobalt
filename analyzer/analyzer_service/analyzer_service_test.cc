@@ -31,9 +31,9 @@ using grpc::Status;
 namespace cobalt {
 namespace analyzer {
 
+using store::DataStore;
 using store::MemoryStore;
 using store::MemoryStoreSingleton;
-using store::DataStore;
 using store::ObservationStore;
 
 const int kAnalyzerPort = 8080;
@@ -109,10 +109,10 @@ TEST_F(AnalyzerServiceTest, TestGRPC) {
 
   // Query the ObservationStore
   std::vector<std::string> parts;
-  bool include_system_profile = false;
+  SystemProfileFields included_system_profile_fields = {};
   auto query_response = observation_store_->QueryObservations(
       kCustomerId, kProjectId, kMetricId, 0, UINT32_MAX, parts,
-      include_system_profile, UINT32_MAX, "");
+      included_system_profile_fields, UINT32_MAX, "");
   ASSERT_EQ(store::kOK, query_response.status);
 
   // There should be one Observation in the response.
