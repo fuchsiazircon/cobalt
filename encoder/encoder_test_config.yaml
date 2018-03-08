@@ -1,0 +1,33 @@
+################################################################################
+#  These are the Metrics and EncodingConfigs used in encoder_test.cc
+################################################################################
+metric_configs:
+# Metric 1 has one string part, and local time_zone_policy.
+- id: 1
+  time_zone_policy: LOCAL
+  parts:
+    "Part1":
+
+# Metric 2 has one integer part, and UTC time_zone_policy.
+- id: 2
+  description: "Tracks each incidence of viewing a module by its URL."
+  time_zone_policy: UTC
+  parts:
+    "Part1":
+      data_type: INT
+
+encoding_configs:
+- id: 1
+  basic_rappor:
+    prob_0_becomes_1: 0.0
+    prob_1_stays_1: 1.0
+    string_categories:
+      category:
+      - "Ledger-startup"
+      - "Commits-received-out-of-order"
+      - "Commits-merged"
+      - "Merged-commits-merged"
+- id: 2
+  forculus:
+    threshold: 2
+    epoch_type: MONTH
