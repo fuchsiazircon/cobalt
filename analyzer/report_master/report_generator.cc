@@ -393,8 +393,11 @@ grpc::Status ReportGenerator::GenerateRawDumpReport(
     parts[i] = variables[i].report_variable->metric_part();
   }
 
-  // TODO(rudominer) Support reports that include the SystemProfile.
-  SystemProfileFields included_system_profile_fields = {};
+  SystemProfileFields included_system_profile_fields;
+  if (report_config.system_profile_field_size() > 0) {
+    *included_system_profile_fields.mutable_system_profile_field() =
+        report_config.system_profile_field();
+  }
 
   CHECK(row_iterator);
   row_iterator->reset(new RawDumpReportRowIterator(
