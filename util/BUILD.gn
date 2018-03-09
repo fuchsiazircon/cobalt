@@ -41,4 +41,7 @@ static_library("pem_util") {
   deps = [
     "//third_party/cobalt/util/crypto_util",
   ]
+  public_deps = [
+    "//garnet/public/lib/fxl",
+  ]
 }

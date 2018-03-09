@@ -39,6 +39,41 @@ static_library("encoder") {
   ]
 }
 
+static_library("encoder_full") {
+  sources = [
+    "encoder.cc",
+    "encoder.h",
+    "envelope_maker.cc",
+    "envelope_maker.h",
+    "project_context.h",
+    "send_retryer.cc",
+    "send_retryer.h",
+    "shipping_manager.cc",
+    "shipping_manager.h",
+    "shuffler_client.cc",
+    "shuffler_client.h",
+    "system_data.cc",
+    "system_data.h",
+  ]
+  public_configs = [ "//third_party/cobalt:cobalt_config" ]
+
+  deps = [
+    "//third_party/cobalt/algorithms/forculus:forculus_encoder",
+    "//third_party/cobalt/algorithms/rappor:rappor_encoder",
+  ]
+
+  public_deps = [
+    ":client_secret",
+    "//garnet/public/lib/fxl",
+    "//third_party/cobalt:cobalt_proto",
+    "//third_party/cobalt/config:cobalt_config_proto_full",
+    "//third_party/cobalt/shuffler:shuffler_service",
+    "//third_party/cobalt/util:clock",
+    "//third_party/cobalt/util:encrypted_message_util",
+    "//third_party/grpc:grpc++",
+  ]
+}
+
 static_library("client_secret") {
   sources = [
     "client_secret.cc",
@@ -65,7 +100,7 @@ source_set("unittests") {
   ]
 
   deps = [
-    ":encoder",
+    ":encoder_full",
     "//third_party/gflags",
     "//third_party/gtest",
 
