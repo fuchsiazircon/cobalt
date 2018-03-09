@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "031fdba9_9b2741c2",
+        "filename": "analyzer/report_master/raw_dump_reports.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-09T15:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7eebacb_faaf0ed9",
+      "range": {
+        "startLine": 41,
+        "startChar": 33,
+        "endLine": 41,
+        "endChar": 63
+      },
+      "revId": "be4c41ec456b9bb4f3e12f073da3a89a2a6c9c7f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b26ecc62_1c54e771",
         "filename": "analyzer/report_master/report_generator.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-09T05:55:12Z",
       "side": 1,
       "message": "With my suggestion to get rid of your new SystemProfileFields message you could eliminate this block and below you would pass report_config.system_profile_field()",
+      "range": {
+        "startLine": 287,
+        "startChar": 1,
+        "endLine": 291,
+        "endChar": 3
+      },
+      "revId": "be4c41ec456b9bb4f3e12f073da3a89a2a6c9c7f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d58ed586_21eebd72",
+        "filename": "analyzer/report_master/report_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-09T15:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b26ecc62_1c54e771",
       "range": {
         "startLine": 287,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "38e2e65b_7d03fe3b",
+        "filename": "analyzer/store/observation_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-09T15:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0cae727_a99e57f2",
+      "range": {
+        "startLine": 220,
+        "startChar": 3,
+        "endLine": 220,
+        "endChar": 19
+      },
+      "revId": "be4c41ec456b9bb4f3e12f073da3a89a2a6c9c7f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73356102_f59b00b5",
         "filename": "analyzer/store/observation_store.h",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2018-03-09T05:55:12Z",
       "side": 1,
       "message": "Update the comment. How about naming the variable system_profile_fields and the comment saying something like:\n\n|system_profile_fields| specifies which SystemProfile fields should be included in the ObservationMetadata of each returned\nQueryResult. The requested fields may not be available if they were not sent by the encoder client.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 4
+      },
+      "revId": "be4c41ec456b9bb4f3e12f073da3a89a2a6c9c7f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c993ca92_8204cd53",
+        "filename": "analyzer/store/observation_store.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-09T15:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73356102_f59b00b5",
       "range": {
         "startLine": 108,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1a210ca1_421b0c09",
+        "filename": "analyzer/store/observation_store.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-09T15:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dd8c3ff_8a230daf",
+      "range": {
+        "startLine": 135,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 32
+      },
+      "revId": "be4c41ec456b9bb4f3e12f073da3a89a2a6c9c7f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "699239ea_7b59c30e",
         "filename": "config/metrics.proto",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2018-03-09T05:55:12Z",
       "side": 1,
       "message": "In my opinion this is overkill. I would just use a const RepeatedField\u003cint\u003e.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "be4c41ec456b9bb4f3e12f073da3a89a2a6c9c7f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a713ec25_9eaca194",
+        "filename": "config/metrics.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-09T15:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "699239ea_7b59c30e",
       "range": {
         "startLine": 32,
         "startChar": 0,
