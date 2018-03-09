@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddec8d21_008055b3",
+        "filename": "observation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-09T19:02:47Z",
+      "side": 1,
+      "message": "I didn\u0027t know about this.",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 10
+      },
+      "revId": "97d23fb8914cc50ec67177ca08d08b30c899d365",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
