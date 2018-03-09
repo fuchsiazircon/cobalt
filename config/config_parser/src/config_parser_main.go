@@ -10,6 +10,7 @@ package main
 import (
 	"config"
 	"config_parser"
+	"config_validator"
 	"flag"
 	"fmt"
 	"github.com/golang/glog"
@@ -90,6 +91,11 @@ func main() {
 		c, err = config_parser.ReadConfigFromDir(*configDir)
 	}
 
+	if err != nil {
+		glog.Exit(err)
+	}
+
+	err = config_validator.ValidateConfig(&c)
 	if err != nil {
 		glog.Exit(err)
 	}
