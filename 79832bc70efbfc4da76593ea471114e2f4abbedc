@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "52e00505_670a5141",
+        "filename": "encoder/encoder_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-12T18:35:11Z",
+      "side": 1,
+      "message": "Usually we don\u0027t update copyright year of an existing file.\nI sent a question to tq-eng about this.",
+      "parentUuid": "765bd2f5_f2a33858",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "79832bc70efbfc4da76593ea471114e2f4abbedc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6299f94_e9068856",
         "filename": "encoder/encoder_test_config.yaml",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2018-03-12T17:45:54Z",
       "side": 1,
       "message": "Should this have a license header?",
+      "revId": "79832bc70efbfc4da76593ea471114e2f4abbedc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85746deb_6fce82d7",
+        "filename": "encoder/encoder_test_config.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-12T18:35:11Z",
+      "side": 1,
+      "message": "thanks",
+      "parentUuid": "b6299f94_e9068856",
       "revId": "79832bc70efbfc4da76593ea471114e2f4abbedc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
