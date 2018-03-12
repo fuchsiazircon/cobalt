@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78530a64_f4966ce9",
+        "filename": "encoder/shipping_manager_test_config.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-12T17:46:09Z",
+      "side": 1,
+      "message": "License Header?",
+      "revId": "f79a5dda5d8fa2c88d2e399a7b2ee9106cc31e31",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
