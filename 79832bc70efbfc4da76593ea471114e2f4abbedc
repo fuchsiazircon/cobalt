@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "53da14a2_20750418",
+        "filename": "encoder/encoder_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-12T18:44:05Z",
+      "side": 1,
+      "message": "I guess the google standard is to have the date be when the file was *created* https://g3doc.corp.google.com/company/teams/opensource/copyright.md?cl\u003dhead",
+      "parentUuid": "52e00505_670a5141",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "79832bc70efbfc4da76593ea471114e2f4abbedc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6299f94_e9068856",
         "filename": "encoder/encoder_test_config.yaml",
         "patchSetId": 5
