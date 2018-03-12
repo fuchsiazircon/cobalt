@@ -16,6 +16,24 @@
       "revId": "f79a5dda5d8fa2c88d2e399a7b2ee9106cc31e31",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57b547e0_97a2848e",
+        "filename": "encoder/shipping_manager_test_config.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-12T19:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78530a64_f4966ce9",
+      "revId": "f79a5dda5d8fa2c88d2e399a7b2ee9106cc31e31",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
