@@ -35,6 +35,11 @@ target_link_libraries(buckets_config
     config_proto_lib)
 add_cobalt_dependencies(buckets_config)
 
+add_library(buckets
+            buckets.cc)
+target_link_libraries(buckets buckets_config)
+add_cobalt_dependencies(buckets)
+
 # Build the analyzer_config library
 add_library(analyzer_config
             analyzer_config.cc
@@ -53,9 +58,11 @@ add_executable(config_tests
                analyzer_config_test.cc
                config_test.cc
                buckets_config_test.cc
+               buckets_test.cc
                ${CONFIG_PROTO_HDRS})
 target_link_libraries(config_tests
                       analyzer_config
+                      buckets
                       buckets_config)
 add_cobalt_test_dependencies(config_tests ${DIR_GTESTS})
 

@@ -36,11 +36,12 @@ class IntegerBucketConfig {
   // Returns the index of the overflow bucket.
   uint32_t OverflowBucket() const { return floors_.size(); }
 
- private:
+ protected:
   // Constructs an IntegerBucketConfig with the specified floors. See floors_.
   explicit IntegerBucketConfig(const std::vector<int64_t>& floors)
       : floors_(floors) {}
 
+ private:
   // Creates an IntegerBucketConfig with exponentially-sized buckets.
   // There will be num_buckets+2 buckets created with the first bucket being
   // the underflow bucket and the last bucket being the overflow bucket.
