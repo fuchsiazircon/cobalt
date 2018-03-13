@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ba93beb_b762a8af",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-03-13T20:39:57Z",
+      "side": 1,
+      "message": "You could put this on a single line.",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 16
+      },
+      "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf2b05f_83c20994",
+        "filename": "config/config_parser/src/config_validator/system_profile_field.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-03-13T20:39:57Z",
+      "side": 1,
+      "message": "Add a comment for this function.\nFrom the name alone, I got confused and thought this was checking whether there is a system profile field in the metric. Also, some slightly more descriptive variable names would be helpful.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 31
+      },
+      "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e83495c2_60c35279",
+        "filename": "config/config_parser/src/config_validator/system_profile_field.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-03-13T20:39:57Z",
+      "side": 1,
+      "message": "Any reason this is broken out in its own function?",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13476baa_ee19ffcc",
+        "filename": "config/config_parser/src/config_validator/system_profile_field.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-03-13T20:39:57Z",
+      "side": 1,
+      "message": "I am pretty sure there is a way to get the enum\u0027s string name:\n\nhttps://developers.google.com/protocol-buffers/docs/reference/go-generated#enum",
+      "range": {
+        "startLine": 22,
+        "startChar": 131,
+        "endLine": 22,
+        "endChar": 136
+      },
+      "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "583689a6_8796b2e8",
+        "filename": "config/config_parser/src/config_validator/system_profile_field.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-03-13T20:39:57Z",
+      "side": 1,
+      "message": "Can you add a comment explaining what is being validated?",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "844908af_8f1974a5",
+        "filename": "config/config_parser/src/config_validator/system_profile_field.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-03-13T20:39:57Z",
+      "side": 1,
+      "message": "Maybe make a map from a customer id, project id, metric id triplet to a metric pointer so you don\u0027t have to do a linear lookup for every metric in every report.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7dd258_dde176cd",
+        "filename": "config/config_parser/src/config_validator/system_profile_field_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-03-13T20:39:57Z",
+      "side": 1,
+      "message": "Why is this line needed?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

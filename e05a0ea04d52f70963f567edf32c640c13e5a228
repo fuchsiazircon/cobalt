@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0febe3f4_efd8abef",
+        "filename": "config/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-03-13T20:39:57Z",
+      "side": 0,
+      "message": "Any reason you left this particular part of the validation logic in here?",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "e05a0ea04d52f70963f567edf32c640c13e5a228",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e6ddd4_c092530d",
+        "filename": "config/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-03-13T20:39:57Z",
+      "side": 0,
+      "message": "Ditto",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "e05a0ea04d52f70963f567edf32c640c13e5a228",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
