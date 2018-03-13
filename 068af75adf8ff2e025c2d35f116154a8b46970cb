@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f70510d9_a65d2198",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-13T23:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ba93beb_b762a8af",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 16
+      },
+      "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdf2b05f_83c20994",
         "filename": "config/config_parser/src/config_validator/system_profile_field.go",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c026f03_3d98235a",
+        "filename": "config/config_parser/src/config_validator/system_profile_field.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-13T23:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdf2b05f_83c20994",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 31
+      },
+      "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d4995c21_142444e4",
+        "filename": "config/config_parser/src/config_validator/system_profile_field.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-13T23:19:03Z",
+      "side": 1,
+      "message": "I was going to use this in tests but then decided against it. Fixed.",
+      "parentUuid": "e83495c2_60c35279",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13476baa_ee19ffcc",
         "filename": "config/config_parser/src/config_validator/system_profile_field.go",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03962fe7_ed2d0078",
+        "filename": "config/config_parser/src/config_validator/system_profile_field.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-13T23:19:03Z",
+      "side": 1,
+      "message": "%v will print the enum value\u0027s name. so accessing the string is not necessary.",
+      "parentUuid": "13476baa_ee19ffcc",
+      "range": {
+        "startLine": 22,
+        "startChar": 131,
+        "endLine": 22,
+        "endChar": 136
+      },
+      "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0f08fd21_aff5be02",
+        "filename": "config/config_parser/src/config_validator/system_profile_field.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-13T23:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "583689a6_8796b2e8",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "844908af_8f1974a5",
         "filename": "config/config_parser/src/config_validator/system_profile_field.go",
         "patchSetId": 8
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "5361e249_6aef7587",
+        "filename": "config/config_parser/src/config_validator/system_profile_field.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-13T23:19:03Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "844908af_8f1974a5",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c7dd258_dde176cd",
         "filename": "config/config_parser/src/config_validator/system_profile_field_test.go",
         "patchSetId": 8
@@ -160,6 +304,30 @@
       "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1601f85d_f2389484",
+        "filename": "config/config_parser/src/config_validator/system_profile_field_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-13T23:19:03Z",
+      "side": 1,
+      "message": "It\u0027s not anymore.",
+      "parentUuid": "5c7dd258_dde176cd",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "068af75adf8ff2e025c2d35f116154a8b46970cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
