@@ -107,35 +107,3 @@ report_configs:
 		t.Errorf("%v\n!=\n%v", proto.MarshalTextString(&e), proto.MarshalTextString(&c.projectConfig))
 	}
 }
-
-// Tests that we catch non-unique encoding ids.
-func TestParseProjectConfigUniqueEncodingIds(t *testing.T) {
-	y := `
-metric_configs:
-- id: 1
-  name: metric_name
-  time_zone_policy: UTC
-- id: 2
-  name: other_metric_name
-  time_zone_policy: LOCAL
-encoding_configs:
-- id: 1
-  basic_rappor:
-    prob_0_becomes_1: 0.5
-    prob_1_stays_1: 0.5
-- id: 1
-report_configs:
-- id: 1
-  metric_id: 5
-- id: 2
-`
-
-	c := projectConfig{
-		customerId: 1,
-		projectId:  10,
-	}
-
-	if err := parseProjectConfig(y, &c); err == nil {
-		t.Error("Accepted non-unique encoding id.")
-	}
-}
