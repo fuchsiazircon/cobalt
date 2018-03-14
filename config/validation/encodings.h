@@ -22,6 +22,10 @@ class ValidEncodingConfig {
   static StatusOr<ValidEncodingConfig> GetValidEncodingConfig(
       std::unique_ptr<EncodingConfig> cfg);
 
+  uint32_t customer_id() { return encoding_->customer_id(); }
+  uint32_t project_id() { return encoding_->project_id(); }
+  uint32_t id() { return encoding_->id(); }
+
  private:
   explicit ValidEncodingConfig(std::unique_ptr<EncodingConfig> cfg);
 
