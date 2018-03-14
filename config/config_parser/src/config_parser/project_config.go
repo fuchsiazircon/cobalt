@@ -41,14 +41,7 @@ func parseProjectConfig(y string, c *projectConfig) (err error) {
 		return fmt.Errorf("Error while parsing yaml: %v", err)
 	}
 
-	// Set of encoding ids. Used to detect duplicates.
-	encodingIds := map[uint32]bool{}
-
-	for i, e := range c.projectConfig.EncodingConfigs {
-		if encodingIds[e.Id] {
-			return fmt.Errorf("Encoding id '%v' is repeated in encoding config entry number %v. Encoding ids must be unique.", e.Id, i)
-		}
-		encodingIds[e.Id] = true
+	for _, e := range c.projectConfig.EncodingConfigs {
 		e.CustomerId = c.customerId
 		e.ProjectId = c.projectId
 	}

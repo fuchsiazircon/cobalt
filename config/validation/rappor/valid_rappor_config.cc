@@ -34,6 +34,10 @@ util::Status CommonValidate(float prob_0_becomes_1, float prob_1_stays_1,
     return util::Status(StatusCode::INVALID_ARGUMENT,
                         "prob_0_becomes_1 == prob_1_stays_1");
   }
+  if (prob_0_becomes_1 > prob_1_stays_1) {
+    return util::Status(StatusCode::INVALID_ARGUMENT,
+                        "prob_0_becomes_1 > prob_1_stays_1");
+  }
   if (prob_rr != 0.0) {
     return util::Status(StatusCode::INVALID_ARGUMENT, "prob_rr not supported");
   }
