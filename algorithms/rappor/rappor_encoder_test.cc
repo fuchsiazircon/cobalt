@@ -295,28 +295,18 @@ TEST(RapporEncoderTest, BasicRapporWithIntsConfigValidation) {
 // |num_categories| must be a positive integer. Basic RAPPOR will be configured
 // to have this many categories. The encoding will be performed for each of
 // the categores.
-//
-// |q_is_one| Do the test in case (a) where p = 0, q = 1
-void DoBasicRapporNoRandomnessTest(int num_categories, bool q_is_one) {
+void DoBasicRapporNoRandomnessTest(int num_categories) {
   // Select the parameters based on the mode. index_char and other_char
   // determine the expected bit pattern in the encoding. index_char is the
   // character we expect to see in the position of the given category and
   // other_char is the character we expect to see in the other positions.
   float p, q;
   char index_char, other_char;
-  if (q_is_one) {
-    // We expect a 1 in the index position and 0's everywhere else.
-    p = 0.0;
-    q = 1.0;
-    index_char = '1';
-    other_char = '0';
-  } else {
-    // We expect a 0 in the index position and 1's everywhere else.
-    p = 1.0;
-    q = 0.0;
-    index_char = '0';
-    other_char = '1';
-  }
+  // We expect a 1 in the index position and 0's everywhere else.
+  p = 0.0;
+  q = 1.0;
+  index_char = '1';
+  other_char = '0';
 
   // Configure basic RAPPOR with the selected parameters.
   BasicRapporConfig config;
@@ -357,8 +347,7 @@ TEST(BasicRapporEncoderTest, NoRandomness) {
   // We test with between 2 and 50 categories.
   for (int num_categories = 2; num_categories <= 50; num_categories++) {
     // See comments at DoBasicRapporNoRandomnessTest.
-    DoBasicRapporNoRandomnessTest(num_categories, true);
-    DoBasicRapporNoRandomnessTest(num_categories, false);
+    DoBasicRapporNoRandomnessTest(num_categories);
   }
 }
 
