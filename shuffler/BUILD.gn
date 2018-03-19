@@ -17,7 +17,7 @@ proto_library("shuffler_service") {
 
   deps = [
     "//third_party/cobalt:cobalt_proto",
-    "//third_party/grpc:grpc++",
+    "//third_party/grpc:grpc_shared_library",
   ]
 
   extra_configs = [ "//third_party/cobalt:cobalt_config" ]

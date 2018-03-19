@@ -38,7 +38,7 @@ static_library("encoder") {
     "//third_party/cobalt/shuffler:shuffler_service",
     "//third_party/cobalt/util:clock",
     "//third_party/cobalt/util:encrypted_message_util",
-    "//third_party/grpc:grpc++",
+    "//third_party/grpc:grpc_shared_library",
   ]
 }
 

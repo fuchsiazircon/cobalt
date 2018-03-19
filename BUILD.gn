@@ -7,6 +7,7 @@ import("//third_party/protobuf/proto_library.gni")
 config("cobalt_config") {
   include_dirs = [
     "//third_party/cobalt",
+    "//third_party/grpc/include",
     "$root_gen_dir/third_party/cobalt",
   ]
 }
