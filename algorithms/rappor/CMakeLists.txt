@@ -18,22 +18,17 @@
 set_source_files_properties(${COBALT_PROTO_HDRS} PROPERTIES GENERATED TRUE)
 set_source_files_properties(${CONFIG_PROTO_HDRS} PROPERTIES GENERATED TRUE)
 
-add_library(rappor_config_validator rappor_config_validator.cc ${CONFIG_PROTO_HDRS})
-target_link_libraries(rappor_config_validator
-                      client_secret)
-add_cobalt_dependencies(rappor_config_validator)
-
 add_library(rappor_encoder rappor_encoder.cc
             ${COBALT_PROTO_HDRS} ${CONFIG_PROTO_HDRS})
 target_link_libraries(rappor_encoder
-                      client_secret cobalt_crypto rappor_config_validator)
+                      client_secret cobalt_crypto validator)
+add_cobalt_dependencies(rappor_encoder)
 
 add_library(rappor_analyzer
             basic_rappor_analyzer.cc bloom_bit_counter.cc rappor_analyzer.cc
             ${COBALT_PROTO_HDRS} ${CONFIG_PROTO_HDRS})
 target_link_libraries(rappor_analyzer
                       rappor_encoder
-                      rappor_config_validator
                       cobalt_crypto
                       lossmin_minimizers lossmin_loss_functions)
 
