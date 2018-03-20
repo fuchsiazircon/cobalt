@@ -142,7 +142,7 @@ encoding_configs:
 - id: 5
   forculus:
 
-# EncodingConfig 6 is String RAPPOR with many missing values.
+# EncodingConfig 6 is Rappor with invalid config.
 - id: 6
   rappor:
 
