@@ -46,6 +46,30 @@
       "revId": "87a408a9ec669befd179133a6306e1c6824782ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e63dc21e_bc384731",
+        "filename": "config/validation/util/statusor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T05:47:33Z",
+      "side": 1,
+      "message": "OK, let\u0027s continue this conversation offline. I\u0027d like to understand what the correct thing to do with this is.",
+      "parentUuid": "780c83ad_4b153571",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 34
+      },
+      "revId": "87a408a9ec669befd179133a6306e1c6824782ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
