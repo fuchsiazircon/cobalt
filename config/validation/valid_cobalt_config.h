@@ -6,8 +6,10 @@
 #define COBALT_CONFIG_VALIDATION_VALID_COBALT_CONFIG_H_
 
 #include <memory>
+#include <vector>
 
 #include "config/cobalt_config.pb.h"
+#include "config/validation/encodings.h"
 #include "third_party/tensorflow_statusor/statusor.h"
 
 namespace cobalt {
@@ -29,11 +31,15 @@ class ValidCobaltConfig {
       std::unique_ptr<CobaltConfig> cfg);
 
   const std::unique_ptr<CobaltConfig> &config() const { return config_; }
+  const std::vector<ValidEncodingConfig> &encodings() const {
+    return encodings_;
+  }
 
  private:
   explicit ValidCobaltConfig(std::unique_ptr<CobaltConfig> cfg);
 
   std::unique_ptr<CobaltConfig> config_;
+  std::vector<ValidEncodingConfig> encodings_;
 };
 
 }  // namespace validation
