@@ -22,6 +22,7 @@
 #include "util/crypto_util/hash.h"
 #include "util/crypto_util/mac.h"
 #include "util/crypto_util/random.h"
+#include "util/log_based_metrics.h"
 
 namespace cobalt {
 namespace rappor {
@@ -29,6 +30,12 @@ namespace rappor {
 using crypto::byte;
 using crypto::hmac::HMAC;
 using encoder::ClientSecret;
+
+// Stackdriver metric constants
+namespace {
+const char kRapporEncoderConstructionFailure[] =
+    "rappor-encoder-constructor-failure";
+}  // namespace
 
 namespace {
 
@@ -70,10 +77,17 @@ void FlipBits(double p, double q, crypto::Random* random, std::string* data) {
 
 RapporEncoder::RapporEncoder(const RapporConfig& config,
                              ClientSecret client_secret)
-    : config_(new RapporConfigValidator(config)),
-      random_(new crypto::Random()),
-      client_secret_(std::move(client_secret)),
-      cohort_num_(DeriveCohortFromSecret()) {}
+    : random_(new crypto::Random()), client_secret_(std::move(client_secret)) {
+  auto validated_cfg = ValidRapporConfig::GetValidRapporConfig(config);
+  if (!validated_cfg.ok()) {
+    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kRapporEncoderConstructionFailure)
+        << "RapporConfig is invalid: "
+        << validated_cfg.status().error_message();
+    return;
+  }
+  config_.reset(validated_cfg.ConsumeValueOrDie().release());
+  cohort_num_ = DeriveCohortFromSecret();
+}
 
 RapporEncoder::~RapporEncoder() {}
 
@@ -99,7 +113,7 @@ uint32_t RapporEncoder::ExtractBitIndex(
     uint32_t num_bits) {
   // Each bloom filter consumes two bytes of |hashed_value|. Note that
   // num_bits is required to be a power of 2 (this is checked in the
-  // constructor of RapporConfigValidator) so that the mod operation below
+  // constructor of ValidRapporConfig) so that the mod operation below
   // preserves the uniform distribution of |hashed_value|.
   return (*reinterpret_cast<uint16_t*>(&hashed_value[hash_index * 2])) %
          num_bits;
@@ -139,7 +153,7 @@ std::string RapporEncoder::MakeBloomBits(const ValuePart& value) {
 // We use HMAC as a PRF and compute
 // HMAC_{client_secret}(attempt_number) % num_cohorts_2_power
 uint32_t RapporEncoder::AttemptDeriveCohortFromSecret(size_t attempt_number) {
-  if (!config_->valid()) {
+  if (config_ == nullptr) {
     VLOG(1) << "config is not valid";
     return UINT32_MAX;
   }
@@ -183,7 +197,7 @@ uint32_t RapporEncoder::DeriveCohortFromSecret() {
 
 Status RapporEncoder::Encode(const ValuePart& value,
                              RapporObservation* observation_out) {
-  if (!config_->valid()) {
+  if (config_ == nullptr) {
     return kInvalidConfig;
   }
   if (!client_secret_.valid()) {
@@ -214,15 +228,22 @@ Status RapporEncoder::Encode(const ValuePart& value,
 
 BasicRapporEncoder::BasicRapporEncoder(const BasicRapporConfig& config,
                                        ClientSecret client_secret)
-    : config_(new RapporConfigValidator(config)),
-      random_(new crypto::Random()),
-      client_secret_(std::move(client_secret)) {}
+    : random_(new crypto::Random()), client_secret_(std::move(client_secret)) {
+  auto validated_cfg = ValidRapporConfig::GetValidRapporConfig(config);
+  if (!validated_cfg.ok()) {
+    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kRapporEncoderConstructionFailure)
+        << "RapporConfig is invalid: "
+        << validated_cfg.status().error_message();
+    return;
+  }
+  config_.reset(validated_cfg.ConsumeValueOrDie().release());
+}
 
 BasicRapporEncoder::~BasicRapporEncoder() {}
 
 Status BasicRapporEncoder::Encode(const ValuePart& value,
                                   BasicRapporObservation* observation_out) {
-  if (!config_->valid()) {
+  if (config_ == nullptr) {
     return kInvalidConfig;
   }
   if (!client_secret_.valid()) {
