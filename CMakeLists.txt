@@ -662,6 +662,7 @@ add_subdirectory(end_to_end_tests)
 add_subdirectory(shuffler)
 add_subdirectory(tools)
 add_subdirectory(util)
+add_subdirectory(third_party/tensorflow_statusor)
 
 # Turn off extra warnings on third_party code we don't control.
 add_compile_options(-Wno-sign-compare
