@@ -20,14 +20,16 @@
 #include <utility>
 
 #include "./observation.pb.h"
-#include "algorithms/rappor/rappor_config_validator.h"
 #include "config/encodings.pb.h"
+#include "config/validation/rappor/valid_rappor_config.h"
 #include "encoder/client_secret.h"
 #include "util/crypto_util/hash.h"
 #include "util/crypto_util/random.h"
 
 namespace cobalt {
 namespace rappor {
+
+using config::validation::rappor::ValidRapporConfig;
 
 enum Status {
   kOK = 0,
@@ -108,7 +110,7 @@ class RapporEncoder {
   // Returns UINT32_MAX to indicate failure.
   uint32_t DeriveCohortFromSecret();
 
-  std::unique_ptr<RapporConfigValidator> config_;
+  std::unique_ptr<ValidRapporConfig> config_;
   std::unique_ptr<crypto::Random> random_;
   encoder::ClientSecret client_secret_;
   uint32_t cohort_num_;
@@ -141,7 +143,7 @@ class BasicRapporEncoder {
     random_ = std::move(random);
   }
 
-  std::unique_ptr<RapporConfigValidator> config_;
+  std::unique_ptr<ValidRapporConfig> config_;
   std::unique_ptr<crypto::Random> random_;
   encoder::ClientSecret client_secret_;
 };

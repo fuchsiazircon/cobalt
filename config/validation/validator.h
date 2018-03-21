@@ -18,6 +18,7 @@ char *getValidationErrorsForEncodedProto(char *proto, int proto_len);
 #include <vector>
 
 #include "config/cobalt_config.pb.h"
+#include "config/validation/encodings.h"
 #include "third_party/tensorflow_statusor/statusor.h"
 
 namespace cobalt {
@@ -36,6 +37,7 @@ class ValidCobaltConfig {
   explicit ValidCobaltConfig(std::unique_ptr<CobaltConfig> cfg);
 
   std::unique_ptr<CobaltConfig> config_;
+  std::vector<ValidEncodingConfig> encodings_;
 };
 
 }  // namespace validation
