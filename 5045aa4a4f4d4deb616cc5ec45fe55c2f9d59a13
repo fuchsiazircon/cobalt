@@ -93,6 +93,30 @@
       "revId": "5045aa4a4f4d4deb616cc5ec45fe55c2f9d59a13",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e677e372_176855d0",
+        "filename": "config/config_parser/src/config_validator/cpp_validator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-21T23:22:25Z",
+      "side": 1,
+      "message": "I changed my mind and added a validation to check for a completely empty config.",
+      "parentUuid": "25b101b1_0ce3ae8b",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "5045aa4a4f4d4deb616cc5ec45fe55c2f9d59a13",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
