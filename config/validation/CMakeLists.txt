@@ -1,0 +1,3 @@
+add_library(validator validator.cc)
+add_cobalt_dependencies(validator)
+target_link_libraries(validator tensorflow_statusor)
