@@ -4,6 +4,10 @@
 
 static_library("validator") {
   sources = [
+    "encodings.cc",
+    "encodings.h",
+    "rappor/valid_rappor_config.cc",
+    "rappor/valid_rappor_config.h",
     "valid_cobalt_config.cc",
     "valid_cobalt_config.h",
   ]

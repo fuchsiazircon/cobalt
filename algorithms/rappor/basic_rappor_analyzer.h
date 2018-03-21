@@ -19,11 +19,13 @@
 #include <vector>
 
 #include "./observation.pb.h"
-#include "algorithms/rappor/rappor_config_validator.h"
 #include "config/encodings.pb.h"
+#include "config/validation/rappor/valid_rappor_config.h"
 
 namespace cobalt {
 namespace rappor {
+
+using config::validation::rappor::ValidRapporConfig;
 
 class BasicRapporAnalyzer {
  public:
@@ -53,7 +55,7 @@ class BasicRapporAnalyzer {
   size_t observation_errors() const { return observation_errors_; }
 
   // The number of categories being analyzed.
-  size_t num_categories() const { return category_counts_.size();}
+  size_t num_categories() const { return category_counts_.size(); }
 
   struct CategoryResult {
     ValuePart category;
@@ -85,7 +87,7 @@ class BasicRapporAnalyzer {
   // added via AddObservation(). This is mostly useful for tests.
   const std::vector<size_t>& raw_category_counts() { return category_counts_; }
 
-  std::unique_ptr<RapporConfigValidator> config_;
+  std::unique_ptr<ValidRapporConfig> config_;
   size_t num_observations_ = 0;
   size_t observation_errors_ = 0;
 
