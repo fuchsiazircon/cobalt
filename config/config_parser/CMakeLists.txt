@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+include(GetPrerequisites)
 cobalt_protobuf_generate_go(generate_yamlpb_test_pb_go_files
                             YAMLPB_TEST_PB_GO
                             false
@@ -37,16 +38,36 @@ set(CONFIG_PARSER_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser/project_list
 set(CONFIG_VALIDATOR_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/validator.go
                          ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/system_profile_field.go
                          ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/metrics.go
+                         ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/cpp_validator.go
                          ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/reports.go)
+
+# Set up go gcc/linker flags
+set(packages "validator$<SEMICOLON>$<TARGET_PROPERTY:validator,INCLUDE_DIRECTORIES>")
+set(includes "$<$<BOOL:${packages}>:-I$<JOIN:${packages}, -I>>")
+set(GO_BIN env "CGO_CFLAGS=${includes}" ${GO_BIN})
+
+set(libs "-lc++ -L${CMAKE_SOURCE_DIR}/sysroot/lib")
+set(libs "${libs} -lvalidator -L${CMAKE_BINARY_DIR}/config/validation")
+set(libs "${libs} -ltensorflow_statusor -L${CMAKE_BINARY_DIR}/third_party/tensorflow_statusor")
+set(libs "${libs} -lcobalt_proto_lib -L${CMAKE_BINARY_DIR}/")
+set(libs "${libs} -lconfig_proto_lib -L${CMAKE_BINARY_DIR}/config")
+set(libs "${libs} -lgrpc++ -lgrpc -lgpr -L${CMAKE_BINARY_DIR}/third_party/grpc/lib")
+set(libs "${libs} -lprotobuf_full_cobalt -L${CMAKE_BINARY_DIR}/third_party/protobuf/lib")
+set(libs "${libs} -lglog -L${CMAKE_BINARY_DIR}/third_party/glog/lib")
+set(libs "${libs} -lgflags -L${CMAKE_BINARY_DIR}/third_party/gflags/lib")
+
+set(GO_BIN env "CGO_LDFLAGS=-lm ${libs}" ${GO_BIN})
+
 add_custom_command(OUTPUT ${CONFIG_PARSER_BINARY}
-    # Compiles config_parser_main and all its dependencies.
-    COMMAND ${GO_BIN} build -o ${CONFIG_PARSER_BINARY} config_parser_main.go
-    DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser_main.go
-    DEPENDS ${CONFIG_PARSER_SRC}
-    DEPENDS ${CONFIG_VALIDATOR_SRC}
-    DEPENDS ${CONFIG_PB_GO_FILES}
-    DEPENDS ${YAMLPB_SRC}
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src
+  # Compiles config_parser_main and all its dependencies.
+  COMMAND ${GO_BIN} build -o ${CONFIG_PARSER_BINARY} config_parser_main.go
+  DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser_main.go
+  DEPENDS ${CONFIG_PARSER_SRC}
+  DEPENDS ${CONFIG_VALIDATOR_SRC}
+  DEPENDS ${CONFIG_PB_GO_FILES}
+  DEPENDS ${YAMLPB_SRC}
+  DEPENDS ../validation/validator
+  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
 
@@ -69,6 +90,7 @@ set(CONFIG_VALIDATOR_TEST_BIN ${GO_TESTS}/config_validator_tests)
 set(CONFIG_VALIDATOR_TEST_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/system_profile_field_test.go
                               ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/reports_test.go
                               ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/metrics_test.go
+                              ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/cpp_validator_test.go
                               ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/testutil.go)
 add_custom_command(OUTPUT ${CONFIG_VALIDATOR_TEST_BIN}
   COMMAND ${GO_BIN} test -c -o ${CONFIG_VALIDATOR_TEST_BIN} ${CONFIG_VALIDATOR_TEST_SRC} ${CONFIG_VALIDATOR_SRC}
