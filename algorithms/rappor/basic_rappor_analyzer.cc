@@ -32,18 +32,20 @@ const char kAddObservationFailure[] =
 }  // namespace
 
 BasicRapporAnalyzer::BasicRapporAnalyzer(const BasicRapporConfig& config)
-    : config_(new RapporConfigValidator(config)), num_encoding_bytes_(0) {
-  if (!config_->valid()) {
+    : num_encoding_bytes_(0) {
+  auto validated_cfg = ValidRapporConfig::GetValidRapporConfig(config);
+  if (!validated_cfg.ok()) {
     LOG_STACKDRIVER_COUNT_METRIC(ERROR, kBasicRapporAnalyzerConstructorFailure)
         << "BasicRapporConfig is invalid";
     return;
   }
+  config_.reset(validated_cfg.ConsumeValueOrDie().release());
   category_counts_.resize(config_->num_bits(), 0);
   num_encoding_bytes_ = (config_->num_bits() + 7) / 8;
 }
 
 bool BasicRapporAnalyzer::AddObservation(const BasicRapporObservation& obs) {
-  if (!config_->valid()) {
+  if (config_ == nullptr) {
     LOG_STACKDRIVER_COUNT_METRIC(ERROR, kAddObservationFailure)
         << "BasicRapporConfig is invalid";
     observation_errors_++;

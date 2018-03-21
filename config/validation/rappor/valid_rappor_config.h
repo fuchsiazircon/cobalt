@@ -1,46 +1,37 @@
-// Copyright 2016 The Fuchsia Authors
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//    http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 
-#ifndef COBALT_ALGORITHMS_RAPPOR_RAPPOR_CONFIG_VALIDATOR_H_
-#define COBALT_ALGORITHMS_RAPPOR_RAPPOR_CONFIG_VALIDATOR_H_
+#ifndef COBALT_CONFIG_VALIDATION_RAPPOR_VALID_RAPPOR_CONFIG_H_
+#define COBALT_CONFIG_VALIDATION_RAPPOR_VALID_RAPPOR_CONFIG_H_
 
 #include <map>
+#include <memory>
 #include <string>
-#include <utility>
 #include <vector>
 
 #include "./observation.pb.h"
-#include "config/encodings.pb.h"
+#include "config/report_configs.pb.h"
+#include "third_party/tensorflow_statusor/statusor.h"
 
 namespace cobalt {
+namespace config {
+namespace validation {
 namespace rappor {
 
-class RapporConfigValidator {
+using tensorflow_statusor::StatusOr;
+
+class ValidRapporConfig {
  public:
-  // Constructor for String RAPPOR
-  explicit RapporConfigValidator(const RapporConfig& config);
-
-  // Constructor for Basic RAPPOR
-  explicit RapporConfigValidator(const BasicRapporConfig& config);
-
-  ~RapporConfigValidator();
+  static StatusOr<std::unique_ptr<ValidRapporConfig>> GetValidRapporConfig(
+      const RapporConfig& cfg);
+  static StatusOr<std::unique_ptr<ValidRapporConfig>> GetValidRapporConfig(
+      const BasicRapporConfig& cfg);
+  ~ValidRapporConfig();
 
   float prob_0_becomes_1() { return prob_0_becomes_1_; }
 
   float prob_1_stays_1() { return prob_1_stays_1_; }
-
-  bool valid() { return valid_; }
 
   uint32_t num_bits() { return num_bits_; }
   uint32_t num_hashes() { return num_hashes_; }
@@ -57,12 +48,15 @@ class RapporConfigValidator {
   std::vector<ValuePart>& categories() { return categories_; }
 
  private:
-  friend class RapporConfigValidatorTest_TestMinPower2Above_Test;
+  explicit ValidRapporConfig(const RapporConfig& cfg);
+  explicit ValidRapporConfig(const BasicRapporConfig& cfg);
 
+  grpc::Status ExtractCategories(const BasicRapporConfig& cfg);
+
+  friend class ValidRapporConfigTest_TestMinPower2Above_Test;
   // Returns the least power of 2 greater than or equal to x.
   static uint32_t MinPower2Above(uint16_t x);
 
-  bool valid_;
   float prob_0_becomes_1_;
   float prob_1_stays_1_;
   uint32_t num_bits_;
@@ -73,14 +67,15 @@ class RapporConfigValidator {
   // This is the least power of 2 greater than or equal to num_cohorts_.
   uint32_t num_cohorts_2_power_;
 
-  // Used only in Basic RAPPOR. |categories_| is the list of all
-  // categories. The keys to |category_to_bit_index_| are serialized
-  // ValueParts.
+  // Used only in Basic RAPPOR. |categories_| is the list of all categories. The
+  // keys to |category_to_bit_index_| are serialized ValueParts.
   std::map<std::string, size_t> category_to_bit_index_;
   std::vector<ValuePart> categories_;
 };
 
 }  // namespace rappor
+}  // namespace validation
+}  // namespace config
 }  // namespace cobalt
 
-#endif  // COBALT_ALGORITHMS_RAPPOR_RAPPOR_CONFIG_VALIDATOR_H_
+#endif  // COBALT_CONFIG_VALIDATION_RAPPOR_VALID_RAPPOR_CONFIG_H_
