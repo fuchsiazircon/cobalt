@@ -145,7 +145,7 @@ grpc::Status RapporAnalyzer::ExtractEstimatedBitCountRatios(
   VLOG(5) << "RapporAnalyzer::ExtractEstimatedBitCountRatios()";
   CHECK(est_bit_count_ratios);
 
-  if (!config_->valid()) {
+  if (config_ == nullptr) {
     return grpc::Status(grpc::INVALID_ARGUMENT,
                         "Invalid RapporConfig passed to constructor.");
   }
@@ -184,7 +184,7 @@ grpc::Status RapporAnalyzer::ExtractEstimatedBitCountRatios(
 
 grpc::Status RapporAnalyzer::BuildCandidateMap() {
   VLOG(5) << "RapporAnalyzer::BuildCandidateMap()";
-  if (!config_->valid()) {
+  if (config_ == nullptr) {
     return grpc::Status(grpc::FAILED_PRECONDITION,
                         "Invalid RapporConfig passed to constructor.");
   }
