@@ -21,7 +21,6 @@
 
 #include "./observation.pb.h"
 #include "algorithms/rappor/bloom_bit_counter.h"
-#include "algorithms/rappor/rappor_config_validator.h"
 #include "config/encodings.pb.h"
 #include "config/report_configs.pb.h"
 #include "grpc++/grpc++.h"
@@ -158,7 +157,7 @@ class RapporAnalyzer {
 
   BloomBitCounter bit_counter_;
 
-  std::shared_ptr<RapporConfigValidator> config_;
+  std::shared_ptr<ValidRapporConfig> config_;
 
   CandidateMap candidate_map_;
 
