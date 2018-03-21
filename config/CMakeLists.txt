@@ -14,6 +14,7 @@
 
 set(CONFIG_PARSER_BINARY "${CMAKE_CURRENT_BINARY_DIR}/config_parser/config_parser")
 add_subdirectory(config_parser)
+add_subdirectory(validation)
 
 # Generate the C++ bindings for the config .proto files.
 # Also compile the generated C++ files into a static library.
