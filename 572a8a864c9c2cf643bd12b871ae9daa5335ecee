@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f1be0b8_405d8eef",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T21:11:37Z",
+      "side": 1,
+      "message": "Please move this down below line 675 in the section \n\"Third-party directories that we include using the simpler add_subdirectory method\"",
+      "range": {
+        "startLine": 665,
+        "startChar": 0,
+        "endLine": 665,
+        "endChar": 49
+      },
+      "revId": "572a8a864c9c2cf643bd12b871ae9daa5335ecee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
