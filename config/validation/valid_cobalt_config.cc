@@ -1,0 +1,28 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include <cstring>
+#include <string>
+#include <utility>
+
+#include "config/validation/valid_cobalt_config.h"
+#include "grpc++/grpc++.h"
+#include "third_party/tensorflow_statusor/statusor.h"
+
+namespace cobalt {
+namespace config {
+namespace validation {
+
+StatusOr<ValidCobaltConfig> ValidCobaltConfig::GetValidCobaltConfig(
+    std::unique_ptr<CobaltConfig> cfg) {
+  ValidCobaltConfig config(std::move(cfg));
+  return config;
+}
+
+ValidCobaltConfig::ValidCobaltConfig(std::unique_ptr<CobaltConfig> cfg)
+    : config_(std::move(cfg)) {}
+
+}  // namespace validation
+}  // namespace config
+}  // namespace cobalt
