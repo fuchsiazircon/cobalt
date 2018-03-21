@@ -18,10 +18,12 @@
 #include <memory>
 #include <vector>
 
-#include "algorithms/rappor/rappor_config_validator.h"
+#include "config/validation/rappor/valid_rappor_config.h"
 
 namespace cobalt {
 namespace rappor {
+
+using config::validation::rappor::ValidRapporConfig;
 
 // Forward declaration. See definition below.
 struct CohortCounts;
@@ -69,14 +71,12 @@ class BloomBitCounter {
   // cohort number from 0 to num_cohorts - 1.
   const std::vector<CohortCounts>& EstimateCounts();
 
-  std::shared_ptr<RapporConfigValidator> config() {
-    return config_;
-  }
+  std::shared_ptr<ValidRapporConfig> config() { return config_; }
 
  private:
   friend class BloomBitCounterTest;
 
-  std::shared_ptr<RapporConfigValidator> config_;
+  std::shared_ptr<ValidRapporConfig> config_;
 
   size_t num_observations_ = 0;
   size_t observation_errors_ = 0;

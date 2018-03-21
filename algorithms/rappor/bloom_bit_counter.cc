@@ -20,6 +20,7 @@
 #include <utility>
 #include <vector>
 
+#include "config/validation/rappor/valid_rappor_config.h"
 #include "util/log_based_metrics.h"
 
 namespace cobalt {
@@ -34,12 +35,16 @@ const char kAddObservationFailure[] =
 }  // namespace
 
 BloomBitCounter::BloomBitCounter(const RapporConfig& config)
-    : config_(new RapporConfigValidator(config)), num_bloom_bytes_(0) {
-  if (!config_->valid()) {
+    : num_bloom_bytes_(0) {
+  auto validated_cfg = ValidRapporConfig::GetValidRapporConfig(config);
+  if (!validated_cfg.ok()) {
     LOG_STACKDRIVER_COUNT_METRIC(ERROR, kBloomBitCounterConstructorFailure)
-        << "RapporConfig is invalid";
+        << "RapporConfig is invalid: "
+        << validated_cfg.status().error_message();
     return;
   }
+  config_.reset(validated_cfg.ConsumeValueOrDie().release());
+
   estimated_bloom_counts_.reserve(config_->num_cohorts());
   const auto num_bits = config_->num_bits();
   for (size_t cohort = 0; cohort < config_->num_cohorts(); cohort++) {
@@ -49,7 +54,7 @@ BloomBitCounter::BloomBitCounter(const RapporConfig& config)
 }
 
 bool BloomBitCounter::AddObservation(const RapporObservation& obs) {
-  if (!config_->valid()) {
+  if (config_ == nullptr) {
     LOG_STACKDRIVER_COUNT_METRIC(ERROR, kAddObservationFailure)
         << "RapporConfig is invalid";
     observation_errors_++;
