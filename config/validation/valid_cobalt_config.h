@@ -8,6 +8,7 @@
 #include "config/validation/validator.h"
 
 #include <memory>
+#include <vector>
 
 #include "config/cobalt_config.pb.h"
 #include "third_party/tensorflow_statusor/statusor.h"
@@ -30,6 +31,7 @@ class ValidCobaltConfig {
   explicit ValidCobaltConfig(std::unique_ptr<CobaltConfig> cfg);
 
   std::unique_ptr<CobaltConfig> config_;
+  std::vector<ValidEncodingConfig> encodings_;
 };
 
 }  // namespace validation
