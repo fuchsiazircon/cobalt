@@ -22,6 +22,30 @@
       "revId": "87a408a9ec669befd179133a6306e1c6824782ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "780c83ad_4b153571",
+        "filename": "config/validation/util/statusor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-21T05:11:23Z",
+      "side": 1,
+      "message": "This is actually from Tensorflow. The one in the proto library is too old to be useful. (I tried to use that library first)",
+      "parentUuid": "4e03fbfe_703d222b",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 34
+      },
+      "revId": "87a408a9ec669befd179133a6306e1c6824782ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
