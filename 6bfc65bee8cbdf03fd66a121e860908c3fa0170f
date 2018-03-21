@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38865dfd_8d020f13",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T22:27:05Z",
+      "side": 1,
+      "message": "Please add mention of this to the CL description.",
+      "range": {
+        "startLine": 29,
+        "startChar": 140,
+        "endLine": 29,
+        "endChar": 145
+      },
+      "revId": "6bfc65bee8cbdf03fd66a121e860908c3fa0170f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "395230a0_beb20db4",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T22:27:05Z",
+      "side": 1,
+      "message": "Is this going to start emitting error messages during the Garnet build because the YAML files for the encoder tests don\u0027t pass validation? That is going to be a problem.",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "6bfc65bee8cbdf03fd66a121e860908c3fa0170f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d15ea26d_ca1227d0",
+        "filename": "config/config_parser/src/config_validator/cpp_validator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T22:27:05Z",
+      "side": 1,
+      "message": "file-level comments please.\n\nfunction comments please.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "6bfc65bee8cbdf03fd66a121e860908c3fa0170f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01ad4e03_160bd0ff",
+        "filename": "config/config_parser/src/config_validator/validator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T22:27:05Z",
+      "side": 1,
+      "message": "Could we name this by what it does? Is it something like validateEncodings?",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "6bfc65bee8cbdf03fd66a121e860908c3fa0170f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47516da8_ef803c3e",
+        "filename": "config/validation/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T22:27:05Z",
+      "side": 1,
+      "message": "This file needs a copyright header.\n\nAlso please add a comment about what this library is for and how it will be used. In particular talk about the use of CGO.",
+      "revId": "6bfc65bee8cbdf03fd66a121e860908c3fa0170f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67297fc4_07fade53",
+        "filename": "config/validation/validator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T22:27:05Z",
+      "side": 1,
+      "message": "Is this method specifically for CobaltConfigs?\nThe name doesn\u0027t imply that?",
+      "range": {
+        "startLine": 13,
+        "startChar": 35,
+        "endLine": 13,
+        "endChar": 40
+      },
+      "revId": "6bfc65bee8cbdf03fd66a121e860908c3fa0170f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "610a32cc_3a0d4504",
+        "filename": "config/validation/validator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T22:27:05Z",
+      "side": 1,
+      "message": "In your design doc you said you would return the empty string.",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "6bfc65bee8cbdf03fd66a121e860908c3fa0170f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23d6a77e_2bba3aea",
+        "filename": "config/validation/validator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T22:27:05Z",
+      "side": 1,
+      "message": "Top comments. What is this file for?",
+      "range": {
+        "startLine": 6,
+        "startChar": 37,
+        "endLine": 6,
+        "endChar": 45
+      },
+      "revId": "6bfc65bee8cbdf03fd66a121e860908c3fa0170f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "935b54b0_5466a302",
+        "filename": "config/validation/validator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T22:27:05Z",
+      "side": 1,
+      "message": "Is this necessary? Will we every compile this without __cplusplus?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "6bfc65bee8cbdf03fd66a121e860908c3fa0170f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9c99b56_32335d2f",
+        "filename": "config/validation/validator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T22:27:05Z",
+      "side": 1,
+      "message": "Function comments please.\nIn particular you need to describe memory ownership transfer semantics for the input and output.",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "6bfc65bee8cbdf03fd66a121e860908c3fa0170f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33c0c612_1a4ed380",
+        "filename": "config/validation/validator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T22:27:05Z",
+      "side": 1,
+      "message": "Why does the extern section go above the #includes? Is that right?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "6bfc65bee8cbdf03fd66a121e860908c3fa0170f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dd403e8_24d4429b",
+        "filename": "config/validation/validator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T22:27:05Z",
+      "side": 1,
+      "message": "Needed?",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "6bfc65bee8cbdf03fd66a121e860908c3fa0170f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00288427_b396f178",
+        "filename": "config/validation/validator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-21T22:27:05Z",
+      "side": 1,
+      "message": "a validated CobaltConfig?\n\n(CobaltConfig is the name of a protobuf message.\n\"cobalt config\" is an abstract thing--the config for Cobalt.)",
+      "range": {
+        "startLine": 29,
+        "startChar": 21,
+        "endLine": 29,
+        "endChar": 44
+      },
+      "revId": "6bfc65bee8cbdf03fd66a121e860908c3fa0170f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
