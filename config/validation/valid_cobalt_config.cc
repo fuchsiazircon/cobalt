@@ -25,6 +25,16 @@ StatusOr<ValidCobaltConfig> ValidCobaltConfig::GetValidCobaltConfig(
                         "The config is empty. This is probably not desired.");
   }
 
+  while (config.config_->encoding_configs_size() > 0) {
+    auto encodingOr = ValidEncodingConfig::GetValidEncodingConfig(
+        std::unique_ptr<EncodingConfig>(
+            config.config_->mutable_encoding_configs()->ReleaseLast()));
+    if (!encodingOr.ok()) {
+      return encodingOr.status();
+    }
+    config.encodings_.push_back(encodingOr.ConsumeValueOrDie());
+  }
+
   return config;
 }
 
