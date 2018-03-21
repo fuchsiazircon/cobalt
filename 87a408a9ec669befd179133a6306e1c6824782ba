@@ -70,6 +70,30 @@
       "revId": "87a408a9ec669befd179133a6306e1c6824782ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ea480ed_0e127c4c",
+        "filename": "config/validation/util/statusor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-21T18:28:15Z",
+      "side": 1,
+      "message": "I\u0027ve moved this into third_party and switched the license headers back to tensorflow\u0027s.",
+      "parentUuid": "780c83ad_4b153571",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 34
+      },
+      "revId": "87a408a9ec669befd179133a6306e1c6824782ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
