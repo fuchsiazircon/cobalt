@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f8706d58_2e0c0fad",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-21T23:09:52Z",
+      "side": 1,
+      "message": "It should only be used in the generate_test_config_h macros in CMake.",
+      "parentUuid": "266e3cb0_a0b6f271",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "5045aa4a4f4d4deb616cc5ec45fe55c2f9d59a13",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8962dabf_2dcb9cea",
         "filename": "config/config_parser/src/config_validator/cpp_validator.go",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "5045aa4a4f4d4deb616cc5ec45fe55c2f9d59a13",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b101b1_0ce3ae8b",
+        "filename": "config/config_parser/src/config_validator/cpp_validator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-21T23:09:52Z",
+      "side": 1,
+      "message": "It seems silly to add a validation to the c++ only to remove it in the next CL. Once the c++ code does any validation I\u0027ll definitely add some tests to go.",
+      "parentUuid": "8962dabf_2dcb9cea",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "5045aa4a4f4d4deb616cc5ec45fe55c2f9d59a13",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
