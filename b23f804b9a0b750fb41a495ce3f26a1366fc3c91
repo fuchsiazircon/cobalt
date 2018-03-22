@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "432a1c70_9bfa3329",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-22T06:42:15Z",
+      "side": 1,
+      "message": "You will need to make this change also in cobalt_config_header.gni.",
+      "range": {
+        "startLine": 608,
+        "startChar": 4,
+        "endLine": 608,
+        "endChar": 25
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1532c34_1c7229ca",
+        "filename": "config/config_parser/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-22T06:42:15Z",
+      "side": 1,
+      "message": "Please add a comment explaining what this line means.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3833d7de_8178e5d5",
+        "filename": "config/config_parser/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-22T06:42:15Z",
+      "side": 1,
+      "message": "I don\u0027t like the name cpp_validator because the fact that the logic is implemented in C++ is an implementation detail. Please name the file and the function based on the functionality it performs, not on its implementation.",
+      "range": {
+        "startLine": 41,
+        "startChar": 74,
+        "endLine": 41,
+        "endChar": 90
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "260b1503_9563fe1a",
+        "filename": "config/config_parser/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-22T06:42:15Z",
+      "side": 1,
+      "message": "You will need to do this also in src/BUILD.gn",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d072fef_8c5bfe4a",
+        "filename": "config/config_parser/src/config_validator/cpp_validator.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-22T06:42:15Z",
+      "side": 1,
+      "message": "How about just calling this ValidateCobaltConfig().\nThe fact that it uses cgo is an implementation detail.",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d80c15c_d9c30bf6",
+        "filename": "config/validation/valid_cobalt_config.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-22T06:42:15Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this class have a public getter or something? Currently a ValidCobaltConfig has no public non-static members. I can\u0027t do anything with one.",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a77aa765_ba55395e",
+        "filename": "config/validation/valid_cobalt_config.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-22T06:42:15Z",
+      "side": 1,
+      "message": "Comment: What does this do and what are the possible return values.",
+      "range": {
+        "startLine": 24,
+        "startChar": 37,
+        "endLine": 24,
+        "endChar": 57
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "780ca746_8188d8e5",
+        "filename": "config/validation/validator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-22T06:42:15Z",
+      "side": 1,
+      "message": "I would just call it validateCobaltConfig() and then document each parameter and the return type?\n\nOr should the \"V\" be capitalized? Not sure.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f4e2692_3b6fdfb4",
+        "filename": "config/validation/validator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-22T06:42:15Z",
+      "side": 1,
+      "message": "I think \"serialized\" is a better word than encoded here. No?",
+      "range": {
+        "startLine": 15,
+        "startChar": 59,
+        "endLine": 15,
+        "endChar": 66
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00570238_decfc0fe",
+        "filename": "config/validation/validator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-22T06:42:15Z",
+      "side": 1,
+      "message": "This is C code, so what is a \"CString\" in this context? Is that the right terminology?",
+      "range": {
+        "startLine": 16,
+        "startChar": 37,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db259a71_030f128f",
+        "filename": "config/validation/validator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-22T06:42:15Z",
+      "side": 1,
+      "message": "You can leave this sentence if you want but I would also express it as: Does not take ownership of |cobalt_config| and the caller takes ownership of the returned string.",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 66
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
