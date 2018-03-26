@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a83c253e_caffab3e",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-26T16:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "432a1c70_9bfa3329",
+      "range": {
+        "startLine": 608,
+        "startChar": 4,
+        "endLine": 608,
+        "endChar": 25
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1532c34_1c7229ca",
         "filename": "config/config_parser/CMakeLists.txt",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-22T06:42:15Z",
       "side": 1,
       "message": "Please add a comment explaining what this line means.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b9fd12b_83861b49",
+        "filename": "config/config_parser/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-26T16:13:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a1532c34_1c7229ca",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b7aa512a_6912961f",
+        "filename": "config/config_parser/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-26T16:13:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3833d7de_8178e5d5",
+      "range": {
+        "startLine": 41,
+        "startChar": 74,
+        "endLine": 41,
+        "endChar": 90
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "260b1503_9563fe1a",
         "filename": "config/config_parser/CMakeLists.txt",
         "patchSetId": 11
@@ -82,6 +154,30 @@
       "writtenOn": "2018-03-22T06:42:15Z",
       "side": 1,
       "message": "You will need to do this also in src/BUILD.gn",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90982352_77e7b48d",
+        "filename": "config/config_parser/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-26T16:13:24Z",
+      "side": 1,
+      "message": "This is no longer needed.",
+      "parentUuid": "260b1503_9563fe1a",
       "range": {
         "startLine": 44,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6d498d02_9942c9db",
+        "filename": "config/config_parser/src/config_validator/cpp_validator.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-26T16:13:24Z",
+      "side": 1,
+      "message": "I renamed it \"runCommonValidations\"",
+      "parentUuid": "4d072fef_8c5bfe4a",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d80c15c_d9c30bf6",
         "filename": "config/validation/valid_cobalt_config.h",
         "patchSetId": 11
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "083c4333_8b36bfe0",
+        "filename": "config/validation/valid_cobalt_config.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-26T16:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d80c15c_d9c30bf6",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a77aa765_ba55395e",
         "filename": "config/validation/valid_cobalt_config.h",
         "patchSetId": 11
@@ -151,6 +295,30 @@
       "writtenOn": "2018-03-22T06:42:15Z",
       "side": 1,
       "message": "Comment: What does this do and what are the possible return values.",
+      "range": {
+        "startLine": 24,
+        "startChar": 37,
+        "endLine": 24,
+        "endChar": 57
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cfef496_f4ce4764",
+        "filename": "config/validation/valid_cobalt_config.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-26T16:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a77aa765_ba55395e",
       "range": {
         "startLine": 24,
         "startChar": 37,
@@ -209,6 +377,54 @@
     },
     {
       "key": {
+        "uuid": "bc82d9c2_05dfdcbf",
+        "filename": "config/validation/validator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-26T16:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f4e2692_3b6fdfb4",
+      "range": {
+        "startLine": 15,
+        "startChar": 59,
+        "endLine": 15,
+        "endChar": 66
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2442bb22_86468e77",
+        "filename": "config/validation/validator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-26T16:13:24Z",
+      "side": 1,
+      "message": "Obsolete.",
+      "parentUuid": "780ca746_8188d8e5",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00570238_decfc0fe",
         "filename": "config/validation/validator.h",
         "patchSetId": 11
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "b3bd640d_19afd0e0",
+        "filename": "config/validation/validator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-26T16:13:24Z",
+      "side": 1,
+      "message": "Obsolete.",
+      "parentUuid": "00570238_decfc0fe",
+      "range": {
+        "startLine": 16,
+        "startChar": 37,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db259a71_030f128f",
         "filename": "config/validation/validator.h",
         "patchSetId": 11
@@ -243,6 +483,30 @@
       "writtenOn": "2018-03-22T06:42:15Z",
       "side": 1,
       "message": "You can leave this sentence if you want but I would also express it as: Does not take ownership of |cobalt_config| and the caller takes ownership of the returned string.",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 66
+      },
+      "revId": "b23f804b9a0b750fb41a495ce3f26a1366fc3c91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30306838_f98435a6",
+        "filename": "config/validation/validator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-26T16:13:24Z",
+      "side": 1,
+      "message": "Obsolete.",
+      "parentUuid": "db259a71_030f128f",
       "range": {
         "startLine": 19,
         "startChar": 3,
