@@ -25,8 +25,8 @@ class SystemDataInterface {
 class SystemData : public SystemDataInterface {
  public:
   // Constructor: Populuates system_profile_ with the real SystemProfile
-  // of the actual running system.
-  SystemData();
+  // of the actual running system and the specified product name.
+  explicit SystemData(const std::string& product_name);
 
   virtual ~SystemData() = default;
 
