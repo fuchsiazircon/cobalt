@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "72dbf051_9d7b3222",
+        "filename": "config/config_parser/src/config_validator/common_validator.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-27T17:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d4506a0_6433a337",
+      "range": {
+        "startLine": 22,
+        "startChar": 24,
+        "endLine": 22,
+        "endChar": 34
+      },
+      "revId": "082ec5d536773b38bdd75081948302749586deaf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22022779_668ec4fe",
         "filename": "config/validation/valid_cobalt_config.h",
         "patchSetId": 19
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-27T17:00:04Z",
       "side": 1,
       "message": "A better comment would be to give a usage example and say that if the StatusOr returned from GetValidCobaltConfig is a ValidCobaltConfig then the provided CobaltConfig is valid.",
+      "range": {
+        "startLine": 19,
+        "startChar": 52,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "082ec5d536773b38bdd75081948302749586deaf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "398d1818_e3ddfd45",
+        "filename": "config/validation/valid_cobalt_config.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-27T17:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22022779_668ec4fe",
       "range": {
         "startLine": 19,
         "startChar": 52,
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "eb0740a9_19ddaa7f",
+        "filename": "config/validation/validate_main.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-27T17:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2adc9051_a26df5a8",
+      "range": {
+        "startLine": 11,
+        "startChar": 21,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "082ec5d536773b38bdd75081948302749586deaf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ff7414a_bf315337",
+        "filename": "config/validation/validate_main.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-27T17:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd14fc61_c5cd5ddc",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "082ec5d536773b38bdd75081948302749586deaf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2c4b242_97690b5c",
         "filename": "config/validation/validate_main.cc",
         "patchSetId": 19
@@ -105,6 +201,30 @@
       "writtenOn": "2018-03-27T17:00:04Z",
       "side": 1,
       "message": "more precisely?",
+      "range": {
+        "startLine": 12,
+        "startChar": 74,
+        "endLine": 13,
+        "endChar": 8
+      },
+      "revId": "082ec5d536773b38bdd75081948302749586deaf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e994c353_c78b55af",
+        "filename": "config/validation/validate_main.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-27T17:40:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b2c4b242_97690b5c",
       "range": {
         "startLine": 12,
         "startChar": 74,
