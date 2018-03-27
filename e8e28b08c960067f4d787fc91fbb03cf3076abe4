@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00e8c3f0_fc3f19f6",
+        "filename": "client/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-27T05:52:34Z",
+      "side": 1,
+      "message": "Please add copyright header and a short description to this file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "e8e28b08c960067f4d787fc91fbb03cf3076abe4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5a69f85_7691d9d8",
+        "filename": "client/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-27T05:52:34Z",
+      "side": 1,
+      "message": "This doesn\u0027t do anything.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 30
+      },
+      "revId": "e8e28b08c960067f4d787fc91fbb03cf3076abe4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9dd42ac6_6ffc11ce",
+        "filename": "client/metrics.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-27T05:52:34Z",
+      "side": 1,
+      "message": "It would be better to have a brief usage example and that would actually help me right now.",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 67
+      },
+      "revId": "e8e28b08c960067f4d787fc91fbb03cf3076abe4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "474eda1f_14b0fb51",
+        "filename": "client/metrics.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-27T05:52:34Z",
+      "side": 1,
+      "message": "SendFunction?\nor\nObservatonSendFn?\nor similar?",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "e8e28b08c960067f4d787fc91fbb03cf3076abe4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35011640_72ffb05e",
+        "filename": "client/metrics.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-27T05:52:34Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 126,
+        "startChar": 44,
+        "endLine": 126,
+        "endChar": 53
+      },
+      "revId": "e8e28b08c960067f4d787fc91fbb03cf3076abe4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25839f70_94380e7a",
+        "filename": "client/metrics.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-27T05:52:34Z",
+      "side": 1,
+      "message": "Does \"collecting\" and \"sending\" mean the same thing? You have a collector thread that invokes a sender.",
+      "range": {
+        "startLine": 127,
+        "startChar": 12,
+        "endLine": 127,
+        "endChar": 22
+      },
+      "revId": "e8e28b08c960067f4d787fc91fbb03cf3076abe4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "953df95e_42b1cce3",
+        "filename": "client/metrics_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-27T05:52:34Z",
+      "side": 1,
+      "message": "kNumThreads?",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "e8e28b08c960067f4d787fc91fbb03cf3076abe4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6faf0c8_1f4e3d9e",
+        "filename": "client/metrics_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-27T05:52:34Z",
+      "side": 1,
+      "message": "IncrementCounter\nor\nDoIncrement\nor similar?",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "e8e28b08c960067f4d787fc91fbb03cf3076abe4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "166d732a_28661fb0",
+        "filename": "client/metrics_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-27T05:52:34Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 9
+      },
+      "revId": "e8e28b08c960067f4d787fc91fbb03cf3076abe4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f050b7f_f0843bce",
+        "filename": "client/metrics_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-27T05:52:34Z",
+      "side": 1,
+      "message": "I don\u0027t understand the test. You waited for the incrementer threads but you didn\u0027t wait for the collector threads. How do you know that is finished?",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 32
+      },
+      "revId": "e8e28b08c960067f4d787fc91fbb03cf3076abe4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
