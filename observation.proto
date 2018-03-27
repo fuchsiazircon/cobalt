@@ -140,6 +140,9 @@ message SystemProfile {
   // This is a string representing the board name of the device. If a board name
   // cannot be determined, then this field will be 'unknown:<cpu signature>'.
   string board_name = 4;
+
+  // This is a string representing the source of the observation.
+  string product_name = 5;
 }
 
 // An Observation consists of one or more ObservationParts.
