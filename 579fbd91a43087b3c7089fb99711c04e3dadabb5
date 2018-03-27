@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aaf9390e_2871829b",
+        "filename": "client/metrics.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-03-27T23:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb792954_7293a4a6",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "579fbd91a43087b3c7089fb99711c04e3dadabb5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "315769a5_31a2a92a",
         "filename": "client/metrics.h",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0365fcd5_58fc24bf",
+        "filename": "client/metrics.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-03-27T23:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315769a5_31a2a92a",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 8
+      },
+      "revId": "579fbd91a43087b3c7089fb99711c04e3dadabb5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "814b3270_b0b77008",
         "filename": "client/metrics.h",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2018-03-27T22:55:16Z",
       "side": 1,
       "message": "Why would I want to use an empty string for the metric part name? Does this have a special meaning? You haven\u0027t said so. Do you intend for it to mean that the metric has only one part and this is that one part? If so it is better to not expose that hack and only use it as an implementation detail. So then you would have a version of CreateCounter() that took zero parameters.",
+      "range": {
+        "startLine": 138,
+        "startChar": 45,
+        "endLine": 138,
+        "endChar": 63
+      },
+      "revId": "579fbd91a43087b3c7089fb99711c04e3dadabb5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3d88ed9_0b9d72ef",
+        "filename": "client/metrics.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-03-27T23:32:11Z",
+      "side": 1,
+      "message": "I did mean to use the hack where an empty string part name works when there is exactly one metric part. I just removed that usage and demand a part name now. It\u0027s not too onerous to do so IMO.",
+      "parentUuid": "814b3270_b0b77008",
       "range": {
         "startLine": 138,
         "startChar": 45,

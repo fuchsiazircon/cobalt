@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f0d56dcb_e2817a9b",
+        "filename": "client/metrics.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-03-27T23:32:11Z",
+      "side": 1,
+      "message": "MetricsFactory -\u003e MetricsCollector\nCreate -\u003e Make",
+      "parentUuid": "b405ee7b_8e16e688",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "0cb209a5a3e4e93655fb387da9fdb8d88885f2ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea4ee1f0_c3d810a0",
         "filename": "client/metrics.h",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-27T22:55:16Z",
       "side": 1,
       "message": "But you didn\u0027t actually change the name.",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 22
+      },
+      "revId": "0cb209a5a3e4e93655fb387da9fdb8d88885f2ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13385dc4_a8c237bf",
+        "filename": "client/metrics.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-03-27T23:32:11Z",
+      "side": 1,
+      "message": "Woops. Changed it this time.",
+      "parentUuid": "ea4ee1f0_c3d810a0",
       "range": {
         "startLine": 81,
         "startChar": 4,
