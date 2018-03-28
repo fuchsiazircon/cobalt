@@ -56,19 +56,59 @@ namespace client {
 // must be undone.
 typedef std::function<void()> UndoFunction;
 
+// The value of a MetricPart to be sent to Cobalt.
+// The value and type of a ValuePart cannot be changed.
+class ValuePart {
+ public:
+  // Returns an integer value part.
+  static const ValuePart MakeIntValuePart(int64_t value) {
+    Value val;
+    val.int_value = value;
+    return ValuePart(INT, val);
+  }
+
+  enum Type {
+    INT,
+  };
+
+  // Returns the type of the value part.
+  Type Which() const { return type_; }
+
+  // Returns true if the value part is an integer.
+  bool IsIntValue() const { return type_ == INT; }
+
+  // Returns the integer value of an integer value part. If the value part is
+  // not an integer, the behavior is undefined.
+  int64_t GetIntValue() const { return value_.int_value; }
+
+ private:
+
+  union Value {
+    int64_t int_value;
+  };
+
+  ValuePart(Type type, Value value): type_(type), value_(value) {}
+
+  const Type type_;
+  const Value value_;
+};
+
 // An ObservationPart represents a collected observation part. It currently
 // only supports integers.
 struct ObservationPart {
-  ObservationPart(std::string part_name, int64_t value, UndoFunction undo)
-      : part_name(part_name), value(value), undo(undo) {}
+  ObservationPart(std::string part_name, uint32_t encoding_id, ValuePart value,
+                  UndoFunction undo)
+      : part_name(part_name),
+        encoding_id(encoding_id),
+        value(value),
+        undo(undo) {}
 
   std::string part_name;
-  // TODO(azani): Generalize beyond integers.
-  int64_t value;
+  uint32_t encoding_id;
+  ValuePart value;
   // Calling undo will undo the collection of the metric part.
   // TODO(azani): Maybe make private.
   UndoFunction undo;
-  // TODO(azani): Add encoding information.
 };
 
 // An Observation represents a collected observation to be sent to Cobalt.
@@ -95,21 +135,22 @@ class Counter {
   friend class Metric;
 
   // Make a counter with the specified part name.
-  static std::shared_ptr<Counter> Make(const std::string& part_name) {
-    return std::shared_ptr<Counter>(new Counter(part_name));
+  static std::shared_ptr<Counter> Make(const std::string& part_name,
+                                       uint32_t encoding_id) {
+    return std::shared_ptr<Counter>(new Counter(part_name, encoding_id));
   }
 
-  explicit Counter(const std::string& part_name)
-      : counter_(0), part_name_(part_name) {}
+  explicit Counter(const std::string& part_name, uint32_t encoding_id)
+      : counter_(0), part_name_(part_name), encoding_id_(encoding_id) {}
 
   // Returns an ObservationPart and sets the counter's value to 0.
   // If the ObservationPart undo function is called, the counter's value is
   // added back on top of the counter.
   ObservationPart GetObservationPart();
 
-  // TODO(azani): Add encoding info.
   std::atomic<int64_t> counter_;
   std::string part_name_;
+  uint32_t encoding_id_;
 };
 
 // A Metric allows you to group together several metric parts.
@@ -117,7 +158,10 @@ class Metric {
  public:
   // Makes a Counter associated with this metric.
   // The part_name specified must correspond to an integer part name.
-  std::shared_ptr<Counter> MakeCounter(const std::string& part_name);
+  // The encoding_id specified must be the id of an encoding in the cobalt
+  // config.
+  std::shared_ptr<Counter> MakeCounter(const std::string& part_name,
+                                       uint32_t encoding_id);
 
  private:
   friend class MetricsCollector;
@@ -143,9 +187,10 @@ class MetricsCollector {
   explicit MetricsCollector(SendObservationsFn send_observations)
       : send_observations_(send_observations) {}
 
-  // Equivalent to calling MakeMetric(id)->MakeCounter(part_name);
-  std::shared_ptr<Counter> MakeCounter(int64_t metric_id,
-                                         const std::string& part_name);
+  // Equivalent to calling MakeMetric(id)->MakeCounter(part_name, encoding_id);
+  std::shared_ptr<Counter> MakeCounter(uint32_t metric_id,
+                                       const std::string& part_name,
+                                       uint32_t encoding_id);
 
   // Makes a Metric associated with this MetricFactory. This metric will be
   // collected when collection occures.

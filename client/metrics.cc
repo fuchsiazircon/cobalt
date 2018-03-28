@@ -10,18 +10,19 @@ namespace client {
 ObservationPart Counter::GetObservationPart() {
   // Atomically swaps the value in counter_ for 0 and puts the former value of
   // counter_ in value.
-  int64_t value = counter_.exchange(0);
+  ValuePart value = ValuePart::MakeIntValuePart(counter_.exchange(0));
   // If the undo function is called, it adds |value| back to the counter_.
-  return ObservationPart(part_name_, value,
-                         [this, value]() { counter_ += value; });
+  return ObservationPart(part_name_, encoding_id_, value,
+                         [this, value]() { counter_ += value.GetIntValue(); });
 }
 
 std::shared_ptr<Metric> Metric::Make(uint32_t id) {
   return std::shared_ptr<Metric>(new Metric(id));
 }
 
-std::shared_ptr<Counter> Metric::MakeCounter(const std::string& part_name) {
-  auto counter = Counter::Make(part_name);
+std::shared_ptr<Counter> Metric::MakeCounter(const std::string& part_name,
+                                             uint32_t encoding_id) {
+  auto counter = Counter::Make(part_name, encoding_id);
   counters_.push_back(counter);
   return counter;
 }
@@ -37,8 +38,8 @@ Observation Metric::GetObservation() {
 }
 
 std::shared_ptr<Counter> MetricsCollector::MakeCounter(
-    int64_t metric_id, const std::string& part_name) {
-  return MakeMetric(metric_id)->MakeCounter(part_name);
+    uint32_t metric_id, const std::string& part_name, uint32_t encoding_id) {
+  return MakeMetric(metric_id)->MakeCounter(part_name, encoding_id);
 }
 
 std::shared_ptr<Metric> MetricsCollector::MakeMetric(uint32_t id) {
