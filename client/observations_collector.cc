@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "client/metrics.h"
+#include "client/observations_collector.h"
 
 namespace cobalt {
 namespace client {
@@ -10,18 +10,21 @@ namespace client {
 ObservationPart Counter::GetObservationPart() {
   // Atomically swaps the value in counter_ for 0 and puts the former value of
   // counter_ in value.
-  int64_t value = counter_.exchange(0);
+  ValuePart value = ValuePart::MakeIntValuePart(counter_.exchange(0));
   // If the undo function is called, it adds |value| back to the counter_.
-  return ObservationPart(part_name_, value,
-                         [this, value]() { counter_ += value; });
+  return ObservationPart(part_name_, encoding_id_, value,
+                         [this, value]() { counter_ += value.GetIntValue(); });
 }
 
 std::shared_ptr<Metric> Metric::Make(uint32_t id) {
+  // An empty string for the collection period part name disables the collection
+  // timer.
   return std::shared_ptr<Metric>(new Metric(id));
 }
 
-std::shared_ptr<Counter> Metric::MakeCounter(const std::string& part_name) {
-  auto counter = Counter::Make(part_name);
+std::shared_ptr<Counter> Metric::MakeCounter(const std::string& part_name,
+                                             uint32_t encoding_id) {
+  auto counter = Counter::Make(part_name, encoding_id);
   counters_.push_back(counter);
   return counter;
 }
@@ -33,36 +36,43 @@ Observation Metric::GetObservation() {
   for (auto iter = counters_.begin(); iter != counters_.end(); iter++) {
     observation.parts.push_back((*iter)->GetObservationPart());
   }
+
   return observation;
 }
 
-std::shared_ptr<Counter> MetricsCollector::MakeCounter(
-    int64_t metric_id, const std::string& part_name) {
-  return MakeMetric(metric_id)->MakeCounter(part_name);
+std::shared_ptr<Counter> ObservationsCollector::MakeCounter(
+    uint32_t metric_id, const std::string& part_name, uint32_t encoding_id) {
+  return GetMetric(metric_id)->MakeCounter(part_name, encoding_id);
 }
 
-std::shared_ptr<Metric> MetricsCollector::MakeMetric(uint32_t id) {
-  auto metric = Metric::Make(id);
-  metrics_.push_back(metric);
-  return metric;
+std::shared_ptr<Counter> ObservationsCollector::MakeCounter(
+    uint32_t metric_id, const std::string& part_name) {
+  return MakeCounter(metric_id, part_name, default_encoding_id_);
 }
 
-void MetricsCollector::StartCollecting(
+std::shared_ptr<Metric> ObservationsCollector::GetMetric(uint32_t metric_id) {
+  if (metrics_.count(metric_id) == 0) {
+    metrics_[metric_id] = Metric::Make(metric_id);
+  }
+  return metrics_[metric_id];
+}
+
+void ObservationsCollector::StartCollecting(
     std::chrono::nanoseconds collection_interval) {
   collection_loop_continue_ = true;
-  collection_loop_ =
-      std::thread(&MetricsCollector::CollectLoop, this, collection_interval);
+  collection_loop_ = std::thread(&ObservationsCollector::CollectLoop, this,
+                                 collection_interval);
 }
 
-void MetricsCollector::StopCollecting() {
+void ObservationsCollector::StopCollecting() {
   collection_loop_continue_ = false;
   collection_loop_.join();
 }
 
-void MetricsCollector::CollectAll() {
+void ObservationsCollector::CollectAll() {
   std::vector<Observation> observations;
   for (auto iter = metrics_.begin(); iter != metrics_.end(); iter++) {
-    observations.push_back((*iter)->GetObservation());
+    observations.push_back(iter->second->GetObservation());
   }
   auto errors = send_observations_(&observations);
 
@@ -75,7 +85,7 @@ void MetricsCollector::CollectAll() {
   }
 }
 
-void MetricsCollector::CollectLoop(
+void ObservationsCollector::CollectLoop(
     std::chrono::nanoseconds collection_interval) {
   while (collection_loop_continue_) {
     CollectAll();
