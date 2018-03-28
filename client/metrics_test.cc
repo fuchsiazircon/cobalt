@@ -58,7 +58,7 @@ TEST(Counter, Normal) {
   Sink sink;
   MetricsCollector collector(
       std::bind(&Sink::SendObservations, &sink, std::placeholders::_1));
-  auto counter = collector.MakeCounter(id, "part_name");
+  auto counter = collector.MakeCounter(id, "part_name", 1);
 
   // Each thread will add kPeriodSize * kPeriodCount to the counter.
   int64_t expected = kPeriodSize * kPeriodCount * kThreadNum;
