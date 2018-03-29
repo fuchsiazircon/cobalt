@@ -1,0 +1,34 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto2";
+
+// A BatchedLogRequest represents a batched collection of log requests.
+message BatchedLogRequest {
+  repeated LogRequest log_request = 1;
+}
+
+message LogEvent {
+  // Type of event. Different kinds of events inside a client app should have
+  // different values of 'event_code'. Different client apps may have
+  // overlapping sets of 'event_code' values; these values ore only meant to
+  // make sense within the context of a single client app, as identified by the
+  // 'log_source' field of LogRequest.
+  optional int32 event_code = 11;
+}
+
+// A LogRequest represents a batched collection of loggable events, each event
+// to be processed and sent to zero or more destinations by the Clearcut server.
+message LogRequest {
+  enum LogSource {
+    UNKNOWN = -1;
+    CLEARCUT_DEMO = 177;  // Logs for Clearcut's demo application
+  }
+
+  optional LogRequest.LogSource log_source = 2 [default = UNKNOWN];
+  // If log_source is not present and log_source_name is present, the value of
+  // log_source_name is parsed as a LogSource value and set to log_source.
+  optional string log_source_name = 6;
+  optional LogEvent log_event = 3;
+}
