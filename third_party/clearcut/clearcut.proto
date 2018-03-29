@@ -1,0 +1,19 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto2";
+
+message BatchedLogRequest {
+  repeated LogRequest log_request = 1;
+}
+
+message LogEvent {
+  optional int32 event_code = 11;
+}
+
+message LogRequest {
+  optional int32 log_source = 2 [default = -1];
+  optional string log_source_name = 6;
+  optional LogEvent log_event = 3;
+}
