@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1c93f5a3_408bed84",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-30T17:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96f78d28_91f0468a",
+      "range": {
+        "startLine": 684,
+        "startChar": 29,
+        "endLine": 684,
+        "endChar": 36
+      },
+      "revId": "72879e405fec288e24c0ba6b89480cc5ec307159",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bc3bd16_e9e6ce41",
         "filename": "third_party/clearcut/clearcut.proto",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-03-29T20:59:24Z",
       "side": 1,
       "message": "Why?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 18
+      },
+      "revId": "72879e405fec288e24c0ba6b89480cc5ec307159",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01d0b4e9_fec64bde",
+        "filename": "third_party/clearcut/clearcut.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-03-30T17:51:49Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "8bc3bd16_e9e6ce41",
       "range": {
         "startLine": 5,
         "startChar": 0,
