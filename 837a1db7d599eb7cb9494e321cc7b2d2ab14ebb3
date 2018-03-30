@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71bed3e3_19ebc0d9",
+        "filename": "client/metrics.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-30T20:42:56Z",
+      "side": 1,
+      "message": "ObservationCollector\n\ncall this file observation_collector.h?\n\nA MetricsCollector does not have a no-arg constructor.",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "837a1db7d599eb7cb9494e321cc7b2d2ab14ebb3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8af69cfe_413511ae",
+        "filename": "client/metrics.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-30T20:42:56Z",
+      "side": 1,
+      "message": "instead of 10 use kCallTrackMetricId",
+      "range": {
+        "startLine": 13,
+        "startChar": 44,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "837a1db7d599eb7cb9494e321cc7b2d2ab14ebb3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c428cb6_268432e9",
+        "filename": "client/metrics.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-30T20:42:56Z",
+      "side": 1,
+      "message": "Are we willing to be precise about what \"Collect data\" means here? Would it work to say\n\n// Perform aggregation and send to Cobalt FIDL service\n// every 1 second.\n\n?",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "837a1db7d599eb7cb9494e321cc7b2d2ab14ebb3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d182685d_2d7f11ee",
+        "filename": "client/metrics.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-03-30T20:42:56Z",
+      "side": 1,
+      "message": "What do you think about collector.Start()?",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "837a1db7d599eb7cb9494e321cc7b2d2ab14ebb3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
