@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28a78447_95615a55",
+        "filename": "encoder/system_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-04T23:54:45Z",
+      "side": 1,
+      "message": "Consider the following change:\n\n-The constructor does not call PopulateSystemProfile()_\n- PopulateSystemProfile() becomes public and takes |product_name| as a parameter.\n\nJust a suggestion.",
+      "range": {
+        "startLine": 29,
+        "startChar": 22,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "72757b8ef9b41c86672df6544d0e6584e4a1d447",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1df336dc_06233b98",
+        "filename": "observation.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-04T23:54:45Z",
+      "side": 1,
+      "message": "awkward wording",
+      "range": {
+        "startLine": 144,
+        "startChar": 47,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "72757b8ef9b41c86672df6544d0e6584e4a1d447",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
