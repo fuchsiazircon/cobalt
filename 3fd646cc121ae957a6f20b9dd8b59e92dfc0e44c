@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25a8ef4d_515ac3d2",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-04T21:54:46Z",
+      "side": 1,
+      "message": "I think you should consider translating this paragraph to German. It would be more aesthetically pleasing...",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 66
+      },
+      "revId": "3fd646cc121ae957a6f20b9dd8b59e92dfc0e44c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73a2e28c_1de91920",
+        "filename": "README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-04T21:54:46Z",
+      "side": 1,
+      "message": "You put in an extra period.",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "3fd646cc121ae957a6f20b9dd8b59e92dfc0e44c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
