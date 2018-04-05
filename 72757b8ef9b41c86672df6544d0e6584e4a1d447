@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "65b0cf09_0fb8a33e",
+        "filename": "encoder/system_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-05T00:07:18Z",
+      "side": 1,
+      "message": "I guess I\u0027m not sure I would ever want to construct one such object without immediately calling PopulateSystemProfile() on it if we did that...",
+      "parentUuid": "28a78447_95615a55",
+      "range": {
+        "startLine": 29,
+        "startChar": 22,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "72757b8ef9b41c86672df6544d0e6584e4a1d447",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1df336dc_06233b98",
         "filename": "observation.proto",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-04T23:54:45Z",
       "side": 1,
       "message": "awkward wording",
+      "range": {
+        "startLine": 144,
+        "startChar": 47,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "72757b8ef9b41c86672df6544d0e6584e4a1d447",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ec58b17_d60b9d37",
+        "filename": "observation.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-05T00:07:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1df336dc_06233b98",
       "range": {
         "startLine": 144,
         "startChar": 47,
