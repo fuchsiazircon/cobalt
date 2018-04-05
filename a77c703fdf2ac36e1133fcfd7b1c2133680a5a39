@@ -70,6 +70,30 @@
       "revId": "a77c703fdf2ac36e1133fcfd7b1c2133680a5a39",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c37ea0f_d8b37e91",
+        "filename": "observation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-05T22:08:13Z",
+      "side": 1,
+      "message": "Yes... Fixed now.",
+      "parentUuid": "93fa80d2_dbaddd3f",
+      "range": {
+        "startLine": 145,
+        "startChar": 9,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "a77c703fdf2ac36e1133fcfd7b1c2133680a5a39",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
