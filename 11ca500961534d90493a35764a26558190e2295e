@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98eada02_bef93187",
+        "filename": "config/metrics.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-05T18:08:30Z",
+      "side": 1,
+      "message": "Don\u0027t forget to update `WriteFilteredSystemProfile` in observation_store.cc as well as the two switch statements in report_serializer.cc otherwise this field will never be reported.",
+      "revId": "11ca500961534d90493a35764a26558190e2295e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
