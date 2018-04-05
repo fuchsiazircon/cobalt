@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "403f66f4_cbdefea0",
+        "filename": "observation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-04-05T21:13:56Z",
+      "side": 1,
+      "message": "Do we have a \"product\" definition yet? Having in mind that we spend a lot of time explaining the word last week, it would be helpful to either define or give a couple examples.",
+      "range": {
+        "startLine": 145,
+        "startChar": 9,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "a77c703fdf2ac36e1133fcfd7b1c2133680a5a39",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
