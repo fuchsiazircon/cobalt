@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "48fc1e81_a68820fa",
+        "filename": "third_party/clearcut/clearcut.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-06T22:38:22Z",
+      "side": 1,
+      "message": ".",
+      "parentUuid": "481efbba_cea93ea0",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "e760b146aa6493992949b025811a2ce66c395e50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b607d8d_ea94bd63",
         "filename": "third_party/clearcut/clearcut.proto",
         "patchSetId": 3
@@ -69,6 +93,30 @@
       "revId": "e760b146aa6493992949b025811a2ce66c395e50",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb584589_8ed7e572",
+        "filename": "third_party/clearcut/clearcut.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-06T22:38:22Z",
+      "side": 1,
+      "message": "I added the ClientInfo message with the client_type field. I think we explicitly *don\u0027t* want to be storing the remote_host and remote_host6 as it is a potential unique identifier.",
+      "parentUuid": "3b607d8d_ea94bd63",
+      "range": {
+        "startLine": 15,
+        "startChar": 20,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "e760b146aa6493992949b025811a2ce66c395e50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +152,24 @@
       "revId": "e760b146aa6493992949b025811a2ce66c395e50",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5d671a_25f1f1f9",
+        "filename": "third_party/clearcut/clearcut.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-06T22:38:22Z",
+      "side": 1,
+      "message": ".",
+      "parentUuid": "949baa0b_5da34906",
+      "revId": "e760b146aa6493992949b025811a2ce66c395e50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
