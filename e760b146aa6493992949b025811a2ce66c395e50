@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "481efbba_cea93ea0",
+        "filename": "third_party/clearcut/clearcut.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-06T22:16:58Z",
+      "side": 1,
+      "message": "I\u0027ve deleted this message for now.",
+      "parentUuid": "a4d79acc_423b10ea",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "e760b146aa6493992949b025811a2ce66c395e50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42c89ca7_5c2098ec",
         "filename": "third_party/clearcut/clearcut.proto",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2018-04-06T21:58:30Z",
       "side": 1,
       "message": "if you\u0027re looking to ruthlessly strip fields I expect you can get away with keeping one of log_source or log_source_name",
+      "revId": "e760b146aa6493992949b025811a2ce66c395e50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "949baa0b_5da34906",
+        "filename": "third_party/clearcut/clearcut.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-06T22:16:58Z",
+      "side": 1,
+      "message": "Good point. I\u0027ve deleted log_source_name.",
+      "parentUuid": "42c89ca7_5c2098ec",
       "revId": "e760b146aa6493992949b025811a2ce66c395e50",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
