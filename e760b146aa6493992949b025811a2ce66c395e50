@@ -49,6 +49,29 @@
     },
     {
       "key": {
+        "uuid": "3b607d8d_ea94bd63",
+        "filename": "third_party/clearcut/clearcut.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 25820
+      },
+      "writtenOn": "2018-04-06T22:28:04Z",
+      "side": 1,
+      "message": "you should take a scan through ClientInfo as well.  You should at least include the client_type field, which natively is a client_type enum, and can be represented here as an int32.  The remote_host and remote_host6 fields should likely also be included.  You can consider if you need a sub-message specific to your client.",
+      "range": {
+        "startLine": 15,
+        "startChar": 20,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "e760b146aa6493992949b025811a2ce66c395e50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42c89ca7_5c2098ec",
         "filename": "third_party/clearcut/clearcut.proto",
         "patchSetId": 3
