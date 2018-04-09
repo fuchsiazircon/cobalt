@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "743ca6c5_9bb919a3",
+        "filename": "config/config_parser/src/config_parser/config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-04-09T17:17:08Z",
+      "side": 1,
+      "message": "Nit: Why is \"cobalt configuration\" not capitalized? Is there a difference between Cobalt as an object and as a qualifier?",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 23
+      },
+      "revId": "a71f824cd6a68798b128a20f45dab441ac4dbd42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
