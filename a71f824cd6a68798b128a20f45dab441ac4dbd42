@@ -22,6 +22,30 @@
       "revId": "a71f824cd6a68798b128a20f45dab441ac4dbd42",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8302bcf3_f329e20a",
+        "filename": "config/config_parser/src/config_parser/config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-09T19:02:05Z",
+      "side": 1,
+      "message": "Inconsistency. Fixed here.",
+      "parentUuid": "743ca6c5_9bb919a3",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 23
+      },
+      "revId": "a71f824cd6a68798b128a20f45dab441ac4dbd42",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
