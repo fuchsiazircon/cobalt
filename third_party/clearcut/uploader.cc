@@ -1,0 +1,113 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include <cmath>
+
+#include "third_party/clearcut/clearcut.pb.h"
+#include "third_party/clearcut/uploader.h"
+#include "third_party/tensorflow_statusor/status_macros.h"
+#include "unistd.h"
+
+namespace clearcut {
+
+using cobalt::util::Status;
+using cobalt::util::StatusCode;
+
+ClearcutUploader::ClearcutUploader(const std::string& url,
+                                   std::unique_ptr<HTTPClient> client,
+                                   int64_t timeout)
+    : url_(url),
+      client_(std::move(client)),
+      upload_timeout_(timeout),
+      fields_({
+          .pause_uploads_until_ =
+              std::chrono::steady_clock::now()  // Set this to now() so that we
+                                                // can immediately upload.
+      }) {}
+
+std::future<Status> ClearcutUploader::UploadEvents(LogRequest* log_request,
+                                                   int32_t max_retries) {
+  return std::async(std::launch::async, [=]() mutable {
+    int32_t i = 0;
+    auto backoff = std::chrono::milliseconds(250);
+    while (true) {
+      Status response = TryUploadEvents(log_request);
+      if (response.ok() || ++i == max_retries) {
+        return response;
+      }
+      switch (response.error_code()) {
+        case StatusCode::INVALID_ARGUMENT:
+        case StatusCode::NOT_FOUND:
+        case StatusCode::PERMISSION_DENIED:
+          // Don't retry permanent errors.
+          return response;
+        default:
+          break;
+      }
+      // Exponential backoff.
+      std::this_thread::sleep_for(backoff);
+      backoff *= 2;
+    }
+  });
+}
+
+Status ClearcutUploader::TryUploadEvents(LogRequest* log_request) {
+  if (std::chrono::steady_clock::now() <
+      fields_.lock()->fields->pause_uploads_until_) {
+    return Status(StatusCode::RESOURCE_EXHAUSTED,
+                  "Uploads are currently paused at the request of the "
+                  "clearcut server");
+  }
+
+  HTTPRequest request = {.url = url_};
+  log_request->mutable_client_info()->set_client_type(kFuchsiaClientType);
+  log_request->SerializeToString(&request.body);
+  auto response_future = client_->Post(request, upload_timeout_);
+  response_future.wait();
+  auto response_or = response_future.get();
+  if (!response_or.ok()) {
+    return response_or.status();
+  }
+
+  auto response = response_or.ConsumeValueOrDie();
+
+  std::ostringstream s;
+  s << response.http_code << ": ";
+  switch (response.http_code) {
+    case 200:  // success
+      break;
+    case 400:  // bad request
+      s << "Bad Request";
+      return Status(StatusCode::INVALID_ARGUMENT, s.str());
+    case 401:  // Unauthorized
+    case 403:  // forbidden
+      s << "Permission Denied";
+      return Status(StatusCode::PERMISSION_DENIED, s.str());
+    case 404:  // not found
+      s << "Not Found";
+      return Status(StatusCode::NOT_FOUND, s.str());
+    case 503:  // service unavailable
+      s << "Service Unavailable";
+      return Status(StatusCode::RESOURCE_EXHAUSTED, s.str());
+    default:
+      s << "Unknown Error Code";
+      return Status(StatusCode::UNKNOWN, s.str());
+  }
+
+  LogResponse log_response;
+  if (!log_response.ParseFromString(response.response)) {
+    return Status(StatusCode::INTERNAL,
+                  "Unable to parse response from clearcut server");
+  }
+
+  if (log_response.next_request_wait_millis() >= 0) {
+    fields_.lock()->fields->pause_uploads_until_ =
+        std::chrono::steady_clock::now() +
+        std::chrono::milliseconds(log_response.next_request_wait_millis());
+  }
+
+  return Status::OK;
+}
+
+}  // namespace clearcut
