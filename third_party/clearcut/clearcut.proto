@@ -4,20 +4,37 @@
 
 syntax = "proto2";
 
+package clearcut;
+
 message ClientInfo {
   optional int32 client_type = 1;
 }
 
 message LogEvent {
+  optional int64 event_time_ms = 1;
+  optional int64 event_uptime_ms = 17;
   optional int32 event_code = 11;
+
+  extensions 1000 to max;
 }
 
 message LogRequest {
   optional ClientInfo client_info = 1;
   optional int32 log_source = 2 [default = -1];
   repeated LogEvent log_event = 3;
+  optional int64 request_time_ms = 4;
+  optional int64 request_uptime_ms = 8;
 }
 
 message LogResponse {
   optional int64 next_request_wait_millis = 1 [default = -1];
+}
+
+message LogEventExtension {
+  extend LogEvent {
+    optional LogEventExtension ext = 66566376;
+  }
+
+  message EmptyMessage {
+  }
 }
