@@ -48,7 +48,8 @@ target_link_libraries(encoder
                       encrypted_message_util
                       forculus_encrypter
                       rappor_encoder
-                      shuffler_grpc_client)
+                      shuffler_grpc_client
+                      clearcut)
 add_cobalt_dependencies(encoder)
 
 add_executable(encoder_tests
