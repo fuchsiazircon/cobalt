@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc4a78ab_308eb112",
+        "filename": "client/timer/timer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-12T23:24:34Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure metric ids can be 0 and same for encoding ids.",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 44
+      },
+      "revId": "785c1b60da4a90a1dcbe52fd8daa9efac5ed1b34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fd20bff_a9c500b2",
+        "filename": "client/timer/timer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-12T23:24:34Z",
+      "side": 1,
+      "message": "trailing white space.",
+      "range": {
+        "startLine": 20,
+        "startChar": 73,
+        "endLine": 20,
+        "endChar": 74
+      },
+      "revId": "785c1b60da4a90a1dcbe52fd8daa9efac5ed1b34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5af3b417_82e07508",
+        "filename": "client/timer/timer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-12T23:24:34Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 21,
+        "startChar": 15,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "785c1b60da4a90a1dcbe52fd8daa9efac5ed1b34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e08979_ac4ab19a",
+        "filename": "client/timer/timer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-12T23:24:34Z",
+      "side": 1,
+      "message": "This makes me cranky, but let\u0027s see where things go. At least it\u0027s just carried around, so we can easily change it later.",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "785c1b60da4a90a1dcbe52fd8daa9efac5ed1b34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
