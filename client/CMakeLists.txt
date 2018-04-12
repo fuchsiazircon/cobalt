@@ -8,6 +8,8 @@ add_library(observations_collector
             observations_collector.cc)
 add_cobalt_dependencies(observations_collector)
 
+add_subdirectory(timer)
+
 # Build the tests
 add_executable(client_tests
                observations_collector_test.cc)
