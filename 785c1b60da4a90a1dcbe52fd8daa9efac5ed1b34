@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b1f8bdff_056b5750",
+        "filename": "client/timer/timer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-13T19:47:58Z",
+      "side": 1,
+      "message": "Without looking at the configuration (which you could do actually if you got a ClientConfig object) the only thing to check is that they fit in uint32s.",
+      "parentUuid": "f9d47b70_dd48bf67",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 44
+      },
+      "revId": "785c1b60da4a90a1dcbe52fd8daa9efac5ed1b34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fd20bff_a9c500b2",
         "filename": "client/timer/timer.h",
         "patchSetId": 2
