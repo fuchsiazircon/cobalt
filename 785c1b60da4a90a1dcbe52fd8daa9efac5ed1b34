@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f9d47b70_dd48bf67",
+        "filename": "client/timer/timer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-04-13T16:51:17Z",
+      "side": 1,
+      "message": "I was looking at the confg.yaml in the cobalt directory and could not find any that are 0. I also have no idea what else to check here.",
+      "parentUuid": "dc4a78ab_308eb112",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 44
+      },
+      "revId": "785c1b60da4a90a1dcbe52fd8daa9efac5ed1b34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fd20bff_a9c500b2",
         "filename": "client/timer/timer.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "785c1b60da4a90a1dcbe52fd8daa9efac5ed1b34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57da3dd6_e646e535",
+        "filename": "client/timer/timer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-04-13T16:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fd20bff_a9c500b2",
+      "range": {
+        "startLine": 20,
+        "startChar": 73,
+        "endLine": 20,
+        "endChar": 74
+      },
+      "revId": "785c1b60da4a90a1dcbe52fd8daa9efac5ed1b34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "69bc0b2b_b6cee88d",
+        "filename": "client/timer/timer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-04-13T16:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5af3b417_82e07508",
+      "range": {
+        "startLine": 21,
+        "startChar": 15,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "785c1b60da4a90a1dcbe52fd8daa9efac5ed1b34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9e08979_ac4ab19a",
         "filename": "client/timer/timer.h",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2018-04-12T23:24:34Z",
       "side": 1,
       "message": "This makes me cranky, but let\u0027s see where things go. At least it\u0027s just carried around, so we can easily change it later.",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "785c1b60da4a90a1dcbe52fd8daa9efac5ed1b34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e73c9fa_9eab3255",
+        "filename": "client/timer/timer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-04-13T16:51:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9e08979_ac4ab19a",
       "range": {
         "startLine": 22,
         "startChar": 15,
