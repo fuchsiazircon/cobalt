@@ -44,7 +44,7 @@
 #include <utility>
 #include <vector>
 
-#include "client/observation.h"
+#include "client/collection/observation.h"
 
 namespace cobalt {
 namespace client {
