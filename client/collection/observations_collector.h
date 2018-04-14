@@ -85,6 +85,75 @@ class Counter {
   uint32_t encoding_id_;
 };
 
+template <class T, size_t size>
+class ReservoirSampler {
+ public:
+  void SampleValue(const T& value) {
+    uint64_t idx = num_seen_++;
+    // idx should now be a unique number.
+
+    if (idx < size) {
+      reservoir_[idx] = value;
+      num_written_++;
+    }
+
+    // TODO(azani): Handle the case where num_seen_ > size.
+  }
+
+ private:
+  friend class ObservationsCollector;
+
+  static std::shared_ptr<ReservoirSampler<T, size>> Make(
+      uint32_t metric_id, const std::string& part_name, uint32_t encoding_id) {
+    return std::shared_ptr<ReservoirSampler<T, size>>(
+        new ReservoirSampler(metric_id, part_name, encoding_id));
+  }
+
+  ReservoirSampler(uint32_t metric_id, const std::string& part_name,
+                   uint32_t encoding_id)
+      : metric_id_(metric_id),
+        part_name_(part_name),
+        encoding_id_(encoding_id),
+        num_seen_(0),
+        num_written_(0) {}
+
+  ValuePart GetValuePart(size_t idx);
+
+  void AppendObservations(std::vector<Observation>* observations);
+
+  uint32_t metric_id_;
+  std::string part_name_;
+  uint32_t encoding_id_;
+  std::atomic<T> reservoir_[size];
+  std::atomic<size_t> num_seen_;
+  // num_written_ is used to determie how many values are available to be read.
+  std::atomic<size_t> num_written_;
+};
+
+
+template <class T, size_t size>
+ValuePart ReservoirSampler<T, size>::GetValuePart(size_t idx) {
+  return ValuePart::MakeIntValuePart(reservoir_[idx]);
+}
+
+template <class T, size_t size>
+void ReservoirSampler<T, size>::AppendObservations(
+    std::vector<Observation>* observations) {
+  for (size_t i = 0; i < num_written_; i++) {
+    Observation observation;
+    observation.metric_id = metric_id_;
+    // TODO(azani): Figure out how to do the undo function.
+    observation.parts.push_back(
+        ObservationPart(part_name_, encoding_id_, GetValuePart(i), []() {}));
+    observations->push_back(observation);
+  }
+  num_written_ = 0;
+  num_seen_ = 0;
+}
+
+template <size_t size>
+using IntegerReservoirSampler = ReservoirSampler<int64_t, size>;
+
 // A MetricObservers allows you to group together several observers that
 // correspond to metric parts.
 class MetricObservers {
@@ -135,6 +204,14 @@ class ObservationsCollector {
                                        const std::string& part_name,
                                        uint32_t encoding_id);
 
+  template <size_t size>
+  std::shared_ptr<IntegerReservoirSampler<size>> MakeIntegerReservoirSampler(
+      uint32_t metric_id, const std::string& part_name, uint32_t encoding_id);
+
+  template <size_t size>
+  std::shared_ptr<IntegerReservoirSampler<size>> MakeIntegerReservoirSampler(
+      uint32_t metric_id, const std::string& part_name);
+
   // Starts a new thread that collects and attempts to send metrics every
   // |collection_interval|.
   // Calling Start more than once without first calling Stop has undefined
@@ -156,6 +233,8 @@ class ObservationsCollector {
 
   // Map of metric id -> MetricObservers.
   std::map<uint32_t, std::shared_ptr<MetricObservers>> metrics_;
+  std::vector<std::function<void(std::vector<Observation>*)>>
+      reservoir_samplers_;
   // Thread on which the collection loop is run.
   std::thread collection_loop_;
   // Set to false to stop collection.
@@ -165,6 +244,28 @@ class ObservationsCollector {
   // The encoding id to be used when none is specified.
   uint32_t default_encoding_id_;
 };
+
+template <size_t size>
+std::shared_ptr<IntegerReservoirSampler<size>>
+ObservationsCollector::MakeIntegerReservoirSampler(uint32_t metric_id,
+                                                   const std::string& part_name,
+                                                   uint32_t encoding_id) {
+  auto reservoir_sampler =
+      ReservoirSampler<int64_t, size>::Make(metric_id, part_name, encoding_id);
+  reservoir_samplers_.push_back(
+      [reservoir_sampler](std::vector<Observation>* observations) {
+        reservoir_sampler->AppendObservations(observations);
+      });
+  return reservoir_sampler;
+}
+
+template <size_t size>
+std::shared_ptr<IntegerReservoirSampler<size>>
+ObservationsCollector::MakeIntegerReservoirSampler(
+    uint32_t metric_id, const std::string& part_name) {
+  return MakeIntegerReservoirSampler<size>(metric_id, part_name,
+                                           default_encoding_id_);
+}
 
 }  // namespace client
 }  // namespace cobalt

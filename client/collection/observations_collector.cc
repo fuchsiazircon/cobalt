@@ -78,6 +78,11 @@ void ObservationsCollector::CollectAll() {
   for (auto iter = metrics_.begin(); iter != metrics_.end(); iter++) {
     observations.push_back(iter->second->GetObservation());
   }
+
+  for (auto iter = reservoir_samplers_.begin();
+       iter != reservoir_samplers_.end(); iter++) {
+    (*iter)(&observations);
+  }
   auto errors = send_observations_(&observations);
 
   // Undo failed observations.
