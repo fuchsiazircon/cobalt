@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (beddb0 Add Timer class to Cobalt repo.)
 # Copyright 2018 The Fuchsia Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
@@ -15,3 +16,5 @@ add_executable(client_tests
                observations_collector_test.cc)
 target_link_libraries(client_tests observations_collector)
 add_cobalt_test_dependencies(client_tests ${DIR_GTESTS})
+=======
+>>>>>>> BRANCH (df680d Move the client-side collection library to a subdirectory.)
