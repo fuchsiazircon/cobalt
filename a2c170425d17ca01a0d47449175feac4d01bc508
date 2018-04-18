@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2807307b_ced478eb",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T22:07:33Z",
+      "side": 1,
+      "message": "Counter and IntegerSampler",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3747994_1a428900",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T22:07:33Z",
+      "side": 1,
+      "message": "MakeCounter() also takes a metric ID.\n\nAre the strings passed in the names of metric parts? If so can you add a comment saying that.",
+      "range": {
+        "startLine": 14,
+        "startChar": 42,
+        "endLine": 14,
+        "endChar": 53
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "280043b1_57d33846",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T22:07:33Z",
+      "side": 1,
+      "message": "I don\u0027t think this is named right. To \"sample\" means to select some of the submitted values. That\u0027s not what this is doing. This is submitting another value that may possibly later be selected by a \"sampling\". I would write this as\nfool_call_time_sampler.SubmitCandidate() or something. Also I would add a comment here saying what a sampler does and what this method does.",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cc4351e0_0be6a894",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T22:07:33Z",
+      "side": 1,
+      "message": "s/An/A/",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 7
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdd72256_1cadb750",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T22:07:33Z",
+      "side": 1,
+      "message": "Should we say something about what it does besides taking input and returning output? Like it implements some notion of sending the observations somewhere and maybe give as an example sending via FIDL?",
+      "range": {
+        "startLine": 56,
+        "startChar": 19,
+        "endLine": 56,
+        "endChar": 30
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21759976_eb340b07",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T22:07:33Z",
+      "side": 1,
+      "message": "I guess this is obvious but can you say explicitly what is returned in the success case.",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ab26837_6ac143a6",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T22:07:33Z",
+      "side": 1,
+      "message": "A counter is associated with a particular metric part.",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7d7f041_33eb84ac",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T22:07:33Z",
+      "side": 1,
+      "message": "Incrementing a counter is thread-safe.",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 68
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf95b424_76a1db02",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T22:07:33Z",
+      "side": 1,
+      "message": "First, |size| is an unbound variable here. You need to say something like:\n\n\"A Sampler is associated with a constant |size| value.\"\nOr else \"where |size| is the value passed as |samples| to the MakeSampler() method.|\"\n\nSecond, I know this is not how it is implemented, but isn\u0027t it the case that intuitively the sampling occurs at the end of the collection period? Isn\u0027t the more intuitive description of what happens:\n\nAt the end of the collection period, the Sampler will attempt to uniformly sample up to |size| of the submitted values.\n\nor how about sluffing over when it happens and saying\n\n\nEach collection period, the Sampler will attempt to uniformly sample up to |size| of the submitted values.",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 92,
+        "endChar": 78
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e800c26_e4e0da97",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T22:07:33Z",
+      "side": 1,
+      "message": "be the name of an integer part.",
+      "range": {
+        "startLine": 164,
+        "startChar": 34,
+        "endLine": 164,
+        "endChar": 69
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1ff9ec5_46b98ccd",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T22:07:33Z",
+      "side": 1,
+      "message": "is specified when?",
+      "range": {
+        "startLine": 192,
+        "startChar": 5,
+        "endLine": 192,
+        "endChar": 15
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32422f75_75361c03",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T22:07:33Z",
+      "side": 1,
+      "message": "grammar",
+      "range": {
+        "startLine": 198,
+        "startChar": 71,
+        "endLine": 199,
+        "endChar": 12
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76016633_8f21c467",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T22:07:33Z",
+      "side": 1,
+      "message": "grammar",
+      "range": {
+        "startLine": 209,
+        "startChar": 68,
+        "endLine": 210,
+        "endChar": 12
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
