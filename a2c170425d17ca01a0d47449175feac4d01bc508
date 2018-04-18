@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "270a9ab9_68eeed43",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-18T23:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2807307b_ced478eb",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3747994_1a428900",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-18T22:07:33Z",
       "side": 1,
       "message": "MakeCounter() also takes a metric ID.\n\nAre the strings passed in the names of metric parts? If so can you add a comment saying that.",
+      "range": {
+        "startLine": 14,
+        "startChar": 42,
+        "endLine": 14,
+        "endChar": 53
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a4aaf34_3daf9960",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-18T23:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3747994_1a428900",
       "range": {
         "startLine": 14,
         "startChar": 42,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f184c7bf_88a3f42a",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-18T23:03:20Z",
+      "side": 1,
+      "message": "Went with LogObservation as discussed.",
+      "parentUuid": "280043b1_57d33846",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc4351e0_0be6a894",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2018-04-18T22:07:33Z",
       "side": 1,
       "message": "s/An/A/",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 7
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "635b2e24_670168c6",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-18T23:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc4351e0_0be6a894",
       "range": {
         "startLine": 55,
         "startChar": 3,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "dbe33b6f_7f678744",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-18T23:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdd72256_1cadb750",
+      "range": {
+        "startLine": 56,
+        "startChar": 19,
+        "endLine": 56,
+        "endChar": 30
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21759976_eb340b07",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 5
@@ -128,6 +248,30 @@
       "writtenOn": "2018-04-18T22:07:33Z",
       "side": 1,
       "message": "I guess this is obvious but can you say explicitly what is returned in the success case.",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "753b8bcb_a5b12dbd",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-18T23:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21759976_eb340b07",
       "range": {
         "startLine": 57,
         "startChar": 21,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "ac00ddcb_5970646c",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-18T23:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ab26837_6ac143a6",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7d7f041_33eb84ac",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 5
@@ -174,6 +342,30 @@
       "writtenOn": "2018-04-18T22:07:33Z",
       "side": 1,
       "message": "Incrementing a counter is thread-safe.",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 68
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7a67047_44f77758",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-18T23:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d7f041_33eb84ac",
       "range": {
         "startLine": 63,
         "startChar": 3,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "e69417bc_f3cb7030",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-18T23:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf95b424_76a1db02",
+      "range": {
+        "startLine": 92,
+        "startChar": 22,
+        "endLine": 92,
+        "endChar": 78
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e800c26_e4e0da97",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 5
@@ -220,6 +436,30 @@
       "writtenOn": "2018-04-18T22:07:33Z",
       "side": 1,
       "message": "be the name of an integer part.",
+      "range": {
+        "startLine": 164,
+        "startChar": 34,
+        "endLine": 164,
+        "endChar": 69
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d53b6101_216dc870",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-18T23:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e800c26_e4e0da97",
       "range": {
         "startLine": 164,
         "startChar": 34,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "74adb840_898fdfcf",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-18T23:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1ff9ec5_46b98ccd",
+      "range": {
+        "startLine": 192,
+        "startChar": 5,
+        "endLine": 192,
+        "endChar": 15
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32422f75_75361c03",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 5
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "71a849bb_efa13899",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-18T23:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32422f75_75361c03",
+      "range": {
+        "startLine": 198,
+        "startChar": 71,
+        "endLine": 199,
+        "endChar": 12
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76016633_8f21c467",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 5
@@ -289,6 +577,30 @@
       "writtenOn": "2018-04-18T22:07:33Z",
       "side": 1,
       "message": "grammar",
+      "range": {
+        "startLine": 209,
+        "startChar": 68,
+        "endLine": 210,
+        "endChar": 12
+      },
+      "revId": "a2c170425d17ca01a0d47449175feac4d01bc508",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2b64c94_932227e0",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-18T23:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76016633_8f21c467",
       "range": {
         "startLine": 209,
         "startChar": 68,
