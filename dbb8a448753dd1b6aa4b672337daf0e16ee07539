@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12fb941d_7e09acf9",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T23:40:55Z",
+      "side": 1,
+      "message": "every 1 second",
+      "range": {
+        "startLine": 33,
+        "startChar": 28,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "dbb8a448753dd1b6aa4b672337daf0e16ee07539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f23a4ead_b9369ecf",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T23:40:55Z",
+      "side": 1,
+      "message": "and encoding_id.",
+      "range": {
+        "startLine": 83,
+        "startChar": 39,
+        "endLine": 83,
+        "endChar": 49
+      },
+      "revId": "dbb8a448753dd1b6aa4b672337daf0e16ee07539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "045d28b0_d44685f4",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T23:40:55Z",
+      "side": 1,
+      "message": "Comment for this method. Something like:\n\nSubmits an Observation value to the Sampler. It may or may not be selected as one of the samples.",
+      "range": {
+        "startLine": 111,
+        "startChar": 7,
+        "endLine": 111,
+        "endChar": 21
+      },
+      "revId": "dbb8a448753dd1b6aa4b672337daf0e16ee07539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16026343_a21c2f08",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T23:40:55Z",
+      "side": 1,
+      "message": "s/A/An/",
+      "range": {
+        "startLine": 199,
+        "startChar": 3,
+        "endLine": 199,
+        "endChar": 4
+      },
+      "revId": "dbb8a448753dd1b6aa4b672337daf0e16ee07539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1f20099_15951dfb",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T23:40:55Z",
+      "side": 1,
+      "message": "sends them using the provided SendObservationsFn.",
+      "range": {
+        "startLine": 200,
+        "startChar": 20,
+        "endLine": 200,
+        "endChar": 30
+      },
+      "revId": "dbb8a448753dd1b6aa4b672337daf0e16ee07539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7bf7fc3_7d529daf",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T23:40:55Z",
+      "side": 1,
+      "message": "Would it work ok to declare the classes in this file in the order below?\n\nObservationsCollector\nCounter\nIntegerSampler\n\nYou will have to forward declare Counter and IntegerSampler.\nI think it would make it easier to grok.",
+      "range": {
+        "startLine": 201,
+        "startChar": 6,
+        "endLine": 201,
+        "endChar": 27
+      },
+      "revId": "dbb8a448753dd1b6aa4b672337daf0e16ee07539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9a45a84_62e2db94",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T23:40:55Z",
+      "side": 1,
+      "message": "specified",
+      "range": {
+        "startLine": 205,
+        "startChar": 8,
+        "endLine": 205,
+        "endChar": 12
+      },
+      "revId": "dbb8a448753dd1b6aa4b672337daf0e16ee07539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5acf0105_5226bb40",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T23:40:55Z",
+      "side": 1,
+      "message": "part name. The generated observation will be encoded using the default encoding id.\n\n(Similarly below)",
+      "range": {
+        "startLine": 211,
+        "startChar": 66,
+        "endLine": 212,
+        "endChar": 43
+      },
+      "revId": "dbb8a448753dd1b6aa4b672337daf0e16ee07539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a84c8a15_61f73087",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T23:40:55Z",
+      "side": 1,
+      "message": "Please say something about how the returned Counter is related to this ObservationsCollector. Similarly with all the other Make*() methods.",
+      "range": {
+        "startLine": 212,
+        "startChar": 40,
+        "endLine": 212,
+        "endChar": 43
+      },
+      "revId": "dbb8a448753dd1b6aa4b672337daf0e16ee07539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cdd954a_634931bd",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T23:40:55Z",
+      "side": 1,
+      "message": "Could we say: Do not invoke Start() twice without invoking Stop(). The resulting behavior is undefined.",
+      "range": {
+        "startLine": 237,
+        "startChar": 61,
+        "endLine": 238,
+        "endChar": 14
+      },
+      "revId": "dbb8a448753dd1b6aa4b672337daf0e16ee07539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7614094_92655c49",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T23:40:55Z",
+      "side": 1,
+      "message": "Why is this public? This is confusing. I thought the collector thread would do this. What happens if I invoke this while the collector thread is running? Please clarify.",
+      "range": {
+        "startLine": 247,
+        "startChar": 7,
+        "endLine": 247,
+        "endChar": 17
+      },
+      "revId": "dbb8a448753dd1b6aa4b672337daf0e16ee07539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c83952d9_d0c9a334",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-18T23:40:55Z",
+      "side": 1,
+      "message": "comment for this member",
+      "range": {
+        "startLine": 257,
+        "startChar": 6,
+        "endLine": 257,
+        "endChar": 26
+      },
+      "revId": "dbb8a448753dd1b6aa4b672337daf0e16ee07539",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
