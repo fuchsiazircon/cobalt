@@ -128,6 +128,63 @@ TEST(Sampler, IntegerNoErrors) {
   EXPECT_EQ(expected, actual);
 }
 
+void DoLogObservation(std::shared_ptr<IntegerSampler> int_sampler) {
+  std::random_device rd;
+  std::default_random_engine gen(rd());
+  std::uniform_int_distribution<> dis(0, 20);
+
+  for (int64_t i = 0; i < kPeriodCount; i++) {
+    for (int64_t j = 0; j < kPeriodSize; j++) {
+      int_sampler->LogObservation(dis(gen));
+    }
+    // Introduce jitter to test.
+    std::this_thread::sleep_for(std::chrono::microseconds(std::rand() % 100));
+  }
+}
+
+TEST(Sampler, IntegerAverage) {
+  // Metric id.
+  const int64_t id = 10;
+  Sink sink(false);
+  ObservationsCollector collector(
+      std::bind(&Sink::SendObservations, &sink, std::placeholders::_1), 1);
+
+  auto int_sampler = collector.MakeIntegerSampler(id, "part_name", 100);
+
+  std::vector<std::thread> threads;
+  for (int i = 0; i < kThreadNum; i++) {
+    threads.push_back(std::thread(DoLogObservation, int_sampler));
+  }
+
+  // Start the collection thread.
+  collector.Start(std::chrono::microseconds(10));
+
+  for (auto iter = threads.begin(); iter != threads.end(); iter++) {
+    iter->join();
+  }
+
+  // Wait just a bit more than one collection period after the last incrementer
+  // thread is done in order to ensure all the data is collected before we stop
+  // collection.
+  std::this_thread::sleep_for(std::chrono::microseconds(11));
+
+  // Stop the collection thread.
+  collector.Stop();
+
+  int64_t total = 0;
+  int64_t num_obs = 0;
+  for (auto iter = sink.observations.begin(); sink.observations.end() != iter;
+       iter++) {
+    num_obs++;
+    total += (*iter).parts[0].value.GetIntValue();
+  }
+
+  int64_t actual = total / num_obs;
+  int64_t expected = 10;
+  EXPECT_EQ(expected * num_obs, total);
+  EXPECT_EQ(expected, actual);
+}
+
 // Check that the integer value part work correctly.
 TEST(ValuePart, IntValuePart) {
   ValuePart value = ValuePart::MakeIntValuePart(10);
