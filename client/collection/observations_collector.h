@@ -46,11 +46,13 @@
 
 #include <atomic>
 #include <chrono>
+#include <cmath>
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
 #include <map>
 #include <memory>
+#include <random>
 #include <string>
 #include <thread>
 #include <utility>
@@ -109,15 +111,21 @@ template <class T>
 class Sampler {
  public:
   void LogObservation(const T& value) {
-    uint64_t idx = num_seen_++;
+    size_t idx = num_seen_++;
     // idx should now be a unique number.
 
     if (idx < size_) {
       reservoir_[idx] = value;
       num_written_++;
+      condition_variable_.notify_one();
+      return;
     }
 
-    // TODO(azani): Handle the case where num_seen_ > size_.
+    if (gap_-- == 0) {
+      UpdateGap(num_seen_);
+      size_t index = uniform_index_(rnd_gen_);
+      reservoir_[index] = value;
+    }
   }
 
  private:
@@ -127,24 +135,43 @@ class Sampler {
                                           const std::string& part_name,
                                           uint32_t encoding_id,
                                           size_t samples) {
+    std::random_device rd;
     return std::shared_ptr<Sampler<T>>(
-        new Sampler(metric_id, part_name, encoding_id, samples));
+        new Sampler(metric_id, part_name, encoding_id, samples, rd()));
   }
 
   Sampler(uint32_t metric_id, const std::string& part_name,
-          uint32_t encoding_id, size_t samples)
+          uint32_t encoding_id, size_t samples, unsigned int random_seed)
       : metric_id_(metric_id),
         part_name_(part_name),
         encoding_id_(encoding_id),
         size_(samples),
         reservoir_(new std::atomic<T>[size_]),
         num_seen_(0),
-        num_written_(0) {}
+        num_written_(0),
+        gap_(0),
+        rnd_gen_(random_seed),
+        uniform_zero_to_one_(1.0, 0.0),
+        uniform_index_(0, samples - 1) {
+    UpdateGap(size_);
+  }
 
   ValuePart GetValuePart(size_t idx);
 
   void AppendObservations(std::vector<Observation>* observations) {
-    for (size_t i = 0; i < num_written_; i++) {
+    size_t num_written = num_written_;
+    std::mutex mutex;
+    std::unique_lock<std::mutex> lock(mutex);
+    // Since we can't tell which observations have been seen but not written,
+    // we wait until either all observations that have been seen have been
+    // written OR the reservoir is full. This prevents us from reading from
+    // cells in the reservoir that have not been written yet.
+    condition_variable_.wait(lock, [this] {
+      return (num_seen_ == num_written_) || (num_written_ >= size_);
+    });
+
+    // It is possible for num_written_ to exceed size_.
+    for (size_t i = 0; i < num_written && i < size_; i++) {
       Observation observation;
       observation.metric_id = metric_id_;
       // TODO(azani): Figure out how to do the undo function.
@@ -156,6 +183,14 @@ class Sampler {
     num_seen_ = 0;
   }
 
+  void UpdateGap(size_t num_seen) {
+    long double p;
+    long double u;
+    p = static_cast<long double>(size_) / static_cast<long double>(num_seen);
+    u = uniform_zero_to_one_(rnd_gen_);
+    gap_ = std::floor(std::log(u) / std::log(1 - p));
+  }
+
   uint32_t metric_id_;
   std::string part_name_;
   uint32_t encoding_id_;
@@ -165,6 +200,11 @@ class Sampler {
   std::atomic<size_t> num_seen_;
   // num_written_ is used to determin how many values are available to be read.
   std::atomic<size_t> num_written_;
+  std::atomic<size_t> gap_;
+  std::default_random_engine rnd_gen_;
+  std::uniform_real_distribution<long double> uniform_zero_to_one_;
+  std::uniform_int_distribution<size_t> uniform_index_;
+  std::condition_variable condition_variable_;
 };
 
 using IntegerSampler = Sampler<int64_t>;
