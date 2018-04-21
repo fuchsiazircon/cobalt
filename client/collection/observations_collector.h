@@ -46,11 +46,13 @@
 
 #include <atomic>
 #include <chrono>
+#include <cmath>
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
 #include <map>
 #include <memory>
+#include <random>
 #include <string>
 #include <thread>
 #include <utility>
@@ -109,15 +111,52 @@ template <class T>
 class Sampler {
  public:
   void LogObservation(const T& value) {
-    uint64_t idx = num_seen_++;
+    size_t idx = num_seen_++;
     // idx should now be a unique number.
 
     if (idx < size_) {
+      // Race Condition Note: If a thread is pre-empted here, a race condition
+      // can occur.
+      // t1: Thread1 calls LogObservation(10), is assigned idx=5 < size_ and is
+      // pre-empted here.
+      // t2: Thread2 calls LogObservation(20), is assigned idx=10 > size_ and
+      // satisfies the condition gap_-- == 0. Let index = 5. So now,
+      // reservoir_[5] == 20.
+      // t3: Thread1 resumes and sets reservoir_[5] == 10.
+      // This condition alters the sampling such that the first size_ values
+      // that were logged will be slightly more likely to be sampled than ideal.
+      // This is considered benign.
       reservoir_[idx] = value;
+      // Race Condition Note: The purpose of num_written_ is to be able to know
+      // how much of reservoir_ has been set. However, it is not guaranteed in
+      // general that the first num_written_ elements of reservoir_ have been
+      // set. This is because for instance, if thread1 gets idx=0, gets
+      // pre-empted, then thread2 gets idx=1, sets reservoir_[1] and increments
+      // num_written_, the only element set will be reservoir_[1].
+      // This is the purpose of write_notification_. If num_written_ is less
+      // than size_ and less than num_seen_, we don't know which reservoir_
+      // elements have been set. write_notification_ allows the collection
+      // thread to wait until num_written_ has a value which implies some
+      // known subset of reservoir_ has been written.
       num_written_++;
+      write_notification_.notify_all();
+      return;
     }
 
-    // TODO(azani): Handle the case where num_seen_ > size_.
+    // Race Condition Note: If thread1 and thread2 are racing to decrement gap_,
+    // then gap_ could end up being negative. This is why we choose to check
+    // gap_ == 0. In the above case, exactly one of thread1 or thread2 will see
+    // gap_ == 0. Unless there is significant bias in scheduling and in the data
+    // provided by thread1 and thread2, this should be unimportant.
+    //
+    // More problematic, until UpdateGap terminates, no observation can be
+    // selected for sampling. However, because the gap is randomly generated,
+    // it is highly unlikely that a bias would emerge from this particular race.
+    if (gap_-- == 0) {
+      UpdateGap(num_seen_);
+      size_t index = uniform_index_(rnd_gen_);
+      reservoir_[index] = value;
+    }
   }
 
  private:
@@ -127,24 +166,45 @@ class Sampler {
                                           const std::string& part_name,
                                           uint32_t encoding_id,
                                           size_t samples) {
+    std::random_device rd;
     return std::shared_ptr<Sampler<T>>(
-        new Sampler(metric_id, part_name, encoding_id, samples));
+        new Sampler(metric_id, part_name, encoding_id, samples, rd()));
   }
 
   Sampler(uint32_t metric_id, const std::string& part_name,
-          uint32_t encoding_id, size_t samples)
+          uint32_t encoding_id, size_t samples, unsigned int random_seed)
       : metric_id_(metric_id),
         part_name_(part_name),
         encoding_id_(encoding_id),
         size_(samples),
         reservoir_(new std::atomic<T>[size_]),
         num_seen_(0),
-        num_written_(0) {}
+        num_written_(0),
+        gap_(0),
+        rnd_gen_(random_seed),
+        uniform_zero_to_one_(1.0, 0.0),
+        uniform_index_(0, samples - 1) {
+    UpdateGap(size_);
+  }
 
   ValuePart GetValuePart(size_t idx);
 
   void AppendObservations(std::vector<Observation>* observations) {
-    for (size_t i = 0; i < num_written_; i++) {
+    size_t num_written = num_written_;
+    std::mutex mutex;
+    std::unique_lock<std::mutex> lock(mutex);
+    // Since we can't tell which observations have been seen but not written,
+    // we wait until either all observations that have been seen have been
+    // written OR the reservoir is full. This prevents us from reading from
+    // cells in the reservoir that have not been written yet.
+    if ((num_written < num_seen_) && (num_written < size_)) {
+      write_notification_.wait(lock, [this] {
+        return (num_seen_ == num_written_) || (num_written_ >= size_);
+      });
+    }
+
+    // It is possible for num_written_ to exceed size_.
+    for (size_t i = 0; i < num_written && i < size_; i++) {
       Observation observation;
       observation.metric_id = metric_id_;
       // TODO(azani): Figure out how to do the undo function.
@@ -156,6 +216,18 @@ class Sampler {
     num_seen_ = 0;
   }
 
+  void UpdateGap(size_t num_seen) {
+    // In order to speed up reservoir sampling, we compute the gaps between
+    // samples. The distribution of the gaps can be well approximated by the
+    // geometric distribution. See
+    // https://erikerlandson.github.io/blog/2015/11/20/very-fast-reservoir-sampling/
+    long double p;
+    long double u;
+    p = static_cast<long double>(size_) / static_cast<long double>(num_seen);
+    u = uniform_zero_to_one_(rnd_gen_);
+    gap_ = std::floor(std::log(u) / std::log(1 - p));
+  }
+
   uint32_t metric_id_;
   std::string part_name_;
   uint32_t encoding_id_;
@@ -165,6 +237,15 @@ class Sampler {
   std::atomic<size_t> num_seen_;
   // num_written_ is used to determin how many values are available to be read.
   std::atomic<size_t> num_written_;
+  // gap_ is the number of observations to skip before selecting the next
+  // observation to sample.
+  std::atomic<size_t> gap_;
+  std::default_random_engine rnd_gen_;
+  std::uniform_real_distribution<long double> uniform_zero_to_one_;
+  std::uniform_int_distribution<size_t> uniform_index_;
+  // This condition variable is notified when an observation is written before
+  // the reservoir is filled.
+  std::condition_variable write_notification_;
 };
 
 using IntegerSampler = Sampler<int64_t>;
