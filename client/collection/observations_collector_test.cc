@@ -128,6 +128,73 @@ TEST(Sampler, IntegerNoErrors) {
   EXPECT_EQ(expected, actual);
 }
 
+void DoLogObservation(std::shared_ptr<IntegerSampler> int_sampler) {
+  std::random_device rd;
+  std::default_random_engine gen(rd());
+  // Uniformly sample from the set [0...20].
+  std::uniform_int_distribution<> dis(0, 20);
+
+  for (int64_t i = 0; i < kPeriodCount; i++) {
+    for (int64_t j = 0; j < kPeriodSize; j++) {
+      int_sampler->LogObservation(dis(gen));
+    }
+    // Introduce jitter to test.
+    std::this_thread::sleep_for(std::chrono::microseconds(std::rand() % 100));
+  }
+}
+
+TEST(Sampler, IntegerAverage) {
+  // Metric id.
+  const int64_t id = 10;
+  Sink sink(false);
+  ObservationsCollector collector(
+      std::bind(&Sink::SendObservations, &sink, std::placeholders::_1), 1);
+
+  size_t sample_size = 100;
+  auto int_sampler = collector.MakeIntegerSampler(id, "part_name", sample_size);
+
+  std::vector<std::thread> threads;
+  for (int i = 0; i < kThreadNum; i++) {
+    threads.push_back(std::thread(DoLogObservation, int_sampler));
+  }
+
+  // Start the collection thread.
+  collector.Start(std::chrono::microseconds(10));
+
+  for (auto iter = threads.begin(); iter != threads.end(); iter++) {
+    iter->join();
+  }
+
+  // Wait just a bit more than one collection period after the last incrementer
+  // thread is done in order to ensure all the data is collected before we stop
+  // collection.
+  std::this_thread::sleep_for(std::chrono::microseconds(11));
+
+  // Stop the collection thread.
+  collector.Stop();
+
+  int64_t total = 0;
+  int64_t num_obs = 0;
+  for (auto iter = sink.observations.begin(); sink.observations.end() != iter;
+       iter++) {
+    num_obs++;
+    total += (*iter).parts[0].value.GetIntValue();
+  }
+  double actual = double(total) / double(num_obs);
+
+  // We sample sample_size elements from the uniform distribution [0...20].
+  // The central limit theorem tells us the average of these sample_size samples
+  // will be normally distributed with the same mean as the uniform distribution
+  // and a variance equal to 1/sample_size times the uniform distribution's
+  // variance.
+  double expected_mean = 20.0 / 2;
+  double expected_stddev = std::sqrt((21.0 * 21.0) / 12.0 / sample_size);
+  // We test to see if the observed mean is within 4.5 standard deviations of
+  // the expected mean. This should allow the test to pass over 99.999% of the
+  // time.
+  EXPECT_NEAR(expected_mean, actual, expected_stddev * 4.5);
+}
+
 // Check that the integer value part work correctly.
 TEST(ValuePart, IntValuePart) {
   ValuePart value = ValuePart::MakeIntValuePart(10);
