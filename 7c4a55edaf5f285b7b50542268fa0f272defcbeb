@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de000187_54b3b8e4",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2018-04-24T18:57:57Z",
+      "side": 1,
+      "message": "I thought a bit about how you could eliminate race conditions from this.  (I looked at Patch Set 4 yesterday.)\n\nFeel free not to use these ideas if you think the race conditions don\u0027t matter. :-)\n\nRace condition 1 (in Patch Set 4): When reservoir_[idx] is written for the first time, other threads don\u0027t wait for that write to happen before reading it or overwriting it.\n\nThat could be fixed by using something similar to pthread_barrier here.  We just want to wait until num_written_ has caught up with num_seen_.  i.e.:\n\n if (idx \u003c size_) {\n     reservoir_[idx] \u003d value;\n     if (++num_written_ \u003d\u003d size_) {\n         // If using futexes instead of spinning below:\n         futex_wake(\u0026num_written); // Signal the barrier\n     }\n     return;\n }\n // Barrier to ensure that reservoir_ is filled out:\n while (num_written_ \u003c num_seen_) {\n     // Spin or do a futex_wait() on num_written_.\n }",
+      "revId": "7c4a55edaf5f285b7b50542268fa0f272defcbeb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61eaedc7_0aa4b20f",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2018-04-24T18:57:57Z",
+      "side": 1,
+      "message": "Race condition 2: If gap_\u003d\u003d1, two threads might decrement it concurrently, leading to gap_\u003d\u003d-1.  The first thread will see gap_\u003d0 and will call UpdateGap() which overwrites gap_.\n\nThat could be fixed by using an atomic cmpxchg here instead of an atomic decrement.  i.e.:\n\n spin (or futex_wait()) until gap_ \u003e 0\n use cmpxchg to decrement gap_\n if we decremented gap_ to 0 {\n     // The state gap_\u003d\u003d0 means gap_ is \"locked\".\n     // If we update reservoir_[] before unlocking gap_,\n     // this means a reader of reservoir_[] could wait until\n     // all the writes have completed.\n     // If we don\u0027t care about that, we can do UpdateGap() first.\n     reservoir_[...] \u003d value;\n     // This sets gap_!\u003d0, unlocking it.\n     UpdateGap(...);\n }",
+      "revId": "7c4a55edaf5f285b7b50542268fa0f272defcbeb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
