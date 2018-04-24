@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4c49df48_14bc832e",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-24T22:23:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43d7e416_ce98a871",
+      "range": {
+        "startLine": 120,
+        "startChar": 26,
+        "endLine": 120,
+        "endChar": 38
+      },
+      "revId": "f77752edbc7e4d033e0021549227966a4391d061",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75001c88_e12ccc89",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2018-04-24T18:57:57Z",
       "side": 1,
       "message": "I\u0027m not sure if this use of a condvar is valid because num_seen_ and num_written_ are updated without holding the mutex.",
+      "revId": "f77752edbc7e4d033e0021549227966a4391d061",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "203106bc_5acff69d",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-24T22:23:18Z",
+      "side": 1,
+      "message": "That\u0027s actually fine. Every time num_written_ is updated, the condvar is notified. This allows the thread to wake up and check the predicate. Worst case scenario, race conditions will mean we have to wait until size_ observations have been written, but that will in practice only occur if many observations are written. So that should be fast anyways.",
+      "parentUuid": "75001c88_e12ccc89",
       "revId": "f77752edbc7e4d033e0021549227966a4391d061",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
