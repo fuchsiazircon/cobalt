@@ -418,6 +418,21 @@ HistogramAnalysisEngine::HistogramAnalysisEngine(
 bool HistogramAnalysisEngine::ProcessObservationPart(
     uint32_t day_index, const ObservationPart& obs,
     std::unique_ptr<SystemProfile> profile) {
+  std::string board_name = "[NO SYSTEM PROFILE]";
+  std::string product_name = "[NO SYSTEM PROFILE]";
+  if (profile) {
+    board_name = profile->board_name();
+    if (board_name.empty()) {
+      board_name = "[NO BOARD NAME]";
+    }
+    product_name = profile->product_name();
+    if (product_name.empty()) {
+      product_name = "[NO PRODUCT NAME]";
+    }
+  }
+  VLOG(1) << "*** board_name=" << board_name
+          << " product_name=" << product_name;
+
   DecoderAdapter* decoder = GetDecoder(obs, std::move(profile));
   if (!decoder) {
     return false;
