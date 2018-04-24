@@ -81,6 +81,24 @@
       "revId": "f77752edbc7e4d033e0021549227966a4391d061",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "518cc987_5d411edb",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2018-04-24T23:22:16Z",
+      "side": 1,
+      "message": "Actually, I think this is a problem, because you can get missed wakeups and hence deadlocks.  Here\u0027s what would happen:\n\n Thread 1: calls AppendObservations(): the callback reads num_written_ etc. and returns false, indicating that wait() should block\n\n   Thread 2: LogObservation: does num_written_++;\n   Thread 2: LogObservation: does condition_variable_.notify_all(), which has no effect because no thread is currently blocked on the condvar\n\n Thread 1: now wait() releases the mutex and blocks\n\nThread 1 will now wait forever because it missed the wakeup.  This wouldn\u0027t happen if thread 2 did num_written_++ while holding the mutex.\n\nSome C++11 docs cover this without explaining the details: \"Even if the shared variable is atomic, it must be modified under the mutex in order to correctly publish the modification to the waiting thread.\" (http://en.cppreference.com/w/cpp/thread/condition_variable)",
+      "parentUuid": "203106bc_5acff69d",
+      "revId": "f77752edbc7e4d033e0021549227966a4391d061",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
