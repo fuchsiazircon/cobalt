@@ -298,7 +298,7 @@ def _test(args):
         ]
         bigtable_project_name = bigtable_project_name_from_args
         bigtable_instance_id = args.bigtable_instance_id
-      if args.production_dir:
+      if args.production_dir or args.cobalt_on_personal_cluster:
         # When running the end-to-end test against the production instance of
         # Cobalt, it may not be true that the Shuffler has been configured
         # to use a threshold of 100 so skip the part of the test that
