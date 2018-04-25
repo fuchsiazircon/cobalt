@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ac3cd9ba_3629698d",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-25T21:22:27Z",
+      "side": 1,
+      "message": "Probably. I will add it later.",
+      "parentUuid": "b5fe7e1a_51ea9329",
+      "range": {
+        "startLine": 24,
+        "startChar": 58,
+        "endLine": 24,
+        "endChar": 72
+      },
+      "revId": "4187d2845059d0c0e2656a3d264a2493974715f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4eadcb3c_ffc5c825",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7f2c3cb1_93b13451",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-25T21:22:27Z",
+      "side": 1,
+      "message": "As discussed offline, this is not invoked at collection time. I\u0027ll do some benchmarking in a future CL.",
+      "parentUuid": "4eadcb3c_ffc5c825",
+      "range": {
+        "startLine": 204,
+        "startChar": 22,
+        "endLine": 204,
+        "endChar": 44
+      },
+      "revId": "4187d2845059d0c0e2656a3d264a2493974715f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0da42505_63602e0a",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2018-04-25T05:14:56Z",
       "side": 1,
       "message": "const?",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 8
+      },
+      "revId": "4187d2845059d0c0e2656a3d264a2493974715f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b90b2ab4_c602c146",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-25T21:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0da42505_63602e0a",
       "range": {
         "startLine": 211,
         "startChar": 2,
