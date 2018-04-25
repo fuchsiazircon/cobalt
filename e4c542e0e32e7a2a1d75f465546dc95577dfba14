@@ -22,6 +22,30 @@
       "revId": "e4c542e0e32e7a2a1d75f465546dc95577dfba14",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca84668_a930eafe",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-25T23:36:58Z",
+      "side": 1,
+      "message": "It\u0027s not in use yet, but I want to be able to pass in a seed for testing purposes.",
+      "parentUuid": "3c1ae926_e815a7b5",
+      "range": {
+        "startLine": 163,
+        "startChar": 47,
+        "endLine": 163,
+        "endChar": 72
+      },
+      "revId": "e4c542e0e32e7a2a1d75f465546dc95577dfba14",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
