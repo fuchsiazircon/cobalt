@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ff79957_3ba30764",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-25T21:50:55Z",
+      "side": 1,
+      "message": "I think you should just write:\n\n// A ClearcutLogger sends events to clearcut using the given HTTPClient.\n\n\nYou are writing code that doesn\u0027t care about the implementation.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 72
+      },
+      "revId": "da2f7d75f1e19199ab1c414bda65b1c8045f3694",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
