@@ -18,6 +18,7 @@
 #include "encoder/project_context.h"
 // Generated from shipping_manager_test_config.yaml
 #include "encoder/shipping_manager_test_config.h"
+#include "third_party/clearcut/clearcut.pb.h"
 #include "third_party/gflags/include/gflags/gflags.h"
 
 namespace cobalt {
@@ -26,6 +27,7 @@ namespace encoder {
 using config::ClientConfig;
 using send_retryer::CancelHandle;
 using send_retryer::SendRetryer;
+using tensorflow_statusor::StatusOr;
 
 namespace {
 
@@ -137,6 +139,23 @@ struct FakeSendRetryer : public SendRetryerInterface {
 
 }  // namespace
 
+class TestHTTPClient : public clearcut::HTTPClient {
+ public:
+  std::future<StatusOr<clearcut::HTTPResponse>> Post(
+      clearcut::HTTPRequest request) {
+    clearcut::LogRequest req;
+    req.ParseFromString(request.body);
+
+    clearcut::HTTPResponse response;
+    clearcut::LogResponse resp;
+    resp.SerializeToString(&response.response);
+
+    std::promise<StatusOr<clearcut::HTTPResponse>> response_promise;
+    response_promise.set_value(response);
+
+    return response_promise.get_future();
+  }
+};
 class ShippingManagerTest : public ::testing::Test {
  public:
   ShippingManagerTest()
@@ -156,7 +175,9 @@ class ShippingManagerTest : public ::testing::Test {
                                              EncryptedMessage::NONE),
         ShippingManager::SendRetryerParams(kInitialRpcDeadline,
                                            kDeadlinePerSendAttempt),
-        send_retryer_.get()));
+        send_retryer_.get(),
+        std::make_unique<clearcut::ClearcutLogger>(
+            "https://test.com", std::make_unique<TestHTTPClient>())));
     shipping_manager_->Start();
   }
 

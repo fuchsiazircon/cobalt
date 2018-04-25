@@ -13,11 +13,12 @@
 # limitations under the License.
 
 # Build the test_app library.
-add_library(test_app test_app.cc)
+add_library(test_app test_app.cc curl_http_client.cc)
 target_link_libraries(test_app
                       analyzer_grpc_client
                       encoder
-                      pem_util)
+                      pem_util
+                      curl)
 add_cobalt_dependencies(test_app)
 
 # Build the cobalt_test_app executable.
