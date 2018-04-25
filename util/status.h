@@ -46,6 +46,14 @@ class Status {
   std::string error_details_;
 };
 
+#define TRY(expr)                         \
+  {                                       \
+    cobalt::util::Status result = (expr); \
+    if (!result.ok()) {                   \
+      return result;                      \
+    }                                     \
+  }
+
 }  // namespace util
 }  // namespace cobalt
 
