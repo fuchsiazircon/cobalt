@@ -99,6 +99,24 @@
       "revId": "f77752edbc7e4d033e0021549227966a4391d061",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cbe2b9c_0c5e5aba",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-25T01:36:40Z",
+      "side": 1,
+      "message": "You\u0027re of course entirely correct. I was trying to avoid having to do this, but instead of keeping track of how many observations have been written, I\u0027ve switched to using a parallel array that keeps track of which elements have been written.\n\nI then iterate through the written_ array and only look at the values which have been recorded as having been written. Since reads are single-threaded that makes things easier. (At the cost of an extra book keeping device)",
+      "parentUuid": "518cc987_5d411edb",
+      "revId": "f77752edbc7e4d033e0021549227966a4391d061",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
