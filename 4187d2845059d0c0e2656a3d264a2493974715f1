@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5fe7e1a_51ea9329",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-25T05:14:56Z",
+      "side": 1,
+      "message": "Do we use jitter? Should we? (probably)",
+      "range": {
+        "startLine": 24,
+        "startChar": 58,
+        "endLine": 24,
+        "endChar": 72
+      },
+      "revId": "4187d2845059d0c0e2656a3d264a2493974715f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4eadcb3c_ffc5c825",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-25T05:14:56Z",
+      "side": 1,
+      "message": "In your sample code you have the collection occurring once per second. Do you think that will by typical? I\u0027m a bit concerned about invoking this once per second. Could we suggest people sample once per 30 seconds or once per minute or is that not reasonable? I\u0027m worried that sampling will turn out to be much more expensive than histograms.",
+      "range": {
+        "startLine": 204,
+        "startChar": 22,
+        "endLine": 204,
+        "endChar": 44
+      },
+      "revId": "4187d2845059d0c0e2656a3d264a2493974715f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0da42505_63602e0a",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-25T05:14:56Z",
+      "side": 1,
+      "message": "const?",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 8
+      },
+      "revId": "4187d2845059d0c0e2656a3d264a2493974715f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
