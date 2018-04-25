@@ -28,7 +28,8 @@ ShippingManager::ShippingManager(
     const SizeParams& size_params, const ScheduleParams& schedule_params,
     const EnvelopeMakerParams& envelope_maker_params,
     const SendRetryerParams send_retryer_params,
-    SendRetryerInterface* send_retryer)
+    SendRetryerInterface* send_retryer,
+    std::unique_ptr<clearcut::ClearcutUploader> clearcut)
     : size_params_(size_params),
       envelope_send_threshold_size_(
           size_t(0.6 * size_params.max_bytes_per_envelope_)),
@@ -38,7 +39,8 @@ ShippingManager::ShippingManager(
       send_retryer_params_(send_retryer_params),
       send_retryer_(send_retryer),
       next_scheduled_send_time_(std::chrono::system_clock::now() +
-                                schedule_params_.schedule_interval_) {
+                                schedule_params_.schedule_interval_),
+      clearcut_(std::move(clearcut)) {
   CHECK(send_retryer);
   _mutex_protected_fields_do_not_access_directly_.active_envelope_maker.reset(
       new EnvelopeMaker(envelope_maker_params.analyzer_public_key_pem_,
@@ -367,6 +369,17 @@ void ShippingManager::SendOneEnvelope(
     // TODO(rudominer) log
     // Drop on floor.
     return;
+  }
+
+  clearcut::LogRequest request;
+  request.set_log_source(clearcut::kClearcutDemoSource);
+  request.add_log_event()->set_event_code(envelope_to_send_size);
+  auto stat_future = clearcut_->UploadEvents(&request);
+  stat_future.wait();
+  auto stat = stat_future.get();
+  if (!stat.ok()) {
+    std::cout << "Failed to upload to clearcut: " << stat.error_message()
+              << std::endl;
   }
 
   VLOG(5) << "ShippingManager worker: Sending Envelope of size "
