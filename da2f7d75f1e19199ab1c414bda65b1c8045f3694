@@ -22,6 +22,30 @@
       "revId": "da2f7d75f1e19199ab1c414bda65b1c8045f3694",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1009cad_737770b3",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-25T22:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ff79957_3ba30764",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 72
+      },
+      "revId": "da2f7d75f1e19199ab1c414bda65b1c8045f3694",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
