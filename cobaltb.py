@@ -172,7 +172,7 @@ def _test(args):
   NEEDS_COBALT_PROCESSES=['e2e_tests']
 
   # By default try each test just once.
-  num_times_to_try = 1
+  num_times_to_try = 3
 
   # Get the list of test directories we should run.
   if args.tests.startswith('no'):
@@ -228,7 +228,7 @@ def _test(args):
     if (test_dir == 'e2e_tests'):
       # The end-to-end test is naturally flaky. Our strategy is to attempt
       # it multiple times.
-      num_times_to_try = 3
+      num_times_to_try = 1
       analyzer_pk_pem_file=E2E_TEST_ANALYZER_PUBLIC_KEY_PEM
       analyzer_uri = "localhost:%d" % DEFAULT_ANALYZER_SERVICE_PORT
       report_master_uri = "localhost:%d" % DEFAULT_REPORT_MASTER_PORT
@@ -298,7 +298,7 @@ def _test(args):
         ]
         bigtable_project_name = bigtable_project_name_from_args
         bigtable_instance_id = args.bigtable_instance_id
-      if args.production_dir:
+      if args.production_dir or args.cobalt_on_personal_cluster:
         # When running the end-to-end test against the production instance of
         # Cobalt, it may not be true that the Shuffler has been configured
         # to use a threshold of 100 so skip the part of the test that
