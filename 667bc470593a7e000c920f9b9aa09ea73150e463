@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ff911e8f_3043e84c",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2018-04-26T04:51:31Z",
+      "side": 1,
+      "message": "Don\u0027t forget to initialise written_\u0027s fields to false.  \u0027new\u0027 won\u0027t do that.  I\u0027m not sure whether std::atomic initialises its value.",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 169,
+        "endChar": 47
+      },
+      "revId": "667bc470593a7e000c920f9b9aa09ea73150e463",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeeba162_5083ebce",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 11
@@ -88,6 +111,23 @@
         "endLine": 228,
         "endChar": 24
       },
+      "revId": "667bc470593a7e000c920f9b9aa09ea73150e463",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0882752_22e77858",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5215
+      },
+      "writtenOn": "2018-04-26T04:51:31Z",
+      "side": 1,
+      "message": "Maybe add a comment to explain the invariant, like this:  When gap_ \u003c\u003d -1, it is \"locked\".  This means that the thread that set gap_ to -1 is responsible for setting gap_ back to a non-negative value.  (A thread that decrements gap_ from -1 to -2 or any lower value will not unlock it, though.)",
       "revId": "667bc470593a7e000c920f9b9aa09ea73150e463",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
