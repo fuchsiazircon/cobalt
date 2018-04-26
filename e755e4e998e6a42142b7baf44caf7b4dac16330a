@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "402868d3_4f005405",
+        "filename": "third_party/clearcut/http_client.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-26T04:03:48Z",
+      "side": 1,
+      "message": "Probably you will want headers, no?\n\nI suspect when you build implementations of this you will find it needs to get a lot more complicated. What about handling redirects? Will your implementation handle cookies?",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "e755e4e998e6a42142b7baf44caf7b4dac16330a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b76ad92f_17218afe",
+        "filename": "third_party/clearcut/http_client.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-26T04:03:48Z",
+      "side": 1,
+      "message": "Do you want to be able to specify a timeout?",
+      "range": {
+        "startLine": 30,
+        "startChar": 46,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "revId": "e755e4e998e6a42142b7baf44caf7b4dac16330a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56be6a5c_fbf4df0b",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-26T04:03:48Z",
+      "side": 1,
+      "message": "comment please",
+      "range": {
+        "startLine": 21,
+        "startChar": 16,
+        "endLine": 21,
+        "endChar": 71
+      },
+      "revId": "e755e4e998e6a42142b7baf44caf7b4dac16330a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64844be8_4417928b",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-26T04:03:48Z",
+      "side": 1,
+      "message": "can\u0027t you just multiply by 2 each time through the loop?",
+      "range": {
+        "startLine": 43,
+        "startChar": 46,
+        "endLine": 43,
+        "endChar": 59
+      },
+      "revId": "e755e4e998e6a42142b7baf44caf7b4dac16330a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37d5c8ab_e454db17",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-26T04:03:48Z",
+      "side": 1,
+      "message": "why not pass this by pointer also? Google style says to.",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "e755e4e998e6a42142b7baf44caf7b4dac16330a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cb37d15_585b8dda",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-26T04:03:48Z",
+      "side": 1,
+      "message": "Add comment on the template that Fields needs a copy constructor?",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 58
+      },
+      "revId": "e755e4e998e6a42142b7baf44caf7b4dac16330a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f9df5dc_521f6ac9",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-26T04:03:48Z",
+      "side": 1,
+      "message": "Somewhere I think there needs to be a timeout specified. Maybe just one in the constructor?",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "e755e4e998e6a42142b7baf44caf7b4dac16330a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74896ec9_52db1a01",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-26T04:03:48Z",
+      "side": 1,
+      "message": "Add some comments please.",
+      "range": {
+        "startLine": 71,
+        "startChar": 42,
+        "endLine": 71,
+        "endChar": 62
+      },
+      "revId": "e755e4e998e6a42142b7baf44caf7b4dac16330a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
