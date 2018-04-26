@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eeeba162_5083ebce",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-26T04:32:32Z",
+      "side": 1,
+      "message": "Did you consider having two reservoirs and having the reader thread swap the pointer that the writer threads uses so that the reader thread can read without any writes occurring?",
+      "range": {
+        "startLine": 179,
+        "startChar": 7,
+        "endLine": 179,
+        "endChar": 24
+      },
+      "revId": "667bc470593a7e000c920f9b9aa09ea73150e463",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89fc5d98_2d3976e3",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-26T04:32:32Z",
+      "side": 1,
+      "message": "Sorry what does this comment mean?",
+      "range": {
+        "startLine": 210,
+        "startChar": 8,
+        "endLine": 210,
+        "endChar": 19
+      },
+      "revId": "667bc470593a7e000c920f9b9aa09ea73150e463",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3518a87_426648f1",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-26T04:32:32Z",
+      "side": 1,
+      "message": "I believe this computation can return NaN or +-infinity In which case the value of the cast to integer is undefined.",
+      "range": {
+        "startLine": 223,
+        "startChar": 11,
+        "endLine": 223,
+        "endChar": 53
+      },
+      "revId": "667bc470593a7e000c920f9b9aa09ea73150e463",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "888c32ce_e1618e39",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-26T04:32:32Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 24
+      },
+      "revId": "667bc470593a7e000c920f9b9aa09ea73150e463",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
