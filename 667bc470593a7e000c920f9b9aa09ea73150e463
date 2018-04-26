@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "48d0f133_3cf2d039",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-26T23:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff911e8f_3043e84c",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 169,
+        "endChar": 47
+      },
+      "revId": "667bc470593a7e000c920f9b9aa09ea73150e463",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeeba162_5083ebce",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-26T04:32:32Z",
       "side": 1,
       "message": "Did you consider having two reservoirs and having the reader thread swap the pointer that the writer threads uses so that the reader thread can read without any writes occurring?",
+      "range": {
+        "startLine": 179,
+        "startChar": 7,
+        "endLine": 179,
+        "endChar": 24
+      },
+      "revId": "667bc470593a7e000c920f9b9aa09ea73150e463",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7dabe9b_da0b4f4c",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-26T23:34:51Z",
+      "side": 1,
+      "message": "I did. That doesn\u0027t really help because some writer thread could have dereferenced the pointer to the reservoir being read and be writing to it before I swap the pointers.",
+      "parentUuid": "eeeba162_5083ebce",
       "range": {
         "startLine": 179,
         "startChar": 7,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3130d525_842d267d",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-26T23:34:51Z",
+      "side": 1,
+      "message": "While gap_ is negative, sampling is paused. (because of the gap_-- \u003d\u003d 0 condition in LogObservation). I\u0027ve updated the comment.",
+      "parentUuid": "89fc5d98_2d3976e3",
+      "range": {
+        "startLine": 210,
+        "startChar": 8,
+        "endLine": 210,
+        "endChar": 19
+      },
+      "revId": "667bc470593a7e000c920f9b9aa09ea73150e463",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3518a87_426648f1",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 11
@@ -82,6 +154,30 @@
       "writtenOn": "2018-04-26T04:32:32Z",
       "side": 1,
       "message": "I believe this computation can return NaN or +-infinity In which case the value of the cast to integer is undefined.",
+      "range": {
+        "startLine": 223,
+        "startChar": 11,
+        "endLine": 223,
+        "endChar": 53
+      },
+      "revId": "667bc470593a7e000c920f9b9aa09ea73150e463",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac2e1fca_d7cc5184",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-26T23:34:51Z",
+      "side": 1,
+      "message": "What conditions are you thinking of? I can\u0027t come up with anything.",
+      "parentUuid": "f3518a87_426648f1",
       "range": {
         "startLine": 223,
         "startChar": 11,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "68d9f9f7_14fc1609",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-26T23:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "888c32ce_e1618e39",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 24
+      },
+      "revId": "667bc470593a7e000c920f9b9aa09ea73150e463",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0882752_22e77858",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 11
@@ -128,6 +248,24 @@
       "writtenOn": "2018-04-26T04:51:31Z",
       "side": 1,
       "message": "Maybe add a comment to explain the invariant, like this:  When gap_ \u003c\u003d -1, it is \"locked\".  This means that the thread that set gap_ to -1 is responsible for setting gap_ back to a non-negative value.  (A thread that decrements gap_ from -1 to -2 or any lower value will not unlock it, though.)",
+      "revId": "667bc470593a7e000c920f9b9aa09ea73150e463",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c496e1f9_0e84a68a",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-26T23:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0882752_22e77858",
       "revId": "667bc470593a7e000c920f9b9aa09ea73150e463",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
