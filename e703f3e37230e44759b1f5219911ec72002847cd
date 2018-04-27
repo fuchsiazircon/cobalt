@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e8cabeb1_c4c0cf2b",
+        "filename": "third_party/clearcut/uploader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T19:08:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7fdae3_f50a1578",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 12
+      },
+      "revId": "e703f3e37230e44759b1f5219911ec72002847cd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "837c6db1_83867097",
         "filename": "third_party/clearcut/uploader.cc",
         "patchSetId": 10
@@ -57,6 +81,24 @@
       "revId": "e703f3e37230e44759b1f5219911ec72002847cd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3376fe27_c4714dbd",
+        "filename": "third_party/clearcut/uploader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T19:08:56Z",
+      "side": 1,
+      "message": "I\u0027ve changed this to use either the backoff *or* the time until the pause ends whichever is greater.",
+      "parentUuid": "89765e79_2fba3e54",
+      "revId": "e703f3e37230e44759b1f5219911ec72002847cd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
