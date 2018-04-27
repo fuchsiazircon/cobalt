@@ -49,6 +49,75 @@
     },
     {
       "key": {
+        "uuid": "42756310_4a49bb3a",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 25820
+      },
+      "writtenOn": "2018-04-27T19:23:24Z",
+      "side": 1,
+      "message": "optional:  rename to upload_timeout for consistency with member name",
+      "range": {
+        "startLine": 19,
+        "startChar": 39,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b4ecb93_99fe41ff",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 25820
+      },
+      "writtenOn": "2018-04-27T19:23:24Z",
+      "side": 1,
+      "message": "according to std::future docs this wait call is unneeded",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed2f6778_a082ce50",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 25820
+      },
+      "writtenOn": "2018-04-27T19:23:24Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2672bf16_5399aad8",
         "filename": "third_party/clearcut/logger.cc",
         "patchSetId": 8
@@ -220,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "75eb2b4c_46c2cad4",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 25820
+      },
+      "writtenOn": "2018-04-27T19:23:24Z",
+      "side": 1,
+      "message": "I too am not really following the rationale.  Regardless of how your async implementation allocates threads, it seems that the right approach is to synchronize access to the single Uploader, rather than have synchronization within the Uploader.  Please clarify anything I\u0027m missing.",
+      "parentUuid": "51fd4766_f2eda978",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34e7bb82_83eafd06",
         "filename": "third_party/clearcut/logger.h",
         "patchSetId": 8
@@ -287,6 +374,24 @@
       "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cee7be0e_b30f974c",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 25820
+      },
+      "writtenOn": "2018-04-27T19:23:24Z",
+      "side": 1,
+      "message": "Alternatively, if you want to keep it, you could inline the definition here.",
+      "parentUuid": "d49b5df5_7388775e",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     },
     {
       "key": {
