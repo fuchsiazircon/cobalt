@@ -100,6 +100,24 @@
     },
     {
       "key": {
+        "uuid": "938cf6c6_fed77ebd",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-27T16:37:25Z",
+      "side": 1,
+      "message": "Wait, I think I was confused and my comment doesn\u0027t make sense. The question raised here actually does not turn on the client architecture. It doesn\u0027t matter how many different threads the client has because we are not using the client\u0027s threads because UploadEvents() is asynchronous. The question instead turns on how this asynchronicity is implemented and that is a question internal to this library, not depending on anything else. As it is now there may be more than one thread doing uploading because we are using a standard C++ function which only claims to start a new thread, it does not say anything about what thread that is. So as it is now we do need this locking regardless of what the client looks like. But we could rewrite this library so that there was only one thread it ever used to upload (asynchronously from the client\u0027s point of view) and then we we not need this locking.\n\nAt this point I guess it is much easier to leave this as is rather than invent our own implementation of async (unless the std C++ library has one we can drop in.)\n\nwdyt? Do you agree with my analysis of the situation?",
+      "parentUuid": "923803f4_4e05afce",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34e7bb82_83eafd06",
         "filename": "third_party/clearcut/logger.h",
         "patchSetId": 8
