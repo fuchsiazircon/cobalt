@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "23d14c91_d98c0e5c",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-27T21:29:06Z",
+      "side": 1,
+      "message": "As discussed offline, there is such a mechanism for Counter and some devices that are intended to be developed next. It might make sense to remove part names in other places, in the future depending on future development and conversations with our potential users.",
+      "parentUuid": "3ad1cf45_decaeacb",
+      "range": {
+        "startLine": 295,
+        "startChar": 39,
+        "endLine": 295,
+        "endChar": 67
+      },
+      "revId": "c9e9b1b19477f29a697e179a9b546b2554a7cba6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "971dd2cf_6dc889d7",
         "filename": "client/collection/observations_collector_test.cc",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-27T02:27:24Z",
       "side": 1,
       "message": ".....?",
+      "range": {
+        "startLine": 118,
+        "startChar": 17,
+        "endLine": 118,
+        "endChar": 31
+      },
+      "revId": "c9e9b1b19477f29a697e179a9b546b2554a7cba6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6c910ee_cba085ac",
+        "filename": "client/collection/observations_collector_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-04-27T21:29:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "971dd2cf_6dc889d7",
       "range": {
         "startLine": 118,
         "startChar": 17,
