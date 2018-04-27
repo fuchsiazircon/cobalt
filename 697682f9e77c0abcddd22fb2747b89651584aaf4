@@ -202,6 +202,24 @@
     },
     {
       "key": {
+        "uuid": "51fd4766_f2eda978",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 25819
+      },
+      "writtenOn": "2018-04-27T18:42:04Z",
+      "side": 1,
+      "message": "I think my point is that you likely do not need more than one uploader and more than one thread for that uploader, so protecting its implementation with this rather complex locking mechanism seems unnecessary from my perspective.",
+      "parentUuid": "aa89326e_c319427c",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34e7bb82_83eafd06",
         "filename": "third_party/clearcut/logger.h",
         "patchSetId": 8
