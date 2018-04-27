@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b3b13f9e_0d6015ce",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T17:10:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba3231a1_ede45cc2",
+      "range": {
+        "startLine": 19,
+        "startChar": 68,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2672bf16_5399aad8",
         "filename": "third_party/clearcut/logger.cc",
         "patchSetId": 8
@@ -39,6 +63,24 @@
       "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2568cafa_cf1cac0f",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T17:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2672bf16_5399aad8",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5aaeef1_bedbb0ea",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T17:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "884948ce_0ccbd58d",
+      "range": {
+        "startLine": 79,
+        "startChar": 54,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +184,24 @@
     },
     {
       "key": {
+        "uuid": "aa89326e_c319427c",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T17:10:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "923803f4_4e05afce",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34e7bb82_83eafd06",
         "filename": "third_party/clearcut/logger.h",
         "patchSetId": 8
@@ -135,6 +219,24 @@
     },
     {
       "key": {
+        "uuid": "4eaadeb5_14643498",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T17:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34e7bb82_83eafd06",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d49b5df5_7388775e",
         "filename": "third_party/clearcut/logger.h",
         "patchSetId": 8
@@ -149,6 +251,24 @@
       "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cd1c7fd_35086dbf",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T17:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d49b5df5_7388775e",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
