@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec105eba_d00f76e3",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T14:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35f0527b_17b52310",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "dc0ea7cf9e738b686c1bbd1ae7a08666d4a828b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b265964f_2a8de2b9",
         "filename": "third_party/clearcut/logger.h",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3afc6b72_67faef78",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T14:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b265964f_2a8de2b9",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "dc0ea7cf9e738b686c1bbd1ae7a08666d4a828b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5c36e76_afa74792",
         "filename": "third_party/clearcut/logger.h",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2018-04-27T02:11:37Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "dc0ea7cf9e738b686c1bbd1ae7a08666d4a828b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "235a478e_02401d9c",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T14:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5c36e76_afa74792",
       "range": {
         "startLine": 68,
         "startChar": 1,
