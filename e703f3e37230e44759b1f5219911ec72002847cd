@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4b7fdae3_f50a1578",
+        "filename": "third_party/clearcut/uploader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-27T18:54:52Z",
+      "side": 1,
+      "message": "I think we need a LOG(WARNING) whenever we get a non-OK response.",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 12
+      },
+      "revId": "e703f3e37230e44759b1f5219911ec72002847cd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "837c6db1_83867097",
         "filename": "third_party/clearcut/uploader.cc",
         "patchSetId": 10
@@ -13,6 +36,24 @@
       "writtenOn": "2018-04-27T18:42:04Z",
       "side": 1,
       "message": "In most cases you will be throttled immediately by next_request_wait_millis. On Android, e.g., the lowest we set that value is 2m. With the assumption that you\u0027ll eventually be persisting logs and uploading them periodically, clients typically  wait until the next scheduled window to upload. Thus you could reasonably consider dropping this backoff.",
+      "revId": "e703f3e37230e44759b1f5219911ec72002847cd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89765e79_2fba3e54",
+        "filename": "third_party/clearcut/uploader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-27T18:54:52Z",
+      "side": 1,
+      "message": "This is an interesting point. Shouldn\u0027t we distinguish between two cases? One case is some kind of a network error in which the server-side Clearcut code did not even execute. In this case there won\u0027t be any next_request_wait_millis and so exponential backoff makes sense. The other case is that the Clearcut server did actually process the request and give us a next_request_wait_millis. In that case we should use that. wdyt?",
+      "parentUuid": "837c6db1_83867097",
       "revId": "e703f3e37230e44759b1f5219911ec72002847cd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
