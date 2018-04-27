@@ -82,6 +82,24 @@
     },
     {
       "key": {
+        "uuid": "923803f4_4e05afce",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-04-27T16:15:47Z",
+      "side": 1,
+      "message": "Eric might be right about this. I considered saying something like this however I\u0027m not yet sure about what Zach has in mind for the architecture of the process that will be the client of this API. Zach, have you thought about what that architecture will be? If you have some idea that will help us all decide on this question.",
+      "parentUuid": "f7aecf79_1026d72c",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34e7bb82_83eafd06",
         "filename": "third_party/clearcut/logger.h",
         "patchSetId": 8
