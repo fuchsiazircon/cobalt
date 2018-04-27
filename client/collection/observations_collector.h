@@ -101,6 +101,42 @@ class Counter {
   uint32_t encoding_id_;
 };
 
+// An EventLogger allows you to keep track of the frequency of occurence of an
+// event. An EventLogger is associated with a metric part. Logging an event
+// is thread-safe.
+class EventLogger {
+ public:
+  // Log that the event has occured.
+  inline void LogEvent() { counter_++; }
+
+ private:
+  friend class MetricObservers;
+
+  // Make a counter with the specified part name.
+  static std::shared_ptr<EventLogger> Make(const std::string& part_name,
+                                           uint32_t encoding_id) {
+    return std::shared_ptr<EventLogger>(
+        new EventLogger(part_name, encoding_id));
+  }
+
+  explicit EventLogger(const std::string& part_name, uint32_t encoding_id)
+      : counter_(0),
+        start_time_(std::chrono::steady_clock::now()),
+        part_name_(part_name),
+        encoding_id_(encoding_id) {}
+
+  // Returns a double ObservationPart and sets the counter's value to 0.
+  // The returns observation part is the number of events that were logged
+  // divided by the amount of time that passed in second.
+  ObservationPart GetObservationPart();
+
+  std::atomic<int64_t> counter_;
+  // Start time for the present collection period.
+  std::chrono::steady_clock::time_point start_time_;
+  std::string part_name_;
+  uint32_t encoding_id_;
+};
+
 // A Sampler has an associated |size| passed as |samples| to the Make*Sampler()
 // method on the ObservationsCollector.
 // Each collection period, the Sampler will attempt to uniformly sample up to

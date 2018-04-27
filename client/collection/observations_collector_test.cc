@@ -229,7 +229,7 @@ TEST(IntegerSampler, CheckUniformity) {
 
 // Check that the integer value part work correctly.
 TEST(ValuePart, IntValuePart) {
-  ValuePart value = ValuePart::MakeIntValuePart(10);
+  ValuePart value = ValuePart::Make(static_cast<int64_t>(10));
   EXPECT_EQ(10, value.GetIntValue());
   EXPECT_TRUE(value.IsIntValue());
   EXPECT_EQ(ValuePart::INT, value.Which());

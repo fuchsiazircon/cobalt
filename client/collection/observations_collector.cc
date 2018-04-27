@@ -10,10 +10,31 @@ namespace client {
 ObservationPart Counter::GetObservationPart() {
   // Atomically swaps the value in counter_ for 0 and puts the former value of
   // counter_ in value.
-  ValuePart value = ValuePart::MakeIntValuePart(counter_.exchange(0));
+  ValuePart value = ValuePart::Make(counter_.exchange(0));
   // If the undo function is called, it adds |value| back to the counter_.
   return ObservationPart(part_name_, encoding_id_, value,
                          [this, value]() { counter_ += value.GetIntValue(); });
+}
+
+ObservationPart EventLogger::GetObservationPart() {
+  // Atomically swaps the value in counter_ for 0 and gets the former value of
+  // counter_.
+  int64_t counter = counter_.exchange(0);
+
+  // Computes the length of time of the collection period in nanoseconds.
+  auto now = std::chrono::steady_clock::now();
+  auto collection_duration =
+      std::chrono::duration_cast<std::chrono::nanoseconds>(start_time_ - now);
+  const double one_billion = 1000 * 1000 * 1000;
+
+  // Computes the number of events per second.
+  double rate = one_billion * static_cast<double>(counter) /
+                static_cast<double>(collection_duration.count());
+
+  // Start the new collection period.
+  start_time_ = now;
+  return ObservationPart(part_name_, encoding_id_, ValuePart::Make(rate),
+                         []() {});
 }
 
 std::shared_ptr<MetricObservers> MetricObservers::Make(uint32_t id) {
@@ -45,7 +66,7 @@ Observation MetricObservers::GetObservation() {
 
 template <>
 ValuePart Sampler<int64_t>::GetValuePart(size_t idx) {
-  return ValuePart::MakeIntValuePart(reservoir_[idx]);
+  return ValuePart::Make(reservoir_[idx]);
 }
 
 std::shared_ptr<Counter> ObservationsCollector::MakeCounter(
