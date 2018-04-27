@@ -2,6 +2,120 @@
   "comments": [
     {
       "key": {
+        "uuid": "ba3231a1_ede45cc2",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 25819
+      },
+      "writtenOn": "2018-04-27T16:05:02Z",
+      "side": 1,
+      "message": "I\u0027d expect the client type to be fixed as a function of the implementation.",
+      "range": {
+        "startLine": 19,
+        "startChar": 68,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2672bf16_5399aad8",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 25819
+      },
+      "writtenOn": "2018-04-27T16:05:02Z",
+      "side": 1,
+      "message": "I\u0027d expect you to be looking at the HTTP status codes to decide how to proceed? i.e., some statuses are retriable while others are not",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "884948ce_0ccbd58d",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 25819
+      },
+      "writtenOn": "2018-04-27T16:05:02Z",
+      "side": 1,
+      "message": "\u003e\u003d0",
+      "range": {
+        "startLine": 79,
+        "startChar": 54,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7aecf79_1026d72c",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 25819
+      },
+      "writtenOn": "2018-04-27T16:05:02Z",
+      "side": 1,
+      "message": "nit: At a glance, seems like a lot of complication which might be better served by simply guaranteeing the existence of a single uploader at a different point in the infrastructure?",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34e7bb82_83eafd06",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 25819
+      },
+      "writtenOn": "2018-04-27T16:05:02Z",
+      "side": 1,
+      "message": "Perhaps this would be better named ClearcutUploader? Typically we reserve the name ClearcutLogger for the class that clients interact with to emit events into the Clearcut infrastructure to be uploaded later.",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d49b5df5_7388775e",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 25819
+      },
+      "writtenOn": "2018-04-27T16:05:02Z",
+      "side": 1,
+      "message": "nit: Likely prefer only the asynchronous API, which can trivially be made synchronous by blocking on the future?",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62b8d860_6a3783b2",
         "filename": "third_party/clearcut/logger.h",
         "patchSetId": 8
