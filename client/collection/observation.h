@@ -26,14 +26,22 @@ typedef std::function<void()> UndoFunction;
 class ValuePart {
  public:
   // Returns an integer value part.
-  static const ValuePart MakeIntValuePart(int64_t value) {
+  static const ValuePart Make(int64_t value) {
     Value val;
     val.int_value = value;
     return ValuePart(INT, val);
   }
 
+  // Returns a double value part.
+  static const ValuePart Make(double value) {
+    Value val;
+    val.double_value = value;
+    return ValuePart(DOUBLE, val);
+  }
+
   enum Type {
     INT,
+    DOUBLE,
   };
 
   // Returns the type of the value part.
@@ -42,13 +50,21 @@ class ValuePart {
   // Returns true if the value part is an integer.
   bool IsIntValue() const { return type_ == INT; }
 
+  // Returns true if the value part is a double.
+  bool IsDoubleValue() const { return type_ == DOUBLE; }
+
   // Returns the integer value of an integer value part. If the value part is
   // not an integer, the behavior is undefined.
   int64_t GetIntValue() const { return value_.int_value; }
 
+  // Returns the integer value of a double value part. If the value part is
+  // not a double, the behavior is undefined.
+  int64_t GetDoubleValue() const { return value_.double_value; }
+
  private:
   union Value {
     int64_t int_value;
+    double double_value;
   };
 
   ValuePart(Type type, Value value): type_(type), value_(value) {}
