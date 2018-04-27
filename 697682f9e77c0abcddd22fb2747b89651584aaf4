@@ -397,6 +397,24 @@
     },
     {
       "key": {
+        "uuid": "8a8a16c7_170f36be",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T21:33:46Z",
+      "side": 1,
+      "message": "After thinking about this more, I\u0027ve decided to remove the async calls from the ClearcutLogger entirely. They weren\u0027t buying anything that wrapping a call in std::async wouldn\u0027t.",
+      "parentUuid": "b5dbd29b_75d5cbb4",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34e7bb82_83eafd06",
         "filename": "third_party/clearcut/logger.h",
         "patchSetId": 8
