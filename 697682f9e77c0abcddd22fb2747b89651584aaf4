@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8c957f46_d558e9d5",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T20:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42756310_4a49bb3a",
+      "range": {
+        "startLine": 19,
+        "startChar": 39,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b4ecb93_99fe41ff",
         "filename": "third_party/clearcut/logger.cc",
         "patchSetId": 8
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "90a9d81d_8f016452",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T20:02:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2b4ecb93_99fe41ff",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed2f6778_a082ce50",
         "filename": "third_party/clearcut/logger.cc",
         "patchSetId": 8
@@ -115,6 +163,30 @@
       "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72bd1af0_24f363a6",
+        "filename": "third_party/clearcut/logger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T20:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed2f6778_a082ce50",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -307,6 +379,24 @@
     },
     {
       "key": {
+        "uuid": "b5dbd29b_75d5cbb4",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T20:02:51Z",
+      "side": 1,
+      "message": "I don\u0027t really understand the point of removing thread safety from the library. Sure, I can probably simplify this by not using a wrapper class, and just making sure I always lock a mutex before touching the variable, but that\u0027s error prone as well. And the alternative of just saying \"oh, well the caller should make sure they synchronize access to this class\" is just asking for stupid bugs in the future.\n\nI\u0027m not sure what\u0027s lost by having thread safety at both levels.",
+      "parentUuid": "75eb2b4c_46c2cad4",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "34e7bb82_83eafd06",
         "filename": "third_party/clearcut/logger.h",
         "patchSetId": 8
@@ -392,6 +482,24 @@
       "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4f048d9_3175def9",
+        "filename": "third_party/clearcut/logger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-04-27T20:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cee7be0e_b30f974c",
+      "revId": "697682f9e77c0abcddd22fb2747b89651584aaf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
