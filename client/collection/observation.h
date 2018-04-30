@@ -26,7 +26,7 @@ typedef std::function<void()> UndoFunction;
 class ValuePart {
  public:
   // Returns an integer value part.
-  static const ValuePart MakeIntValuePart(int64_t value) {
+  static const ValuePart Make(int64_t value) {
     Value val;
     val.int_value = value;
     return ValuePart(INT, val);

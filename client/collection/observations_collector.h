@@ -250,6 +250,30 @@ class Sampler {
 
 using IntegerSampler = Sampler<int64_t>;
 
+class EventLogger {
+ public:
+  // event_metric_id has three parts:
+  // "collection_period": integer length of the collection period in
+  // nanoseconds.
+  // "status": Distribution mapping the status enum to integer.
+  // "total": integer number of events logged during collection period.
+  // event_timing_metric_id is implemented by a sampler with samples samples.
+  static std::shared_ptr<EventLogger> Make(uint32_t event_metric_id,
+                                           uint32_t max_status,
+                                           uint32_t event_timing_metric_id,
+                                           uint32_t encoding_id,
+                                           size_t samples);
+
+  void LogEvent(int64_t time, uint32_t status) {
+    status_histogram_[status]++;
+    timing_sampler_->LogObservation(time);
+  }
+
+ private:
+  std::unique_ptr<std::atomic<int64_t>[]> status_histogram_;
+  std::unique_ptr<IntegerSampler> timing_sampler_;
+};
+
 // A MetricObservers allows you to group together several observers that
 // correspond to metric parts.
 class MetricObservers {
@@ -276,6 +300,7 @@ class MetricObservers {
   // Map of counters part_name -> Counter.
   std::map<std::string, std::shared_ptr<Counter>> counters_;
 };
+
 
 // A ObservationsCollector tracks various metrics, collects their values into
 // observations and sends them.
