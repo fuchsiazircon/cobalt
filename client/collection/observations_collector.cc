@@ -10,7 +10,7 @@ namespace client {
 ObservationPart Counter::GetObservationPart() {
   // Atomically swaps the value in counter_ for 0 and puts the former value of
   // counter_ in value.
-  ValuePart value = ValuePart::MakeIntValuePart(counter_.exchange(0));
+  ValuePart value = ValuePart::Make(counter_.exchange(0));
   // If the undo function is called, it adds |value| back to the counter_.
   return ObservationPart(part_name_, encoding_id_, value,
                          [this, value]() { counter_ += value.GetIntValue(); });
@@ -45,7 +45,7 @@ Observation MetricObservers::GetObservation() {
 
 template <>
 ValuePart Sampler<int64_t>::GetValuePart(size_t idx) {
-  return ValuePart::MakeIntValuePart(reservoir_[idx]);
+  return ValuePart::Make(reservoir_[idx]);
 }
 
 std::shared_ptr<Counter> ObservationsCollector::MakeCounter(

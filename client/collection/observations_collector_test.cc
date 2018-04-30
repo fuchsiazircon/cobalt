@@ -229,10 +229,24 @@ TEST(IntegerSampler, CheckUniformity) {
 
 // Check that the integer value part work correctly.
 TEST(ValuePart, IntValuePart) {
-  ValuePart value = ValuePart::MakeIntValuePart(10);
+  ValuePart value = ValuePart::Make(10);
   EXPECT_EQ(10, value.GetIntValue());
   EXPECT_TRUE(value.IsIntValue());
   EXPECT_EQ(ValuePart::INT, value.Which());
+}
+
+TEST(ValuePart, DistributionValuePart) {
+  std::map<uint32_t, int64_t> distribution = {{0, 1}, {1, 2}, {2, 4}};
+  ValuePart value = ValuePart::Make(distribution);
+  EXPECT_EQ(distribution.size(), value.GetDistribution().size());
+  EXPECT_TRUE(value.IsDistribution());
+  EXPECT_EQ(ValuePart::DISTRIBUTION, value.Which());
+
+  // Check that the copy constructor works.
+  ValuePart copy = value;
+  EXPECT_EQ(distribution.size(), copy.GetDistribution().size());
+  EXPECT_TRUE(copy.IsDistribution());
+  EXPECT_EQ(ValuePart::DISTRIBUTION, copy.Which());
 }
 }  // namespace client
 }  // namespace cobalt
