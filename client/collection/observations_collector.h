@@ -149,6 +149,7 @@ class Sampler {
 
  private:
   friend class ObservationsCollector;
+  friend class EventLogger;
 
   static std::shared_ptr<Sampler<T>> Make(uint32_t metric_id,
                                           const std::string& part_name,
@@ -250,6 +251,67 @@ class Sampler {
 
 using IntegerSampler = Sampler<int64_t>;
 
+// EventLogger logs
+class EventLogger {
+ public:
+  // time is the duration of the event being logged in a unit of your choice.
+  // status is a numeric status less than equal to max_status.
+  void LogEvent(int64_t time, uint32_t status) {
+    status_histogram_[status]++;
+    timing_sampler_->LogObservation(time);
+  }
+
+ private:
+  friend class ObservationsCollector;
+
+  // event_metric_id has three parts:
+  // "collection_period": integer length of the collection period in
+  // nanoseconds.
+  // "status": Distribution mapping the status enum to integer.
+  // "total": integer number of events logged during collection period.
+  // event_timing_metric_id is implemented by a sampler with samples samples.
+  static std::shared_ptr<EventLogger> Make(uint32_t event_metric_id,
+                                           uint32_t max_status,
+                                           uint32_t event_timing_metric_id,
+                                           uint32_t encoding_id,
+                                           size_t samples) {
+    return std::shared_ptr<EventLogger>(
+        new EventLogger(event_metric_id, max_status, event_timing_metric_id,
+                        encoding_id, samples));
+  }
+
+  EventLogger(uint32_t event_metric_id, uint32_t max_status,
+              uint32_t event_timing_metric_id, uint32_t encoding_id,
+              size_t samples)
+      : event_metric_id_(event_metric_id),
+        max_status_(max_status),
+        encoding_id_(encoding_id),
+        status_histogram_(new std::atomic<int64_t>[max_status_ + 1]),
+        timing_sampler_(Sampler<int64_t>::Make(event_timing_metric_id, "",
+                                               encoding_id, samples)),
+        start_time_(std::chrono::steady_clock::now()) {
+    for (size_t status = 0; status <= max_status_; status++) {
+      status_histogram_[status] = 0;
+    }
+  }
+
+  // Gets the Observation.
+  Observation GetEventObservation();
+
+  void AppendObservations(std::vector<Observation>* observations) {
+    timing_sampler_->AppendObservations(observations);
+    observations->push_back(GetEventObservation());
+  }
+
+  const uint32_t event_metric_id_;
+  const uint32_t max_status_;
+  const uint32_t encoding_id_;
+  std::unique_ptr<std::atomic<int64_t>[]> status_histogram_;
+  std::shared_ptr<IntegerSampler> timing_sampler_;
+  // Beginning of the current collection period.
+  std::chrono::steady_clock::time_point start_time_;
+};
+
 // A MetricObservers allows you to group together several observers that
 // correspond to metric parts.
 class MetricObservers {
@@ -276,6 +338,7 @@ class MetricObservers {
   // Map of counters part_name -> Counter.
   std::map<std::string, std::shared_ptr<Counter>> counters_;
 };
+
 
 // A ObservationsCollector tracks various metrics, collects their values into
 // observations and sends them.
@@ -313,6 +376,24 @@ class ObservationsCollector {
   std::shared_ptr<IntegerSampler> MakeIntegerSampler(
       uint32_t metric_id, const std::string& part_name, size_t samples);
 
+  // MakeEventLogger creates an event logger for the specified metrics.
+  // event_metric_id must refer to a metric with the following required parts:
+  //   "status": An enum type with a Distribution configured. It will reflect
+  //   the number of times LogEvent was called with the specified status codes
+  //   in a collection period.
+  //   "total": An integer which is the number of times LogEvent was called in a
+  //   collection period.
+  //   "collection_duration_ns": An integer which is the length of the
+  //   collection period in nanoseconds.
+  // max_status is the largest value you might pass as a status to LogEvent.
+  // event_timing_metric_id refers to a metric with a single integer part which
+  // is a sampling of the |time| parameter passed to LogEvent. At most |samples|
+  // samples will be sent per collection period.
+  std::shared_ptr<EventLogger> MakeEventLogger(uint32_t event_metric_id,
+                                               uint32_t max_status,
+                                               uint32_t event_timing_metric_id,
+                                               size_t samples);
+
   // Starts a new thread that collects and attempts to send metrics every
   // |collection_interval|.
   // Calling Start more than once without first calling Stop has undefined
@@ -336,6 +417,7 @@ class ObservationsCollector {
   std::map<uint32_t, std::shared_ptr<MetricObservers>> metrics_;
   std::vector<std::function<void(std::vector<Observation>*)>>
       reservoir_samplers_;
+  std::vector<std::shared_ptr<EventLogger>> event_loggers_;
   // Thread on which the collection loop is run.
   std::thread collection_loop_;
   // Set to false to stop collection.
