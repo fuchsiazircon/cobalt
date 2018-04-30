@@ -10,7 +10,7 @@ namespace client {
 ObservationPart Counter::GetObservationPart() {
   // Atomically swaps the value in counter_ for 0 and puts the former value of
   // counter_ in value.
-  ValuePart value = ValuePart::MakeIntValuePart(counter_.exchange(0));
+  ValuePart value = ValuePart::Make(counter_.exchange(0));
   // If the undo function is called, it adds |value| back to the counter_.
   return ObservationPart(part_name_, encoding_id_, value,
                          [this, value]() { counter_ += value.GetIntValue(); });
@@ -43,9 +43,35 @@ Observation MetricObservers::GetObservation() {
   return observation;
 }
 
+Observation EventLogger::GetObservation() {
+  Observation observation;
+  observation.metric_id = event_metric_id_;
+  auto now = std::chrono::steady_clock::now();
+  auto collection_duration =
+      std::chrono::duration_cast<std::chrono::nanoseconds>(now - start_time_);
+  start_time_ = now;
+
+  std::map<uint32_t, int64_t> status_histogram;
+  int64_t total = 0;
+  for (size_t status = 0; status <= max_status_; status++) {
+    int64_t status_num = status_histogram_[status].exchange(0);
+    status_histogram[status] = status_num;
+    total += status_num;
+  }
+  observation.parts.push_back(ObservationPart(
+      "status", encoding_id_, ValuePart::Make(status_histogram), []() {}));
+  observation.parts.push_back(
+      ObservationPart("total", encoding_id_, ValuePart::Make(total), []() {}));
+  observation.parts.push_back(
+      ObservationPart("collection_duration_ns", encoding_id_,
+                      ValuePart::Make(collection_duration.count()), []() {}));
+
+  return observation;
+}
+
 template <>
 ValuePart Sampler<int64_t>::GetValuePart(size_t idx) {
-  return ValuePart::MakeIntValuePart(reservoir_[idx]);
+  return ValuePart::Make(reservoir_[idx]);
 }
 
 std::shared_ptr<Counter> ObservationsCollector::MakeCounter(

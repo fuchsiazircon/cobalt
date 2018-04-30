@@ -149,6 +149,7 @@ class Sampler {
 
  private:
   friend class ObservationsCollector;
+  friend class EventLogger;
 
   static std::shared_ptr<Sampler<T>> Make(uint32_t metric_id,
                                           const std::string& part_name,
@@ -250,6 +251,54 @@ class Sampler {
 
 using IntegerSampler = Sampler<int64_t>;
 
+class EventLogger {
+ public:
+  // event_metric_id has three parts:
+  // "collection_period": integer length of the collection period in
+  // nanoseconds.
+  // "status": Distribution mapping the status enum to integer.
+  // "total": integer number of events logged during collection period.
+  // event_timing_metric_id is implemented by a sampler with samples samples.
+  static std::shared_ptr<EventLogger> Make(uint32_t event_metric_id,
+                                           uint32_t max_status,
+                                           uint32_t event_timing_metric_id,
+                                           uint32_t encoding_id,
+                                           size_t samples);
+
+  void LogEvent(int64_t time, uint32_t status) {
+    status_histogram_[status]++;
+    timing_sampler_->LogObservation(time);
+  }
+
+ private:
+  EventLogger(uint32_t event_metric_id, uint32_t max_status,
+              uint32_t event_timing_metric_id, uint32_t encoding_id,
+              size_t samples)
+      : event_metric_id_(event_metric_id),
+        max_status_(max_status),
+        encoding_id_(encoding_id),
+        status_histogram_(new std::atomic<int64_t>[max_status_]),
+        timing_sampler_(Sampler<int64_t>::Make(event_timing_metric_id, "",
+                                               encoding_id, samples)),
+        start_time_(std::chrono::steady_clock::now()) {}
+
+  // Gets the Observation.
+  Observation GetObservation();
+
+  void AppendObservations(std::vector<Observation>* observations) {
+    timing_sampler_->AppendObservations(observations);
+    observations->push_back(GetObservation());
+  }
+
+  const uint32_t event_metric_id_;
+  const uint32_t max_status_;
+  const uint32_t encoding_id_;
+  std::unique_ptr<std::atomic<int64_t>[]> status_histogram_;
+  std::shared_ptr<IntegerSampler> timing_sampler_;
+  // Beginning of the current collection period.
+  std::chrono::steady_clock::time_point start_time_;
+};
+
 // A MetricObservers allows you to group together several observers that
 // correspond to metric parts.
 class MetricObservers {
@@ -276,6 +325,7 @@ class MetricObservers {
   // Map of counters part_name -> Counter.
   std::map<std::string, std::shared_ptr<Counter>> counters_;
 };
+
 
 // A ObservationsCollector tracks various metrics, collects their values into
 // observations and sends them.
