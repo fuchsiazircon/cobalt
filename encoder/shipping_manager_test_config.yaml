@@ -21,6 +21,13 @@ metric_configs:
   parts:
     "Part1":
 
+- id: 2
+  name: "Clearcut"
+  time_zone_policy: UTC
+  backend: V1_BACKEND
+  parts:
+    Part1:
+
 ################################################################################
 #  EncodingConfigs
 ################################################################################
