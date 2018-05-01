@@ -397,6 +397,24 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
   result.metadata->set_project_id(project_id_);
   result.metadata->set_metric_id(metric_id);
   result.metadata->set_day_index(day_index);
+  if (metric->backend_size() == 0) {
+    // By default publish to just LEGACY.
+    result.metadata->add_backend(ObservationMetadata::LEGACY);
+  } else {
+    std::set<ObservationMetadata::ShufflerBackend> backends;
+    for (int i = 0; i < metric->backend_size(); i++) {
+      if (metric->backend(i) == Metric::ALL) {
+        for (int i = 1; i <= ObservationMetadata::ShufflerBackend_MAX; i++) {
+          backends.insert((ObservationMetadata::ShufflerBackend)i);
+        }
+      } else {
+        backends.insert(
+            (ObservationMetadata::ShufflerBackend)metric->backend(i));
+      }
+      result.metadata->add_backend(
+          (ObservationMetadata::ShufflerBackend)metric->backend(i));
+    }
+  }
 
   if (system_data_) {
     // If we were provided a SystemProfile, add the subset of fields specified
