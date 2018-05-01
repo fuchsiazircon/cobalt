@@ -19,6 +19,7 @@
 #include "encoder/envelope_maker.h"
 #include "encoder/send_retryer.h"
 #include "encoder/shuffler_client.h"
+#include "third_party/clearcut/uploader.h"
 
 namespace cobalt {
 namespace encoder {
@@ -195,7 +196,8 @@ class ShippingManager {
                   const ScheduleParams& scheduling_params,
                   const EnvelopeMakerParams& envelope_maker_params,
                   const SendRetryerParams send_retryer_params,
-                  SendRetryerInterface* send_retryer);
+                  SendRetryerInterface* send_retryer,
+                  std::unique_ptr<clearcut::ClearcutUploader> clearcut);
 
   // The destructor will stop the worker thread and wait for it to stop
   // before exiting.
@@ -393,6 +395,8 @@ class ShippingManager {
     std::condition_variable shutdown_notifier;
     std::condition_variable idle_notifier;
     std::condition_variable waiting_for_schedule_notifier;
+
+    std::unique_ptr<clearcut::ClearcutUploader> clearcut;
   };
 
   // Constructing a LockedFields object constructs a std::unique_lock and

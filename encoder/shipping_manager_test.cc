@@ -6,6 +6,7 @@
 
 #include <chrono>
 #include <memory>
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -18,6 +19,7 @@
 #include "encoder/project_context.h"
 // Generated from shipping_manager_test_config.yaml
 #include "encoder/shipping_manager_test_config.h"
+#include "third_party/clearcut/clearcut.pb.h"
 #include "third_party/gflags/include/gflags/gflags.h"
 
 namespace cobalt {
@@ -26,6 +28,7 @@ namespace encoder {
 using config::ClientConfig;
 using send_retryer::CancelHandle;
 using send_retryer::SendRetryer;
+using tensorflow_statusor::StatusOr;
 
 namespace {
 
@@ -36,6 +39,7 @@ const uint32_t kCustomerId = 1;
 const uint32_t kProjectId = 1;
 
 const uint32_t kMetricId = 1;
+const uint32_t kClearcutMetricId = 2;
 const uint32_t kEncodingConfigId = 1;
 
 const size_t kNoOpEncodingByteOverhead = 30;
@@ -92,6 +96,9 @@ class FakeSystemData : public SystemDataInterface {
 };
 
 struct FakeSendRetryer : public SendRetryerInterface {
+  explicit FakeSendRetryer(uint32_t metric_id = kMetricId)
+      : SendRetryerInterface(), metric_id(metric_id) {}
+
   grpc::Status SendToShuffler(
       std::chrono::seconds initial_rpc_deadline,
       std::chrono::seconds overerall_deadline,
@@ -104,7 +111,7 @@ struct FakeSendRetryer : public SendRetryerInterface {
     EXPECT_TRUE(
         decrypter.DecryptMessage(encrypted_message, &recovered_envelope));
     EXPECT_EQ(1, recovered_envelope.batch_size());
-    EXPECT_EQ(kMetricId, recovered_envelope.batch(0).meta_data().metric_id());
+    EXPECT_EQ(metric_id, recovered_envelope.batch(0).meta_data().metric_id());
     FakeSystemData::CheckSystemProfile(recovered_envelope);
 
     std::unique_lock<std::mutex> lock(mutex);
@@ -133,10 +140,38 @@ struct FakeSendRetryer : public SendRetryerInterface {
   grpc::Status status_to_return = grpc::Status::OK;
   int send_call_count = 0;
   int observation_count = 0;
+  uint32_t metric_id;
 };
 
 }  // namespace
 
+class TestHTTPClient : public clearcut::HTTPClient {
+ public:
+  explicit TestHTTPClient(std::set<uint32_t>* seen_event_codes)
+      : clearcut::HTTPClient(), seen_event_codes_(seen_event_codes) {}
+
+  std::future<StatusOr<clearcut::HTTPResponse>> Post(
+      clearcut::HTTPRequest request,
+      std::chrono::steady_clock::time_point _ignored) {
+    clearcut::LogRequest req;
+    req.ParseFromString(request.body);
+    for (auto event : req.log_event()) {
+      seen_event_codes_->insert(event.event_code());
+    }
+
+    clearcut::HTTPResponse response = {.http_code = 200};
+    clearcut::LogResponse resp;
+    resp.SerializeToString(&response.response);
+
+    std::promise<StatusOr<clearcut::HTTPResponse>> response_promise;
+    response_promise.set_value(response);
+
+    return response_promise.get_future();
+  }
+
+ private:
+  std::set<uint32_t>* seen_event_codes_;
+};
 class ShippingManagerTest : public ::testing::Test {
  public:
   ShippingManagerTest()
@@ -145,8 +180,8 @@ class ShippingManagerTest : public ::testing::Test {
 
  protected:
   void Init(std::chrono::seconds schedule_interval,
-            std::chrono::seconds min_interval) {
-    send_retryer_.reset(new FakeSendRetryer());
+            std::chrono::seconds min_interval, uint32_t metric_id = kMetricId) {
+    send_retryer_.reset(new FakeSendRetryer(metric_id));
     shipping_manager_.reset(new ShippingManager(
         ShippingManager::SizeParams(kMaxBytesPerObservation,
                                     kMaxBytesPerEnvelope, kMaxBytesTotal,
@@ -156,14 +191,18 @@ class ShippingManagerTest : public ::testing::Test {
                                              EncryptedMessage::NONE),
         ShippingManager::SendRetryerParams(kInitialRpcDeadline,
                                            kDeadlinePerSendAttempt),
-        send_retryer_.get()));
+        send_retryer_.get(),
+        std::make_unique<clearcut::ClearcutUploader>(
+            "https://test.com",
+            std::make_unique<TestHTTPClient>(&seen_clearcut_event_codes_))));
     shipping_manager_->Start();
   }
 
-  ShippingManager::Status AddObservation(size_t num_bytes) {
+  ShippingManager::Status AddObservation(size_t num_bytes,
+                                         uint32_t metric_id = kMetricId) {
     CHECK(num_bytes > kNoOpEncodingByteOverhead) << " num_bytes=" << num_bytes;
     Encoder::Result result = encoder_.EncodeString(
-        kMetricId, kEncodingConfigId,
+        metric_id, kEncodingConfigId,
         std::string("x", num_bytes - kNoOpEncodingByteOverhead));
     return shipping_manager_->AddObservation(*result.observation,
                                              std::move(result.metadata));
@@ -175,7 +214,13 @@ class ShippingManagerTest : public ::testing::Test {
     EXPECT_EQ(expected_observation_count, send_retryer_->observation_count);
   }
 
+  bool SawEventCode(uint32_t event_code) {
+    return seen_clearcut_event_codes_.find(event_code) !=
+           seen_clearcut_event_codes_.end();
+  }
+
   FakeSystemData system_data_;
+  std::set<uint32_t> seen_clearcut_event_codes_;
   std::unique_ptr<FakeSendRetryer> send_retryer_;
   std::unique_ptr<ShippingManager> shipping_manager_;
   std::shared_ptr<ProjectContext> project_;
@@ -673,6 +718,46 @@ TEST_F(ShippingManagerTest,
   // was invoked with success = false.
   EXPECT_TRUE(success1);
   EXPECT_FALSE(success2);
+}
+
+TEST_F(ShippingManagerTest, SendObservationToClearcut) {
+  // Init with a very long time for the regular schedule interval but
+  // zero for the minimum interval so the test doesn't have to wait.
+  Init(kMaxSeconds, std::chrono::seconds::zero(), kClearcutMetricId);
+
+  // Add some observations for clearcut
+  EXPECT_EQ(ShippingManager::kOk, AddObservation(40, kClearcutMetricId));
+  EXPECT_EQ(ShippingManager::kOk, AddObservation(41, kClearcutMetricId));
+
+  // Request send soon.
+  shipping_manager_->RequestSendSoon();
+
+  // Wait for both Observations to be sent.
+  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+
+  // We should see the clearcut events
+  EXPECT_TRUE(SawEventCode(40));
+  EXPECT_TRUE(SawEventCode(41));
+}
+
+TEST_F(ShippingManagerTest, EnsureObservationsNotSentToClearcut) {
+  // Init with a very long time for the regular schedule interval but
+  // zero for the minimum interval so the test doesn't have to wait.
+  Init(kMaxSeconds, std::chrono::seconds::zero(), kMetricId);
+
+  // Add some observations *not* for clearcut
+  EXPECT_EQ(ShippingManager::kOk, AddObservation(40, kMetricId));
+  EXPECT_EQ(ShippingManager::kOk, AddObservation(41, kMetricId));
+
+  // Request send soon.
+  shipping_manager_->RequestSendSoon();
+
+  // Wait for both Observations to be sent.
+  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+
+  // We should not see the clearcut events
+  EXPECT_FALSE(SawEventCode(40));
+  EXPECT_FALSE(SawEventCode(41));
 }
 
 }  // namespace encoder

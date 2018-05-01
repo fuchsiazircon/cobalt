@@ -28,7 +28,8 @@ ShippingManager::ShippingManager(
     const SizeParams& size_params, const ScheduleParams& schedule_params,
     const EnvelopeMakerParams& envelope_maker_params,
     const SendRetryerParams send_retryer_params,
-    SendRetryerInterface* send_retryer)
+    SendRetryerInterface* send_retryer,
+    std::unique_ptr<clearcut::ClearcutUploader> clearcut)
     : size_params_(size_params),
       envelope_send_threshold_size_(
           size_t(0.6 * size_params.max_bytes_per_envelope_)),
@@ -47,6 +48,8 @@ ShippingManager::ShippingManager(
                         envelope_maker_params.shuffler_scheme_,
                         size_params.max_bytes_per_observation_,
                         size_params_.max_bytes_per_envelope_));
+  _mutex_protected_fields_do_not_access_directly_.clearcut.reset(
+      clearcut.release());
 }
 
 ShippingManager::~ShippingManager() {
@@ -362,13 +365,31 @@ void ShippingManager::SendOneEnvelope(
     VLOG(3) << "ShippingManager worker: There are no Observations to send.";
     return;
   }
+
+  Envelope clearcut_envelope =
+      envelope_to_send->FilteredEnvelope(HandlingParams::CLEARCUT);
+  if (clearcut_envelope.batch_size() > 0) {
+    clearcut::LogRequest request;
+    request.set_log_source(clearcut::kClearcutDemoSource);
+    for (auto batch : clearcut_envelope.batch()) {
+      for (auto message : batch.encrypted_observation()) {
+        request.add_log_event()->set_event_code(message.ciphertext().size() +
+                                                1);
+      }
+    }
+    auto stat = lock()->fields->clearcut->UploadEvents(&request);
+    if (!stat.ok()) {
+      std::cout << "Failed to upload to clearcut: " << stat.error_message()
+                << std::endl;
+    }
+  }
+
   EncryptedMessage encrypted_envelope;
   if (!envelope_to_send->MakeEncryptedEnvelope(&encrypted_envelope)) {
     // TODO(rudominer) log
     // Drop on floor.
     return;
   }
-
   VLOG(5) << "ShippingManager worker: Sending Envelope of size "
           << envelope_to_send->size() << " bytes.";
   auto status = send_retryer_->SendToShuffler(
