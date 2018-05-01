@@ -1,0 +1,2 @@
+add_library(curl_http_client curl_http_client.cc curl_handle.cc)
+target_link_libraries(curl_http_client clearcut curl)
