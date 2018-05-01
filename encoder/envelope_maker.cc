@@ -86,9 +86,28 @@ ObservationBatch* EnvelopeMaker::GetBatch(
   return observation_batch;
 }
 
+Envelope EnvelopeMaker::FilteredEnvelope(
+    HandlingParams::UploadDestination destination) const {
+  if (destination == HandlingParams::ANY) {
+    return envelope_;
+  }
+
+  Envelope filtered;
+  for (auto batch : envelope_.batch()) {
+    auto destinations = batch.meta_data().handling_params().destination();
+    if (std::find(destinations.begin(), destinations.end(), destination) !=
+        destinations.end()) {
+      *filtered.add_batch() = batch;
+    }
+  }
+  return filtered;
+}
+
 bool EnvelopeMaker::MakeEncryptedEnvelope(
-    EncryptedMessage* encrypted_message) const {
-  if (!encrypt_to_shuffler_.Encrypt(envelope_, encrypted_message)) {
+    EncryptedMessage* encrypted_message,
+    HandlingParams::UploadDestination destination) const {
+  if (!encrypt_to_shuffler_.Encrypt(FilteredEnvelope(destination),
+                                    encrypted_message)) {
     VLOG(1) << "ERROR: Encryption of Envelope to the Shuffler failed!";
     return false;
   }
