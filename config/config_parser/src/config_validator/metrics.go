@@ -50,5 +50,11 @@ func validateMetric(m *config.Metric) (err error) {
 			return fmt.Errorf("Metric part name '%v' is invalid. Metric part names must match the regular expression '%v'.", name, validMetricPartName)
 		}
 	}
+
+	for i, backend := range m.Backend {
+		if backend == config.Metric_UNKNOWN_BACKEND {
+			return fmt.Errorf("Backend %v is UNKNOWN_BACKEND, which is not allowed.", i+1)
+		}
+	}
 	return nil
 }
