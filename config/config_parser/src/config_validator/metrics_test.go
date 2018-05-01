@@ -50,3 +50,22 @@ func TestValidateUniqueMetricIds(t *testing.T) {
 		t.Error("Accepted non-unique metric id.")
 	}
 }
+
+func TestUnknownBackendRejected(t *testing.T) {
+	config := &config.CobaltConfig{
+		MetricConfigs: []*config.Metric{
+			&config.Metric{
+				CustomerId: 1,
+				ProjectId:  1,
+				Id:         1,
+				Backend: []config.Metric_ShufflerBackend{
+					config.Metric_UNKNOWN_BACKEND,
+				},
+			},
+		},
+	}
+
+	if err := validateConfiguredMetrics(config); err == nil {
+		t.Error("Accepted unknown backend.")
+	}
+}
