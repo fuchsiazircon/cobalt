@@ -12,6 +12,7 @@ import (
 	"encoding/base64"
 	"fmt"
 	"github.com/golang/protobuf/proto"
+	"strings"
 )
 
 type OutputFormatter func(c *config.CobaltConfig) (outputBytes []byte, err error)
@@ -64,6 +65,22 @@ func CppOutputFactory(varName string, namespace []string, configLocation string)
 			out.WriteString(name)
 			out.WriteString(" {\n")
 		}
+
+		out.WriteString("// Metric ID Constants\n")
+		for _, metric := range c.MetricConfigs {
+			if metric.Name != "" {
+				out.WriteString(fmt.Sprintf("const uint32_t k%sMetricId = %d;\n", strings.Join(strings.Split(metric.Name, " "), ""), metric.Id))
+			}
+		}
+		out.WriteString("\n")
+
+		out.WriteString("// Report ID Constants\n")
+		for _, report := range c.ReportConfigs {
+			if report.Name != "" {
+				out.WriteString(fmt.Sprintf("const uint32_t k%sReportId = %d;\n", strings.Join(strings.Split(report.Name, " "), ""), report.Id))
+			}
+		}
+		out.WriteString("\n")
 
 		out.WriteString("// The base64 encoding of the bytes of a serialized CobaltConfig proto message.\n")
 		out.WriteString("const char ")
