@@ -16,9 +16,17 @@
 metric_configs:
 # Metric 1 has one string part, and local time_zone_policy.
 - id: 1
+  name: "Default"
   time_zone_policy: UTC
   parts:
     "Part1":
+
+- id: 2
+  name: "Clearcut"
+  time_zone_policy: UTC
+  backend: V1_BACKEND
+  parts:
+    Part1:
 
 ################################################################################
 #  EncodingConfigs
@@ -27,4 +35,5 @@ encoding_configs:
 
 # EncodingConfig 1 is the NoOp encoding.
 - id: 1
+  name: "No Op"
   no_op_encoding:
