@@ -38,6 +38,7 @@ add_library(encoder
             envelope_maker.cc
             project_context.cc
             send_retryer.cc
+            shipping_dispatcher.cc
             shipping_manager.cc
             shuffler_client.cc
             system_data.cc
@@ -48,7 +49,8 @@ target_link_libraries(encoder
                       encrypted_message_util
                       forculus_encrypter
                       rappor_encoder
-                      shuffler_grpc_client)
+                      shuffler_grpc_client
+                      clearcut)
 add_cobalt_dependencies(encoder)
 
 add_executable(encoder_tests
