@@ -559,7 +559,7 @@ TestApp::TestApp(
               shuffler_scheme),
           ShippingManager::SendRetryerParams(kInitialRpcDeadline,
                                              kDeadlinePerSendAttempt),
-          send_retryer_.get())),
+          send_retryer_.get(), nullptr)),
       ostream_(ostream) {
   shipping_manager_->Start();
 }
