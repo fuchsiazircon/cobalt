@@ -397,6 +397,14 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
   result.metadata->set_project_id(project_id_);
   result.metadata->set_metric_id(metric_id);
   result.metadata->set_day_index(day_index);
+  if (metric->backend_size() == 0) {
+    // By default publish to just LEGACY.
+    result.metadata->add_backend(ShufflerBackend::LEGACY);
+  } else {
+    for (int i = 0; i < metric->backend_size(); i++) {
+      result.metadata->add_backend(metric->backend(i));
+    }
+  }
 
   if (system_data_) {
     // If we were provided a SystemProfile, add the subset of fields specified

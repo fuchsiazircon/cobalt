@@ -1,0 +1,67 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef COBALT_ENCODER_SHIPPING_DISPATCHER_H_
+#define COBALT_ENCODER_SHIPPING_DISPATCHER_H_
+
+#include <map>
+#include <memory>
+
+#include "encoder/shipping_manager.h"
+#include "third_party/clearcut/uploader.h"
+
+namespace cobalt {
+namespace encoder {
+
+class ShippingDispatcher {
+ public:
+  class ShippingManagerParams {
+   public:
+    ShippingManagerParams(
+        ShippingManager::SizeParams size_params,
+        ShippingManager::ScheduleParams scheduling_params,
+        ShippingManager::EnvelopeMakerParams envelope_maker_params,
+        ShippingManager::SendRetryerParams send_retryer_params,
+        SendRetryerInterface* send_retryer)
+        : size_params_(size_params),
+          scheduling_params_(scheduling_params),
+          envelope_maker_params_(envelope_maker_params),
+          send_retryer_params_(send_retryer_params),
+          send_retryer_(send_retryer) {}
+
+   private:
+    friend class ShippingDispatcher;
+
+    ShippingManager::SizeParams size_params_;
+    ShippingManager::ScheduleParams scheduling_params_;
+    ShippingManager::EnvelopeMakerParams envelope_maker_params_;
+    ShippingManager::SendRetryerParams send_retryer_params_;
+    SendRetryerInterface* send_retryer_;
+  };
+
+  ShippingDispatcher(const ShippingManagerParams& shippnig_manager_params,
+                     std::unique_ptr<clearcut::ClearcutUploader> clearcut);
+
+  void Start();
+  void RequestSendSoon(ShufflerBackend backend);
+  void RequestSendSoon(ShufflerBackend backend,
+                       ShippingManager::SendCallback send_callback);
+  void WaitUntilIdle(ShufflerBackend backend, std::chrono::seconds max_wait);
+  ShippingManager::Status AddObservation(
+      const Observation& observation,
+      std::unique_ptr<ObservationMetadata> metadata);
+  util::Status last_send_status(ShufflerBackend backend);
+  std::unique_ptr<EnvelopeMaker> TakeActiveEnvelopeMaker(
+      ShufflerBackend backend);
+
+ private:
+  ShippingManager* manager(ShufflerBackend backend);
+
+  std::map<ShufflerBackend, ShippingManager*> shipping_managers_;
+};
+
+}  // namespace encoder
+}  // namespace cobalt
+
+#endif  // COBALT_ENCODER_SHIPPING_DISPATCHER_H_
