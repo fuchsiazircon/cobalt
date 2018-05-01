@@ -36,6 +36,7 @@
 #include "gflags/gflags.h"
 #include "glog/logging.h"
 #include "grpc++/grpc++.h"
+#include "util/clearcut/curl_http_client.h"
 #include "util/pem_util.h"
 
 namespace cobalt {
@@ -133,6 +134,8 @@ DEFINE_uint32(num_adds_per_observation, 1,
 
 DEFINE_string(override_board_name, "",
               "A board name to override the default one");
+DEFINE_string(clearcut_endpoint, "https://jmt17.google.com/log",
+              "The URL to send clearcut requests to.");
 
 namespace {
 
@@ -567,7 +570,9 @@ TestApp::TestApp(
               ShippingManager::SendRetryerParams(kInitialRpcDeadline,
                                                  kDeadlinePerSendAttempt),
               send_retryer_.get()),
-          nullptr)),
+          std::make_unique<clearcut::ClearcutUploader>(
+              FLAGS_clearcut_endpoint,
+              std::make_unique<util::clearcut::CurlHTTPClient>()))),
       ostream_(ostream) {
   shipping_dispatcher_->Start();
 }
