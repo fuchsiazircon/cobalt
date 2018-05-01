@@ -18,6 +18,7 @@ package cobalt;
 option go_package = "cobalt";
 
 import "encrypted_message.proto";
+import "backends.proto";
 
 ///////////////////////////////////////////////////////////////
 // Messages created in the Encoder and consumed in the Analyzer
@@ -163,6 +164,19 @@ message Observation {
   bytes random_id = 2;
 }
 
+// Parameters to determine how the observation should be handled.
+message HandlingParams {
+  enum UploadDestination {
+    ANY = 0;
+
+    // Observation should be sent to the GRPC backend.
+    GRPC = 1;
+    // Observation should be sent to the clearcut backend.
+    CLEARCUT = 2;
+  }
+  repeated UploadDestination destination = 1;
+}
+
 // ObservationMetadata describes the parts of an observation other than the
 // secret payload.
 message ObservationMetadata {
@@ -192,6 +206,8 @@ message ObservationMetadata {
   // per Envelope and the Shuffler copies it into individual
   // ObservationMetadata.
   SystemProfile system_profile = 5;
+
+  repeated ShufflerBackend backend = 6;
 }
 
 // A batch of encrypted Observations with common metadata. This is the unit

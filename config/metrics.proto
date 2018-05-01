@@ -17,6 +17,8 @@ package cobalt;
 
 option go_package = "config";
 
+import "backends.proto";
+
 // A specification of a field from SystemProfile. These are used in a Metric to
 // specify which fields should be included in collected Observations and they
 // are used in a ReportConfig to specify which fields should be included in each
@@ -155,7 +157,7 @@ message MetricPart {
 // ObservationPart named "hour". On the other hand the Metric "Fuchsia Usage
 // City-and-Rating" might have two parts called "City" and "Rating".
 message Metric {
-  // Next ID: 9
+  // Next ID: 10
 
   // These three numbers form this Metric's unique ID in the Cobalt Config
   // DB.
@@ -173,6 +175,8 @@ message Metric {
   // observation. When sent to the Shuffler this will be sent only once per
   // ObservationBatch.
   repeated SystemProfileField system_profile_field = 8;
+
+  repeated ShufflerBackend backend = 9;
 
   // A TimeZonePolicy specifies how the day_index of an Observation should
   // be computed based on the actual time of encoding.
