@@ -33,7 +33,6 @@ enum EpochType {
   MONTH = 2;
 }
 
-
 ///////////////////////////////////////////////////////////////
 // Messages that describe the configuration of an encoding.
 // These are registered in the Cobalt Config Database and consumed
