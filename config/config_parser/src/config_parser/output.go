@@ -85,6 +85,7 @@ func CppOutputFactory(varName string, namespace []string, configLocation string)
 			}
 		}
 		writeIdConstants(out, "Metric", metrics)
+
 		reports := make(map[string]uint32)
 		for _, report := range c.ReportConfigs {
 			if report.Name != "" {
@@ -92,6 +93,7 @@ func CppOutputFactory(varName string, namespace []string, configLocation string)
 			}
 		}
 		writeIdConstants(out, "Report", reports)
+
 		encodings := make(map[string]uint32)
 		for _, encoding := range c.EncodingConfigs {
 			if encoding.Name != "" {
