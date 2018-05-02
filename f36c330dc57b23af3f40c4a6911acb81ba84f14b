@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70b4d125_a4d329f1",
+        "filename": "config/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-02T02:28:36Z",
+      "side": 1,
+      "message": "send_to_cobalt_v1?\n\nor actually, maybe you should have a full enum like in observation.proto.\n\nRecipientBackendSystems {\n  LEGACY_COBALT \u003d 0;\n\n  COBALT_V1 \u003d 1;\n\n  ALL \u003d -1;\n}\n\nAt the moment observation.proto and metrics.proto do not import each other and it may be best to keep it that way. So you could just copy the proto into Metirc? What do you think? It seems for testing we may want the ability to send observations to the new system and not send them to the old system, no?",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68a28782_2372537e",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-02T02:28:36Z",
+      "side": 1,
+      "message": "\u003d std::move(clearcut);",
+      "range": {
+        "startLine": 51,
+        "startChar": 58,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a0e253c_d9ba53c0",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-02T02:28:36Z",
+      "side": 1,
+      "message": "The logic here is not quite right and making it right will be messy. Here are some problems I see:\n\n(1) After we get our new log source the thing we will want to upload is an EncryptedMessage containing an Envelope. (The same thing we are uploading currently to in legacy Cobalt.) But you have everything lined up to do something different, namely to upload individual Observations.\n\n(2) You do not handle the case that the upload to Clearcut fails. But doing so will be messy because ShippingManager only has one failure queue.\n\n(3) You are not treating the upload to Clearcut as a first-class citizen with respect to the size parameters. We are first grabbing a batch of observations to upload based on their total size, and then we are filtering out a subset of those to upload to Clearcut.\n\n(4) You are not supporting the case of uploading to Clearcut only.\n\nGiven all that what do you think about this strategy: What if a single instance of ShippingManager only ever uploads to one destination? Then the client code would have to have two instances of ShippingManager. At the time that the client code invokes ShippingManager::AddObservation(), he will either invoke that on one or the other or both ShippingManagers depending on the destination of the Observation. In practice we won\u0027t mostly be sending Observations to both places I bet so this probably won\u0027t be that much of a waste of memory.\n\nThen if you wanted you could go one more step and extract out the logic for deciding which of the two ShippingManagers to use into its own class called ShippingDispatcher. ShippingDispatcher will hold two instances of ShippingManager and forward calls to one or both of them.",
+      "range": {
+        "startLine": 374,
+        "startChar": 4,
+        "endLine": 376,
+        "endChar": 77
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37ed6df6_3ea13bae",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-02T02:28:36Z",
+      "side": 1,
+      "message": "This can be null. I think you want to check that and skip the Clearcut logic if it is.",
+      "range": {
+        "startLine": 380,
+        "startChar": 32,
+        "endLine": 380,
+        "endChar": 41
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0ddaba5_16c432a5",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-02T02:28:36Z",
+      "side": 1,
+      "message": "Add parameter comment for this. So whether it can be null.",
+      "range": {
+        "startLine": 200,
+        "startChar": 18,
+        "endLine": 200,
+        "endChar": 70
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a52439d9_ecd39c86",
+        "filename": "encoder/shipping_manager_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-02T02:28:36Z",
+      "side": 1,
+      "message": "Want to call it FakeHttpClient in order to be parallel to FakeSendRetryer?\n\nAlso please add a comment saying what it\u0027s behavior is.",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 20
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8299de4_9a0ab712",
+        "filename": "observation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-02T02:28:36Z",
+      "side": 1,
+      "message": "I don\u0027t think we need the outer container HandlingParams. Can you have a stand-alone enum? If not let\u0027s put it inside of ObservationMetadata.\n\nAlso what do you think about these names:\n\nRecipientBackendSystems {\n  LEGACY_COBALT \u003d 0;\n\n  COBALT_V1 \u003d 1;\n\n  ALL \u003d -1;\n}",
+      "range": {
+        "startLine": 167,
+        "startChar": 8,
+        "endLine": 167,
+        "endChar": 22
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b285f04b_9ab14cb3",
+        "filename": "util/status.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-02T02:28:36Z",
+      "side": 1,
+      "message": "RETURN_STATUS_IF_ERROR?",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
