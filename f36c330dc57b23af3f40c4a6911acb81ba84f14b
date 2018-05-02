@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8591f78d_2f81220e",
+        "filename": "config/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-02T17:49:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "70b4d125_a4d329f1",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68a28782_2372537e",
         "filename": "encoder/shipping_manager.cc",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-02T02:28:36Z",
       "side": 1,
       "message": "\u003d std::move(clearcut);",
+      "range": {
+        "startLine": 51,
+        "startChar": 58,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72b28d51_8f73949c",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-02T17:49:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68a28782_2372537e",
       "range": {
         "startLine": 51,
         "startChar": 58,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2e6ceebc_1ffa1bbb",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-02T17:49:53Z",
+      "side": 1,
+      "message": "I\u0027ve added a ShippingManager like you suggested.",
+      "parentUuid": "8a0e253c_d9ba53c0",
+      "range": {
+        "startLine": 374,
+        "startChar": 4,
+        "endLine": 376,
+        "endChar": 77
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37ed6df6_3ea13bae",
         "filename": "encoder/shipping_manager.cc",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2018-05-02T02:28:36Z",
       "side": 1,
       "message": "This can be null. I think you want to check that and skip the Clearcut logic if it is.",
+      "range": {
+        "startLine": 380,
+        "startChar": 32,
+        "endLine": 380,
+        "endChar": 41
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d6bce3c_69bee008",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-02T17:49:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37ed6df6_3ea13bae",
       "range": {
         "startLine": 380,
         "startChar": 32,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "28587aa5_0701ae4b",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-02T17:49:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0ddaba5_16c432a5",
+      "range": {
+        "startLine": 200,
+        "startChar": 18,
+        "endLine": 200,
+        "endChar": 70
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a52439d9_ecd39c86",
         "filename": "encoder/shipping_manager_test.cc",
         "patchSetId": 5
@@ -128,6 +248,30 @@
       "writtenOn": "2018-05-02T02:28:36Z",
       "side": 1,
       "message": "Want to call it FakeHttpClient in order to be parallel to FakeSendRetryer?\n\nAlso please add a comment saying what it\u0027s behavior is.",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 20
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4f181fb_efc953e6",
+        "filename": "encoder/shipping_manager_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-02T17:49:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a52439d9_ecd39c86",
       "range": {
         "startLine": 148,
         "startChar": 6,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "a8dad16b_1daf6679",
+        "filename": "observation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-02T17:49:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a8299de4_9a0ab712",
+      "range": {
+        "startLine": 167,
+        "startChar": 8,
+        "endLine": 167,
+        "endChar": 22
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b285f04b_9ab14cb3",
         "filename": "util/status.h",
         "patchSetId": 5
@@ -174,6 +342,30 @@
       "writtenOn": "2018-05-02T02:28:36Z",
       "side": 1,
       "message": "RETURN_STATUS_IF_ERROR?",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "753f0b95_c3730252",
+        "filename": "util/status.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-02T17:49:53Z",
+      "side": 1,
+      "message": "I really want this macro to be terse in order to be useful.",
+      "parentUuid": "b285f04b_9ab14cb3",
       "range": {
         "startLine": 49,
         "startChar": 8,
