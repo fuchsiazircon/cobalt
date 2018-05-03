@@ -375,6 +375,30 @@
       "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cc5bbf8_26927ba3",
+        "filename": "util/status.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-03T20:41:05Z",
+      "side": 1,
+      "message": "I disagree. Firstly RETURN_STATUS_IF_ERROR() still accomplishes a lot of what you want. It is one line instead of four. Secondly, I\u0027m much more concerned about readability than about terseness. There is no good reason to optimize for terseness. If a reader comes across TRY(expr) they will have to guess what it does and search out the definition. In particular it is not at all obvious that it includes a return statement. The Google C++ style guide really tries to discourage the use of macros at all. So if we introduce one I want to make it as cryptic as possible.",
+      "parentUuid": "753f0b95_c3730252",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "867f5dbc_31d07c78",
+        "filename": "config/metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-03T20:41:05Z",
+      "side": 1,
+      "message": "I don\u0027t like it because it is an implementation detail. Think about it from our user\u0027s point of view. When they mark the destination of their metric they would not think of that destination as \"Clearcut\". Also I realized that the name of the enum is not used in the C++ code so I think we need \"backend\" in the name of the enum values. I would prefer one of the following:\nCOBALT_V1_BACKEND\nSHUFFLER_v1_BACKEND\nV1_BACKEND\n\nand LEGACY_BACKEND",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 12
+      },
+      "revId": "bd8e0d7c822076a44f5934bcdbc1afad4f9e7828",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afd97cad_246eccac",
+        "filename": "config/metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-03T20:41:05Z",
+      "side": 1,
+      "message": "I don\u0027t like repeated and also ALL. My suggestion is keep it repeated and get rid of ALL. If you go the other way then I guess ALL_BACKENDS.",
+      "range": {
+        "startLine": 188,
+        "startChar": 3,
+        "endLine": 188,
+        "endChar": 11
+      },
+      "revId": "bd8e0d7c822076a44f5934bcdbc1afad4f9e7828",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "275dbf6d_25e988ed",
+        "filename": "encoder/shipping_dispatcher.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-03T20:41:05Z",
+      "side": 1,
+      "message": "class and/or top-of-file comments please.",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "bd8e0d7c822076a44f5934bcdbc1afad4f9e7828",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "570ccb90_e4e68097",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-03T20:41:05Z",
+      "side": 1,
+      "message": "This comment now seems to be in the wrong place. Can you confirm which variables are only accessed by the worker thread and make sure they are commented as such please.",
+      "range": {
+        "startLine": 339,
+        "startChar": 2,
+        "endLine": 340,
+        "endChar": 26
+      },
+      "revId": "bd8e0d7c822076a44f5934bcdbc1afad4f9e7828",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4f45c12_e822d7bd",
+        "filename": "observation.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-03T20:41:05Z",
+      "side": 1,
+      "message": "Did you mean to delete this?",
+      "range": {
+        "startLine": 167,
+        "startChar": 8,
+        "endLine": 167,
+        "endChar": 21
+      },
+      "revId": "bd8e0d7c822076a44f5934bcdbc1afad4f9e7828",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47108a24_10782240",
+        "filename": "observation.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-03T20:41:05Z",
+      "side": 1,
+      "message": "I guess I\u0027ve said this now in two other places. I don\u0027t like having both repeated and ALL. I vote for keeping repeated and getting rid of ALL.",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 10
+      },
+      "revId": "bd8e0d7c822076a44f5934bcdbc1afad4f9e7828",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4e48c83_5b74b72a",
+        "filename": "tools/test_app/test_app.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-03T20:41:05Z",
+      "side": 1,
+      "message": "This doesn\u0027t scan well. I can\u0027t tell that all means all destinations. I guess this is because, at my suggestion, you removed the outer proto message that contained the enum and put it in\n\noption 1:\nMake the fields in the protos not repeated and keep ALL but change it\u0027s name to ALL_DESTINATIONS so that this reads\nshipping_dispatcher_-\u003eRequestSendSoon(ObservationMetadata::AllDestinations)\n\noption 2:\nKeep the fields in the protos repeated, get rid of ALL and have this take a list. That seems better to me.",
+      "range": {
+        "startLine": 430,
+        "startChar": 25,
+        "endLine": 430,
+        "endChar": 66
+      },
+      "revId": "bd8e0d7c822076a44f5934bcdbc1afad4f9e7828",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

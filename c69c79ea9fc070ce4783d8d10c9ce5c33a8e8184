@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45d9c21d_3b6ae667",
+        "filename": "config/metrics.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-03T20:41:05Z",
+      "side": 1,
+      "message": "Please add a comment. Also, if you want a repeated field here then you don\u0027t need the enum values ALL and UNKNOWN. I think its too complicated to have two different ways of specifying sending to multiple backends.",
+      "range": {
+        "startLine": 179,
+        "startChar": 11,
+        "endLine": 179,
+        "endChar": 35
+      },
+      "revId": "c69c79ea9fc070ce4783d8d10c9ce5c33a8e8184",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
