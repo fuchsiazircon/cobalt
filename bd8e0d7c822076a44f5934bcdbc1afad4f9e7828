@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f3d0c735_9a7dc192",
+        "filename": "config/metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-03T21:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "867f5dbc_31d07c78",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 12
+      },
+      "revId": "bd8e0d7c822076a44f5934bcdbc1afad4f9e7828",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afd97cad_246eccac",
         "filename": "config/metrics.proto",
         "patchSetId": 13
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-03T20:41:05Z",
       "side": 1,
       "message": "I don\u0027t like repeated and also ALL. My suggestion is keep it repeated and get rid of ALL. If you go the other way then I guess ALL_BACKENDS.",
+      "range": {
+        "startLine": 188,
+        "startChar": 3,
+        "endLine": 188,
+        "endChar": 11
+      },
+      "revId": "bd8e0d7c822076a44f5934bcdbc1afad4f9e7828",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d0b9087_02dac6a4",
+        "filename": "config/metrics.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-03T21:52:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "afd97cad_246eccac",
       "range": {
         "startLine": 188,
         "startChar": 3,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e0fe1382_4f7b8915",
+        "filename": "encoder/shipping_dispatcher.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-03T21:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "275dbf6d_25e988ed",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "bd8e0d7c822076a44f5934bcdbc1afad4f9e7828",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "570ccb90_e4e68097",
         "filename": "encoder/shipping_manager.h",
         "patchSetId": 13
@@ -82,6 +154,30 @@
       "writtenOn": "2018-05-03T20:41:05Z",
       "side": 1,
       "message": "This comment now seems to be in the wrong place. Can you confirm which variables are only accessed by the worker thread and make sure they are commented as such please.",
+      "range": {
+        "startLine": 339,
+        "startChar": 2,
+        "endLine": 340,
+        "endChar": 26
+      },
+      "revId": "bd8e0d7c822076a44f5934bcdbc1afad4f9e7828",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5022894_350d5d80",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-03T21:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "570ccb90_e4e68097",
       "range": {
         "startLine": 339,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "2497e413_aecb2614",
+        "filename": "observation.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-03T21:52:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f4f45c12_e822d7bd",
+      "range": {
+        "startLine": 167,
+        "startChar": 8,
+        "endLine": 167,
+        "endChar": 21
+      },
+      "revId": "bd8e0d7c822076a44f5934bcdbc1afad4f9e7828",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47108a24_10782240",
         "filename": "observation.proto",
         "patchSetId": 13
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "4e6fc44b_e183ad93",
+        "filename": "observation.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-03T21:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47108a24_10782240",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 10
+      },
+      "revId": "bd8e0d7c822076a44f5934bcdbc1afad4f9e7828",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4e48c83_5b74b72a",
         "filename": "tools/test_app/test_app.cc",
         "patchSetId": 13
@@ -151,6 +295,30 @@
       "writtenOn": "2018-05-03T20:41:05Z",
       "side": 1,
       "message": "This doesn\u0027t scan well. I can\u0027t tell that all means all destinations. I guess this is because, at my suggestion, you removed the outer proto message that contained the enum and put it in\n\noption 1:\nMake the fields in the protos not repeated and keep ALL but change it\u0027s name to ALL_DESTINATIONS so that this reads\nshipping_dispatcher_-\u003eRequestSendSoon(ObservationMetadata::AllDestinations)\n\noption 2:\nKeep the fields in the protos repeated, get rid of ALL and have this take a list. That seems better to me.",
+      "range": {
+        "startLine": 430,
+        "startChar": 25,
+        "endLine": 430,
+        "endChar": 66
+      },
+      "revId": "bd8e0d7c822076a44f5934bcdbc1afad4f9e7828",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c9b9d_1e83df2c",
+        "filename": "tools/test_app/test_app.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-03T21:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e48c83_5b74b72a",
       "range": {
         "startLine": 430,
         "startChar": 25,

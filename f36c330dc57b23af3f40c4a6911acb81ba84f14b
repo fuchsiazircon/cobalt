@@ -399,6 +399,30 @@
       "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d81a10e_c1b1bed2",
+        "filename": "util/status.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-03T21:52:31Z",
+      "side": 1,
+      "message": "I\u0027ve removed this from the CL as I wasn\u0027t using it.",
+      "parentUuid": "9cc5bbf8_26927ba3",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "f36c330dc57b23af3f40c4a6911acb81ba84f14b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
