@@ -12,6 +12,7 @@ import (
 	"encoding/base64"
 	"fmt"
 	"github.com/golang/protobuf/proto"
+	"strings"
 )
 
 type OutputFormatter func(c *config.CobaltConfig) (outputBytes []byte, err error)
@@ -33,6 +34,18 @@ func Base64Output(c *config.CobaltConfig) (outputBytes []byte, err error) {
 	outputBytes = make([]byte, outLen, outLen)
 	encoder.Encode(outputBytes, configBytes)
 	return outputBytes, nil
+}
+
+func writeIdConstants(out *bytes.Buffer, constType string, entries map[string]uint32) {
+	if len(entries) == 0 {
+		return
+	}
+	out.WriteString(fmt.Sprintf("// %s ID Constants\n", constType))
+	for name, id := range entries {
+		name = strings.Join(strings.Split(name, " "), "")
+		out.WriteString(fmt.Sprintf("const uint32_t k%s%sId = %d;\n", name, constType, id))
+	}
+	out.WriteString("\n")
 }
 
 // Returns an output formatter that will output the contents of a C++ header
@@ -64,6 +77,30 @@ func CppOutputFactory(varName string, namespace []string, configLocation string)
 			out.WriteString(name)
 			out.WriteString(" {\n")
 		}
+
+		metrics := make(map[string]uint32)
+		for _, metric := range c.MetricConfigs {
+			if metric.Name != "" {
+				metrics[metric.Name] = metric.Id
+			}
+		}
+		writeIdConstants(out, "Metric", metrics)
+
+		reports := make(map[string]uint32)
+		for _, report := range c.ReportConfigs {
+			if report.Name != "" {
+				reports[report.Name] = report.Id
+			}
+		}
+		writeIdConstants(out, "Report", reports)
+
+		encodings := make(map[string]uint32)
+		for _, encoding := range c.EncodingConfigs {
+			if encoding.Name != "" {
+				encodings[encoding.Name] = encoding.Id
+			}
+		}
+		writeIdConstants(out, "Encoding", encodings)
 
 		out.WriteString("// The base64 encoding of the bytes of a serialized CobaltConfig proto message.\n")
 		out.WriteString("const char ")
