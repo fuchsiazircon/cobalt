@@ -12,6 +12,7 @@ import (
 	"encoding/base64"
 	"fmt"
 	"github.com/golang/protobuf/proto"
+	"strings"
 )
 
 type OutputFormatter func(c *config.CobaltConfig) (outputBytes []byte, err error)
@@ -33,6 +34,25 @@ func Base64Output(c *config.CobaltConfig) (outputBytes []byte, err error) {
 	outputBytes = make([]byte, outLen, outLen)
 	encoder.Encode(outputBytes, configBytes)
 	return outputBytes, nil
+}
+
+// writeIdConstants prints out a list of constants to be used in testing. It
+// uses the Name attribute of each Metric, Report, and Encoding to construct the
+// constants.
+//
+// For a metric named "SingleString" the constant would be kSingleStringMetricId
+// For a report named "Test" the constant would be kTestReportId
+// For an encoding named "Forculus" the canstant would be kForculusEncodingId
+func writeIdConstants(out *bytes.Buffer, constType string, entries map[string]uint32) {
+	if len(entries) == 0 {
+		return
+	}
+	out.WriteString(fmt.Sprintf("// %s ID Constants\n", constType))
+	for name, id := range entries {
+		name = strings.Join(strings.Split(name, " "), "")
+		out.WriteString(fmt.Sprintf("const uint32_t k%s%sId = %d;\n", name, constType, id))
+	}
+	out.WriteString("\n")
 }
 
 // Returns an output formatter that will output the contents of a C++ header
@@ -64,6 +84,42 @@ func CppOutputFactory(varName string, namespace []string, configLocation string)
 			out.WriteString(name)
 			out.WriteString(" {\n")
 		}
+
+		entries := make(map[string]uint32)
+		for _, obj := range c.MetricConfigs {
+			if obj.Name != "" {
+				if _, ok := entries[obj.Name]; ok {
+					return outputBytes, fmt.Errorf("Duplicate metric name found %v", obj.Name)
+				}
+				entries[obj.Name] = obj.Id
+			}
+		}
+		// Write out the 'Metric' constants (e.g. kTestMetricId)
+		writeIdConstants(out, "Metric", entries)
+
+		entries = make(map[string]uint32)
+		for _, obj := range c.ReportConfigs {
+			if obj.Name != "" {
+				if _, ok := entries[obj.Name]; ok {
+					return outputBytes, fmt.Errorf("Duplicate report name found %v", obj.Name)
+				}
+				entries[obj.Name] = obj.Id
+			}
+		}
+		// Write out the 'Report' constants (e.g. kTestReportId)
+		writeIdConstants(out, "Report", entries)
+
+		entries = make(map[string]uint32)
+		for _, obj := range c.EncodingConfigs {
+			if obj.Name != "" {
+				if _, ok := entries[obj.Name]; ok {
+					return outputBytes, fmt.Errorf("Duplicate encoding name found %v", obj.Name)
+				}
+				entries[obj.Name] = obj.Id
+			}
+		}
+		// Write out the 'Encoding' constants (e.g. kTestEncodingId)
+		writeIdConstants(out, "Encoding", entries)
 
 		out.WriteString("// The base64 encoding of the bytes of a serialized CobaltConfig proto message.\n")
 		out.WriteString("const char ")
