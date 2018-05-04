@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08b6b317_c8a814ae",
+        "filename": "config/config_parser/src/config_parser/output.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-05-04T20:35:38Z",
+      "side": 1,
+      "message": "Can you check for name collisions and error out when they occur?",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 9
+      },
+      "revId": "1ad443539269d0680e07252a2c7cf8e493981a51",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
