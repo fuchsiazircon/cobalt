@@ -12,6 +12,7 @@ import (
 	"encoding/base64"
 	"fmt"
 	"github.com/golang/protobuf/proto"
+	"strings"
 )
 
 type OutputFormatter func(c *config.CobaltConfig) (outputBytes []byte, err error)
@@ -33,6 +34,40 @@ func Base64Output(c *config.CobaltConfig) (outputBytes []byte, err error) {
 	outputBytes = make([]byte, outLen, outLen)
 	encoder.Encode(outputBytes, configBytes)
 	return outputBytes, nil
+}
+
+type nameIdObject interface {
+	GetName() string
+	GetId() uint32
+}
+
+// writeNameIdObjects prints out a list of constants to be used in testing. It
+// uses the Name attribute of each Metric, Report, and Encoding to construct the
+// constants.
+//
+// For a metric named "SingleString" the constant would be kSingleStringMetricId
+// For a report named "Test" the constant would be kTestReportId
+// For an encoding named "Forculus" the canstant would be kForculusEncodingId
+func writeNameIdObjects(out *bytes.Buffer, constType string, objects []nameIdObject) error {
+	entries := make(map[string]uint32)
+	for _, obj := range objects {
+		if obj.GetName() != "" {
+			if _, ok := entries[obj.GetName()]; ok {
+				return fmt.Errorf("Duplicate %s name found %v", constType, obj.GetName())
+			}
+			entries[obj.GetName()] = obj.GetId()
+		}
+	}
+	if len(entries) == 0 {
+		return nil
+	}
+	out.WriteString(fmt.Sprintf("// %s ID Constants\n", constType))
+	for name, id := range entries {
+		name = strings.Join(strings.Split(name, " "), "")
+		out.WriteString(fmt.Sprintf("const uint32_t k%s%sId = %d;\n", name, constType, id))
+	}
+	out.WriteString("\n")
+	return nil
 }
 
 // Returns an output formatter that will output the contents of a C++ header
@@ -63,6 +98,33 @@ func CppOutputFactory(varName string, namespace []string, configLocation string)
 			out.WriteString("namespace ")
 			out.WriteString(name)
 			out.WriteString(" {\n")
+		}
+
+		// Convince GO to treat these as their interface type.
+		var metrics []nameIdObject
+		var reports []nameIdObject
+		var encodings []nameIdObject
+		for _, m := range c.MetricConfigs {
+			metrics = append(metrics, m)
+		}
+		for _, r := range c.ReportConfigs {
+			reports = append(reports, r)
+		}
+		for _, e := range c.EncodingConfigs {
+			encodings = append(encodings, e)
+		}
+
+		// Write out the 'Metric' constants (e.g. kTestMetricId)
+		if err = writeNameIdObjects(out, "Metric", metrics); err != nil {
+			return outputBytes, err
+		}
+		// Write out the 'Report' constants (e.g. kTestReportId)
+		if err = writeNameIdObjects(out, "Report", reports); err != nil {
+			return outputBytes, err
+		}
+		// Write out the 'Encoding' constants (e.g. kTestEncodingId)
+		if err = writeNameIdObjects(out, "Encoding", encodings); err != nil {
+			return outputBytes, err
 		}
 
 		out.WriteString("// The base64 encoding of the bytes of a serialized CobaltConfig proto message.\n")
