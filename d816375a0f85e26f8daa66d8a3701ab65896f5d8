@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "340a21d6_6c08685f",
+        "filename": "config/metrics.proto",
+        "patchSetId": 34
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-04T22:30:05Z",
+      "side": 1,
+      "message": "Oh this is new. Hmm. I don\u0027t think we will want a fixed metric to automatically start being sent to a different backend when we flip a switch as to what is the default. I think we want metrics to have to explicitly say where they want to be sent.\n\nHow about if LEGACY_BACKEND \u003d 0 and V1_BACKEND \u003d 1.\nThis means that all the existing metric definitions don\u0027t have to be touched but we have to explicitly say when we want something sent to Clearcut. I think we will want this situation for a while.\n\nI\u0027m not worried about the future in which we want metrics to default to being sent to Clearcut because when that happens we will probably decomission the old backend and possibly remove this whole mechansim.\n\nOr at that point we can change 0 to UNDEFINED or something.\n\nwdyt?",
+      "range": {
+        "startLine": 179,
+        "startChar": 3,
+        "endLine": 179,
+        "endChar": 26
+      },
+      "revId": "d816375a0f85e26f8daa66d8a3701ab65896f5d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38c92681_8a5e9764",
+        "filename": "encoder/shipping_dispatcher.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-04T22:30:05Z",
+      "side": 1,
+      "message": "I think we should get rid of this.",
+      "range": {
+        "startLine": 32,
+        "startChar": 30,
+        "endLine": 32,
+        "endChar": 62
+      },
+      "revId": "d816375a0f85e26f8daa66d8a3701ab65896f5d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5bf2e15_a65c7a30",
+        "filename": "observation.proto",
+        "patchSetId": 34
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-04T22:30:05Z",
+      "side": 1,
+      "message": "Same comment as in metrics.proto",
+      "range": {
+        "startLine": 198,
+        "startChar": 11,
+        "endLine": 198,
+        "endChar": 18
+      },
+      "revId": "d816375a0f85e26f8daa66d8a3701ab65896f5d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae438aa6_0054acca",
+        "filename": "observation.proto",
+        "patchSetId": 34
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-04T22:30:05Z",
+      "side": 1,
+      "message": "\"this\" is not an observation batch. How about\n\nSpecifies a destination where observations should be sent.",
+      "range": {
+        "startLine": 205,
+        "startChar": 29,
+        "endLine": 205,
+        "endChar": 33
+      },
+      "revId": "d816375a0f85e26f8daa66d8a3701ab65896f5d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "301f8f8c_5f48fd2e",
+        "filename": "tools/test_app/test_app.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-04T22:30:05Z",
+      "side": 1,
+      "message": "Manager",
+      "range": {
+        "startLine": 563,
+        "startChar": 21,
+        "endLine": 563,
+        "endChar": 31
+      },
+      "revId": "d816375a0f85e26f8daa66d8a3701ab65896f5d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "863a89c6_5560643c",
+        "filename": "tools/test_app/test_app.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-04T22:30:05Z",
+      "side": 1,
+      "message": "By the way this is old. We don\u0027t support skipping the Shuffler any more. You could rip this out if you would like. But just do whatever is easiest for you.",
+      "range": {
+        "startLine": 632,
+        "startChar": 6,
+        "endLine": 632,
+        "endChar": 20
+      },
+      "revId": "d816375a0f85e26f8daa66d8a3701ab65896f5d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

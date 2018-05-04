@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba4b7408_a4d77f86",
+        "filename": "encoder/shipping_dispatcher.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-04T22:30:05Z",
+      "side": 1,
+      "message": "This variable is not used.",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "993c927b17f7a718c69a14284d3e7c89d0aad777",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25073cea_e67892a5",
+        "filename": "encoder/shipping_dispatcher.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-04T22:30:05Z",
+      "side": 1,
+      "message": "This doesn\u0027t work because the lifetime of seen_callbacks is the duration of ShippingDispatcher::RequestSendSoon(). Same for total_success.\n\nWhat you are trying to do here is tricky. Probably the right way to do it is to create a new utility class to encapsulate all of the state and pass a shared pointer to that to the two inner invocations. Having the ad-hoc logic here is error-prone and difficult to read.\n\nHowever I wonder if this is worth it? Maybe you should not bother and just not implement this? This is only used for testing and the test can just invoke RequestSendSoon() on the two ShippingManagers and then deal with it itself.\n\nI\u0027ll leave it to you.",
+      "range": {
+        "startLine": 56,
+        "startChar": 35,
+        "endLine": 56,
+        "endChar": 50
+      },
+      "revId": "993c927b17f7a718c69a14284d3e7c89d0aad777",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
