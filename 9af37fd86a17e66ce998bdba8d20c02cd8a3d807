@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "839bb96e_6ba11a06",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-05T01:36:14Z",
+      "side": 1,
+      "message": "I hadn\u0027t noticed that you had functions like this in this class. This seems wrong. Can we please get rid of this and similar functions. Invoking this function is the same as invoking\nstd::make_shared\u003cEventLogger\u003e(....);",
+      "range": {
+        "startLine": 273,
+        "startChar": 38,
+        "endLine": 273,
+        "endChar": 42
+      },
+      "revId": "9af37fd86a17e66ce998bdba8d20c02cd8a3d807",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03a5a155_a0ef15e5",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-05T01:36:14Z",
+      "side": 1,
+      "message": "Should this really return a shared_ptr? Isn\u0027t the lifetime of the EventLogger bounded by the lifetime of the ObservationCollector? Returning a shared_ptr would be appropriate if the receiver could keep the EventLogger alive after the ObservationCollector is destroyed. But I don\u0027t think that\u0027s true, is it? If not then returning the shared_ptr is misleading. If you do want the caller to be able to do that then please document those semantics.\n\nI think this (and all similar methods) should return an un-owned raw pointer. (Internaly you could keep them as a vector of unique_ptr). Also I would change the name to AddEventLogger() so that it is clear that what is happening is that the EventLogger is being added to a collection of things owned by the ObservationCollector and only returning a pointer to it so the caller can use that thing.",
+      "range": {
+        "startLine": 392,
+        "startChar": 31,
+        "endLine": 392,
+        "endChar": 46
+      },
+      "revId": "9af37fd86a17e66ce998bdba8d20c02cd8a3d807",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ec47517_f2ce9015",
+        "filename": "client/collection/observations_collector_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-05T01:36:14Z",
+      "side": 1,
+      "message": "This will be racy and flaky. If you want to ensure that collection is done then you need to add some synchronized way of doing that such as a method on the Collector that takes a ConditionVariable that it notifies when it finishes collection.",
+      "range": {
+        "startLine": 274,
+        "startChar": 20,
+        "endLine": 274,
+        "endChar": 39
+      },
+      "revId": "9af37fd86a17e66ce998bdba8d20c02cd8a3d807",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
