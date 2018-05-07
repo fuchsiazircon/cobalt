@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c82bfd0e_ad22ae49",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-05-07T21:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "160ffb28_e2115d69",
+      "range": {
+        "startLine": 324,
+        "startChar": 3,
+        "endLine": 324,
+        "endChar": 4
+      },
+      "revId": "a7e60c56bac7e883d538b410b510f878358edf5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b12bc7fa_84b037f9",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-07T20:51:05Z",
       "side": 1,
       "message": "Also, does one last Collection?",
+      "range": {
+        "startLine": 385,
+        "startChar": 5,
+        "endLine": 385,
+        "endChar": 12
+      },
+      "revId": "a7e60c56bac7e883d538b410b510f878358edf5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f7d49f5_a7b7e4ae",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-05-07T21:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b12bc7fa_84b037f9",
       "range": {
         "startLine": 385,
         "startChar": 5,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8132760e_e5efcf4a",
+        "filename": "client/collection/observations_collector_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-05-07T21:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84e68117_9094c689",
+      "range": {
+        "startLine": 237,
+        "startChar": 17,
+        "endLine": 237,
+        "endChar": 32
+      },
+      "revId": "a7e60c56bac7e883d538b410b510f878358edf5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdbf4187_fb8777b7",
         "filename": "client/collection/observations_collector_test.cc",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2018-05-07T20:51:05Z",
       "side": 1,
       "message": "ASSERT_EQ",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 11
+      },
+      "revId": "a7e60c56bac7e883d538b410b510f878358edf5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a58e22d3_4b43e9ad",
+        "filename": "client/collection/observations_collector_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-05-07T21:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdbf4187_fb8777b7",
       "range": {
         "startLine": 241,
         "startChar": 2,
