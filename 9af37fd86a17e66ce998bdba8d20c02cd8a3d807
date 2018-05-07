@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f2b67f37_6438930e",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-05-07T18:03:32Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "839bb96e_6ba11a06",
+      "range": {
+        "startLine": 273,
+        "startChar": 38,
+        "endLine": 273,
+        "endChar": 42
+      },
+      "revId": "9af37fd86a17e66ce998bdba8d20c02cd8a3d807",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03a5a155_a0ef15e5",
         "filename": "client/collection/observations_collector.h",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5b68f675_f8293c95",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-05-07T18:03:32Z",
+      "side": 1,
+      "message": "On the one hand, if ObservationCollector is deleted, no collection occurs and so all logging is pointless. (So deleting ObservationCollector is bad and shouldn\u0027t be done)\n\nOn the other hand, if ObservationCollector is deleted and we use raw pointers, then logging will cause the process to crash. That seems worst.",
+      "parentUuid": "03a5a155_a0ef15e5",
+      "range": {
+        "startLine": 392,
+        "startChar": 31,
+        "endLine": 392,
+        "endChar": 46
+      },
+      "revId": "9af37fd86a17e66ce998bdba8d20c02cd8a3d807",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ec47517_f2ce9015",
         "filename": "client/collection/observations_collector_test.cc",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2018-05-05T01:36:14Z",
       "side": 1,
       "message": "This will be racy and flaky. If you want to ensure that collection is done then you need to add some synchronized way of doing that such as a method on the Collector that takes a ConditionVariable that it notifies when it finishes collection.",
+      "range": {
+        "startLine": 274,
+        "startChar": 20,
+        "endLine": 274,
+        "endChar": 39
+      },
+      "revId": "9af37fd86a17e66ce998bdba8d20c02cd8a3d807",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d59a788a_9c5c50a8",
+        "filename": "client/collection/observations_collector_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-05-07T18:03:32Z",
+      "side": 1,
+      "message": "I\u0027m simplified things slightly. Now, collection will happen at least one more time after Stop is called.",
+      "parentUuid": "4ec47517_f2ce9015",
       "range": {
         "startLine": 274,
         "startChar": 20,
