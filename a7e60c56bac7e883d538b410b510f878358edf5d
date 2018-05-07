@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "160ffb28_e2115d69",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-07T20:51:05Z",
+      "side": 1,
+      "message": "An",
+      "range": {
+        "startLine": 324,
+        "startChar": 3,
+        "endLine": 324,
+        "endChar": 4
+      },
+      "revId": "a7e60c56bac7e883d538b410b510f878358edf5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b12bc7fa_84b037f9",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-07T20:51:05Z",
+      "side": 1,
+      "message": "Also, does one last Collection?",
+      "range": {
+        "startLine": 385,
+        "startChar": 5,
+        "endLine": 385,
+        "endChar": 12
+      },
+      "revId": "a7e60c56bac7e883d538b410b510f878358edf5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84e68117_9094c689",
+        "filename": "client/collection/observations_collector_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-07T20:51:05Z",
+      "side": 1,
+      "message": "kEventMetricId for a constant. And similarly below.",
+      "range": {
+        "startLine": 237,
+        "startChar": 17,
+        "endLine": 237,
+        "endChar": 32
+      },
+      "revId": "a7e60c56bac7e883d538b410b510f878358edf5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdbf4187_fb8777b7",
+        "filename": "client/collection/observations_collector_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-07T20:51:05Z",
+      "side": 1,
+      "message": "ASSERT_EQ",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 11
+      },
+      "revId": "a7e60c56bac7e883d538b410b510f878358edf5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
