@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80f94a6f_67c64d3d",
+        "filename": "config/metrics.proto",
+        "patchSetId": 41
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-08T22:17:05Z",
+      "side": 1,
+      "message": "an observation should be sent to.",
+      "range": {
+        "startLine": 177,
+        "startChar": 47,
+        "endLine": 177,
+        "endChar": 54
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ce44998_eaf0fd22",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-08T22:17:05Z",
+      "side": 1,
+      "message": "ooh, that makes me a bit nervous. Was the problem just that there was no easy way to share the enum? It may be worth it to use a switch statement here.",
+      "range": {
+        "startLine": 402,
+        "startChar": 6,
+        "endLine": 402,
+        "endChar": 62
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e1a6ca8_f37012e7",
+        "filename": "encoder/shipping_dispatcher.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-08T22:17:05Z",
+      "side": 1,
+      "message": "seen_callbacks_++?",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e942a1d_fc372556",
+        "filename": "encoder/shipping_dispatcher.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-08T22:17:05Z",
+      "side": 1,
+      "message": "This races against the erase() calls.\n\nI expected you to use a shared_ptr. That seems perfect here. Get rid of this map, change |cb| to a shared pointer and pass it by value into the lambda expression. I think that works.",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 52
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4d75e6a_e5d87056",
+        "filename": "encoder/shipping_dispatcher.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-08T22:17:05Z",
+      "side": 1,
+      "message": "These sorts of definitions are discouraged in a .h file because they are inherited by all code the includes this .h file. You can use them in a .cc file but here it is better to use fully-qualified names.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4afbdce9_fab40c8e",
+        "filename": "encoder/shipping_dispatcher.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-08T22:17:05Z",
+      "side": 1,
+      "message": "Should this be a private member of ShippingDispatcher?\n\nAdd a small comment about what it is for please?",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b23abbd2_ac602102",
+        "filename": "encoder/shipping_dispatcher.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-08T22:17:05Z",
+      "side": 1,
+      "message": "What does that mean?",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f76d471b_87fc0d10",
+        "filename": "encoder/shipping_dispatcher.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-08T22:17:05Z",
+      "side": 1,
+      "message": "comment please",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 30
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
