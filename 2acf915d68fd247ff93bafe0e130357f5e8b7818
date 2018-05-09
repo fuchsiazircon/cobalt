@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6776e773_9aa06b95",
+        "filename": "config/config_parser/src/config_parser/config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-09T21:45:40Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "858958a8_d9394202",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 19
+      },
+      "revId": "2acf915d68fd247ff93bafe0e130357f5e8b7818",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53803871_f53df4fc",
         "filename": "config/config_parser/src/config_parser/config_reader.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-09T21:35:09Z",
       "side": 1,
       "message": "Please add a comment explaining why sorting is necessary.",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 222,
+        "endChar": 13
+      },
+      "revId": "2acf915d68fd247ff93bafe0e130357f5e8b7818",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1cecb3b_59df8667",
+        "filename": "config/config_parser/src/config_parser/config_reader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-09T21:45:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53803871_f53df4fc",
       "range": {
         "startLine": 222,
         "startChar": 1,
