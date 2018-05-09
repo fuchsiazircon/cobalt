@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b49b8158_edf8aad0",
+        "filename": "config/metrics.proto",
+        "patchSetId": 41
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-09T15:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80f94a6f_67c64d3d",
+      "range": {
+        "startLine": 177,
+        "startChar": 47,
+        "endLine": 177,
+        "endChar": 54
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ce44998_eaf0fd22",
         "filename": "encoder/encoder.cc",
         "patchSetId": 41
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-08T22:17:05Z",
       "side": 1,
       "message": "ooh, that makes me a bit nervous. Was the problem just that there was no easy way to share the enum? It may be worth it to use a switch statement here.",
+      "range": {
+        "startLine": 402,
+        "startChar": 6,
+        "endLine": 402,
+        "endChar": 62
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbe6f4f9_7e2e645d",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-09T15:41:11Z",
+      "side": 1,
+      "message": "A switch seems reasonable.",
+      "parentUuid": "3ce44998_eaf0fd22",
       "range": {
         "startLine": 402,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ab4eae62_3ab346bd",
+        "filename": "encoder/shipping_dispatcher.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-09T15:41:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e1a6ca8_f37012e7",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e942a1d_fc372556",
         "filename": "encoder/shipping_dispatcher.cc",
         "patchSetId": 41
@@ -82,6 +154,30 @@
       "writtenOn": "2018-05-08T22:17:05Z",
       "side": 1,
       "message": "This races against the erase() calls.\n\nI expected you to use a shared_ptr. That seems perfect here. Get rid of this map, change |cb| to a shared pointer and pass it by value into the lambda expression. I think that works.",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 52
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60f35b60_bebb6a04",
+        "filename": "encoder/shipping_dispatcher.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-09T15:41:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e942a1d_fc372556",
       "range": {
         "startLine": 77,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7ceb444e_8865a908",
+        "filename": "encoder/shipping_dispatcher.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-09T15:41:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a4d75e6a_e5d87056",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4afbdce9_fab40c8e",
         "filename": "encoder/shipping_dispatcher.h",
         "patchSetId": 41
@@ -128,6 +248,30 @@
       "writtenOn": "2018-05-08T22:17:05Z",
       "side": 1,
       "message": "Should this be a private member of ShippingDispatcher?\n\nAdd a small comment about what it is for please?",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98fe2d18_278e4367",
+        "filename": "encoder/shipping_dispatcher.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-09T15:41:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4afbdce9_fab40c8e",
       "range": {
         "startLine": 24,
         "startChar": 6,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "787ec097_7be7e730",
+        "filename": "encoder/shipping_dispatcher.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-09T15:41:11Z",
+      "side": 1,
+      "message": "Reworded.",
+      "parentUuid": "b23abbd2_ac602102",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f76d471b_87fc0d10",
         "filename": "encoder/shipping_dispatcher.h",
         "patchSetId": 41
@@ -174,6 +342,30 @@
       "writtenOn": "2018-05-08T22:17:05Z",
       "side": 1,
       "message": "comment please",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 30
+      },
+      "revId": "59cf4567063eb86c6aa70a3e003fea8b9d17b0e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a29ed877_e768d6ff",
+        "filename": "encoder/shipping_dispatcher.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-09T15:41:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f76d471b_87fc0d10",
       "range": {
         "startLine": 111,
         "startChar": 6,
