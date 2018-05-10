@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c0a55b3_43092b81",
+        "filename": "util/clearcut/CMakeLists.txt",
+        "patchSetId": 58
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-10T19:04:26Z",
+      "side": 1,
+      "message": "Copyright notice and and short description please.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 5
+      },
+      "revId": "7d90050aecb7046e6fae38bc4979a6805a78aed6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c1b129e_6ffb6926",
+        "filename": "util/clearcut/curl_handle.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-10T19:04:26Z",
+      "side": 1,
+      "message": "Comments please",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "7d90050aecb7046e6fae38bc4979a6805a78aed6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55e37139_9930d9d1",
+        "filename": "util/clearcut/curl_http_client.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-10T19:04:26Z",
+      "side": 1,
+      "message": "Comment please",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "7d90050aecb7046e6fae38bc4979a6805a78aed6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1382d4a_f0830bb7",
+        "filename": "util/status.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-10T19:04:26Z",
+      "side": 1,
+      "message": "I still have the same objection and argument as before.\nIf you call this RETURN_STATUS_IF_ERROR() you will still accomplish your main goal of replacing 4 lines with one line but a reader will see that it may invoke return.",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "7d90050aecb7046e6fae38bc4979a6805a78aed6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
