@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d5dd312_ed2e9a07",
+        "filename": "util/clearcut/CMakeLists.txt",
+        "patchSetId": 59
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-10T21:05:32Z",
+      "side": 1,
+      "message": "Could you please add a note that says that this is not intended for use on Fuchsia.",
+      "range": {
+        "startLine": 5,
+        "startChar": 2,
+        "endLine": 5,
+        "endChar": 52
+      },
+      "revId": "75b065bc61dc4512748ba512c87d5ed2e7bb0ea8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
