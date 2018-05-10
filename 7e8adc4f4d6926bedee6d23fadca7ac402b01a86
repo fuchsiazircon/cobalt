@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "47cce28a_8d785a61",
+        "filename": "encoder/shipping_dispatcher.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-10T16:28:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ce2d0e1_8fa0ba9b",
+      "range": {
+        "startLine": 31,
+        "startChar": 14,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "7e8adc4f4d6926bedee6d23fadca7ac402b01a86",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91434b9f_f6ed451f",
         "filename": "encoder/shipping_dispatcher.cc",
         "patchSetId": 47
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "774ae869_f9c43c67",
+        "filename": "encoder/shipping_dispatcher.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-10T16:28:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "91434b9f_f6ed451f",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "7e8adc4f4d6926bedee6d23fadca7ac402b01a86",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00599fd2_699b6f99",
         "filename": "encoder/shipping_dispatcher.cc",
         "patchSetId": 47
@@ -59,6 +107,30 @@
       "writtenOn": "2018-05-10T16:23:31Z",
       "side": 1,
       "message": "This will fail if needed_callbacks \u003d\u003d 0. See my comment in the constructor.",
+      "range": {
+        "startLine": 44,
+        "startChar": 22,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "7e8adc4f4d6926bedee6d23fadca7ac402b01a86",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e82dff01_6eb2bd64",
+        "filename": "encoder/shipping_dispatcher.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-10T16:28:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "00599fd2_699b6f99",
       "range": {
         "startLine": 44,
         "startChar": 22,
