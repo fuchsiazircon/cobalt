@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ce2d0e1_8fa0ba9b",
+        "filename": "encoder/shipping_dispatcher.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-10T16:23:31Z",
+      "side": 1,
+      "message": "I think you need to handle the case that somebody invokes this with needed_callbacks \u003d\u003d 0. Currently the if statement on line 44 will never be true and cb_ will get invoked with true in the destructor after the two lambdas. I see two strategies:\n\n(1) If needed_callbacks is zero then invoke cb_ in the constructor, here.\n\n(2) Say that needed_callbacks cannot be zero and CHECK fail.",
+      "range": {
+        "startLine": 31,
+        "startChar": 14,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "7e8adc4f4d6926bedee6d23fadca7ac402b01a86",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91434b9f_f6ed451f",
+        "filename": "encoder/shipping_dispatcher.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-10T16:23:31Z",
+      "side": 1,
+      "message": "I think in this case you should log an error and invoke cb_(false). This case should not occur and so as it is we are just hiding a potential bug.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "7e8adc4f4d6926bedee6d23fadca7ac402b01a86",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00599fd2_699b6f99",
+        "filename": "encoder/shipping_dispatcher.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-10T16:23:31Z",
+      "side": 1,
+      "message": "This will fail if needed_callbacks \u003d\u003d 0. See my comment in the constructor.",
+      "range": {
+        "startLine": 44,
+        "startChar": 22,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "7e8adc4f4d6926bedee6d23fadca7ac402b01a86",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
