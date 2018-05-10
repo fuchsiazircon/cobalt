@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a07e403d_d383f8a7",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-10T15:07:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba2288e4_48aace72",
+      "range": {
+        "startLine": 410,
+        "startChar": 28,
+        "endLine": 410,
+        "endChar": 30
+      },
+      "revId": "27c78ea9f6aef856fdd159d13cffb185760b60f6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f459e39_fc2a7163",
         "filename": "encoder/shipping_dispatcher.cc",
         "patchSetId": 44
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-10T14:58:18Z",
       "side": 1,
       "message": "I\u0027m confused by what you are trying to do here. Why is this map necessary? Why doesn\u0027t it work to just not have the map at all? You copy the shared pointer into the two lambda expressions below. At that point the reference count is 3: the local variable |cb|, and the two copies passed to the two lambda. |cb| will go out of scope and be destructed at the end of this block and the other two will be destructed by ShippingManager when they are invoked.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 41
+      },
+      "revId": "27c78ea9f6aef856fdd159d13cffb185760b60f6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d874fc4a_9f45ff11",
+        "filename": "encoder/shipping_dispatcher.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-10T15:07:41Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "4f459e39_fc2a7163",
       "range": {
         "startLine": 72,
         "startChar": 2,
