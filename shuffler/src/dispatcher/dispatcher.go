@@ -56,7 +56,7 @@ const (
 type AnalyzerTransport interface {
 	send(obBatch *cobalt.ObservationBatch) error
 	close()
-	reconnect()
+	forceReconnect() error
 }
 
 // GrpcClientConfig lists the grpc client configuration parameters required to
@@ -96,7 +96,10 @@ type GrpcAnalyzerTransport struct {
 // Panics if |clientConfig| is nil or if the underlying grpc connection cannot
 // be established.
 func NewGrpcAnalyzerTransport(clientConfig *GrpcClientConfig) *GrpcAnalyzerTransport {
-	conn := connect(clientConfig)
+	conn, err := connect(clientConfig)
+	if err != nil {
+		glog.Fatalf("Unable to establish initial connection to the Analyzer: %v", err)
+	}
 
 	return &GrpcAnalyzerTransport{
 		clientConfig: clientConfig,
@@ -114,8 +117,11 @@ func NewGrpcAnalyzerTransport(clientConfig *GrpcClientConfig) *GrpcAnalyzerTrans
 // |cc.CAFile| is optional. If non-empty it should specify the path to a file
 // containing a PEM encoding of root certificates to use for TLS.
 //
-// Logs and crashes on any grpc failure, and panics if |cc| is not set.
-func connect(cc *GrpcClientConfig) *grpc.ClientConn {
+// Panics if |cc| is not set.
+//
+// Returns a non-nil connection and a nil error on success.
+// Returns a nil connection and a non-nil error on failure.
+func connect(cc *GrpcClientConfig) (conn *grpc.ClientConn, err error) {
 	if cc == nil {
 		panic("Grpc client configuration is not set.")
 	}
@@ -128,7 +134,7 @@ func connect(cc *GrpcClientConfig) *grpc.ClientConn {
 			var err error
 			creds, err = credentials.NewClientTLSFromFile(cc.CAFile, "")
 			if err != nil {
-				glog.Fatalf("Failed to create TLS credentials %v", err)
+				return nil, grpc.Errorf(codes.Internal, "Failed to create TLS credentials %v", err)
 			}
 		} else {
 			creds = credentials.NewClientTLSFromCert(nil, "")
@@ -141,12 +147,12 @@ func connect(cc *GrpcClientConfig) *grpc.ClientConn {
 	opts = append(opts, grpc.WithTimeout(cc.Timeout))
 
 	glog.V(4).Infoln("Dialing", cc.URL, "...")
-	conn, err := grpc.Dial(cc.URL, opts...)
+	conn, err = grpc.Dial(cc.URL, opts...)
 	if err != nil {
-		glog.Fatalf("Error in establishing connection to Analyzer [%v]: %v", cc.URL, err)
+		return nil, grpc.Errorf(codes.Internal, "Error in establishing connection to Analyzer [%v]: %v", cc.URL, err)
 	}
 
-	return conn
+	return conn, nil
 }
 
 // close closes all the grpc underlying connections to Analyzer.
@@ -161,22 +167,64 @@ func (g *GrpcAnalyzerTransport) close() {
 	}
 }
 
-// reconnect re-establishes the Grpc client connection to the Analyzer using the
+// forceRconnect re-establishes the Grpc client connection to the Analyzer using the
 // existing parameters from |g.clientConfig| and updates |g| accordingly.
-func (g *GrpcAnalyzerTransport) reconnect() {
+//
+// If there is an existing connection it is first closed.
+//
+// Returns a non-nil error in case of failure.
+func (g *GrpcAnalyzerTransport) forceReconnect() (err error) {
 	if g == nil {
 		panic("GrpcAnalyzerTransport is not set.")
 	}
 
-	if g.conn == nil {
-		g.conn = connect(g.clientConfig)
-		g.client = analyzer_service.NewAnalyzerClient(g.conn)
+	g.close()
+	g.conn, err = connect(g.clientConfig)
+	if err != nil {
+		return err
 	}
+	g.client = analyzer_service.NewAnalyzerClient(g.conn)
+	return nil
+}
+
+func shouldRetry(err error) bool {
+	switch grpc.Code(err) {
+	case codes.Aborted:
+	case codes.Canceled:
+	case codes.DeadlineExceeded:
+	case codes.Internal:
+	case codes.Unavailable:
+		return true
+	}
+	return false
+}
+
+func shouldReconnect(err error) bool {
+	switch grpc.Code(err) {
+	case codes.Internal:
+		return true
+	}
+	return false
+}
+
+func (g *GrpcAnalyzerTransport) send(obBatch *cobalt.ObservationBatch) error {
+	for i := 0; i < 3; i++ {
+		err := g.trySend(obBatch)
+		if i == 2 || !shouldRetry(err) {
+			return err
+		}
+		if shouldReconnect(err) {
+			g.forceReconnect()
+		}
+		glog.V(5).Infof("Send attempt failed. Sleeping for 3 seconds")
+		time.Sleep(3 * time.Second)
+	}
+	return nil
 }
 
 // send forwards a given ObservationBatch to Analyzer using the AddObservations
 // interface.
-func (g *GrpcAnalyzerTransport) send(obBatch *cobalt.ObservationBatch) error {
+func (g *GrpcAnalyzerTransport) trySend(obBatch *cobalt.ObservationBatch) error {
 	if g == nil {
 		panic("GrpcAnalyzerTransport is not set.")
 	}
@@ -185,7 +233,7 @@ func (g *GrpcAnalyzerTransport) send(obBatch *cobalt.ObservationBatch) error {
 		return grpc.Errorf(codes.InvalidArgument, "ObservationBatch is not set.")
 	}
 
-	// Analyzer forwards a new context, so as to break the context correlation
+	// Shuffler forwards a new context, so as to break the context correlation
 	// between originating request and the shuffled request that is being
 	// forwarded.
 	glog.V(3).Infof("Sending batch of %d observations to the analyzer.", len(obBatch.GetEncryptedObservation()))
@@ -272,7 +320,10 @@ func (d *Dispatcher) Run() {
 
 		if shouldDisconnectWhileSleeping {
 			glog.V(3).Infoln("Re-establish grpc connection to Analyzer before the next dispatch...")
-			d.analyzerTransport.reconnect()
+			err := d.analyzerTransport.forceReconnect()
+			if err != nil {
+				glog.Errorf("Unable to reconnect to the Analyzer: %v", err)
+			}
 		}
 
 		d.lastDispatchTime = time.Now()
@@ -401,8 +452,6 @@ func (d *Dispatcher) dispatchBucket(key *cobalt.ObservationMetadata, sleepDurati
 				stackdriver.LogCountMetricf(dispatchBucketFailed, "Error in deleting dispatched observations from the store for key: %v", key)
 			}
 		} else {
-			// TODO(ukode): Add retry behaviour for 3 or more attempts or use
-			// exponential backoff for errors relating to network issues.
 			stackdriver.LogCountMetricf(dispatchBucketFailed, "Error in transmitting data to Analyzer for key [%v]: %v", key, sendErr)
 		}
 		time.Sleep(sleepDuration)
