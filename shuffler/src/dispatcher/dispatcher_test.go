@@ -34,6 +34,11 @@ type fakeAnalyzerTransport struct {
 }
 
 func (a *fakeAnalyzerTransport) send(obBatch *cobalt.ObservationBatch) error {
+	a.trySend(obBatch)
+	return nil
+}
+
+func (a *fakeAnalyzerTransport) trySend(obBatch *cobalt.ObservationBatch) error {
 	if obBatch == nil {
 		return nil
 	}
@@ -47,7 +52,8 @@ func (a *fakeAnalyzerTransport) close() {
 	// do nothing
 }
 
-func (a *fakeAnalyzerTransport) reconnect() {
+func (a *fakeAnalyzerTransport) reconnect(force bool) error {
+	return nil
 	// do nothing
 }
 
