@@ -22,6 +22,30 @@
       "revId": "75b065bc61dc4512748ba512c87d5ed2e7bb0ea8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "210cf472_8fefbb81",
+        "filename": "util/clearcut/CMakeLists.txt",
+        "patchSetId": 59
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-11T14:56:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2d5dd312_ed2e9a07",
+      "range": {
+        "startLine": 5,
+        "startChar": 2,
+        "endLine": 5,
+        "endChar": 52
+      },
+      "revId": "75b065bc61dc4512748ba512c87d5ed2e7bb0ea8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
