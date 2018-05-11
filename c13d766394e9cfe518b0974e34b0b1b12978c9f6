@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90abca7f_dc5f89b2",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-05-11T23:25:12Z",
+      "side": 1,
+      "message": "Should \"Unavailable\" also generate a retry? It can happen if the connection breaks for instance.",
+      "range": {
+        "startLine": 205,
+        "startChar": 12,
+        "endLine": 205,
+        "endChar": 20
+      },
+      "revId": "c13d766394e9cfe518b0974e34b0b1b12978c9f6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d0299f2_074d7ab4",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-05-11T23:25:12Z",
+      "side": 1,
+      "message": "Maybe implement back-off?",
+      "range": {
+        "startLine": 226,
+        "startChar": 13,
+        "endLine": 226,
+        "endChar": 34
+      },
+      "revId": "c13d766394e9cfe518b0974e34b0b1b12978c9f6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
