@@ -47,7 +47,8 @@ func (a *fakeAnalyzerTransport) close() {
 	// do nothing
 }
 
-func (a *fakeAnalyzerTransport) reconnect() {
+func (a *fakeAnalyzerTransport) forceReconnect() error {
+	return nil
 	// do nothing
 }
 
