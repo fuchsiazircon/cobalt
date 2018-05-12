@@ -279,12 +279,9 @@ class EventLogger {
   }
 
   // Gets the Observation.
-  Observation GetEventObservation();
+  Observation GetEventObservation(double average_time);
 
-  void AppendObservations(std::vector<Observation>* observations) {
-    timing_sampler_->AppendObservations(observations);
-    observations->push_back(GetEventObservation());
-  }
+  void AppendObservations(std::vector<Observation>* observations);
 
   const uint32_t event_metric_id_;
   const uint32_t max_status_;
