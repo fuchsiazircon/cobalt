@@ -279,11 +279,21 @@ class EventLogger {
   }
 
   // Gets the Observation.
-  Observation GetEventObservation();
+  Observation GetEventObservation(double average_time);
 
   void AppendObservations(std::vector<Observation>* observations) {
-    timing_sampler_->AppendObservations(observations);
-    observations->push_back(GetEventObservation());
+    std::vector<Observation> sampler_observations;
+    timing_sampler_->AppendObservations(&sampler_observations);
+    int64_t total = 0;
+    for (auto iter = sampler_observations.begin();
+         sampler_observations.end() != iter; iter++) {
+      total += iter->parts[0].value.GetIntValue();
+    }
+    observations->insert(observations->end(), sampler_observations.begin(),
+                         sampler_observations.end());
+    observations->push_back(
+        GetEventObservation(static_cast<double>(total) /
+                            static_cast<double>(sampler_observations.size())));
   }
 
   const uint32_t event_metric_id_;
