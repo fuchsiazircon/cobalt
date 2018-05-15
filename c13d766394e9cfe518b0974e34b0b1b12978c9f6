@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fbc4f4cb_a8f441e5",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-15T22:57:24Z",
+      "side": 1,
+      "message": "You mean should Unavailable also generate a reconnect--it does generate a retry. The thing is I don\u0027t know what should generate a reconnect--I\u0027m only basing this on empirical data. I\u0027m trying to work around a bug in Go gRPC. In all of the examples I have seen for the problem I am trying to fix the error code is always Internal. I added a comment.",
+      "parentUuid": "90abca7f_dc5f89b2",
+      "range": {
+        "startLine": 205,
+        "startChar": 12,
+        "endLine": 205,
+        "endChar": 20
+      },
+      "revId": "c13d766394e9cfe518b0974e34b0b1b12978c9f6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d0299f2_074d7ab4",
         "filename": "shuffler/src/dispatcher/dispatcher.go",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-11T23:25:12Z",
       "side": 1,
       "message": "Maybe implement back-off?",
+      "range": {
+        "startLine": 226,
+        "startChar": 13,
+        "endLine": 226,
+        "endChar": 34
+      },
+      "revId": "c13d766394e9cfe518b0974e34b0b1b12978c9f6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "650af0ae_7a49e047",
+        "filename": "shuffler/src/dispatcher/dispatcher.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-15T22:57:24Z",
+      "side": 1,
+      "message": "I considered this but decided it was overkill. I added a comment.",
+      "parentUuid": "0d0299f2_074d7ab4",
       "range": {
         "startLine": 226,
         "startChar": 13,
