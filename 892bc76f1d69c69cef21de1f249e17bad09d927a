@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79d4314f_25cf4b5e",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-15T00:16:08Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 247,
+        "startChar": 3,
+        "endLine": 247,
+        "endChar": 19
+      },
+      "revId": "892bc76f1d69c69cef21de1f249e17bad09d927a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3bd791c_ca70b7d4",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-15T00:16:08Z",
+      "side": 1,
+      "message": "what is max_status?",
+      "range": {
+        "startLine": 251,
+        "startChar": 51,
+        "endLine": 251,
+        "endChar": 61
+      },
+      "revId": "892bc76f1d69c69cef21de1f249e17bad09d927a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3c4a6b5_7e05ff63",
+        "filename": "client/collection/observations_collector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-15T00:16:08Z",
+      "side": 1,
+      "message": "This is not a very useful comment. I cannot understand what this method does or why I would call it.",
+      "range": {
+        "startLine": 281,
+        "startChar": 5,
+        "endLine": 281,
+        "endChar": 26
+      },
+      "revId": "892bc76f1d69c69cef21de1f249e17bad09d927a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
