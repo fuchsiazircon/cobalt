@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_ENCODER_SHIPPING_MANAGER_H_
-#define COBALT_ENCODER_SHIPPING_MANAGER_H_
+#ifndef THIRD_PARTY_COBALT_ENCODER_SHIPPING_MANAGER_H_
+#define THIRD_PARTY_COBALT_ENCODER_SHIPPING_MANAGER_H_
 
 #include <atomic>
 #include <chrono>
@@ -472,7 +472,7 @@ class ClearcutV1ShippingManager : public ShippingManager {
       const EnvelopeMakerParams& envelope_maker_params,
       const SendRetryerParams send_retryer_params,
       SendRetryerInterface* send_retryer,
-      std::unique_ptr<clearcut::ClearcutUploader> clearcut);
+      std::unique_ptr<::clearcut::ClearcutUploader> clearcut);
 
  private:
   void SendEnvelopeToBackend(
@@ -480,10 +480,10 @@ class ClearcutV1ShippingManager : public ShippingManager {
       std::deque<std::unique_ptr<EnvelopeMaker>>* envelopes_that_failed);
 
   std::mutex clearcut_mutex_;
-  std::unique_ptr<clearcut::ClearcutUploader> clearcut_;
+  std::unique_ptr<::clearcut::ClearcutUploader> clearcut_;
 };
 
 }  // namespace encoder
 }  // namespace cobalt
 
-#endif  // COBALT_ENCODER_SHIPPING_MANAGER_H_
+#endif  // THIRD_PARTY_COBALT_ENCODER_SHIPPING_MANAGER_H_
