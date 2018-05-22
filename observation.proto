@@ -220,6 +220,13 @@ message ObservationBatch {
   repeated EncryptedMessage encrypted_observation = 2;
 }
 
+message Stored {
+  oneof contents {
+    ObservationMetadata meta_data = 1;
+    EncryptedMessage encrypted_observation = 2;
+  }
+}
+
 // An envelope contains multiple ObservationBatches. An encrypted Envelope
 // is the unit sent from an Encoder client to a Shuffler.
 message Envelope {
