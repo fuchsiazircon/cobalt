@@ -47,8 +47,16 @@ static_library("pem_util") {
 static_library("status") {
   sources = [
     "status.cc",
-    "status_codes.h",
     "status.h",
+    "status_codes.h",
+  ]
+  configs += [ "//third_party/cobalt:cobalt_config" ]
+}
+
+static_library("protected_fields") {
+  sources = [
+    "protected_fields.cc",
+    "protected_fields.h",
   ]
   configs += [ "//third_party/cobalt:cobalt_config" ]
 }
