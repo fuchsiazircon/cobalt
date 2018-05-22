@@ -11,6 +11,11 @@ static_library("encoder") {
     "encoder.h",
     "envelope_maker.cc",
     "envelope_maker.h",
+    "observation_store.h",
+    "observation_store.cc",
+    "observation_uploader.cc",
+    "observation_uploader.h",
+    "memory_observation_store.h",
     "project_context.cc",
     "project_context.h",
     "send_retryer.cc",
@@ -41,6 +46,7 @@ static_library("encoder") {
     "//third_party/cobalt/third_party/clearcut:clearcut",
     "//third_party/cobalt/util:clock",
     "//third_party/cobalt/util:encrypted_message_util",
+    "//third_party/cobalt/util:protected_fields",
     "//third_party/grpc:grpc++",
   ]
 }
@@ -83,7 +89,6 @@ cobalt_config_header("generate_shipping_dispatcher_test_config") {
   output_file = "shipping_dispatcher_test_config.h"
 }
 
-
 source_set("unittests") {
   testonly = true
 
@@ -94,10 +99,10 @@ source_set("unittests") {
     "envelope_maker_test.cc",
     "envelope_maker_test_config.h",
     "send_retryer_test.cc",
-    "shipping_manager_test.cc",
-    "shipping_manager_test_config.h",
     "shipping_dispatcher_test.cc",
     "shipping_dispatcher_test_config.h",
+    "shipping_manager_test.cc",
+    "shipping_manager_test_config.h",
     "shuffler_client_test.cc",
     "system_data_test.cc",
   ]
@@ -106,8 +111,8 @@ source_set("unittests") {
     ":encoder",
     ":generate_encoder_test_config",
     ":generate_envelope_maker_test_config",
-    ":generate_shipping_manager_test_config",
     ":generate_shipping_dispatcher_test_config",
+    ":generate_shipping_manager_test_config",
     "//third_party/gflags",
     "//third_party/gtest",
 

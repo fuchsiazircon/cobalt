@@ -21,6 +21,7 @@
 
 #include "./encrypted_message.pb.h"
 #include "./observation.pb.h"
+#include "encoder/observation_store.h"
 #include "util/encrypted_message_util.h"
 
 namespace cobalt {
@@ -46,7 +47,7 @@ namespace encoder {
 //
 // - Call Clear() to remove the Observations from the EnvelopeMaker. Then
 //   the EnvelopeMaker can be used again.
-class EnvelopeMaker {
+class EnvelopeMaker : public ObservationStore {
  public:
   // Constructor
   //
@@ -101,17 +102,20 @@ class EnvelopeMaker {
     kEncryptionFailed
   };
 
-  AddStatus AddObservation(const Observation& observation,
-                           std::unique_ptr<ObservationMetadata> metadata);
+  ObservationStore::StoreStatus StoreMessageAndMetadata(
+      std::unique_ptr<EncryptedMessage> message,
+      std::unique_ptr<ObservationMetadata> metadata) override;
 
-  // Populates |*encrypted_message| with the encryption of the current
-  // value of the Envelope. Returns true for success or false for failure.
-  bool MakeEncryptedEnvelope(EncryptedMessage* encrypted_message) const;
+  std::unique_ptr<ObservationStore::EnvelopeStatus> GetEnvelope(
+      Envelope* envelope) override {
+    envelope->CopyFrom(envelope_);
+    return std::make_unique<ObservationStore::EnvelopeStatus>();
+  };
 
   // Gives direct read-only access to the internal instance of Envelope.
   const Envelope& envelope() const { return envelope_; }
 
-  bool Empty() const { return envelope_.batch_size() == 0; }
+  bool Empty() const override { return envelope_.batch_size() == 0; }
 
   void Clear() {
     SystemProfile* saved_profile = envelope_.release_system_profile();
@@ -130,7 +134,8 @@ class EnvelopeMaker {
   // in the Envelope. But the size of the EncryptedMessage produced by the
   // method MakeEncryptedEnvelope() may be somewhat larger than this because
   // the Envelope itself may be encrypted to the Shuffler.
-  size_t size() { return num_bytes_; }
+  size_t size() const { return num_bytes_; }
+  size_t Size() const override { return size(); }
 
  private:
   friend class EnvelopeMakerTest;

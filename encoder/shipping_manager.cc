@@ -87,17 +87,17 @@ ShippingManager::Status ShippingManager::AddObservation(
   }
   switch (locked->fields->active_envelope_maker->AddObservation(
       observation, std::move(metadata))) {
-    case EnvelopeMaker::kOk:
+    case ObservationStore::kOk:
       VLOG(4) << "ShippingManager::AddObservation: OK";
       // Set idle_ false because any thread that invokes WaitUntilIdle() after
       // this should wait until the Observation just added has been sent.
       locked->fields->idle = false;
       break;
 
-    case EnvelopeMaker::kObservationTooBig:
+    case ObservationStore::kObservationTooBig:
       return kObservationTooBig;
 
-    case EnvelopeMaker::kEnvelopeFull:
+    case ObservationStore::kStoreFull:
       // This should be very rare because of the fact that we invoke
       // RequestSendSoon() below when size() >= envelope_send_threshold_size_.
       // This should prevent us from getting to the point that the active
@@ -105,7 +105,7 @@ ShippingManager::Status ShippingManager::AddObservation(
       RequestSendSoonLockHeld(locked->fields);
       return kFull;
 
-    case EnvelopeMaker::kEncryptionFailed:
+    case ObservationStore::kEncryptionFailed:
       return kEncryptionFailed;
   }
   if (locked->fields->active_envelope_maker->size() >=

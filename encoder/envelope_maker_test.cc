@@ -118,7 +118,7 @@ class EnvelopeMakerTest : public ::testing::Test {
                             size_t expected_this_batch_index,
                             int expected_this_batch_size,
                             size_t expected_size_change,
-                            EnvelopeMaker::AddStatus expected_status) {
+                            ObservationStore::StoreStatus expected_status) {
     // Encode an Observation
     Encoder::Result result =
         encoder_.EncodeString(metric_id, encoding_config_id, value);
@@ -137,7 +137,7 @@ class EnvelopeMakerTest : public ::testing::Test {
     // Check the number of batches currently in the envelope.
     ASSERT_EQ(expected_num_batches, envelope_maker_->envelope().batch_size());
 
-    if (expected_status != EnvelopeMaker::kOk) {
+    if (expected_status != ObservationStore::kOk) {
       return;
     }
 
@@ -191,10 +191,10 @@ class EnvelopeMakerTest : public ::testing::Test {
       size_t expected_observation_num_bytes =
           kNoOpEncodingByteOverhead + (i >= 10 ? 8 : 7);
       expected_this_batch_size++;
-      AddStringObservation(stream.str(), metric_id, kNoOpEncodingId,
-                           expected_num_batches, expected_this_batch_index,
-                           expected_this_batch_size,
-                           expected_observation_num_bytes, EnvelopeMaker::kOk);
+      AddStringObservation(
+          stream.str(), metric_id, kNoOpEncodingId, expected_num_batches,
+          expected_this_batch_index, expected_this_batch_size,
+          expected_observation_num_bytes, ObservationStore::kOk);
     }
   }
 
@@ -216,13 +216,13 @@ class EnvelopeMakerTest : public ::testing::Test {
     AddStringObservation("a value", kFirstMetricId, kForculusEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
-                         expected_observation_num_bytes, EnvelopeMaker::kOk);
+                         expected_observation_num_bytes, ObservationStore::kOk);
     expected_this_batch_size = 2;
     expected_observation_num_bytes = 29;
     AddStringObservation("Apple", kFirstMetricId, kBasicRapporEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
-                         expected_observation_num_bytes, EnvelopeMaker::kOk);
+                         expected_observation_num_bytes, ObservationStore::kOk);
 
     // Add two observations for metric 2
     expected_num_batches = 2;
@@ -232,13 +232,13 @@ class EnvelopeMakerTest : public ::testing::Test {
     AddStringObservation("a value2", kSecondMetricId, kForculusEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
-                         expected_observation_num_bytes, EnvelopeMaker::kOk);
+                         expected_observation_num_bytes, ObservationStore::kOk);
     expected_this_batch_size = 2;
     expected_observation_num_bytes = 29;
     AddStringObservation("Banana", kSecondMetricId, kBasicRapporEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
-                         expected_observation_num_bytes, EnvelopeMaker::kOk);
+                         expected_observation_num_bytes, ObservationStore::kOk);
 
     // Add two more observations for metric 1
     expected_this_batch_index = 0;
@@ -247,13 +247,13 @@ class EnvelopeMakerTest : public ::testing::Test {
     AddStringObservation("a value3", kFirstMetricId, kForculusEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
-                         expected_observation_num_bytes, EnvelopeMaker::kOk);
+                         expected_observation_num_bytes, ObservationStore::kOk);
     expected_this_batch_size = 4;
     expected_observation_num_bytes = 29;
     AddStringObservation("Banana", kFirstMetricId, kBasicRapporEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
-                         expected_observation_num_bytes, EnvelopeMaker::kOk);
+                         expected_observation_num_bytes, ObservationStore::kOk);
 
     // Add two more observations for metric 2
     expected_this_batch_index = 1;
@@ -262,13 +262,13 @@ class EnvelopeMakerTest : public ::testing::Test {
     AddStringObservation("a value40", kSecondMetricId, kForculusEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
-                         expected_observation_num_bytes, EnvelopeMaker::kOk);
+                         expected_observation_num_bytes, ObservationStore::kOk);
     expected_this_batch_size = 4;
     expected_observation_num_bytes = 29;
     AddStringObservation("Cantaloupe", kSecondMetricId, kBasicRapporEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
-                         expected_observation_num_bytes, EnvelopeMaker::kOk);
+                         expected_observation_num_bytes, ObservationStore::kOk);
 
     // Make the encrypted Envelope.
     EncryptedMessage encrypted_message;
@@ -433,7 +433,7 @@ TEST_F(EnvelopeMakerTest, ObservationTooBig) {
   AddStringObservation(value, kFirstMetricId, kNoOpEncodingId,
                        expected_num_batches, expected_this_batch_index,
                        expected_this_batch_size, expected_observation_num_bytes,
-                       EnvelopeMaker::kOk);
+                       ObservationStore::kOk);
 
   // Build an input string of length 101 bytes.
   value = std::string("x", 101);
@@ -445,7 +445,7 @@ TEST_F(EnvelopeMakerTest, ObservationTooBig) {
   AddStringObservation(value, kFirstMetricId, kNoOpEncodingId,
                        expected_num_batches, expected_this_batch_index,
                        expected_this_batch_size, expected_observation_num_bytes,
-                       EnvelopeMaker::kObservationTooBig);
+                       ObservationStore::kObservationTooBig);
 
   // Build an input string of length 75 bytes again.
   value = std::string("x", 75);
@@ -455,10 +455,10 @@ TEST_F(EnvelopeMakerTest, ObservationTooBig) {
   AddStringObservation(value, kFirstMetricId, kNoOpEncodingId,
                        expected_num_batches, expected_this_batch_index,
                        expected_this_batch_size, expected_observation_num_bytes,
-                       EnvelopeMaker::kOk);
+                       ObservationStore::kOk);
 }
 
-// Tests that EnvelopeMaker returns kEnvelopeFull when it is supposed to.
+// Tests that EnvelopeMaker returns kStoreFull when it is supposed to.
 TEST_F(EnvelopeMakerTest, EnvelopeFull) {
   // Set max_bytes_each_observation = 100, max_num_bytes=1000.
   ResetEnvelopeMaker(100, 1000);
@@ -475,7 +475,7 @@ TEST_F(EnvelopeMakerTest, EnvelopeFull) {
     AddStringObservation(value, kFirstMetricId, kNoOpEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size++,
-                         expected_observation_num_bytes, EnvelopeMaker::kOk);
+                         expected_observation_num_bytes, ObservationStore::kOk);
   }
   EXPECT_EQ(950u, envelope_maker_->size());
 
@@ -488,15 +488,15 @@ TEST_F(EnvelopeMakerTest, EnvelopeFull) {
   AddStringObservation(
       value, kFirstMetricId, kNoOpEncodingId, expected_num_batches,
       expected_this_batch_index, expected_this_batch_size++,
-      expected_observation_num_bytes, EnvelopeMaker::kObservationTooBig);
+      expected_observation_num_bytes, ObservationStore::kObservationTooBig);
 
   // If we try to add an observation of 65 bytes we should
-  // get kEnvelopeFull
+  // get kStoreFull
   value = std::string("x", 65);
   AddStringObservation(
       value, kFirstMetricId, kNoOpEncodingId, expected_num_batches,
       expected_this_batch_index, expected_this_batch_size++,
-      expected_observation_num_bytes, EnvelopeMaker::kEnvelopeFull);
+      expected_observation_num_bytes, ObservationStore::kStoreFull);
 }
 
 }  // namespace encoder
