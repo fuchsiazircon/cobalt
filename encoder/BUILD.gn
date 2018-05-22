@@ -11,6 +11,7 @@ static_library("encoder") {
     "encoder.h",
     "envelope_maker.cc",
     "envelope_maker.h",
+    "observation_store.h",
     "project_context.cc",
     "project_context.h",
     "send_retryer.cc",
