@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "576fc908_66eb78a8",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-05-24T17:44:06Z",
+      "side": 0,
+      "message": "Why was this deleted?",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 12
+      },
+      "revId": "83be26cb7357d049fa7d8c2e4d6a48c26c783cea",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
