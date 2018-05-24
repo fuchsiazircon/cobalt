@@ -22,6 +22,30 @@
       "revId": "83be26cb7357d049fa7d8c2e4d6a48c26c783cea",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b8efd16_538d55bc",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-05-24T18:02:00Z",
+      "side": 0,
+      "message": "I have absolutely no idea. It was not intentional.",
+      "parentUuid": "576fc908_66eb78a8",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 12
+      },
+      "revId": "83be26cb7357d049fa7d8c2e4d6a48c26c783cea",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
