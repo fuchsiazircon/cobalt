@@ -95,11 +95,7 @@ StatusOr<HTTPResponse> CurlHandle::Post(std::string url, std::string body) {
     case CURLE_OK:
       int64_t response_code;
       curl_easy_getinfo(handle_, CURLINFO_RESPONSE_CODE, &response_code);
-      return HTTPResponse{
-          .response = response_body_,
-          .status = Status::OK,
-          .http_code = response_code,
-      };
+      return HTTPResponse(response_body_, Status::OK, response_code);
     case CURLE_OPERATION_TIMEDOUT:
       return Status(StatusCode::DEADLINE_EXCEEDED, "Post request timed out.");
     default:

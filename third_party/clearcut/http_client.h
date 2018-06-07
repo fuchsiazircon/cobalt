@@ -16,16 +16,35 @@ namespace clearcut {
 using cobalt::util::Status;
 using tensorflow_statusor::StatusOr;
 
-struct HTTPResponse {
+class HTTPResponse {
+ public:
   std::string response;
   Status status;
   int64_t http_code;
+
+  HTTPResponse() {}
+  HTTPResponse(std::string response, Status status, int64_t http_code)
+      : response(response), status(status), http_code(http_code) {}
+
+  HTTPResponse(HTTPResponse&&) = default;
+  HTTPResponse& operator=(HTTPResponse&&) = default;
+
+  HTTPResponse(const HTTPResponse&) = delete;
+  HTTPResponse& operator=(const HTTPResponse&) = delete;
 };
 
-struct HTTPRequest {
-  std::string body;
+class HTTPRequest {
+ public:
   std::string url;
+  std::string body;
   std::map<std::string, std::string> headers;
+
+  HTTPRequest(std::string url, std::string body = "") : url(url), body(body) {}
+  HTTPRequest(HTTPRequest&&) = default;
+  HTTPRequest& operator=(HTTPRequest&&) = default;
+
+  HTTPRequest(const HTTPRequest&) = delete;
+  HTTPRequest& operator=(const HTTPRequest&) = delete;
 };
 
 class HTTPClient {
