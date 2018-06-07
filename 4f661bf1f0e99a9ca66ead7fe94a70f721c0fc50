@@ -22,6 +22,30 @@
       "revId": "4f661bf1f0e99a9ca66ead7fe94a70f721c0fc50",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3726ba6b_39ef2e42",
+        "filename": "third_party/clearcut/http_client.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-07T18:21:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0476d07f_8d2ba81b",
+      "range": {
+        "startLine": 36,
+        "startChar": 44,
+        "endLine": 36,
+        "endChar": 51
+      },
+      "revId": "4f661bf1f0e99a9ca66ead7fe94a70f721c0fc50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
