@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0476d07f_8d2ba81b",
+        "filename": "third_party/clearcut/http_client.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-06-07T18:10:40Z",
+      "side": 1,
+      "message": "According to http://go/totw/131#recommendations\nI was wrong. \"Prefer \u003ddefault over writing an equivalent implementation by hand\". I was a bit spooked by not being clear on the rules for default move constructors but it seems I had nothing to fear. Sorry and feel free to change it back to \u003d default if you prefer.",
+      "range": {
+        "startLine": 36,
+        "startChar": 44,
+        "endLine": 36,
+        "endChar": 51
+      },
+      "revId": "4f661bf1f0e99a9ca66ead7fe94a70f721c0fc50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
