@@ -38,7 +38,7 @@ std::future<StatusOr<HTTPResponse>> CurlHTTPClient::Post(
                           deadline - std::chrono::steady_clock::now())
                           .count();
     handle->SetTimeout(timeout_ms);
-    handle->SetHeaders(request.headers);
+    handle->SetHeaders(std::move(request.headers));
     return handle->Post(request.url, request.body);
   });
 }

@@ -20,12 +20,26 @@ struct HTTPResponse {
   std::string response;
   Status status;
   int64_t http_code;
+
+  HTTPResponse() {}
+  HTTPResponse(HTTPResponse&&) = default;
+  HTTPResponse& operator=(HTTPResponse&&) = default;
+
+  HTTPResponse(const HTTPResponse&) = delete;
+  HTTPResponse& operator=(const HTTPResponse&) = delete;
 };
 
 struct HTTPRequest {
-  std::string body;
   std::string url;
+  std::string body;
   std::map<std::string, std::string> headers;
+
+  HTTPRequest(std::string url, std::string body = "") : url(url), body(body) {}
+  HTTPRequest(HTTPRequest&&) = default;
+  HTTPRequest& operator=(HTTPRequest&&) = default;
+
+  HTTPRequest(const HTTPRequest&) = delete;
+  HTTPRequest& operator=(const HTTPRequest&) = delete;
 };
 
 class HTTPClient {
