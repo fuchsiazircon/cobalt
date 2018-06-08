@@ -134,6 +134,7 @@ message SystemProfile {
     ARM_64 = 2;
   }
 
+  // This should be kept synced with config/metrics.proto
   enum BuildLevel {
     UNKNOWN = 0;
     DEBUG = 1;
