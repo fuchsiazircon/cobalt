@@ -17,6 +17,8 @@ package cobalt;
 
 option go_package = "config";
 
+import "google/protobuf/timestamp.proto";
+
 // A specification of a field from SystemProfile. These are used in a Metric to
 // specify which fields should be included in collected Observations and they
 // are used in a ReportConfig to specify which fields should be included in each
@@ -155,7 +157,7 @@ message MetricPart {
 // ObservationPart named "hour". On the other hand the Metric "Fuchsia Usage
 // City-and-Rating" might have two parts called "City" and "Rating".
 message Metric {
-  // Next ID: 10
+  // Next ID: 11
 
   // These three numbers form this Metric's unique ID in the Cobalt Config
   // DB.
@@ -200,6 +202,39 @@ message Metric {
   // Which TimeZonePolicy should Encoders use when encoding Observations for
   // this metric?
   TimeZonePolicy time_zone_policy = 7;
+
+  message Annotations {
+    // The time after which this metric is no longer valid. If this field is not
+    // supplied, the metric is considered currently expired, and is not
+    // guaranteed to be reported by cobalt.
+    google.protobuf.Timestamp expires_after = 1;
+
+    // Primary contact for questions/bugs regarding this metric (may be a group)
+    string owner = 2;
+
+    // Any other people who would like to be CC'd on discussions about this
+    // metric
+    repeated string contact = 3;
+
+    // This represents the highest stage of build for which a metric will be
+    // reported. A DEBUG metric will not be reported in FISHFOOD or above, etc.
+    // A metric that should always be reported should have a value of PROD.
+    // The list of metrics with this value should be kept as small as feasible.
+    //
+    // This value is set per build artifact, so a FISHFOOD version of a package
+    // may be running on a PROD device. In this case, only the FISHFOOD level
+    // metrics reported from that package will be sent to the server.
+    enum BuildLevel {
+      NEVER_REPORT = 0;
+      DEBUG = 1;
+      TEST = 2;
+      FISHFOOD = 3;
+      DOGFOOD = 4;
+      PROD = 99;
+    }
+    BuildLevel max_build_level = 4;
+  }
+  Annotations annotations = 10;
 }
 
 // Constains the list of all Metrics that are registered in the
