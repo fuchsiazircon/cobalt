@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6866213_c9d99549",
+        "filename": "config/metrics.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-08T21:54:09Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "6db9a5e8_a8f9e123",
+      "range": {
+        "startLine": 207,
+        "startChar": 43,
+        "endLine": 207,
+        "endChar": 58
+      },
+      "revId": "1fef24701d737ec9c39906fdb35a94c406a0fa16",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e13fa00e_7183edfb",
         "filename": "config/metrics.proto",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-08T21:46:39Z",
       "side": 1,
       "message": "I know I\u0027m the one that told you to do this but I just thought of a problem. If I remember correctly the standard types are not included in the proto-lite package which means we may have trouble using it on Fuchsia. I think just leave it for now and if you run into trouble on Fuchsia then figure out a solution. One solution may be to copy the google.protobuf.timestamp.proto file somewhere.",
+      "range": {
+        "startLine": 208,
+        "startChar": 20,
+        "endLine": 208,
+        "endChar": 29
+      },
+      "revId": "1fef24701d737ec9c39906fdb35a94c406a0fa16",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69682244_85d929c3",
+        "filename": "config/metrics.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-08T21:54:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e13fa00e_7183edfb",
       "range": {
         "startLine": 208,
         "startChar": 20,
