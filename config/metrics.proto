@@ -142,6 +142,21 @@ message MetricPart {
   IntegerBuckets int_buckets = 3;
 }
 
+// This Timestamp message is wire compatible with google.protobuf.Timestamp,
+// which is not included by default in proto-lite.
+message Timestamp {
+  // Represents seconds of UTC time since Unix epoch
+  // 1970-01-01T00:00:00Z. Must be from 0001-01-01T00:00:00Z to
+  // 9999-12-31T23:59:59Z inclusive.
+  int64 seconds = 1;
+
+  // Non-negative fractions of a second at nanosecond resolution. Negative
+  // second values with fractions must still have non-negative nanos values
+  // that count forward in time. Must be from 0 to 999,999,999
+  // inclusive.
+  int32 nanos = 2;
+}
+
 // A Metric represents a real-world value to be observed and reported by Cobalt.
 // For example "Fuchsia Usage Hour-of-the-day" might be a metric that measures
 // Fuchsia system usage as a function of the hour of the day.
@@ -155,7 +170,7 @@ message MetricPart {
 // ObservationPart named "hour". On the other hand the Metric "Fuchsia Usage
 // City-and-Rating" might have two parts called "City" and "Rating".
 message Metric {
-  // Next ID: 10
+  // Next ID: 11
 
   // These three numbers form this Metric's unique ID in the Cobalt Config
   // DB.
@@ -200,6 +215,36 @@ message Metric {
   // Which TimeZonePolicy should Encoders use when encoding Observations for
   // this metric?
   TimeZonePolicy time_zone_policy = 7;
+
+  message Metadata {
+    // The time after which this metric is no longer valid. If this field is not
+    // supplied, the metric is considered currently expired, and is not
+    // guaranteed to be reported by cobalt.
+    Timestamp expires_after = 1;
+
+    // Primary contact for questions/bugs regarding this metric (may be a
+    // group). This should be a fully qualified email address (e.g.
+    // my-group@test.com)
+    string owner = 2;
+
+    // This represents the highest stage of build for which a metric will be
+    // reported. A DEBUG metric will not be reported in FISHFOOD or above, etc.
+    // A metric that should always be reported should have a value of PROD.
+    // The list of metrics with this value should be kept as small as feasible.
+    //
+    // This value is set per build artifact, so a FISHFOOD version of a package
+    // may be running on a PROD device. In this case, only the FISHFOOD level
+    // metrics reported from that package will be sent to the server.
+    enum BuildLevel {
+      NEVER_REPORT = 0;
+      DEBUG = 10;
+      FISHFOOD = 20;
+      DOGFOOD = 30;
+      PROD = 99;
+    }
+    BuildLevel max_build_level = 4;
+  }
+  Metadata meta_data = 10;
 }
 
 // Constains the list of all Metrics that are registered in the
