@@ -136,6 +136,8 @@ message SystemProfile {
 
   enum BuildLevel {
     UNKNOWN = 0;
+
+    // These should all be the same as BuildLevel in config/metrics.proto.
     DEBUG = 1;
     TEST = 2;
     FISHFOOD = 3;
