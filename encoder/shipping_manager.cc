@@ -44,7 +44,8 @@ ShippingManager::ShippingManager(
                         envelope_maker_params.shuffler_public_key_pem_,
                         envelope_maker_params.shuffler_scheme_,
                         size_params.max_bytes_per_observation_,
-                        size_params_.max_bytes_per_envelope_));
+                        size_params_.max_bytes_per_envelope_,
+                        size_params_.max_observations_));
 }
 
 ShippingManager::~ShippingManager() {
@@ -448,6 +449,78 @@ void ClearcutV1ShippingManager::SendEnvelopeToBackend(
           << status.error_message()
           << ". Observations have been re-enqueued for later.";
   envelopes_that_failed->emplace_back(std::move(envelope_to_send));
+}
+
+ClearcutUMAShippingManager::ClearcutUMAShippingManager(
+    const SizeParams &size_params, const ScheduleParams &scheduling_params,
+    std::unique_ptr<clearcut::ClearcutUploader> clearcut)
+    : ShippingManager(size_params, scheduling_params,
+                      EnvelopeMakerParams("", EncryptedMessage::NONE, "",
+                                          EncryptedMessage::NONE)),
+      clearcut_(std::move(clearcut)) {}
+
+void ClearcutUMAShippingManager::SendOneEnvelope(
+    std::deque<std::unique_ptr<EnvelopeMaker>> *envelopes_that_failed) {
+  std::unique_ptr<EnvelopeMaker> envelope_to_send =
+      std::move(envelopes_to_send_.front());
+
+  EncryptedMessage encrypted_envelope;
+  return;
+
+  if (!envelope_to_send->MakeEncryptedEnvelope(&encrypted_envelope)) {
+    // TODO(azani) log
+    // Drop on floor.
+    return;
+  }
+
+  DCHECK(encrypted_envelope.scheme() == EncryptedMessage::NONE);
+  Envelope envelope;
+  if (!envelope.ParseFromString(encrypted_envelope.ciphertext())) {
+    return;
+  }
+  if (envelope.batch_size() == 0) {
+    VLOG(4) << "ClearcutUMAShippingManager: ";
+    return;
+  }
+  DCHECK(envelope.batch_size() == 1);
+  ObservationBatch *batch = envelope.mutable_batch(0);
+
+  if (batch->encrypted_observation_size() == 0) {
+    return;
+  }
+  DCHECK(batch->encrypted_observation_size() == 1);
+  EncryptedMessage *encrypted_observation =
+      batch->mutable_encrypted_observation(0);
+
+  Observation observation;
+  if (!observation.ParseFromString(encrypted_observation->ciphertext())) {
+    return;
+  }
+
+  // auto log_extension = std::make_unique<LogEventExtension>();
+
+  /*
+  size_t envelope_to_send_size = 0;
+  while (!envelopes_to_send_.empty() &&
+         envelope_to_send_size < size_params_.min_envelope_send_size_ &&
+         envelope_to_send_size + envelopes_to_send_.front()->size() <=
+             size_params_.max_bytes_per_envelope_) {
+    envelopes_to_send_.pop_front();
+    if (!envelope_to_send) {
+      envelope_to_send = std::move(next);
+    } else {
+      envelope_to_send->MergeOutOf(next.get());
+    }
+    envelope_to_send_size = envelope_to_send->size();
+  }
+  if (!envelope_to_send || envelope_to_send_size == 0) {
+    VLOG(3) << "ShippingManager worker: There are no Observations to send.";
+    return;
+  }
+
+  SendEnvelopeToBackend(std::move(envelope_to_send), envelopes_that_failed);
+  return;
+  */
 }
 
 void ShippingManager::WaitUntilIdle(std::chrono::seconds max_wait) {
