@@ -617,6 +617,7 @@ cobalt_make_protobuf_cpp_lib(cobalt_proto_lib
                              COBALT_PROTO_HDRS
                              false
                              encrypted_message
+                             histogram_observation
                              observation)
 
 # Generate the go bindings for the Cobalt proto files in the root directory.
@@ -624,6 +625,7 @@ cobalt_protobuf_generate_go(generate_cobalt_pb_go_files
                             COBALT_PB_GO_FILES
                             false
                             encrypted_message
+                            histogram_observation
                             observation)
 
 # Analagous targets to the two above also appear in the config directory for
