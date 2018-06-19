@@ -617,14 +617,22 @@ cobalt_make_protobuf_cpp_lib(cobalt_proto_lib
                              COBALT_PROTO_HDRS
                              false
                              encrypted_message
-                             observation)
+                             histogram_observation
+                             observation
+                             clearcut_extensions)
+>>>>>>> Implement the client-portion of the UMA Pipeline.
 
 # Generate the go bindings for the Cobalt proto files in the root directory.
 cobalt_protobuf_generate_go(generate_cobalt_pb_go_files
                             COBALT_PB_GO_FILES
                             false
                             encrypted_message
-                            observation)
+                            histogram_observation
+                            observation
+                            clearcut_extensions)
+add_dependencies(generate_cobalt_pb_go_files
+                 generate_clearcut_pb_go_files)
+>>>>>>> Implement the client-portion of the UMA Pipeline.
 
 # Analagous targets to the two above also appear in the config directory for
 # the config protos. But the variables that are generated there are not
