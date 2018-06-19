@@ -75,12 +75,13 @@ class EnvelopeMaker {
   // is not too large by itself, but adding the additional observation would
   // cause the sum of the sizes of all added Observations to be greater than
   // this value.
-  EnvelopeMaker(const std::string& analyzer_public_key_pem,
+  EnvelopeMaker(const std::string &analyzer_public_key_pem,
                 EncryptedMessage::EncryptionScheme analyzer_scheme,
-                const std::string& shuffler_public_key_pem,
+                const std::string &shuffler_public_key_pem,
                 EncryptedMessage::EncryptionScheme shuffler_scheme,
                 size_t max_bytes_each_observation = SIZE_MAX,
-                size_t max_num_bytes = SIZE_MAX);
+                size_t max_num_bytes = SIZE_MAX,
+                size_t max_observations = SIZE_MAX);
 
   // The status of an AddObservation() call.
   enum AddStatus {
@@ -101,29 +102,30 @@ class EnvelopeMaker {
     kEncryptionFailed
   };
 
-  AddStatus AddObservation(const Observation& observation,
+  AddStatus AddObservation(const Observation &observation,
                            std::unique_ptr<ObservationMetadata> metadata);
 
   // Populates |*encrypted_message| with the encryption of the current
   // value of the Envelope. Returns true for success or false for failure.
-  bool MakeEncryptedEnvelope(EncryptedMessage* encrypted_message) const;
+  bool MakeEncryptedEnvelope(EncryptedMessage *encrypted_message) const;
 
   // Gives direct read-only access to the internal instance of Envelope.
-  const Envelope& envelope() const { return envelope_; }
+  const Envelope &envelope() const { return envelope_; }
 
   bool Empty() const { return envelope_.batch_size() == 0; }
 
   void Clear() {
-    SystemProfile* saved_profile = envelope_.release_system_profile();
+    SystemProfile *saved_profile = envelope_.release_system_profile();
     envelope_.Clear();
     envelope_.set_allocated_system_profile(saved_profile);
     batch_map_.clear();
     num_bytes_ = 0;
+    num_observations_ = 0;
   }
 
   // Moves the contents out of |*other| and merges it into |*this|.
   // Leaves |*other| empty.
-  void MergeOutOf(EnvelopeMaker* other);
+  void MergeOutOf(EnvelopeMaker *other);
 
   // Returns an approximation to the size of the Envelope in bytes. This value
   // is the sum of the sizes of the serialized, encrypted Observations contained
@@ -138,7 +140,7 @@ class EnvelopeMaker {
   // Returns the ObservationBatch containing the given |metadata|. If
   // this is the first time we have seen the given |metadata| then a
   // new ObservationBatch is created.
-  ObservationBatch* GetBatch(std::unique_ptr<ObservationMetadata> metadata);
+  ObservationBatch *GetBatch(std::unique_ptr<ObservationMetadata> metadata);
 
   Envelope envelope_;
   util::EncryptedMessageMaker encrypt_to_analyzer_;
@@ -146,14 +148,16 @@ class EnvelopeMaker {
 
   // The keys of the map are serialized ObservationMetadata. The values
   // are the ObservationBatch containing that Metadata
-  std::unordered_map<std::string, ObservationBatch*> batch_map_;
+  std::unordered_map<std::string, ObservationBatch *> batch_map_;
 
   // Keeps a running total of the sum of the sizes of the encrypted Observations
   // contained in |envelope_|;
   size_t num_bytes_ = 0;
+  size_t num_observations_ = 0;
 
   const size_t max_bytes_each_observation_;
   const size_t max_num_bytes_;
+  const size_t max_observations_;
 };
 
 }  // namespace encoder

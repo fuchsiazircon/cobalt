@@ -72,23 +72,29 @@ class ShippingManager {
     // size of the accumulated, unsent Observation data exceeds 60% of this
     // value. If the size of the accumulated, unsent Observation data reaches
     // this value then ShippingManager will not accept any more Observations:
-    // AddObservation() will return kFull, until ShippingManager is able to send
-    // the accumulated Observations to the Shuffler.
+    // AddObservation() will return kFull, until ShippingManager is able to
+    // send the accumulated Observations to the Shuffler.
     //
-    // min_envelope_send_size: ShippingManager will attempt to combine Envelopes
-    // with sizes smaller than this value (in bytes) into Envelopes whose size
-    // exceeds this value prior to sending to the Shuffler.
+    // min_envelope_send_size: ShippingManager will attempt to combine
+    // Envelopes with sizes smaller than this value (in bytes) into Envelopes
+    // whose size exceeds this value prior to sending to the Shuffler.
+    //
+    // max_observations: When collecting Observations into Envelopes,
+    // ShippingManager will not build an Envelope containing more observations
+    // than this number.
     //
     // REQUIRED:
     // 0 <= max_bytes_per_observation <= max_bytes_per_envelope <=
     // max_bytes_total
     // 0 <= min_envelope_send_size <= max_bytes_per_envelope
     SizeParams(size_t max_bytes_per_observation, size_t max_bytes_per_envelope,
-               size_t max_bytes_total, size_t min_envelope_send_size)
+               size_t max_bytes_total, size_t min_envelope_send_size,
+               size_t max_observations = SIZE_MAX)
         : max_bytes_per_observation_(max_bytes_per_observation),
           max_bytes_per_envelope_(max_bytes_per_envelope),
           max_bytes_total_(max_bytes_total),
-          min_envelope_send_size_(min_envelope_send_size) {
+          min_envelope_send_size_(min_envelope_send_size),
+          max_observations_(max_observations) {
       CHECK_LE(max_bytes_per_observation_, max_bytes_per_envelope_);
       CHECK_LE(max_bytes_per_envelope_, max_bytes_total_);
       CHECK_LE(min_envelope_send_size_, max_bytes_per_envelope_);
@@ -96,10 +102,12 @@ class ShippingManager {
 
    private:
     friend class ShippingManager;
+    friend class ClearcutUMAShippingManager;
     size_t max_bytes_per_observation_;
     size_t max_bytes_per_envelope_;
     size_t max_bytes_total_;
     size_t min_envelope_send_size_;
+    size_t max_observations_;
   };
 
   // Use this constant instead of std::chrono::seconds::max() in
@@ -295,7 +303,7 @@ class ShippingManager {
   void SendAllEnvelopes();
 
   // Helper method used by Run(). Does not assume mutex_ lock is held.
-  void SendOneEnvelope(
+  virtual void SendOneEnvelope(
       std::deque<std::unique_ptr<EnvelopeMaker>>* envelopes_that_failed);
 
   virtual void SendEnvelopeToBackend(
@@ -324,9 +332,9 @@ class ShippingManager {
   // protected by a mutex.
   std::chrono::system_clock::time_point next_scheduled_send_time_;
 
+ protected:
   std::deque<std::unique_ptr<EnvelopeMaker>> envelopes_to_send_;
 
- protected:
   send_retryer::CancelHandle cancel_handle_;  // Not protected by a mutex. Only
                                               // accessed by the worker thread.
 
@@ -469,6 +477,24 @@ class ClearcutV1ShippingManager : public ShippingManager {
       std::unique_ptr<::clearcut::ClearcutUploader> clearcut);
 
  private:
+  void SendEnvelopeToBackend(
+      std::unique_ptr<EnvelopeMaker> envelope_to_send,
+      std::deque<std::unique_ptr<EnvelopeMaker>>* envelopes_that_failed);
+
+  std::mutex clearcut_mutex_;
+  std::unique_ptr<::clearcut::ClearcutUploader> clearcut_;
+};
+
+class ClearcutUMAShippingManager : public ShippingManager {
+ public:
+  ClearcutUMAShippingManager(
+      const SizeParams& size_params, const ScheduleParams& scheduling_params,
+      std::unique_ptr<::clearcut::ClearcutUploader> clearcut);
+
+ private:
+  void SendOneEnvelope(
+      std::deque<std::unique_ptr<EnvelopeMaker>>* envelopes_that_failed);
+
   void SendEnvelopeToBackend(
       std::unique_ptr<EnvelopeMaker> envelope_to_send,
       std::deque<std::unique_ptr<EnvelopeMaker>>* envelopes_that_failed);
