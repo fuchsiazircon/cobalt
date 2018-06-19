@@ -212,6 +212,8 @@ message ObservationMetadata {
     LEGACY_BACKEND = 0;
     // The first version of the clearcut backend.
     V1_BACKEND = 1;
+    // The temporary entry point for the UMA pipeline.
+    UMA_TMP_PIPELINE = 2;
   }
   // Specifies a destination where observations should be sent.
   ShufflerBackend backend = 6;
