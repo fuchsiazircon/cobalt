@@ -1,0 +1,43 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+syntax = "proto3";
+
+package cobalt;
+
+import "observation.proto";
+
+option go_package = "cobalt";
+
+// A Histogram is an instance of a metric encoded as a histogram.
+// A Histogram must be accompanied with an instance of ObservationMetadata in
+// order to be interpretable.
+message Histogram {
+  // The per-bucket data.
+  message Bucket {
+    // The meaning of bucket index is defined by the metric's configuration.
+    uint32 bucket_index = 1;
+
+    // The number of entries in the bucket.
+    uint64 count = 2;
+  }
+  repeated Bucket buckets = 1;
+}
+
+message HistogramBatch {
+  // The metadata for the histogram observation.
+  ObservationMetadata meta_data = 1;
+
+  // A list of observations.
+  repeated Histogram histograms = 3;
+}
+
+// A list of Histograms sharing the same ObservationMetadata.
+// HistogramObservation(s) are sent by the Cobalt client and are the input
+// to the Cobalt-UMA integration pipeline.
+// See go/cobalt-uma
+message HistogramObservation {
+  reserved 1, 2;
+
+  repeated HistogramBatch batch = 3;
+}

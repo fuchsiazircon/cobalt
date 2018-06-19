@@ -405,6 +405,9 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
     case Metric::V1_BACKEND:
       result.metadata->set_backend(ObservationMetadata::V1_BACKEND);
       break;
+    case Metric::UMA_TMP_PIPELINE:
+      result.metadata->set_backend(ObservationMetadata::UMA_TMP_PIPELINE);
+      break;
     default:
       LOG(ERROR) << "Metric config included a backend (" << metric->backend()
                  << ") that is not recognized.";
