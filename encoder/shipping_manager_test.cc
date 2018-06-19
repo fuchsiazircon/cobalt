@@ -5,6 +5,7 @@
 #include "encoder/shipping_manager.h"
 
 #include <chrono>
+#include <map>
 #include <memory>
 #include <set>
 #include <string>
@@ -14,6 +15,7 @@
 #include "./clearcut_extensions.pb.h"
 #include "./gtest.h"
 #include "./logging.h"
+#include "./observation.pb.h"
 #include "config/client_config.h"
 #include "encoder/client_secret.h"
 #include "encoder/encoder.h"
@@ -143,6 +145,13 @@ struct FakeSendRetryer : public SendRetryerInterface {
 
 class FakeHTTPClient : public clearcut::HTTPClient {
  public:
+  // If do_not_check_log_event is set to true, the client will check
+  // that a log event exists but its content (the envelope it contains)
+  // will not be inspected. This is used for the UMA test which does
+  // not use an Envelope proto.
+  explicit FakeHTTPClient(bool do_not_check_log_event = false)
+      : do_not_check_log_event_(do_not_check_log_event) {}
+
   std::future<StatusOr<clearcut::HTTPResponse>> Post(
       clearcut::HTTPRequest request,
       std::chrono::steady_clock::time_point _ignored) {
@@ -153,16 +162,7 @@ class FakeHTTPClient : public clearcut::HTTPClient {
     EXPECT_GT(req.log_event_size(), 0);
     for (auto event : req.log_event()) {
       EXPECT_TRUE(event.HasExtension(LogEventExtension::ext));
-      auto log_event = event.GetExtension(LogEventExtension::ext);
-      Envelope recovered_envelope;
-      EXPECT_TRUE(decrypter.DecryptMessage(
-          log_event.cobalt_encrypted_envelope(), &recovered_envelope));
-      EXPECT_EQ(1, recovered_envelope.batch_size());
-      EXPECT_EQ(kClearcutMetricId,
-                recovered_envelope.batch(0).meta_data().metric_id());
-      FakeSystemData::CheckSystemProfile(recovered_envelope);
-      observation_count +=
-          recovered_envelope.batch(0).encrypted_observation_size();
+      CheckLogEvent(decrypter, event.GetExtension(LogEventExtension::ext));
     }
     send_call_count++;
 
@@ -177,8 +177,24 @@ class FakeHTTPClient : public clearcut::HTTPClient {
     return response_promise.get_future();
   }
 
+  void CheckLogEvent(
+      const util::MessageDecrypter& decrypter,
+      const cobalt::clearcut_extensions::LogEventExtension& log_event) {
+    if (do_not_check_log_event_) return;
+    Envelope recovered_envelope;
+    EXPECT_TRUE(decrypter.DecryptMessage(log_event.cobalt_encrypted_envelope(),
+                                         &recovered_envelope));
+    EXPECT_EQ(1, recovered_envelope.batch_size());
+    EXPECT_EQ(kClearcutMetricId,
+              recovered_envelope.batch(0).meta_data().metric_id());
+    FakeSystemData::CheckSystemProfile(recovered_envelope);
+    observation_count +=
+        recovered_envelope.batch(0).encrypted_observation_size();
+  }
+
   int send_call_count = 0;
   int observation_count = 0;
+  bool do_not_check_log_event_;
 };
 }  // namespace
 
@@ -206,6 +222,13 @@ class ShippingManagerTest : public ::testing::Test {
       shipping_manager_.reset(new LegacyShippingManager(
           size_params, schedule_params, envelope_maker_params,
           send_retryer_params, send_retryer_.get()));
+    } else if (metric_id == kUMAMetricId) {
+      auto http_client = std::make_unique<FakeHTTPClient>(true);
+      http_client_ = http_client.get();
+      shipping_manager_.reset(new ClearcutUMAShippingManager(
+          size_params, schedule_params,
+          std::make_unique<clearcut::ClearcutUploader>(
+              "https://test.com", std::move(http_client))));
     } else {
       auto http_client = std::make_unique<FakeHTTPClient>();
       http_client_ = http_client.get();
@@ -760,6 +783,31 @@ TEST_F(ShippingManagerTest, SendObservationToClearcut) {
 
   // Ensure we sent stuff to clearcut.
   CheckHTTPCallCount(1, 2);
+
+  // Ensure nothing was sent to legacy.
+  CheckCallCount(0, 0);
+}
+
+TEST_F(ShippingManagerTest, SendObservationToUMAViaClearcut) {
+  // Init with a very long time for the regular schedule interval but
+  // zero for the minimum interval so the test doesn't have to wait.
+  Init(kMaxSeconds, std::chrono::seconds::zero(), kUMAMetricId);
+
+  // Add some observations for UMA clearcut
+  std::map<uint32_t, uint64_t> distribution = {{1u, 10ul}, {10u, 20ul}};
+  Encoder::Result result = encoder_.EncodeIntBucketDistribution(
+      kUMAMetricId, kNoOpEncodingId, distribution);
+  shipping_manager_->AddObservation(*result.observation,
+                                    std::move(result.metadata));
+
+  // Request send soon.
+  shipping_manager_->RequestSendSoon();
+
+  // Wait for both Observations to be sent.
+  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+
+  // Ensure we sent stuff to clearcut.
+  CheckHTTPCallCount(1, 0);
 
   // Ensure nothing was sent to legacy.
   CheckCallCount(0, 0);
