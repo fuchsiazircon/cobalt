@@ -26,15 +26,21 @@ EnvelopeMaker::EnvelopeMaker(const std::string& analyzer_public_key_pem,
                              const std::string& shuffler_public_key_pem,
                              EncryptedMessage::EncryptionScheme shuffler_scheme,
                              size_t max_bytes_each_observation,
-                             size_t max_num_bytes)
+                             size_t max_num_bytes, size_t max_observations)
     : encrypt_to_analyzer_(analyzer_public_key_pem, analyzer_scheme),
       encrypt_to_shuffler_(shuffler_public_key_pem, shuffler_scheme),
       max_bytes_each_observation_(max_bytes_each_observation),
-      max_num_bytes_(max_num_bytes) {}
+      max_num_bytes_(max_num_bytes),
+      max_observations_(max_observations) {}
 
 EnvelopeMaker::AddStatus EnvelopeMaker::AddObservation(
     const Observation& observation,
     std::unique_ptr<ObservationMetadata> metadata) {
+  if (num_observations_ >= max_observations_) {
+    VLOG(4) << "Envelope full.";
+    return kEnvelopeFull;
+  }
+
   EncryptedMessage encrypted_message;
   if (encrypt_to_analyzer_.Encrypt(observation, &encrypted_message)) {
     // "+1" below is for the |scheme| field of EncryptedMessage.
@@ -54,6 +60,7 @@ EnvelopeMaker::AddStatus EnvelopeMaker::AddObservation(
     }
 
     num_bytes_ = new_num_bytes;
+    num_observations_++;
     // Put the encrypted observation into the appropriate ObservationBatch.
     GetBatch(std::move(metadata))
         ->add_encrypted_observation()
