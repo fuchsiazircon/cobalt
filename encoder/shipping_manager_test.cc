@@ -5,6 +5,7 @@
 #include "encoder/shipping_manager.h"
 
 #include <chrono>
+#include <map>
 #include <memory>
 #include <set>
 #include <string>
@@ -14,6 +15,7 @@
 #include "./clearcut_extensions.pb.h"
 #include "./gtest.h"
 #include "./logging.h"
+#include "./observation.pb.h"
 #include "config/client_config.h"
 #include "encoder/client_secret.h"
 #include "encoder/encoder.h"
@@ -156,16 +158,7 @@ class FakeHTTPClient : public clearcut::HTTPClient {
     EXPECT_GT(req.log_event_size(), 0);
     for (auto event : req.log_event()) {
       EXPECT_TRUE(event.HasExtension(LogEventExtension::ext));
-      auto log_event = event.GetExtension(LogEventExtension::ext);
-      Envelope recovered_envelope;
-      EXPECT_TRUE(decrypter.DecryptMessage(
-          log_event.cobalt_encrypted_envelope(), &recovered_envelope));
-      EXPECT_EQ(1, recovered_envelope.batch_size());
-      EXPECT_EQ(kClearcutMetricId,
-                recovered_envelope.batch(0).meta_data().metric_id());
-      FakeSystemData::CheckSystemProfile(recovered_envelope);
-      observation_count +=
-          recovered_envelope.batch(0).encrypted_observation_size();
+      CheckLogEvent(decrypter, event.GetExtension(LogEventExtension::ext));
     }
     send_call_count++;
 
@@ -180,9 +173,48 @@ class FakeHTTPClient : public clearcut::HTTPClient {
     return response_promise.get_future();
   }
 
+  virtual void CheckLogEvent(
+      const util::MessageDecrypter& decrypter,
+      const cobalt::clearcut_extensions::LogEventExtension& log_event) {
+    CHECK(false) << "This should never happen!";
+  }
+
   int send_call_count = 0;
   int observation_count = 0;
 };
+
+class FakeHTTPClientForV1 : public FakeHTTPClient {
+ public:
+  void CheckLogEvent(const util::MessageDecrypter& decrypter,
+                     const cobalt::clearcut_extensions::LogEventExtension&
+                         log_event) override {
+    Envelope recovered_envelope;
+    EXPECT_TRUE(decrypter.DecryptMessage(log_event.cobalt_encrypted_envelope(),
+                                         &recovered_envelope));
+    EXPECT_EQ(1, recovered_envelope.batch_size());
+    EXPECT_EQ(kClearcutMetricId,
+              recovered_envelope.batch(0).meta_data().metric_id());
+    FakeSystemData::CheckSystemProfile(recovered_envelope);
+    observation_count +=
+        recovered_envelope.batch(0).encrypted_observation_size();
+  }
+};
+
+class FakeHTTPClientForUMA : public FakeHTTPClient {
+ public:
+  void CheckLogEvent(const util::MessageDecrypter& decrypter,
+                     const cobalt::clearcut_extensions::LogEventExtension&
+                         log_event) override {
+    EXPECT_TRUE(log_event.has_uma_envelope());
+    cobalt::UMAEnvelope uma_envelope = log_event.uma_envelope();
+    for (auto batch_iter = uma_envelope.batch().begin();
+         uma_envelope.batch().end() != batch_iter; batch_iter++) {
+      observation_count += batch_iter->histograms_size();
+    }
+    return;
+  }
+};
+
 }  // namespace
 
 class ShippingManagerTest : public ::testing::Test {
@@ -208,8 +240,15 @@ class ShippingManagerTest : public ::testing::Test {
       shipping_manager_.reset(new LegacyShippingManager(
           schedule_params, &observation_store_, &encrypt_to_shuffler_,
           send_retryer_params, send_retryer_.get()));
+    } else if (metric_id == kUMAMetricId) {
+      auto http_client = std::make_unique<FakeHTTPClientForUMA>();
+      http_client_ = http_client.get();
+      shipping_manager_.reset(new ClearcutUMAShippingManager(
+          schedule_params, &observation_store_,
+          std::make_unique<clearcut::ClearcutUploader>(
+              "https://test.com", std::move(http_client))));
     } else {
-      auto http_client = std::make_unique<FakeHTTPClient>();
+      auto http_client = std::make_unique<FakeHTTPClientForV1>();
       http_client_ = http_client.get();
       shipping_manager_.reset(new ClearcutV1ShippingManager(
           schedule_params, &observation_store_, &encrypt_to_shuffler_,
@@ -657,6 +696,82 @@ TEST_F(ShippingManagerTest, SendObservationToClearcut) {
 
   // Ensure nothing was sent to legacy.
   CheckCallCount(0, 0);
+}
+
+TEST_F(ShippingManagerTest, SendObservationToUMAViaClearcut) {
+  // Init with a very long time for the regular schedule interval but
+  // zero for the minimum interval so the test doesn't have to wait.
+  Init(kMaxSeconds, std::chrono::seconds::zero(), kUMAMetricId);
+
+  // Add some observations for UMA clearcut
+  Encoder::Result result = encoder_.EncodeIntBucketDistribution(
+      kUMAMetricId, kNoOpEncodingId, {{1u, 10ul}, {10u, 20ul}});
+  EXPECT_EQ(Encoder::kOK, result.status);
+  auto message = std::make_unique<EncryptedMessage>();
+  EXPECT_TRUE(encrypt_to_analyzer_.Encrypt(*result.observation, message.get()));
+  EXPECT_EQ(ObservationStore::kOk,
+            observation_store_.AddEncryptedObservation(
+                std::move(message), std::move(result.metadata)));
+
+  result = encoder_.EncodeIntBucketDistribution(kUMAMetricId, kNoOpEncodingId,
+                                                {{2u, 10ul}, {3u, 20ul}});
+  EXPECT_EQ(Encoder::kOK, result.status);
+  message = std::make_unique<EncryptedMessage>();
+  EXPECT_TRUE(encrypt_to_analyzer_.Encrypt(*result.observation, message.get()));
+  EXPECT_EQ(ObservationStore::kOk,
+            observation_store_.AddEncryptedObservation(
+                std::move(message), std::move(result.metadata)));
+
+  shipping_manager_->NotifyObservationsAdded();
+
+  // Request send soon.
+  shipping_manager_->RequestSendSoon();
+
+  // Wait for both Observations to be sent.
+  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+
+  // Ensure we sent stuff to UMA via clearcut.
+  CheckHTTPCallCount(1, 2);
+
+  // Ensure nothing was sent to legacy.
+  CheckCallCount(0, 0);
+}
+
+TEST_F(ShippingManagerTest, TrySendingNonHistogramsToUMA) {
+  // Init with a very long time for the regular schedule interval but
+  // zero for the minimum interval so the test doesn't have to wait.
+  Init(kMaxSeconds, std::chrono::seconds::zero(), kUMAMetricId);
+
+  // Try to add an integer observation.
+  Encoder::Result result =
+      encoder_.EncodeInt(kUMAMetricId, kNoOpEncodingId, 50);
+  EXPECT_EQ(Encoder::kOK, result.status);
+  auto message = std::make_unique<EncryptedMessage>();
+  EXPECT_TRUE(encrypt_to_analyzer_.Encrypt(*result.observation, message.get()));
+  EXPECT_EQ(ObservationStore::kOk,
+            observation_store_.AddEncryptedObservation(
+                std::move(message), std::move(result.metadata)));
+
+  // Add a histogram observation.
+  result = encoder_.EncodeIntBucketDistribution(kUMAMetricId, kNoOpEncodingId,
+                                                {{1u, 10ul}, {10u, 20ul}});
+  EXPECT_EQ(Encoder::kOK, result.status);
+  message = std::make_unique<EncryptedMessage>();
+  EXPECT_TRUE(encrypt_to_analyzer_.Encrypt(*result.observation, message.get()));
+  EXPECT_EQ(ObservationStore::kOk,
+            observation_store_.AddEncryptedObservation(
+                std::move(message), std::move(result.metadata)));
+
+  shipping_manager_->NotifyObservationsAdded();
+
+  // Request send soon.
+  shipping_manager_->RequestSendSoon();
+
+  // Wait for the Observation to be sent if it is.
+  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+
+  // Ensure we sent only one observation.
+  CheckHTTPCallCount(1, 1);
 }
 
 }  // namespace encoder
