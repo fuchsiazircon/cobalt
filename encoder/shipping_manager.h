@@ -72,12 +72,12 @@ class ShippingManager {
     // size of the accumulated, unsent Observation data exceeds 60% of this
     // value. If the size of the accumulated, unsent Observation data reaches
     // this value then ShippingManager will not accept any more Observations:
-    // AddObservation() will return kFull, until ShippingManager is able to send
-    // the accumulated Observations to the Shuffler.
+    // AddObservation() will return kFull, until ShippingManager is able to
+    // send the accumulated Observations to the Shuffler.
     //
-    // min_envelope_send_size: ShippingManager will attempt to combine Envelopes
-    // with sizes smaller than this value (in bytes) into Envelopes whose size
-    // exceeds this value prior to sending to the Shuffler.
+    // min_envelope_send_size: ShippingManager will attempt to combine
+    // Envelopes with sizes smaller than this value (in bytes) into Envelopes
+    // whose size exceeds this value prior to sending to the Shuffler.
     //
     // REQUIRED:
     // 0 <= max_bytes_per_observation <= max_bytes_per_envelope <=
@@ -96,6 +96,7 @@ class ShippingManager {
 
    private:
     friend class ShippingManager;
+    friend class ClearcutUMAShippingManager;
     size_t max_bytes_per_observation_;
     size_t max_bytes_per_envelope_;
     size_t max_bytes_total_;
@@ -469,6 +470,22 @@ class ClearcutV1ShippingManager : public ShippingManager {
   ClearcutV1ShippingManager(
       const SizeParams& size_params, const ScheduleParams& scheduling_params,
       const EnvelopeMakerParams& envelope_maker_params,
+      std::unique_ptr<::clearcut::ClearcutUploader> clearcut);
+
+ private:
+  void SendEnvelopeToBackend(
+      std::unique_ptr<EnvelopeMaker> envelope_to_send,
+      std::deque<std::unique_ptr<EnvelopeMaker>>* envelopes_that_failed);
+
+  std::mutex clearcut_mutex_;
+  std::unique_ptr<::clearcut::ClearcutUploader> clearcut_;
+};
+
+// This ShippingManager sends histogram observations to UMA via Clearcut.
+class ClearcutUMAShippingManager : public ShippingManager {
+ public:
+  ClearcutUMAShippingManager(
+      const SizeParams& size_params, const ScheduleParams& scheduling_params,
       std::unique_ptr<::clearcut::ClearcutUploader> clearcut);
 
  private:
