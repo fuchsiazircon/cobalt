@@ -329,6 +329,22 @@ class ClearcutV1ShippingManager : public ShippingManager {
   std::unique_ptr<::clearcut::ClearcutUploader> clearcut_;
 };
 
+// This ShippingManager sends histogram observations to UMA via Clearcut.
+class ClearcutUMAShippingManager : public ShippingManager {
+ public:
+  ClearcutUMAShippingManager(
+      const ScheduleParams& scheduling_params,
+      ObservationStore* observation_store,
+      std::unique_ptr<::clearcut::ClearcutUploader> clearcut);
+
+ private:
+  std::unique_ptr<ObservationStore::EnvelopeHolder> SendEnvelopeToBackend(
+      std::unique_ptr<ObservationStore::EnvelopeHolder> envelope_to_send);
+
+  std::mutex clearcut_mutex_;
+  std::unique_ptr<::clearcut::ClearcutUploader> clearcut_;
+};
+
 }  // namespace encoder
 }  // namespace cobalt
 
