@@ -206,14 +206,18 @@ message ObservationMetadata {
   // ObservationMetadata.
   SystemProfile system_profile = 5;
 
-  // A ShufflerBackend specifies which backend to use.
+  // ShufflerBackend enumerates the Cobalt server-side pipeline endpoints
+  // where Observations may be sent. Some of the pipelines make use of a
+  // Shuffler.
   enum ShufflerBackend {
     // The legacy GRPC GKE backend
     LEGACY_BACKEND = 0;
     // The first version of the clearcut backend.
     V1_BACKEND = 1;
+    // The temporary entry point for the UMA pipeline.
+    UMA_TMP_PIPELINE = 2;
   }
-  // Specifies a destination where observations should be sent.
+  // Specifies the destination where this observation should be sent.
   ShufflerBackend backend = 6;
 }
 
