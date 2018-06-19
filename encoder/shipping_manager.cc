@@ -25,6 +25,74 @@ std::string ToString(const std::chrono::system_clock::time_point& t) {
   std::time_t time_struct = std::chrono::system_clock::to_time_t(t);
   return std::ctime(&time_struct);
 }
+
+void DistributionToHistogram(const BucketDistribution& distribution,
+                             Histogram* histogram) {
+  for (auto iter = distribution.counts().begin();
+       distribution.counts().end() != iter; iter++) {
+    auto bucket = histogram->add_buckets();
+    bucket->set_bucket_index(iter->first);
+    bucket->set_count(iter->second);
+  }
+}
+
+bool ObservationBatchToHistogramBatch(const ObservationBatch& observation_batch,
+                                      HistogramBatch* histogram_batch) {
+  histogram_batch->mutable_meta_data()->CopyFrom(observation_batch.meta_data());
+  for (auto iter = observation_batch.encrypted_observation().begin();
+       observation_batch.encrypted_observation().end() != iter; iter++) {
+    if (iter->scheme() != EncryptedMessage::NONE) {
+      LOG(ERROR) << "Cobalt ShippingManager: Observations sent to UMA must be "
+                    "unencrypted.";
+      return false;
+    }
+
+    Observation observation;
+    if (!observation.ParseFromString(iter->ciphertext())) {
+      LOG(ERROR) << "Cobalt ShippingManager: Could not parse observation.";
+      return false;
+    }
+
+    if (observation.parts_size() != 1) {
+      LOG(ERROR) << "Cobalt ShippingManager: Observations sent to UMA must "
+                    "have only one part.";
+      return false;
+    }
+
+    auto part_iter = observation.parts().cbegin();
+    if (!part_iter->second.has_unencoded()) {
+      LOG(ERROR) << "Cobalt ShippingManager: Observations sent to UMA must be "
+                    "unencoded.";
+      return false;
+    }
+
+    if (!part_iter->second.unencoded()
+             .unencoded_value()
+             .has_int_bucket_distribution()) {
+      LOG(ERROR) << "Cobalt ShippingManager: Observations sent to UMA must be "
+                    "of the integer bucket type.";
+      return false;
+    }
+
+    auto distribution = part_iter->second.unencoded()
+                            .unencoded_value()
+                            .int_bucket_distribution();
+    DistributionToHistogram(distribution, histogram_batch->add_histograms());
+  }
+  return true;
+}
+
+bool EnvelopeToUMAEnvelope(const Envelope& envelope,
+                           UMAEnvelope* histogram_observation) {
+  for (auto iter = envelope.batch().begin(); envelope.batch().end() != iter;
+       iter++) {
+    if (!ObservationBatchToHistogramBatch(*iter,
+                                          histogram_observation->add_batch())) {
+      return false;
+    }
+  }
+  return true;
+}
 }  // namespace
 
 // Definition of the static constant declared in shipping_manager.h.
@@ -354,6 +422,49 @@ ClearcutV1ShippingManager::SendEnvelopeToBackend(
 
   VLOG(4) << "Cobalt send to Shuffler failed: (" << status.error_code() << ") "
           << status.error_message()
+          << ". Observations have been re-enqueued for later.";
+  return envelope_to_send;
+}
+
+ClearcutUMAShippingManager::ClearcutUMAShippingManager(
+    const ScheduleParams& scheduling_params,
+    ObservationStore* observation_store,
+    std::unique_ptr<clearcut::ClearcutUploader> clearcut)
+    : ShippingManager(scheduling_params, observation_store, nullptr),
+      clearcut_(std::move(clearcut)) {}
+
+std::unique_ptr<ObservationStore::EnvelopeHolder>
+ClearcutUMAShippingManager::SendEnvelopeToBackend(
+    std::unique_ptr<EnvelopeHolder> envelope_to_send) {
+  const Envelope& envelope = envelope_to_send->GetEnvelope();
+
+  auto log_extension = std::make_unique<LogEventExtension>();
+  if (!EnvelopeToUMAEnvelope(envelope, log_extension->mutable_uma_envelope())) {
+    LOG(ERROR) << "ClearcutUMAShippingManager: Could not translate Envelope to "
+                  "UMAEnvelope.";
+    return nullptr;
+  }
+
+  VLOG(5) << "ShippingManager worker: Sending Envelope of size "
+          << envelope_to_send->Size() << " bytes to UMA via Clearcut.";
+
+  clearcut::LogRequest request;
+  request.set_log_source(clearcut::kFuchsiaCobaltUMAInputDevel);
+  request.add_log_event()->SetAllocatedExtension(LogEventExtension::ext,
+                                                 log_extension.release());
+
+  util::Status status;
+  {
+    std::lock_guard<std::mutex> lock(clearcut_mutex_);
+    status = clearcut_->UploadEvents(&request);
+  }
+  if (status.ok()) {
+    VLOG(4) << "ClearcutUMAShippingManager::SendEnvelopeToBackend: OK";
+    return nullptr;
+  }
+
+  VLOG(4) << "Cobalt send to UMA via Clearcut failed: (" << status.error_code()
+          << ") " << status.error_message()
           << ". Observations have been re-enqueued for later.";
   return envelope_to_send;
 }
