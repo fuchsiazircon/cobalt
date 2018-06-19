@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package cobalt;
+
+option go_package = "cobalt";
+
+// An instance of a metric encoded as a histogram.
+// HistogramObservation(s) are sent by the Cobalt client and are the input
+// to the Cobalt-UMA integration pipeline.
+// See go/cobalt-uma
+message HistogramObservation {
+  // The metadata for the histogram observation.
+  ObservationMetadata meta_data = 1;
+
+  // The per-bucket data.
+  message Bucket {
+    // The meaning of bucket index is defined by the metric's configuration.
+    uint32 bucket_index = 1;
+
+    // The number of entries in the bucket.
+    uint64 count = 2;
+  }
+  repeated Bucket buckets = 2;
+}

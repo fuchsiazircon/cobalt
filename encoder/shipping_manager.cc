@@ -450,6 +450,51 @@ void ClearcutV1ShippingManager::SendEnvelopeToBackend(
   envelopes_that_failed->emplace_back(std::move(envelope_to_send));
 }
 
+ClearcutUMAShippingManager::ClearcutUMAShippingManager(
+    const SizeParams &size_params, const ScheduleParams &scheduling_params,
+    std::unique_ptr<clearcut::ClearcutUploader> clearcut)
+    : ShippingManager(size_params, scheduling_params,
+                      EnvelopeMakerParams("", EncryptedMessage::NONE, "",
+                                          EncryptedMessage::NONE)),
+      clearcut_(std::move(clearcut)) {}
+
+void ClearcutUMAShippingManager::SendOneEnvelope(
+    std::deque<std::unique_ptr<EnvelopeMaker>> *envelopes_that_failed) {
+  std::unique_ptr<EnvelopeMaker> envelope_to_send =
+      std::move(envelopes_to_send_.front());
+
+  auto log_extension = std::make_unique<LogEventExtension>();
+  if (!envelope_to_send->MakeEncryptedEnvelope(
+          log_extension->mutable_cobalt_encrypted_envelope())) {
+    // TODO(azani) log
+    // Drop on floor.
+    return;
+  }
+
+  // Try to send;
+
+  size_t envelope_to_send_size = 0;
+  while (!envelopes_to_send_.empty() &&
+         envelope_to_send_size < size_params_.min_envelope_send_size_ &&
+         envelope_to_send_size + envelopes_to_send_.front()->size() <=
+             size_params_.max_bytes_per_envelope_) {
+    envelopes_to_send_.pop_front();
+    if (!envelope_to_send) {
+      envelope_to_send = std::move(next);
+    } else {
+      envelope_to_send->MergeOutOf(next.get());
+    }
+    envelope_to_send_size = envelope_to_send->size();
+  }
+  if (!envelope_to_send || envelope_to_send_size == 0) {
+    VLOG(3) << "ShippingManager worker: There are no Observations to send.";
+    return;
+  }
+
+  SendEnvelopeToBackend(std::move(envelope_to_send), envelopes_that_failed);
+  return;
+}
+
 void ShippingManager::WaitUntilIdle(std::chrono::seconds max_wait) {
   auto locked = lock();
   if (locked->fields->shut_down || locked->fields->idle) {

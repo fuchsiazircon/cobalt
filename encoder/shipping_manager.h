@@ -295,8 +295,8 @@ class ShippingManager {
   void SendAllEnvelopes();
 
   // Helper method used by Run(). Does not assume mutex_ lock is held.
-  void SendOneEnvelope(
-      std::deque<std::unique_ptr<EnvelopeMaker>>* envelopes_that_failed);
+  virtual void SendOneEnvelope(
+      std::deque<std::unique_ptr<EnvelopeMaker>> *envelopes_that_failed);
 
   virtual void SendEnvelopeToBackend(
       std::unique_ptr<EnvelopeMaker> envelope_to_send,
@@ -472,6 +472,20 @@ class ClearcutV1ShippingManager : public ShippingManager {
   void SendEnvelopeToBackend(
       std::unique_ptr<EnvelopeMaker> envelope_to_send,
       std::deque<std::unique_ptr<EnvelopeMaker>>* envelopes_that_failed);
+
+  std::mutex clearcut_mutex_;
+  std::unique_ptr<::clearcut::ClearcutUploader> clearcut_;
+};
+
+class ClearcutUMAShippingManager : public ShippingManager {
+public:
+  ClearcutUMAShippingManager(
+      const SizeParams &size_params, const ScheduleParams &scheduling_params,
+      std::unique_ptr<::clearcut::ClearcutUploader> clearcut);
+
+private:
+  void SendOneEnvelope(
+      std::deque<std::unique_ptr<EnvelopeMaker>> *envelopes_that_failed);
 
   std::mutex clearcut_mutex_;
   std::unique_ptr<::clearcut::ClearcutUploader> clearcut_;

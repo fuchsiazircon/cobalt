@@ -12,5 +12,6 @@ message LogEventExtension {
 
   oneof value {
     cobalt.EncryptedMessage cobalt_encrypted_envelope = 705;
+    cobalt.CobaltHistogram cobalt_histogram = 717;
   }
 }
