@@ -28,6 +28,19 @@ metric_configs:
   parts:
     Part1:
 
+- id: 3
+  name: "UMA"
+  time_zone_policy: UTC
+  backend: UMA_TMP_PIPELINE
+  parts:
+    Part1:
+      data_type: INT
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 10
+          step_size: 5
+
 ################################################################################
 #  EncodingConfigs
 ################################################################################
