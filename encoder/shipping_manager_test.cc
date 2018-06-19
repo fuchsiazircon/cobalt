@@ -14,6 +14,7 @@
 #include "./clearcut_extensions.pb.h"
 #include "./gtest.h"
 #include "./logging.h"
+#include "./observation.pb.h"
 #include "config/client_config.h"
 #include "encoder/client_secret.h"
 #include "encoder/encoder.h"
@@ -206,6 +207,13 @@ class ShippingManagerTest : public ::testing::Test {
       shipping_manager_.reset(new LegacyShippingManager(
           size_params, schedule_params, envelope_maker_params,
           send_retryer_params, send_retryer_.get()));
+    } else if (metric_id == kUMAMetricId) {
+      auto http_client = std::make_unique<FakeHTTPClient>();
+      http_client_ = http_client.get();
+      shipping_manager_.reset(new ClearcutUMAShippingManager(
+          size_params, schedule_params,
+          std::make_unique<clearcut::ClearcutUploader>(
+              "https://test.com", std::move(http_client))));
     } else {
       auto http_client = std::make_unique<FakeHTTPClient>();
       http_client_ = http_client.get();
@@ -750,6 +758,31 @@ TEST_F(ShippingManagerTest, SendObservationToClearcut) {
   // Add some observations for clearcut
   EXPECT_EQ(ShippingManager::kOk, AddObservation(40, kClearcutMetricId));
   EXPECT_EQ(ShippingManager::kOk, AddObservation(41, kClearcutMetricId));
+
+  // Request send soon.
+  shipping_manager_->RequestSendSoon();
+
+  // Wait for both Observations to be sent.
+  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+
+  // Ensure we sent stuff to clearcut.
+  CheckHTTPCallCount(1, 2);
+
+  // Ensure nothing was sent to legacy.
+  CheckCallCount(0, 0);
+}
+
+TEST_F(ShippingManagerTest, SendObservationToUMAViaClearcut) {
+  // Init with a very long time for the regular schedule interval but
+  // zero for the minimum interval so the test doesn't have to wait.
+  Init(kMaxSeconds, std::chrono::seconds::zero(), kUMAMetricId);
+
+  // Add some observations for UMA clearcut
+  std::map<uint32_t, uint64_t> distribution = {{1u, 10ul}, {10u, 20ul}};
+  Encoder::Result result = encoder_.EncodeIntBucketDistribution(
+      kUMAMetricId, kNoOpEncodingId, distribution);
+  shipping_manager_->AddObservation(*result.observation,
+                                    std::move(result.metadata));
 
   // Request send soon.
   shipping_manager_->RequestSendSoon();

@@ -617,6 +617,7 @@ cobalt_make_protobuf_cpp_lib(cobalt_proto_lib
                              COBALT_PROTO_HDRS
                              false
                              encrypted_message
+                             histogram_observation
                              observation
                              clearcut_extensions)
 
@@ -625,6 +626,7 @@ cobalt_protobuf_generate_go(generate_cobalt_pb_go_files
                             COBALT_PB_GO_FILES
                             false
                             encrypted_message
+                            histogram_observation
                             observation
                             clearcut_extensions)
 add_dependencies(generate_cobalt_pb_go_files
