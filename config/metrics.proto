@@ -174,14 +174,18 @@ message Metric {
   // ObservationBatch.
   repeated SystemProfileField system_profile_field = 8;
 
-  // A ShufflerBackend specifies which backend an observation should be sent to.
+  // ShufflerBackend enumerates the Cobalt server-side pipeline endpoints where
+  // Observations may be sent. Some of the pipelines make use of a Shuffler.
   enum ShufflerBackend {
     // The legacy GRPC GKE backend
     LEGACY_BACKEND = 0;
     // The first version of the clearcut backend.
     V1_BACKEND = 1;
+    // The temporary entry point for the UMA pipeline.
+    UMA_TMP_PIPELINE = 2;
   }
-  // Specifies a destination where observations should be sent.
+  // Specifies the destination where observations for this metric should be
+  // sent.
   ShufflerBackend backend = 9;
 
   // A TimeZonePolicy specifies how the day_index of an Observation should

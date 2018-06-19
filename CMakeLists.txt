@@ -670,7 +670,8 @@ set_source_files_properties(third_party/clearcut/clearcut.pb.h PROPERTIES GENERA
 cobalt_make_protobuf_cpp_lib(clearcut_extensions_proto_lib
                              CLEARCUT_EXTENSIONS_PROTO_HDRS
                              false
-                             clearcut_extensions)
+                             clearcut_extensions
+                             histogram_observation)
 target_link_libraries(clearcut_extensions_proto_lib
                       clearcut)
 
