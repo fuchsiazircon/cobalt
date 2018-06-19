@@ -75,50 +75,52 @@ class EnvelopeMaker {
   // is not too large by itself, but adding the additional observation would
   // cause the sum of the sizes of all added Observations to be greater than
   // this value.
-  EnvelopeMaker(const std::string& analyzer_public_key_pem,
-                EncryptedMessage::EncryptionScheme analyzer_scheme,
-                const std::string& shuffler_public_key_pem,
-                EncryptedMessage::EncryptionScheme shuffler_scheme,
-                size_t max_bytes_each_observation = SIZE_MAX,
-                size_t max_num_bytes = SIZE_MAX);
+   EnvelopeMaker(const std::string &analyzer_public_key_pem,
+                 EncryptedMessage::EncryptionScheme analyzer_scheme,
+                 const std::string &shuffler_public_key_pem,
+                 EncryptedMessage::EncryptionScheme shuffler_scheme,
+                 size_t max_bytes_each_observation = SIZE_MAX,
+                 size_t max_num_bytes = SIZE_MAX,
+                 size_t max_observations = SIZE_MAX);
 
-  // The status of an AddObservation() call.
-  enum AddStatus {
-    // AddObservation() succeeded.
-    kOk = 0,
+   // The status of an AddObservation() call.
+   enum AddStatus {
+     // AddObservation() succeeded.
+     kOk = 0,
 
-    // The Observation was not added to the Envelope because it is
-    // too big.
-    kObservationTooBig,
+     // The Observation was not added to the Envelope because it is
+     // too big.
+     kObservationTooBig,
 
-    // The Observation was not added to the Envelope because the
-    // envelope is full. The Observation itself is not too big
-    // to be added otherwise.
-    kEnvelopeFull,
+     // The Observation was not added to the Envelope because the
+     // envelope is full. The Observation itself is not too big
+     // to be added otherwise.
+     kEnvelopeFull,
 
-    // The Observation was not added to the Envelope because the encryption
-    // failed.
-    kEncryptionFailed
-  };
+     // The Observation was not added to the Envelope because the encryption
+     // failed.
+     kEncryptionFailed
+   };
 
-  AddStatus AddObservation(const Observation& observation,
-                           std::unique_ptr<ObservationMetadata> metadata);
+   AddStatus AddObservation(const Observation &observation,
+                            std::unique_ptr<ObservationMetadata> metadata);
 
-  // Populates |*encrypted_message| with the encryption of the current
-  // value of the Envelope. Returns true for success or false for failure.
-  bool MakeEncryptedEnvelope(EncryptedMessage* encrypted_message) const;
+   // Populates |*encrypted_message| with the encryption of the current
+   // value of the Envelope. Returns true for success or false for failure.
+   bool MakeEncryptedEnvelope(EncryptedMessage *encrypted_message) const;
 
-  // Gives direct read-only access to the internal instance of Envelope.
-  const Envelope& envelope() const { return envelope_; }
+   // Gives direct read-only access to the internal instance of Envelope.
+   const Envelope &envelope() const { return envelope_; }
 
-  bool Empty() const { return envelope_.batch_size() == 0; }
+   bool Empty() const { return envelope_.batch_size() == 0; }
 
-  void Clear() {
-    SystemProfile* saved_profile = envelope_.release_system_profile();
-    envelope_.Clear();
-    envelope_.set_allocated_system_profile(saved_profile);
-    batch_map_.clear();
-    num_bytes_ = 0;
+   void Clear() {
+     SystemProfile *saved_profile = envelope_.release_system_profile();
+     envelope_.Clear();
+     envelope_.set_allocated_system_profile(saved_profile);
+     batch_map_.clear();
+     num_bytes_ = 0;
+     num_observations_ = 0;
   }
 
   // Moves the contents out of |*other| and merges it into |*this|.
@@ -151,9 +153,11 @@ class EnvelopeMaker {
   // Keeps a running total of the sum of the sizes of the encrypted Observations
   // contained in |envelope_|;
   size_t num_bytes_ = 0;
+  size_t num_observations_ = 0;
 
   const size_t max_bytes_each_observation_;
   const size_t max_num_bytes_;
+  const size_t max_observations_;
 };
 
 }  // namespace encoder
