@@ -30,6 +30,7 @@
 #include "config/encoding_config.h"
 #include "encoder/encoder.h"
 #include "encoder/envelope_maker.h"
+#include "encoder/memory_observation_store.h"
 #include "encoder/project_context.h"
 #include "encoder/send_retryer.h"
 #include "encoder/shuffler_client.h"
@@ -47,8 +48,11 @@ using config::MetricRegistry;
 using encoder::ClearcutV1ShippingManager;
 using encoder::ClientSecret;
 using encoder::Encoder;
+using encoder::EncryptionManager;
 using encoder::EnvelopeMaker;
 using encoder::LegacyShippingManager;
+using encoder::MemoryObservationStore;
+using encoder::ObservationStore;
 using encoder::ProjectContext;
 using encoder::ShippingDispatcher;
 using encoder::ShippingManager;
@@ -552,31 +556,33 @@ TestApp::TestApp(
       shuffler_client_(shuffler_client),
       send_retryer_(new SendRetryer(shuffler_client_.get())),
       system_data_(std::move(system_data)),
+      encryption_manager_(
+          new EncryptionManager(analyzer_public_key_pem, analyzer_scheme,
+                                shuffler_public_key_pem, shuffler_scheme)),
+      legacy_store_(new MemoryObservationStore(
+          encryption_manager_.get(), kMaxBytesPerObservation,
+          kMaxBytesPerEnvelope, kMaxBytesTotal, kMinEnvelopeSendSize)),
+      v1_store_(new MemoryObservationStore(
+          encryption_manager_.get(), kMaxBytesPerObservation,
+          kMaxBytesPerEnvelope, kMaxBytesTotal, kMinEnvelopeSendSize)),
       shipping_dispatcher_(new ShippingDispatcher()),
       ostream_(ostream) {
-  auto size_params =
-      ShippingManager::SizeParams(kMaxBytesPerObservation, kMaxBytesPerEnvelope,
-                                  kMaxBytesTotal, kMinEnvelopeSendSize);
   // By using (kMaxSeconds, 0) here we are effectively putting the
   // ShippingDispatcher in manual mode. It will never send
   // automatically and it will send immediately in response to
   // RequestSendSoon().
   auto schedule_params = ShippingManager::ScheduleParams(
       ShippingManager::kMaxSeconds, std::chrono::seconds(0));
-  auto envelope_maker_params = ShippingManager::EnvelopeMakerParams(
-      analyzer_public_key_pem, analyzer_scheme, shuffler_public_key_pem,
-      shuffler_scheme);
   auto send_retryer_params = ShippingManager::SendRetryerParams(
       kInitialRpcDeadline, kDeadlinePerSendAttempt);
-  shipping_dispatcher_->Register(
-      ObservationMetadata::LEGACY_BACKEND,
-      std::make_unique<LegacyShippingManager>(
-          size_params, schedule_params, envelope_maker_params,
-          send_retryer_params, send_retryer_.get()));
+  shipping_dispatcher_->Register(ObservationMetadata::LEGACY_BACKEND,
+                                 std::make_unique<LegacyShippingManager>(
+                                     schedule_params, legacy_store_.get(),
+                                     send_retryer_params, send_retryer_.get()));
   shipping_dispatcher_->Register(
       ObservationMetadata::V1_BACKEND,
       std::make_unique<ClearcutV1ShippingManager>(
-          size_params, schedule_params, envelope_maker_params,
+          schedule_params, v1_store_.get(),
           std::make_unique<clearcut::ClearcutUploader>(
               FLAGS_clearcut_endpoint,
               std::make_unique<util::clearcut::CurlHTTPClient>())));
@@ -639,15 +645,8 @@ void TestApp::SendAndQuit() {
 
 void TestApp::SendAccumulatedObservations() {
   if (skip_shuffler_) {
-    auto envelope_maker = shipping_dispatcher_->TakeActiveEnvelopeMaker(
-        ObservationMetadata::LEGACY_BACKEND);
-    if (!envelope_maker.ok()) {
-      VLOG(2) << "Unable to retrieve active envelope maker "
-              << envelope_maker.status().error_message();
-      return;
-    }
-    analyzer_client_->SendToAnalyzer(
-        envelope_maker.ConsumeValueOrDie()->envelope());
+    auto envelope_maker = legacy_store_->GetEnvelopeContainer();
+    analyzer_client_->SendToAnalyzer(envelope_maker->ReadEnvelope());
   } else {
     SendToShuffler();
   }
