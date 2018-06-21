@@ -30,6 +30,7 @@
 #include "config/encoding_config.h"
 #include "encoder/encoder.h"
 #include "encoder/envelope_maker.h"
+#include "encoder/memory_observation_store.h"
 #include "encoder/project_context.h"
 #include "encoder/send_retryer.h"
 #include "encoder/shuffler_client.h"
@@ -47,8 +48,12 @@ using config::MetricRegistry;
 using encoder::ClearcutV1ShippingManager;
 using encoder::ClientSecret;
 using encoder::Encoder;
+using encoder::EncryptionManager;
 using encoder::EnvelopeMaker;
 using encoder::LegacyShippingManager;
+using encoder::MemoryObservationStore;
+using encoder::ObservationStore;
+using encoder::ObservationStoreDispatcher;
 using encoder::ProjectContext;
 using encoder::ShippingDispatcher;
 using encoder::ShippingManager;
@@ -552,31 +557,43 @@ TestApp::TestApp(
       shuffler_client_(shuffler_client),
       send_retryer_(new SendRetryer(shuffler_client_.get())),
       system_data_(std::move(system_data)),
+      encryption_manager_(
+          new EncryptionManager(analyzer_public_key_pem, analyzer_scheme,
+                                shuffler_public_key_pem, shuffler_scheme)),
+      store_dispatcher_(new ObservationStoreDispatcher()),
       shipping_dispatcher_(new ShippingDispatcher()),
       ostream_(ostream) {
-  auto size_params =
-      ShippingManager::SizeParams(kMaxBytesPerObservation, kMaxBytesPerEnvelope,
-                                  kMaxBytesTotal, kMinEnvelopeSendSize);
+  store_dispatcher_->Register(ObservationMetadata::LEGACY_BACKEND,
+                              std::make_unique<MemoryObservationStore>(
+                                  kMaxBytesPerObservation, kMaxBytesPerEnvelope,
+                                  kMaxBytesTotal, kMinEnvelopeSendSize));
+  store_dispatcher_->Register(ObservationMetadata::V1_BACKEND,
+                              std::make_unique<MemoryObservationStore>(
+                                  kMaxBytesPerObservation, kMaxBytesPerEnvelope,
+                                  kMaxBytesTotal, kMinEnvelopeSendSize));
+
   // By using (kMaxSeconds, 0) here we are effectively putting the
   // ShippingDispatcher in manual mode. It will never send
   // automatically and it will send immediately in response to
   // RequestSendSoon().
   auto schedule_params = ShippingManager::ScheduleParams(
       ShippingManager::kMaxSeconds, std::chrono::seconds(0));
-  auto envelope_maker_params = ShippingManager::EnvelopeMakerParams(
-      analyzer_public_key_pem, analyzer_scheme, shuffler_public_key_pem,
-      shuffler_scheme);
   auto send_retryer_params = ShippingManager::SendRetryerParams(
       kInitialRpcDeadline, kDeadlinePerSendAttempt);
   shipping_dispatcher_->Register(
       ObservationMetadata::LEGACY_BACKEND,
       std::make_unique<LegacyShippingManager>(
-          size_params, schedule_params, envelope_maker_params,
-          send_retryer_params, send_retryer_.get()));
+          schedule_params,
+          store_dispatcher_->store(ObservationMetadata::LEGACY_BACKEND)
+              .ConsumeValueOrDie(),
+          encryption_manager_.get(), send_retryer_params, send_retryer_.get()));
   shipping_dispatcher_->Register(
       ObservationMetadata::V1_BACKEND,
       std::make_unique<ClearcutV1ShippingManager>(
-          size_params, schedule_params, envelope_maker_params,
+          schedule_params,
+          store_dispatcher_->store(ObservationMetadata::V1_BACKEND)
+              .ConsumeValueOrDie(),
+          encryption_manager_.get(),
           std::make_unique<clearcut::ClearcutUploader>(
               FLAGS_clearcut_endpoint,
               std::make_unique<util::clearcut::CurlHTTPClient>())));
@@ -639,15 +656,16 @@ void TestApp::SendAndQuit() {
 
 void TestApp::SendAccumulatedObservations() {
   if (skip_shuffler_) {
-    auto envelope_maker = shipping_dispatcher_->TakeActiveEnvelopeMaker(
-        ObservationMetadata::LEGACY_BACKEND);
-    if (!envelope_maker.ok()) {
-      VLOG(2) << "Unable to retrieve active envelope maker "
-              << envelope_maker.status().error_message();
+    auto observation_store_or =
+        store_dispatcher_->store(ObservationMetadata::LEGACY_BACKEND);
+    if (!observation_store_or.ok()) {
+      VLOG(2) << "Unabel to retrieve LEGACY ObservationStore "
+              << observation_store_or.status().error_message();
       return;
     }
-    analyzer_client_->SendToAnalyzer(
-        envelope_maker.ConsumeValueOrDie()->envelope());
+    auto envelope_maker =
+        observation_store_or.ConsumeValueOrDie()->GetNextEnvelopeContainer();
+    analyzer_client_->SendToAnalyzer(envelope_maker->ReadEnvelope());
   } else {
     SendToShuffler();
   }
@@ -721,18 +739,31 @@ bool TestApp::EncodeAsNewClient(const std::vector<uint32_t> encoding_config_ids,
   // Add the observation to the EnvelopeMaker. For the sake of testing
   // idempotency of the AddObservation() operation, we add the same Observation
   // multiple times.
-  ShippingManager::Status status;
+  ObservationStore::StoreStatus status;
   for (size_t i = 0; i < FLAGS_num_adds_per_observation; i++) {
     uint64_t random_id;
     std::memcpy(&random_id, result.observation->random_id().data(),
                 sizeof(random_id));
     VLOG(5) << "Adding observation with random_id=" << random_id;
-    status = shipping_dispatcher_->AddObservation(
-        *result.observation, std::unique_ptr<ObservationMetadata>(
-                                 new ObservationMetadata(*result.metadata)));
+    auto message = std::make_unique<EncryptedMessage>();
+    if (!encryption_manager_->EncryptToAnalyzer(*result.observation,
+                                                message.get())) {
+      LOG(ERROR) << "AddObservation() unable to encrypt message. metric_id="
+                 << metric_;
+      return false;
+    }
+    auto status_or = store_dispatcher_->AddEncryptedObservation(
+        std::move(message), std::unique_ptr<ObservationMetadata>(
+                                new ObservationMetadata(*result.metadata)));
+    if (!status_or.ok()) {
+      LOG(ERROR) << "Unable to AddEncryptedObservation: "
+                 << status_or.status().error_message();
+      return false;
+    }
+    status = status_or.ConsumeValueOrDie();
   }
 
-  if (status != ShippingManager::kOk) {
+  if (status != ObservationStore::kOk) {
     LOG(ERROR) << "AddObservation() failed with status " << status
                << ". metric_id=" << metric_;
     return false;
@@ -766,10 +797,26 @@ bool TestApp::EncodeStringAsNewClient(const std::string value) {
     return false;
   }
 
+  auto message = std::make_unique<EncryptedMessage>();
+  if (!encryption_manager_->EncryptToAnalyzer(*result.observation,
+                                              message.get())) {
+    LOG(ERROR) << "AddObservation() unable to encrypt message. metric_id="
+               << metric_;
+    return false;
+  }
+
   // Add the observation to the ShippingDispatcher.
-  auto status = shipping_dispatcher_->AddObservation(
-      *result.observation, std::move(result.metadata));
-  if (status != ShippingManager::kOk) {
+  auto status_or = store_dispatcher_->AddEncryptedObservation(
+      std::move(message), std::unique_ptr<ObservationMetadata>(
+                              new ObservationMetadata(*result.metadata)));
+  if (!status_or.ok()) {
+    LOG(ERROR) << "Unable to AddEncryptedObservation: "
+               << status_or.status().error_message();
+    return false;
+  }
+
+  auto status = status_or.ConsumeValueOrDie();
+  if (status != ObservationStore::kOk) {
     LOG(ERROR) << "AddObservation() failed with status " << status
                << ". metric_id=" << metric_;
     return false;
@@ -802,10 +849,27 @@ bool TestApp::EncodeIntAsNewClient(int64_t value) {
                << ". value=" << value;
     return false;
   }
+
+  auto message = std::make_unique<EncryptedMessage>();
+  if (!encryption_manager_->EncryptToAnalyzer(*result.observation,
+                                              message.get())) {
+    LOG(ERROR) << "AddObservation() unable to encrypt message. metric_id="
+               << metric_;
+    return false;
+  }
+
   // Add the observation to the ShippingDispatcher.
-  auto status = shipping_dispatcher_->AddObservation(
-      *result.observation, std::move(result.metadata));
-  if (status != ShippingManager::kOk) {
+  auto status_or = store_dispatcher_->AddEncryptedObservation(
+      std::move(message), std::unique_ptr<ObservationMetadata>(
+                              new ObservationMetadata(*result.metadata)));
+  if (!status_or.ok()) {
+    LOG(ERROR) << "Unable to AddEncryptedObservation: "
+               << status_or.status().error_message();
+    return false;
+  }
+
+  auto status = status_or.ConsumeValueOrDie();
+  if (status != ObservationStore::kOk) {
     LOG(ERROR) << "AddObservation() failed with status " << status
                << ". metric_id=" << metric_;
     return false;
@@ -832,10 +896,27 @@ bool TestApp::EncodeIndexAsNewClient(uint32_t index) {
                << ". index=" << index;
     return false;
   }
+
+  auto message = std::make_unique<EncryptedMessage>();
+  if (!encryption_manager_->EncryptToAnalyzer(*result.observation,
+                                              message.get())) {
+    LOG(ERROR) << "AddObservation() unable to encrypt message. metric_id="
+               << metric_;
+    return false;
+  }
+
   // Add the observation to the ShippingDispatcher.
-  auto status = shipping_dispatcher_->AddObservation(
-      *result.observation, std::move(result.metadata));
-  if (status != ShippingManager::kOk) {
+  auto status_or = store_dispatcher_->AddEncryptedObservation(
+      std::move(message), std::unique_ptr<ObservationMetadata>(
+                              new ObservationMetadata(*result.metadata)));
+  if (!status_or.ok()) {
+    LOG(ERROR) << "Unable to AddEncryptedObservation: "
+               << status_or.status().error_message();
+    return false;
+  }
+
+  auto status = status_or.ConsumeValueOrDie();
+  if (status != ObservationStore::kOk) {
     LOG(ERROR) << "AddObservation() failed with status " << status
                << ". metric_id=" << metric_;
     return false;
