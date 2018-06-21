@@ -22,6 +22,30 @@
       "revId": "6644ac47ed75b2284d0dfdf2fe93fc0ac0ae543a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d3901b5_68054895",
+        "filename": "config/metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-21T22:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "602da884_1f3f26b2",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 16
+      },
+      "revId": "6644ac47ed75b2284d0dfdf2fe93fc0ac0ae543a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
