@@ -17,6 +17,7 @@
 
 #include "./logging.h"
 #include "encoder/envelope_maker.h"
+#include "encoder/observation_store.h"
 #include "encoder/send_retryer.h"
 #include "encoder/shuffler_client.h"
 #include "third_party/clearcut/uploader.h"
@@ -53,55 +54,6 @@ using send_retryer::SendRetryerInterface;
 // Cobalt to collect metrics will make use of this single instance.
 class ShippingManager {
  public:
-  // Parameters passed to the ShippingManager constructor that control its
-  // behavior with respect to the size of the data stored in memory and
-  // sent using gRPC.
-  class SizeParams {
-   public:
-    // max_bytes_per_observation: AddObservation() will return
-    // kObservationTooBig if the given Observation's serialized size is bigger
-    // than this.
-
-    // max_bytes_per_envelope: When collecting Observations into Envelopes,
-    // ShippingManager will not build an Envelope larger than this size. Since
-    // ShippingManager sends a single Envelope in a gRPC request, this value
-    // should be used to ensure that ShippingManager does not exceed the
-    // maximum gRPC message size.
-    //
-    // max_bytes_total: ShippingManager will perform an expedited send if the
-    // size of the accumulated, unsent Observation data exceeds 60% of this
-    // value. If the size of the accumulated, unsent Observation data reaches
-    // this value then ShippingManager will not accept any more Observations:
-    // AddObservation() will return kFull, until ShippingManager is able to send
-    // the accumulated Observations to the Shuffler.
-    //
-    // min_envelope_send_size: ShippingManager will attempt to combine Envelopes
-    // with sizes smaller than this value (in bytes) into Envelopes whose size
-    // exceeds this value prior to sending to the Shuffler.
-    //
-    // REQUIRED:
-    // 0 <= max_bytes_per_observation <= max_bytes_per_envelope <=
-    // max_bytes_total
-    // 0 <= min_envelope_send_size <= max_bytes_per_envelope
-    SizeParams(size_t max_bytes_per_observation, size_t max_bytes_per_envelope,
-               size_t max_bytes_total, size_t min_envelope_send_size)
-        : max_bytes_per_observation_(max_bytes_per_observation),
-          max_bytes_per_envelope_(max_bytes_per_envelope),
-          max_bytes_total_(max_bytes_total),
-          min_envelope_send_size_(min_envelope_send_size) {
-      CHECK_LE(max_bytes_per_observation_, max_bytes_per_envelope_);
-      CHECK_LE(max_bytes_per_envelope_, max_bytes_total_);
-      CHECK_LE(min_envelope_send_size_, max_bytes_per_envelope_);
-    }
-
-   private:
-    friend class ShippingManager;
-    size_t max_bytes_per_observation_;
-    size_t max_bytes_per_envelope_;
-    size_t max_bytes_total_;
-    size_t min_envelope_send_size_;
-  };
-
   // Use this constant instead of std::chrono::seconds::max() in
   // ScheduleParams below in order to effectively set the wait time to
   // infinity.
@@ -137,28 +89,6 @@ class ShippingManager {
     std::chrono::seconds min_interval_;
   };
 
-  // Parameters passed to the ShippingManager constructor that will be used
-  // to construct EnvelopeMakers. See the documentation of the
-  // EnvelopeMaker constructor.
-  class EnvelopeMakerParams {
-   public:
-    EnvelopeMakerParams(std::string analyzer_public_key_pem,
-                        EncryptedMessage::EncryptionScheme analyzer_scheme,
-                        std::string shuffler_public_key_pem,
-                        EncryptedMessage::EncryptionScheme shuffler_scheme)
-        : analyzer_public_key_pem_(analyzer_public_key_pem),
-          analyzer_scheme_(analyzer_scheme),
-          shuffler_public_key_pem_(shuffler_public_key_pem),
-          shuffler_scheme_(shuffler_scheme) {}
-
-   private:
-    friend class ShippingManager;
-    std::string analyzer_public_key_pem_;
-    EncryptedMessage::EncryptionScheme analyzer_scheme_;
-    std::string shuffler_public_key_pem_;
-    EncryptedMessage::EncryptionScheme shuffler_scheme_;
-  };
-
   // Parameters passed to the ShippingManager constructor that will be passed
   // to the method SendRetryer::SendToShuffler(). See the documentation of
   // that method.
@@ -185,11 +115,11 @@ class ShippingManager {
   // scheduling_params: These control the ShippingManager's behavior with
   // respect to scheduling sends.
   //
-  // envelope_maker_params: Used when the ShippingManager needs to construct
-  // and EnvelopeMaker.
-  ShippingManager(const SizeParams& size_params,
+  // observation_store: The ObservationStore used for storing and retrieving
+  // observations.
+  ShippingManager(size_t min_envelope_send_size,
                   const ScheduleParams& scheduling_params,
-                  const EnvelopeMakerParams& envelope_maker_params);
+                  ObservationStore* observation_store);
 
   // The destructor will stop the worker thread and wait for it to stop
   // before exiting.
@@ -267,10 +197,6 @@ class ShippingManager {
   // that state to never be entered.
   void WaitUntilWorkerWaiting(std::chrono::seconds max_wait);
 
-  // Returns the active EnvelopeMaker via move leaving the active EnvelopeMaker
-  // empty. This method is most likely only useful in a test.
-  std::unique_ptr<EnvelopeMaker> TakeActiveEnvelopeMaker();
-
   // These diagnostic stats are mostly useful in a testing environment but
   // may possibly prove useful in production also.
   size_t num_send_attempts();
@@ -296,18 +222,20 @@ class ShippingManager {
 
   // Helper method used by Run(). Does not assume mutex_ lock is held.
   void SendOneEnvelope(
-      std::deque<std::unique_ptr<EnvelopeMaker>>* envelopes_that_failed);
+      std::deque<std::unique_ptr<ObservationStore::EnvelopeRef>>*
+          envelopes_that_failed);
 
   virtual void SendEnvelopeToBackend(
-      std::unique_ptr<EnvelopeMaker> envelope_to_send,
-      std::deque<std::unique_ptr<EnvelopeMaker>>* envelopes_that_failed) = 0;
+      std::unique_ptr<ObservationStore::EnvelopeRef> envelope_to_send,
+      std::deque<std::unique_ptr<ObservationStore::EnvelopeRef>>*
+          envelopes_that_failed) = 0;
 
-  const SizeParams size_params_;
+  const size_t min_envelope_send_size_;
 
-  // When the active EnvelopeMaker surpasses this size (in bytes) we invoke
-  // RequestSendSoon(). This value is set to 0.6 * max_bytes_per_envelope_
-  // so that it is unlikely that we ever need to return kFull because the
-  // active Envelope is full.
+  // When the active ObservationStore::EnvelopeRef surpasses this size (in
+  // bytes) we invoke RequestSendSoon(). This value is set to 0.6 *
+  // max_bytes_per_envelope_ so that it is unlikely that we ever need to return
+  // kFull because the active Envelope is full.
   const size_t envelope_send_threshold_size_;
 
   // When the total amount of Observation data surpasses this size
@@ -317,14 +245,14 @@ class ShippingManager {
   const size_t total_bytes_send_threshold_;
 
   const ScheduleParams schedule_params_;
-  const EnvelopeMakerParams envelope_maker_params_;
 
  private:
   // Variables accessed only by the worker thread. These are not
   // protected by a mutex.
   std::chrono::system_clock::time_point next_scheduled_send_time_;
 
-  std::deque<std::unique_ptr<EnvelopeMaker>> envelopes_to_send_;
+  std::deque<std::unique_ptr<ObservationStore::EnvelopeRef>> envelopes_to_send_;
+  ObservationStore* observation_store_;
 
  protected:
   send_retryer::CancelHandle cancel_handle_;  // Not protected by a mutex. Only
@@ -344,9 +272,6 @@ class ShippingManager {
     // threads. These are protected by |mutex|.
 
     bool expedited_send_requested = false;
-
-    // This is the EnvelopeMaker into which new Observations are added.
-    std::unique_ptr<EnvelopeMaker> active_envelope_maker;
 
     // RequestSendSoon() enqueues callbacks here just in case
     // active_envelope_maker is not empty. These callbacks will be invoked
@@ -424,11 +349,6 @@ class ShippingManager {
   }
 
  private:
-  // Does the work of TakeActiveEnvelopeMaker() and assumes that the
-  // fields->mutex lock is held.
-  std::unique_ptr<EnvelopeMaker> TakeActiveEnvelopeMakerLockHeld(
-      MutexProtectedFields* fields);
-
   // Does the work of RequestSendSoon() and assumes that the fields->mutex lock
   // is held.
   void RequestSendSoonLockHeld(MutexProtectedFields* fields);
@@ -445,9 +365,9 @@ class LegacyShippingManager : public ShippingManager {
   // send_retryer: The instance of |SendRetryerInterface| encapsulated by
   // this ShippingManager. ShippingManager does not take ownership of
   // send_retryer which must outlive ShippingManager.
-  LegacyShippingManager(const SizeParams& size_params,
+  LegacyShippingManager(size_t min_envelope_send_size,
                         const ScheduleParams& scheduling_params,
-                        const EnvelopeMakerParams& envelope_maker_params,
+                        ObservationStore* observation_store,
                         const SendRetryerParams send_retryer_params,
                         SendRetryerInterface* send_retryer);
 
@@ -457,21 +377,23 @@ class LegacyShippingManager : public ShippingManager {
   SendRetryerInterface* send_retryer_;  // not owned
 
   void SendEnvelopeToBackend(
-      std::unique_ptr<EnvelopeMaker> envelope_to_send,
-      std::deque<std::unique_ptr<EnvelopeMaker>>* envelopes_that_failed);
+      std::unique_ptr<ObservationStore::EnvelopeRef> envelope_to_send,
+      std::deque<std::unique_ptr<ObservationStore::EnvelopeRef>>*
+          envelopes_that_failed);
 };
 
 class ClearcutV1ShippingManager : public ShippingManager {
  public:
   ClearcutV1ShippingManager(
-      const SizeParams& size_params, const ScheduleParams& scheduling_params,
-      const EnvelopeMakerParams& envelope_maker_params,
+      size_t min_envelope_send_size, const ScheduleParams& scheduling_params,
+      ObservationStore* observation_store,
       std::unique_ptr<::clearcut::ClearcutUploader> clearcut);
 
  private:
   void SendEnvelopeToBackend(
-      std::unique_ptr<EnvelopeMaker> envelope_to_send,
-      std::deque<std::unique_ptr<EnvelopeMaker>>* envelopes_that_failed);
+      std::unique_ptr<ObservationStore::EnvelopeRef> envelope_to_send,
+      std::deque<std::unique_ptr<ObservationStore::EnvelopeRef>>*
+          envelopes_that_failed);
 
   std::mutex clearcut_mutex_;
   std::unique_ptr<::clearcut::ClearcutUploader> clearcut_;

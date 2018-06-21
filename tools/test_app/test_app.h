@@ -208,6 +208,9 @@ class TestApp {
   std::unique_ptr<encoder::send_retryer::SendRetryer> send_retryer_;
   std::unique_ptr<encoder::SystemData> system_data_;
   std::unique_ptr<encoder::ShippingDispatcher> shipping_dispatcher_;
+  std::unique_ptr<encoder::EncryptionManager> encryption_manager_;
+  std::unique_ptr<encoder::ObservationStore> legacy_store_;
+  std::unique_ptr<encoder::ObservationStore> v1_store_;
   std::ostream* ostream_;
 };
 
