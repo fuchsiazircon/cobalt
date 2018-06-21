@@ -86,9 +86,9 @@ class FakeSystemData : public SystemDataInterface {
 class EnvelopeMakerTest : public ::testing::Test {
  public:
   EnvelopeMakerTest()
-      : envelope_maker_(
-            new EnvelopeMaker(kAnalyzerPublicKey, EncryptedMessage::NONE,
-                              kShufflerPublicKey, EncryptedMessage::NONE)),
+      : encryption_manager_(kAnalyzerPublicKey, EncryptedMessage::NONE,
+                            kShufflerPublicKey, EncryptedMessage::NONE),
+        envelope_maker_(new EnvelopeMaker(&encryption_manager_)),
         project_(GetTestProject()),
         encoder_(project_, ClientSecret::GenerateNewSecret(),
                  &fake_system_data_) {
@@ -103,8 +103,7 @@ class EnvelopeMakerTest : public ::testing::Test {
       size_t max_num_bytes = SIZE_MAX) {
     std::unique_ptr<EnvelopeMaker> return_val = std::move(envelope_maker_);
     envelope_maker_.reset(new EnvelopeMaker(
-        kAnalyzerPublicKey, EncryptedMessage::NONE, kShufflerPublicKey,
-        EncryptedMessage::NONE, max_bytes_each_observation, max_num_bytes));
+        &encryption_manager_, max_bytes_each_observation, max_num_bytes));
     return return_val;
   }
 
@@ -127,15 +126,19 @@ class EnvelopeMakerTest : public ::testing::Test {
     ASSERT_NE(nullptr, result.metadata);
 
     // Add the Observation to the EnvelopeMaker
-    size_t size_before_add = envelope_maker_->size();
+    size_t size_before_add = envelope_maker_->Size();
+    auto encrypted_message = std::make_unique<EncryptedMessage>();
+    ASSERT_TRUE(encryption_manager_.EncryptToAnalyzer(*result.observation,
+                                                      encrypted_message.get()));
     ASSERT_EQ(expected_status,
-              envelope_maker_->AddObservation(*result.observation,
-                                              std::move(result.metadata)));
-    size_t size_after_add = envelope_maker_->size();
+              envelope_maker_->AddEncryptedObservation(
+                  std::move(encrypted_message), std::move(result.metadata)));
+    size_t size_after_add = envelope_maker_->Size();
     EXPECT_EQ(expected_size_change, size_after_add - size_before_add) << value;
 
     // Check the number of batches currently in the envelope.
-    ASSERT_EQ(expected_num_batches, envelope_maker_->envelope().batch_size());
+    ASSERT_EQ(expected_num_batches,
+              envelope_maker_->ReadEnvelope().batch_size());
 
     if (expected_status != EnvelopeMaker::kOk) {
       return;
@@ -143,7 +146,7 @@ class EnvelopeMakerTest : public ::testing::Test {
 
     // Check the ObservationMetadata of the expected batch.
     const auto& batch =
-        envelope_maker_->envelope().batch(expected_this_batch_index);
+        envelope_maker_->ReadEnvelope().batch(expected_this_batch_index);
     const auto& metadata = batch.meta_data();
     EXPECT_EQ(kCustomerId, metadata.customer_id());
     EXPECT_EQ(kProjectId, metadata.project_id());
@@ -291,6 +294,7 @@ class EnvelopeMakerTest : public ::testing::Test {
   }
 
  protected:
+  EncryptionManager encryption_manager_;
   FakeSystemData fake_system_data_;
   std::unique_ptr<EnvelopeMaker> envelope_maker_;
   std::shared_ptr<ProjectContext> project_;
@@ -351,14 +355,14 @@ TEST_F(EnvelopeMakerTest, MergeOutOf) {
 
   // EnvelopeMaker 1 should have three batches for Metrics 1, 2, 3
   EXPECT_FALSE(envelope_maker1->Empty());
-  ASSERT_EQ(3, envelope_maker1->envelope().batch_size());
+  ASSERT_EQ(3, envelope_maker1->ReadEnvelope().batch_size());
 
   // Iterate through each of the batches and check it.
   for (uint index = 0; index < 3; index++) {
     // Batch 0 and 2 should have 10 encrypted observations and batch
     // 1 should have 20 because batch 1 from EnvelopeMaker 2 was merged
     // into batch 1 of EnvelopeMaker 1.
-    auto& batch = envelope_maker1->envelope().batch(index);
+    auto& batch = envelope_maker1->ReadEnvelope().batch(index);
     EXPECT_EQ(index + 1, batch.meta_data().metric_id());
     auto expected_num_observations = (index == 1 ? 20 : 10);
     ASSERT_EQ(expected_num_observations, batch.encrypted_observation_size());
@@ -477,7 +481,7 @@ TEST_F(EnvelopeMakerTest, EnvelopeFull) {
                          expected_this_batch_size++,
                          expected_observation_num_bytes, EnvelopeMaker::kOk);
   }
-  EXPECT_EQ(950u, envelope_maker_->size());
+  EXPECT_EQ(950u, envelope_maker_->Size());
 
   // If we try to add an observation of more than 100 bytes we should
   // get kObservationTooBig.
