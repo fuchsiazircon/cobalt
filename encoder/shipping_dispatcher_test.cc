@@ -20,6 +20,7 @@
 namespace cobalt {
 namespace encoder {
 
+typedef ObservationStore::EnvelopeRef EnvelopeRef;
 typedef ObservationMetadata::ShufflerBackend ShufflerBackend;
 using config::ClientConfig;
 using tensorflow_statusor::StatusOr;
@@ -122,13 +123,12 @@ class FakeShippingManager : public ShippingManager {
                                         kMaxBytesPerEnvelope, kMaxBytesTotal,
                                         kMinEnvelopeSendSize),
             ShippingManager::ScheduleParams(schedule_interval, min_interval),
-            ShippingManager::EnvelopeMakerParams("", EncryptedMessage::NONE, "",
-                                                 EncryptedMessage::NONE)),
+            nullptr),
         envelopes_sent_(0) {}
 
   void SendEnvelopeToBackend(
-      std::unique_ptr<EnvelopeMaker> envelope_to_send,
-      std::deque<std::unique_ptr<EnvelopeMaker>>* envelopes_that_failed) {
+      std::unique_ptr<EnvelopeRef> envelope_to_send,
+      std::deque<std::unique_ptr<EnvelopeRef>>* envelopes_that_failed) {
     std::lock_guard<std::mutex> lock(mutex_);
     envelopes_sent_ += 1;
   }

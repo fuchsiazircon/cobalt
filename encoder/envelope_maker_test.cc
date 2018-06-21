@@ -86,9 +86,9 @@ class FakeSystemData : public SystemDataInterface {
 class EnvelopeMakerTest : public ::testing::Test {
  public:
   EnvelopeMakerTest()
-      : envelope_maker_(
-            new EnvelopeMaker(kAnalyzerPublicKey, EncryptedMessage::NONE,
-                              kShufflerPublicKey, EncryptedMessage::NONE)),
+      : encrypt_to_analyzer_(kAnalyzerPublicKey, EncryptedMessage::NONE),
+        envelope_maker_(
+            new EnvelopeMaker(kShufflerPublicKey, EncryptedMessage::NONE)),
         project_(GetTestProject()),
         encoder_(project_, ClientSecret::GenerateNewSecret(),
                  &fake_system_data_) {
@@ -102,9 +102,9 @@ class EnvelopeMakerTest : public ::testing::Test {
       size_t max_bytes_each_observation = SIZE_MAX,
       size_t max_num_bytes = SIZE_MAX) {
     std::unique_ptr<EnvelopeMaker> return_val = std::move(envelope_maker_);
-    envelope_maker_.reset(new EnvelopeMaker(
-        kAnalyzerPublicKey, EncryptedMessage::NONE, kShufflerPublicKey,
-        EncryptedMessage::NONE, max_bytes_each_observation, max_num_bytes));
+    envelope_maker_.reset(
+        new EnvelopeMaker(kShufflerPublicKey, EncryptedMessage::NONE,
+                          max_bytes_each_observation, max_num_bytes));
     return return_val;
   }
 
@@ -128,9 +128,12 @@ class EnvelopeMakerTest : public ::testing::Test {
 
     // Add the Observation to the EnvelopeMaker
     size_t size_before_add = envelope_maker_->size();
+    auto encrypted_message = std::make_unique<EncryptedMessage>();
+    ASSERT_TRUE(encrypt_to_analyzer_.Encrypt(*result.observation,
+                                             encrypted_message.get()));
     ASSERT_EQ(expected_status,
-              envelope_maker_->AddObservation(*result.observation,
-                                              std::move(result.metadata)));
+              envelope_maker_->AddEncryptedObservation(
+                  std::move(encrypted_message), std::move(result.metadata)));
     size_t size_after_add = envelope_maker_->size();
     EXPECT_EQ(expected_size_change, size_after_add - size_before_add) << value;
 
@@ -291,6 +294,7 @@ class EnvelopeMakerTest : public ::testing::Test {
   }
 
  protected:
+  util::EncryptedMessageMaker encrypt_to_analyzer_;
   FakeSystemData fake_system_data_;
   std::unique_ptr<EnvelopeMaker> envelope_maker_;
   std::shared_ptr<ProjectContext> project_;

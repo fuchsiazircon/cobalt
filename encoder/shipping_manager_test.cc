@@ -198,19 +198,17 @@ class ShippingManagerTest : public ::testing::Test {
         kMinEnvelopeSendSize);
     ShippingManager::ScheduleParams schedule_params(schedule_interval,
                                                     min_interval);
-    ShippingManager::EnvelopeMakerParams envelope_maker_params(
-        "", EncryptedMessage::NONE, "", EncryptedMessage::NONE);
     ShippingManager::SendRetryerParams send_retryer_params(
         kInitialRpcDeadline, kDeadlinePerSendAttempt);
     if (metric_id == kDefaultMetricId) {
-      shipping_manager_.reset(new LegacyShippingManager(
-          size_params, schedule_params, envelope_maker_params,
-          send_retryer_params, send_retryer_.get()));
+      shipping_manager_.reset(
+          new LegacyShippingManager(size_params, schedule_params, nullptr,
+                                    send_retryer_params, send_retryer_.get()));
     } else {
       auto http_client = std::make_unique<FakeHTTPClient>();
       http_client_ = http_client.get();
       shipping_manager_.reset(new ClearcutV1ShippingManager(
-          size_params, schedule_params, envelope_maker_params,
+          size_params, schedule_params, nullptr,
           std::make_unique<clearcut::ClearcutUploader>(
               "https://test.com", std::move(http_client))));
     }
