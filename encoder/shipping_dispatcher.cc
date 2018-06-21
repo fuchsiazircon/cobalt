@@ -113,13 +113,6 @@ util::Status ShippingDispatcher::last_send_status(ShufflerBackend backend) {
   return ConvertToStatus(m->last_send_status());
 }
 
-StatusOr<std::unique_ptr<EnvelopeMaker>>
-ShippingDispatcher::TakeActiveEnvelopeMaker(ShufflerBackend backend) {
-  ShippingManager* m;
-  CB_ASSIGN_OR_RETURN(m, manager(backend));
-  return m->TakeActiveEnvelopeMaker();
-}
-
 size_t ShippingDispatcher::NumSendAttempts() {
   size_t result = 0;
   for (auto& manager : shipping_managers_) {

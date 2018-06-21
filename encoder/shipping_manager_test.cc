@@ -17,6 +17,7 @@
 #include "config/client_config.h"
 #include "encoder/client_secret.h"
 #include "encoder/encoder.h"
+#include "encoder/memory_observation_store.h"
 #include "encoder/project_context.h"
 // Generated from shipping_manager_test_config.yaml
 #include "encoder/shipping_manager_test_config.h"
@@ -185,7 +186,12 @@ class FakeHTTPClient : public clearcut::HTTPClient {
 class ShippingManagerTest : public ::testing::Test {
  public:
   ShippingManagerTest()
-      : project_(GetTestProject()),
+      : encryption_manager_("", EncryptedMessage::NONE, "",
+                            EncryptedMessage::NONE),
+        observation_store_(&encryption_manager_, kMaxBytesPerObservation,
+                           kMaxBytesPerEnvelope, kMaxBytesTotal,
+                           kMinEnvelopeSendSize),
+        project_(GetTestProject()),
         encoder_(project_, ClientSecret::GenerateNewSecret(), &system_data_) {}
 
  protected:
@@ -193,24 +199,19 @@ class ShippingManagerTest : public ::testing::Test {
             std::chrono::seconds min_interval,
             uint32_t metric_id = kDefaultMetricId) {
     send_retryer_.reset(new FakeSendRetryer(metric_id));
-    ShippingManager::SizeParams size_params(
-        kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal,
-        kMinEnvelopeSendSize);
     ShippingManager::ScheduleParams schedule_params(schedule_interval,
                                                     min_interval);
-    ShippingManager::EnvelopeMakerParams envelope_maker_params(
-        "", EncryptedMessage::NONE, "", EncryptedMessage::NONE);
     ShippingManager::SendRetryerParams send_retryer_params(
         kInitialRpcDeadline, kDeadlinePerSendAttempt);
     if (metric_id == kDefaultMetricId) {
-      shipping_manager_.reset(new LegacyShippingManager(
-          size_params, schedule_params, envelope_maker_params,
-          send_retryer_params, send_retryer_.get()));
+      shipping_manager_.reset(
+          new LegacyShippingManager(schedule_params, &observation_store_,
+                                    send_retryer_params, send_retryer_.get()));
     } else {
       auto http_client = std::make_unique<FakeHTTPClient>();
       http_client_ = http_client.get();
       shipping_manager_.reset(new ClearcutV1ShippingManager(
-          size_params, schedule_params, envelope_maker_params,
+          schedule_params, &observation_store_,
           std::make_unique<clearcut::ClearcutUploader>(
               "https://test.com", std::move(http_client))));
     }
@@ -239,6 +240,8 @@ class ShippingManagerTest : public ::testing::Test {
     EXPECT_EQ(expected_observation_count, http_client_->observation_count);
   }
 
+  EncryptionManager encryption_manager_;
+  MemoryObservationStore observation_store_;
   FakeSystemData system_data_;
   std::unique_ptr<FakeSendRetryer> send_retryer_;
   std::unique_ptr<ShippingManager> shipping_manager_;
@@ -778,9 +781,6 @@ TEST_F(ShippingManagerTest, EnsureObservationsNotSentToClearcut) {
 
   // Wait for both Observations to be sent.
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
-
-  // Ensure nothing was sent to clearcut.
-  CheckHTTPCallCount(0, 0);
 
   // Ensure we sent to legacy.
   CheckCallCount(1, 2);
