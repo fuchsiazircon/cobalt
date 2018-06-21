@@ -20,7 +20,9 @@
 #include <unordered_map>
 
 #include "./encrypted_message.pb.h"
+#include "./logging.h"
 #include "./observation.pb.h"
+#include "encoder/observation_store.h"
 #include "util/encrypted_message_util.h"
 
 namespace cobalt {
@@ -46,25 +48,9 @@ namespace encoder {
 //
 // - Call Clear() to remove the Observations from the EnvelopeMaker. Then
 //   the EnvelopeMaker can be used again.
-class EnvelopeMaker {
+class EnvelopeMaker : public ObservationStore::EnvelopeHolder {
  public:
   // Constructor
-  //
-  // |analyzer_public_key_pem| is a PEM encoding of the public key of the
-  // Analyzer used for encrypting Observations that will be sent to the
-  // Analyzer (by way of the Shuffler). It must be appropriate for the
-  // encryption scheme specified by |analyzer_scheme|.
-  //
-  // |analyzer_scheme| The public key encryption scheme to use when encrypting
-  // Observations sent to the Analyzer (by way of the Shuffler).
-  //
-  // |shuffler_public_key_pem| is a PEM encoding of the public key of the
-  // Shuffler used for encrypting Envelopes that will be sent to the
-  // Shuffler. It must be appropriate for the encryption scheme specified by
-  // |shuffler_scheme|.
-  //
-  // |shuffler_scheme| The public key encryption scheme to use when encrypting
-  // Envelopes sent to the Shuffler.
   //
   // |max_bytes_each_observation|. If specified then AddObservation() will
   // return kObservationTooBig if the provided observation's serialized,
@@ -75,41 +61,17 @@ class EnvelopeMaker {
   // is not too large by itself, but adding the additional observation would
   // cause the sum of the sizes of all added Observations to be greater than
   // this value.
-  EnvelopeMaker(const std::string& analyzer_public_key_pem,
-                EncryptedMessage::EncryptionScheme analyzer_scheme,
-                const std::string& shuffler_public_key_pem,
-                EncryptedMessage::EncryptionScheme shuffler_scheme,
-                size_t max_bytes_each_observation = SIZE_MAX,
+  EnvelopeMaker(size_t max_bytes_each_observation = SIZE_MAX,
                 size_t max_num_bytes = SIZE_MAX);
 
-  // The status of an AddObservation() call.
-  enum AddStatus {
-    // AddObservation() succeeded.
-    kOk = 0,
+  ObservationStore::StoreStatus CanAddObservation(
+      EncryptedMessage* message, ObservationMetadata* metadata);
 
-    // The Observation was not added to the Envelope because it is
-    // too big.
-    kObservationTooBig,
+  ObservationStore::StoreStatus AddEncryptedObservation(
+      std::unique_ptr<EncryptedMessage> message,
+      std::unique_ptr<ObservationMetadata> metadata);
 
-    // The Observation was not added to the Envelope because the
-    // envelope is full. The Observation itself is not too big
-    // to be added otherwise.
-    kEnvelopeFull,
-
-    // The Observation was not added to the Envelope because the encryption
-    // failed.
-    kEncryptionFailed
-  };
-
-  AddStatus AddObservation(const Observation& observation,
-                           std::unique_ptr<ObservationMetadata> metadata);
-
-  // Populates |*encrypted_message| with the encryption of the current
-  // value of the Envelope. Returns true for success or false for failure.
-  bool MakeEncryptedEnvelope(EncryptedMessage* encrypted_message) const;
-
-  // Gives direct read-only access to the internal instance of Envelope.
-  const Envelope& envelope() const { return envelope_; }
+  const Envelope& GetEnvelope() override { return envelope_; }
 
   bool Empty() const { return envelope_.batch_size() == 0; }
 
@@ -121,16 +83,15 @@ class EnvelopeMaker {
     num_bytes_ = 0;
   }
 
-  // Moves the contents out of |*other| and merges it into |*this|.
-  // Leaves |*other| empty.
-  void MergeOutOf(EnvelopeMaker* other);
+  void MergeWith(
+      std::unique_ptr<ObservationStore::EnvelopeHolder> other) override;
 
   // Returns an approximation to the size of the Envelope in bytes. This value
   // is the sum of the sizes of the serialized, encrypted Observations contained
   // in the Envelope. But the size of the EncryptedMessage produced by the
   // method MakeEncryptedEnvelope() may be somewhat larger than this because
   // the Envelope itself may be encrypted to the Shuffler.
-  size_t size() { return num_bytes_; }
+  size_t Size() override { return num_bytes_; }
 
  private:
   friend class EnvelopeMakerTest;
@@ -141,8 +102,6 @@ class EnvelopeMaker {
   ObservationBatch* GetBatch(std::unique_ptr<ObservationMetadata> metadata);
 
   Envelope envelope_;
-  util::EncryptedMessageMaker encrypt_to_analyzer_;
-  util::EncryptedMessageMaker encrypt_to_shuffler_;
 
   // The keys of the map are serialized ObservationMetadata. The values
   // are the ObservationBatch containing that Metadata
