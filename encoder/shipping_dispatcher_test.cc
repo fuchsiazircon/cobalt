@@ -13,6 +13,7 @@
 #include "config/client_config.h"
 #include "encoder/client_secret.h"
 #include "encoder/encoder.h"
+#include "encoder/memory_observation_store.h"
 #include "encoder/project_context.h"
 // Generated from shipping_dispatcher_test_config.yaml
 #include "encoder/shipping_dispatcher_test_config.h"
@@ -20,6 +21,7 @@
 namespace cobalt {
 namespace encoder {
 
+typedef ObservationStore::EnvelopeRef EnvelopeRef;
 typedef ObservationMetadata::ShufflerBackend ShufflerBackend;
 using config::ClientConfig;
 using tensorflow_statusor::StatusOr;
@@ -84,35 +86,6 @@ class FakeSystemData : public SystemDataInterface {
   SystemProfile system_profile_;
 };
 
-class FakeHTTPClient : public clearcut::HTTPClient {
- public:
-  explicit FakeHTTPClient(std::set<uint32_t>* seen_event_codes)
-      : clearcut::HTTPClient(), seen_event_codes_(seen_event_codes) {}
-
-  std::future<StatusOr<clearcut::HTTPResponse>> Post(
-      clearcut::HTTPRequest request,
-      std::chrono::steady_clock::time_point _ignored) {
-    clearcut::LogRequest req;
-    req.ParseFromString(request.body);
-    for (auto event : req.log_event()) {
-      seen_event_codes_->insert(event.event_code());
-    }
-
-    clearcut::HTTPResponse response;
-    response.http_code = 200;
-    clearcut::LogResponse resp;
-    resp.SerializeToString(&response.response);
-
-    std::promise<StatusOr<clearcut::HTTPResponse>> response_promise;
-    response_promise.set_value(std::move(response));
-
-    return response_promise.get_future();
-  }
-
- private:
-  std::set<uint32_t>* seen_event_codes_;
-};
-
 class FakeShippingManager : public ShippingManager {
  public:
   FakeShippingManager(std::chrono::seconds schedule_interval,
@@ -122,13 +95,16 @@ class FakeShippingManager : public ShippingManager {
                                         kMaxBytesPerEnvelope, kMaxBytesTotal,
                                         kMinEnvelopeSendSize),
             ShippingManager::ScheduleParams(schedule_interval, min_interval),
-            ShippingManager::EnvelopeMakerParams("", EncryptedMessage::NONE, "",
-                                                 EncryptedMessage::NONE)),
+            &observation_store_),
+        encryption_manager_("", EncryptedMessage::NONE, "",
+                            EncryptedMessage::NONE),
+        observation_store_(&encryption_manager_, kMaxBytesPerObservation,
+                           kMaxBytesPerEnvelope),
         envelopes_sent_(0) {}
 
   void SendEnvelopeToBackend(
-      std::unique_ptr<EnvelopeMaker> envelope_to_send,
-      std::deque<std::unique_ptr<EnvelopeMaker>>* envelopes_that_failed) {
+      std::unique_ptr<EnvelopeRef> envelope_to_send,
+      std::deque<std::unique_ptr<EnvelopeRef>>* envelopes_that_failed) {
     std::lock_guard<std::mutex> lock(mutex_);
     envelopes_sent_ += 1;
   }
@@ -139,6 +115,8 @@ class FakeShippingManager : public ShippingManager {
   }
 
  private:
+  EncryptionManager encryption_manager_;
+  MemoryObservationStore observation_store_;
   std::mutex mutex_;
   int32_t envelopes_sent_;
 };
