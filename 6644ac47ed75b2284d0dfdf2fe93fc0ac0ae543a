@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "602da884_1f3f26b2",
+        "filename": "config/metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-06-21T22:02:03Z",
+      "side": 1,
+      "message": "Could you add a NEVER_REPORT \u003d 0 and a TEST \u003d 2 (and DEBUG \u003d 1) as we discussed in the other document",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 16
+      },
+      "revId": "6644ac47ed75b2284d0dfdf2fe93fc0ac0ae543a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
