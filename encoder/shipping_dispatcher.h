@@ -63,21 +63,6 @@ class ShippingDispatcher {
   // never be entered.
   void WaitUntilIdle(std::chrono::seconds max_wait);
 
-  // Add |observation| and its associated |metadata| to one of the
-  // ShippingManagers controlled by this ShippingDispatcher. Which dispatcher is
-  // used is determined by the |backend| field in |metadata.  Eventually the
-  // underlying ShippingManager's worker thread will use its |SendRetryer| to
-  // send all of the accumulated, unsent Observations.
-  ShippingManager::Status AddObservation(
-      const Observation& observation,
-      std::unique_ptr<ObservationMetadata> metadata);
-
-  // Returns the active EnvelopeMaker for the specified |backend| via move
-  // leaving the active EnvelopeMaker empty. This method is most likely only
-  // useful in a test.
-  tensorflow_statusor::StatusOr<std::unique_ptr<EnvelopeMaker>>
-  TakeActiveEnvelopeMaker(ObservationMetadata::ShufflerBackend backend);
-
   // These diagnostic stats are mostly useful in a testing environment but
   // may possibly prove useful in production also.
   size_t NumSendAttempts();
