@@ -17,6 +17,8 @@
 #include "config/client_config.h"
 #include "encoder/client_secret.h"
 #include "encoder/encoder.h"
+#include "encoder/memory_observation_store.h"
+#include "encoder/observation_store.h"
 #include "encoder/project_context.h"
 // Generated from shipping_manager_test_config.yaml
 #include "encoder/shipping_manager_test_config.h"
@@ -185,7 +187,11 @@ class FakeHTTPClient : public clearcut::HTTPClient {
 class ShippingManagerTest : public ::testing::Test {
  public:
   ShippingManagerTest()
-      : project_(GetTestProject()),
+      : encryption_manager_("", EncryptedMessage::NONE, "",
+                            EncryptedMessage::NONE),
+        observation_store_(kMaxBytesPerObservation, kMaxBytesPerEnvelope,
+                           kMaxBytesTotal, kMinEnvelopeSendSize),
+        project_(GetTestProject()),
         encoder_(project_, ClientSecret::GenerateNewSecret(), &system_data_) {}
 
  protected:
@@ -193,38 +199,38 @@ class ShippingManagerTest : public ::testing::Test {
             std::chrono::seconds min_interval,
             uint32_t metric_id = kDefaultMetricId) {
     send_retryer_.reset(new FakeSendRetryer(metric_id));
-    ShippingManager::SizeParams size_params(
-        kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal,
-        kMinEnvelopeSendSize);
     ShippingManager::ScheduleParams schedule_params(schedule_interval,
                                                     min_interval);
-    ShippingManager::EnvelopeMakerParams envelope_maker_params(
-        "", EncryptedMessage::NONE, "", EncryptedMessage::NONE);
     ShippingManager::SendRetryerParams send_retryer_params(
         kInitialRpcDeadline, kDeadlinePerSendAttempt);
     if (metric_id == kDefaultMetricId) {
       shipping_manager_.reset(new LegacyShippingManager(
-          size_params, schedule_params, envelope_maker_params,
+          schedule_params, &observation_store_, &encryption_manager_,
           send_retryer_params, send_retryer_.get()));
     } else {
       auto http_client = std::make_unique<FakeHTTPClient>();
       http_client_ = http_client.get();
       shipping_manager_.reset(new ClearcutV1ShippingManager(
-          size_params, schedule_params, envelope_maker_params,
+          schedule_params, &observation_store_, &encryption_manager_,
           std::make_unique<clearcut::ClearcutUploader>(
               "https://test.com", std::move(http_client))));
     }
     shipping_manager_->Start();
   }
 
-  ShippingManager::Status AddObservation(
+  ObservationStore::StoreStatus AddObservation(
       size_t num_bytes, uint32_t metric_id = kDefaultMetricId) {
     CHECK(num_bytes > kNoOpEncodingByteOverhead) << " num_bytes=" << num_bytes;
     Encoder::Result result = encoder_.EncodeString(
         metric_id, kNoOpEncodingId,
         std::string("x", num_bytes - kNoOpEncodingByteOverhead));
-    return shipping_manager_->AddObservation(*result.observation,
-                                             std::move(result.metadata));
+    auto message = std::make_unique<EncryptedMessage>();
+    EXPECT_TRUE(encryption_manager_.EncryptToAnalyzer(*result.observation,
+                                                      message.get()));
+    auto retval = observation_store_.AddEncryptedObservation(
+        std::move(message), std::move(result.metadata));
+    shipping_manager_->CheckForMoreObservations();
+    return retval;
   }
 
   void CheckCallCount(int expected_call_count, int expected_observation_count) {
@@ -239,6 +245,8 @@ class ShippingManagerTest : public ::testing::Test {
     EXPECT_EQ(expected_observation_count, http_client_->observation_count);
   }
 
+  EncryptionManager encryption_manager_;
+  MemoryObservationStore observation_store_;
   FakeSystemData system_data_;
   std::unique_ptr<FakeSendRetryer> send_retryer_;
   std::unique_ptr<ShippingManager> shipping_manager_;
@@ -260,7 +268,7 @@ TEST_F(ShippingManagerTest, ConstructAndDestruct) {
 // succeeds.
 TEST_F(ShippingManagerTest, AddOneObservationAndDestruct) {
   Init(kMaxSeconds, kMaxSeconds);
-  EXPECT_EQ(ShippingManager::kOk, AddObservation(40));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
 }
 
 // We add one Observation, confirm that it is not immediately sent,
@@ -271,7 +279,7 @@ TEST_F(ShippingManagerTest, SendOne) {
   // zero for the minimum interval so the test doesn't have to wait.
   Init(kMaxSeconds, std::chrono::seconds::zero());
   // Add one Observation().
-  EXPECT_EQ(ShippingManager::kOk, AddObservation(40));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
 
   // Confirm it has not been sent yet.
   CheckCallCount(0, 0);
@@ -298,8 +306,8 @@ TEST_F(ShippingManagerTest, SendTwo) {
   Init(kMaxSeconds, std::chrono::seconds::zero());
 
   // Add two observations.
-  EXPECT_EQ(ShippingManager::kOk, AddObservation(40));
-  EXPECT_EQ(ShippingManager::kOk, AddObservation(40));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
 
   // Confirm they have not been sent.
   CheckCallCount(0, 0);
@@ -325,7 +333,7 @@ TEST_F(ShippingManagerTest, ObservationTooBig) {
   Init(kMaxSeconds, std::chrono::seconds::zero());
 
   // Add one observation that is too big.
-  EXPECT_EQ(ShippingManager::kObservationTooBig, AddObservation(60));
+  EXPECT_EQ(ObservationStore::kObservationTooBig, AddObservation(60));
 }
 
 // The value of |envelope_send_threshold_size_| is 60% *
@@ -341,15 +349,15 @@ TEST_F(ShippingManagerTest, EnvelopeSendThresholdSize) {
   Init(kMaxSeconds, std::chrono::seconds::zero());
 
   // Add one Observation.
-  EXPECT_EQ(ShippingManager::kOk, AddObservation(40));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
   CheckCallCount(0, 0);
 
   // Add another Observation.
-  EXPECT_EQ(ShippingManager::kOk, AddObservation(40));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
   CheckCallCount(0, 0);
 
   // Add another Observation. This pushes us over the threshold.
-  EXPECT_EQ(ShippingManager::kOk, AddObservation(40));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
 
   // Now all Observations should be sent. Wait for them.
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
@@ -371,7 +379,7 @@ TEST_F(ShippingManagerTest, ScheduledSend) {
   // Add two Observations but do not invoke RequestSendSoon() and do
   // not add enough Observations to exceed envelope_send_threshold_size_.
   for (int i = 0; i < 2; i++) {
-    EXPECT_EQ(ShippingManager::kOk, AddObservation(40));
+    EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
   }
   // Wait for the scheduled send
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
@@ -385,21 +393,21 @@ TEST_F(ShippingManagerTest, ScheduledSend) {
 }
 
 // Tests that if we manage to exceed max_bytes_per_envelope then
-// the ShippingManager will return kFull.
+// the ShippingManager will return kStoreFull.
 TEST_F(ShippingManagerTest, ExceedMaxBytesPerEnvelope) {
   // We configure the worker thread to not be able to do any work
   // so no sending will occur.
   Init(kMaxSeconds, kMaxSeconds);
   // We can add 5 40-byte Observations.
   for (int i = 0; i < 5; i++) {
-    EXPECT_EQ(ShippingManager::kOk, AddObservation(40));
+    EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
   }
   // But the sixth causes us to exceed max_bytes_per_envelope.
-  EXPECT_EQ(ShippingManager::kFull, AddObservation(40));
+  EXPECT_EQ(ObservationStore::kStoreFull, AddObservation(40));
 }
 
 // Tests that if we manage to exceed max_bytes_total but not
-// max_bytes_per_envelope then the ShippingManager will return kFull.
+// max_bytes_per_envelope then the ShippingManager will return kStoreFull.
 // Also tests the ShippingManager's algorithm for combining small Envelopes
 // into larger Envelopes before sending.
 TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
@@ -424,7 +432,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   // between invocations of AddObservtion() the worker thread will complete
   // one execution of SendAllEnvelopes().
   for (int i = 0; i < 26; i++) {
-    EXPECT_EQ(ShippingManager::kOk, AddObservation(40));
+    EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
     if (i < 15) {
       // After having added 15 Observations we have exceeded
       // total_bytes_send_threshold (see the test TotalBytesSendThreshold
@@ -469,9 +477,9 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   EXPECT_EQ(81u, shipping_manager_->num_send_attempts());
   EXPECT_EQ(81u, shipping_manager_->num_failed_attempts());
 
-  // Now attempt to add a 27th Observation and expected to get kFull because
-  // we have exceeded max_bytes_total.
-  EXPECT_EQ(ShippingManager::kFull, AddObservation(40));
+  // Now attempt to add a 27th Observation and expected to get kStoreFull
+  // because we have exceeded max_bytes_total.
+  EXPECT_EQ(ObservationStore::kStoreFull, AddObservation(40));
 
   // Now configure the FakeSendRetryer to start succeeding,
   // and reset the counts.
@@ -494,7 +502,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   EXPECT_EQ(81u, shipping_manager_->num_failed_attempts());
 
   // Now we can add a 27th Observation and send it.
-  EXPECT_EQ(ShippingManager::kOk, AddObservation(40));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
   shipping_manager_->RequestSendSoon();
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
   CheckCallCount(7, 27);
@@ -528,7 +536,7 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   // between invocations of AddObservtion() the worker thread will complete
   // one execution of SendAllEnvelopes().
   for (int i = 0; i < 15; i++) {
-    EXPECT_EQ(ShippingManager::kOk, AddObservation(40));
+    EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
     shipping_manager_->RequestSendSoon();
     shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
   }
@@ -568,7 +576,7 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   // Now we send the 16th Observattion. But notice that we do *not* invoke
   // RequestSendSoon() this time. So the reason the Observations get sent
   // now is because we are exceeding total_bytes_send_threshold_.
-  EXPECT_EQ(ShippingManager::kOk, AddObservation(40));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
 
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
 
@@ -602,7 +610,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
 
   // Add an Observation, invoke RequestSendSoon() with a callback.
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
-  EXPECT_EQ(ShippingManager::kOk,
+  EXPECT_EQ(ObservationStore::kOk,
             AddObservation(kNoOpEncodingByteOverhead + 1));
   shipping_manager_->RequestSendSoon([&captured_success_arg](bool success) {
     captured_success_arg = success;
@@ -642,7 +650,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
 
   // Invoke RequestSendSoon without a callback just so that there is an
   // Observation cached in the inner EnvelopeMaker.
-  EXPECT_EQ(ShippingManager::kOk,
+  EXPECT_EQ(ObservationStore::kOk,
             AddObservation(kNoOpEncodingByteOverhead + 1));
   shipping_manager_->RequestSendSoon();
   shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
@@ -657,7 +665,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
   }
 
   // Add an Observation, invoke RequestSendSoon() with a callback.
-  EXPECT_EQ(ShippingManager::kOk,
+  EXPECT_EQ(ObservationStore::kOk,
             AddObservation(kNoOpEncodingByteOverhead + 1));
   shipping_manager_->RequestSendSoon([&captured_success_arg](bool success) {
     captured_success_arg = success;
@@ -687,7 +695,7 @@ TEST_F(ShippingManagerTest,
     std::unique_lock<std::mutex> lock(send_retryer_->mutex);
     send_retryer_->status_to_return = grpc::Status::CANCELLED;
   }
-  EXPECT_EQ(ShippingManager::kOk,
+  EXPECT_EQ(ObservationStore::kOk,
             AddObservation(kNoOpEncodingByteOverhead + 1));
   shipping_manager_->RequestSendSoon();
   shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
@@ -718,7 +726,7 @@ TEST_F(ShippingManagerTest,
 
   // Add an Observation and invoke RequestSendSoon() while the worker thread
   // is busy sending the first Observation.
-  EXPECT_EQ(ShippingManager::kOk,
+  EXPECT_EQ(ObservationStore::kOk,
             AddObservation(kNoOpEncodingByteOverhead + 1));
   bool success2;
   shipping_manager_->RequestSendSoon([&success2](bool success) {
@@ -748,8 +756,8 @@ TEST_F(ShippingManagerTest, SendObservationToClearcut) {
   Init(kMaxSeconds, std::chrono::seconds::zero(), kClearcutMetricId);
 
   // Add some observations for clearcut
-  EXPECT_EQ(ShippingManager::kOk, AddObservation(40, kClearcutMetricId));
-  EXPECT_EQ(ShippingManager::kOk, AddObservation(41, kClearcutMetricId));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(40, kClearcutMetricId));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(41, kClearcutMetricId));
 
   // Request send soon.
   shipping_manager_->RequestSendSoon();
@@ -770,17 +778,14 @@ TEST_F(ShippingManagerTest, EnsureObservationsNotSentToClearcut) {
   Init(kMaxSeconds, std::chrono::seconds::zero(), kDefaultMetricId);
 
   // Add some observations *not* for clearcut
-  EXPECT_EQ(ShippingManager::kOk, AddObservation(40, kDefaultMetricId));
-  EXPECT_EQ(ShippingManager::kOk, AddObservation(41, kDefaultMetricId));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(40, kDefaultMetricId));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(41, kDefaultMetricId));
 
   // Request send soon.
   shipping_manager_->RequestSendSoon();
 
   // Wait for both Observations to be sent.
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
-
-  // Ensure nothing was sent to clearcut.
-  CheckHTTPCallCount(0, 0);
 
   // Ensure we sent to legacy.
   CheckCallCount(1, 2);
