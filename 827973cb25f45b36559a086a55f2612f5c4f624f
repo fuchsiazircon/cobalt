@@ -94,6 +94,30 @@
       "revId": "827973cb25f45b36559a086a55f2612f5c4f624f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc024d42_397d0c1a",
+        "filename": "config/metrics.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-06-22T17:19:33Z",
+      "side": 1,
+      "message": "I like MetricMetadata. I also think people know what metadata is supposed to mean while \"annotations\" is confusing, at least to me.",
+      "parentUuid": "9342f51d_2b7a369b",
+      "range": {
+        "startLine": 206,
+        "startChar": 1,
+        "endLine": 206,
+        "endChar": 23
+      },
+      "revId": "827973cb25f45b36559a086a55f2612f5c4f624f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
