@@ -46,6 +46,30 @@
       "revId": "827973cb25f45b36559a086a55f2612f5c4f624f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c388051d_eb6eb368",
+        "filename": "config/metrics.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-06-22T16:16:23Z",
+      "side": 1,
+      "message": "I really liked the original \"metadata\" name. I know Mitch did not, so you are welcome to ignore that but I was wondering if that name would make it more clear why they are separated.",
+      "parentUuid": "534611a2_2da543a1",
+      "range": {
+        "startLine": 206,
+        "startChar": 1,
+        "endLine": 206,
+        "endChar": 23
+      },
+      "revId": "827973cb25f45b36559a086a55f2612f5c4f624f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
