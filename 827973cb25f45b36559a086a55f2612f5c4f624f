@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06179d3d_845625f8",
+        "filename": "config/metrics.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-06-22T14:34:38Z",
+      "side": 1,
+      "message": "Is there any particular reason those fields are grouped together in a sub-message? It seems to me they could belong to the Metric message directly.\n\nOr maybe one sub-message called \"Ownership\" or some such that groups owner and expiry together, and max_build_level at the top level.",
+      "range": {
+        "startLine": 206,
+        "startChar": 1,
+        "endLine": 206,
+        "endChar": 23
+      },
+      "revId": "827973cb25f45b36559a086a55f2612f5c4f624f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
