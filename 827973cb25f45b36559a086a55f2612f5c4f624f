@@ -70,6 +70,30 @@
       "revId": "827973cb25f45b36559a086a55f2612f5c4f624f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9342f51d_2b7a369b",
+        "filename": "config/metrics.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-22T16:57:53Z",
+      "side": 1,
+      "message": "I also preferred calling it Metadata, I think mitch was worried that this metadata would be confused with the other metadata, but we already have ObservationMetadata and ReportMetadata. Maybe we should call this \"MetricMetadata\"? WDYT?",
+      "parentUuid": "c388051d_eb6eb368",
+      "range": {
+        "startLine": 206,
+        "startChar": 1,
+        "endLine": 206,
+        "endChar": 23
+      },
+      "revId": "827973cb25f45b36559a086a55f2612f5c4f624f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
