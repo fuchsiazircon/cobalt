@@ -137,6 +137,15 @@ ShippingManager::Status ShippingManager::AddObservation(
       // ObservationStore is ever full.
       RequestSendSoonLockHeld(locked->fields);
       return kFull;
+<<<<<<< HEAD
+=======
+
+    case ObservationStore::kEncryptionFailed:
+      return kEncryptionFailed;
+
+    case ObservationStore::kWriteFailed:
+      return kWriteFailed;
+>>>>>>> 4564938... [encoder] Add FileObservationStore
   }
   if (locked->fields->observation_store->NextEnvelopeContainerSize() >=
       envelope_send_threshold_size_) {
