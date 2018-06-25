@@ -86,6 +86,9 @@ class ObservationStore {
     // The observation was not added to the store because it is full. The
     // Observation itself is not too big to be added otherwise.
     kStoreFull,
+    // The Observation was not added to the store because of a file system
+    // error.
+    kWriteFailed,
   };
 
   StoreStatus AddEncryptedObservation(
