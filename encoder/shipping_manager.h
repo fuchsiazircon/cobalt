@@ -147,7 +147,11 @@ class ShippingManager {
 
     // The Observation was not added to the Envelope because the encryption
     // failed. This should never happen.
-    kEncryptionFailed
+    kEncryptionFailed,
+
+    // The observation was not added to the store because of a file system
+    // error.
+    kWriteFailed,
   };
 
   // Add |observation| and its associated |metadata| to the collection of
