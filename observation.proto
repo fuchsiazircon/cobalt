@@ -247,3 +247,10 @@ message Envelope {
   // longer need this field.
   SystemProfile system_profile = 3 [deprecated = true];
 }
+
+message Stored {
+  oneof contents {
+    ObservationMetadata meta_data = 1;
+    EncryptedMessage encrypted_observation = 2;
+  }
+}
