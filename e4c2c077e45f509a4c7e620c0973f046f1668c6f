@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7fbcff77_b7559ed5",
+        "filename": "encoder/encryption_manager.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-25T19:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64b58233_fbdd32ab",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "e4c2c077e45f509a4c7e620c0973f046f1668c6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c5dd83a_487f11c5",
         "filename": "encoder/observation_store.h",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "e4c2c077e45f509a4c7e620c0973f046f1668c6f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "321439a1_880e8850",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-25T19:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c5dd83a_487f11c5",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "e4c2c077e45f509a4c7e620c0973f046f1668c6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5bd3414f_1b3c1c2a",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-25T19:08:52Z",
+      "side": 1,
+      "message": "I\u0027ve renamed EnvelopeRef to EnvelopeContainer, and changed this name to GetEnvelopeContainer.",
+      "parentUuid": "b5c65d0d_8c412dec",
+      "range": {
+        "startLine": 105,
+        "startChar": 39,
+        "endLine": 105,
+        "endChar": 50
+      },
+      "revId": "e4c2c077e45f509a4c7e620c0973f046f1668c6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba181114_a2f2a552",
         "filename": "encoder/shipping_manager.cc",
         "patchSetId": 11
@@ -91,6 +163,30 @@
       "revId": "e4c2c077e45f509a4c7e620c0973f046f1668c6f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f16d83a5_c4acb9b4",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-25T19:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba181114_a2f2a552",
+      "range": {
+        "startLine": 77,
+        "startChar": 27,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "e4c2c077e45f509a4c7e620c0973f046f1668c6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "05e0061e_74aa9e72",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-25T19:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e0516ca_6ccfbe2e",
+      "range": {
+        "startLine": 119,
+        "startChar": 30,
+        "endLine": 119,
+        "endChar": 41
+      },
+      "revId": "e4c2c077e45f509a4c7e620c0973f046f1668c6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1f2691f_884a392f",
         "filename": "encoder/shipping_manager.cc",
         "patchSetId": 11
@@ -137,6 +257,30 @@
       "revId": "e4c2c077e45f509a4c7e620c0973f046f1668c6f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a164edd3_bd957d33",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-25T19:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1f2691f_884a392f",
+      "range": {
+        "startLine": 153,
+        "startChar": 23,
+        "endLine": 153,
+        "endChar": 34
+      },
+      "revId": "e4c2c077e45f509a4c7e620c0973f046f1668c6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "82afa90b_ce1cb00b",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-25T19:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00e853e3_4a76f5dd",
+      "range": {
+        "startLine": 158,
+        "startChar": 23,
+        "endLine": 158,
+        "endChar": 34
+      },
+      "revId": "e4c2c077e45f509a4c7e620c0973f046f1668c6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df6d5b57_d9b8e5a8",
         "filename": "encoder/shipping_manager.cc",
         "patchSetId": 11
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "a2cfb1eb_4ecb6f8d",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-25T19:08:52Z",
+      "side": 1,
+      "message": "Good idea. Fixed.",
+      "parentUuid": "df6d5b57_d9b8e5a8",
+      "range": {
+        "startLine": 293,
+        "startChar": 2,
+        "endLine": 293,
+        "endChar": 56
+      },
+      "revId": "e4c2c077e45f509a4c7e620c0973f046f1668c6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7be4d31_e8585326",
         "filename": "encoder/shipping_manager.h",
         "patchSetId": 11
@@ -206,6 +398,30 @@
       "revId": "e4c2c077e45f509a4c7e620c0973f046f1668c6f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80284769_e0461a59",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-25T19:08:52Z",
+      "side": 1,
+      "message": "I\u0027ve renamed EnvelopeRef to EnvelopeStore so it doesn\u0027t seem confusing that it needs to be wrapped in a unique_ptr.",
+      "parentUuid": "d7be4d31_e8585326",
+      "range": {
+        "startLine": 255,
+        "startChar": 13,
+        "endLine": 255,
+        "endChar": 59
+      },
+      "revId": "e4c2c077e45f509a4c7e620c0973f046f1668c6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
