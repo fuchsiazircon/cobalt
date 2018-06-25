@@ -31,6 +31,10 @@ set(SHIPPING_DISPATCHER_TEST_CONFIG_H "${CMAKE_CURRENT_BINARY_DIR}/shipping_disp
 generate_test_config_h(${CMAKE_CURRENT_SOURCE_DIR}/shipping_dispatcher_test_config.yaml
       ${SHIPPING_DISPATCHER_TEST_CONFIG_H} 1 1 "cobalt_config_base64")
 
+set(FILE_OBSERVATION_STORE_TEST_CONFIG_H "${CMAKE_CURRENT_BINARY_DIR}/file_observation_store_test_config.h")
+generate_test_config_h(${CMAKE_CURRENT_SOURCE_DIR}/file_observation_store_test_config.yaml
+      ${FILE_OBSERVATION_STORE_TEST_CONFIG_H} 1 1 "cobalt_config_base64")
+
 # client_secret library
 add_library(client_secret client_secret.cc)
 target_link_libraries(client_secret cobalt_crypto)
@@ -49,6 +53,8 @@ add_library(encoder
             observation_store.cc
             observation_store_dispatcher.cc
             memory_observation_store.cc
+            file_observation_store.cc
+            "../third_party/protobuf/src/google/protobuf/util/delimited_message_util.cc"
             ${COBALT_PROTO_HDRS} ${CONFIG_PROTO_HDRS})
 target_link_libraries(encoder
                       client_config
@@ -71,7 +77,11 @@ add_executable(encoder_tests
                ${SHIPPING_MANAGER_TEST_CONFIG_H}
                shipping_dispatcher_test.cc
                ${SHIPPING_DISPATCHER_TEST_CONFIG_H}
-               shuffler_client_test.cc system_data_test.cc)
+               shuffler_client_test.cc
+               system_data_test.cc
+               ${FILE_OBSERVATION_STORE_TEST_CONFIG_H}
+               file_observation_store_test.cc
+               posix_fs.cc)
 target_link_libraries(encoder_tests
                       client_secret
                       encoder)
