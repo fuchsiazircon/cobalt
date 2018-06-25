@@ -49,6 +49,8 @@ add_library(encoder
             encryption_manager.cc
             observation_store.cc
             memory_observation_store.cc
+            file_observation_store.cc
+            "../third_party/protobuf/src/google/protobuf/util/delimited_message_util.cc"
             ${COBALT_PROTO_HDRS} ${CONFIG_PROTO_HDRS})
 target_link_libraries(encoder
                       client_config
@@ -71,7 +73,9 @@ add_executable(encoder_tests
                ${SHIPPING_MANAGER_TEST_CONFIG_H}
                shipping_dispatcher_test.cc
                ${SHIPPING_DISPATCHER_TEST_CONFIG_H}
-               shuffler_client_test.cc system_data_test.cc)
+               shuffler_client_test.cc
+               system_data_test.cc
+               file_observation_store_test.cc)
 target_link_libraries(encoder_tests
                       client_secret
                       encoder)
