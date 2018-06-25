@@ -95,7 +95,10 @@ class ObservationStore {
     kStoreFull,
     // The Observation was not added to the Envelope because the encryption
     // failed.
-    kEncryptionFailed
+    kEncryptionFailed,
+    // The Observation was not added to the store because of a file system
+    // error.
+    kWriteFailed,
   };
   // Store an observation in the store. The observation will be encrypted and
   // passed into StoreMessageAndMetadata.

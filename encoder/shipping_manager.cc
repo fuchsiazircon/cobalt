@@ -101,6 +101,9 @@ ShippingManager::Status ShippingManager::AddObservation(
 
     case ObservationStore::kEncryptionFailed:
       return kEncryptionFailed;
+
+    case ObservationStore::kWriteFailed:
+      return kWriteFailed;
   }
   if (observation_store_->NewestEnvelopeSize() >=
       envelope_send_threshold_size_) {
