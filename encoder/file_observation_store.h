@@ -1,0 +1,168 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef COBALT_ENCODER_FILE_OBSERVATION_STORE_H_
+#define COBALT_ENCODER_FILE_OBSERVATION_STORE_H_
+
+#include <deque>
+#include <fstream>
+#include <memory>
+#include <set>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+#include "encoder/envelope_maker.h"
+#include "encoder/observation_store.h"
+#include "third_party/protobuf/src/google/protobuf/io/zero_copy_stream_impl.h"
+#include "third_party/tensorflow_statusor/statusor.h"
+
+namespace cobalt {
+namespace encoder {
+
+// FileObservationStore is an implementation of ObservationStore that persists
+// observations to a file system.
+class FileObservationStore : public ObservationStore {
+ public:
+  // FileSystem is an abstract class used for interacting with the file system
+  // in a platform independent way.
+  class FileSystem {
+   public:
+    // MakeDirectory creates a directory on the file system.
+    //
+    // |directory|. An absolute path to the directory to be created.
+    //
+    // Returns: True if the directory was created successfully.
+    virtual bool MakeDirectory(const std::string &directory) = 0;
+
+    // ListFiles lists the files in a given directory.
+    //
+    // |directory|. An absolute path to the directory to list.
+    //
+    // Returns: A StatusOr with a vector of filenames. An Ok status indicates
+    // that the list operation succeeded, even if the vector is empty.
+    //
+    // Note: On unix like systems, the directories "." and ".." should not be
+    // returned.
+    virtual tensorflow_statusor::StatusOr<std::vector<std::string>> ListFiles(
+        const std::string &directory) = 0;
+
+    // Delete deletes a file or an empty directory.
+    //
+    // |file|. An absolute path to the file or directory to be deleted.
+    //
+    // Returns: True if the file was successfully deleted.
+    virtual bool Delete(const std::string &file) = 0;
+
+    // FileSize returns the size of the |file| on disk.
+    //
+    // |file|. An absolute path to the file whose size is needed.
+    //
+    // Returns: A StatusOr containing the size of the file. An OK status
+    // indicates that the FileSize operation succeeded, even if the size_t is 0.
+    virtual tensorflow_statusor::StatusOr<size_t> FileSize(
+        const std::string &file) = 0;
+
+    // Rename renames a file.
+    //
+    // |from|. An absolute path to the file that is to be renamed.
+    // |to|. An absolute path to the new name for the file.
+    //
+    // Returns: True if the file was renamed successfully.
+    virtual bool Rename(const std::string &from, const std::string &to) = 0;
+
+    virtual ~FileSystem() {}
+  };
+
+  // FileEnvelopeHolder is an implementation of
+  // ObservationStore::EnvelopeHolder.
+  //
+  // It represents the envelope as a list of filenames. The observations are not
+  // actually read into memory until a call to GetEnvelope() is made.
+  class FileEnvelopeHolder : public EnvelopeHolder {
+   public:
+    FileEnvelopeHolder(FileSystem *fs, const std::string &root_directory,
+                       const std::string &fname)
+        : fs_(fs),
+          root_directory_(root_directory),
+          fnames_({fname}),
+          envelope_read_(false) {}
+
+    ~FileEnvelopeHolder();
+
+    void MergeWith(std::unique_ptr<EnvelopeHolder> container) override;
+    const Envelope &GetEnvelope() override;
+    size_t Size() override;
+    const std::set<std::string> &fnames() { return fnames_; }
+    void clear() { fnames_.clear(); }
+
+   private:
+    FileSystem *fs_;
+    const std::string root_directory_;
+
+    std::mutex mutex_;
+    std::set<std::string> fnames_;
+    bool envelope_read_;
+    Envelope envelope_;
+    std::unordered_map<std::string, ObservationBatch *> batch_map_;
+  };
+
+  FileObservationStore(size_t max_bytes_per_observation,
+                       size_t max_bytes_per_envelope, size_t max_bytes_total,
+                       size_t min_bytes_per_envelope,
+                       std::unique_ptr<FileSystem> fs,
+                       const std::string &root_directory);
+
+  StoreStatus AddEncryptedObservation(
+      std::unique_ptr<EncryptedMessage> message,
+      std::unique_ptr<ObservationMetadata> metadata) override;
+  std::unique_ptr<EnvelopeHolder> TakeNextEnvelopeHolder() override;
+  void ReturnEnvelopeHolder(std::unique_ptr<EnvelopeHolder> envelopes) override;
+
+  size_t Size() const override;
+  bool Empty() const override;
+
+  // Delete removes all of the files associated with this FileObservationStore.
+  // This is useful for cleaning up after testing.
+  void Delete();
+
+ private:
+  // FindFinalizedFile returns a file name for the oldest file in the store.
+  // This does not include the directory.
+  tensorflow_statusor::StatusOr<std::string> FindFinalizedFile() const;
+
+  // InProgressName returns the absolute path to the file that should be used
+  // for writing.
+  std::string InProgressName() const;
+
+  // FinalizedName returns an absolute path that can be used for finalizing a
+  // file. It is based on the current timestamp to avoid collisions.
+  std::string FinalizedName() const;
+
+  // GetCurrentFile returns a pointer to the current OstreamOutputStream. If the
+  // file is not yet opened, it will be opened by this function.
+  google::protobuf::io::OstreamOutputStream *GetCurrentFile();
+
+  std::unique_ptr<FileSystem> fs_;
+  std::string root_directory_;
+
+  mutable std::mutex write_mutex_;
+  bool metadata_written_;
+  // last_written_metadata_ is a string encoding of the last metadata written to
+  // the file. If another observation comes in with an identical metadata, it is
+  // not necessary to write it again.
+  std::string last_written_metadata_;
+  std::unique_ptr<std::ofstream> current_fstream_;
+  std::unique_ptr<google::protobuf::io::OstreamOutputStream> current_file_;
+  // files_returned_ lists the filenames that have been "Taken" from the store.
+  // These should not be used to construct EnvelopeHolders for
+  // TakeNextEnvelopeHolder(). If an EnvelopeHolder is returned, the associated
+  // file names should also be removed from this list.
+  std::set<std::string> files_returned_;
+};
+
+}  // namespace encoder
+}  // namespace cobalt
+
+#endif  // COBALT_ENCODER_FILE_OBSERVATION_STORE_H_
