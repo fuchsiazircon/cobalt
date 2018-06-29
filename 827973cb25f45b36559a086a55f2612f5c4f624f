@@ -118,6 +118,30 @@
       "revId": "827973cb25f45b36559a086a55f2612f5c4f624f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25694bc2_bee67be0",
+        "filename": "config/metrics.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-06-29T18:31:52Z",
+      "side": 1,
+      "message": "I\u0027ve renamed it to MetricMetadata.",
+      "parentUuid": "dc024d42_397d0c1a",
+      "range": {
+        "startLine": 206,
+        "startChar": 1,
+        "endLine": 206,
+        "endChar": 23
+      },
+      "revId": "827973cb25f45b36559a086a55f2612f5c4f624f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
