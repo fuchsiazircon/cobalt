@@ -245,6 +245,14 @@ message Metric {
   Metadata meta_data = 10;
 }
 
+message MetricSugar {
+  uint32 id = 3;
+  message MetadataSugar {
+    string expiry_date = 1;
+  }
+  MetadataSugar meta_data = 10;
+}
+
 // Constains the list of all Metrics that are registered in the
 // Cobalt system. An instance of RegisteredMetrics is deserialized
 // from a text file.

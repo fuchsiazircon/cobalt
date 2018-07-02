@@ -21,17 +21,19 @@ package config_parser
 import (
 	"config"
 	"fmt"
+	"time"
 	"yamlpb"
 )
 
 // Represents the configuration of a single project.
 type projectConfig struct {
-	customerName  string
-	customerId    uint32
-	projectName   string
-	projectId     uint32
-	contact       string
-	projectConfig config.CobaltConfig
+	customerName       string
+	customerId         uint32
+	projectName        string
+	projectId          uint32
+	contact            string
+	projectConfig      config.CobaltConfig
+	projectConfigSugar config.CobaltConfigSugar
 }
 
 // Parse the configuration for one project from the yaml string provided into
@@ -39,6 +41,10 @@ type projectConfig struct {
 func parseProjectConfig(y string, c *projectConfig) (err error) {
 	if err := yamlpb.UnmarshalString(y, &c.projectConfig); err != nil {
 		return fmt.Errorf("Error while parsing yaml: %v", err)
+	}
+
+	if err := yamlpb.UnmarshalString(y, &c.projectConfigSugar); err != nil {
+		return fmt.Errorf("Error while parsing syntactic sugar from: %v", err)
 	}
 
 	// Set of encoding ids. Used to detect duplicates.
@@ -53,9 +59,25 @@ func parseProjectConfig(y string, c *projectConfig) (err error) {
 		e.ProjectId = c.projectId
 	}
 
-	for _, e := range c.projectConfig.MetricConfigs {
+	for i, e := range c.projectConfig.MetricConfigs {
 		e.CustomerId = c.customerId
 		e.ProjectId = c.projectId
+		sugar := c.projectConfigSugar.MetricConfigs[i]
+		if sugar.MetaData != nil && sugar.MetaData.ExpiryDate != "" {
+			date, err := time.Parse("2006/01/02", sugar.MetaData.ExpiryDate)
+			if err != nil {
+				return fmt.Errorf("Unable to parse expiry_date for encoding id '%v'. %v", e.Id, err)
+			}
+			seconds := date.Unix()
+			nanos := int32(date.Sub(time.Unix(seconds, 0)))
+			if e.MetaData == nil {
+				e.MetaData = &config.Metric_Metadata{}
+			}
+			e.MetaData.ExpiresAfter = &config.Timestamp{
+				Seconds: seconds,
+				Nanos:   nanos,
+			}
+		}
 	}
 
 	for _, e := range c.projectConfig.ReportConfigs {

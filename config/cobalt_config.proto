@@ -30,3 +30,7 @@ message CobaltConfig {
   repeated Metric metric_configs = 2;
   repeated ReportConfig report_configs = 3;
 }
+
+message CobaltConfigSugar {
+  repeated MetricSugar metric_configs = 2;
+}
