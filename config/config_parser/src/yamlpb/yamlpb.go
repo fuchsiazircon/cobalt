@@ -21,12 +21,14 @@
 package yamlpb
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
+	"strconv"
+
 	yaml "github.com/go-yaml/yaml"
 	jsonpb "github.com/golang/protobuf/jsonpb"
 	proto "github.com/golang/protobuf/proto"
-	"strconv"
 )
 
 // toJsonCompatibleValue recursively converts the YAML-compatible value to a
@@ -103,7 +105,8 @@ func UnmarshalString(s string, pb proto.Message) error {
 	}
 
 	// And finally, we unmarshal to proto.
-	if err := jsonpb.UnmarshalString(string(j), pb); err != nil {
+	unmarshaler := jsonpb.Unmarshaler{AllowUnknownFields: true}
+	if err := unmarshaler.Unmarshal(bytes.NewReader(j), pb); err != nil {
 		return err
 	}
 
