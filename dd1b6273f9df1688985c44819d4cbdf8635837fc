@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf62afb6_c4b125e5",
+        "filename": "encoder/encryption_manager.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-02T03:27:54Z",
+      "side": 1,
+      "message": "This is unnecessary. The compiler will not generate a default constructor because you have declared a constructor above.",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "dd1b6273f9df1688985c44819d4cbdf8635837fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cc80c89_1e4f8ee7",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-02T03:27:54Z",
+      "side": 1,
+      "message": "I won\u0027t insist on this but I have a small preference to change the name of this class to ObservationBuffer. There are two reasons for this:\n(1) We already have a class called ObservationStore in the Analyzer. It is an interface, implemented by BigtableObservationStore and InMemoryObservationStore, for storing observations.\n(2) The local storage of Observations on the device differs from the storage on the server in that it is explicitly temporary. The Observations will be deleted as soon as they are shipped to the server. To my ear, this makes the word buffer more descriptive.",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "dd1b6273f9df1688985c44819d4cbdf8635837fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08926bbc_cb56ccbf",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-02T03:27:54Z",
+      "side": 1,
+      "message": "It seems awkward that this is part of the public interface of ObservationStore. I\u0027m not sure why you need this at all but at any rate it is an implementation detail.",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "dd1b6273f9df1688985c44819d4cbdf8635837fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29c50eba_26c0e7b5",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-02T03:27:54Z",
+      "side": 1,
+      "message": "I don\u0027t think an ObservationStore should take any of these parameters.\n- Encryption should not be the business of an ObservationStore. It should store already encrypted Observations.\n- Packaging into envelopes to send to a server should not be the business of an ObservationStore. It should just return as much data as you ask it to return.",
+      "range": {
+        "startLine": 80,
+        "startChar": 28,
+        "endLine": 84,
+        "endChar": 57
+      },
+      "revId": "dd1b6273f9df1688985c44819d4cbdf8635837fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe089894_8adafcd2",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-02T03:27:54Z",
+      "side": 1,
+      "message": "Why is this method public? It sounds like this is an implementation detail and the user of this class will only invoke AddObservation().",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 45
+      },
+      "revId": "dd1b6273f9df1688985c44819d4cbdf8635837fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
