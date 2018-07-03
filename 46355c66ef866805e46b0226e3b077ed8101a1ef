@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e22b6087_326fbec9",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-03T00:12:43Z",
+      "side": 1,
+      "message": "I still like \"Annotations\" better but I\u0027m willing to be outvoted. If this is a sub-message of \"Metric\" then \"Metadata\" is better than \"MetricMetadata\".\n\nI\u0027ll repeat my argument why \"Annotation\" is better. A Metric is like a type in a programming language and an Observation is like a value for that type. In a programming language there are type annotations, not type metadata.",
+      "range": {
+        "startLine": 219,
+        "startChar": 10,
+        "endLine": 219,
+        "endChar": 24
+      },
+      "revId": "46355c66ef866805e46b0226e3b077ed8101a1ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "098abe0e_91f9351c",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-03T00:12:43Z",
+      "side": 1,
+      "message": "Specify specifically whether you mean an e-mail address and give an example such as \"my-group@google.com@\".",
+      "range": {
+        "startLine": 226,
+        "startChar": 11,
+        "endLine": 226,
+        "endChar": 16
+      },
+      "revId": "46355c66ef866805e46b0226e3b077ed8101a1ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a38b82f_c92194ac",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-03T00:12:43Z",
+      "side": 1,
+      "message": "Is this really necessary? Unless there is evidence it is useful I suggest skip it and add it later. If you really need it now you need to specify what the syntax is and give an example. Is it a comma separated list of e-mail addresses?",
+      "range": {
+        "startLine": 228,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 32
+      },
+      "revId": "46355c66ef866805e46b0226e3b077ed8101a1ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d574877_5676f576",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-03T00:12:43Z",
+      "side": 1,
+      "message": "Hmm. I think this might be very problematic. In order to implement this you would need each Cobalt FIDL client to pass the build level as part of every FIDL call. I don\u0027t think we want that. Nina has done some work to make the build level be part of the SystemProfile which implies there is one build level for a running system and it is determined by the Cobalt FIDL service.",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 239,
+        "endChar": 69
+      },
+      "revId": "46355c66ef866805e46b0226e3b077ed8101a1ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b626898_e7429667",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-03T00:12:43Z",
+      "side": 1,
+      "message": "I think I understand what FISHFOOD, DOGFOOD and PROD mean. When would a running system be marked DEBUG or TEST?",
+      "range": {
+        "startLine": 242,
+        "startChar": 6,
+        "endLine": 243,
+        "endChar": 15
+      },
+      "revId": "46355c66ef866805e46b0226e3b077ed8101a1ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
