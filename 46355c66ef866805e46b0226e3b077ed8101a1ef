@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "00cf1374_bb5ec69f",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T20:38:57Z",
+      "side": 1,
+      "message": "But then it is not true that \"a FISHFOOD version of a package may be running on a PROD device\". The whole device has one build level and that is whatever build level is read by Cobalt\u0027s SystemProfile when it is first loaded.",
+      "parentUuid": "4e626445_4394488e",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 239,
+        "endChar": 69
+      },
+      "revId": "46355c66ef866805e46b0226e3b077ed8101a1ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b626898_e7429667",
         "filename": "config/metrics.proto",
         "patchSetId": 6
