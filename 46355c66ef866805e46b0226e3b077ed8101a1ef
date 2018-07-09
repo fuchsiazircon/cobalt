@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "397b4fae_950890b0",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:36:37Z",
+      "side": 1,
+      "message": "I don\u0027t really have a strong opinion either way, I\u0027m fine with either name. The reason I changed it back was that Alex found it confusing why these \"annotations\" were separate from the main metric, whereas we use the terminology \"metadata\" in other places for similar meanings, and Nina said that she strongly preferred Metadata.",
+      "parentUuid": "e22b6087_326fbec9",
+      "range": {
+        "startLine": 219,
+        "startChar": 10,
+        "endLine": 219,
+        "endChar": 24
+      },
+      "revId": "46355c66ef866805e46b0226e3b077ed8101a1ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "098abe0e_91f9351c",
         "filename": "config/metrics.proto",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "46355c66ef866805e46b0226e3b077ed8101a1ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e5ecc9_0da03318",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "098abe0e_91f9351c",
+      "range": {
+        "startLine": 226,
+        "startChar": 11,
+        "endLine": 226,
+        "endChar": 16
+      },
+      "revId": "46355c66ef866805e46b0226e3b077ed8101a1ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "84bf367c_98a934fa",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:36:37Z",
+      "side": 1,
+      "message": "That\u0027s fair. I\u0027ve removed this until it is asked for.",
+      "parentUuid": "4a38b82f_c92194ac",
+      "range": {
+        "startLine": 228,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 32
+      },
+      "revId": "46355c66ef866805e46b0226e3b077ed8101a1ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d574877_5676f576",
         "filename": "config/metrics.proto",
         "patchSetId": 6
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4e626445_4394488e",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:36:37Z",
+      "side": 1,
+      "message": "I was assuming this value would be set at build time and packaged into the SystemProfile.",
+      "parentUuid": "8d574877_5676f576",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 239,
+        "endChar": 69
+      },
+      "revId": "46355c66ef866805e46b0226e3b077ed8101a1ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b626898_e7429667",
         "filename": "config/metrics.proto",
         "patchSetId": 6
@@ -114,6 +210,30 @@
       "revId": "46355c66ef866805e46b0226e3b077ed8101a1ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00b39515_eb5a729a",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:36:37Z",
+      "side": 1,
+      "message": "I\u0027m not clear what the difference between DEBUG and TEST is. but I think we should have at least one of the two. A debug build is build on a persons dev machine, whereas FISHFOOD is a production-like release distributed to multiple machines. Seems worthwhile to be able to distinguish between the two.",
+      "parentUuid": "4b626898_e7429667",
+      "range": {
+        "startLine": 242,
+        "startChar": 6,
+        "endLine": 243,
+        "endChar": 15
+      },
+      "revId": "46355c66ef866805e46b0226e3b077ed8101a1ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
