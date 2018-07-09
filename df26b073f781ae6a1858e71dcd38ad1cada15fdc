@@ -1,0 +1,418 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37b83f30_fdc3c1a6",
+        "filename": "encoder/observation_store.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "This functionality is so minimal its not worth making ObservationStore instantiable at all. I would make ObservationStore a pure abstract class (no data members.)",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 61
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8580e1_f5c3ff66",
+        "filename": "encoder/observation_store.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you have in mind for the use case here but I\u0027m pretty sure you don\u0027t need to put this functionality in this abstract class. Which means you don\u0027t need the method StoreMessageAndMetadata() at all. I think for now you should get rid of StoreMessageAndMetadata() and if you need callback functionality in the MemoryObservation put it there.\n\nAlso, should the callback take the status as input?",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 3
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e509e0_80dac873",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "Can you add more details please. Here is my understanding of what this interface does. Feel free to change my words if they are inaccurate.\n\nObservationStore is an abstract interface to an underlying store of encrypted observations and their metadata. These are organized within the store into Envelopes. Individual (observation, metadata) pairs are added one-at-a-time via the method AddEncryptedObservation(). The ObservationStore internally builds up one or more Envelopes containing these pair. The ObservationStore maintains a *current* envelope and inserts newly submitted (observation, metadata) pairs into that. At some point the ObservationStore will decide to *finalize* the current envelope and start a new current envelope. The finalized envelopes are sorted [in what order? age?]. A reference to the *next* [is this oldest?] envelope may be retrieved via the method NextEnvelope().\n\nAlso can you please add a usage section that explain the typical usage pattern for an ObservationStore?",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "284f1036_c227b98c",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "Can we please call this something else? I propose EnvelopeReference or EnvelopeHandle.",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77e56977_a3e968e6",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "It doesn\u0027t make sense to me that an EnvelopeReference would have this functionality. Envelopes have this functionality. Why wouldn\u0027t I invoke ReadEnvelope() on the two EnvelopeReferences and then merge the two Envelopes?",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de5b81b6_4044ee5b",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "That is not a public method on this interface",
+      "range": {
+        "startLine": 49,
+        "startChar": 32,
+        "endLine": 49,
+        "endChar": 55
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14b1d937_5e47cd1e",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "The method AddObservationAndMetadata() takes an EncryptedMessage. Can you phrase this in those terms?",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 66
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c8622f7_3c5c5dc7",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "There is no such method in this interface.",
+      "range": {
+        "startLine": 53,
+        "startChar": 61,
+        "endLine": 53,
+        "endChar": 72
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "147d79c6_3876db9d",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "grammar",
+      "range": {
+        "startLine": 55,
+        "startChar": 45,
+        "endLine": 55,
+        "endChar": 77
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e4fa155_a5caba80",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "I would think you would also need a Unexpected or Unknown or WriteFailed or something.",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 18
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abfc8f4b_0a30b71a",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "the Store",
+      "range": {
+        "startLine": 81,
+        "startChar": 40,
+        "endLine": 81,
+        "endChar": 52
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e5f71d3_6fdc21e2",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "grammar",
+      "range": {
+        "startLine": 83,
+        "startChar": 58,
+        "endLine": 83,
+        "endChar": 64
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dacdc3fd_b61d8d1c",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "Add a comment. What is this an EncryptedMessage of? How should this method be used?\n\nI think this is an EncryptedMessage of an Observation. I think a better name for this method is AddEncryptedObservation().",
+      "range": {
+        "startLine": 88,
+        "startChar": 14,
+        "endLine": 88,
+        "endChar": 35
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10d02525_856a3ce5",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "Which one? I find this confusing. Should it be GetNextEnvelopeContainer() where the store makes the decision about which the next one is? Should it be GetOldestEnvelopeContainer()?",
+      "range": {
+        "startLine": 92,
+        "startChar": 13,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20aebd8c_fc04d256",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "Comment. What does this method do?",
+      "range": {
+        "startLine": 95,
+        "startChar": 15,
+        "endLine": 95,
+        "endChar": 38
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a4f40b9_d7d363f3",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "This comment was copied from somewhere else and doesn\u0027t make complete sense here. Which envelope are you referring to? There is no method MakeEncryptedEnveope() on this interface.\n\nAlso there are two methods below. Can you add one comment for each?",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 12
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64384ec8_8ad4b78e",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "This is not a good name. It should be SetCallback() or SetObservationAddedCallback().",
+      "range": {
+        "startLine": 110,
+        "startChar": 7,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6b8cc44_e2b6cc84",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-09T17:44:06Z",
+      "side": 1,
+      "message": "What is this for? I don\u0027t think you are using it.",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 20
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
