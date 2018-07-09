@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "76532ea2_09e49021",
+        "filename": "encoder/observation_store.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "All of these values are used by the derived classes, and all derived classes should use all of these values. What\u0027s the advantage of making both of these classes duplicate this logic?",
+      "parentUuid": "37b83f30_fdc3c1a6",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 61
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f8580e1_f5c3ff66",
         "filename": "encoder/observation_store.cc",
         "patchSetId": 26
@@ -45,6 +69,30 @@
       "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad8b987_d0cf88f7",
+        "filename": "encoder/observation_store.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "In order to make it so that adding messages to an observation store is not done through the shipping manager, we need some way to notify the shipping manager that observations have been added.",
+      "parentUuid": "3f8580e1_f5c3ff66",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 3
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2226268b_953a5b6e",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "I\u0027ve applied some of these suggestions. I\u0027m not including details about \"finalization\" because that is an implementation detail.",
+      "parentUuid": "64e509e0_80dac873",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "284f1036_c227b98c",
         "filename": "encoder/observation_store.h",
         "patchSetId": 26
@@ -91,6 +163,30 @@
       "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a819b98e_02b3a65a",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "I originally called this EnvelopeRef, but it was confusing to pass around unique_ptr\u003cEnvelopeRef\u003e, so I changed the name. Depending on the implementation, this may in fact hold an actual Envelope. What is your reason for not liking this name?",
+      "parentUuid": "284f1036_c227b98c",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e8ab3687_b48f07ab",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "Merging envelopes efficiently is not a trivial operation. Additionally, this function also moves the underlying data out of other, so that deleting other doesn\u0027t destroy any data, which is not something that can be done from outside of the class.",
+      "parentUuid": "77e56977_a3e968e6",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de5b81b6_4044ee5b",
         "filename": "encoder/observation_store.h",
         "patchSetId": 26
@@ -137,6 +257,30 @@
       "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "959d1e07_11eae0ad",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "de5b81b6_4044ee5b",
+      "range": {
+        "startLine": 49,
+        "startChar": 32,
+        "endLine": 49,
+        "endChar": 55
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "a1130349_69839659",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14b1d937_5e47cd1e",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 66
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c8622f7_3c5c5dc7",
         "filename": "encoder/observation_store.h",
         "patchSetId": 26
@@ -183,6 +351,30 @@
       "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc4e3feb_9aa1322c",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c8622f7_3c5c5dc7",
+      "range": {
+        "startLine": 53,
+        "startChar": 61,
+        "endLine": 53,
+        "endChar": 72
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "14904dff_a8bb3449",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "147d79c6_3876db9d",
+      "range": {
+        "startLine": 55,
+        "startChar": 45,
+        "endLine": 55,
+        "endChar": 77
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e4fa155_a5caba80",
         "filename": "encoder/observation_store.h",
         "patchSetId": 26
@@ -229,6 +445,30 @@
       "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf96de03_d11fad59",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "I\u0027ve added it in a separate CL when I implement the FileObservationStore.",
+      "parentUuid": "2e4fa155_a5caba80",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 18
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "31782265_94455a91",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abfc8f4b_0a30b71a",
+      "range": {
+        "startLine": 81,
+        "startChar": 40,
+        "endLine": 81,
+        "endChar": 52
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e5f71d3_6fdc21e2",
         "filename": "encoder/observation_store.h",
         "patchSetId": 26
@@ -275,6 +539,30 @@
       "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e222903_189691d5",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e5f71d3_6fdc21e2",
+      "range": {
+        "startLine": 83,
+        "startChar": 58,
+        "endLine": 83,
+        "endChar": 64
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "152b2ad2_a13607a3",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dacdc3fd_b61d8d1c",
+      "range": {
+        "startLine": 88,
+        "startChar": 14,
+        "endLine": 88,
+        "endChar": 35
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10d02525_856a3ce5",
         "filename": "encoder/observation_store.h",
         "patchSetId": 26
@@ -321,6 +633,30 @@
       "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a96d97d8_44b2d638",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "I like GetNextEnvelopeContainer. It shouldn\u0027t matter to the user of this class what the semantics of this call is. Just that it should return an EnvelopeContainer, and its size should match NextEnvelopeContainerSize().",
+      "parentUuid": "10d02525_856a3ce5",
+      "range": {
+        "startLine": 92,
+        "startChar": 13,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "24c6fae0_7d3bc08c",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20aebd8c_fc04d256",
+      "range": {
+        "startLine": 95,
+        "startChar": 15,
+        "endLine": 95,
+        "endChar": 38
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a4f40b9_d7d363f3",
         "filename": "encoder/observation_store.h",
         "patchSetId": 26
@@ -367,6 +727,30 @@
       "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d901c1f3_c0cc458f",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a4f40b9_d7d363f3",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 12
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -393,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "b2bc2a4a_f0dc66cf",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64384ec8_8ad4b78e",
+      "range": {
+        "startLine": 110,
+        "startChar": 7,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6b8cc44_e2b6cc84",
         "filename": "encoder/observation_store.h",
         "patchSetId": 26
@@ -413,6 +821,30 @@
       "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba7f4bfb_9c5a5ac7",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-09T19:05:57Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "f6b8cc44_e2b6cc84",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 20
+      },
+      "revId": "df26b073f781ae6a1858e71dcd38ad1cada15fdc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
