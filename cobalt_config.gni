@@ -1,0 +1,58 @@
+# Copyright 2018 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# Runs the Cobalt config parser on the central config dir containing Cobalt
+# configuration for a single project. Generates the binproto for this project.
+#
+# Args:
+#   project_id: ProjectId of the project to generate the config of
+#
+# example usage:
+#
+# cobalt_config("generate_testapp_config") {
+#   project_id = 2
+# }
+
+template("cobalt_config") {
+  assert(defined(invoker.project_id), "project_id must be defined")
+
+  # Customer is Fuchsia
+  customer_id = 1
+  project_id = invoker.project_id
+
+  action(target_name) {
+    output_file = "$target_gen_dir/cobalt_config.binproto"
+    outputs = [ output_file ]
+
+    config_parser_target = "//third_party/cobalt/config/config_parser/src:bin($host_toolchain)"
+    config_parser_bin = get_label_info(config_parser_target, "root_out_dir") + "/config_parser"
+
+    config_validator_target =
+        "//third_party/cobalt/config/validation:validate($host_toolchain)"
+    config_validator_bin =
+        get_label_info(config_validator_target, "root_out_dir") + "/validate"
+
+    cobalt_config_dir = get_label_info("//third_party/cobalt_config", "root_build_dir")
+
+    script = config_parser_bin
+    args = [
+      "-output_file",
+      rebase_path(output_file),
+      "-config_dir",
+      rebase_path(cobalt_config_dir),
+      "-customer_id",
+      "$customer_id",
+      "-project_id",
+      "$project_id",
+      "-config_validator_bin",
+      rebase_path(config_validator_bin)
+    ]
+
+    deps = [
+      config_parser_target,
+      config_validator_target,
+      "//third_party/cobalt:cobalt_proto"
+    ]
+  }
+}
