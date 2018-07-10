@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "056d60a6_bcbee896",
+        "filename": "config/config_parser/src/config_parser/config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-10T21:36:32Z",
+      "side": 1,
+      "message": "I don\u0027t think you know the names if you reached that point. Are you sure config is defined here?",
+      "range": {
+        "startLine": 59,
+        "startChar": 57,
+        "endLine": 59,
+        "endChar": 96
+      },
+      "revId": "6b7abd2aef5bf2afe44e36611db28dac04aeb277",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
