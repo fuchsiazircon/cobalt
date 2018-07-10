@@ -589,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "7017bf66_91a40f99",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-10T21:31:52Z",
+      "side": 1,
+      "message": "I like the clarification that this isn\u0027t literally an Envelope, but instead an object that contains an envelope.",
+      "parentUuid": "73e6cc5a_e92dd9e9",
+      "range": {
+        "startLine": 110,
+        "startChar": 42,
+        "endLine": 110,
+        "endChar": 64
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90c729a3_358c5553",
         "filename": "encoder/observation_store.h",
         "patchSetId": 28
