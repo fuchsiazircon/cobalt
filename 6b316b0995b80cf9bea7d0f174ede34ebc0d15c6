@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10cc9ee2_163f62ff",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "This description is still not sufficient to understand this interface. The problem is that we need to be explicit about their being 3 states an Envelope can be in: Open, Finalized, and Removed. If we don\u0027t explicitly mention the Removed state then the relationship between the ObservationStore and EnvelopeHolders and the role of the ReturnEnvelope() method is confusing.\n\nHere is my take on fleshing out the description. I have also given you my suggestions for updates to the method comments so as to incorporate these ideas.\n\n\nObservationStore is an abstract interface to an underlying store of encrypted observations and their metadata. These are organized within the store into Envelopes. Individual (encrypted observation, metadata) pairs are added one-at-a-time via the method AddEncryptedObservation(). The ObservationStore puts the pair into one of its Envelopes.\n\nThe Envelopes in an ObservationStore may be in one of three states:\n(i) Open. This means that new (encrypted observation, metadata) pairs may be added to the Envelope. The open Envelopes are not available to be retrieved. After enough data has been added to an open Envelope, the ObservationStore will eventually finalize it.\n(ii) Finalized. This means that the Envelope has been sealed. No more (encrypted observation, metadata) pairs will be added to it. The ObservationStore maintains a set of finalized Envelopes along with a distinguished finalized Envelope called the *next* finalized Envelope. A reference to the next finalized Envelope may be retrieved via the method TakeNextEnvelope(). This causes that next Envelope to enter the Removed state and the ObservationStore chooses another finalized Envelope to become the *next* Envelope. If there are no more finalized envelopes to choose then the *next* Envelope will be set to null.\n(iii) Removed. This means that the Envelope was finalized, was at some point in the past the *next* Envelope, and that a reference to the Envelope was at some point in the past returned via the method TakeNextEnvelope(). When an Envelope is in the Removed state it is not available to become the next Envelope and will not be returned again via the method TakeNextEnvelope(). The Envelope is now owned by some instance of EnvelopeHolder. When that instance of EnvelopeHolder is deleted, the ObservationStore will delete the underlying storage for the Envelope. An Envelope may move from the Removed state back into the Finalized state via the method ReturnEnvelopeHolder()",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48c86c28_5964317a",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "Internally",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96852542_54389469",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "EnvelopeHolder holds a reference to a single Envelope and its underlying data storage. An instance of EnvelopeHolder is considered to own its Envelope. When the EnvelopeHolder is deleted, the underlying data storage for the owned Envelope will be deleted. The ObservationStore considers the Envelope owned by the EnvelopeHolder to be in the Removed state.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dfe77cc_7c0a698c",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "When this EnvelopeHolder is deleted, the ObservationStore will delete the underlying data for Envelope owned by this EnvelopeHolder.",
+      "range": {
+        "startLine": 40,
+        "startChar": 35,
+        "endLine": 40,
+        "endChar": 64
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81ce6559_affaee75",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "MergeWith takes possession of the Envelope owned by |other| and causes the ObservationStore to merge its underlying data with that of the Envelope owned by this EnvelopeHolder. After the call completes, |other| no longer owns any Envelope and it may be deleted without deleting any underlying data.",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 55
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cabee0b_2e194c64",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "Returning a const ref means you won\u0027t be able to do anything with the Envelope other than serialize it. You won\u0027t be able to merge two Envelopes together for example, without copying. Is that OK?",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdb4c369_d1ec5799",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "the Envelope owned by this EnvelopeHolder.",
+      "range": {
+        "startLine": 48,
+        "startChar": 36,
+        "endLine": 48,
+        "endChar": 48
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "474b7338_08986b5e",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "Envelope owned by this EnvelopeHolder.",
+      "range": {
+        "startLine": 52,
+        "startChar": 52,
+        "endLine": 52,
+        "endChar": 70
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efbfb1fa_05c680cc",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "\"When forming finalized Envelopes\"?",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "164194a3_2b2869bc",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "drop \"unsent\" here?",
+      "range": {
+        "startLine": 70,
+        "startChar": 36,
+        "endLine": 70,
+        "endChar": 42
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24b9ec4e_1be8f3c0",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "Can you phrase this in terms of the set of finalized Envelopes? Sending to the Shuffler is not apropos here.",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 57
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97c89482_4e7c7a17",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "Adds the given (encrypted observation, metadata) pair to one of the Open Envelopes controlled by the Observation Store.",
+      "range": {
+        "startLine": 102,
+        "startChar": 14,
+        "endLine": 102,
+        "endChar": 37
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73e6cc5a_e92dd9e9",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "TakeNextEnvelope()?",
+      "range": {
+        "startLine": 110,
+        "startChar": 42,
+        "endLine": 110,
+        "endChar": 64
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90c729a3_358c5553",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "ReturnEnvelope()?",
+      "range": {
+        "startLine": 116,
+        "startChar": 15,
+        "endLine": 116,
+        "endChar": 35
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "600f65c6_2c9261e1",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "NextEnvelopeSize()?",
+      "range": {
+        "startLine": 128,
+        "startChar": 17,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad3edf5_68e5cd2c",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "I don\u0027t understand the purpose or meaning of this sentence. Is this supposed to be instructions to an implementor of a subclass?",
+      "range": {
+        "startLine": 144,
+        "startChar": 69,
+        "endLine": 146,
+        "endChar": 25
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06790c01_1d64a592",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-10T18:35:10Z",
+      "side": 1,
+      "message": "I really think this is unnecessary and needlessly complicates this interface. You say that your use case is that you want to be able to wake up a thread in the ShippingManager whenever you add another Observation to the ObservationStore. To handle that, you can instead have whichever thread invokes ObervationStore::AddEncryptedObservation() also invoke ShippingManager::CheckForMoreObservations() or something. I would strongly prefer not having this here for now and adding it later if I turn out to be wrong about this.",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 62
+      },
+      "revId": "6b316b0995b80cf9bea7d0f174ede34ebc0d15c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
