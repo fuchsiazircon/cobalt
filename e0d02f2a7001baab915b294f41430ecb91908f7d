@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a09618a_395143bf",
+        "filename": "encoder/encryption_manager.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-11T04:28:37Z",
+      "side": 1,
+      "message": "This description is not accurate. Can you describe this class in terms of what it is for and what it does? I actually think it doesn\u0027t do much and you should get rid of it.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f85a864_e11a9fc3",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-11T04:28:37Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct. This call can return ObservationStore::kStoreFull if the size of |current_envelope| exceeds |max_bytes_per_envelope|. But if the current_envelope is full I think you want to finalize it and start another current_envelope.",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58c6f125_61614b9f",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-11T04:28:37Z",
+      "side": 1,
+      "message": "Call this NewEnvelopeMaker() instead?\n\nBut actually I say get rid of this method. You only call it once and its implementation is one line.",
+      "range": {
+        "startLine": 35,
+        "startChar": 55,
+        "endLine": 35,
+        "endChar": 74
+      },
+      "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1739c3a7_2a9c9eb1",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-11T04:28:37Z",
+      "side": 1,
+      "message": "Couldn\u0027t you theoretically get into a situation where you never get to send any of the envelopes from the envelopes_to_send_ list because the first one in the list is exactly or close to the maximum size of an Envelope and the current Envelope is not empty. Then you will always send only the current Envelope.\n\nIt seems safer to pull from the envelopes_to_send_ list first before taking the current Envelope.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "484e9cf0_75a751e9",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-11T04:28:37Z",
+      "side": 1,
+      "message": "You are running through this loop and doing the same addition for each invocation of AddEncryptedObservation(). Instead just keep a variable of the size of the the envelopes_to_send.",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1741e2c0_177b18df",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-11T04:28:37Z",
+      "side": 1,
+      "message": "Why would the \"next\" envelope be the current envelope? I would have thought the \"next\" envelope would be one of the envelopes_to_send. Actually now that I have read TakeNext() I see that the \"next\" envelope is actually a combination of the current Envelope and one of the Envelopes from envelopes_to_send. So the value returned from this method is pretty inaccurate. I think you should change strategies and return the first Envelope from the envelopes_to_send_ list.",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 26
+      },
+      "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53d0af02_1ba1dea0",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-11T04:28:37Z",
+      "side": 1,
+      "message": "MergeWith",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
