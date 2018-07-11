@@ -60,6 +60,78 @@ std::unique_ptr<ClientConfig> ClientConfig::CreateFromCobaltConfigBytes(
   return CreateFromCobaltConfig(&cobalt_config);
 }
 
+template <class Config>
+bool ClientConfig::ValidateProjectConfig(
+    const ::google::protobuf::RepeatedPtrField<Config>& configs,
+    uint32_t* customer_id,
+    uint32_t* project_id) {
+  if (configs.size() > 0) {
+    *customer_id = configs[0].customer_id();
+    *project_id = configs[0].project_id();
+
+    for (int i = 1; i < configs.size(); i++) {
+      if (configs[i].customer_id() != *customer_id ||
+          configs[i].project_id() != *project_id) {
+        return false;
+      }
+    }
+  }
+
+  return true;
+}
+
+std::unique_ptr<ClientConfig> ClientConfig::CreateFromCobaltProjectConfigBytes(
+    const std::string& cobalt_config_bytes, uint32_t* project_id_ptr) {
+  CobaltConfig cobalt_config;
+  if (!cobalt_config.ParseFromString(cobalt_config_bytes)) {
+    LOG(ERROR) << "Unable to parse a CobaltConfig from the provided bytes.";
+    return nullptr;
+  }
+
+  uint32_t customer_id = 0;
+  uint32_t temp_customer_id = 0;
+  uint32_t temp_project_id = 0;
+  bool valid = false;
+
+  // Validate configs
+  if (!ValidateProjectConfig<::cobalt::EncodingConfig>(
+          cobalt_config.encoding_configs(), &customer_id, project_id_ptr)) {
+    LOG(ERROR) << "More than one customer_id or project_id found.";
+    return nullptr;
+  }
+  valid = cobalt_config.encoding_configs_size() > 0;
+
+  if (!ValidateProjectConfig<::cobalt::Metric>(
+          cobalt_config.metric_configs(), &temp_customer_id, &temp_project_id)
+      || (cobalt_config.metric_configs_size() > 0 && valid &&
+          (temp_customer_id != customer_id ||
+           temp_project_id != *project_id_ptr))) {
+    LOG(ERROR) << "More than one customer_id or project_id found.";
+    return nullptr;
+  }
+
+  if (cobalt_config.metric_configs_size() > 0 && !valid) {
+    customer_id = temp_customer_id;
+    *project_id_ptr = temp_project_id;
+    valid = true;
+  }
+
+  if (!ValidateProjectConfig<::cobalt::ReportConfig>(
+          cobalt_config.report_configs(), &temp_customer_id, &temp_project_id)
+      || (cobalt_config.report_configs_size() > 0 && valid &&
+          (temp_customer_id != customer_id ||
+           temp_project_id != *project_id_ptr))) {
+    LOG(ERROR) << "More than one customer_id or project_id found.";
+    return nullptr;
+  }
+
+  if (cobalt_config.report_configs_size() > 0 && !valid) {
+    *project_id_ptr = temp_project_id;
+  }
+
+  return CreateFromCobaltConfig(&cobalt_config);
+}
+
 std::unique_ptr<ClientConfig> ClientConfig::CreateFromCobaltConfig(
     CobaltConfig* cobalt_config) {
   RegisteredEncodings registered_encodings;
