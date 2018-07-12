@@ -26,7 +26,7 @@ project(cobalt)
 
 include(ExternalProject)
 
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -Wall -Wsign-compare -Wignored-qualifiers -std=c++14 -stdlib=libc++ -pthread -fcolor-diagnostics")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -Wall -Wsign-compare -Wignored-qualifiers -std=c++14 -stdlib=libc++ -pthread -fcolor-diagnostics -fsanitize=address")
 enable_language(C)
 enable_language(CXX)
 
@@ -65,6 +65,7 @@ include_directories(BEFORE SYSTEM ${DIR_SYSROOT}/include)
 
 # Build external projects
 set(EXTERNAL_PROJECT_CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-unused-local-typedef -Wno-sign-compare -Wno-deprecated-declarations -Wno-unused-private-field -Wno-ignored-qualifiers -Wno-deprecated-register -Wno-unused-function -Wno-unused-local-typedef -Wno-missing-field-initializers -Wno-enum-compare-switch -Wno-macro-redefined -Wno-implicit-function-declaration -Wno-unused-variable")
+set(EXTERNAL_PROJECT_CMAKE_CXX_FLAGS_NO_ASAN "${EXTERNAL_PROJECT_CMAKE_CXX_FLAGS} -fno-sanitize=address ")
 
 # Build googletest as an external project.
 set(GTEST_INSTALL_DIR ${CMAKE_BINARY_DIR}/third_party/googletest/googletest)
@@ -77,7 +78,7 @@ ExternalProject_Add(gtest_external_project
                     CMAKE_ARGS  -DCMAKE_INSTALL_PREFIX:PATH=${GTEST_INSTALL_DIR}
                                 -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
                                 -DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}
-                                -DCMAKE_CXX_FLAGS=${EXTERNAL_PROJECT_CMAKE_CXX_FLAGS}
+                                -DCMAKE_CXX_FLAGS=${EXTERNAL_PROJECT_CMAKE_CXX_FLAGS_NO_ASAN}
                    )
 include_directories(BEFORE SYSTEM ${GTEST_INCLUDE_DIR})
 link_directories(${GTEST_LIB_DIR})
@@ -92,7 +93,7 @@ ExternalProject_Add(gflags_external_project
                     INSTALL_DIR ${GFLAGS_INSTALL_DIR}
                     CMAKE_ARGS  -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
                                 -DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}
-                                -DCMAKE_CXX_FLAGS=${EXTERNAL_PROJECT_CMAKE_CXX_FLAGS}
+                                -DCMAKE_CXX_FLAGS=${EXTERNAL_PROJECT_CMAKE_CXX_FLAGS_NO_ASAN}
                                 -DCMAKE_INSTALL_PREFIX:PATH=${GFLAGS_INSTALL_DIR}
                    )
 include_directories(BEFORE SYSTEM ${GFLAGS_INCLUDE_DIR})
@@ -108,7 +109,7 @@ ExternalProject_Add(glog_external_project
                     INSTALL_DIR ${GLOG_INSTALL_DIR}
                     CMAKE_ARGS  -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
                                 -DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}
-                                -DCMAKE_CXX_FLAGS=${EXTERNAL_PROJECT_CMAKE_CXX_FLAGS}
+                                -DCMAKE_CXX_FLAGS=${EXTERNAL_PROJECT_CMAKE_CXX_FLAGS_NO_ASAN}
                                 -Dcobalt_gflags_DIR=${GFLAGS_INSTALL_DIR}
                                 -DCMAKE_INSTALL_PREFIX:PATH=${GLOG_INSTALL_DIR}
                     DEPENDS     gflags_external_project

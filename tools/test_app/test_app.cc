@@ -609,7 +609,7 @@ void TestApp::Run() {
 }
 
 void TestApp::RunAutomatic() {
-  while (true) {
+  for (int i = 0; i < 300; i++) {
     ProcessCommandLine("encode 100 www.google.com");
     ProcessCommandLine("send");
     std::this_thread::sleep_for(std::chrono::seconds(1));
