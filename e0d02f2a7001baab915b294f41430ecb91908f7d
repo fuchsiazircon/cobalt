@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b389d902_6d897c7a",
+        "filename": "encoder/encryption_manager.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-12T18:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a09618a_395143bf",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f85a864_e11a9fc3",
         "filename": "encoder/memory_observation_store.cc",
         "patchSetId": 30
@@ -45,6 +69,30 @@
       "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "451da1bc_6b189a6e",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-12T18:15:34Z",
+      "side": 1,
+      "message": "Good point. Fixed.",
+      "parentUuid": "5f85a864_e11a9fc3",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4e8aa12a_3edba685",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-12T18:15:34Z",
+      "side": 1,
+      "message": "I\u0027ve renamed it. It\u0027s now used in 2 places so I\u0027d prefer to keep it.",
+      "parentUuid": "58c6f125_61614b9f",
+      "range": {
+        "startLine": 35,
+        "startChar": 55,
+        "endLine": 35,
+        "endChar": 74
+      },
+      "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1739c3a7_2a9c9eb1",
         "filename": "encoder/memory_observation_store.cc",
         "patchSetId": 30
@@ -91,6 +163,30 @@
       "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f77e41a_7bb1b309",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-12T18:15:34Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "1739c3a7_2a9c9eb1",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "650c3353_bd615145",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-12T18:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484e9cf0_75a751e9",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1741e2c0_177b18df",
         "filename": "encoder/memory_observation_store.cc",
         "patchSetId": 30
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "74612153_84f4c12d",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-12T18:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1741e2c0_177b18df",
+      "range": {
+        "startLine": 80,
+        "startChar": 9,
+        "endLine": 80,
+        "endChar": 26
+      },
+      "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53d0af02_1ba1dea0",
         "filename": "encoder/observation_store.h",
         "patchSetId": 30
@@ -160,6 +304,30 @@
       "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "802f8b93_2e13b502",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-12T18:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53d0af02_1ba1dea0",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "e0d02f2a7001baab915b294f41430ecb91908f7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
