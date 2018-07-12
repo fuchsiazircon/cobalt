@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b68ed8c_9282c709",
+        "filename": "config/client_config.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-12T18:15:16Z",
+      "side": 1,
+      "message": "Add a comment documenting what this method does and a unittest.",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "2ad8f4f1f34421b99c16cdac72a04590751d01c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

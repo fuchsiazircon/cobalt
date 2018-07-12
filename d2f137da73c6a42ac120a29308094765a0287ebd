@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51193bb5_30184426",
+        "filename": "config/client_config.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-12T18:15:16Z",
+      "side": 1,
+      "message": "Add unit test.",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "d2f137da73c6a42ac120a29308094765a0287ebd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d0738af_d92a274e",
+        "filename": "config/client_config.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-12T18:15:16Z",
+      "side": 1,
+      "message": "I would say just pass in the customer_id and project_id you expect and check that every entry has those values. As is, you run into a problem if say, all metrics are from one project and all the encodings are from another one.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 50
+      },
+      "revId": "d2f137da73c6a42ac120a29308094765a0287ebd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21560ac3_9921390b",
+        "filename": "config/client_config.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-12T18:15:16Z",
+      "side": 1,
+      "message": "tests for this one too?",
+      "range": {
+        "startLine": 82,
+        "startChar": 44,
+        "endLine": 82,
+        "endChar": 78
+      },
+      "revId": "d2f137da73c6a42ac120a29308094765a0287ebd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65063deb_48453b2a",
+        "filename": "config/client_config.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-12T18:15:16Z",
+      "side": 1,
+      "message": "Maybe just read the customer and project ids from the first metric?",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 92,
+        "endChar": 31
+      },
+      "revId": "d2f137da73c6a42ac120a29308094765a0287ebd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2df5aa2_21033a32",
+        "filename": "config/client_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-12T18:15:16Z",
+      "side": 1,
+      "message": "Metrics or EncodingConfigs",
+      "range": {
+        "startLine": 40,
+        "startChar": 28,
+        "endLine": 40,
+        "endChar": 42
+      },
+      "revId": "d2f137da73c6a42ac120a29308094765a0287ebd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "747bcd11_14aee482",
+        "filename": "config/client_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-12T18:15:16Z",
+      "side": 1,
+      "message": "ValidateSingleProjectConfig",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 35
+      },
+      "revId": "d2f137da73c6a42ac120a29308094765a0287ebd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "298948a0_e374180d",
+        "filename": "config/client_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-12T18:15:16Z",
+      "side": 1,
+      "message": "maybe return an std tuple instead?",
+      "range": {
+        "startLine": 56,
+        "startChar": 56,
+        "endLine": 56,
+        "endChar": 70
+      },
+      "revId": "d2f137da73c6a42ac120a29308094765a0287ebd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
