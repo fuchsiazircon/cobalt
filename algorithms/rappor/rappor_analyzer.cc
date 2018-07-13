@@ -116,8 +116,9 @@ grpc::Status RapporAnalyzer::Analyze(
   // have behvior similar to the LASSO implementation we want to set l1 > 0.
   // However I have found that when I set l1 > 0 then the algorithm does
   // not converge. I don't know why.
-  lossmin::ParallelBoostingWithMomentum minimizer(0.0, 0.0, grad_eval);
+  lossmin::ParallelBoostingWithMomentum minimizer(0.05, 0.0, grad_eval);
   minimizer.Setup();
+  minimizer.set_use_simple_convergence_check(true);
 
   const int num_candidates = candidate_matrix_.cols();
   // Initialize the weight vector to the constant 1/n vector.
