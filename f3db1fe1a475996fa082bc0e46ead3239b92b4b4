@@ -1,0 +1,556 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9c0da23_47cb06b0",
+        "filename": "encoder/envelope_maker.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "This is not appropos. This method does not accept or reject Observations.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7ae4408_18e58f6f",
+        "filename": "encoder/envelope_maker.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "Why StoreFull instead of EnvelopeFull?",
+      "range": {
+        "startLine": 47,
+        "startChar": 29,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80f60c3f_55762138",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "comment?",
+      "range": {
+        "startLine": 67,
+        "startChar": 32,
+        "endLine": 67,
+        "endChar": 49
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99e3329a_82e800e0",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "This parameter is not used.",
+      "range": {
+        "startLine": 68,
+        "startChar": 33,
+        "endLine": 68,
+        "endChar": 62
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc6d3e6b_74a82b28",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "Why is this passed by pointer? It should be passed by const ref. You are not doing anything but reading it.",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19dff37e_072cc716",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "You need to add comments explaining the behavior because the parameters are passed by pointer. Especially since the behavior is slightly different for the two parameters. For the second parameter the pointer will become null. For the first parameter the pointer will not be null but the pointed to Proto message will become empty.",
+      "range": {
+        "startLine": 70,
+        "startChar": 32,
+        "endLine": 70,
+        "endChar": 55
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d80523e3_f1a6dfdb",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "It\u0027s possible log messages will show up in some context without the name of the file in which case this message will be hard to understand. You should give more identifying information just in case.\nMemoryObservationStore: Rejecting an Observation because the store is full.",
+      "range": {
+        "startLine": 29,
+        "startChar": 16,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e395d3b6_b5a35eb9",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "I see no advantage to pulling the logic of CanAddObservation() into a separate method. It seems simpler to just invoke AddEncryptedObservation() and check the status. I would get rid of CanAddObservation().\n\nOne disadvantage of this pattern is that you are checking for ObservationTooBig twice.",
+      "range": {
+        "startLine": 35,
+        "startChar": 25,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdcf5290_5fa183c0",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "This is confusing. Why wouldn\u0027t it return EnvelopeFull?",
+      "range": {
+        "startLine": 38,
+        "startChar": 46,
+        "endLine": 38,
+        "endChar": 56
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c0eefb1_2cd78bae",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "This is a debug message. It is too verbose for VLOG(1). It should be at least VLOG(4) relative to the way we have been using VLOG in Cobalt.",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e0a139e_5f1e088e",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "Why bother with this swap? Just do:\nAddEnvelopeToSend(std:move(current_envelope_);\ncurrent_envelope_.reset(NewEnvelopeMaker());",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 41
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c786889c_720e3031",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "TakeOldestEnvelopeHolderLocked?",
+      "range": {
+        "startLine": 55,
+        "startChar": 24,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac6701d8_2492feaa",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "retval-\u003eMergeWith(std::move(current_envelope_);\ncurrent_envelope_.reset(NewEnvelopeMaker());",
+      "range": {
+        "startLine": 97,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e2b8b0_6b5cf85c",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "This may return an empty Envelope. But the comments on ObservationStore::TakenNextEnvelopeHolder() say \"If there are no more EnvelopeHolders available, this will return nullptr\"",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 15
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e696a1a_ce3345d6",
+        "filename": "encoder/memory_observation_store.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "I don\u0027t know about \"very basic\". How about just\nMemoryObservationStore is an ObservationStore that stores all data in memory.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfcf72a5_1febb8d2",
+        "filename": "encoder/memory_observation_store.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "Why not just make this EnvelopeMaker? What advantage is there of using the abstract class when you know in memory_observation_store you will be using EnvelopeMakers? Its especially weird since current_envelope_ is an EnvelopeMaker.",
+      "range": {
+        "startLine": 48,
+        "startChar": 29,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31c2db18_d409a26c",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "If the underlying data should not be deleted (e.g. if the upload failed), the EnvelopeHolder shoulbe be placed back...",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 67
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e69b2c61_03af07a5",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "may be deleted",
+      "range": {
+        "startLine": 47,
+        "startChar": 66,
+        "endLine": 47,
+        "endChar": 76
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04bf9429_a973403e",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "form?",
+      "range": {
+        "startLine": 70,
+        "startChar": 45,
+        "endLine": 70,
+        "endChar": 51
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c18db7_7cf65086",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "This sentence is confusing. What am I as I client of this interface supposed to do? How am I supposed to \"determine when to fetch an envelope from the store\"? Also what does \"the envelope\" in the first part of the sentence refer to? This method returns the size of the whole store which holds many Envelopes. Also if it does not necessarily return the size of the envelope on the wire, what does it return and how am I supposed to use this information or compare it against anything?",
+      "range": {
+        "startLine": 130,
+        "startChar": 12,
+        "endLine": 132,
+        "endChar": 11
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec77d06d_0618031c",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "This comment confuses me. Is it the caller\u0027s responsibility to wait until the next envelope is big enough before trying to send it? I would have thought the ShippingManager (or whatever else is the client of this interface) is responsible for deciding when to send and it just gets the next Envelope from this interface and sends it. The ObservationStore\u0027s responsibility is to do its best to return an appropriate sized envelope.\n\nAlso based on the rest of the contract of this interface it doesn\u0027t make sense to me that this value would change over time. I thought the next Envelope is always the first of the finalized Envelopes and so would not be a dynamic thing. If you really intend for this sentence to be true I think you need to add more instructions somewhere to explain this.",
+      "range": {
+        "startLine": 136,
+        "startChar": 51,
+        "endLine": 137,
+        "endChar": 72
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "054c38c6_3a27670b",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "How about just \"This operation may be expensive.\"",
+      "range": {
+        "startLine": 139,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4b64950_658feb88",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "Make these protected and have subclasses read them directly rather than needing to invoke the accessor functions.",
+      "range": {
+        "startLine": 151,
+        "startChar": 1,
+        "endLine": 151,
+        "endChar": 8
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "062a5ff8_e6e4a5c1",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-13T19:21:28Z",
+      "side": 1,
+      "message": "these should all be const",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 8
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
