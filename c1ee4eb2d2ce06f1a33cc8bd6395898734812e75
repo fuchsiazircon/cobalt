@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61ef7b00_5a7f2660",
+        "filename": "clearcut_extensions.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-16T20:08:44Z",
+      "side": 1,
+      "message": "Just as an aside, do you understand the purpose of LogEventExtension? It seems to me that the mechanism that Clearcut uses to allow users to add new event types is the oneof |value| below. But why could they not have put that oneof directly into clearcut.LogEvent? I don\u0027t understand the point of the LogEventExtension.",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "c1ee4eb2d2ce06f1a33cc8bd6395898734812e75",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "236f6cea_0c3db2f5",
+        "filename": "histogram_observation.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-16T20:08:44Z",
+      "side": 1,
+      "message": "\"A set of observations\"?\n\nAccording to Cobalt API Nomenclature Standardization, the values that users log in cobalt are \"observations.\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "c1ee4eb2d2ce06f1a33cc8bd6395898734812e75",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0b702b8_d83891a3",
+        "filename": "histogram_observation.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-16T20:08:44Z",
+      "side": 1,
+      "message": "Seems like the comment \"The per-bucket data\" should annotate |buckets|.\nHere I would like to see a description of what a Bucket is.",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "c1ee4eb2d2ce06f1a33cc8bd6395898734812e75",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "673d3463_ad4b8dd3",
+        "filename": "histogram_observation.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-16T20:08:44Z",
+      "side": 1,
+      "message": "The definitions of the buckets and their indices is given in the configuration of the metric specified in |meta_data|.",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 76
+      },
+      "revId": "c1ee4eb2d2ce06f1a33cc8bd6395898734812e75",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

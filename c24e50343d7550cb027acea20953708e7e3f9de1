@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab7e0fcf_4cf020a9",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-16T20:08:44Z",
+      "side": 1,
+      "message": "What code formatter are you using? You have made a lot of formatting changes to this file that\n(a) Don\u0027t seem right to me and\n(b) are different than the clang formatting I am using.\nCan we figure out what is going on?",
+      "range": {
+        "startLine": 78,
+        "startChar": 34,
+        "endLine": 78,
+        "endChar": 35
+      },
+      "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01622e6b_dc27f5b4",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-16T20:08:44Z",
+      "side": 1,
+      "message": "hmm. Is there any way we can avoid doing this? It seems awkward to have to specify both max_num_bytes and max_observations. Why do you need this?\nIf we end up keeping this, can you please add a comment.",
+      "range": {
+        "startLine": 84,
+        "startChar": 22,
+        "endLine": 84,
+        "endChar": 39
+      },
+      "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "020e4662_95f4c8e8",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-16T20:08:44Z",
+      "side": 1,
+      "message": "How do you know that envelopes_to_send_ is not empty?\n\nAlso why did you need to re-implement this method. What was wrong with the logic in the parent class?",
+      "range": {
+        "startLine": 469,
+        "startChar": 16,
+        "endLine": 469,
+        "endChar": 34
+      },
+      "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03126dbb_180c0929",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-16T20:08:44Z",
+      "side": 1,
+      "message": "??",
+      "range": {
+        "startLine": 479,
+        "startChar": 42,
+        "endLine": 479,
+        "endChar": 45
+      },
+      "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab208729_6a307b39",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-16T20:08:44Z",
+      "side": 1,
+      "message": "But you already are logging an error.",
+      "range": {
+        "startLine": 486,
+        "startChar": 4,
+        "endLine": 486,
+        "endChar": 30
+      },
+      "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b5eef08_3426ddad",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-16T20:08:44Z",
+      "side": 1,
+      "message": "But you already are logging an error.",
+      "range": {
+        "startLine": 501,
+        "startChar": 4,
+        "endLine": 501,
+        "endChar": 30
+      },
+      "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58476154_63c78427",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-16T20:08:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure what formatter you are using. Why would it move the word \"send\" to the next line when there was room for it on the previous line?",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 11
+      },
+      "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
