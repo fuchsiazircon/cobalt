@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1839c37c_2fe3d6fd",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-17T04:25:21Z",
+      "side": 1,
+      "message": "These should be in alphabetical order. Normally your code formatter will do that for you. You want to use clang-format with the \"Google\" style. There is a copy of clang-format in your Cobalt checkout at\nsysroot/bin/clang-format.\n\nThe easiest thing to do is to integrate it with your editor so that you just need to type some sequence of keys and clang-format will run on the current file.",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "477ec31f_d43ab3a5",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-17T04:25:21Z",
+      "side": 1,
+      "message": "const ref",
+      "range": {
+        "startLine": 195,
+        "startChar": 63,
+        "endLine": 195,
+        "endChar": 64
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f689abe_57d321f2",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-17T04:25:21Z",
+      "side": 1,
+      "message": "const ref",
+      "range": {
+        "startLine": 196,
+        "startChar": 51,
+        "endLine": 196,
+        "endChar": 52
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "798b1b00_acf81b01",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-17T04:25:21Z",
+      "side": 1,
+      "message": "The documentation for Eigen::SparseQR says that the matrix type must be column-major.",
+      "range": {
+        "startLine": 221,
+        "startChar": 54,
+        "endLine": 221,
+        "endChar": 62
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f26969d4_c9b614a1",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-17T04:25:21Z",
+      "side": 1,
+      "message": "Here too documentation says matrix should be in column-major order.",
+      "range": {
+        "startLine": 222,
+        "startChar": 27,
+        "endLine": 222,
+        "endChar": 41
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f179ea9b_06ea786d",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-17T04:25:21Z",
+      "side": 1,
+      "message": "Note that the Eigen documentation says that the matrix argument must be in compressed form. I think we are ok here because we build the matrix using the method setFromTriplets() which, the documentation says, produces a matrix in compressed form. On the other hand this is a RowMajor sparse matrix and the documentation says we are supposed to use a column major sparse matrix.\n\nAfter invoking compute(), you should probably invoke qrsolver.info() to see whether the previous computation was successful.",
+      "range": {
+        "startLine": 226,
+        "startChar": 21,
+        "endLine": 226,
+        "endChar": 49
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ebd3aaf_714a9b4d",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-17T04:25:21Z",
+      "side": 1,
+      "message": "result_vals",
+      "range": {
+        "startLine": 227,
+        "startChar": 20,
+        "endLine": 227,
+        "endChar": 30
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86f4fcf8_348a1c6c",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-17T04:25:21Z",
+      "side": 1,
+      "message": "size_t",
+      "range": {
+        "startLine": 231,
+        "startChar": 9,
+        "endLine": 231,
+        "endChar": 17
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e36b52f_1f1e2c72",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-17T04:25:21Z",
+      "side": 1,
+      "message": "You don\u0027t need to make a local variable CandidateResult and then copy it into results[i]. Instead write:\nCandidateResult\u0026 candidate \u003d results[i];\nand then populate |candidate| and then you don\u0027t need the line results[i]\u003dcandidate.",
+      "range": {
+        "startLine": 232,
+        "startChar": 6,
+        "endLine": 232,
+        "endChar": 32
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fa2f34a_1245b974",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-17T04:25:21Z",
+      "side": 1,
+      "message": "You should cause a test failure in this. That is why below we have:\nEXPECT_EQ(grpc::OK, status.error_code());\nThat is an expectation that we know will fail (because !status.ok())",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 263,
+        "endChar": 13
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bfb5f2b_47a04741",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-17T04:25:21Z",
+      "side": 1,
+      "message": "This is not formatted correctly. Please run clang-format, using the Google style.",
+      "range": {
+        "startLine": 305,
+        "startChar": 31,
+        "endLine": 305,
+        "endChar": 56
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3369903_b62a33ac",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-17T04:25:21Z",
+      "side": 1,
+      "message": "unnecessary added blank line",
+      "range": {
+        "startLine": 619,
+        "startChar": 2,
+        "endLine": 619,
+        "endChar": 6
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c99638e_93f3ff1d",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-17T04:25:21Z",
+      "side": 1,
+      "message": "These lines are too long. Please run clang-format.",
+      "range": {
+        "startLine": 632,
+        "startChar": 72,
+        "endLine": 632,
+        "endChar": 80
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
