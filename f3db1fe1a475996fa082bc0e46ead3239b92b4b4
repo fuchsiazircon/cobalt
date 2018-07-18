@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "da03997f_70b5551f",
+        "filename": "encoder/envelope_maker.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-18T22:16:26Z",
+      "side": 1,
+      "message": "I\u0027ve added a reference to the fact that kStoreFull implies that the EnvelopeMaker is full to the top-of-file comment in envelope_maker.h",
+      "parentUuid": "a4208f68_b54a045e",
+      "range": {
+        "startLine": 47,
+        "startChar": 29,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80f60c3f_55762138",
         "filename": "encoder/envelope_maker.h",
         "patchSetId": 32
