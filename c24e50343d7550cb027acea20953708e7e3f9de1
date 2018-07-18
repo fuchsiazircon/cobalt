@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7950f15a_101b53e5",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-18T21:56:31Z",
+      "side": 1,
+      "message": "clang-format -i --style\u003dGoogle\n\nI don\u0027t know what is going on. I fixed it manually...",
+      "parentUuid": "ab7e0fcf_4cf020a9",
+      "range": {
+        "startLine": 78,
+        "startChar": 34,
+        "endLine": 78,
+        "endChar": 35
+      },
+      "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01622e6b_dc27f5b4",
         "filename": "encoder/envelope_maker.h",
         "patchSetId": 18
@@ -45,6 +69,30 @@
       "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0df0a92_061d18fd",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-18T21:56:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01622e6b_dc27f5b4",
+      "range": {
+        "startLine": 84,
+        "startChar": 22,
+        "endLine": 84,
+        "endChar": 39
+      },
+      "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3b99d104_c6017f1b",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-18T21:56:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "020e4662_95f4c8e8",
+      "range": {
+        "startLine": 469,
+        "startChar": 16,
+        "endLine": 469,
+        "endChar": 34
+      },
+      "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03126dbb_180c0929",
         "filename": "encoder/shipping_manager.cc",
         "patchSetId": 18
@@ -91,6 +163,30 @@
       "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e06cc9f6_ca9806c6",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-18T21:56:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03126dbb_180c0929",
+      "range": {
+        "startLine": 479,
+        "startChar": 42,
+        "endLine": 479,
+        "endChar": 45
+      },
+      "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "cef87f64_0716e4fa",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-18T21:56:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab208729_6a307b39",
+      "range": {
+        "startLine": 486,
+        "startChar": 4,
+        "endLine": 486,
+        "endChar": 30
+      },
+      "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b5eef08_3426ddad",
         "filename": "encoder/shipping_manager.cc",
         "patchSetId": 18
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "81fda8da_1281da5e",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-18T21:56:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b5eef08_3426ddad",
+      "range": {
+        "startLine": 501,
+        "startChar": 4,
+        "endLine": 501,
+        "endChar": 30
+      },
+      "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58476154_63c78427",
         "filename": "encoder/shipping_manager.h",
         "patchSetId": 18
@@ -160,6 +304,30 @@
       "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99fc309a_a93be173",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-18T21:56:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58476154_63c78427",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 11
+      },
+      "revId": "c24e50343d7550cb027acea20953708e7e3f9de1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
