@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f1f6692_80269df8",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "This header comment is no longer accurate after your refactor. Please take a pass at changing the comments to make them accurately reflect the current state of this class.",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 8
+      },
+      "revId": "83f74b299e8ed16cdcb3c9b99f620095d4d2c61c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b9478ec_f17beb22",
+        "filename": "encoder/observation_store_dispatcher.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "class comments please",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "83f74b299e8ed16cdcb3c9b99f620095d4d2c61c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c846f417_b07a096a",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "After my comments, the body of this method will be:\n\n{\n  if (locked-\u003efields-\u003eobservation_store-\u003eIsAlmostFull()) {\n    RequestSendSoonLockHeld(locked-\u003efields);\n  }\n  locked-\u003efields-\u003eadd_observation_notifier.notify_all();\n}\n\nConsequently I think you should change the name of this method to NotifyObservationAdded().",
+      "range": {
+        "startLine": 70,
+        "startChar": 22,
+        "endLine": 70,
+        "endChar": 47
+      },
+      "revId": "83f74b299e8ed16cdcb3c9b99f620095d4d2c61c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c126d18a_5a6fc95c",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary. After my comments there is no need for this fast escape.",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 57
+      },
+      "revId": "83f74b299e8ed16cdcb3c9b99f620095d4d2c61c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb99978a_a20cbfcb",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "I don\u0027t think this is what we want. I think we want to get rid of |envelope_send_threshold_size_| entirely and forget this logic. In your new scheme this is no longer necessary. When the active Envelope get\u0027s filled the ObservationStore will simply finalize it. There is no need to invoke RequestSendSoon() in this case.",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 35
+      },
+      "revId": "83f74b299e8ed16cdcb3c9b99f620095d4d2c61c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0dd80e4_47214f9a",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "This is something that should be managed by the ObservationStore, not the ShippingManager. The ObservationStore should have a method called IsAlmostFull() or something that we invoke here. This class doesn\u0027t need |total_bytes_send_threshold_| anymore.",
+      "range": {
+        "startLine": 85,
+        "startChar": 24,
+        "endLine": 85,
+        "endChar": 51
+      },
+      "revId": "83f74b299e8ed16cdcb3c9b99f620095d4d2c61c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa6476d_47d6b4de",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this any more because all you are doing is setting the variable temporarily_full and we can eliminate that variable from this class because it is never read.",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 88,
+        "endChar": 60
+      },
+      "revId": "83f74b299e8ed16cdcb3c9b99f620095d4d2c61c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e47b4251_47c54a71",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t make sense. But anyway you can get rid of it because you will get rid of this whole block of code.",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 30
+      },
+      "revId": "83f74b299e8ed16cdcb3c9b99f620095d4d2c61c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b5d35af_510bf53a",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "The variable temporarily_full is never read. You should eliminate it from this class.",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 93,
+        "endChar": 38
+      },
+      "revId": "83f74b299e8ed16cdcb3c9b99f620095d4d2c61c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b6499d_79520194",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "ObservationStore",
+      "range": {
+        "startLine": 191,
+        "startChar": 49,
+        "endLine": 191,
+        "endChar": 64
+      },
+      "revId": "83f74b299e8ed16cdcb3c9b99f620095d4d2c61c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2628194_d127d3ed",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "\"envelope_holders\"?",
+      "range": {
+        "startLine": 210,
+        "startChar": 53,
+        "endLine": 210,
+        "endChar": 67
+      },
+      "revId": "83f74b299e8ed16cdcb3c9b99f620095d4d2c61c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd03b96a_549bb86e",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "How about instead iterate until TakeNextEnvelopeHolder() returns null? That\u0027s the condition you really care about anyway I think.",
+      "range": {
+        "startLine": 211,
+        "startChar": 16,
+        "endLine": 211,
+        "endChar": 58
+      },
+      "revId": "83f74b299e8ed16cdcb3c9b99f620095d4d2c61c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "a4208f68_b54a045e",
+        "filename": "encoder/envelope_maker.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "There is not really a clear notion of public interface here. This is a public method in envelope_maker.h and so it can be used from other classes and somebody besides you may write code that invokes it and so it is important that people understand what it does. The fact that it returns kStoreFull when the Envelope is full is unexpected. How about if you just add comments to the declaration specifying what all the statuses are and when they are returned?",
+      "parentUuid": "99210edc_d03846df",
+      "range": {
+        "startLine": 47,
+        "startChar": 29,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80f60c3f_55762138",
         "filename": "encoder/envelope_maker.h",
         "patchSetId": 32
@@ -284,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "da485415_ee304728",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "You\u0027re right. Sorry.",
+      "parentUuid": "fd33a0c7_f2a48449",
+      "range": {
+        "startLine": 70,
+        "startChar": 32,
+        "endLine": 70,
+        "endChar": 55
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d80523e3_f1a6dfdb",
         "filename": "encoder/memory_observation_store.cc",
         "patchSetId": 32
@@ -366,6 +414,30 @@
       "side": 1,
       "message": "because AddEncryptedObservation takes ownership of the arguments and thus cannot be called twice.",
       "parentUuid": "e395d3b6_b5a35eb9",
+      "range": {
+        "startLine": 35,
+        "startChar": 25,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5676105a_070e734c",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bdc2597d_dd2b904d",
       "range": {
         "startLine": 35,
         "startChar": 25,
@@ -754,6 +826,30 @@
     },
     {
       "key": {
+        "uuid": "2ed768f0_b3a15e8f",
+        "filename": "encoder/memory_observation_store.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "Oh I see. If you were using raw pointers instead of unique pointers then you would not need the cast. OK, makes sense.",
+      "parentUuid": "e27b63d1_053c7441",
+      "range": {
+        "startLine": 48,
+        "startChar": 29,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31c2db18_d409a26c",
         "filename": "encoder/observation_store.h",
         "patchSetId": 32
@@ -836,6 +932,30 @@
       "side": 1,
       "message": "It\u0027s a unique_ptr. So it will be deleted.",
       "parentUuid": "e69b2c61_03af07a5",
+      "range": {
+        "startLine": 47,
+        "startChar": 66,
+        "endLine": 47,
+        "endChar": 76
+      },
+      "revId": "f3db1fe1a475996fa082bc0e46ead3239b92b4b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4903c32f_211841c5",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-18T00:53:02Z",
+      "side": 1,
+      "message": "Oh sorry, you\u0027re right. But then there is no point saying anything. Delete the whole sentence \"After the call completes...\"",
+      "parentUuid": "a506eaec_030dd41b",
       "range": {
         "startLine": 47,
         "startChar": 66,
