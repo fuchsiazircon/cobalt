@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecf34dc4_ee6f2514",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T05:14:01Z",
+      "side": 1,
+      "message": "In the original code in shipping_manager.cc there were two variables that had the word \"threshold\" in their names:\n\n(1) envelope_send_threshold_size_ \u003d 0.6 * max_bytes_per_envelope_\n\n(2) total_bytes_send_threshold\u003d 0.6 * max_bytes_total_\n\nIn your refactor I don\u0027t think we need (1) at all any more, but we do need (2). The use of (1) in the original shipping_manager.cc was an accidental implementation detail that could have been avoided and is no longer relevant in your design. But (2) is still relevant. The idea is that when the store gets to 60% of capacity then we want the ShippingManager to not wait for its normal timed cycle but to do an expedited send. We want the ShippingManager to start taking Envelopes from the Store so as to avoid the store becoming full and needing to reject Observations.\n\nSo I think what you want is the method\n\nbool MemoryObservationStore::IsAlmostFull() const {\n  return Size() \u003e\u003d total_bytes_send_threshold_\n}\n\nBut I don\u0027t think the variable should be called |total_bytes_send_threshold_| in this context because the ObservationStore doesn\u0027t know anything about \"sending\" it only knows about \"storing\".\nSo the variable should be called something like almost_full_threshold_.",
+      "range": {
+        "startLine": 118,
+        "startChar": 38,
+        "endLine": 118,
+        "endChar": 67
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6d52bc5_e063ce53",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T05:14:01Z",
+      "side": 1,
+      "message": "I believe you have added this new method in response to my suggestion that you add a new method called IsAlmostFull(). See my comments in shipping_manager.cc and memory_observation_store.cc about why it really is the IsAlmostFull() method that we want to use and why your implementation of HasEnvelopesToSend() in MemoryObservationStore is not something we want.\n\nIf for some reason you also want a method that says whether there are any Envelopes to be taken then I don\u0027t think you should name the method using the word \"Send\" because the ObservationStore doesn\u0027t know anything about \"Sending\" envelopes, it only knows about storing them. But I\u0027m not sure what a method called HasEnvelopesToTake() would be for or what it should mean. It could mean that if I invoke TakeNextEnvelopeHolder(), wil I get a null? But I don\u0027t think you need that method.",
+      "range": {
+        "startLine": 134,
+        "startChar": 15,
+        "endLine": 134,
+        "endChar": 33
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f29761c5_16aec0c2",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T05:14:01Z",
+      "side": 1,
+      "message": "I don\u0027t understand why you chose to do this rather than observation_store-\u003eIsAlmostFull() as I suggested.\n\nWe do not want invoke RequestSendSoonLockHeld() just because the ObservationStore has *any* envelopes to send. We want to invoke it only when the ObservationStore is almost full.\n\nThe ShippingManager sends observations on a schedule. For example it might send every 10 minutes. The method RequestSendSoonLockHeld() causes the ShippingManager to break that schedule, not wait for the full 10 minutes, and instead do its send early. We do not want to do that just because the ObservationStore has any Envelopes to send. The reason we want to do it is because the ObservationStore is starting to get full and if we don\u0027t send soon then it will get full and start to reject new Observations.",
+      "range": {
+        "startLine": 69,
+        "startChar": 41,
+        "endLine": 69,
+        "endChar": 60
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07bac6f6_854eff02",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T05:14:01Z",
+      "side": 1,
+      "message": "If you were just notified that an Observation was added to the store, why check that the store is not empty? Are you thinking of the case that there might be another thread also reading from the ObservationStore? I think you should drop this. If the logic depends on a race between two threads and whether or not the other thread has read the Observations before this thread has a chance to then the logic is too fragile.",
+      "range": {
+        "startLine": 75,
+        "startChar": 41,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2ea566c_dc60621d",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T05:14:01Z",
+      "side": 1,
+      "message": "Can you please put back the comment from the original explaining why we are setting this to false here.",
+      "range": {
+        "startLine": 76,
+        "startChar": 27,
+        "endLine": 76,
+        "endChar": 32
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8be5e50_4e28d403",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T05:14:01Z",
+      "side": 1,
+      "message": "Why have you added this? This is not in the original. idle_notifier is supposed to be notified when the worker thread becomes idle. Why do you want to notify it here?",
+      "range": {
+        "startLine": 77,
+        "startChar": 20,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b15d0974_4f4da9b5",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T05:14:01Z",
+      "side": 1,
+      "message": "Why do you want to change this from a 6 to a 4?",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 8
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e02e4207_64a3d2a7",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T05:14:01Z",
+      "side": 1,
+      "message": "I\u0027m sorry I didn\u0027t think of this in the last round of comments, but now I realize this is not what we want. The ObservationStore might be file-backed and we are reading from it into memory. So we cannot just keep reading as long as there are Envelopes to read. But also, the ObservtionStore has the value of both min and max Envelope size. So it doesn\u0027t make sense that you need to invoke TakeNextEnvelopeHolder() more than *once*. You should invoke TakeNextEnvelopeHolder() just once and the ObservationStore should give you an EnvelopeHolder whose size is between min and max (unless there are not enough Observations in which case it should give you the biggest one it can.)",
+      "range": {
+        "startLine": 193,
+        "startChar": 15,
+        "endLine": 193,
+        "endChar": 19
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
