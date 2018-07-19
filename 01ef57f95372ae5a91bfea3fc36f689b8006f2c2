@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a6526460_604d0ed4",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-19T00:44:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1839c37c_2fe3d6fd",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "477ec31f_d43ab3a5",
         "filename": "algorithms/rappor/rappor_analyzer_test.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89f09106_2720140b",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-19T00:44:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "477ec31f_d43ab3a5",
+      "range": {
+        "startLine": 195,
+        "startChar": 63,
+        "endLine": 195,
+        "endChar": 64
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e2e995f9_d345d918",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-19T00:44:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f689abe_57d321f2",
+      "range": {
+        "startLine": 196,
+        "startChar": 51,
+        "endLine": 196,
+        "endChar": 52
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "798b1b00_acf81b01",
         "filename": "algorithms/rappor/rappor_analyzer_test.cc",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb61d8ba_63ca8920",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-19T00:44:31Z",
+      "side": 1,
+      "message": "I changed this and the compressed format issue as well",
+      "parentUuid": "798b1b00_acf81b01",
+      "range": {
+        "startLine": 221,
+        "startChar": 54,
+        "endLine": 221,
+        "endChar": 62
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "55b4ad4a_aa8c72f3",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-19T00:44:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f26969d4_c9b614a1",
+      "range": {
+        "startLine": 222,
+        "startChar": 27,
+        "endLine": 222,
+        "endChar": 41
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f179ea9b_06ea786d",
         "filename": "algorithms/rappor/rappor_analyzer_test.cc",
         "patchSetId": 5
@@ -137,6 +257,30 @@
       "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b29ea0d_9004d30f",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-19T00:44:31Z",
+      "side": 1,
+      "message": "Changed both",
+      "parentUuid": "f179ea9b_06ea786d",
+      "range": {
+        "startLine": 226,
+        "startChar": 21,
+        "endLine": 226,
+        "endChar": 49
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "af94a7c4_e5bae71d",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-19T00:44:31Z",
+      "side": 1,
+      "message": "OK. Are the guidelines for naming variables posted somewhere?",
+      "parentUuid": "5ebd3aaf_714a9b4d",
+      "range": {
+        "startLine": 227,
+        "startChar": 20,
+        "endLine": 227,
+        "endChar": 30
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86f4fcf8_348a1c6c",
         "filename": "algorithms/rappor/rappor_analyzer_test.cc",
         "patchSetId": 5
@@ -183,6 +351,30 @@
       "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ebfaa6f_c686ec18",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-19T00:44:31Z",
+      "side": 1,
+      "message": "To use the size_t here, I had to cast the variables storing the numbers of columns and rows const size_t at some places to avoid warnings",
+      "parentUuid": "86f4fcf8_348a1c6c",
+      "range": {
+        "startLine": 231,
+        "startChar": 9,
+        "endLine": 231,
+        "endChar": 17
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "1ec57bbe_ec9732ed",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-19T00:44:31Z",
+      "side": 1,
+      "message": "Right, I changed the design",
+      "parentUuid": "5e36b52f_1f1e2c72",
+      "range": {
+        "startLine": 232,
+        "startChar": 6,
+        "endLine": 232,
+        "endChar": 32
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa2f34a_1245b974",
         "filename": "algorithms/rappor/rappor_analyzer_test.cc",
         "patchSetId": 5
@@ -229,6 +445,30 @@
       "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e2126db_2f2b5fea",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-19T00:44:31Z",
+      "side": 1,
+      "message": "OK. These lines are actually the same as in Analyze() where we don\u0027t check",
+      "parentUuid": "3fa2f34a_1245b974",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 263,
+        "endChar": 13
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "49542378_fd348e25",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-19T00:44:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bfb5f2b_47a04741",
+      "range": {
+        "startLine": 305,
+        "startChar": 31,
+        "endLine": 305,
+        "endChar": 56
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3369903_b62a33ac",
         "filename": "algorithms/rappor/rappor_analyzer_test.cc",
         "patchSetId": 5
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "535ab181_12132392",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-19T00:44:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3369903_b62a33ac",
+      "range": {
+        "startLine": 619,
+        "startChar": 2,
+        "endLine": 619,
+        "endChar": 6
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c99638e_93f3ff1d",
         "filename": "algorithms/rappor/rappor_analyzer_test.cc",
         "patchSetId": 5
@@ -298,6 +586,30 @@
       "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "208f54d2_f144a196",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-19T00:44:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c99638e_93f3ff1d",
+      "range": {
+        "startLine": 632,
+        "startChar": 72,
+        "endLine": 632,
+        "endChar": 80
+      },
+      "revId": "01ef57f95372ae5a91bfea3fc36f689b8006f2c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
