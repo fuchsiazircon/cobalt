@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ba346e1_f096a077",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-19T17:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecf34dc4_ee6f2514",
+      "range": {
+        "startLine": 118,
+        "startChar": 38,
+        "endLine": 118,
+        "endChar": 67
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6d52bc5_e063ce53",
         "filename": "encoder/observation_store.h",
         "patchSetId": 36
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4e9a06e2_52d50c6f",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-19T17:11:09Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "b6d52bc5_e063ce53",
+      "range": {
+        "startLine": 134,
+        "startChar": 15,
+        "endLine": 134,
+        "endChar": 33
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f29761c5_16aec0c2",
         "filename": "encoder/shipping_manager.cc",
         "patchSetId": 36
@@ -68,6 +116,30 @@
       "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ccf4111_dc41e85f",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-19T17:11:09Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "f29761c5_16aec0c2",
+      "range": {
+        "startLine": 69,
+        "startChar": 41,
+        "endLine": 69,
+        "endChar": 60
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "c39a7d8f_72ee608e",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-19T17:11:09Z",
+      "side": 1,
+      "message": "No, this is here because we have dispatched observation stores. When we add to an observation store we call NotifyObservationsAdded on the DispatchedObservationStore which calls the method on all ObservationStores. In that way it is possible that this method may be called when new observations have *not* been added.",
+      "parentUuid": "07bac6f6_854eff02",
+      "range": {
+        "startLine": 75,
+        "startChar": 41,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2ea566c_dc60621d",
         "filename": "encoder/shipping_manager.cc",
         "patchSetId": 36
@@ -138,6 +234,30 @@
       "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa5b57e2_d44842b5",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-19T17:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2ea566c_dc60621d",
+      "range": {
+        "startLine": 76,
+        "startChar": 27,
+        "endLine": 76,
+        "endChar": 32
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -164,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "4defa84a_ca77df9d",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-19T17:11:09Z",
+      "side": 1,
+      "message": "Because I misunderstood what this was for. I thought it was to notify when idle *changed* not when it becomes true.",
+      "parentUuid": "e8be5e50_4e28d403",
+      "range": {
+        "startLine": 77,
+        "startChar": 20,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b15d0974_4f4da9b5",
         "filename": "encoder/shipping_manager.cc",
         "patchSetId": 36
@@ -184,6 +328,30 @@
       "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a2d87a6_1ed676e2",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-19T17:11:09Z",
+      "side": 1,
+      "message": "Whoops, leftover from debugging.",
+      "parentUuid": "b15d0974_4f4da9b5",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 8
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -231,6 +399,30 @@
       "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a684d4_a062e6e7",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-19T17:11:09Z",
+      "side": 1,
+      "message": "Modified as we discussed.",
+      "parentUuid": "9e625ea3_9c38e75f",
+      "range": {
+        "startLine": 193,
+        "startChar": 15,
+        "endLine": 193,
+        "endChar": 19
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
