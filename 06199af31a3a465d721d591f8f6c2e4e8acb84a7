@@ -1,0 +1,579 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a8a46e8_6074693c",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "Not really accurate. Can you mention the encryption step that must happen first.",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5d6250_dd103267",
+        "filename": "encoder/envelope_maker.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "not accurate any more",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 18
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d86f1e72_36c5115f",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "retval_size?",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 82,
+        "endChar": 30
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f42c756_1d6f478f",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "This could be a mysterious log message. Can you add more words about what the number is.",
+      "range": {
+        "startLine": 101,
+        "startChar": 14,
+        "endLine": 101,
+        "endChar": 39
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b5a5e7c_8b1be066",
+        "filename": "encoder/memory_observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "or maybe |finalized_envelopes_|. This class doesn\u0027t know about \"sending\".",
+      "range": {
+        "startLine": 46,
+        "startChar": 46,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e61a96b4_37340510",
+        "filename": "encoder/memory_observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "similarly",
+      "range": {
+        "startLine": 47,
+        "startChar": 22,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a6b993e_d8f3ea76",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "No good referring to a private data member in the description of a public method. The caller won\u0027t know what this is. I would either say\n\"Returns true when the size of the data in the ObservationStore exceeds 60% of max_bytes_total\" or \"Returns true when the size of the data in the ObservationStore is getting close to of max_bytes_total\"",
+      "range": {
+        "startLine": 134,
+        "startChar": 5,
+        "endLine": 134,
+        "endChar": 27
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e6e9c01_521179ec",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "Description please.",
+      "range": {
+        "startLine": 137,
+        "startChar": 17,
+        "endLine": 137,
+        "endChar": 21
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84ab3ee_415d106c",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "comment please",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b00de99_6122853b",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "This is pretty tricky and hard to make not flaky.\n\nWhat I was trying to accomplish by introducing this is that in a test we can add an Observation, then invoke RequestSendSoon(send_callback), and have it be the case that if send_callback() is invoked with true then that implies that the Observation that was just added was successfully sent.\n\nI *think* with your new architecture there are just two cases:\ncase 1: The ObservationStore is empty and the ShippingManager\u0027s worker thread is idle. In this case invoke send_callback(true) immediately.\nThis would mean that before you had a chance to invoke RequestSendSoon() the worker thread did a scheduled run and sent your observation. The evidence that it was sent successfully is that it was not put back in the ObservatonStore.\ncase 2: Otherwise add the callback to the current_send_callback_queue. As far as I can tell you don\u0027t need the on_deck_send_callback_queue any more. The purpose of that in the old model was to handle the case that an Observation was just added to the current Envelope but the worker thread is busy sending previously fetched Envelopes and we don\u0027t want the worker thread to invoke the callback until the current Envelope has been taken.\n\nIt\u0027s possible there is no way to implement this any more in a non-flaky way, in which case maybe we should remove it. I\u0027m not sure. You can probably tell better than me by thinking about this and playing with the tests.\n\nBut at any rate I can\u0027t see why you would still want the on_deck_send_callback_queue because the case that was trying to handle doesn\u0027t exist any more.",
+      "range": {
+        "startLine": 105,
+        "startChar": 52,
+        "endLine": 105,
+        "endChar": 64
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26237ce8_0885407f",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "Please sprinkle in a few comments in this implementation explaining your intent. This logic is tricky enough that a reader will have trouble understanding the intent.",
+      "range": {
+        "startLine": 245,
+        "startChar": 6,
+        "endLine": 245,
+        "endChar": 22
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a13428_3f7499a8",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "ooh. This is a bit tricky about what the scope of the lock is. I think what you have written is fine but it does take a bit of thought to see that.",
+      "range": {
+        "startLine": 259,
+        "startChar": 27,
+        "endLine": 259,
+        "endChar": 33
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "700890a2_600f99c6",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "in the ObservationStore",
+      "range": {
+        "startLine": 31,
+        "startChar": 66,
+        "endLine": 31,
+        "endChar": 75
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdfdbcdb_2a8b8a9c",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "Please update to be accurate with current design.Some of these comments could be moved to LegacyShippingManager",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a1ecee2_8be5f789",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "This is more a description of ObservationStore now.",
+      "range": {
+        "startLine": 42,
+        "startChar": 63,
+        "endLine": 42,
+        "endChar": 78
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3efa9318_4809d6fb",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e0b8d44_89d3783f",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "Not accurate. You probably need to mention that a ShippingManager has an ObservationStore and you want to repeatedly add observations to it and then invoke NotifyObservationAdded.",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9da4dd44_a469ef8f",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "name",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4788de7_0098e0b1",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "Not accurate any more.",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49cb414f_a59d1bd8",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "not accurate any  more. Maybe move this down to be closer to LegacyShippingManager?",
+      "range": {
+        "startLine": 92,
+        "startChar": 30,
+        "endLine": 92,
+        "endChar": 57
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c56df31d_3b834b8e",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "Or maybe just:\nNotifies the ShippingManager that an observation was added to the ObservationStore.",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 69
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faaaabeb_185d7ff8",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "not accurate",
+      "range": {
+        "startLine": 136,
+        "startChar": 46,
+        "endLine": 136,
+        "endChar": 67
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f022900_ece134ad",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "added to the ObservationStore",
+      "range": {
+        "startLine": 148,
+        "startChar": 5,
+        "endLine": 148,
+        "endChar": 10
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7ebe66a_ac32e8fd",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "fix",
+      "range": {
+        "startLine": 159,
+        "startChar": 5,
+        "endLine": 159,
+        "endChar": 21
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "093b7b93_1e52c333",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T20:38:01Z",
+      "side": 1,
+      "message": "aren\u0027t we already in a private: section? I don\u0027t think we need this.",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 9
+      },
+      "revId": "06199af31a3a465d721d591f8f6c2e4e8acb84a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
