@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "d9afc17e_06ba5102",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T15:06:36Z",
+      "side": 1,
+      "message": "I retract this comment. If you want to keep this if statement here that is fine with me.",
+      "parentUuid": "07bac6f6_854eff02",
+      "range": {
+        "startLine": 75,
+        "startChar": 41,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2ea566c_dc60621d",
         "filename": "encoder/shipping_manager.cc",
         "patchSetId": 36
@@ -174,6 +198,30 @@
       "writtenOn": "2018-07-19T05:14:01Z",
       "side": 1,
       "message": "I\u0027m sorry I didn\u0027t think of this in the last round of comments, but now I realize this is not what we want. The ObservationStore might be file-backed and we are reading from it into memory. So we cannot just keep reading as long as there are Envelopes to read. But also, the ObservtionStore has the value of both min and max Envelope size. So it doesn\u0027t make sense that you need to invoke TakeNextEnvelopeHolder() more than *once*. You should invoke TakeNextEnvelopeHolder() just once and the ObservationStore should give you an EnvelopeHolder whose size is between min and max (unless there are not enough Observations in which case it should give you the biggest one it can.)",
+      "range": {
+        "startLine": 193,
+        "startChar": 15,
+        "endLine": 193,
+        "endChar": 19
+      },
+      "revId": "5a0b456e1730e70900ae9b8b6b86ea6af2916009",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e625ea3_9c38e75f",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-19T15:06:36Z",
+      "side": 1,
+      "message": "I thought about this some more and realized my thinking is incomplete.\nIt\u0027s true that we only want to invoke TakeNextEnvelopeHolder() once before trying to send. But then we need another loop that keeps doing that until the store is empty. That loop I guess should be in SendAllEnvleopes.",
+      "parentUuid": "e02e4207_64a3d2a7",
       "range": {
         "startLine": 193,
         "startChar": 15,
