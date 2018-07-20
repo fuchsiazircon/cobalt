@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "85adb4ec_8552f497",
+        "filename": "encoder/observation_store_dispatcher.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-20T19:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d3e0535_1939e2be",
+      "range": {
+        "startLine": 20,
+        "startChar": 71,
+        "endLine": 20,
+        "endChar": 76
+      },
+      "revId": "75152da7a3b7f229c4027d0e52520bd06bfb980f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c73fee65_e1b18264",
         "filename": "encoder/observation_store_dispatcher.h",
         "patchSetId": 40
@@ -45,6 +69,30 @@
       "revId": "75152da7a3b7f229c4027d0e52520bd06bfb980f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcfc5eb5_bb30aa8c",
+        "filename": "encoder/observation_store_dispatcher.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-20T19:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c73fee65_e1b18264",
+      "range": {
+        "startLine": 28,
+        "startChar": 52,
+        "endLine": 28,
+        "endChar": 57
+      },
+      "revId": "75152da7a3b7f229c4027d0e52520bd06bfb980f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0c1580a9_f3719650",
+        "filename": "encoder/shipping_dispatcher.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-20T19:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71c36ea1_79b9d531",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 75
+      },
+      "revId": "75152da7a3b7f229c4027d0e52520bd06bfb980f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f88a3fdc_8a117ddc",
         "filename": "encoder/shipping_manager.cc",
         "patchSetId": 40
@@ -91,6 +163,30 @@
       "revId": "75152da7a3b7f229c4027d0e52520bd06bfb980f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "431d317b_534cb87a",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-20T19:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f88a3fdc_8a117ddc",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 181,
+        "endChar": 19
+      },
+      "revId": "75152da7a3b7f229c4027d0e52520bd06bfb980f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "920ccdd8_1685705a",
+        "filename": "encoder/shipping_manager_test.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-20T19:07:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ac2d1fd_92b40b91",
+      "range": {
+        "startLine": 395,
+        "startChar": 9,
+        "endLine": 395,
+        "endChar": 23
+      },
+      "revId": "75152da7a3b7f229c4027d0e52520bd06bfb980f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f162ba48_aa8fb543",
         "filename": "encoder/shipping_manager_test.cc",
         "patchSetId": 40
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "24ae01a7_39ba0ffb",
+        "filename": "encoder/shipping_manager_test.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-20T19:07:03Z",
+      "side": 1,
+      "message": "I re-enabled the test and it works fine. I just removed the CheckHTTPCallCount call and rely on using CheckCallCount.",
+      "parentUuid": "f162ba48_aa8fb543",
+      "range": {
+        "startLine": 660,
+        "startChar": 8,
+        "endLine": 660,
+        "endChar": 14
+      },
+      "revId": "75152da7a3b7f229c4027d0e52520bd06bfb980f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c69e029d_f38abc2b",
         "filename": "tools/test_app/test_app.cc",
         "patchSetId": 40
@@ -151,6 +295,30 @@
       "writtenOn": "2018-07-20T18:43:08Z",
       "side": 1,
       "message": "cryptic name. \"_or\"?",
+      "range": {
+        "startLine": 675,
+        "startChar": 26,
+        "endLine": 675,
+        "endChar": 29
+      },
+      "revId": "75152da7a3b7f229c4027d0e52520bd06bfb980f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "317f9db4_f8ed3893",
+        "filename": "tools/test_app/test_app.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-20T19:07:03Z",
+      "side": 1,
+      "message": "This is the naming scheme I\u0027ve been consistently using with StatusOr objects. Do you have a better suggestion?",
+      "parentUuid": "c69e029d_f38abc2b",
       "range": {
         "startLine": 675,
         "startChar": 26,
