@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22f48a3c_a98038a0",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 28
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-23T19:18:07Z",
+      "side": 1,
+      "message": "Does it work for you to put this in clearcut_extensions_proto_lib on line 672? I would like that better because these messages are sort of an internal implementation detail that are only ever used in shipping_manager.cc.",
+      "range": {
+        "startLine": 620,
+        "startChar": 29,
+        "endLine": 620,
+        "endChar": 50
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41d5152e_b179dcab",
+        "filename": "config/metrics.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-23T19:18:07Z",
+      "side": 1,
+      "message": "I know you didn\u0027t write this in this CL but could you please change it anyway. I think it should say:\n\nShufflerBackend enumerates the Cobalt server-side pipeline endpoints where Observations may be sent. Some of the pipelines make use of a Shuffler.",
+      "range": {
+        "startLine": 177,
+        "startChar": 5,
+        "endLine": 177,
+        "endChar": 80
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9330630_adde4d5f",
+        "filename": "config/metrics.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-23T19:18:07Z",
+      "side": 1,
+      "message": "I know you didn\u0027t write this in this CL but could you please change it anyway. I think it should say:\n\nSpecifies the destination where observations for this metric should be sent.",
+      "range": {
+        "startLine": 186,
+        "startChar": 5,
+        "endLine": 186,
+        "endChar": 63
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f58bf0e9_c1ed098c",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-23T19:18:07Z",
+      "side": 1,
+      "message": "We should not CHECK fail in client-side code unless the problem is due to a local coding bug. (Meaning a coding bug in the same file.) That is not the case here. So please instead LOG(ERROR) and return false.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d56977_4846e559",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-23T19:18:07Z",
+      "side": 1,
+      "message": "I think in some contexts we see log error messages without programming context. So please add some more words like for example a message prefix of the form\n\"Cobalt ShippingManager: \" or something.\n\nSimilarly below.",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 48
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c24c8dbe_8ed63c57",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-23T19:18:07Z",
+      "side": 1,
+      "message": "You are ignoring the return value. You need to handle the failure case. Also can you please test various failure cases.",
+      "range": {
+        "startLine": 436,
+        "startChar": 2,
+        "endLine": 436,
+        "endChar": 23
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd697402_15e9ba51",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-23T19:18:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be marked override? (If so, can you please change the other subclasses also.)\nAlso can you please document the virutal method in the parent class? What is the return value for?",
+      "range": {
+        "startLine": 341,
+        "startChar": 52,
+        "endLine": 341,
+        "endChar": 73
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a09f21ca_c6cab30e",
+        "filename": "encoder/shipping_manager_test.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-23T19:18:07Z",
+      "side": 1,
+      "message": "How about checking do_not_check_log_event_ before invoking CheckLogEvent() instead?\n\nBut actually, why are you not checking. Instead of not checking at all can\u0027t you just write a different check? That would be a better test.",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 186,
+        "endChar": 31
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fefa9752_60c99f41",
+        "filename": "encoder/shipping_manager_test.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-23T19:18:07Z",
+      "side": 1,
+      "message": "Given the architecture of this file, this check is pointless. That is because we only construct a single ShippingManager based on the metric ID and in your case you are only constructing an UMA ShippingManager. So testing that you haven\u0027t used the other ShippingManager is pointless. It should be removed from SendObservationsToClearcut also.",
+      "range": {
+        "startLine": 703,
+        "startChar": 2,
+        "endLine": 704,
+        "endChar": 23
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d02e9a5_50125f84",
+        "filename": "histogram_observation.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-23T19:18:07Z",
+      "side": 1,
+      "message": "Do you think we should replace your BucketDistribution with this? Seems silly to have two different representations for histograms?",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24420b7d_c668ad4e",
+        "filename": "histogram_observation.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-23T19:18:07Z",
+      "side": 1,
+      "message": "I think we should change the name of this file to uma_envelope.proto. The messages in this file, at least until we do some kind of refactor, are only used for the temp UMA pipeline. What do you think about that?",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a51c64d6_5d71eca5",
+        "filename": "observation.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-23T19:18:07Z",
+      "side": 1,
+      "message": "I know you didn\u0027t write this in this CL but could you please change it anyway. I think it should say:\n\nShufflerBackend enumerates the Cobalt server-side pipeline endpoints where Observations may be sent. Some of the pipelines make use of a Shuffler.",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 54
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67d541e2_70e5f020",
+        "filename": "observation.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-23T19:18:07Z",
+      "side": 1,
+      "message": "I know you didn\u0027t write this in this CL but could you please change it anyway. I think it should say:\n\nSpecifies the destination where this observation should be sent.",
+      "range": {
+        "startLine": 218,
+        "startChar": 5,
+        "endLine": 218,
+        "endChar": 63
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
