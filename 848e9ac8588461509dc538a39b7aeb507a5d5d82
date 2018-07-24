@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48f0ea77_c08fef81",
+        "filename": "encoder/CMakeLists.txt",
+        "patchSetId": 38
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "Why is this necessary? Can\u0027t you just include the .h file in your .cc file and then link against the protobuf library?",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 88
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0564c238_a7a48ea9",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "Check return value?",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 15
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59f65cad_672c14e1",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "huh? I have no idea what is going on here.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 49
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ae70f6f_218573d4",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "We should not be crashing the Cobalt FIDL service process dues to (possibly temporary) file system errors.",
+      "range": {
+        "startLine": 106,
+        "startChar": 47,
+        "endLine": 106,
+        "endChar": 64
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "439a23b5_a7548d85",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "I would just say \"FileObservationStore is an implementation of ObservationStore that persists observations to a file system.\"\n\nYou don\u0027t need to justify why persistent storage is useful. :)",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 66
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efecdf69_75a1ee8b",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "We should optimize for readability over minimal typing. Call this FileSystem? Also add a class comment.",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40c47233_48c8ec80",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "Talk about the argument. What values are allowed? Talk about the return value. Talk about where the directory is created. It is OK to say specifically what happens on Linux vs what happens on Fuchsia.",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9332840f_effa3e09",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "Can you say in a different what it doesn\u0027t include. \"virtual\" is a little ambiguous. Does it include directories? Does it include symlinks on Linux? It is tough to say this in a way that makes sense on both Linux and Fuchsia I suppose. It is OK to say specifically what happens on Linux vs what happens on Fuchsia.\n\nAlso talk about the argument and the return value.",
+      "range": {
+        "startLine": 33,
+        "startChar": 67,
+        "endLine": 33,
+        "endChar": 74
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d776c09_56540305",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "Talk about the argument. What may it be?",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3df99672_6ec3db67",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "Talk about the argument and the return value.",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2890b9ed_639cd633",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "Talk about the argument and the return value. Does Fuchsia have file descriptors? What is a file descriptor in the abstract independent of OS?",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 50
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86c7f49_5c234f2e",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "Talk about the arguments. What strings are allowed. Are these absolute or relative paths etc.",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54caf144_be901d50",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "I think its good to document methods even if they are private. What does this do? What does it return? Similarly with the other methods.",
+      "range": {
+        "startLine": 99,
+        "startChar": 45,
+        "endLine": 99,
+        "endChar": 63
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0b2735f_94c4ecc8",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "comment please",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 36
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb98672_a3836515",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "comment please.",
+      "range": {
+        "startLine": 111,
+        "startChar": 24,
+        "endLine": 111,
+        "endChar": 37
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d83053a8_b7d06698",
+        "filename": "encoder/posix_fs.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "class comments please",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a8fa05e_776dd114",
+        "filename": "observation.proto",
+        "patchSetId": 38
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-24T18:48:44Z",
+      "side": 1,
+      "message": "I don\u0027t think this should go in this file. This is an implementation detail of the FileObservationStore. It should go in a separate .proto file in the same directory as the code that uses it. An example of something similar is\nhttps://fuchsia.googlesource.com/cobalt/+/master/analyzer/report_master/report_internal.proto\n\nAlso it needs a comment. (In a new file it will need a file comment too.)\n\nAlso, I don\u0027t like the name. How about ObservationStoreRecord?",
+      "range": {
+        "startLine": 251,
+        "startChar": 8,
+        "endLine": 251,
+        "endChar": 14
+      },
+      "revId": "848e9ac8588461509dc538a39b7aeb507a5d5d82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
