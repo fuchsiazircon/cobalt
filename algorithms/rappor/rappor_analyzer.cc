@@ -111,25 +111,48 @@ grpc::Status RapporAnalyzer::Analyze(
   lossmin::LinearRegressionLossFunction loss_function;
   lossmin::GradientEvaluator grad_eval(candidate_matrix_, as_label_set,
                                        &loss_function);
-  // Note(rudominer) The two "0.0" parameters below are l1 and l2 the weights
-  // given to the l1 and l2 norms of w in the loss function. In order to
-  // have behvior similar to the LASSO implementation we want to set l1 > 0.
-  // However I have found that when I set l1 > 0 then the algorithm does
-  // not converge. I don't know why.
-  lossmin::ParallelBoostingWithMomentum minimizer(0.0, 0.0, grad_eval);
+
+  // Scale the penalty terms so that they have the same interpretation for any
+  // number of bits and cohorts. This is introduced because lossmin scales the
+  // gradient of the unpenalized objective by the number of rows.
+  const uint32_t num_bits = config_->num_bits();
+  const uint32_t num_cohorts = config_->num_cohorts();
+  const float l1 = 0.5f / (num_cohorts * num_bits);
+  const float l2 = 1e-3f / (num_cohorts * num_bits);
+  const float convergence_threshold = 1e-6f;
+  const int loss_epochs = 1;         // how often record loss
+  const int convergence_epochs = 5;  // how often check convergence
+  const bool use_simple_convergence_check = true;
+  CHECK_GE(convergence_epochs, loss_epochs);
+  CHECK_GT(loss_epochs, 0);
+
+  lossmin::ParallelBoostingWithMomentum minimizer(l1, l2, grad_eval);
+  minimizer.set_convergence_threshold(convergence_threshold);
+  minimizer.set_use_simple_convergence_check(use_simple_convergence_check);
   minimizer.Setup();
 
   const int num_candidates = candidate_matrix_.cols();
   // Initialize the weight vector to the constant 1/n vector.
   lossmin::Weights est_candidate_weights =
       lossmin::Weights::Constant(num_candidates, 1.0 / num_candidates);
-  std::vector<float> loss_not_used;
-  if (!minimizer.Run(10000, &est_candidate_weights, &loss_not_used)) {
+  std::vector<float> loss_history;
+  if (!minimizer.Run(10000, loss_epochs, convergence_epochs,
+                     &est_candidate_weights, &loss_history)) {
     std::string message =
         "ParallelBoostingWithMomentum did not converge after 10,000 epochs.";
     LOG_STACKDRIVER_COUNT_METRIC(ERROR, kAnalyzeFailure) << message;
     return grpc::Status(grpc::INTERNAL, message);
   }
+
+  // Save minimizer data
+  minimizer_data_.num_epochs_run = minimizer.get_num_epochs_run();
+  minimizer_data_.converged = minimizer.converged();
+  if (!loss_history.empty()) {
+    minimizer_data_.final_loss = loss_history.back();
+  }
+  minimizer_data_.l1 = minimizer.l1();
+  minimizer_data_.l2 = minimizer.l2();
+  minimizer_data_.convergence_threshold = convergence_threshold;
 
   results_out->resize(num_candidates);
   for (auto i = 0; i < num_candidates; i++) {
