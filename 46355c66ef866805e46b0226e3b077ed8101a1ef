@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "af3e3671_6fbd7be5",
+        "filename": "config/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-24T20:22:32Z",
+      "side": 1,
+      "message": "I removed this wording since it is outside the scope of this CL.",
+      "parentUuid": "00cf1374_bb5ec69f",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 239,
+        "endChar": 69
+      },
+      "revId": "46355c66ef866805e46b0226e3b077ed8101a1ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b626898_e7429667",
         "filename": "config/metrics.proto",
         "patchSetId": 6
