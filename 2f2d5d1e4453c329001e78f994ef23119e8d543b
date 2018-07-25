@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c2c48fb_790e37fb",
+        "filename": "config/metrics.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T06:03:46Z",
+      "side": 1,
+      "message": "I still don\u0027t know what this means. What is the difference between DEBUG and TEST? I liked your idea from patchset 7 of using multiples of 10 so that you could insert new ones later.",
+      "range": {
+        "startLine": 239,
+        "startChar": 6,
+        "endLine": 239,
+        "endChar": 15
+      },
+      "revId": "2f2d5d1e4453c329001e78f994ef23119e8d543b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "504bdf3b_ca1a799f",
+        "filename": "observation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T06:03:46Z",
+      "side": 1,
+      "message": "I can\u0027t remember why we have duplicated enums in observation.proto and metrics.proto. Is it just a build issue? There must be some way to share the enums between the two. (Feel free to consider doing that in a follow-up CL or even just file a bug about it if you don\u0027t want to get tangled up in that in this CL.)",
+      "range": {
+        "startLine": 140,
+        "startChar": 28,
+        "endLine": 140,
+        "endChar": 38
+      },
+      "revId": "2f2d5d1e4453c329001e78f994ef23119e8d543b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
