@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d32dc724_aa3a9281",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T00:10:45Z",
+      "side": 1,
+      "message": "Is \"in progress file\" the same as \"current\" file? Let\u0027s pick one term and stick with it and also define it in a comment somewhere. I vote for \"active_file\".",
+      "range": {
+        "startLine": 40,
+        "startChar": 24,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "b0bdc103302423729bf2d76ecd1ba25814032428",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0a38c22_403f37b4",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T00:10:45Z",
+      "side": 1,
+      "message": "It is not clear from the method names that InProgressName() returns a constant but FinalizedName() returns a new value each time. Let\u0027s rename FinalizedName() something like RandomFileName() (and also you should add some randomness to the returned string. Don\u0027t just use the timestamp.)\nInProgressName() should just be a const member variable that is built in the constructor. And I would call it active_file_name_.",
+      "range": {
+        "startLine": 47,
+        "startChar": 32,
+        "endLine": 47,
+        "endChar": 45
+      },
+      "revId": "b0bdc103302423729bf2d76ecd1ba25814032428",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b85bb1e_cf67df92",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T00:10:45Z",
+      "side": 1,
+      "message": "What happens if the metadata write succeeds but the observation write fails? Does that corrupt the file?",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "b0bdc103302423729bf2d76ecd1ba25814032428",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89bda1c2_df1fef9e",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T00:10:45Z",
+      "side": 1,
+      "message": "I think \"finding\" is an implementation-oriented way of thinking about what this method does. To a user of this method it would be more like GetFirstFinalizedFile() or something.",
+      "range": {
+        "startLine": 125,
+        "startChar": 44,
+        "endLine": 125,
+        "endChar": 61
+      },
+      "revId": "b0bdc103302423729bf2d76ecd1ba25814032428",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36f5ab0e_cd75d5d1",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T00:10:45Z",
+      "side": 1,
+      "message": "Can we not die please",
+      "range": {
+        "startLine": 131,
+        "startChar": 42,
+        "endLine": 131,
+        "endChar": 45
+      },
+      "revId": "b0bdc103302423729bf2d76ecd1ba25814032428",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2134c9c_7f4b8b51",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T00:10:45Z",
+      "side": 1,
+      "message": "Comment regarding |root_directory| please.",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 22
+      },
+      "revId": "b0bdc103302423729bf2d76ecd1ba25814032428",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0acc7f7e_28e460e7",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T00:10:45Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t know what you mean by that.",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 41
+      },
+      "revId": "b0bdc103302423729bf2d76ecd1ba25814032428",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d08f14_2172955b",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T00:10:45Z",
+      "side": 1,
+      "message": "If you want to make sure to avoid collisions you should include a random element as well as a timestamp.",
+      "range": {
+        "startLine": 140,
+        "startChar": 51,
+        "endLine": 140,
+        "endChar": 67
+      },
+      "revId": "b0bdc103302423729bf2d76ecd1ba25814032428",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "440086ac_4593c577",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T00:10:45Z",
+      "side": 1,
+      "message": "please make explicit exactly what is protected by this mutex.",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "b0bdc103302423729bf2d76ecd1ba25814032428",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73e50028_5a62767e",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T00:10:45Z",
+      "side": 1,
+      "message": "? which file?",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 14
+      },
+      "revId": "b0bdc103302423729bf2d76ecd1ba25814032428",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37c188da_9cdb521e",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T00:10:45Z",
+      "side": 1,
+      "message": "Wait, when it is taken it is added to the \"returned\" list but when it is returned it is removed from the \"returned\" list?\n\nI think maybe you should call this variable files_taken_.",
+      "range": {
+        "startLine": 158,
+        "startChar": 5,
+        "endLine": 158,
+        "endChar": 20
+      },
+      "revId": "b0bdc103302423729bf2d76ecd1ba25814032428",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
