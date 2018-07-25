@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5714d9e6_5097902d",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T17:29:00Z",
+      "side": 1,
+      "message": "kActiveFileName?",
+      "range": {
+        "startLine": 31,
+        "startChar": 49,
+        "endLine": 31,
+        "endChar": 67
+      },
+      "revId": "ab90e96cdbfadf0be27250cd171b67069ffbc0fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "250fdad2_3e978bb2",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T17:29:00Z",
+      "side": 1,
+      "message": "say what this mutex protects.",
+      "range": {
+        "startLine": 106,
+        "startChar": 15,
+        "endLine": 106,
+        "endChar": 22
+      },
+      "revId": "ab90e96cdbfadf0be27250cd171b67069ffbc0fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1da7a5f_a6497a6a",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T17:29:00Z",
+      "side": 1,
+      "message": "Should this be GetActiveFile?",
+      "range": {
+        "startLine": 166,
+        "startChar": 48,
+        "endLine": 166,
+        "endChar": 55
+      },
+      "revId": "ab90e96cdbfadf0be27250cd171b67069ffbc0fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
