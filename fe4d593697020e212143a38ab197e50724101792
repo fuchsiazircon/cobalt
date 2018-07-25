@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a8f54fba_4319bb85",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-25T23:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09bf17eb_10edb531",
+      "range": {
+        "startLine": 128,
+        "startChar": 17,
+        "endLine": 128,
+        "endChar": 25
+      },
+      "revId": "fe4d593697020e212143a38ab197e50724101792",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bab0b080_0bd1dd16",
         "filename": "algorithms/rappor/rappor_analyzer.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "fe4d593697020e212143a38ab197e50724101792",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe336adb_7746567f",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-07-25T23:13:42Z",
+      "side": 1,
+      "message": "What if somebody changes them to unpermitted values? Should I just describe what they should be in comments?",
+      "parentUuid": "bab0b080_0bd1dd16",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 27
+      },
+      "revId": "fe4d593697020e212143a38ab197e50724101792",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
