@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a943898e_d9753b35",
+        "filename": "config/metrics.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-25T15:02:30Z",
+      "side": 1,
+      "message": "I was just re-syncing this with the BuildLevel proto in observation.proto.\n\nI\u0027ve changed both to use multiples of 10 and removed TEST.",
+      "parentUuid": "3c2c48fb_790e37fb",
+      "range": {
+        "startLine": 239,
+        "startChar": 6,
+        "endLine": 239,
+        "endChar": 15
+      },
+      "revId": "2f2d5d1e4453c329001e78f994ef23119e8d543b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "504bdf3b_ca1a799f",
         "filename": "observation.proto",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "2f2d5d1e4453c329001e78f994ef23119e8d543b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf376641_d568be0f",
+        "filename": "observation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-25T15:02:30Z",
+      "side": 1,
+      "message": "The enums aren\u0027t completely duplicated. for observations, the default value is UNKNOWN, but in the config the default value is NEVER_REPORT",
+      "parentUuid": "504bdf3b_ca1a799f",
+      "range": {
+        "startLine": 140,
+        "startChar": 28,
+        "endLine": 140,
+        "endChar": 38
+      },
+      "revId": "2f2d5d1e4453c329001e78f994ef23119e8d543b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
