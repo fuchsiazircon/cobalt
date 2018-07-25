@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09bf17eb_10edb531",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T22:32:23Z",
+      "side": 1,
+      "message": "kNumBits is the naming convention for constants. Similarly below.",
+      "range": {
+        "startLine": 128,
+        "startChar": 17,
+        "endLine": 128,
+        "endChar": 25
+      },
+      "revId": "fe4d593697020e212143a38ab197e50724101792",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bab0b080_0bd1dd16",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T22:32:23Z",
+      "side": 1,
+      "message": "not necessary to check a constant you just set. Similarly with the other checks below.",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 27
+      },
+      "revId": "fe4d593697020e212143a38ab197e50724101792",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
