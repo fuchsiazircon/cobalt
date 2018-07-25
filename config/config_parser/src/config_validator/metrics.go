@@ -8,6 +8,7 @@ import (
 	"config"
 	"fmt"
 	"regexp"
+	"time"
 )
 
 // Note that when reports are serialized to CSV, the column headers used are
@@ -30,7 +31,7 @@ func validateConfiguredMetrics(config *config.CobaltConfig) (err error) {
 		metricIds[metricKey] = true
 
 		if err = validateMetric(metric); err != nil {
-			return fmt.Errorf("Error validating metric %v (%v): %v", metric.Name, metric.Id, err)
+			return fmt.Errorf("Error validating metric %v (%v, %v, %v): %v", metric.Name, metric.CustomerId, metric.ProjectId, metric.Id, err)
 		}
 	}
 	return nil
@@ -39,6 +40,22 @@ func validateConfiguredMetrics(config *config.CobaltConfig) (err error) {
 func validateMetric(m *config.Metric) (err error) {
 	if m.Id == 0 {
 		return fmt.Errorf("Metric id '0' is invalid.")
+	}
+
+	if m.ProjectId >= 100 {
+		if m.GetMetaData() == nil || m.GetMetaData().ExpiresAfter == "" {
+			return fmt.Errorf("expires_after is not present. All metrics with project_id > 100 must have an expires_after field set.")
+		}
+
+		oldestValidExpiry := time.Now().AddDate(1, 0, 0)
+		date, err := time.Parse("2006/01/02", m.GetMetaData().ExpiresAfter)
+		if err != nil {
+			return fmt.Errorf("Unable to parse expires_after. %v", err)
+		}
+
+		if date.After(oldestValidExpiry) {
+			return fmt.Errorf("Expiry date '%v' is past the maximum expiry date of '%v'", date, oldestValidExpiry)
+		}
 	}
 
 	for name, v := range m.Parts {
