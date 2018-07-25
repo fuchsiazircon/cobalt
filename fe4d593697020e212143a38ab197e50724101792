@@ -93,6 +93,30 @@
       "revId": "fe4d593697020e212143a38ab197e50724101792",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0494c75_c4c4f8b6",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T23:27:12Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "fe336adb_7746567f",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 27
+      },
+      "revId": "fe4d593697020e212143a38ab197e50724101792",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
