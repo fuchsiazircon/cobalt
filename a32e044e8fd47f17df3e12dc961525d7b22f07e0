@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a829ee08_2c7fcd23",
+        "filename": "config/metrics.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-25T16:40:39Z",
+      "side": 1,
+      "message": "As discussed in your syntactic sugar doc, consider changing this to a string and documenting precisely the format the string should be.\n\nIf I remember correctly it was me that originally suggested that you use a Timestamp here. In retrospect that seems like a mistake.",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 13
+      },
+      "revId": "a32e044e8fd47f17df3e12dc961525d7b22f07e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
