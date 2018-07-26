@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72ef35a8_edd19b5e",
+        "filename": "config/config_parser/src/config_validator/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T21:07:33Z",
+      "side": 1,
+      "message": "This is surprising. Why would NEVER_REPORT not be a valid value? If you intend it to not be a valid value it would be better to call it something else like UNSET.",
+      "range": {
+        "startLine": 68,
+        "startChar": 62,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "7b4c99f7bbef3f90a010129684a928b076792396",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
