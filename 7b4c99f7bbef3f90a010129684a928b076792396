@@ -22,6 +22,30 @@
       "revId": "7b4c99f7bbef3f90a010129684a928b076792396",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "284f5a6b_66920035",
+        "filename": "config/config_parser/src/config_validator/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-26T21:13:33Z",
+      "side": 1,
+      "message": "It is a valid value. As in, the encoder/shuffler/report master should have no trouble dealing with a metric that has NEVER_REPORT set as its max_build_level. However, there\u0027s no value to having a metric in our config that has NEVER_REPORT set, so if you don\u0027t want it to be reported, why is it in the config.",
+      "parentUuid": "72ef35a8_edd19b5e",
+      "range": {
+        "startLine": 68,
+        "startChar": 62,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "7b4c99f7bbef3f90a010129684a928b076792396",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
