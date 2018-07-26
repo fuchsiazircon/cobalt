@@ -64,6 +64,10 @@ func validateMetric(m *config.Metric) (err error) {
 		} else if date.Before(time.Now().AddDate(0, 3, 0)) {
 			glog.Warningf("Metric '%v' (Customer %v, Project %v, Id %v) will expire within 3 months.", m.Name, m.CustomerId, m.ProjectId, m.Id)
 		}
+
+		if m.GetMetaData().MaxBuildLevel == config.Metric_Metadata_NEVER_REPORT {
+			return fmt.Errorf("All metrics should have a max_build_level set.")
+		}
 	}
 
 	for name, v := range m.Parts {
