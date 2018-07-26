@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "778f0c0a_fb0190fa",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T00:11:30Z",
+      "side": 1,
+      "message": "spelling",
+      "range": {
+        "startLine": 121,
+        "startChar": 5,
+        "endLine": 121,
+        "endChar": 14
+      },
+      "revId": "bc5f6f1594e218ee44aae2fea6b3647904dc9bd8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "834494d1_84a2cbc6",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T00:11:30Z",
+      "side": 1,
+      "message": "Bazyli, I\u0027m really sorry to cause you extra work but I have made a mistake.\nkConvergenceThreshold,kLossEpochs, kLossEpochs, kMaxEpochs and  kUseSimpleConvergenceCheck are real\nconstants and should be named that way.\n\nBut the other three are not really constants even though they are const. I wasn\u0027t paying close enough attention.\nPlease change the names back to\nnum_cohorts, l1, l2.\n\nAgain, sorry about that!",
+      "range": {
+        "startLine": 131,
+        "startChar": 17,
+        "endLine": 131,
+        "endChar": 25
+      },
+      "revId": "bc5f6f1594e218ee44aae2fea6b3647904dc9bd8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
