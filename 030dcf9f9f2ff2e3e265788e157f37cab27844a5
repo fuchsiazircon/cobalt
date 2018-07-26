@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d41a6a81_f8d09810",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "You\u0027re not writing text protos are you? I believe you are writing binary protos. At any rate the file contents do not represent a single serialized proto so even the file extension \".pb\" seems wrong. I would either not use a file extension or if you want to use \".data\" or make something up for cobalt like \".cb\" or maybe \".obs\" for observation or Observation Store.",
+      "range": {
+        "startLine": 20,
+        "startChar": 44,
+        "endLine": 20,
+        "endChar": 53
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c3e060f_ac71ce53",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "This CHECK is fine.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 7
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9613fcd_bd8f7d15",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "This CHECK fail makes me sad. Can we avoid this? Should Cobalt fall back to MemoryObservationStore if the file system isn\u0027t available? That may be too big of a change for this CL. Maybe file a bug or make a TODO?",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9371acd7_fe41e3d5",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "does \"the process terminated unexpectedly last time\" say what you want?",
+      "range": {
+        "startLine": 41,
+        "startChar": 62,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fb20bdf_4e00c3c2",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "I think you can get rig of metadata_written by setting last_written_metadata to the empty string whenever you would have set metadata_written to false.",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 28
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7f0a808_382f0b36",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "Should we attempt the rename before dropping the current file? If the rename fails (temporarily) could the active file still be good?",
+      "range": {
+        "startLine": 95,
+        "startChar": 13,
+        "endLine": 95,
+        "endChar": 25
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1b9b571_5522f6da",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "Can we not die please? Can we return an error instead?",
+      "range": {
+        "startLine": 128,
+        "startChar": 42,
+        "endLine": 128,
+        "endChar": 45
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74dc6e47_295fc197",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "Can we not die please.",
+      "range": {
+        "startLine": 156,
+        "startChar": 52,
+        "endLine": 156,
+        "endChar": 55
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e9b4810_962a0110",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "I don\u0027t know if it is in the style guide but it is more common in Google code to have the \u0026 attached to the type. That is how we do it in general in the Cobalt repo. Here and elsewhere for \u0026 and *. Did you by any chance run clang-format without --style\u003dGoogle?",
+      "range": {
+        "startLine": 87,
+        "startChar": 57,
+        "endLine": 87,
+        "endChar": 58
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a323366b_99d0c147",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "Please document the parameters of this constructor.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 22
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2775f42c_806f6d2b",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "file_names?\nPlease document this field.",
+      "range": {
+        "startLine": 110,
+        "startChar": 28,
+        "endLine": 110,
+        "endChar": 34
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b87a3967_37b74325",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "comment about this map please.",
+      "range": {
+        "startLine": 113,
+        "startChar": 58,
+        "endLine": 113,
+        "endChar": 67
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecb6b6d4_fff5c171",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "I think you need to document somewhere that an instance of FileObservationStore must not be deleted while any of its returned EnvelopeHolders are still being used.",
+      "range": {
+        "startLine": 174,
+        "startChar": 13,
+        "endLine": 174,
+        "endChar": 23
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64851b7d_fa22bda3",
+        "filename": "util/protected_fields.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "Top of file comments with usage example, please.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56ce870d_e4ccafde",
+        "filename": "util/protected_fields.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "Should we call this ConstLockedFieldsPtr since you are giving it smart pointer semantics?",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "997ca9a5_a6e2fcff",
+        "filename": "util/protected_fields.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:35:58Z",
+      "side": 1,
+      "message": "I\u0027m confused about two things:\n(1) How is this compiling? Should this say return *fields_?\n(2) Don\u0027t you want this method to return a reference. As it is you are returning a copy.",
+      "range": {
+        "startLine": 33,
+        "startChar": 31,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
