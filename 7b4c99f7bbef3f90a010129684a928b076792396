@@ -46,6 +46,30 @@
       "revId": "7b4c99f7bbef3f90a010129684a928b076792396",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae95f54_1a17a312",
+        "filename": "config/config_parser/src/config_validator/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T22:11:07Z",
+      "side": 1,
+      "message": "I think it would be confusing to me as a user to see that I could set the value to NEVER_REPORT but then later find the config is now invalid. One reason I can imagine using the value NEVER_REPORT is I want to do the work now of setting up the config file but I don\u0027t want to allow the reporting to happen.\n\nI think we should either change the name to UNSET or MUST_SET or something or else don\u0027t have it be an error. It could be a warning if we have the ability to do warnings.",
+      "parentUuid": "284f5a6b_66920035",
+      "range": {
+        "startLine": 68,
+        "startChar": 62,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "7b4c99f7bbef3f90a010129684a928b076792396",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
