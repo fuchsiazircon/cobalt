@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bbcdbcf_efa8f31f",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T21:05:31Z",
+      "side": 1,
+      "message": "an automated test but rather a tool to manually assess the minimizer quality",
+      "range": {
+        "startLine": 216,
+        "startChar": 17,
+        "endLine": 216,
+        "endChar": 77
+      },
+      "revId": "f6bef7f12cc9ccef23f4729432c3f86a27e96a0e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bbeb6fa_20633150",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T21:05:31Z",
+      "side": 1,
+      "message": "Do you mean to have an inequality here?",
+      "range": {
+        "startLine": 246,
+        "startChar": 55,
+        "endLine": 246,
+        "endChar": 57
+      },
+      "revId": "f6bef7f12cc9ccef23f4729432c3f86a27e96a0e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b86b2c8e_2e009a2b",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-26T21:05:31Z",
+      "side": 1,
+      "message": "Please add explicit descriptions of what each of the parameters mean. In your description above you have sort of implicit descriptions but It would be better to include lines like\n// |tol_can| is the tolerance.....\n// |tol_grad| is the tolerance ....",
+      "range": {
+        "startLine": 256,
+        "startChar": 44,
+        "endLine": 256,
+        "endChar": 52
+      },
+      "revId": "f6bef7f12cc9ccef23f4729432c3f86a27e96a0e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
