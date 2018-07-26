@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "5939a429_b09ca8b4",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-26T23:44:53Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m not sure what the best solution here is. I guess we could fail over to MemoryObservationStore, but I think that would be better accomplished by another CL. I\u0027ll add a TODO.",
+      "parentUuid": "f9613fcd_bd8f7d15",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9371acd7_fe41e3d5",
         "filename": "encoder/file_observation_store.cc",
         "patchSetId": 41
@@ -117,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "ca514b33_2d91d533",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-26T23:44:53Z",
+      "side": 1,
+      "message": "Actually, the empty string is a valid encoded metadata. so there\u0027s no way to tell the difference between \"We wrote a metadata and it was empty\" and \"we haven\u0027t written any metadata yet\"",
+      "parentUuid": "8fb20bdf_4e00c3c2",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 28
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7f0a808_382f0b36",
         "filename": "encoder/file_observation_store.cc",
         "patchSetId": 41
@@ -128,6 +176,30 @@
       "writtenOn": "2018-07-26T22:35:58Z",
       "side": 1,
       "message": "Should we attempt the rename before dropping the current file? If the rename fails (temporarily) could the active file still be good?",
+      "range": {
+        "startLine": 95,
+        "startChar": 13,
+        "endLine": 95,
+        "endChar": 25
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba77f905_95961e91",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-26T23:44:53Z",
+      "side": 1,
+      "message": "Well, we shouldn\u0027t try the rename while the file is open, but I suppose we could re-open the file if the rename fails. Not sure what the best solution would be here, actually.",
+      "parentUuid": "d7f0a808_382f0b36",
       "range": {
         "startLine": 95,
         "startChar": 13,
@@ -163,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "91487aff_ff19f94a",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-26T23:44:53Z",
+      "side": 1,
+      "message": "This is the only way to access the value of files_or. If you look at the earlier lines we check if files_or is ok before calling this method. c++ doesn\u0027t really have a better way of doing this tbh.",
+      "parentUuid": "b1b9b571_5522f6da",
+      "range": {
+        "startLine": 128,
+        "startChar": 42,
+        "endLine": 128,
+        "endChar": 45
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74dc6e47_295fc197",
         "filename": "encoder/file_observation_store.cc",
         "patchSetId": 41
@@ -183,6 +279,30 @@
       "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4165eca3_6b9976a2",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-26T23:44:53Z",
+      "side": 1,
+      "message": "See my previous comments. This is safe because of the ok check on the previous lines.",
+      "parentUuid": "74dc6e47_295fc197",
+      "range": {
+        "startLine": 156,
+        "startChar": 52,
+        "endLine": 156,
+        "endChar": 55
+      },
+      "revId": "030dcf9f9f2ff2e3e265788e157f37cab27844a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
