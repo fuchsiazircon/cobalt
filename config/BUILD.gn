@@ -10,6 +10,7 @@ proto_library("cobalt_config_proto") {
     "cobalt_config.proto",
     "encodings.proto",
     "metrics.proto",
+    "metric_definition.proto",
     "report_configs.proto",
   ]
   import_dirs = [ "//third_party/protobuf/src" ]
