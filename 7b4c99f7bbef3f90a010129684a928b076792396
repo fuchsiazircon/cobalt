@@ -70,6 +70,30 @@
       "revId": "7b4c99f7bbef3f90a010129684a928b076792396",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f2841c1_513a886a",
+        "filename": "config/config_parser/src/config_validator/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-27T17:12:36Z",
+      "side": 1,
+      "message": "That\u0027s fair I suppose. I\u0027ll just abandon this CL.",
+      "parentUuid": "7ae95f54_1a17a312",
+      "range": {
+        "startLine": 68,
+        "startChar": 62,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "7b4c99f7bbef3f90a010129684a928b076792396",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
