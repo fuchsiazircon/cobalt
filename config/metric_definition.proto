@@ -1,0 +1,236 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+syntax = "proto3";
+
+package cobalt;
+
+import "config/metrics.proto";
+
+option go_package = "config";
+
+
+// A Metric is a category of data that a user logs to Cobalt.
+//
+// A Metric belongs to a Project, and has a name, a type, and an integer ID.
+//
+// When an Event is logged in Cobalt's Logger interface, a metric ID is
+// specified and the Event then belongs to that Metric.
+//
+// When a Cobalt Report is declared a Metric ID is specified. Generating the
+// Report then involves the Cobalt client sending Observations to the server
+// based on the Events belonging to the Metric, and the server performing an
+// analysis of those Observations in order to generate the Report output.
+//
+// When an Observation is sent from a Cobalt client to the server, it has
+// both a Metric ID and a Report ID. This indicates that the
+// Observation is derived from the Events belonging to the Metric for the
+// purpose of generating the Report.
+//
+// A MetricDefinition is used to define a Metric.
+message MetricDefinition {
+  // Next metric_type ID: 13
+  // Next general ID: 1004
+
+  // These three numbers form this Metric's unique ID.
+  uint32 customer_id = 1;
+  uint32 project_id = 2;
+  uint32 id = 3;
+
+  // A descriptive, distinctive name for this Metric.
+  string name = 4;
+
+  // The description field should contain enough information to fully
+  // explain the semantics of the Metric.
+  string description = 5;
+
+  // A Metric has one of the following types.
+  oneof metric_type {
+    EventOccurredMetric occurrence = 6;
+    EventCountMetric count = 7;
+    EventDurationMetric duration = 8;
+    FrameRateMetric frame_rate = 9;
+    MemoryUseMetric memory_use = 10;
+    StringUsedMetric string_used = 11;
+    IntHistogramMetric int_histogram = 12;
+    CustomMetric cutom = 999;
+  }
+
+  // The rest of the fields are common to all Metric types.
+
+  // The list of SystemProfileFields to include in the Metadata for the
+  // Observations associated with this Metric.
+  repeated SystemProfileField system_profile_field = 1000;
+
+  // A ShufflerBackend specifies which backend an observation should be sent to.
+  enum ShufflerBackend {
+    // The legacy GRPC GKE backend
+    LEGACY_BACKEND = 0;
+    // The first version of the clearcut backend.
+    V1_BACKEND = 1;
+  }
+  // Specifies a destination where observations should be sent.
+  ShufflerBackend backend = 1001;
+
+  // A TimeZonePolicy specifies how the day_index of an Event should
+  // be computed based on the actual time of logging.
+  enum TimeZonePolicy {
+    // There is no default. Either LOCAL or UTC must be specified.
+    UNSET = 0;
+
+    // Use the local date at encoding time to compute the day_index.
+    LOCAL = 1;
+
+    // Use the date in UTC at encoding time to compute the day_index.
+    UTC = 2;
+  }
+
+  // The TimeZonePolicy for this Metric.
+  TimeZonePolicy time_zone_policy = 1002;
+
+  message Metadata {
+    // The time after which this metric is no longer valid. If this field is not
+    // supplied, the metric is considered currently expired, and is not
+    // guaranteed to be reported by cobalt.
+    //
+    // Note: This should be a date encoded as yyyy/mm/dd and should not be
+    // further than 1 year in the future.
+    string expires_after = 1;
+
+    // Primary contact for questions/bugs regarding this metric (may be a
+    // group). This should be a fully qualified email address (e.g.
+    // my-group@test.com)
+    string owner = 2;
+
+    // This represents the highest stage of build for which a metric will be
+    // reported. A DEBUG metric will not be reported in FISHFOOD or above, etc.
+    // A metric that should always be reported should have a value of PROD.
+    // The list of metrics with this value should be kept as small as feasible.
+    enum BuildLevel {
+      NEVER_REPORT = 0;
+
+      // These should all be the same as BuildLevel in observation.proto.
+      DEBUG = 10;
+      FISHFOOD = 20;
+      DOGFOOD = 40;
+      PROD = 99;
+    }
+    BuildLevel max_build_level = 4;
+  }
+  Metadata meta_data = 1003;
+
+}
+
+// An indexed collection of event types.
+message IndexedEventSet {
+  // This map gives the set of event types. The keys are the indices and the
+  // values are the human-readable names of the events. It is OK to add
+  // new elements to this map or to change the spelling of event names
+  // after data collection has started. It is not OK to change the meaning
+  // of any of the indices.
+  map<uint32, string> index_to_name = 2;
+}
+
+// Logging an Event for a Metric of this type records the fact that an event has
+// occurred.
+//
+// Which event type occurred is specified by an integer index. The set of
+// possible event types is defined here as an indexed set.
+message EventOccurredMetric {
+  // The set of event types for this metric.
+  IndexedEventSet event_types = 1;
+}
+
+// Logging an Event for a metric of this type records the fact an event occurred
+// a given number of times.
+//
+// Which event type occurred is specified by an integer index. The set of
+// possible event types is defined here as an indexed set.
+//
+// Optionally, the component associated with the event may
+// also be logged. The set of possible components does not need to be known at
+// logging time, but it may need to be known at report-generation time depending
+// on the type of report.
+//
+// Optionally, the duration of the period over which the multiple occurrences
+// of the event were observed may also be logged.
+message EventCountMetric {
+  // The set of events for this metric.
+  IndexedEventSet event_types = 1;
+}
+
+// Logging an Event for a metric of this type records the fact that an event
+// lasted a given amount of time.
+//
+// Which event type occurred is specified by an integer index. The set of
+// possible event types is defined here as an indexed set.
+//
+// Optionally, the component associated with the event may
+// also be logged. The set of possible components does not need to be known at
+// logging time, but it may need to be known at report-generation time depending
+// on the type of report.
+message EventDurationMetric {
+  // The set of event types for this metric.
+  IndexedEventSet event_types = 1;
+}
+
+// Logging an Event for a metric of this type records a measured average
+// frame-rate.
+//
+// An event type associated with the frame-rate measurement may also be logged.
+// The set of possible event types is defined here as an indexed set.
+//
+// Optionally, the component associated with the frame-rate measurement may
+// also be logged. The set of possible components does not need to be known at
+// logging time, but it may need to be known at report-generation time depending
+// on the type of report.
+message FrameRateMetric {
+  // The set of event types for this metric.
+  IndexedEventSet event_types = 1;
+}
+
+// Logging an Event for a metric of this type records a measured memory usage.
+//
+// An event type associated with the memory usage may also be logged.
+// The set of possible event types is defined here as an indexed set.
+//
+// Optionally, the component associated with the memory usage may
+// also be logged. The set of possible components does not need to be known at
+// logging time, but it may need to be known at report-generation time depending
+// on the type of report.
+message MemoryUseMetric {
+  // The set of event types for this metric.
+  IndexedEventSet event_types = 1;
+}
+
+// Logging an Event for a metric of this type records the fact that a given
+// string was used. The semantics of the string must be specified in the
+// |description| field of the MetricDefintion.
+//
+//  This metric type is intended to be used in the following situation:
+//  * The string s being logged does not contain PII or passwords.
+//  * The set S of all possible strings that may be logged is large.
+//    If the set S is small consider using EventOccurredMetric instead.
+//  * The ultimate data of interest is the statistical distribution of the
+//    most commonly used strings from S over the population of all Fuchsia
+//    devices.
+message StringUsedMetric {
+}
+
+// Logging an Event for a metric of this type records a histogram over a set of
+// integer buckets. The numerical values of the buckets is specified here
+// in the |int_buckets| field. The semantics of the buckets must be specified
+// in the |description| field of the MetricDefinition.
+message IntHistogramMetric {
+  // The set of buckets for the histograms for this metric.
+  IntegerBuckets int_buckets = 1;
+}
+
+// This Metric type allows users of Cobalt to define custom Metrics with
+// custom semantics and multiple parts each with their own data type. The
+// semantics of the Metric as a whole and of each part must be specified
+// in the |description| fields.
+message CustomMetric {
+  // The keys are the names of the parts.
+  map<string, MetricPart> parts = 6;
+}
