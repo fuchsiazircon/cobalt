@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3e89e47_ef2b5765",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 28
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-28T00:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22f48a3c_a98038a0",
+      "range": {
+        "startLine": 620,
+        "startChar": 29,
+        "endLine": 620,
+        "endChar": 50
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41d5152e_b179dcab",
         "filename": "config/metrics.proto",
         "patchSetId": 28
@@ -45,6 +69,30 @@
       "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "795b3962_22159719",
+        "filename": "config/metrics.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-28T00:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41d5152e_b179dcab",
+      "range": {
+        "startLine": 177,
+        "startChar": 5,
+        "endLine": 177,
+        "endChar": 80
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6d93de00_22e24536",
+        "filename": "config/metrics.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-28T00:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9330630_adde4d5f",
+      "range": {
+        "startLine": 186,
+        "startChar": 5,
+        "endLine": 186,
+        "endChar": 63
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f58bf0e9_c1ed098c",
         "filename": "encoder/shipping_manager.cc",
         "patchSetId": 28
@@ -91,6 +163,30 @@
       "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d63a5b9c_a683c352",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-28T00:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f58bf0e9_c1ed098c",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "686eeeb4_4f4ee326",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-28T00:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01d56977_4846e559",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 48
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c24c8dbe_8ed63c57",
         "filename": "encoder/shipping_manager.cc",
         "patchSetId": 28
@@ -128,6 +248,30 @@
       "writtenOn": "2018-07-23T19:18:07Z",
       "side": 1,
       "message": "You are ignoring the return value. You need to handle the failure case. Also can you please test various failure cases.",
+      "range": {
+        "startLine": 436,
+        "startChar": 2,
+        "endLine": 436,
+        "endChar": 23
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "529cd66a_63ff3987",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-28T00:06:08Z",
+      "side": 1,
+      "message": "There is no longer a return value, but I now check that the created envelope is not empty.",
+      "parentUuid": "c24c8dbe_8ed63c57",
       "range": {
         "startLine": 436,
         "startChar": 2,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "d884aefb_7b441781",
+        "filename": "encoder/shipping_manager.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-28T00:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd697402_15e9ba51",
+      "range": {
+        "startLine": 341,
+        "startChar": 52,
+        "endLine": 341,
+        "endChar": 73
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a09f21ca_c6cab30e",
         "filename": "encoder/shipping_manager_test.cc",
         "patchSetId": 28
@@ -183,6 +351,30 @@
       "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d76ad85_1afa9c22",
+        "filename": "encoder/shipping_manager_test.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-28T00:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a09f21ca_c6cab30e",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 186,
+        "endChar": 31
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "0bd3b52e_226dba24",
+        "filename": "encoder/shipping_manager_test.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-28T00:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fefa9752_60c99f41",
+      "range": {
+        "startLine": 703,
+        "startChar": 2,
+        "endLine": 704,
+        "endChar": 23
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d02e9a5_50125f84",
         "filename": "histogram_observation.proto",
         "patchSetId": 28
@@ -220,6 +436,30 @@
       "writtenOn": "2018-07-23T19:18:07Z",
       "side": 1,
       "message": "Do you think we should replace your BucketDistribution with this? Seems silly to have two different representations for histograms?",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f3f2ec3_1b2e2a3a",
+        "filename": "histogram_observation.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-28T00:06:08Z",
+      "side": 1,
+      "message": "I think we want two copies at least for now because I want this file to match the internal one as much as possible.",
+      "parentUuid": "2d02e9a5_50125f84",
       "range": {
         "startLine": 15,
         "startChar": 8,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "405ab84a_2ea3b7b6",
+        "filename": "histogram_observation.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-28T00:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24420b7d_c668ad4e",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a51c64d6_5d71eca5",
         "filename": "observation.proto",
         "patchSetId": 28
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "72691087_87a31d4a",
+        "filename": "observation.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-28T00:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a51c64d6_5d71eca5",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 54
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67d541e2_70e5f020",
         "filename": "observation.proto",
         "patchSetId": 28
@@ -298,6 +586,30 @@
       "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5cd55f2_967877a8",
+        "filename": "observation.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-07-28T00:06:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67d541e2_70e5f020",
+      "range": {
+        "startLine": 218,
+        "startChar": 5,
+        "endLine": 218,
+        "endChar": 63
+      },
+      "revId": "ce11de17c8307accbbad0d3a65d3d43b9b9a866a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
