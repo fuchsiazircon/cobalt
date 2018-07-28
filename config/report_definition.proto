@@ -1,0 +1,290 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+syntax = "proto3";
+
+package cobalt;
+
+import "config/encodings.proto";
+import "config/metrics.proto";
+
+option go_package = "config";
+
+// A ReportDefinition defines a Cobalt Report to be run.
+//
+// A Report analyzes data that was logged to Cobalt and emits an aggregated
+// output that may then be queried or visualized by a user of Cobalt.
+//
+// A Report is associated with a Metric and this means that the Report analyzes
+// Events that were logged to that Metric. The first step occurs on a
+// Fuchsia device where Cobalt analyzes the set of Events belonging to a
+// Metric and forms Observations. The Observations are sent to the Cobalt
+// server which analyzes the set of Observations from all Fuchsia devices for a
+// Metric in order o generate a Report.
+//
+// There are multiple types of Metrics and multiple types of Reports. Each
+// Report type is compatible with only some of the Metric types, often only
+// with a single Metric type.
+message ReportDefinition{
+  // Next report_type ID: 13
+  // Next general ID: 1001;
+
+  // These three numbers form this Report's unique ID
+  uint32 customer_id = 1;
+  uint32 project_id = 2;
+  uint32 id = 3;
+
+  string name = 4;
+  string description = 5;
+
+  // The customer_id, project_id and metric_id refer to the metric that this
+  // is a report of.
+  uint32 metric_id = 6;
+
+  // A Report has one of the following types.
+  oneof report_type {
+    FleetwideDailyOccurrenceCounts occurrence_counts = 1;
+    FleetwideDailyComponentOccurrenceCounts component_ccurrence_counts = 2;
+  }
+
+  // The rest of the fields are common to all Report types.
+
+  DifferentialPrivacyConfig dp_config = 1000;
+}
+
+// A level of random noise to use when encoding observations for a report
+// using RAPPOR.
+enum LocalPrivacyNoiseLevel {
+  // p = 0.0, q = 1.0
+  NONE = 0;
+
+  // p = 0.01, q = 0.99
+  SMALL = 1;
+
+  // p = 0.1, q = 0.9
+  MEDIUM = 2;
+
+  // p = 0.25, q = 0.75
+  LARGE = 3;
+}
+
+// When strings are transmitted from a Cobalt client to the server, usually
+// they are either hashed or encoded by adding random noise. Which Encoding
+// is used for a string depends on the Report type. For some Encodings it is
+// necessary to have a list of candidate strings on the server in order for
+// Cobalt to be able to recover a decoded string.
+message CandidateList {
+  // Only strings that appear in this list will be able to appear in the
+  // report. Encoded strings not corresponding to one of the candidates will
+  // all be lumped together under a single category named something like
+  // UNKNOWN
+  repeated string candidates = 1;
+}
+
+// A report that gives the total fleet-wide count of the number of
+// occurrences of each of a set of events, over the course of a day.
+// This report type supports the use of local differential privacy.
+//
+// The generated reports will, conceptually, contain the following fields:
+// Date: The date on which the events occurred, as measured on the device
+// SystemProfile: A description of the category of device on which the events
+//                occurred.
+// Event: The name of the event.
+// Count: The total count of the event occurrence ant that date, over
+//        all reporting devices with that system profile. Unless the
+//        local_privacy_noise_level is set to NONE, this value is an estimate.
+// std_err: An estimate of the standard error in the value of Count estimate.
+//
+// For example:
+//
+// Date, SystemProfile, Event, Count, std_err
+// ------------------------------------------
+// 2018-7-25,<sys-prof 1>,"My Event 1", 12345, 1.3
+// 2018-7-25,<sys-prof 1>,"My Event 2", 23456, 1.3
+// 2018-7-25,<sys-prof 2>,"My Event 2", 34567, 1.3
+// 2018-7-25,<sys-prof 2>,"My Event 3", 78901, 1.3
+//
+// A report of this type must be associated with a MetricDefinition of type
+// EventOccurredMetric
+//
+// The Encoding used for a Report of this type is Basic RAPPOR with parameters
+// as specified in the fields below. Observations for the Report will be of type
+// BasicRapporObservation.
+//
+// Note that some of the fields may not be changed after data collection
+// has begun or the data may become corrupted. If one of the fields needs
+// to be changed then create a new ReportDefinition instead.
+message CountsWithLocalPrivacy {
+  // The number of bits to use in the Basic RAPPOR encoding will be
+  // max_event_index + 1. Any event that was logged with an index greater
+  // than max_event_index will be put into the bucket which will be
+  // labeled UNKNOWN. This must not be changed after data collection has
+  // begun or the data may become corrupted.
+  uint32 max_event_index = 1;
+
+  // Determines how much random noise to add when an observation for this
+  // report is encoded on the client. This must not be changed after data
+  // collection has begun or the data may become corrupted.
+  LocalPrivacyNoiseLevel local_privacy_noise_level = 2;
+}
+
+// A report that gives the total, daily, fleet-wide count of the number of
+// occurrences of each of a set of events, for each of a set of components.
+//
+// The generated reports will, conceptually, contain the following fields:
+// Date: The date on which the events occurred, as measured on the device
+// SystemProfile: A description of the category of device on which the events
+//                occurred.
+// Component: The name of the component
+// Event: The name of the event.
+// Count: The total count of the event occurrence for that component,
+//        on that date, over all reporting devices with that system profile.
+//
+// Date, SystemProfile, Component, Event, Count
+// --------------------------------------------
+// 2018-7-25,<sys-prof 1>,"Component 1","Event 1",12345
+// 2018-7-25,<sys-prof 2>,"Component 1","Event 2",34567
+// 2018-7-25,<sys-prof 1>,"Component 2","Event 1",12345
+// 2018-7-25,<sys-prof 1>,"Component 2","Event 2",23456
+// 2018-7-25,<sys-prof 2>,"Component 2","Event 3",78901
+//
+// A report of this type must be associated with a MetricDefinition of type
+// EventCountMetric.
+//
+// Observations for the Report will be of type EventCountObservation. The
+// Encoding used for such an observation hashes the component name and so
+// it is necessary to provide a list of candidate component names below.
+message GlobalCounts {
+  CandidateList component_names = 1;
+}
+
+// A report that gives daily, fleet-wide aggregate statistics of a numerical
+// metric of one or more events, associated with one or more components
+//
+// The generated reports will, conceptually, contain the following fields:
+// Date: The date on which the events occurred, as measured on the device
+// SystemProfile: A description of the category of device on which the events
+//                occurred.
+// Component: The name of the component
+// Event: The name of the event.
+// Count: The total count of the event occurrence for that component,
+//        on that date, over all reporting devices with that system profile.
+// Mean:
+// Median:
+// Min:
+// Max:
+// P85:
+// P95:
+// P99:
+//         The above fields all give the aggregate numerical statistic
+//         corresponding to their name of the numeric metric, over the
+//         event occurrence for that component, on that date, over all
+//         reporting devices with that system profile.
+//
+// Date, SystemProfile, Component, Event, Count, Mean, Median, Min, Max, ...
+// ---------------------------------------------------------------------------
+// 2018-7-25,<sys-prof 1>,"Component 1","Event 1",12345,123.4,123.4,123.4, ...
+// 2018-7-25,<sys-prof 2>,"Component 1","Event 2",34567,123.4,123.4,123.4, ...
+// 2018-7-25,<sys-prof 1>,"Component 2","Event 1",12345,123.4,123.4,123.4, ...
+// 2018-7-25,<sys-prof 1>,"Component 2","Event 2",23456,123.4,123.4,123.4, ...
+// 2018-7-25,<sys-prof 2>,"Component 2","Event 3",78901,123.4,123.4,123.4, ...
+//
+// A report of this type must be associated with a MetricDefinition of one of
+// the following types:
+// - EventDurationMetric
+// - FrameRateMetric
+// - MemoryUseMetric
+//
+// Observations for the Report will be of type NumericEventObservation. The
+// Encoding used for such an observation hashes the component name and so
+// it is necessary to provide a list of candidate component names below.
+message GlobalNumericAggregation {
+  CandidateList component_names = 1;
+}
+
+// A report that gives daily, fleet-wide statistics about a frame-rate
+// measurement associated with one or more events and one or more components
+//
+// The generated reports will, conceptually, contain the following fields:
+// Date: The date on which the measurements occurred, as measured on the device
+// SystemProfile: A description of the category of device on which the
+//                measurements occurred.
+// Component: The name of the component
+// Event: The name of the event.
+// Count: The total count of the measurements for the given date, over
+//        all reporting devices with that system profile.
+// Others: The other fields give various statistics about the frame-rate
+//         measurement, expressed in frames-per-second, aggregated over the
+//         same set as the count field. The statistics are minimum, maximum,
+//         mean, median and the 85th, 95th and 99th percentiles.
+//
+// A report of this type must be associated with a MetricDefinition of type
+// ComponentOccurrenceMetric.
+//
+// Observations for the report will be of type FrameRateObservation.
+message DailyFrameRateStats {
+  CandidateList component_names = 1;
+}
+
+// A report that gives the approximate distribution of the most commonly used
+// strings in a specific context. The semantics of the context and the strings
+// must be specified in the |description| field of the ReportDefinition.
+// This report type supports the use of local differential privacy.
+//
+// The generated reports will, conceptually, contain the following fields:
+// Date: The date on which the strings were used, as measured on the device
+// SystemProfile: A description of the category of device on which the events
+//                occurred.
+// String: The string that was used
+// Count: An estimate of the total number of times the string was used in the
+//        specific context, for the given date, over all reporting devices with
+//        that system profile.
+// std_err: An estimate of the standard error in the value of Count estimate.
+//
+// For example:
+//
+// Date, SystemProfile, String, Count, std_err
+// ------------------------------------------
+// 2018-7-25,<sys-prof 1>,"www.alpha.com", 12345, 1.3
+// 2018-7-25,<sys-prof 1>,"www.beta.com", 23456, 1.3
+// 2018-7-25,<sys-prof 2>,"www.gamma.com", 34567, 1.3
+// 2018-7-25,<sys-prof 2>,"www.delta.com", 78901, 1.3
+//
+// Note that the report will only include the most frequently used strings,
+// the so-called "heavy-hitters."
+//
+// A report of this type must be associated with a MetricDefinition of type
+// StringUsedMetric
+//
+// The Encoding used for a Report of this type is String RAPPOR with parameters
+// as specified in the fields below. Observations for the Report will be of type
+// StringRapporObservation.
+//
+// Note that some of the fields may not be changed after data collection
+// has begun or the data may become corrupted. If one of the fields needs
+// to be changed then create a new ReportDefinition instead.
+message StringDistributionWithLocalPrivacy {
+  // Determines how much random noise to add when an observation for this
+  // report is encoded on the client. This must not be changed after data
+  // collection has begun or the data may become corrupted.
+  LocalPrivacyNoiseLevel local_privacy_noise_level = 1;
+
+  // An estimate of the number of different devices that will be participating
+  // in collecting data for the report. This helps to tune the encoding/decoding
+  // algorithm. This must not be changed after data collection has
+  // begun or the data may become corrupted.
+  int32 expected_population_size = 2;
+
+  // An estimate of the size of the set of all strings that are likely to
+  // be logged. This helps to tune the encoding/decoding algorithm. This
+  // must not be changed after data collection has begun or the data may
+  // become corrupted.
+  int32 expected_string_set_size = 3;
+
+  // Only strings that appear in this list will be decoded and and included
+  // in the Report. The Report may also include one or more rows for
+  // "Unattributed Weight" to account for encoded strings derived from
+  // source strings not included in this list. This *may* be changed after
+  // data collection has begun.
+  CandidateList candidate_list = 4;
+}
