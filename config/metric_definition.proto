@@ -135,6 +135,9 @@ message IndexedEventSet {
 //
 // Which type of event occurred is specified by an integer index. The set of
 // possible event types is defined here as an indexed set.
+//
+// Report types compatible with this Metric type include:
+// - CountsWithLocalPrivacy
 message EventOccurredMetric {
   // The set of event types for this metric.
   IndexedEventSet events = 1;
@@ -153,6 +156,9 @@ message EventOccurredMetric {
 //
 // Optionally, the duration of the period over which the multiple occurrences
 // of the event were observed may also be logged.
+//
+// Report types compatible with this Metric type include:
+// - GlobalCounts
 message EventCountMetric {
   // The set of event types for this metric.
   IndexedEventSet events = 1;
@@ -168,6 +174,11 @@ message EventCountMetric {
 // also be logged. The set of possible components does not need to be known at
 // logging time, but it may need to be known at report-generation time depending
 // on the type of report.
+//
+// Report types compatible with this Metric type include:
+// - GlobalNumericAggregation
+// - GlobalIntHistogram
+// - RawDump
 message EventDurationMetric {
   // The set of event types for this metric.
   IndexedEventSet events = 1;
@@ -183,6 +194,18 @@ message EventDurationMetric {
 // also be logged. The set of possible components does not need to be known at
 // logging time, but it may need to be known at report-generation time depending
 // on the type of report.
+//
+// NOTE: The Logger API allows the user to log the frame-rate as a float
+// value for frames-per-second because this is natural. In order to represent
+// this as an integer when it is stored as an Event and transmitted as
+// an Observation, it is multiplied by 1000 and rounded to an integer so that
+// the units become frames-per-1000-seconds. It may be converted back to
+// FPS before being displayed in a chart.
+//
+// Report types compatible with this Metric type include:
+// - GlobalNumericAggregation
+// - GlobalIntHistogram
+// - RawDump
 message FrameRateMetric {
   // The set of event types for this metric.
   IndexedEventSet events = 1;
@@ -197,6 +220,11 @@ message FrameRateMetric {
 // also be logged. The set of possible components does not need to be known at
 // logging time, but it may need to be known at report-generation time depending
 // on the type of report.
+//
+// Report types compatible with this Metric type include:
+// - GlobalNumericAggregation
+// - GlobalIntHistogram
+// - RawDump
 message MemoryUseMetric {
   // The set of event types for this metric.
   IndexedEventSet events = 1;
@@ -218,6 +246,9 @@ message MemoryUseMetric {
 // also be logged. The set of possible components does not need to be known at
 // logging time, but it may need to be known at report-generation time depending
 // on the type of report.
+//
+// Report types compatible with this Metric type include:
+// - GlobalIntHistogram
 message IntHistogramMetric {
   // The set of buckets for the histograms for this metric.
   IntegerBuckets int_buckets = 1;
@@ -238,6 +269,9 @@ message IntHistogramMetric {
 //  * The ultimate data of interest is the statistical distribution of the
 //    most commonly used strings from S over the population of all Fuchsia
 //    devices.
+//
+// Report types compatible with this Metric type include:
+// - StringDistributionWithLocalPrivacy
 message StringUsedMetric {
 }
 
@@ -246,6 +280,9 @@ message StringUsedMetric {
 // custom semantics and multiple parts each with their own data type. The
 // semantics of the Metric as a whole and of each part must be specified
 // in the |description| fields.
+//
+// Report types compatible with this Metric type include:
+// - RawDump
 message CustomMetric {
   // The keys are the names of the parts.
   map<string, MetricPart> parts = 6;
