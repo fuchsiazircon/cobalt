@@ -15,6 +15,7 @@ proto_library("cobalt_proto") {
   sources = [
     "encrypted_message.proto",
     "observation.proto",
+    "observation2.proto",
     "clearcut_extensions.proto",
   ]
   import_dirs = [ "//third_party/protobuf/src" ]
