@@ -275,6 +275,29 @@
       "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edc8c385_29ebf24f",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T22:58:58Z",
+      "side": 1,
+      "message": "Is this event_index or metric?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 32
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
