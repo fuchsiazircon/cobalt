@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "831b41b0_cbb07fef",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-31T15:52:49Z",
+      "side": 1,
+      "message": "Save the string so you don\u0027t have to serialize twice.",
+      "range": {
+        "startLine": 71,
+        "startChar": 45,
+        "endLine": 71,
+        "endChar": 63
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8003561d_4a498e1d",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-31T15:52:49Z",
+      "side": 1,
+      "message": "It  looks to me like you are assuming this list is in lexicographic order and that the file names are based on fixed length strings representing timestamps and that is why you are getting the oldest file, correct? I see a few issues:\n1. If that is what you are doing please add a comment about it because it is not obvious.\n2. The interface for ListFiles() does not say it returns the list in lexicographic order.\n3. File systems in general to not promise to list files in lexicographic order so if ListFiles() does promise this you need to sort in your File System impl. But it may be better to do the sort in this method anyway.\n4. How do you know there are not other files that you don\u0027t expect in the directory?",
+      "range": {
+        "startLine": 126,
+        "startChar": 23,
+        "endLine": 126,
+        "endChar": 32
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b9588ff_e5efc91e",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-31T15:52:49Z",
+      "side": 1,
+      "message": "You are using a directory that the caller gave you. How do you know there are not other files in it?",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 31
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef7b388_b8b00921",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-31T15:52:49Z",
+      "side": 1,
+      "message": "in bytes?",
+      "range": {
+        "startLine": 64,
+        "startChar": 42,
+        "endLine": 64,
+        "endChar": 46
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f9e3335_a73f931e",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-31T15:52:49Z",
+      "side": 1,
+      "message": "I won\u0027t insist but for the record I thought it was better the other way where this was a raw pointer. I just wanted you to document that a FileObservationStore must outlive any of its returned EnvelopeHolders, which is a reasonable thing to require. The ObservationStore is the \"mother ship\" and it is reasonable that the mother ship needs to stay alive while it still has \"scout ships\" roving around space.",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 19
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a91359fc_afabf8d9",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-31T15:52:49Z",
+      "side": 1,
+      "message": "Why does this object need to be thread-safe? Will it be used from multiple threads? If not just say it is not thread-safe and get rid of this. Even if it is used from multiple threads consider if it is simpler to make it not thread-safe and ask the users of this object to serialize access to it.",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 25
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bb56df2_b2d42048",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-07-31T15:52:49Z",
+      "side": 1,
+      "message": "Same comment here. This is fine if you want it. But in general don\u0027t make a class thread safe if you don\u0027t expect to use it from multiple threads. Just document it is not thread safe. And even if it will be used from multiple threads you can ask the user of it to protect it with a mutex rather than complicating the design of the object itself with a mutex.\n\nIf you do go out of your way to make a class thread safe then you should probably document that it is.",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 23
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
