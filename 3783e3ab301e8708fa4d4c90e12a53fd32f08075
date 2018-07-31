@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "984eb281_a5230673",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T19:15:22Z",
+      "side": 1,
+      "message": "What are these numbers? How are they derived? Who defines them? How do they differ? Why do we have 3?",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "3783e3ab301e8708fa4d4c90e12a53fd32f08075",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d177c77_ecc63b29",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T19:15:22Z",
+      "side": 1,
+      "message": "Isn\u0027t this the metric_id? How does this relate to customer_id, project_id and id?",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 13
+      },
+      "revId": "3783e3ab301e8708fa4d4c90e12a53fd32f08075",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff4f659f_dca5d137",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T19:15:22Z",
+      "side": 1,
+      "message": "What is this field? What information are we looking for? What is the definition of a \"description\"?",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 61
+      },
+      "revId": "3783e3ab301e8708fa4d4c90e12a53fd32f08075",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1642923f_3eb99874",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T19:15:22Z",
+      "side": 1,
+      "message": "Should we provide a link to descriptions of these metrics? Or a short few words definition of each metric?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "3783e3ab301e8708fa4d4c90e12a53fd32f08075",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c255d2da_9f1aad21",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T19:15:22Z",
+      "side": 1,
+      "message": "I still don\u0027t know what a SystemProfileField is. How about \"Contains the system metadata associated with the metric (eg. os version, hardware)\"",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 45
+      },
+      "revId": "3783e3ab301e8708fa4d4c90e12a53fd32f08075",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6fe911d_32a74aee",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T19:15:22Z",
+      "side": 1,
+      "message": "Is there a reason this is not \"expiration_date\"",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "3783e3ab301e8708fa4d4c90e12a53fd32f08075",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "590e1149_3fd8016b",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T19:15:22Z",
+      "side": 1,
+      "message": "Can this be repeated?",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 21
+      },
+      "revId": "3783e3ab301e8708fa4d4c90e12a53fd32f08075",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e0f3e44_7ec24faa",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T19:15:22Z",
+      "side": 1,
+      "message": "Why dont\u0027 we keep the numbers in order and keep a next_index field in the description. These numbers are only used by the compiler.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 16
+      },
+      "revId": "3783e3ab301e8708fa4d4c90e12a53fd32f08075",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f343271_aa9b4984",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T19:15:22Z",
+      "side": 1,
+      "message": "(nit) extra new line",
+      "revId": "3783e3ab301e8708fa4d4c90e12a53fd32f08075",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fec7169_629ba923",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T19:15:22Z",
+      "side": 1,
+      "message": "What is an \"event\"",
+      "range": {
+        "startLine": 123,
+        "startChar": 28,
+        "endLine": 123,
+        "endChar": 34
+      },
+      "revId": "3783e3ab301e8708fa4d4c90e12a53fd32f08075",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
