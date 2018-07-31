@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1761ddba_d0a95241",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T22:47:53Z",
+      "side": 1,
+      "message": "What does \"running\" a report mean?",
+      "range": {
+        "startLine": 13,
+        "startChar": 45,
+        "endLine": 13,
+        "endChar": 56
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64dd3971_c889c053",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T22:47:53Z",
+      "side": 1,
+      "message": "Isn\u0027t the Cobalt team creating the visualization? Are we giving the report data to the user rather than the report visualization?",
+      "range": {
+        "startLine": 16,
+        "startChar": 26,
+        "endLine": 16,
+        "endChar": 69
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a957d8f9_8b1662fa",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T22:47:53Z",
+      "side": 1,
+      "message": "I would make this the first sentence since it defines what a report is.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c40d07e9_60795fdd",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T22:47:53Z",
+      "side": 1,
+      "message": "Are we still calling these Observations rather than Events?",
+      "range": {
+        "startLine": 21,
+        "startChar": 20,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f9f3787_7f8b7eb5",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T22:47:53Z",
+      "side": 1,
+      "message": "A link with detailed explanations would be really helpful",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 70
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef9ef40f_60970c0a",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T22:47:53Z",
+      "side": 1,
+      "message": "Why is this here rather than next to oneof report_type?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d7c5032_93894ea8",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T22:47:53Z",
+      "side": 1,
+      "message": "Same comment as in the Metric CL: What are these 5 numbers: how are they different and what does each one mean?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21b13360_624ef957",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T22:47:53Z",
+      "side": 1,
+      "message": "What does this field do?",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 43
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abc53698_31f5dfdf",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T22:47:53Z",
+      "side": 1,
+      "message": "This is an implementation detail the user does not need to know.",
+      "range": {
+        "startLine": 87,
+        "startChar": 68,
+        "endLine": 88,
+        "endChar": 60
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f9f7e80_b3b4dc9b",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T22:47:53Z",
+      "side": 1,
+      "message": "Can you add a definition of what a candidate list is as a first sentence? For example \"A list of string values recognized by the Cobalt server as valid. All other values will be logged as \u0027UNKNOWN\u0027\"",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 51
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "018e857f_72cfc752",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T22:47:53Z",
+      "side": 1,
+      "message": "Can it be \u0027UNKNOWN\u0027 rather than \u0027something like UNKNOWN\u0027?",
+      "range": {
+        "startLine": 95,
+        "startChar": 58,
+        "endLine": 95,
+        "endChar": 72
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "675ab3a0_4da54573",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-07-31T22:47:53Z",
+      "side": 1,
+      "message": "Why is it plural? Isn\u0027t this a list of singular \u0027candidate\u0027s",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
