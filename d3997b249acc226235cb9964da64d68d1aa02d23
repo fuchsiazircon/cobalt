@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bde939b4_85b3d2e6",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-31T16:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "831b41b0_cbb07fef",
+      "range": {
+        "startLine": 71,
+        "startChar": 45,
+        "endLine": 71,
+        "endChar": 63
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8003561d_4a498e1d",
         "filename": "encoder/file_observation_store.cc",
         "patchSetId": 43
@@ -45,6 +69,30 @@
       "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f53d2bc_c7f64196",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-31T16:48:08Z",
+      "side": 1,
+      "message": "For 1-3 I\u0027m not relying on any sort of order in ListFiles. If you look below, you see that I do a strcmp of the file names to find the file whose name is the lowest.\n\nAs far as 4 is concerned. I\u0027ve added a regex.",
+      "parentUuid": "8003561d_4a498e1d",
+      "range": {
+        "startLine": 126,
+        "startChar": 23,
+        "endLine": 126,
+        "endChar": 32
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cd5e4d6a_b6087db1",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-31T16:48:08Z",
+      "side": 1,
+      "message": "I\u0027ve switched this to a regex.",
+      "parentUuid": "4b9588ff_e5efc91e",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 31
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ef7b388_b8b00921",
         "filename": "encoder/file_observation_store.h",
         "patchSetId": 43
@@ -91,6 +163,30 @@
       "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "736eb29c_0b17e319",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-31T16:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ef7b388_b8b00921",
+      "range": {
+        "startLine": 64,
+        "startChar": 42,
+        "endLine": 64,
+        "endChar": 46
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ac07a872_0912b79d",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-31T16:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f9e3335_a73f931e",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 19
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a91359fc_afabf8d9",
         "filename": "encoder/file_observation_store.h",
         "patchSetId": 43
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "5e99a280_e04f6bc6",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-31T16:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a91359fc_afabf8d9",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 25
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bb56df2_b2d42048",
         "filename": "encoder/file_observation_store.h",
         "patchSetId": 43
@@ -160,6 +304,30 @@
       "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe69fafe_c4d78f82",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-07-31T16:48:08Z",
+      "side": 1,
+      "message": "I do expect access to the FileObservationStore to be from multiple threads. Updated documentation.",
+      "parentUuid": "2bb56df2_b2d42048",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 23
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
