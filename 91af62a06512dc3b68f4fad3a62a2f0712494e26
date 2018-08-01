@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d9cfbf5_2dfa50c9",
+        "filename": "encoder/memory_observation_store.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-01T15:47:23Z",
+      "side": 1,
+      "message": "This is unused. Please delete.",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "91af62a06512dc3b68f4fad3a62a2f0712494e26",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
