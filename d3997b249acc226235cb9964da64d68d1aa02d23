@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "36bea105_acd86207",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-01T15:45:28Z",
+      "side": 1,
+      "message": "Ah, I should have read all of the code before making my comment. Sorry, I was in a rush.",
+      "parentUuid": "7f53d2bc_c7f64196",
+      "range": {
+        "startLine": 126,
+        "startChar": 23,
+        "endLine": 126,
+        "endChar": 32
+      },
+      "revId": "d3997b249acc226235cb9964da64d68d1aa02d23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b9588ff_e5efc91e",
         "filename": "encoder/file_observation_store.cc",
         "patchSetId": 43

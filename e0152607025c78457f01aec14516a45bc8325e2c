@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4698784c_63448119",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-01T15:45:28Z",
+      "side": 1,
+      "message": "How about if you use a fixed length for the sequence of digits? It is important that the strings are the same length because you are doing a lexicographic minimum and expecting it to be a numeric minimum.",
+      "range": {
+        "startLine": 22,
+        "startChar": 43,
+        "endLine": 22,
+        "endChar": 44
+      },
+      "revId": "e0152607025c78457f01aec14516a45bc8325e2c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54e1da9a_5d6c602f",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-01T15:45:28Z",
+      "side": 1,
+      "message": "You are not checking max_bytes_per_observation or max_bytes_total",
+      "range": {
+        "startLine": 56,
+        "startChar": 38,
+        "endLine": 56,
+        "endChar": 45
+      },
+      "revId": "e0152607025c78457f01aec14516a45bc8325e2c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb444d3_bc1e8102",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-01T15:45:28Z",
+      "side": 1,
+      "message": "Brief comment about why strcmp gives you the file with the smallest time stamp: (It is because the file names use a fixed-length numeric prefix consisting of the timestamps.)",
+      "range": {
+        "startLine": 142,
+        "startChar": 22,
+        "endLine": 142,
+        "endChar": 28
+      },
+      "revId": "e0152607025c78457f01aec14516a45bc8325e2c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dffadbd_04b140de",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-01T15:45:28Z",
+      "side": 1,
+      "message": "(1) Why would the size of the ObservationStore not include the size of the active file?\n(2) This method cannot be expensive. It is invoked by IsAlmostFull() which is invoked a lot. Recall that in MemoryObservationStore we created the varialbe finalized_envelopes_size_. Can we do the same here?",
+      "range": {
+        "startLine": 182,
+        "startChar": 29,
+        "endLine": 182,
+        "endChar": 33
+      },
+      "revId": "e0152607025c78457f01aec14516a45bc8325e2c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80739e14_15acd16a",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-01T15:45:28Z",
+      "side": 1,
+      "message": "The ObservationStore is not empty if the active File is not empty. No? You use the empty check in ShippingManager for several parts of the logic including deciding that the ShippingManager has no work to do. But if there are observations in the active Envelope you wouldn\u0027t want to leave them there forever.",
+      "range": {
+        "startLine": 215,
+        "startChar": 9,
+        "endLine": 215,
+        "endChar": 13
+      },
+      "revId": "e0152607025c78457f01aec14516a45bc8325e2c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc22f7a1_3d9eb053",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-01T15:45:28Z",
+      "side": 1,
+      "message": "Why are you not using fs_-\u003eDelete()?",
+      "range": {
+        "startLine": 230,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 15
+      },
+      "revId": "e0152607025c78457f01aec14516a45bc8325e2c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc14c19a_48e1da93",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-01T15:45:28Z",
+      "side": 1,
+      "message": "else the file is corrupted. Log an error and.... ? I guess return an empty Envelope?",
+      "range": {
+        "startLine": 279,
+        "startChar": 8,
+        "endLine": 279,
+        "endChar": 12
+      },
+      "revId": "e0152607025c78457f01aec14516a45bc8325e2c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f75b95ea_3263ee7c",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-01T15:45:28Z",
+      "side": 1,
+      "message": "This expression appears many times. Make it a function?\nstd::string FullPath(const std::string\u0026 file_name);",
+      "range": {
+        "startLine": 292,
+        "startChar": 33,
+        "endLine": 292,
+        "endChar": 66
+      },
+      "revId": "e0152607025c78457f01aec14516a45bc8325e2c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8ea3762_a67182e5",
+        "filename": "encoder/file_observation_store.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-01T15:45:28Z",
+      "side": 1,
+      "message": "This is not used at all either here or in MemoryObservationStore. Let\u0027s get rid of it.",
+      "range": {
+        "startLine": 141,
+        "startChar": 30,
+        "endLine": 141,
+        "endChar": 52
+      },
+      "revId": "e0152607025c78457f01aec14516a45bc8325e2c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
