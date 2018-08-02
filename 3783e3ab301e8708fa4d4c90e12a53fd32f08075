@@ -378,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "07eee317_2998dcef",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-02T20:39:05Z",
+      "side": 1,
+      "message": "That can be communicated through the ordering of the enum values in the definition. I don\u0027t see a reason why the code would use these numbers and hence why they matter. The numbers corresponding to the enum values can be out of order. Or am I missing something?",
+      "parentUuid": "afde8fa7_113493fd",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 16
+      },
+      "revId": "3783e3ab301e8708fa4d4c90e12a53fd32f08075",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f343271_aa9b4984",
         "filename": "config/metric_definition.proto",
         "patchSetId": 9
