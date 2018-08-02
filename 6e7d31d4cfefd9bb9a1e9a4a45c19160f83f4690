@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2832f7f0_cac73df6",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-02T22:36:13Z",
+      "side": 1,
+      "message": "As we talked about just now, we could add a component field to the list of allowed MetricDefinition fields here. That would make the EVENT_OCCURRED metric type more useful, and also focus the usage of EVENT_COUNT on cases where the user really wants counts as opposed to occurrences.",
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f83428c_e9135bd7",
         "filename": "config/metric_definition.proto",
         "patchSetId": 21
@@ -157,6 +174,40 @@
         "endLine": 260,
         "endChar": 5
       },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ba1ad90_06579f38",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-02T22:36:13Z",
+      "side": 1,
+      "message": "As we talked about just now, we could still do basic RAPPOR if the EVENT_OCCURRED metric had a component field, after breaking down observations by component (just have to check whether a user\u0027s choice of privacy parameters makes sense given the number of observations per component). So we can add a component string to the list of Report fields here.",
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdf144be_4c8affd7",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-02T22:36:13Z",
+      "side": 1,
+      "message": "There would be some value in reporting the counts with local differential privacy, if possible. I\u0027ve talked to Ilya and Ananth in the past about how that might be done, and I\u0027ll follow up on that.",
       "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
