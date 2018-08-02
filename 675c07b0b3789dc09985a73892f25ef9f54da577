@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0c3694ad_a3039d6f",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T16:06:35Z",
+      "side": 1,
+      "message": "Changed to \"generated\" in the other CL.",
+      "parentUuid": "1761ddba_d0a95241",
+      "range": {
+        "startLine": 13,
+        "startChar": 45,
+        "endLine": 13,
+        "endChar": 56
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64dd3971_c889c053",
         "filename": "config/report_definition.proto",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2018-07-31T22:47:53Z",
       "side": 1,
       "message": "Isn\u0027t the Cobalt team creating the visualization? Are we giving the report data to the user rather than the report visualization?",
+      "range": {
+        "startLine": 16,
+        "startChar": 26,
+        "endLine": 16,
+        "endChar": 69
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90a57b5a_313a6c11",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T16:06:35Z",
+      "side": 1,
+      "message": "Yes the system is flexible. The user can look at one of our visualizations or analyze the Report output data directly.",
+      "parentUuid": "64dd3971_c889c053",
       "range": {
         "startLine": 16,
         "startChar": 26,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d2fa2644_a939bb3b",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T16:06:35Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "a957d8f9_8b1662fa",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c40d07e9_60795fdd",
         "filename": "config/report_definition.proto",
         "patchSetId": 10
@@ -82,6 +154,30 @@
       "writtenOn": "2018-07-31T22:47:53Z",
       "side": 1,
       "message": "Are we still calling these Observations rather than Events?",
+      "range": {
+        "startLine": 21,
+        "startChar": 20,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa6b92c_cf6103f8",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T16:06:35Z",
+      "side": 1,
+      "message": "If you look closely the sentence says that we form Observations by analyzing Events.",
+      "parentUuid": "c40d07e9_60795fdd",
       "range": {
         "startLine": 21,
         "startChar": 20,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "683c168a_e0a6ba3f",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T16:06:35Z",
+      "side": 1,
+      "message": "There are detailed descriptions of the Metric and Report types by the corresponding enums. These are comments in a .proto file. What kind of\nlink do you have in mind.",
+      "parentUuid": "0f9f3787_7f8b7eb5",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 70
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef9ef40f_60970c0a",
         "filename": "config/report_definition.proto",
         "patchSetId": 10
@@ -128,6 +248,30 @@
       "writtenOn": "2018-07-31T22:47:53Z",
       "side": 1,
       "message": "Why is this here rather than next to oneof report_type?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a80be185_996f1882",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T16:06:35Z",
+      "side": 1,
+      "message": "Refactored- no longer relevant.",
+      "parentUuid": "ef9ef40f_60970c0a",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "295f801c_e4f6dd6b",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T16:06:35Z",
+      "side": 1,
+      "message": "Refactored with more comments.",
+      "parentUuid": "3d7c5032_93894ea8",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21b13360_624ef957",
         "filename": "config/report_definition.proto",
         "patchSetId": 10
@@ -174,6 +342,30 @@
       "writtenOn": "2018-07-31T22:47:53Z",
       "side": 1,
       "message": "What does this field do?",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 43
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c72cc07f_3044694e",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T16:06:35Z",
+      "side": 1,
+      "message": "I added a comment. The purpose of this field is so that a user can specify a CNS folder path or Sawmill logsource where we will write the report output.",
+      "parentUuid": "21b13360_624ef957",
       "range": {
         "startLine": 64,
         "startChar": 5,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "486c69ed_ebc44af3",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T16:06:35Z",
+      "side": 1,
+      "message": "I don\u0027t think that is true. If they don\u0027t understand this fact they won\u0027t understand what the candidate list is for.",
+      "parentUuid": "abc53698_31f5dfdf",
+      "range": {
+        "startLine": 87,
+        "startChar": 68,
+        "endLine": 88,
+        "endChar": 60
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f9f7e80_b3b4dc9b",
         "filename": "config/report_definition.proto",
         "patchSetId": 10
@@ -220,6 +436,30 @@
       "writtenOn": "2018-07-31T22:47:53Z",
       "side": 1,
       "message": "Can you add a definition of what a candidate list is as a first sentence? For example \"A list of string values recognized by the Cobalt server as valid. All other values will be logged as \u0027UNKNOWN\u0027\"",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 51
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "012c520d_b4d6512e",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T16:06:35Z",
+      "side": 1,
+      "message": "Done in the other CL.",
+      "parentUuid": "4f9f7e80_b3b4dc9b",
       "range": {
         "startLine": 87,
         "startChar": 3,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "572fc407_d9aac9eb",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T16:06:35Z",
+      "side": 1,
+      "message": "Comment has been deleted.",
+      "parentUuid": "018e857f_72cfc752",
+      "range": {
+        "startLine": 95,
+        "startChar": 58,
+        "endLine": 95,
+        "endChar": 72
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "675ab3a0_4da54573",
         "filename": "config/report_definition.proto",
         "patchSetId": 10
@@ -266,6 +530,30 @@
       "writtenOn": "2018-07-31T22:47:53Z",
       "side": 1,
       "message": "Why is it plural? Isn\u0027t this a list of singular \u0027candidate\u0027s",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "675c07b0b3789dc09985a73892f25ef9f54da577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1266494f_62ec769a",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T16:06:35Z",
+      "side": 1,
+      "message": "I changed it to \"candidate_list\" in the other CL. Even if this violates normal protobuf naming conventions it looks better in the YAML.",
+      "parentUuid": "675ab3a0_4da54573",
       "range": {
         "startLine": 97,
         "startChar": 18,
