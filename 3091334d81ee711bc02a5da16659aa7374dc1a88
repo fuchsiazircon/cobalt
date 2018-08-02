@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fb8e56c_b3996a1b",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T23:41:44Z",
+      "side": 1,
+      "message": "This comment seems out-of-date.",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 14
+      },
+      "revId": "3091334d81ee711bc02a5da16659aa7374dc1a88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da78f52_f99b40aa",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T23:41:44Z",
+      "side": 1,
+      "message": "spelling",
+      "range": {
+        "startLine": 79,
+        "startChar": 10,
+        "endLine": 79,
+        "endChar": 16
+      },
+      "revId": "3091334d81ee711bc02a5da16659aa7374dc1a88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7625bd56_eef73edb",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T23:41:44Z",
+      "side": 1,
+      "message": "I don\u0027t understand why this is a member variable. Why is this not a local variable?",
+      "range": {
+        "startLine": 321,
+        "startChar": 20,
+        "endLine": 321,
+        "endChar": 30
+      },
+      "revId": "3091334d81ee711bc02a5da16659aa7374dc1a88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c217af0_86b7adef",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T23:41:44Z",
+      "side": 1,
+      "message": "Do you know where this is used? The only use I could find is in log messages in shipping_manager.cc. I wonder if we should delete this method? If we don\u0027t delete it then\n(a) Couldn\u0027t you return envelope_.size() if envelope_read_?\n(b) Otherwise couldn\u0027t you cache this value in case Size() is called again. And set the cached value to zero if this is merged out of.",
+      "range": {
+        "startLine": 351,
+        "startChar": 49,
+        "endLine": 351,
+        "endChar": 53
+      },
+      "revId": "3091334d81ee711bc02a5da16659aa7374dc1a88",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
