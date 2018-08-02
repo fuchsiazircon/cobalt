@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "92533fbc_90df35bb",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T17:11:08Z",
+      "side": 1,
+      "message": "A MetricDefinition needs to have an integer ID because we don\u0027t want to have to send the Metric name in every Observation because of efficiency. We want to send only a numeric ID. We need the client and server to agree on that number so having that number in the generated binary proto is a good way to do that.",
+      "parentUuid": "33fe2ada_8c563318",
+      "revId": "c925ea81da3f9ec9dd82d9d24484452cc3bcc4c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14f79335_52597418",
         "filename": "config/metric_definition.proto",
         "patchSetId": 17
@@ -30,6 +48,30 @@
       "writtenOn": "2018-08-02T16:54:00Z",
       "side": 1,
       "message": "Its not immediately obvious what this means.",
+      "range": {
+        "startLine": 200,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 32
+      },
+      "revId": "c925ea81da3f9ec9dd82d9d24484452cc3bcc4c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "667ffccb_6ad588e1",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T17:11:08Z",
+      "side": 1,
+      "message": "Please see the section in the Design Doc entitled\n\"Selective Loading of Proto Fields in the Cobalt Client\"\n\nI made up this comment format as sort of a reminder to us that we need to implement that feature.",
+      "parentUuid": "14f79335_52597418",
       "range": {
         "startLine": 200,
         "startChar": 7,
@@ -56,6 +98,24 @@
       "revId": "c925ea81da3f9ec9dd82d9d24484452cc3bcc4c4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "356a5b18_f25826d0",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-02T17:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07f28570_44e3b059",
+      "revId": "c925ea81da3f9ec9dd82d9d24484452cc3bcc4c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
