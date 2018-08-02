@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f83428c_e9135bd7",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-02T18:01:27Z",
+      "side": 1,
+      "message": "I would use a new word to define what \"component\" is. Would \"system module\" or \"system subcomponent\" be better?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 51
+      },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f29d5c1a_7ce571e3",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-02T18:01:27Z",
+      "side": 1,
+      "message": "(nit) To be consistent you can add something along the lines of:\n\nuint32 count # Number of events being logged.",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41949c0c_0e2ce165",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-02T18:01:27Z",
+      "side": 1,
+      "message": "# The time elapsed in ms",
+      "range": {
+        "startLine": 90,
+        "startChar": 15,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c01591_3c267c8a",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-02T18:01:27Z",
+      "side": 1,
+      "message": "# Number of bytes used by the component for the event type.",
+      "range": {
+        "startLine": 122,
+        "startChar": 15,
+        "endLine": 122,
+        "endChar": 20
+      },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7c72561_40a6304e",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-02T18:01:27Z",
+      "side": 1,
+      "message": "(nit) typo",
+      "range": {
+        "startLine": 135,
+        "startChar": 60,
+        "endLine": 135,
+        "endChar": 63
+      },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf693a67_30872870",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-02T18:01:27Z",
+      "side": 1,
+      "message": "comment?",
+      "range": {
+        "startLine": 145,
+        "startChar": 33,
+        "endLine": 145,
+        "endChar": 42
+      },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80c015c8_7a1ab7ce",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-02T18:01:27Z",
+      "side": 1,
+      "message": "I did like the suggestion of making this a shared proto between the two.",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 5
+      },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
