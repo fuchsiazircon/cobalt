@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33fe2ada_8c563318",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-08-02T16:54:00Z",
+      "side": 1,
+      "message": "If the ID is derived from a hash of the metric_name, why is it in the proto?",
+      "revId": "c925ea81da3f9ec9dd82d9d24484452cc3bcc4c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14f79335_52597418",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-08-02T16:54:00Z",
+      "side": 1,
+      "message": "Its not immediately obvious what this means.",
+      "range": {
+        "startLine": 200,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 32
+      },
+      "revId": "c925ea81da3f9ec9dd82d9d24484452cc3bcc4c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07f28570_44e3b059",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-08-02T16:54:00Z",
+      "side": 1,
+      "message": "I\u0027m not a huge fan of this name. Why not something like \"MOST_FREQUENT_STRINGS\" or something.",
+      "revId": "c925ea81da3f9ec9dd82d9d24484452cc3bcc4c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
