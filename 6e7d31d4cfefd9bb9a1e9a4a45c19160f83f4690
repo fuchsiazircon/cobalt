@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f4ce5c18_c1724e48",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-03T04:51:34Z",
+      "side": 1,
+      "message": "I thought about his some more. Here is what I think.\n1. I would like to leave EVENT_OCCURRED as it is because I think it will be a common use case to log just an index.\n\n2. I can imagine adding another Metric type (and another corresponding FIDL method) for Events that have an index and a component and nothing else. As you suggested it would be possible to do Basic RAPPOR on the index, once for each distinct value of component.\n\n3. But upon further reflection I would prefer to not do it as part of this CL. We can always add it in a follow-up CL. I expect these types to be extensible as we learn more things we want. For example we will definitely add some more for the local aggregation feature. Also as we discussed you are going to research the idea of adding privacy-noise to the count dimension of a COUNT metric.\n\nThe reason I don\u0027t want to add it now is that I think it requires more discussion. It seems to me that if you have an index and a string then intuitively it is the string that is the more privacy sensitive and so protecting the index seems like not an obvious win. I\u0027m not saying we shouldn\u0027t do this--I\u0027m only saying that I\u0027m confused enough about whether or not we should do it that I would prefer that if we do it we do it in a different CL. I would like to move this CL forward without being blocked on this conversation.",
+      "parentUuid": "2832f7f0_cac73df6",
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f83428c_e9135bd7",
         "filename": "config/metric_definition.proto",
         "patchSetId": 21
@@ -30,6 +48,30 @@
       "writtenOn": "2018-08-02T18:01:27Z",
       "side": 1,
       "message": "I would use a new word to define what \"component\" is. Would \"system module\" or \"system subcomponent\" be better?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 51
+      },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2b16f9b_61caac49",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-03T04:51:34Z",
+      "side": 1,
+      "message": "Done. I changed it to \"The associated system component\".\n\nYou don\u0027t need *sub-*-component. \"component\" already means a \"part of\"",
+      "parentUuid": "2f83428c_e9135bd7",
       "range": {
         "startLine": 74,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "0c38d469_2369f3ae",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-03T04:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f29d5c1a_7ce571e3",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41949c0c_0e2ce165",
         "filename": "config/metric_definition.proto",
         "patchSetId": 21
@@ -76,6 +142,30 @@
       "writtenOn": "2018-08-02T18:01:27Z",
       "side": 1,
       "message": "# The time elapsed in ms",
+      "range": {
+        "startLine": 90,
+        "startChar": 15,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f199511d_6c8b3152",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-03T04:51:34Z",
+      "side": 1,
+      "message": "Done. But its not ms (which stands for milliseconds) its\nmicroseconds (which is abbreviated us or mu-s)",
+      "parentUuid": "41949c0c_0e2ce165",
       "range": {
         "startLine": 90,
         "startChar": 15,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "fb84d01c_e6556a56",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-03T04:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c01591_3c267c8a",
+      "range": {
+        "startLine": 122,
+        "startChar": 15,
+        "endLine": 122,
+        "endChar": 20
+      },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7c72561_40a6304e",
         "filename": "config/metric_definition.proto",
         "patchSetId": 21
@@ -131,6 +245,30 @@
       "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "427bfe7f_cde10131",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-03T04:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7c72561_40a6304e",
+      "range": {
+        "startLine": 135,
+        "startChar": 60,
+        "endLine": 135,
+        "endChar": 63
+      },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "66839ab1_485d11a9",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-03T04:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf693a67_30872870",
+      "range": {
+        "startLine": 145,
+        "startChar": 33,
+        "endLine": 145,
+        "endChar": 42
+      },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80c015c8_7a1ab7ce",
         "filename": "config/metric_definition.proto",
         "patchSetId": 21
@@ -168,6 +330,30 @@
       "writtenOn": "2018-08-02T18:01:27Z",
       "side": 1,
       "message": "I did like the suggestion of making this a shared proto between the two.",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 5
+      },
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd7b9a60_8781dd9b",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-03T04:51:34Z",
+      "side": 1,
+      "message": "It\u0027s not convenient to do that as part of this CL because it involves a fair\namount of build wrangling which would be a distraction in this CL which is about a brand new interface. I\u0027ve added a TODO.",
+      "parentUuid": "80c015c8_7a1ab7ce",
       "range": {
         "startLine": 252,
         "startChar": 0,
@@ -197,6 +383,24 @@
     },
     {
       "key": {
+        "uuid": "97563429_7b000547",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-03T04:51:34Z",
+      "side": 1,
+      "message": "As I wrote in metric_definition.proto, I would prefer to do this by adding a new Metric type and Report type and leaving EVENT_OCCURRED simple. I would prefer it if we added this new Metric type and Report type in a new CL. I\u0027d be happy if you want to drive this. Maybe next week you can set something\nup for a small group of us to discuss.",
+      "parentUuid": "2ba1ad90_06579f38",
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cdf144be_4c8affd7",
         "filename": "config/report_definition.proto",
         "patchSetId": 21
@@ -208,6 +412,24 @@
       "writtenOn": "2018-08-02T22:36:13Z",
       "side": 1,
       "message": "There would be some value in reporting the counts with local differential privacy, if possible. I\u0027ve talked to Ilya and Ananth in the past about how that might be done, and I\u0027ll follow up on that.",
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "512e8754_6aab7989",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-03T04:51:34Z",
+      "side": 1,
+      "message": "Agreed. How about if you own this as well as the previous one. I\u0027m all in favor of us adding new standard metric/report types if they make sense--especially if by using privacy encodings they allow people to collect data they could not otherwise collect. (Admittedly I don\u0027t know for sure that the ones I have defined here make sense. I\u0027d like to just move forward with some set of types so we can start building the system. Over the next couple of months it won\u0027t be hard to remove or modify some types, and adding new ones will be something I expect will go on for a long time.)",
+      "parentUuid": "cdf144be_4c8affd7",
       "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
