@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "96871fa5_68bcddef",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-03T17:06:08Z",
+      "side": 1,
+      "message": "I do think that, privacy considerations aside, we should either add a component string to EVENT_OCCURRED or add a new metric type of that form, because the current range of recommended use-cases for the EVENT_COUNT metric type is too wide IMO. But I don\u0027t feel strongly about modifying EVENT_OCCURRED vs adding a different metric type, and I\u0027m happy to defer this question to a later CL.",
+      "parentUuid": "f4ce5c18_c1724e48",
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f83428c_e9135bd7",
         "filename": "config/metric_definition.proto",
         "patchSetId": 21
@@ -401,6 +419,24 @@
     },
     {
       "key": {
+        "uuid": "4bab19d8_2cd46b9b",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-03T17:06:08Z",
+      "side": 1,
+      "message": "Sounds good to me.",
+      "parentUuid": "97563429_7b000547",
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdf144be_4c8affd7",
         "filename": "config/report_definition.proto",
         "patchSetId": 21
@@ -433,6 +469,24 @@
       "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f7f7c4c_aa8e3ce4",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-03T17:06:08Z",
+      "side": 1,
+      "message": "SGTM to do this in a later CL.",
+      "parentUuid": "512e8754_6aab7989",
+      "revId": "6e7d31d4cfefd9bb9a1e9a4a45c19160f83f4690",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
