@@ -1,0 +1,35 @@
+# Copyright 2018 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//third_party/cobalt/cobalt_config_header.gni")
+import("//third_party/protobuf/proto_library.gni")
+
+static_library("logger") {
+  sources = [
+    "logger.cc",
+    "logger.h",
+    "project_profile.cc",
+    "project_profile.h",
+  ]
+  public_configs = [ "//third_party/cobalt:cobalt_config" ]
+
+  deps = [
+    "//third_party/cobalt/algorithms/forculus:forculus_encoder",
+    "//third_party/cobalt/algorithms/rappor:rappor_encoder",
+  ]
+
+  public_deps = [
+    "//garnet/public/lib/fxl",
+    "//third_party/cobalt/encoder:client_secret",
+    "//third_party/cobalt:cobalt_proto",
+    "//third_party/cobalt/config:client_config",
+    "//third_party/cobalt/config:cobalt_config_proto",
+    "//third_party/cobalt/shuffler:shuffler_service",
+    "//third_party/cobalt/third_party/clearcut:clearcut",
+    "//third_party/cobalt/util:clock",
+    "//third_party/cobalt/util:encrypted_message_util",
+    "//third_party/grpc:grpc++",
+  ]
+}
+
