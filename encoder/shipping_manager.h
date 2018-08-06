@@ -46,7 +46,7 @@ using send_retryer::SendRetryerInterface;
 // Usually a single ShippingManager will be constructed for each shuffler
 // backend the client device wants to send to. All applications running on that
 // device use the same set of ShippingManagers.
-class ShippingManager {
+class ShippingManager  : ObservationStoreUpdateListener {
  public:
   // Use this constant instead of std::chrono::seconds::max() in
   // ScheduleParams below in order to effectively set the wait time to
@@ -105,9 +105,7 @@ class ShippingManager {
   // This method must be invoked exactly once.
   void Start();
 
-  // Notifies the ShippingManager that an observation may have been added to the
-  // ObservationStore.
-  void NotifyObservationsAdded();
+  void NotifyObservationsAdded() override;
 
   // Register a request with the ShippingManager for an expedited send. The
   // ShippingManager's worker thread will try to send all of the accumulated,
