@@ -1,0 +1,85 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package cobalt;
+
+import "observation.proto";
+import "observation2.proto";
+
+
+// An Event is the unit of data logged in Cobalt.
+//
+// Events are associated with a specific Metric. There is a different Event
+// type for each Metric type.
+message Event {
+  // Next observation_type ID: 6
+  // Next general ID: 1002;
+
+  // An Observation has one of the following types.
+  oneof type {
+    OccurrenceEvent occurrence_event = 1;
+    CountEvent count_event = 2;
+    ElapsedTimeEvent elapsed_time_event = 3;
+    FrameRateEvent frame_rate_event = 4;
+    MemoryUsageEvent memory_usage_event = 5;
+    IntHistogramEvent int_histogram_event = 6;
+    StringUsedEvent string_used_event = 7;
+    CustomEvent custom_event = 999;
+  }
+
+  uint32 cutomer_id = 1000;
+  uint64 project_id = 1001;
+  uint32 metric_id = 1002;
+  uint32 day_index = 1003;
+}
+
+message OccurrenceEvent {
+  uint32 event_type_index = 1;
+}
+
+message CountEvent {
+  uint32 event_type_index = 1;
+  string component = 2;
+  int64 period_duration_micros = 3;
+  int32 count = 4;
+}
+
+message ElapsedTimeEvent {
+  uint32 event_type_index = 1;
+  string component = 2;
+  int64 elapsed_micros = 3;
+}
+
+message FrameRateEvent {
+  uint32 event_type_index = 1;
+  string component = 2;
+  int64 frames_per_1000_seconds = 3;
+}
+
+message MemoryUsageEvent {
+  uint32 event_type_index = 1;
+  string component = 2;
+  int64 bytes = 3;
+}
+
+message IntHistogramEvent  {
+  uint32 event_type_index = 1;
+  string component = 2;
+
+  // The set of bucket indices and their corresponding counts.
+  repeated HistogramBucket bucket = 3;
+}
+
+message StringUsedEvent {
+  string s = 1;
+}
+
+message CustomEvent {
+  // The keys are the names of the metric dimensions to which each ValuePart
+  // is associated.
+  map<string, ValuePart> values = 1;
+}
+
