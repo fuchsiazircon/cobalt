@@ -202,11 +202,11 @@ message MetricDefinition {
 
   // Only needed with Metrics of type EVENT_OCCURRED.
   // While additional event_types may be added after data collection has begun,
-  // this value may not be changed and the number of event_types must be at
-  // most this value. Leave room for future growth of event_types but set
+  // this value may not be changed and the event type indices must not excceed
+  // this value. Leave room for future growth of event_types but set
   // as small as possible because this affects the size of the Observations
-  // sent to the server for this Metric. This value must be <= 1024.
-  uint32 max_num_event_types = 7;
+  // sent to the server for this Metric. This value must be < 1024.
+  uint32 max_event_type_index = 7;
 
   // The set of buckets for the histograms for this metric. This field is used
   // only with metrics of type INT_HISTOGRAM
@@ -264,4 +264,8 @@ message MetricDefinition {
 
   // The Reports to run for this Metric.
   repeated ReportDefinition reports = 12;
+}
+
+message MetricDefinitions {
+  repeated MetricDefinition metric = 1;
 }
