@@ -1,0 +1,38 @@
+# Copyright 2018 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+add_library(proto_utils
+            proto_utils.cc)
+add_cobalt_dependencies(proto_utils)
+
+add_library(project_context
+            project_context.cc)
+add_cobalt_dependencies(project_context)
+
+add_library(encoder2
+            encoder.cc)
+target_link_libraries(encoder2
+                      client_secret
+                      forculus_encrypter
+                      project_context
+                      rappor_encoder)
+add_cobalt_dependencies(encoder2)
+
+add_library(logger
+            logger.cc)
+target_link_libraries(logger
+                      client_secret
+                      encoder2
+                      encrypted_message_util
+                      project_context
+                      proto_utils
+                      rappor_encoder)
+add_cobalt_dependencies(logger)
+
+add_executable(logger_tests
+               logger_test.cc)
+target_link_libraries(logger_tests
+                      logger)
+add_cobalt_test_dependencies(logger_tests ${DIR_GTESTS})
+add_dependencies(logger_tests build_config_parser)
