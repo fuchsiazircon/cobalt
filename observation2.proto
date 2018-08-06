@@ -91,6 +91,15 @@ message IntegerEventObservation {
   int64 value = 3;
 }
 
+// A pair consisting of a bucket index and a count. Each bucket is
+// an integer range. The definition of the buckets and their indices
+// is given in the MetricDefinition.
+message HistogramBucket {
+  // The index of one of the buckets.
+  uint32 index = 1;
+  // The count for that bucket.
+  uint64 count = 2;
+};
 
 // Observations of type HistogramObservation contain an event type specified
 // by its index, a component specified by its hash, and a histogram of
@@ -108,18 +117,8 @@ message HistogramObservation {
    // A hash of the component name.
   string component_name_hash = 2;
 
-  // A pair consisting of a bucket index and a count. Each bucket is
-  // an integer range. The definition of the buckets and their indices
-  // is given in the MetricDefinition.
-  message Bucket {
-    // The index of one of the buckets.
-    uint32 index = 1;
-    // The count for that bucket.
-    uint64 count = 2;
-  };
-
   // The set of bucket indices and their corresponding counts.
-  repeated Bucket buckets = 3;
+  repeated HistogramBucket buckets = 3;
 };
 
 
@@ -136,7 +135,7 @@ message HistogramObservation {
 // type defined in the CUSTOM. A CustomObservation directly stores those
 // pairs.
 message CustomObservation {
-  // The keys are the names of the metric parts to which each Value
+  // The keys are the names of the metric dimensions to which each ValuePart
   // is associated.
   map<string, ValuePart> values = 1;
 }
