@@ -1,0 +1,492 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "logger/logger.h"
+
+#include <memory>
+#include <string>
+
+#include "./event.pb.h"
+#include "./logging.h"
+#include "./observation2.pb.h"
+#include "algorithms/rappor/rappor_encoder.h"
+#include "config/encodings.pb.h"
+#include "config/metric_definition.pb.h"
+#include "config/report_definition.pb.h"
+#include "encoder/observation_store.h"
+#include "encoder/shipping_manager.h"
+#include "logger/project_context.h"
+#include "util/clock.h"
+#include "util/datetime_util.h"
+#include "util/encrypted_message_util.h"
+
+namespace cobalt {
+namespace logger {
+
+using ::cobalt::encoder::ObservationStoreUpdateRecipient;
+using ::cobalt::encoder::ObservationStoreWriterInterface;
+using ::cobalt::util::ClockInterface;
+using ::cobalt::util::EncryptedMessageMaker;
+using ::cobalt::util::SystemClock;
+using ::cobalt::util::TimeToDayIndex;
+
+namespace {
+
+std::string EnumName(MetricDefinition::MetricType metric_type) {
+  switch (metric_type) {
+    case MetricDefinition::EVENT_OCCURRED:
+      return "EVENT_OCCURRED";
+
+    case MetricDefinition::EVENT_COUNT:
+      return "EVENT_COUNT";
+
+    default:
+      return "UNKNOWN";
+  }
+}
+
+std::string EnumName(ReportDefinition::ReportType report_type) {
+  switch (report_type) {
+    case ReportDefinition::SIMPLE_OCCURRENCE_COUNT:
+      return "SIMPLE_OCCURRENCE_COUNT";
+
+    case ReportDefinition::EVENT_COMPONENT_OCCURRENCE_COUNT:
+      return "EVENT_COMPONENT_OCCURRENCE_COUNT";
+
+    default:
+      return "UNKNOWN";
+  }
+}
+
+struct EventRecord {
+  const MetricDefinition* metric;
+  std::unique_ptr<Event> event = std::make_unique<Event>();
+};
+
+}  // namespace
+
+class EventLogger {
+ public:
+  explicit EventLogger(Logger* logger) : logger_(logger) {}
+
+  virtual ~EventLogger() = default;
+
+  Status Log(const std::string metric_name,
+             MetricDefinition::MetricType expected_metric_type,
+             EventRecord* event_record);
+
+ protected:
+  const Encoder* encoder() { return logger_->encoder_; }
+  const ProjectContext* project() { return logger_->project_; }
+  Encoder::Result BadReportType(const MetricDefinition& metric,
+                                const ReportDefinition& report);
+
+ private:
+  Status InitializeEvent(const std::string& metric_name,
+                         MetricDefinition::MetricType expected_type,
+                         EventRecord* event_record);
+
+  virtual Status ValidateEvent(const EventRecord& event_record);
+
+  Status MaybeGenerateImmediateObservation(const ReportDefinition& report,
+                                           const EventRecord& event_record);
+
+  virtual Encoder::Result MaybeEncodeImmediateObservation(
+      const ReportDefinition& report, const EventRecord& event_record);
+
+  Logger* logger_;
+};
+
+class OccurrenceEventLogger : public EventLogger {
+ public:
+  explicit OccurrenceEventLogger(Logger* logger) : EventLogger(logger) {}
+  virtual ~OccurrenceEventLogger() = default;
+
+ private:
+  Status ValidateEvent(const EventRecord& event_record) override;
+  Encoder::Result MaybeEncodeImmediateObservation(
+      const ReportDefinition& report, const EventRecord& event_record) override;
+};
+
+class CountEventLogger : public EventLogger {
+ public:
+  explicit CountEventLogger(Logger* logger) : EventLogger(logger) {}
+  virtual ~CountEventLogger() = default;
+
+ private:
+  Encoder::Result MaybeEncodeImmediateObservation(
+      const ReportDefinition& report, const EventRecord& event_record) override;
+};
+
+class IntegerPerformanceEventLogger : public EventLogger {
+ protected:
+  explicit IntegerPerformanceEventLogger(Logger* logger)
+      : EventLogger(logger) {}
+  virtual ~IntegerPerformanceEventLogger() = default;
+
+ private:
+  Encoder::Result MaybeEncodeImmediateObservation(
+      const ReportDefinition& report, const EventRecord& event_record) override;
+  virtual uint32_t EventTypeIndex(const Event& event) = 0;
+  virtual std::string Component(const Event& event) = 0;
+  virtual int64_t IntValue(const Event& event) = 0;
+};
+
+class ElapsedTimeEventLogger : public IntegerPerformanceEventLogger {
+ public:
+  explicit ElapsedTimeEventLogger(Logger* logger)
+      : IntegerPerformanceEventLogger(logger) {}
+  virtual ~ElapsedTimeEventLogger() = default;
+
+ private:
+  uint32_t EventTypeIndex(const Event& event) override;
+  std::string Component(const Event& event) override;
+  int64_t IntValue(const Event& event) override;
+};
+
+class FrameRateEventLogger : public IntegerPerformanceEventLogger {
+ public:
+  explicit FrameRateEventLogger(Logger* logger)
+      : IntegerPerformanceEventLogger(logger) {}
+  virtual ~FrameRateEventLogger() = default;
+
+ private:
+  uint32_t EventTypeIndex(const Event& event) override;
+  std::string Component(const Event& event) override;
+  int64_t IntValue(const Event& event) override;
+};
+
+class MemoryUsageEventLogger : public IntegerPerformanceEventLogger {
+ public:
+  explicit MemoryUsageEventLogger(Logger* logger)
+      : IntegerPerformanceEventLogger(logger) {}
+  virtual ~MemoryUsageEventLogger() = default;
+
+ private:
+  uint32_t EventTypeIndex(const Event& event) override;
+  std::string Component(const Event& event) override;
+  int64_t IntValue(const Event& event) override;
+};
+
+//////////////////// Logger method implementations ////////////////////////
+
+Logger::Logger(const Encoder* encoder,
+               ObservationStoreWriterInterface* observation_store,
+               ObservationStoreUpdateRecipient* update_recipient,
+               const EncryptedMessageMaker* observation_encrypter,
+               const ProjectContext* project)
+    : encoder_(encoder),
+      observation_store_(observation_store),
+      update_recipient_(update_recipient),
+      observation_encrypter_(observation_encrypter),
+      project_(project),
+      clock_(new SystemClock()) {
+  // event_store is allowed to be NULL for now.
+  CHECK(observation_store);
+  CHECK(update_recipient);
+  CHECK(observation_encrypter);
+  CHECK(project);
+  // system_data is allowed to be NULL.
+}
+
+Status Logger::LogEvent(const std::string& metric_name,
+                        uint32_t event_type_index) {
+  EventRecord event_record;
+  auto* occurrence_event = event_record.event->mutable_occurrence_event();
+  occurrence_event->set_event_type_index(event_type_index);
+  auto event_logger = std::make_unique<OccurrenceEventLogger>(this);
+  return event_logger->Log(metric_name, MetricDefinition::EVENT_OCCURRED,
+                           &event_record);
+}
+
+Status Logger::LogEventCount(const std::string& metric_name,
+                             uint32_t event_type_index,
+                             const std::string& component,
+                             int64_t period_duration_micros, uint32_t count) {
+  EventRecord event_record;
+  auto* count_event = event_record.event->mutable_count_event();
+  count_event->set_event_type_index(event_type_index);
+  count_event->set_component(component);
+  count_event->set_period_duration_micros(period_duration_micros);
+  count_event->set_count(count);
+  auto event_logger = std::make_unique<CountEventLogger>(this);
+  return event_logger->Log(metric_name, MetricDefinition::EVENT_COUNT,
+                           &event_record);
+}
+
+Status Logger::LogElapsedTime(const std::string& metric_name,
+                              uint32_t event_type_index,
+                              const std::string& component,
+                              int64_t elapsed_micros) {
+  EventRecord event_record;
+  auto* elapsed_time_event = event_record.event->mutable_elapsed_time_event();
+  elapsed_time_event->set_event_type_index(event_type_index);
+  elapsed_time_event->set_component(component);
+  elapsed_time_event->set_elapsed_micros(elapsed_micros);
+  auto event_logger = std::make_unique<ElapsedTimeEventLogger>(this);
+  return event_logger->Log(metric_name, MetricDefinition::ELAPSED_TIME,
+                           &event_record);
+}
+
+Status Logger::LogFrameRate(const std::string& metric_name,
+                            uint32_t event_type_index,
+                            const std::string& component, float fps) {
+  EventRecord event_record;
+  auto* frame_rate_event = event_record.event->mutable_frame_rate_event();
+  frame_rate_event->set_event_type_index(event_type_index);
+  frame_rate_event->set_component(component);
+  frame_rate_event->set_frames_per_1000_seconds(std::round(fps * 1000.0));
+  auto event_logger = std::make_unique<FrameRateEventLogger>(this);
+  return event_logger->Log(metric_name, MetricDefinition::FRAME_RATE,
+                           &event_record);
+}
+
+Status Logger::LogMemoryUsage(const std::string& metric_name,
+                              uint32_t event_type_index,
+                              const std::string& component, int64_t bytes) {
+  EventRecord event_record;
+  auto* memory_usage_event = event_record.event->mutable_memory_usage_event();
+  memory_usage_event->set_event_type_index(event_type_index);
+  memory_usage_event->set_component(component);
+  memory_usage_event->set_bytes(bytes);
+  auto event_logger = std::make_unique<MemoryUsageEventLogger>(this);
+  return event_logger->Log(metric_name, MetricDefinition::MEMORY_USAGE,
+                           &event_record);
+}
+
+Status Logger::WriteObservation(const Observation2& observation,
+                                std::unique_ptr<ObservationMetadata> metadata) {
+  auto encrypted_observation = std::make_unique<EncryptedMessage>();
+  if (!observation_encrypter_->Encrypt(observation,
+                                       encrypted_observation.get())) {
+    LOG(ERROR) << "Encryption of an Observation failed.";
+    return kOther;
+  }
+  auto store_status = observation_store_->AddEncryptedObservation(
+      std::move(encrypted_observation), std::move(metadata));
+  if (store_status != ObservationStoreWriterInterface::kOk) {
+    LOG(ERROR)
+        << "ObservationStore::AddEncryptedObservation() failed with status "
+        << store_status;
+    return kOther;
+  }
+
+  update_recipient_->NotifyObservationsAdded();
+  return kOK;
+}
+
+//////////////////// EventLogger method implementations ////////////////////////
+
+Status EventLogger::Log(const std::string metric_name,
+                        MetricDefinition::MetricType expected_metric_type,
+                        EventRecord* event_record) {
+  auto status =
+      InitializeEvent(metric_name, expected_metric_type, event_record);
+  if (status != kOK) {
+    return status;
+  }
+
+  for (const auto& report : event_record->metric->reports()) {
+    status = MaybeGenerateImmediateObservation(report, *event_record);
+    if (status != kOK) {
+      return status;
+    }
+  }
+
+  return kOK;
+}
+
+Status EventLogger::InitializeEvent(const std::string& metric_name,
+                                    MetricDefinition::MetricType expected_type,
+                                    EventRecord* event_record) {
+  event_record->metric = project()->GetMetric(metric_name);
+  if (event_record->metric == nullptr) {
+    LOG(ERROR) << "There is no metric named '" << metric_name << "' registered "
+               << "in project '" << project()->DebugString() << "'.";
+    return kInvalidArguments;
+  }
+  if (event_record->metric->metric_type() != expected_type) {
+    LOG(ERROR) << "Metric '" << metric_name << "' in project '"
+               << project()->DebugString() << "' is not of type "
+               << EnumName(expected_type);
+    return kInvalidArguments;
+  }
+
+  // Compute the day_index.
+  event_record->event->set_day_index(TimeToDayIndex(
+      std::chrono::system_clock::to_time_t(logger_->clock_->now()),
+      event_record->metric->time_zone_policy()));
+
+  return ValidateEvent(*event_record);
+}
+
+Status EventLogger::ValidateEvent(const EventRecord& event_record) {
+  return kOK;
+}
+
+Status EventLogger::MaybeGenerateImmediateObservation(
+    const ReportDefinition& report, const EventRecord& event_record) {
+  auto encoder_result = MaybeEncodeImmediateObservation(report, event_record);
+  if (encoder_result.status != kOK) {
+    return encoder_result.status;
+  }
+  if (encoder_result.observation == nullptr) {
+    return kOK;
+  }
+  return logger_->WriteObservation(*encoder_result.observation,
+                                   std::move(encoder_result.metadata));
+}
+
+Encoder::Result EventLogger::MaybeEncodeImmediateObservation(
+    const ReportDefinition& report, const EventRecord& event_record) {
+  Encoder::Result result;
+  result.status = kOK;
+  return result;
+}
+
+Encoder::Result EventLogger::BadReportType(const MetricDefinition& metric,
+                                           const ReportDefinition& report) {
+  LOG(ERROR) << "Invalid Cobalt config: Report " << report.name()
+             << " for metric " << metric.metric_name() << " in project "
+             << project()->DebugString()
+             << " is not of an appropriate type for the metric type.";
+  Encoder::Result encoder_result;
+  encoder_result.status = kInvalidConfig;
+  return encoder_result;
+}
+
+/////////////// OccurrenceLogger method implementations ////////////////////////
+
+Status OccurrenceEventLogger::ValidateEvent(const EventRecord& event_record) {
+  CHECK(event_record.event->has_occurrence_event());
+  const auto& occurrence_event = event_record.event->occurrence_event();
+  if (occurrence_event.event_type_index() >
+      event_record.metric->max_event_type_index()) {
+    LOG(ERROR) << "The event_type_index " << occurrence_event.event_type_index()
+               << " exceeds " << event_record.metric->max_event_type_index()
+               << ", the max_event_type_index for Metric "
+               << event_record.metric->metric_name() << " in project "
+               << project()->DebugString() << ".";
+    return kInvalidArguments;
+  }
+  return kOK;
+}
+
+Encoder::Result OccurrenceEventLogger::MaybeEncodeImmediateObservation(
+    const ReportDefinition& report, const EventRecord& event_record) {
+  const MetricDefinition& metric = *event_record.metric;
+  const Event& event = *event_record.event;
+  CHECK(event.has_occurrence_event());
+  const auto& occurrence_event = event.occurrence_event();
+  switch (report.report_type()) {
+    // Each report type has its own logic for generating immediate
+    // observations.
+    case ReportDefinition::SIMPLE_OCCURRENCE_COUNT: {
+      return encoder()->EncodeBasicRapporObservation(
+          metric, report, event.day_index(),
+          occurrence_event.event_type_index());
+    }
+
+    default:
+      return BadReportType(metric, report);
+  }
+}
+
+/////////////// CountLogger method implementations ////////////////////////
+
+Encoder::Result CountEventLogger::MaybeEncodeImmediateObservation(
+    const ReportDefinition& report, const EventRecord& event_record) {
+  const MetricDefinition& metric = *event_record.metric;
+  const Event& event = *event_record.event;
+  CHECK(event.has_count_event());
+  const auto& count_event = event.count_event();
+  switch (report.report_type()) {
+    // Each report type has its own logic for generating immediate
+    // observations.
+    case ReportDefinition::EVENT_COMPONENT_OCCURRENCE_COUNT: {
+      return encoder()->EncodeIntegerEventObservation(
+          metric, report, event.day_index(), count_event.event_type_index(),
+          count_event.component(), count_event.count());
+    }
+
+    default:
+      return BadReportType(*event_record.metric, report);
+  }
+}
+
+/////////////// IntegerPerformanceEventLogger method implementations ///////////
+
+Encoder::Result IntegerPerformanceEventLogger::MaybeEncodeImmediateObservation(
+    const ReportDefinition& report, const EventRecord& event_record) {
+  const MetricDefinition& metric = *event_record.metric;
+  const Event& event = *event_record.event;
+  switch (report.report_type()) {
+    // Each report type has its own logic for generating immediate
+    // observations.
+    case ReportDefinition::NUMERIC_AGGREGATION:
+    case ReportDefinition::NUMERIC_PERF_RAW_DUMP:
+    case ReportDefinition::INT_RANGE_HISTOGRAM: {
+      return encoder()->EncodeIntegerEventObservation(
+          metric, report, event.day_index(), EventTypeIndex(event),
+          Component(event), IntValue(event));
+      break;
+    }
+
+    default:
+      return BadReportType(*event_record.metric, report);
+  }
+}
+
+////////////// ElapsedTimeEventLogger method implementations /////////////////
+
+uint32_t ElapsedTimeEventLogger::EventTypeIndex(const Event& event) {
+  CHECK(event.has_elapsed_time_event());
+  return event.elapsed_time_event().event_type_index();
+}
+
+std::string ElapsedTimeEventLogger::Component(const Event& event) {
+  CHECK(event.has_elapsed_time_event());
+  return event.elapsed_time_event().component();
+}
+
+int64_t ElapsedTimeEventLogger::IntValue(const Event& event) {
+  CHECK(event.has_elapsed_time_event());
+  return event.elapsed_time_event().elapsed_micros();
+}
+
+////////////// FrameRateEventLogger method implementations /////////////////
+
+uint32_t FrameRateEventLogger::EventTypeIndex(const Event& event) {
+  CHECK(event.has_frame_rate_event());
+  return event.frame_rate_event().event_type_index();
+}
+
+std::string FrameRateEventLogger::Component(const Event& event) {
+  CHECK(event.has_frame_rate_event());
+  return event.frame_rate_event().component();
+}
+
+int64_t FrameRateEventLogger::IntValue(const Event& event) {
+  CHECK(event.has_frame_rate_event());
+  return event.frame_rate_event().frames_per_1000_seconds();
+}
+
+////////////// MemoryUsageEventLogger method implementations /////////////////
+uint32_t MemoryUsageEventLogger::EventTypeIndex(const Event& event) {
+  CHECK(event.has_memory_usage_event());
+  return event.memory_usage_event().event_type_index();
+}
+
+std::string MemoryUsageEventLogger::Component(const Event& event) {
+  CHECK(event.has_memory_usage_event());
+  return event.memory_usage_event().component();
+}
+
+int64_t MemoryUsageEventLogger::IntValue(const Event& event) {
+  CHECK(event.has_memory_usage_event());
+  return event.memory_usage_event().bytes();
+}
+
+}  // namespace logger
+}  // namespace cobalt
