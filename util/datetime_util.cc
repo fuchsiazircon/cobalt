@@ -73,6 +73,22 @@ uint32_t TimeToDayIndex(time_t time, Metric::TimeZonePolicy time_zone) {
   return CalendarDateToDayIndex(TimeInfoToCalendarDate(time_info));
 }
 
+uint32_t TimeToDayIndex(time_t time,
+                        MetricDefinition::TimeZonePolicy time_zone) {
+  TimeInfo time_info;
+  switch (time_zone) {
+    case MetricDefinition::LOCAL:
+      localtime_r(&time, &time_info);
+      break;
+    case MetricDefinition::UTC:
+      gmtime_r(&time, &time_info);
+      break;
+    default:
+      return UINT32_MAX;
+  }
+  return CalendarDateToDayIndex(TimeInfoToCalendarDate(time_info));
+}
+
 uint32_t CalendarDateToDayIndex(const CalendarDate& calendar_date) {
   // This implementation was copied from
   // http://howardhinnant.github.io/date_algorithms.html#days_from_civil.
