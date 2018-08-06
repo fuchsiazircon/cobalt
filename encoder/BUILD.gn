@@ -41,6 +41,7 @@ static_library("encoder") {
 
   public_deps = [
     ":client_secret",
+    ":file_observation_store_internal_proto",
     "//garnet/public/lib/fxl",
     "//third_party/cobalt:cobalt_proto",
     "//third_party/cobalt/config:client_config",
@@ -50,6 +51,24 @@ static_library("encoder") {
     "//third_party/cobalt/util:clock",
     "//third_party/cobalt/util:encrypted_message_util",
     "//third_party/grpc:grpc++",
+  ]
+}
+
+proto_library("file_observation_store_internal_proto") {
+  sources = [
+    "file_observation_store_internal.proto",
+  ]
+  extra_configs = [ "//third_party/cobalt:cobalt_config" ]
+  import_dirs = [
+    "//third_party/protobuf/src",
+    "//third_party/cobalt"
+  ]
+  cc_generator_options = "lite"
+  generate_python = false
+  deps = [
+    "//third_party/boringssl",
+    "//third_party/cobalt:cobalt_proto",
+    "//third_party/cobalt/third_party/clearcut:clearcut_proto",
   ]
 }
 
