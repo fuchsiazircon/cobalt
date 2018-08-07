@@ -93,6 +93,30 @@
       "revId": "55b3a1116cb83cbd5dd0a4a0be26adcd56841b34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "818c7a5e_8de960ed",
+        "filename": "config/client_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-07T22:22:13Z",
+      "side": 1,
+      "message": "I believe that but it is not reflected in the current code and so a reader of your new method will be confused. So either we should change the code to reflect that this is for a single project or else take customer_id and project_id as params. I believe the caller of this method should have access to those numbers, no?",
+      "parentUuid": "88ae6cab_7c26a44f",
+      "range": {
+        "startLine": 78,
+        "startChar": 48,
+        "endLine": 78,
+        "endChar": 59
+      },
+      "revId": "55b3a1116cb83cbd5dd0a4a0be26adcd56841b34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
