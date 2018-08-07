@@ -38,6 +38,19 @@ const Metric* ProjectContext::Metric(uint32_t id) const {
   return metric_registry_->Get(customer_id_, project_id_, id);
 }
 
+const Metric* ProjectContext::Metric(const std::string& metric_name) const {
+  if (client_config_) {
+    return client_config_->Metric(metric_name);
+  }
+  CHECK(metric_registry_);
+  for (const auto& metric : *metric_registry_) {
+    if (metric.name() == metric_name) {
+      return &metric;
+    }
+  }
+  return nullptr;
+}
+
 const EncodingConfig* ProjectContext::EncodingConfig(uint32_t id) const {
   if (client_config_) {
     return client_config_->EncodingConfig(customer_id_, project_id_, id);
