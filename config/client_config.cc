@@ -146,6 +146,15 @@ const Metric* ClientConfig::Metric(uint32_t customer_id, uint32_t project_id,
   return metrics_->Get(customer_id, project_id, metric_id);
 }
 
+const Metric* ClientConfig::Metric(const std::string& metric_name) {
+  for (auto it = metrics_->begin(); it != metrics_->end(); ++it) {
+    if ((*it).name() == metric_name) {
+      return &*it;
+    }
+  }
+  return nullptr;
+}
+
 ClientConfig::ClientConfig(
     std::shared_ptr<config::EncodingRegistry> encoding_configs,
     std::shared_ptr<config::MetricRegistry> metrics)
