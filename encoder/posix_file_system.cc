@@ -37,9 +37,11 @@ StatusOr<std::vector<std::string>> PosixFileSystem::ListFiles(
   } else {
     std::stringstream ss;
     ss << "Unable to open directory [" << directory << "]: " << errno;
+    closedir(dir);
     return Status(StatusCode::INTERNAL, ss.str());
   }
 
+  closedir(dir);
   return files;
 }
 
@@ -51,7 +53,8 @@ StatusOr<size_t> PosixFileSystem::FileSize(const std::string &file) {
   struct stat st;
   if (stat(file.c_str(), &st) != 0) {
     std::stringstream ss;
-    ss << "Unable to stat file [" << file << "]: " << errno;
+    ss << "Unable to stat file [" << file << "]: " << std::strerror(errno)
+       << "[" << errno << "]";
     return Status(StatusCode::INTERNAL, ss.str());
   }
   return st.st_size;
