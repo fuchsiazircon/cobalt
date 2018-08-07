@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "df7bbc5e_eacd6f28",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 23
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-07T14:56:14Z",
+      "side": 1,
+      "message": "I agree that we need to do something like this and I like your suggestion abstractly. I agree that we should not graft a solution on top but rather should design a clean solution.\n\nHowever, I still want to do this in a follow-up CL. Since we don\u0027t have any users of this it is fine to change it and break backward compatibility.\n\nHere is why:\n\n- It took a while to build consensus on the team about this design and I don\u0027t want to squander that. I would rather submit this and then have a second conversation about just this point in isolation.\n\n- While I agree that we need to support multiple enums, I am not yet convinced myself that changing the enum paramater to multiple enums everywhere is the right solution. If the 85% use case is a single enum I think we might want to continue to make it simple to use a single enum. Also it greatly complicates integration with visualization platforms like PrimesViz and UMA to not have every metric of a single metric-type have the same shape. We should talk about this in particular with respect to the UMA dashboard.\n\n- This change corresponds to a change in the FIDL file. There is a second completely orthogonal change to the FIDL file I also want to make in order to support the requirements of a simple interface. I want to do each of these things in a separate CL to make the conversation less complicated.",
+      "parentUuid": "16c9ec11_8f8ef700",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 38
+      },
+      "revId": "0f191d1e2db75b0dcc8f634d320f82bd3e6e8974",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "865d30c9_b5f1493e",
         "filename": "config/report_definition.proto",
         "patchSetId": 23
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-07T01:01:38Z",
       "side": 1,
       "message": "Can you mention somewhere that reports will determine what observations get sent out?",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 78
+      },
+      "revId": "0f191d1e2db75b0dcc8f634d320f82bd3e6e8974",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edec2f3f_878ad706",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 23
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-07T14:56:14Z",
+      "side": 1,
+      "message": "I changed the wording below to emphasize this.",
+      "parentUuid": "865d30c9_b5f1493e",
       "range": {
         "startLine": 13,
         "startChar": 1,
