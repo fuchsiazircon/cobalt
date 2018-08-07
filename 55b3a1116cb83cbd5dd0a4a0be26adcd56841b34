@@ -141,6 +141,30 @@
       "revId": "55b3a1116cb83cbd5dd0a4a0be26adcd56841b34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22cd5d2b_f6d15179",
+        "filename": "config/client_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-07T23:24:49Z",
+      "side": 1,
+      "message": "I don\u0027t think a comment is sufficient to ensure this object is not accidentally used incorrectly. I see two possibilities:\n(1) Add customer_id and project_id to this method and have your map from metric_name to Metric (or to metric_id) be per (customer_id, project_id).\nor\n(2) Introduce into this class the notion of it being in single-project mode. Add a member variable bool single_project_mode_ and set it to true in the factory method that creates an instance for only a single project. Then you could add your comment and also add a CHECK(single_project_mode_).",
+      "parentUuid": "d545c529_e67ff5e7",
+      "range": {
+        "startLine": 78,
+        "startChar": 48,
+        "endLine": 78,
+        "endChar": 59
+      },
+      "revId": "55b3a1116cb83cbd5dd0a4a0be26adcd56841b34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
