@@ -117,6 +117,30 @@
       "revId": "55b3a1116cb83cbd5dd0a4a0be26adcd56841b34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d545c529_e67ff5e7",
+        "filename": "config/client_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-07T22:26:50Z",
+      "side": 1,
+      "message": "Could we add a comment to inform the reader that this is only meant to be used with a config that only contains a single project?",
+      "parentUuid": "818c7a5e_8de960ed",
+      "range": {
+        "startLine": 78,
+        "startChar": 48,
+        "endLine": 78,
+        "endChar": 59
+      },
+      "revId": "55b3a1116cb83cbd5dd0a4a0be26adcd56841b34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
