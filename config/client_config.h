@@ -70,8 +70,14 @@ class ClientConfig {
   // Returns the Metric with the given ID triple, or nullptr if there is
   // no such Metric. The caller does not take ownership of the returned
   // pointer.
-  const Metric* Metric(uint32_t customer_id, uint32_t project_id,
-                       uint32_t metric_id);
+  const class Metric* Metric(uint32_t customer_id, uint32_t project_id,
+                             uint32_t metric_id);
+
+  // Returns the Metric with the given |metric_name|, or nullptr if there is no
+  // such Metric. The caller does not take ownership of the returned pointer.
+  // This is intended to only be used with a config that is for a single
+  // project. Otherwise, metric names may not be unique.
+  const class Metric* Metric(const std::string& metric_name);
 
  private:
   // Constructs an ClientConfig that wraps the given registries.

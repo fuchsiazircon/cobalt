@@ -115,6 +115,14 @@ class Registry {
     return iterator->second.get();
   }
 
+  const T* const Get(const std::string& name) {
+    auto iterator = name_map_.find(name);
+    if (iterator == name_map_.end()) {
+      return nullptr;
+    }
+    return iterator->second.get();
+  }
+
   // Provide a mechansim to iterate through all registry items.
   RegistryIterator begin() { return RegistryIterator(map_.begin()); }
   RegistryIterator end() { return RegistryIterator(map_.end()); }
@@ -130,6 +138,9 @@ class Registry {
   // The keys in this map are strings that encode ID triples of the form
   // (customer_id, project_id, id)
   Map map_;
+
+  // This map is keyed by name rather than an ID triple
+  Map name_map_;
 };
 
 //////////////////////////////////////////////////////////////////
@@ -170,6 +181,10 @@ std::pair<std::unique_ptr<Registry<RT>>, Status> Registry<RT>::TakeFrom(
     T* config_proto = registered_configs->mutable_element(i);
     // First build the key and insert an empty Tg into the map
     // at that key.
+    auto name_pair = registry->name_map_.insert(
+        std::make_pair(config_proto->name(), std::unique_ptr<T>(new T())));
+    name_pair.first->second->CopyFrom(*config_proto);
+
     auto pair = registry->map_.insert(
         std::make_pair(MakeKey(*config_proto), std::unique_ptr<T>(new T())));
     const bool& success = pair.second;
