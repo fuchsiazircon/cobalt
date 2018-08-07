@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16c9ec11_8f8ef700",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 23
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-07T01:01:38Z",
+      "side": 1,
+      "message": "I think it would be better if we figured out the multiple enums thing in this CL rather than trying to graft it on top later.\n\nMaybe:\n\nmap\u003cstring, EventType\u003e event_types \u003d 6;\n\nmessage EventType {\n  message\u003cuint32, string\u003e values \u003d 1;\n  max_num_event_types \u003d 2;\n}\n\nThat would yield YAML looking like this:\n\nevent_types:\n  cache:\n    max_num_event_types: 5\n    values:\n      \"hit\": 1\n      \"miss\": 2\n  cat_breed:\n    max_num_event_types: 100\n    values:\n      \"siamese\": 1\n      \"mixed\": 25",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 38
+      },
+      "revId": "0f191d1e2db75b0dcc8f634d320f82bd3e6e8974",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "865d30c9_b5f1493e",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 23
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-07T01:01:38Z",
+      "side": 1,
+      "message": "Can you mention somewhere that reports will determine what observations get sent out?",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 78
+      },
+      "revId": "0f191d1e2db75b0dcc8f634d320f82bd3e6e8974",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
