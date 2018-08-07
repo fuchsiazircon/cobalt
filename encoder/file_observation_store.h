@@ -180,7 +180,8 @@ class FileObservationStore : public ObservationStore {
 
   // GetOldestFinalizedFile returns a file name for the oldest file in the
   // store.
-  tensorflow_statusor::StatusOr<std::string> GetOldestFinalizedFile() const;
+  tensorflow_statusor::StatusOr<std::string> GetOldestFinalizedFile(
+      util::ProtectedFields<Fields>::LockedFieldsPtr *fields);
 
   // GenerateFinalizedName returns an absolute path that can be used for
   // finalizing a file. It is based on the current timestamp and a random number
