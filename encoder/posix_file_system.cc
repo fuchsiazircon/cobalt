@@ -37,9 +37,11 @@ StatusOr<std::vector<std::string>> PosixFileSystem::ListFiles(
   } else {
     std::stringstream ss;
     ss << "Unable to open directory [" << directory << "]: " << errno;
+    closedir(dir);
     return Status(StatusCode::INTERNAL, ss.str());
   }
 
+  closedir(dir);
   return files;
 }
 
@@ -49,16 +51,26 @@ bool PosixFileSystem::Delete(const std::string &file) {
 
 StatusOr<size_t> PosixFileSystem::FileSize(const std::string &file) {
   struct stat st;
-  if (stat(file.c_str(), &st) != 0) {
+  int status;
+  for (int i = 0; i < 3; i++) {
+    status = stat(file.c_str(), &st);
+    if (status == 0) {
+      break;
+    }
+  }
+  if (status != 0) {
     std::stringstream ss;
-    ss << "Unable to stat file [" << file << "]: " << errno;
+    ss << "Unable to stat file [" << file << "]: " << std::strerror(errno)
+       << "[" << errno << "]";
     return Status(StatusCode::INTERNAL, ss.str());
   }
   return st.st_size;
 }
 
 bool PosixFileSystem::Rename(const std::string &from, const std::string &to) {
-  return std::rename(from.c_str(), to.c_str()) == 0;
+  auto stat = std::rename(from.c_str(), to.c_str());
+  LOG(INFO) << "Rename:: " << stat;
+  return stat == 0;
 }
 
 }  // namespace encoder
