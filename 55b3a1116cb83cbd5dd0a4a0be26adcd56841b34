@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "525ea873_a972a821",
+        "filename": "config/client_config.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-07T22:18:16Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "07bd93f6_3dabfdb5",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 5
+      },
+      "revId": "55b3a1116cb83cbd5dd0a4a0be26adcd56841b34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28711df8_617b2d35",
         "filename": "config/client_config.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-07T22:15:07Z",
       "side": 1,
       "message": "This doesn\u0027t really make sense because the name is only required to be unique within a single project.",
+      "range": {
+        "startLine": 78,
+        "startChar": 48,
+        "endLine": 78,
+        "endChar": 59
+      },
+      "revId": "55b3a1116cb83cbd5dd0a4a0be26adcd56841b34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ae6cab_7c26a44f",
+        "filename": "config/client_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-07T22:18:16Z",
+      "side": 1,
+      "message": "Configs only contain a single project now. Currently GetEncoder only loads the WLAN project config so no one else can start using the deprecated function.",
+      "parentUuid": "28711df8_617b2d35",
       "range": {
         "startLine": 78,
         "startChar": 48,
