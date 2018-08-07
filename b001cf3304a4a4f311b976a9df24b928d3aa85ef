@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27667b2a_a4beb6c0",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-07T20:52:00Z",
+      "side": 1,
+      "message": "It seems weird to me that FinalizeFile() would take filename as a parameter. Doesn\u0027t finalizing mean renaming the active file? Why not just use active_file_name_ here instead of the parameter?",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 31
+      },
+      "revId": "b001cf3304a4a4f311b976a9df24b928d3aa85ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
