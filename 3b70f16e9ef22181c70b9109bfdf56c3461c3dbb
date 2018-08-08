@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c10010f2_2430e405",
+        "filename": "config/metrics.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-08T21:51:08Z",
+      "side": 1,
+      "message": "Given that this is the old-style config which is still also used with the Cobalt 0.1 API, I think we better call this default_encoding_id and say that it is the encoding_id to use if a different encoding_id is not specified.",
+      "range": {
+        "startLine": 145,
+        "startChar": 9,
+        "endLine": 145,
+        "endChar": 20
+      },
+      "revId": "3b70f16e9ef22181c70b9109bfdf56c3461c3dbb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "319ae8f5_d13caeb4",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-08T21:51:08Z",
+      "side": 1,
+      "message": "DefaultEncodingsForMetric",
+      "range": {
+        "startLine": 282,
+        "startChar": 44,
+        "endLine": 282,
+        "endChar": 62
+      },
+      "revId": "3b70f16e9ef22181c70b9109bfdf56c3461c3dbb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "733e53c4_b398d749",
+        "filename": "encoder/project_context.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-08T21:51:08Z",
+      "side": 1,
+      "message": "I\u0027m concerned about this method being invoked multiple times for the same metric ID and each time we have to build and then copy a map. A better solution would be to build the map once and store it as a member variable of ProjectContext and then either\n(a) Return a const ref to it, not a copy\nor\n(b) Don\u0027t return a map at all just expose the method\nuint32_t DefaultEncodingForMetric(uint32_t metric_id, const std::string\u0026 part_name)",
+      "range": {
+        "startLine": 49,
+        "startChar": 58,
+        "endLine": 49,
+        "endChar": 76
+      },
+      "revId": "3b70f16e9ef22181c70b9109bfdf56c3461c3dbb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8269e963_ab373a52",
+        "filename": "encoder/project_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-08T21:51:08Z",
+      "side": 1,
+      "message": "DefaultEncodingsForMetric",
+      "range": {
+        "startLine": 47,
+        "startChar": 44,
+        "endLine": 47,
+        "endChar": 62
+      },
+      "revId": "3b70f16e9ef22181c70b9109bfdf56c3461c3dbb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
