@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10712b49_a1fd19f2",
+        "filename": "config/metrics.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-08T22:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c10010f2_2430e405",
+      "range": {
+        "startLine": 145,
+        "startChar": 9,
+        "endLine": 145,
+        "endChar": 20
+      },
+      "revId": "3b70f16e9ef22181c70b9109bfdf56c3461c3dbb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "319ae8f5_d13caeb4",
         "filename": "encoder/encoder.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "3b70f16e9ef22181c70b9109bfdf56c3461c3dbb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf6b0ca7_61dc0f84",
+        "filename": "encoder/encoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-08T22:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "319ae8f5_d13caeb4",
+      "range": {
+        "startLine": 282,
+        "startChar": 44,
+        "endLine": 282,
+        "endChar": 62
+      },
+      "revId": "3b70f16e9ef22181c70b9109bfdf56c3461c3dbb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f36271c1_ae856cb1",
+        "filename": "encoder/project_context.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-08T22:11:42Z",
+      "side": 1,
+      "message": "Done. I went with (a).",
+      "parentUuid": "733e53c4_b398d749",
+      "range": {
+        "startLine": 49,
+        "startChar": 58,
+        "endLine": 49,
+        "endChar": 76
+      },
+      "revId": "3b70f16e9ef22181c70b9109bfdf56c3461c3dbb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8269e963_ab373a52",
         "filename": "encoder/project_context.h",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "3b70f16e9ef22181c70b9109bfdf56c3461c3dbb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa5d1bd4_3f5a36fc",
+        "filename": "encoder/project_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-08T22:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8269e963_ab373a52",
+      "range": {
+        "startLine": 47,
+        "startChar": 44,
+        "endLine": 47,
+        "endChar": 62
+      },
+      "revId": "3b70f16e9ef22181c70b9109bfdf56c3461c3dbb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
