@@ -46,6 +46,25 @@ const Metric* ProjectContext::Metric(const std::string& metric_name) const {
   return metric_registry_->Get(customer_id_, project_id_, metric_name);
 }
 
+std::unordered_map<std::string, uint32_t> ProjectContext::EncodingsForMetric(
+    uint32_t id) const {
+  std::unordered_map<std::string, uint32_t> encodings;
+  const class Metric* metric;
+  if (client_config_) {
+    metric = client_config_->Metric(customer_id_, project_id_, id);
+  } else {
+    CHECK(metric_registry_);
+    metric = metric_registry_->Get(customer_id_, project_id_, id);
+  }
+
+  if (metric) {
+    for (auto pair : metric->parts()) {
+      encodings.insert(std::make_pair(pair.first, pair.second.encoding_id()));
+    }
+  }
+  return encodings;
+}
+
 const EncodingConfig* ProjectContext::EncodingConfig(uint32_t id) const {
   if (client_config_) {
     return client_config_->EncodingConfig(customer_id_, project_id_, id);

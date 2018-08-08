@@ -140,6 +140,9 @@ message MetricPart {
   //
   // Only one MetricPart per Metric may have this field set.
   IntegerBuckets int_buckets = 3;
+
+  // ID of the encoding scheme to use to encode this MetricPart
+  uint32 encoding_id = 4;
 }
 
 // A Metric represents a real-world value to be observed and reported by Cobalt.

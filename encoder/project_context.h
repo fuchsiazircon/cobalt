@@ -42,6 +42,11 @@ class ProjectContext {
   // pointer.
   const class Metric* Metric(const std::string& metric_name) const;
 
+  // Returns a map from MetricPart names to encoding_ids for the metric given by
+  // |id|. If no such metric exists, returns an empty map.
+  std::unordered_map<std::string, uint32_t> EncodingsForMetric(
+      uint32_t id) const;
+
   // Returns the EncodingConfig with the given ID in the project, or nullptr if
   // there is no such EncodingConfig. The caller does not take ownership of the
   // returned pointer.

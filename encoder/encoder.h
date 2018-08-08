@@ -278,6 +278,10 @@ class Encoder {
   // it up in the ProjectContext.
   uint32_t MetricId(const std::string& metric_name);
 
+  // Returns a map from MetricPart names to encoding_ids.
+  std::unordered_map<std::string, uint32_t> EncodingsForMetric(
+      uint32_t metric_id);
+
   // Sets a static value to use for the current time when computing the
   // day index. By default an Encoder uses the real system clock to determine
   // the current time. But this function may be invoked to override that
