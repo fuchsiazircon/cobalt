@@ -46,6 +46,11 @@ cobalt_make_protobuf_cpp_lib(file_observation_store_internal
                              false
                              file_observation_store_internal)
 
+cobalt_make_protobuf_cpp_lib(event_store_internal
+                             EVENT_STORE_INTERNAL_HDRS
+                             false
+                             event_store_internal)
+
 # encoder library
 add_library(encoder
             encoder.cc
@@ -60,9 +65,11 @@ add_library(encoder
             observation_store_dispatcher.cc
             memory_observation_store.cc
             file_observation_store.cc
+            event_store.h
             "../third_party/protobuf/src/google/protobuf/util/delimited_message_util.cc"
             ${COBALT_PROTO_HDRS} ${CONFIG_PROTO_HDRS}
-            ${FILE_OBSERVATION_STORE_INTERNAL_HDRS})
+            ${FILE_OBSERVATION_STORE_INTERNAL_HDRS}
+            ${EVENT_STORE_INTERNAL_HDRS})
 target_link_libraries(encoder
                       client_config
                       client_secret

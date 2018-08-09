@@ -5,6 +5,7 @@
 #include <utility>
 
 #include "./logging.h"
+#include "encoder/event_store.h"
 #include "encoder/observation_store.h"
 
 namespace cobalt {
