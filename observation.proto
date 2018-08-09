@@ -178,14 +178,14 @@ message SystemProfile {
     ARM_64 = 2;
   }
 
-  enum BuildLevel {
+  enum ReleaseStage {
     UNKNOWN = 0;
 
-    // These should all be the same as BuildLevel in config/metrics.proto.
+    // These should all be the same as ReleaseStage in config/metrics.proto.
     DEBUG = 10;
     FISHFOOD = 20;
     DOGFOOD = 30;
-    PROD = 99;
+    PUBLIC = 99;
   }
 
   OS os = 1;

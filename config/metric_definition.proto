@@ -248,7 +248,7 @@ message MetricDefinition {
     // This represents the highest release cycle stage in which Observations
     // for this Metric should be reported. For example a DEBUG Metric will not
     // be reported in a FISHFOOD release and a DOGFOOD Metric will not be
-    // reported in a PROD release.
+    // reported in a GA release.
     enum ReleaseStage {
       NEVER_REPORT = 0;
 
@@ -256,7 +256,8 @@ message MetricDefinition {
       DEBUG = 10;
       FISHFOOD = 20;
       DOGFOOD = 40;
-      PROD = 99;
+      // Generally Available
+      PUBLIC = 99;
     }
     ReleaseStage max_release_stage = 4;
   }

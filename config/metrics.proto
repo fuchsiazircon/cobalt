@@ -215,18 +215,20 @@ message Metric {
     // my-group@test.com)
     string owner = 2;
 
-    // This represents the highest stage of build for which a metric will be
+    // This represents the highest release stage for which a metric will be
     // reported. A DEBUG metric will not be reported in FISHFOOD or above, etc.
-    // A metric that should always be reported should have a value of PROD.
+    // A metric that should always be reported should have a value of
+    // PUBLIC.
     // The list of metrics with this value should be kept as small as feasible.
-    enum BuildLevel {
+    enum ReleaseStage {
       NEVER_REPORT = 0;
 
       // These should all be the same as BuildLevel in observation.proto.
       DEBUG = 10;
       FISHFOOD = 20;
       DOGFOOD = 40;
-      PROD = 99;
+      // Generally Availalble
+      PUBLIC = 99;
     }
     BuildLevel max_build_level = 4;
   }

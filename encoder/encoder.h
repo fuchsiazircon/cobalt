@@ -110,12 +110,12 @@ class Encoder {
     // any reason.
     kEncodingFailed,
 
-    // Returned by the Encode*() methods if the system’s build level is
+    // Returned by the Encode*() methods if the project’s release stage is
     // insufficient to report the metric.
     //
-    // Example: Binary with build level PROD wants to report an observation for
-    // a metric annotated as only reported in DEBUG mode.
-    kInsufficientBuildLevel
+    // Example: Project with release stage PUBLIC wants to report an
+    // observation for a metric annotated as only reported for DEBUG releases.
+    kInsufficientReleaseStage
   };
 
   // The output of the Encode*() methods is a triple consisting of a status
