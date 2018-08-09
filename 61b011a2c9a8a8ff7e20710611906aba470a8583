@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcab72c8_5cd81da9",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-08-09T16:30:01Z",
+      "side": 1,
+      "message": "Feels weird to call this a \"listener\" since listening kind of implies to me that this is used as a callback, which it isn\u0027t. Also, this method is never called anywhere in ObservationStore, so it seems odd that it would be here rather than in ShippingManager.",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "61b011a2c9a8a8ff7e20710611906aba470a8583",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
