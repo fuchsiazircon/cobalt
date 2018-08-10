@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca7c5abc_dbcd8dfe",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-10T22:06:53Z",
+      "side": 1,
+      "message": "Document that this method returns 0 if there is no such method. Do we enforce somewhere that IDs cannot be zero?",
+      "range": {
+        "startLine": 540,
+        "startChar": 9,
+        "endLine": 540,
+        "endChar": 11
+      },
+      "revId": "a6809980480dbba8d9f701b61aabb0bb9e02075b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
