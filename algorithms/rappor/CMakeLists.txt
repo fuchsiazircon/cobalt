@@ -45,3 +45,11 @@ add_executable(rappor_tests
                rappor_test_utils.cc rappor_test_utils_test.cc)
 target_link_libraries(rappor_tests rappor_encoder rappor_analyzer rappor_analyzer)
 add_cobalt_test_dependencies(rappor_tests ${DIR_GTESTS})
+
+# The test depends directly on Boring SSL for the deterministic random.
+include_directories(BEFORE PRIVATE "${CMAKE_SOURCE_DIR}/third_party/boringssl/include")
+add_executable(rappor_manual_tests
+               analyzer_manual_test.cc
+               rappor_test_utils.cc rappor_test_utils_test.cc)
+target_link_libraries(rappor_manual_tests rappor_encoder rappor_analyzer rappor_analyzer)
+add_cobalt_test_dependencies(rappor_manual_tests ${DIR_MANUAL_TESTS})

@@ -1,0 +1,222 @@
+// Copyright 2016 The Fuchsia Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//    http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+#include "algorithms/rappor/rappor_analyzer_test.h"
+
+namespace cobalt {
+namespace rappor {
+
+// This is not really a test so much as an experiment with the Analyze() method.
+// It invokes Analyze() in a few very simple cases, checks that the the
+// algorithm converges and that the result vector has the correct size. Then
+// it prints out the true candidate counts and the computed estimates.
+TEST_F(RapporAnalyzerTest, ExperimentWithAnalyze) {
+  static const uint32_t kNumCandidates = 10;
+  static const uint32_t kNumCohorts = 3;
+  static const uint32_t kNumHashes = 2;
+  static const uint32_t kNumBloomBits = 8;
+  static const bool print_estimates = true;
+
+  std::vector<int> candidate_indices(100, 5);
+  std::vector<int> true_candidate_counts = {0, 0, 0, 0, 0, 100, 0, 0, 0, 0};
+  DoExperimentWithAnalyze(
+      "p=0, q=1, only candidate 5", kNumCandidates, kNumBloomBits, kNumCohorts,
+      kNumHashes, candidate_indices, true_candidate_counts, print_estimates);
+
+  candidate_indices = std::vector<int>(20, 1);
+  candidate_indices.insert(candidate_indices.end(), 20, 4);
+  candidate_indices.insert(candidate_indices.end(), 60, 9);
+  true_candidate_counts = {0, 20, 0, 0, 20, 0, 0, 0, 0, 60};
+  DoExperimentWithAnalyze("p=0, q=1, several candidates", kNumCandidates,
+                          kNumBloomBits, kNumCohorts, kNumHashes,
+                          candidate_indices, true_candidate_counts,
+                          print_estimates);
+
+  prob_0_becomes_1_ = 0.1;
+  prob_1_stays_1_ = 0.9;
+
+  candidate_indices = std::vector<int>(100, 5);
+  true_candidate_counts = {0, 0, 0, 0, 0, 100, 0, 0, 0, 0};
+  DoExperimentWithAnalyze("p=0.1, q=0.9, only candidate 5", kNumCandidates,
+                          kNumBloomBits, kNumCohorts, kNumHashes,
+                          candidate_indices, true_candidate_counts,
+                          print_estimates);
+
+  candidate_indices = std::vector<int>(20, 1);
+  candidate_indices.insert(candidate_indices.end(), 20, 4);
+  candidate_indices.insert(candidate_indices.end(), 60, 9);
+  true_candidate_counts = {0, 20, 0, 0, 20, 0, 0, 0, 0, 60};
+  DoExperimentWithAnalyze("p=0.1, q=0.9, several candidates", kNumCandidates,
+                          kNumBloomBits, kNumCohorts, kNumHashes,
+                          candidate_indices, true_candidate_counts,
+                          print_estimates);
+}
+
+// Comparison of Analyze and simple least squares
+// It invokes Analyze() in a few very simple cases, checks that the the
+// algorithm converges and that the result vector has the correct size. For each
+// case, it also computes the least squares solution using QR for exactly the
+// same system and prints both solutions (note that the least squares solution
+// is not always unique)
+TEST_F(RapporAnalyzerTest, CompareAnalyzeToRegression) {
+  static const uint32_t kNumCandidates = 10;
+  static const uint32_t kNumCohorts = 3;
+  static const uint32_t kNumHashes = 2;
+  static const uint32_t kNumBloomBits = 8;
+
+  std::vector<int> candidate_indices(100, 5);
+  std::vector<int> true_candidate_counts = {0, 0, 0, 0, 0, 100, 0, 0, 0, 0};
+  CompareAnalyzeToSimpleRegression("p=0, q=1, only candidate 5", kNumCandidates,
+                                   kNumBloomBits, kNumCohorts, kNumHashes,
+                                   candidate_indices, true_candidate_counts);
+
+  candidate_indices = std::vector<int>(20, 1);
+  candidate_indices.insert(candidate_indices.end(), 20, 4);
+  candidate_indices.insert(candidate_indices.end(), 60, 9);
+  true_candidate_counts = {0, 20, 0, 0, 20, 0, 0, 0, 0, 60};
+  CompareAnalyzeToSimpleRegression(
+      "p=0, q=1, several candidates", kNumCandidates, kNumBloomBits,
+      kNumCohorts, kNumHashes, candidate_indices, true_candidate_counts);
+
+  prob_0_becomes_1_ = 0.1;
+  prob_1_stays_1_ = 0.9;
+
+  candidate_indices = std::vector<int>(100, 5);
+  true_candidate_counts = {0, 0, 0, 0, 0, 100, 0, 0, 0, 0};
+  CompareAnalyzeToSimpleRegression(
+      "p=0.1, q=0.9, only candidate 5", kNumCandidates, kNumBloomBits,
+      kNumCohorts, kNumHashes, candidate_indices, true_candidate_counts);
+
+  candidate_indices = std::vector<int>(20, 1);
+  candidate_indices.insert(candidate_indices.end(), 20, 4);
+  candidate_indices.insert(candidate_indices.end(), 60, 9);
+  true_candidate_counts = {0, 20, 0, 0, 20, 0, 0, 0, 0, 60};
+  CompareAnalyzeToSimpleRegression(
+      "p=0.1, q=0.9, several candidates", kNumCandidates, kNumBloomBits,
+      kNumCohorts, kNumHashes, candidate_indices, true_candidate_counts);
+}
+
+// This is similar to ExperimentWithAnalyze but the true candidate counts are
+// distributed according to the power law; we specify the number of
+// observations and the exponent parameter of the power law. The ids are then
+// shuffled so that it is not true that large ids are more frequent.
+// Additionally, we test accuracy of RAPPOR as a privacy-preserving algorithm
+// for the specified values of p (prob_0_becomes_1_) and q (prob_1_stays_1_), by
+// calling AccessUtility.
+// Note: encoding observations is time consuming so large tests may take long.
+TEST_F(RapporAnalyzerTest, PowerLawExperiment) {
+  static const uint32_t kNumCandidates = 5000;
+  static const uint32_t kNumCohorts = 128;
+  static const uint32_t kNumHashes = 2;
+  static const uint32_t kNumBloomBits = 128;
+  static const uint32_t kNumObservations = 1e+5;
+  static const bool print_estimates = false;
+  const double exponent = 30;
+  const int max_id = static_cast<const int>(kNumCandidates - 1);
+
+  std::vector<int> candidate_indices(kNumObservations);
+  std::vector<int> true_candidate_counts(kNumCandidates, 0);
+
+  // Create a "map" of shuffled ids to randomize the observed id values
+  std::vector<int> candidate_ids_list_shuffled(kNumCandidates);
+  std::iota(candidate_ids_list_shuffled.begin(),
+            candidate_ids_list_shuffled.end(), 0);
+  std::mt19937 g(random_dev_());
+  std::shuffle(candidate_ids_list_shuffled.begin(),
+               candidate_ids_list_shuffled.end(), g);
+
+  // Generate observations from the power law distribution on
+  // [0,kNumCandidates-1]
+  const double left = 0.0;
+  const double right = static_cast<const double>(max_id);
+  for (uint32_t i = 0; i < kNumObservations; i++) {
+    double random_power_law_number =
+        GenerateNumberFromPowerLaw(left, right, exponent);
+    int observed_candidate_id = static_cast<int>(random_power_law_number);
+    observed_candidate_id = std::min(observed_candidate_id, max_id);
+    observed_candidate_id = candidate_ids_list_shuffled[observed_candidate_id];
+    candidate_indices[i] = observed_candidate_id;
+    true_candidate_counts[observed_candidate_id]++;
+  }
+
+  prob_0_becomes_1_ = 0.05;
+  prob_1_stays_1_ = 0.95;
+
+  DoExperimentWithAnalyze("p=0.05, q=0.95, power-law distribution",
+                          kNumCandidates, kNumBloomBits, kNumCohorts,
+                          kNumHashes, candidate_indices, true_candidate_counts,
+                          print_estimates);
+
+  prob_0_becomes_1_ = 0.25;
+  prob_1_stays_1_ = 0.75;
+
+  DoExperimentWithAnalyze("p=0.25, q=0.75, power-law distribution",
+                          kNumCandidates, kNumBloomBits, kNumCohorts,
+                          kNumHashes, candidate_indices, true_candidate_counts,
+                          print_estimates);
+}
+
+// This is the same as PowerLawExperiment but the distribution of observations
+// is exponential.
+TEST_F(RapporAnalyzerTest, ExponentialExperiment) {
+  static const uint32_t kNumCandidates = 5000;
+  static const uint32_t kNumCohorts = 128;
+  static const uint32_t kNumHashes = 2;
+  static const uint32_t kNumBloomBits = 128;
+  static const uint32_t kNumObservations = 1e+6;
+  static const bool print_estimates = false;
+  static const double lambda = 1.0;  // the support of pdf for lambda == 1.0 ...
+  static const double approximate_max_generated_num =
+      5.0;  // ... is roughly [0, 5.0]
+  const int max_id = static_cast<const int>(kNumCandidates - 1);
+
+  std::vector<int> candidate_indices(kNumObservations);
+  std::vector<int> true_candidate_counts(kNumCandidates, 0);
+
+  // Create a "map" of shuffled ids to randomize the observed id values
+  std::vector<int> candidate_ids_list_shuffled =
+      GenerateRandomMapOfIds(kNumCandidates);
+
+  // Generate observations from the exponential distribution on
+  // [0,kNumCandidates-1]
+  for (uint32_t i = 0; i < kNumObservations; i++) {
+    double random_exponential_number =
+        GenerateNumberFromExponentialDistribution(lambda) /
+        approximate_max_generated_num * kNumObservations;
+    int observed_candidate_id = static_cast<int>(random_exponential_number);
+    observed_candidate_id = std::min(observed_candidate_id, max_id);
+    observed_candidate_id = candidate_ids_list_shuffled[observed_candidate_id];
+    candidate_indices[i] = observed_candidate_id;
+    true_candidate_counts[observed_candidate_id]++;
+  }
+
+  prob_0_becomes_1_ = 0.05;
+  prob_1_stays_1_ = 0.95;
+
+  DoExperimentWithAnalyze("p=0.05, q=0.95, exponential distribution",
+                          kNumCandidates, kNumBloomBits, kNumCohorts,
+                          kNumHashes, candidate_indices, true_candidate_counts,
+                          print_estimates);
+
+  prob_0_becomes_1_ = 0.25;
+  prob_1_stays_1_ = 0.75;
+
+  DoExperimentWithAnalyze("p=0.25, q=0.75, exponential distribution",
+                          kNumCandidates, kNumBloomBits, kNumCohorts,
+                          kNumHashes, candidate_indices, true_candidate_counts,
+                          print_estimates);
+}
+
+}  // namespace rappor
+}  // namespace cobalt
