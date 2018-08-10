@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "030b20c8_04ae5e67",
+        "filename": "config/config_parser/src/config_validator/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-10T22:05:10Z",
+      "side": 1,
+      "message": "An unset value for DefaultEncodingId will yield zero. Is zero a valid value for an encodingId?",
+      "range": {
+        "startLine": 85,
+        "startChar": 54,
+        "endLine": 85,
+        "endChar": 71
+      },
+      "revId": "5c37cc0f9cb70f1a2ef0b591acb4eaf257547436",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
