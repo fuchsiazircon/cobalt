@@ -173,8 +173,20 @@ class RapporAnalyzerTest : public ::testing::Test {
   }
 
   void ExtractEstimatedBitCountRatios(Eigen::VectorXf* est_bit_count_ratios) {
-    EXPECT_TRUE(
-        analyzer_->ExtractEstimatedBitCountRatios(est_bit_count_ratios).ok());
+    std::vector<float> est_std_errors_not_used;
+    EXPECT_TRUE(analyzer_
+                    ->ExtractEstimatedBitCountRatiosAndStdErrors(
+                        est_bit_count_ratios, &est_std_errors_not_used)
+                    .ok());
+  }
+
+  void ExtractEstimatedBitCountRatiosAndStdErrors(
+      Eigen::VectorXf* est_bit_count_ratios,
+      std::vector<float>* est_std_errors) {
+    EXPECT_TRUE(analyzer_
+                    ->ExtractEstimatedBitCountRatiosAndStdErrors(
+                        est_bit_count_ratios, est_std_errors)
+                    .ok());
   }
 
   void AddObservationsForCandidates(const std::vector<int>& candidate_indices) {
@@ -368,11 +380,7 @@ class RapporAnalyzerTest : public ::testing::Test {
 
     // Extract y and compute the gradient = X^T * (X * beta - y) + l2 beta
     Eigen::VectorXf est_bit_count_ratios;
-    auto status =
-        analyzer_->ExtractEstimatedBitCountRatios(&est_bit_count_ratios);
-    if (!status.ok()) {
-      return;
-    }
+    ExtractEstimatedBitCountRatios(&est_bit_count_ratios);
 
     EXPECT_EQ(est_bit_count_ratios.size(), candidate_matrix().rows());
     EXPECT_EQ(candidate_estimates.size(), candidate_matrix().cols());
@@ -492,11 +500,7 @@ class RapporAnalyzerTest : public ::testing::Test {
     }
     // set up the right hand side of the equation
     Eigen::VectorXf est_bit_count_ratios;
-    status = analyzer_->ExtractEstimatedBitCountRatios(&est_bit_count_ratios);
-    if (!status.ok()) {
-      EXPECT_EQ(grpc::OK, status.error_code());
-      return;
-    }
+    ExtractEstimatedBitCountRatios(&est_bit_count_ratios);
 
     std::vector<CandidateResult> results(num_candidates);
     status = ComputeLeastSquaresFitQR(est_bit_count_ratios, &results);
@@ -548,7 +552,7 @@ class RapporAnalyzerTest : public ::testing::Test {
                                   true_candidate_counts);
     }
 
-    CheckSolutionCorrectness(1e-4, 1e-4, results);
+    // CheckSolutionCorrectness(1e-4, 1e-4, results);
     AssessUtility(results, true_candidate_counts);
   }
 
@@ -583,11 +587,7 @@ class RapporAnalyzerTest : public ::testing::Test {
 
     // compute and print the results for simple linear regression
     Eigen::VectorXf est_bit_count_ratios;
-    status = analyzer_->ExtractEstimatedBitCountRatios(&est_bit_count_ratios);
-    if (!status.ok()) {
-      EXPECT_EQ(grpc::OK, status.error_code());
-      return;
-    }
+    ExtractEstimatedBitCountRatios(&est_bit_count_ratios);
 
     print_label = case_label + " least squares ";
     std::vector<CandidateResult> results_ls(num_candidates);
@@ -944,11 +944,11 @@ TEST_F(RapporAnalyzerTest, DISABLED_CompareAnalyzeToRegression) {
 // calling AccessUtility.
 // Note: encoding observations is time consuming so large tests may take long.
 TEST_F(RapporAnalyzerTest, DISABLED_PowerLawExperiment) {
-  static const uint32_t kNumCandidates = 20000;
+  static const uint32_t kNumCandidates = 10000;
   static const uint32_t kNumCohorts = 128;
   static const uint32_t kNumHashes = 2;
   static const uint32_t kNumBloomBits = 128;
-  static const uint32_t kNumObservations = 1e+6;
+  static const uint32_t kNumObservations = 2e+6;
   static const bool print_estimates = false;
   const double exponent = 30;
   const int max_id = static_cast<const int>(kNumCandidates - 1);
@@ -978,15 +978,18 @@ TEST_F(RapporAnalyzerTest, DISABLED_PowerLawExperiment) {
     true_candidate_counts[observed_candidate_id]++;
   }
 
-  DoExperimentWithAnalyze("p=0, q=1, exponential distribution", kNumCandidates,
-                          kNumBloomBits, kNumCohorts, kNumHashes,
-                          candidate_indices, true_candidate_counts,
+  prob_0_becomes_1_ = 0.05;
+  prob_1_stays_1_ = 0.95;
+
+  DoExperimentWithAnalyze("p=0.05, q=0.95, power-law distribution",
+                          kNumCandidates, kNumBloomBits, kNumCohorts,
+                          kNumHashes, candidate_indices, true_candidate_counts,
                           print_estimates);
 
   prob_0_becomes_1_ = 0.25;
   prob_1_stays_1_ = 0.75;
 
-  DoExperimentWithAnalyze("p=0.5, q=0.75, exponential distribution",
+  DoExperimentWithAnalyze("p=0.25, q=0.75, power-law distribution",
                           kNumCandidates, kNumBloomBits, kNumCohorts,
                           kNumHashes, candidate_indices, true_candidate_counts,
                           print_estimates);
