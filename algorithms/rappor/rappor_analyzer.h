@@ -16,6 +16,7 @@
 #define COBALT_ALGORITHMS_RAPPOR_RAPPOR_ANALYZER_H_
 
 #include <memory>
+#include <random>
 #include <string>
 #include <vector>
 
@@ -26,6 +27,7 @@
 #include "config/report_configs.pb.h"
 #include "grpc++/grpc++.h"
 #include "third_party/eigen/Eigen/SparseCore"
+#include "third_party/lossmin/lossmin/eigen-types.h"
 
 namespace cobalt {
 namespace rappor {
@@ -151,6 +153,16 @@ class RapporAnalyzer {
     float convergence_threshold;
   };
 
+  lossmin::Weights GetSignificantNonZeros(
+    const float l1, const float l2, const int num_runs, const int max_epochs,
+    const int loss_epochs, const int convergence_epochs,
+    const float relative_convergence_threshold, const float zero_threshold,
+    const float alpha, const bool use_simple_convergence,
+    const lossmin::Weights& est_candidate_weights,
+    const std::vector<float>& est_standard_errs,
+    const lossmin::InstanceSet& instances,
+    const Eigen::VectorXf& as_label_set);
+
   // Computes the column vector est_bit_count_ratios. This method should be
   // invoked after all Observations have been added via AddObservation().
   //
@@ -168,8 +180,9 @@ class RapporAnalyzer {
   //
   // See the note at the bottom of rappor_anlayzer.cc for a justification of
   // this formula.
-  grpc::Status ExtractEstimatedBitCountRatios(
-      Eigen::VectorXf* est_bit_count_ratios);
+  grpc::Status ExtractEstimatedBitCountRatiosAndStdErrors(
+      Eigen::VectorXf* est_bit_count_ratios,
+      std::vector<float>* est_std_errors);
 
   BloomBitCounter bit_counter_;
 
@@ -196,6 +209,9 @@ class RapporAnalyzer {
   Eigen::SparseMatrix<float, Eigen::RowMajor> candidate_matrix_;
 
   MinimizerData minimizer_data_;
+
+  // Random device
+  std::random_device random_dev_;
 };
 
 }  // namespace rappor

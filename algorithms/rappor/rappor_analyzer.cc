@@ -15,6 +15,8 @@
 #include "algorithms/rappor/rappor_analyzer.h"
 
 #include <glog/logging.h>
+#include <algorithm>
+#include <random>
 
 #include "algorithms/rappor/rappor_encoder.h"
 #include "third_party/lossmin/lossmin/losses/inner-product-loss-function.h"
@@ -65,10 +67,9 @@ grpc::Status RapporAnalyzer::Analyze(
   // we are estimating. See comments on the declaration of
   // ExtractEstimatedBitCountRatios() for a description of this vector.
   Eigen::VectorXf est_bit_count_ratios;
-  status = ExtractEstimatedBitCountRatios(&est_bit_count_ratios);
-  if (!status.ok()) {
-    return status;
-  }
+  std::vector<float> est_std_errors;
+  ExtractEstimatedBitCountRatiosAndStdErrors(&est_bit_count_ratios,
+                                             &est_std_errors);
 
   ///////////////////////////////////////////////////////////////////////////
   // Note(rudominer) The code below is a temporary proof-of-concept.
@@ -111,72 +112,284 @@ grpc::Status RapporAnalyzer::Analyze(
   lossmin::LinearRegressionLossFunction loss_function;
   lossmin::GradientEvaluator grad_eval(candidate_matrix_, as_label_set,
                                        &loss_function);
+  // In the first step, we compute the lasso path. That is,
+  // we compute the solutions to a sequence of lasso problems
+  // with decreasing values of l1 penalty. The solution to each problem gives a
+  // "warm start" for the next one. (The initial, largest value of l1 is the
+  // smallest value such that the solution to the lasso problem is zero. This
+  // value of l1 is equal to the infinity norm of the unpenalized objective
+  // gradient at zero). This is the standard way to compute lasso and has a
+  // number of advantages cited in literature. It is more numerically stable and
+  // more efficient than computing just the last step; it gives the entire path
+  // of solutions and therefore can be used to choose the most meaningful value
+  // of penalty (in our case we do not know it a priori at all).
+
+  // Initialize the solution vector to zero vector for lasso path.
+  const int num_candidates = candidate_matrix_.cols();
+  lossmin::Weights est_candidate_weights =
+      lossmin::Weights::Constant(num_candidates, 0.0);
+
+  // Construct the minimizer with zero penalty (we will set penalties later).
+  // Also compute initial gradient (this will be used to get initilal l1
+  // penalty and convergence threshold).
+  lossmin::ParallelBoostingWithMomentum minimizer(0.0, 0.0, grad_eval);
+  lossmin::Weights initial_gradient = lossmin::Weights::Zero(num_candidates);
+  minimizer.SparseInnerProductGradient(est_candidate_weights,
+                                       &initial_gradient);
 
   // Set the parameters for the convergence algorithm.
-  // l1 and l2 must be >= 0. In order to achieve
-  // behavior similar to LASSO, we need l1 > 0. Small positive value of
-  // l2 (two or three orders of magnitude smaller than l1) may
-  // also be desirable for stability. The value of kConvergenceThreshold should
-  // be small but not too small. For single precision (float) it should
-  // probably be something between 1e-5 and 1e-7. kLossEpochs and
-  // kConvergencepochs should be small positive numbers (smaller than
-  // kMaxEpochs).
-  // TODO(bazyli) design and implement how the whole algorithm is run, including
-  // values of parameters.
+  // kRelativeConvergenceThreshold is the improvement that we expect to achieve
+  // at convergence, relative to initial gradient. That is, if ||g|| is the
+  // initial 2-norm norm of the gradient, we expect the final (i.e. after the
+  // last lasso step) total measure of KKT violation to be equal to
+  // kRelativeConvergenceThreshold * ||g||. Value smaller than 1e-8 gives a full
+  // (single precision) convergence and is probably overshooting because the
+  // purpose of the first step is mostly to identify potential nonzero
+  // coeefficients. Something between 1e-5 and 1e-7 should be totally enough.
+  // Even larger value can be chosen for performance reasons. This accuracy will
+  // be used only in the last step.
+  // kRelativeInLassoPathConvergenceThreshold has the same interpretaion but
+  // will be used inside the lasso path (before the last step). We probably want
+  // to set this to be less restrictive (larger) than
+  // kRelativeConvergenceThreshold for efficiency because the solutions inside
+  // the lasso path serve as a "warm-up" before the last step; this step, on the
+  // other hand, can be more accurate and should benefit more from "momentum"
+  // computations in the algorithm.
+  // Note: The absolute values of convergence
+  // thresholds used in the algorithm are capped in case ||g|| is almost
+  // zero in the first place (see below)
+  const float kRelativeConvergenceThreshold = 1e-5;
+  const float kRelativeInLassoPathConvergenceThreshold = 1e-3;
+  // kZeroThreshold is the (relative) proportion below which we assume a
+  // candidate count to be effectively zero; that is, we assume a candidate to
+  // be zero if its estimated count is below kZeroThreshold of all hits. It
+  // should not be exactly zero for performance reasons (also, exact zero makes
+  // little if any sense numerically).
+  const float kZeroThreshold = 1e-4;
+  // kNumLassoSteps is the number of problems solved in the lasso path (the R
+  // library glmnet default value is 100)
+  const int kNumLassoSteps = 100;
+  // kL1maxToL1minRatio  is the ratio between the first and the last l1 penalty
+  // value in the lasso path; should probably be something between 1e-6 and
+  // 1e-3. (the R library glmnet uses 1e-3 by default)
+  const float kL1maxToL1minRatio = 1e-3;
+  // kL2toL1Ratio is the ratio between l1 and l2 penalty.
+  // Although pure lasso does not include any l2 penalty, a tiny bit can improve
+  // stability. A value of kL2toL1Ratio less or equal to 1e-2 should not affect
+  // the interpretation of the solution.
+  const float kL2toL1Ratio = 1e-2;
+  // kLossEpochs denotes how often the current objective value is recorded in
+  // the solver (this only matters if kUseSimpleConvergenceCheck == true).
+  // kConvergenceEpochs denotes how often the minimizer checks convergence.
+  // If kUseSimpleConvergence == true, then the algorithm will check convergence
+  // every (kLossEpochs * kConvergenceEpochs) epochs and terminate if the
+  // relative change in the objective in the last kConvergenceEpochs recorded
+  // values was sufficiently small to declare convergence. If
+  // kUseSimpleConvergenceCheck == false, the algorithm will simply check every
+  // kConvergenceEpochs if the KKT condition holds to declare convergence.
+  // kLossEpochs and kConvergenceEpochs must be positive (and probably both not
+  // larger than 10). Also, kLossEpochs <= kConvergenceEpochs makes more sense.
+  // TODO(bazyli) lossmin currently does something slightly different
+  const int kLossEpochs = 5;
+  const int kConvergenceEpochs = 10;
+  const bool kUseSimpleConvergenceCheck = false;
+  const bool kInLassoPathUseSimpleConvergenceCheck = false;
+  // kMaxEpochs denotes the limit on the total number of epochs (iterations)
+  // run; the actual number can be up to two times larger (not including the
+  // second step) because every individual lasso step (run of minimizer) has the
+  // same bound and the total epochs count is updated after each lasso step.
+  const int kMaxEpochs = 10000;
+  // kMinNonzeroCoefficients is the minimum expected number of nonzero
+  // coefficients in the solution. The final step of the lasso path will be
+  // entered when this number of nonzeros (i.e. coefficients larger than
+  // kZeroThreshold) have been identified in the algorithm; otherwise the
+  // algorithm will perform all kNumLassoSteps; this number is
+  // adjusted to 20% of all candidates if the total number of candidates is not
+  // large enough (see below).
+  const int kMinNonzeroCoefficients = 500;
 
-  // Scale the penalty terms so that they have the same interpretation for any
-  // number of bits and cohorts. This is introduced because lossmin scales the
-  // gradient of the unpenalized part of the objective by
-  // 1 / candidate_matrix_.rows() == 1 / (num_bits * num_cohorts)
-  const uint32_t num_bits = config_->num_bits();
-  const uint32_t num_cohorts = config_->num_cohorts();
-  const float l1 = 0.5f / (num_bits * num_cohorts);
-  const float l2 = 1e-3f / (num_bits * num_cohorts);
-  const float kConvergenceThreshold = 1e-6;
-  const int kLossEpochs = 5;         // how often record loss
-  const int kConvergenceEpochs = 5;  // how often check convergence
-  const int kMaxEpochs = 10000;      // maximum number of iterations
-  const bool kUseSimpleConvergenceCheck = true;
+  // Perform initializations based on the chosen parameters.
+  const float l1max = initial_gradient.array().abs().maxCoeff();
+  const float l1min = kL1maxToL1minRatio * l1max;
+  const float l2 = kL2toL1Ratio * l1min;
+  const float l1delta = (l1max - l1min) / kNumLassoSteps;
+  const float initial_mean_gradient_norm =
+      initial_gradient.norm() / num_candidates;
+  const float kConvergenceThreshold = std::max(
+      1e-12f, kRelativeConvergenceThreshold * initial_mean_gradient_norm);
+  const float kInLassoPathConvergenceThreshold =
+      std::max(1e-12f, kRelativeInLassoPathConvergenceThreshold *
+                           initial_mean_gradient_norm);
+  const int min_nonzero_coefficients =
+      std::max(1, std::min(static_cast<int>(0.2 * num_candidates),
+                           kMinNonzeroCoefficients));
+  int total_epochs_run = 0;
+  minimizer.set_zero_threshold(kZeroThreshold);
+  minimizer.set_convergence_threshold(kInLassoPathConvergenceThreshold);
+  minimizer.set_use_simple_convergence_check(
+      kInLassoPathUseSimpleConvergenceCheck);
+  minimizer.set_l2(l2);
+  // Learning rates must be re-computed when l2 penalty changes
+  minimizer.compute_and_set_learning_rates();
 
-  lossmin::ParallelBoostingWithMomentum minimizer(l1, l2, grad_eval);
-  minimizer.set_convergence_threshold(kConvergenceThreshold);
-  minimizer.set_use_simple_convergence_check(kUseSimpleConvergenceCheck);
-  minimizer.Setup();
+  LOG(ERROR) << "Initial gradient norm == " << initial_mean_gradient_norm;
+  LOG(ERROR) << "Convergence Threshold" << kConvergenceThreshold;
 
-  const int num_candidates = candidate_matrix_.cols();
-  // Initialize the weight vector to the constant 1/n vector.
-  lossmin::Weights est_candidate_weights =
-      lossmin::Weights::Constant(num_candidates, 1.0 / num_candidates);
+  // Perform the lasso path computations
   std::vector<float> loss_history;
-  if (!minimizer.Run(kMaxEpochs, kLossEpochs, kConvergenceEpochs,
-                     &est_candidate_weights, &loss_history)) {
+  int how_many_nonzero = 0;  // counter of identified nonzero coefficients
+  int i = 0;
+  // alpha is a constant from parallel boosting with momentum paper,
+  // must be 0 < alpha < 1
+  const float alpha = 0.5;
+  for (; i < kNumLassoSteps + 1 && total_epochs_run < kMaxEpochs; i++) {
+    minimizer.set_l1(l1max - i * l1delta);
+    // Set minimizer parameters as in the parallel boosting with momentum paper
+    minimizer.set_phi_center(est_candidate_weights);
+    minimizer.set_converged(false);
+    minimizer.set_alpha(alpha);
+    minimizer.set_beta(1 - alpha);
+
+    how_many_nonzero = 0;
+    for (int i = 0; i < est_candidate_weights.size(); i++) {
+      if (est_candidate_weights[i] > kZeroThreshold) {
+        how_many_nonzero++;
+      }
+    }
+    LOG(ERROR) << "Minimizing" << i << " with l1 == " << l1max - i * l1delta;
+
+    if (how_many_nonzero >= min_nonzero_coefficients || i == kNumLassoSteps) {
+      // Enter the final lasso step
+      minimizer.set_convergence_threshold(kConvergenceThreshold);
+      minimizer.set_use_simple_convergence_check(kUseSimpleConvergenceCheck);
+      i = kNumLassoSteps;
+      LOG(ERROR) << "Entered last Run";
+    }
+
+    minimizer.Run(kMaxEpochs, kLossEpochs, kConvergenceEpochs,
+                  &est_candidate_weights, &loss_history);
+    total_epochs_run += minimizer.num_epochs_run();
+  }
+
+  // TODO(bazyli) need to decide what to do here because lack of convergence
+  // does not mean the solution is necessarily meaningless.
+  if (!minimizer.converged()) {
     std::string message =
         "ParallelBoostingWithMomentum did not converge after 10,000 epochs.";
     LOG_STACKDRIVER_COUNT_METRIC(ERROR, kAnalyzeFailure) << message;
     return grpc::Status(grpc::INTERNAL, message);
   }
 
-  // Save minimizer data afer run
-  minimizer_data_.num_epochs_run = minimizer.num_epochs_run();
+  if (i != kNumLassoSteps + 1) {
+    std::string message = "Lasso did not enter last step before 10,000 epochs.";
+    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kAnalyzeFailure) << message;
+    return grpc::Status(grpc::INTERNAL, message);
+  }
+
+  // We will need to construct the matrix for the second step. This matrix
+  // is composed of columns corresponding to identified nonzero candidates
+  std::vector<int> second_step_cols;
+  second_step_cols.reserve(2 * min_nonzero_coefficients);
+  for (int i = 0; i < est_candidate_weights.size(); i++) {
+    if (est_candidate_weights[i] > kZeroThreshold) {
+      second_step_cols.push_back(i);
+    }
+  }
+  const uint32_t second_step_num_candidates = second_step_cols.size();
+  const uint32_t num_bits = config_->num_bits();
+  const uint32_t num_cohorts = config_->num_cohorts();
+  const uint32_t num_hashes = config_->num_hashes();
+  const uint32_t num_observations = bit_counter_.num_observations();
+  int nonzero_matrix_entries =
+      num_bits * num_cohorts * num_hashes * second_step_num_candidates;
+
+  // We will construct the matrix from triplets which is simple and efficent
+  std::vector<Eigen::Triplet<float>> second_step_matrix_triplets;
+  second_step_matrix_triplets.reserve(
+      nonzero_matrix_entries);  // do we know this exactly?
+
+  // Convert the candidate_matrix_ to colmajor format to iterate over columns
+  // efficiently. Question: is it possible and better to have colmajor type
+  // everywhere?
+  Eigen::SparseMatrix<float, Eigen::ColMajor> candidate_matrix_col_major =
+      candidate_matrix_;
+  for (uint32_t col_i = 0; col_i < second_step_num_candidates; col_i++) {
+    // Iterate over this column and update triplets
+    for (Eigen::SparseMatrix<float, Eigen::ColMajor>::InnerIterator it(
+             candidate_matrix_col_major, second_step_cols[col_i]);
+         it; ++it) {
+      second_step_matrix_triplets.push_back(
+          Eigen::Triplet<float>(it.row(), col_i, it.value()));
+    }
+  }
+
+  // Finally build the second step matrix
+  Eigen::SparseMatrix<float, Eigen::RowMajor> candidate_submatrix_second_step(
+      candidate_matrix_.rows(), second_step_num_candidates);
+  candidate_submatrix_second_step.setFromTriplets(
+      second_step_matrix_triplets.begin(), second_step_matrix_triplets.end());
+
+  // We can now run the second step solver. We will use parallel boosting with
+  // momentum again, with very small l1 and l2 penalties. We could use a
+  // standard least squares solver here (e.g. based on QR decomposition).
+  // However, we still cannot technically guarantee that the columns are
+  // linearly independent, and so a tiny penalty will prevent the coefficients
+  // from behaving ''wildly'' (this is a better-safe-than-sorry choice); also,
+  // we have a very good initial point from the lasso computations so we expect
+  // to converge fast (and the problem is smaller than before); finally, notice
+  // that the values from lasso computations are a bit biased (likely lower)
+  // because of penalty, so the solution from this step should be closer to the
+  // underlying distribution.
+  lossmin::Weights est_candidate_weights_second_step =
+      lossmin::Weights(second_step_num_candidates);
+  for (uint32_t i = 0; i < second_step_cols.size(); i++) {
+    int first_step_col_num = second_step_cols[i];
+    est_candidate_weights_second_step[i] =
+        est_candidate_weights[first_step_col_num];
+  }
+
+  const float l1_second_step = 1e-2 * minimizer.l1();
+  const float l2_second_step = kL2toL1Ratio * l1_second_step;
+  const int num_runs = 10;
+  const int max_epochs_single_run = 500;
+  // We perform this a number of times to estimate standard deviations
+  // and choose statistically significant
+  // TODO(bazyli) this is not working properly yet, not sure why
+  est_candidate_weights_second_step = GetSignificantNonZeros(
+      l1_second_step, l2_second_step, num_runs, max_epochs_single_run,
+      kLossEpochs, kConvergenceEpochs, kRelativeConvergenceThreshold,
+      kZeroThreshold, alpha, kUseSimpleConvergenceCheck,
+      est_candidate_weights_second_step, est_std_errors,
+      candidate_submatrix_second_step, as_label_set);
+
+  // Prepare the final solution vector
+  results_out->resize(num_candidates);
+  for (int i = 0; i < num_candidates; i++) {
+    results_out->at(i).count_estimate = 0;
+  }
+
+  for (uint32_t i = 0; i < est_candidate_weights_second_step.size(); i++) {
+    int first_step_col_num = second_step_cols[i];
+    results_out->at(first_step_col_num).count_estimate =
+        est_candidate_weights_second_step[i] * num_observations;
+  }
+
+  // Save minimizer data afer run (from first step)
+  minimizer_data_.num_epochs_run = total_epochs_run;
   minimizer_data_.converged = minimizer.converged();
   if (!loss_history.empty()) {
     minimizer_data_.final_loss = loss_history.back();
   }
+  // Save final penalties from lasso computations
   minimizer_data_.l1 = minimizer.l1();
   minimizer_data_.l2 = minimizer.l2();
   minimizer_data_.convergence_threshold = kConvergenceThreshold;
 
-  results_out->resize(num_candidates);
-  for (auto i = 0; i < num_candidates; i++) {
-    results_out->at(i).count_estimate =
-        est_candidate_weights(i) * bit_counter_.num_observations();
-  }
-
   return grpc::Status::OK;
 }
 
-grpc::Status RapporAnalyzer::ExtractEstimatedBitCountRatios(
-    Eigen::VectorXf* est_bit_count_ratios) {
+grpc::Status RapporAnalyzer::ExtractEstimatedBitCountRatiosAndStdErrors(
+    Eigen::VectorXf* est_bit_count_ratios, std::vector<float>* est_std_errors) {
   VLOG(5) << "RapporAnalyzer::ExtractEstimatedBitCountRatios()";
   CHECK(est_bit_count_ratios);
 
@@ -196,6 +409,7 @@ grpc::Status RapporAnalyzer::ExtractEstimatedBitCountRatios(
   const uint32_t num_cohorts = config_->num_cohorts();
 
   est_bit_count_ratios->resize(num_cohorts * num_bits);
+  est_std_errors->resize(num_cohorts * num_bits);
 
   const std::vector<CohortCounts>& estimated_counts =
       bit_counter_.EstimateCounts();
@@ -209,6 +423,9 @@ grpc::Status RapporAnalyzer::ExtractEstimatedBitCountRatios(
       size_t bloom_index = num_bits - 1 - bit_index;
       (*est_bit_count_ratios)(cohort_block_base + bloom_index) =
           cohort_data.count_estimates[bit_index] /
+          static_cast<double>(cohort_data.num_observations);
+      (*est_std_errors)[cohort_block_base + bloom_index] =
+          cohort_data.std_errors[bit_index] /
           static_cast<double>(cohort_data.num_observations);
     }
     cohort_block_base += num_bits;
@@ -323,6 +540,77 @@ grpc::Status RapporAnalyzer::BuildCandidateMap() {
                                     sparse_matrix_triplets.end());
 
   return grpc::Status::OK;
+}
+
+// Run the second step of Analyzer num_runs times and return solution
+// with only significant nonzero coefficients
+lossmin::Weights RapporAnalyzer::GetSignificantNonZeros(
+    const float l1, const float l2, const int num_runs, const int max_epochs,
+    const int loss_epochs, const int convergence_epochs,
+    const float relative_convergence_threshold, const float zero_threshold,
+    const float alpha, const bool use_simple_convergence,
+    const lossmin::Weights& est_candidate_weights,
+    const std::vector<float>& est_standard_errs,
+    const lossmin::InstanceSet& instances,
+    const Eigen::VectorXf& as_label_set) {
+  const int num_candidates = est_candidate_weights.size();
+  const int num_labels = as_label_set.size();
+  std::vector<lossmin::Weights> est_weights_runs;
+  lossmin::Weights mean_est_weights = lossmin::Weights::Zero(num_candidates);
+
+  lossmin::LinearRegressionLossFunction loss_function;
+  for (int i = 0; i < num_runs; i++) {
+    lossmin::VectorXf new_label_set(num_labels);
+    lossmin::Weights new_candidate_weights = est_candidate_weights;
+
+    for (int j = 0; j < num_labels; j++) {
+      std::normal_distribution<float> nrm_distr(0, est_standard_errs[j]);
+      float noise = nrm_distr(random_dev_);
+      new_label_set(j) = as_label_set(j) + noise;
+    }
+
+    std::vector<float> loss_history_not_used;
+    lossmin::GradientEvaluator grad_eval(instances, new_label_set,
+                                         &loss_function);
+    lossmin::ParallelBoostingWithMomentum minimizer(l1, l2, grad_eval);
+
+    lossmin::Weights initial_gradient = lossmin::Weights(num_candidates);
+    minimizer.SparseInnerProductGradient(new_candidate_weights,
+                                         &initial_gradient);
+    float initial_mean_gradient_norm = initial_gradient.norm() / num_candidates;
+    float convergence_threshold = std::max(
+        1e-12f, relative_convergence_threshold * initial_mean_gradient_norm);
+
+    minimizer.set_phi_center(new_candidate_weights);
+    minimizer.set_convergence_threshold(convergence_threshold);
+    minimizer.set_zero_threshold(zero_threshold);
+    minimizer.set_use_simple_convergence_check(use_simple_convergence);
+    minimizer.set_alpha(alpha);
+    minimizer.set_beta(1 - alpha);
+    minimizer.Run(max_epochs, loss_epochs, convergence_epochs,
+                  &new_candidate_weights, &loss_history_not_used);
+    mean_est_weights += new_candidate_weights / num_runs;
+    est_weights_runs.push_back(new_candidate_weights);
+  }
+
+  // Compute the sample means and standard deviations
+  lossmin::Weights sample_stds = lossmin::Weights::Zero(num_candidates);
+  for (auto& est_weight : est_weights_runs) {
+    sample_stds += (est_weight - mean_est_weights).array().pow(2).matrix();
+  }
+  sample_stds = sample_stds / (num_runs - 1);
+  sample_stds = sample_stds.array().sqrt();
+  // Determine a coefficient significant if above zero threshold + 2 standard
+  // deviations
+  mean_est_weights = mean_est_weights.array();
+  lossmin::Weights upper_bound = 2 * sample_stds;// + zero_threshold);
+  upper_bound = upper_bound.array() + zero_threshold;
+
+  lossmin::Weights significant_est_weights =
+      (mean_est_weights.array() >= upper_bound.array())
+          .select(mean_est_weights, 0).matrix();
+
+  return significant_est_weights;
 }
 
 }  // namespace rappor
