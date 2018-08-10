@@ -22,6 +22,30 @@
       "revId": "a6809980480dbba8d9f701b61aabb0bb9e02075b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55465674_fcb8b06e",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-10T22:18:37Z",
+      "side": 1,
+      "message": "Done. Yes, the config validator enforces that.",
+      "parentUuid": "ca7c5abc_dbcd8dfe",
+      "range": {
+        "startLine": 540,
+        "startChar": 9,
+        "endLine": 540,
+        "endChar": 11
+      },
+      "revId": "a6809980480dbba8d9f701b61aabb0bb9e02075b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
