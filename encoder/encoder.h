@@ -283,6 +283,15 @@ class Encoder {
   const std::unordered_map<std::string, uint32_t>& DefaultEncodingsForMetric(
       uint32_t metric_id);
 
+  // Returns a tuple of the names of the three MetricParts used to report an
+  // elapsed time. The 0th item will be the name of the int part for elapsed
+  // micros, the 1st item will be the name of the string part for the component
+  // name, and the 2nd item will be the name of the index part that is for the
+  // event type index. If the metric is not found or there are not exactly three
+  // parts of the expected types, a tuple with empty strings will be returned.
+  std::tuple<std::string, std::string, std::string> ElapsedTimeMetricPartNames(
+      uint32_t metric_id);
+
   // Sets a static value to use for the current time when computing the
   // day index. By default an Encoder uses the real system clock to determine
   // the current time. But this function may be invoked to override that

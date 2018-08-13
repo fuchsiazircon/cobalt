@@ -545,6 +545,43 @@ Encoder::DefaultEncodingsForMetric(uint32_t metric_id) {
   return project_->DefaultEncodingsForMetric(metric_id);
 }
 
+std::tuple<std::string, std::string, std::string>
+Encoder::ElapsedTimeMetricPartNames(uint32_t metric_id) {
+  const Metric* metric = project_->Metric(metric_id);
+  if (!metric || metric->parts_size() != 3) {
+    return std::make_tuple("", "", "");
+  }
+  std::string elapsed_micros_part, component_name_part, index_part;
+  for (auto pair : metric->parts()) {
+    switch (pair.second.data_type()) {
+      case MetricPart::INT: {
+        if (!elapsed_micros_part.empty()) {
+          return std::make_tuple("", "", "");
+        }
+        elapsed_micros_part = pair.first;
+        break;
+      }
+      case MetricPart::STRING: {
+        if (!component_name_part.empty()) {
+          return std::make_tuple("", "", "");
+        }
+        component_name_part = pair.first;
+        break;
+      }
+      case MetricPart::INDEX: {
+        if (!index_part.empty()) {
+          return std::make_tuple("", "", "");
+        }
+        index_part = pair.first;
+        break;
+      }
+      default:
+        return std::make_tuple("", "", "");
+    }
+  }
+  return std::make_tuple(elapsed_micros_part, component_name_part, index_part);
+}
+
 ValuePart& Encoder::Value::AddPart(uint32_t encoding_config_id,
                                    const std::string& part_name) {
   // emplace() returns a pair whose first element is an iterator over

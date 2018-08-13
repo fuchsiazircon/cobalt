@@ -672,6 +672,18 @@ TEST(EncoderTest, DefaultEncodingsForMetric) {
   EXPECT_EQ(kForculusEncodingId, encodings.begin()->second);
 }
 
+TEST(EncoderTest, ElapsedTimeMetricPartNames) {
+  // Build the ProjectContext encapsulating our test config data.
+  std::shared_ptr<ProjectContext> project = GetTestProject();
+  FakeSystemData system_data;
+
+  // Construct the Encoder.
+  Encoder encoder(project, ClientSecret::GenerateNewSecret(), &system_data);
+  auto names = encoder.ElapsedTimeMetricPartNames(kElapsedTimeMetricId);
+  EXPECT_EQ("elapsed_micros", std::get<0>(names));
+  EXPECT_EQ("component_name", std::get<1>(names));
+  EXPECT_EQ("event_type_index", std::get<2>(names));
+}
 // Tests the advanced API, when used corretly.
 TEST(EncoderTest, AdvancedApiNoErrors) {
   // Build the ProjectContext encapsulating our test config data.
