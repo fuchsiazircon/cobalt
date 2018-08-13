@@ -123,6 +123,21 @@ metric_configs:
     - OS
     - PRODUCT_NAME
 
+# Metric 13 has three parts to report an elapsed time in the 1.0 API
+- id: 13
+  name: "ElapsedTime"
+  time_zone_policy: LOCAL
+  parts:
+    "elapsed_micros":
+      data_type: INT
+      default_encoding_id: 7
+    "component_name":
+      data_type: STRING
+      default_encoding_id: 7
+    "event_type_index":
+      data_type: INDEX
+      default_encoding_id: 7
+
 ################################################################################
 #  EncodingConfigs
 ################################################################################
