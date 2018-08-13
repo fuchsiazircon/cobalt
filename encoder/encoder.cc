@@ -346,7 +346,7 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
   Result result;
 
   // Get the Metric.
-  const Metric* metric = project_->Metric(metric_id);
+  const class Metric* metric = project_->Metric(metric_id);
   if (!metric) {
     // No such metric.
     LOG(ERROR) << "No such metric: (" << customer_id_ << ", " << project_id_
@@ -533,7 +533,7 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
 }
 
 uint32_t Encoder::MetricId(const std::string& metric_name) {
-  const Metric* metric = project_->Metric(metric_name);
+  const class Metric* metric = project_->Metric(metric_name);
   if (metric) {
     return metric->id();
   }
@@ -543,6 +543,10 @@ uint32_t Encoder::MetricId(const std::string& metric_name) {
 const std::unordered_map<std::string, uint32_t>&
 Encoder::DefaultEncodingsForMetric(uint32_t metric_id) {
   return project_->DefaultEncodingsForMetric(metric_id);
+}
+
+const Metric* Encoder::Metric(uint32_t metric_id) {
+  return project_->Metric(metric_id);
 }
 
 ValuePart& Encoder::Value::AddPart(uint32_t encoding_config_id,
