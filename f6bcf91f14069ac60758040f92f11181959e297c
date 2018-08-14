@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c83c6474_6d9585a7",
+        "filename": "encoder/encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-14T20:38:02Z",
+      "side": 1,
+      "message": "GetMetric()",
+      "revId": "f6bcf91f14069ac60758040f92f11181959e297c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
