@@ -329,6 +329,45 @@ contact: ben
 	}
 }
 
+// Checks validation for the version field.
+func TestPopulateProjectListVersionValidation(t *testing.T) {
+	var y string
+	var c projectConfig
+
+	y = `
+name: ledger
+id: 1
+contact: ben
+version: '0.1'
+`
+	c = projectConfig{}
+	if err := parseProjectConfigForTest(y, &c); err != nil {
+		t.Error("Rejected a project with version 0.1: %v", err)
+	}
+
+	y = `
+name: ledger
+contact: ben
+version: '1.0'
+`
+	c = projectConfig{}
+	if err := parseProjectConfigForTest(y, &c); err != nil {
+		t.Error("Rejected a project with version 1.0: %v", err)
+	}
+
+	// Checks that an error is returned if the version is an unexpected value.
+	y = `
+name: ledger
+id: 1
+contact: ben
+version: 10
+`
+	c = projectConfig{}
+	if err := parseProjectConfigForTest(y, &c); err == nil {
+		t.Errorf("Accepted project with invalid version.")
+	}
+}
+
 // Checks validation for the id field.
 func TestPopulateProjectListIdValidation(t *testing.T) {
 	var y string
@@ -342,6 +381,29 @@ contact: ben
 	c = projectConfig{}
 	if err := parseProjectConfigForTest(y, &c); err == nil {
 		t.Errorf("Accepted project without id.")
+	}
+
+	// Checks that version 1.0 projects without an id are accepted.
+	y = `
+name: ledger
+contact: ben
+version: '1.0'
+`
+	c = projectConfig{}
+	if err := parseProjectConfigForTest(y, &c); err != nil {
+		t.Errorf("Rejected a version 1.0 project without id.: %v", err)
+	}
+
+	// Checks that version 1.0 projects with an id are rejected.
+	y = `
+name: ledger
+contact: ben
+id: 10
+version: '1.0'
+`
+	c = projectConfig{}
+	if err := parseProjectConfigForTest(y, &c); err == nil {
+		t.Errorf("Accepted a version 1.0 project with an id.")
 	}
 
 	// Checks that an error is returned if the id is an invalid type.

@@ -244,6 +244,7 @@ func mergeConfigs(l []projectConfig) (s config.CobaltConfig) {
 		s.EncodingConfigs = append(s.EncodingConfigs, c.projectConfig.EncodingConfigs...)
 		s.MetricConfigs = append(s.MetricConfigs, c.projectConfig.MetricConfigs...)
 		s.ReportConfigs = append(s.ReportConfigs, c.projectConfig.ReportConfigs...)
+		s.MetricDefinitions = append(s.MetricDefinitions, c.projectConfig.MetricDefinitions...)
 	}
 
 	// In order to ensure that we output a stable order in the binary protobuf, we
@@ -256,6 +257,9 @@ func mergeConfigs(l []projectConfig) (s config.CobaltConfig) {
 	})
 	sort.SliceStable(s.ReportConfigs, func(i, j int) bool {
 		return cmpConfigEntry(s.ReportConfigs[i], s.ReportConfigs[j])
+	})
+	sort.SliceStable(s.MetricDefinitions, func(i, j int) bool {
+		return cmpConfigEntry(s.MetricDefinitions[i], s.MetricDefinitions[j])
 	})
 
 	return s
