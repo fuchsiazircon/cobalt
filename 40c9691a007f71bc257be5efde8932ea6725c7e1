@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4a31e961_18f7b487",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-08-15T01:33:56Z",
+      "side": 1,
+      "message": "Yes, but clang does not change the order. Should I do it manually?",
+      "parentUuid": "843c22ec_21bdb84e",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "40c9691a007f71bc257be5efde8932ea6725c7e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cfc8d621_929dff3e",
         "filename": "algorithms/rappor/rappor_analyzer.cc",
         "patchSetId": 1
