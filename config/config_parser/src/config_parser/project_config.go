@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// This file contains the respresentation for the configuration of a cobalt
+// This file contains the representation for the configuration of a cobalt
 // project (See projectConfig) and a way to parse that configuration information
 // from a yaml string.
 
@@ -24,14 +24,17 @@ import (
 	"yamlpb"
 )
 
+type configVersion int
+
 // Represents the configuration of a single project.
 type projectConfig struct {
-	customerName  string
-	customerId    uint32
-	projectName   string
-	projectId     uint32
-	contact       string
-	projectConfig config.CobaltConfig
+	customerName     string
+	customerId       uint32
+	projectName      string
+	projectId        uint64
+	contact          string
+	newConfigVersion bool
+	projectConfig    config.CobaltConfig
 }
 
 // Parse the configuration for one project from the yaml string provided into
@@ -50,15 +53,20 @@ func parseProjectConfig(y string, c *projectConfig) (err error) {
 		}
 		encodingIds[e.Id] = true
 		e.CustomerId = c.customerId
-		e.ProjectId = c.projectId
+		e.ProjectId = uint32(c.projectId)
 	}
 
 	for _, e := range c.projectConfig.MetricConfigs {
 		e.CustomerId = c.customerId
-		e.ProjectId = c.projectId
+		e.ProjectId = uint32(c.projectId)
 	}
 
 	for _, e := range c.projectConfig.ReportConfigs {
+		e.CustomerId = c.customerId
+		e.ProjectId = uint32(c.projectId)
+	}
+
+	for _, e := range c.projectConfig.MetricDefinitions {
 		e.CustomerId = c.customerId
 		e.ProjectId = c.projectId
 	}

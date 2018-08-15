@@ -44,8 +44,9 @@ report_configs:
   metric_id: 1
 `
 	c := projectConfig{
-		customerId: 1,
-		projectId:  10,
+		customerId:       1,
+		projectId:        10,
+		newConfigVersion: false,
 	}
 
 	if err := parseProjectConfig(y, &c); err != nil {
