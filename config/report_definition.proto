@@ -46,7 +46,7 @@ message ReportDefinition{
   // |name| field. If an instance of ReportDefinition is created by some means
   // other than the YAML parser then this should be set to a value that is
   // unique within this ReportDefinition's owning MetricDefinition.
-  int64 id = 2;
+  uint32 id = 2;
 
   // A Report has one of the following types.
   enum ReportType {
