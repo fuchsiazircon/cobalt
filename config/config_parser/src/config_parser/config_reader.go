@@ -35,7 +35,7 @@ func ReadConfigFromDir(rootDir string) (c config.CobaltConfig, err error) {
 	return mergeConfigs(l), nil
 }
 
-func ReadProjectConfigFromDir(rootDir string, customerId uint32, projectId uint32) (c config.CobaltConfig, err error) {
+func ReadProjectConfigFromDir(rootDir string, customerId uint32, projectId uint64) (c config.CobaltConfig, err error) {
 	r, err := newConfigReaderForDir(rootDir)
 	if err != nil {
 		return c, err
@@ -61,7 +61,7 @@ func ReadProjectConfigFromDir(rootDir string, customerId uint32, projectId uint3
 
 // ReadConfigFromYaml reads the configuration for a single project from a single yaml file.
 // See project_config.go for the format.
-func ReadConfigFromYaml(yamlConfigPath string, customerId uint32, projectId uint32) (c config.CobaltConfig, err error) {
+func ReadConfigFromYaml(yamlConfigPath string, customerId uint32, projectId uint64) (c config.CobaltConfig, err error) {
 	yamlConfig, err := ioutil.ReadFile(yamlConfigPath)
 	if err != nil {
 		return c, err
@@ -244,6 +244,7 @@ func mergeConfigs(l []projectConfig) (s config.CobaltConfig) {
 		s.EncodingConfigs = append(s.EncodingConfigs, c.projectConfig.EncodingConfigs...)
 		s.MetricConfigs = append(s.MetricConfigs, c.projectConfig.MetricConfigs...)
 		s.ReportConfigs = append(s.ReportConfigs, c.projectConfig.ReportConfigs...)
+		s.MetricDefinitions = append(s.MetricDefinitions, c.projectConfig.MetricDefinitions...)
 	}
 
 	// In order to ensure that we output a stable order in the binary protobuf, we
@@ -256,6 +257,9 @@ func mergeConfigs(l []projectConfig) (s config.CobaltConfig) {
 	})
 	sort.SliceStable(s.ReportConfigs, func(i, j int) bool {
 		return cmpConfigEntry(s.ReportConfigs[i], s.ReportConfigs[j])
+	})
+	sort.SliceStable(s.MetricDefinitions, func(i, j int) bool {
+		return cmpConfigEntry(s.MetricDefinitions[i], s.MetricDefinitions[j])
 	})
 
 	return s

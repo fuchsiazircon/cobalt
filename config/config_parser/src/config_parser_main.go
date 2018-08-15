@@ -121,9 +121,9 @@ func main() {
 		gitTimeout := time.Duration(*gitTimeoutSec) * time.Second
 		c, err = config_parser.ReadConfigFromRepo(*repoUrl, gitTimeout)
 	} else if *configFile != "" {
-		c, err = config_parser.ReadConfigFromYaml(*configFile, uint32(*customerId), uint32(*projectId))
+		c, err = config_parser.ReadConfigFromYaml(*configFile, uint32(*customerId), uint64(*projectId))
 	} else if *customerId >= 0 && *projectId >= 0 {
-		c, err = config_parser.ReadProjectConfigFromDir(*configDir, uint32(*customerId), uint32(*projectId))
+		c, err = config_parser.ReadProjectConfigFromDir(*configDir, uint32(*customerId), uint64(*projectId))
 	} else {
 		c, err = config_parser.ReadConfigFromDir(*configDir)
 	}
