@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60b903d0_115070fb",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-16T21:03:24Z",
+      "side": 1,
+      "message": "What happened to your work extracting this into a separate test?",
+      "range": {
+        "startLine": 852,
+        "startChar": 27,
+        "endLine": 852,
+        "endChar": 35
+      },
+      "revId": "a0ee8904e542a81fa5435e5b65343b04c89708bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
