@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "aa4e5e32_369ecb79",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-08-16T21:50:52Z",
+      "side": 1,
+      "message": "If I change the order, linting gives: \nFound C system header after C++ system header. Should be: rappor_analyzer.h, c system, c++ system, other.  [build/include_order] [4]\nDone processing /usr/local/google/home/bazyli/Co/cobalt/algorithms/rappor/rappor_analyzer.cc\nTotal errors found: 1",
+      "parentUuid": "0eb75ed9_8679a9a1",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "40c9691a007f71bc257be5efde8932ea6725c7e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfc8d621_929dff3e",
         "filename": "algorithms/rappor/rappor_analyzer.cc",
         "patchSetId": 1
