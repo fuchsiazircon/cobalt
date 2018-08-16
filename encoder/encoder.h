@@ -276,12 +276,15 @@ class Encoder {
   Result Encode(uint32_t metric_id, const Value& value);
 
   // Returns the metric_id associated with the given |metric_name| by looking
-  // it up in the ProjectContext.
+  // it up in the ProjectContext. If there is no such Metric, returns 0.
   uint32_t MetricId(const std::string& metric_name);
 
   // Returns a map from MetricPart names to default encoding_ids.
   const std::unordered_map<std::string, uint32_t>& DefaultEncodingsForMetric(
       uint32_t metric_id);
+
+  // Returns a pointer to the metric given by |metric_id|.
+  const Metric* GetMetric(uint32_t metric_id);
 
   // Sets a static value to use for the current time when computing the
   // day index. By default an Encoder uses the real system clock to determine
