@@ -533,12 +533,20 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
 }
 
 uint32_t Encoder::MetricId(const std::string& metric_name) {
-  return project_->Metric(metric_name)->id();
+  const Metric* metric = project_->Metric(metric_name);
+  if (metric) {
+    return metric->id();
+  }
+  return 0;
 }
 
 const std::unordered_map<std::string, uint32_t>&
 Encoder::DefaultEncodingsForMetric(uint32_t metric_id) {
   return project_->DefaultEncodingsForMetric(metric_id);
+}
+
+const Metric* Encoder::GetMetric(uint32_t metric_id) {
+  return project_->Metric(metric_id);
 }
 
 ValuePart& Encoder::Value::AddPart(uint32_t encoding_config_id,
