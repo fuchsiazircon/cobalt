@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "544a3321_57ac19d5",
+        "filename": "config/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-20T22:07:51Z",
+      "side": 1,
+      "message": "is 0 a valid projectId?",
+      "revId": "ea6afc640ca9458e1de1b897b625e600a5300509",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
