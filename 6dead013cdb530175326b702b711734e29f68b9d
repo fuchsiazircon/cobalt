@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0219577_f428600f",
+        "filename": "util/datetime_util.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-20T19:28:28Z",
+      "side": 1,
+      "message": "nit: Not sure if it\u0027ll make a difference, but it might be worth declaring this as inline to make it semantically equivalent to what you originally had.",
+      "revId": "6dead013cdb530175326b702b711734e29f68b9d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
