@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "69004001_9cc3f997",
+        "filename": "config/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-20T23:03:24Z",
+      "side": 1,
+      "message": "What are the standard values? The normal way of implementing an enum in Go is a const and an iota.",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "ea6afc640ca9458e1de1b897b625e600a5300509",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83135c7c_e8b431f8",
+        "filename": "config/config_parser/src/config_parser/project_config_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-20T23:03:24Z",
+      "side": 1,
+      "message": "How about\nconfigVersion: 0 or something.\n\n\"newConfigVersion\" is overly tied to the current time frame.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "ea6afc640ca9458e1de1b897b625e600a5300509",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "544a3321_57ac19d5",
         "filename": "config/config_parser/src/config_parser/project_list.go",
         "patchSetId": 7
@@ -13,6 +59,29 @@
       "writtenOn": "2018-08-20T22:07:51Z",
       "side": 1,
       "message": "is 0 a valid projectId?",
+      "revId": "ea6afc640ca9458e1de1b897b625e600a5300509",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c576a438_9d00b8c4",
+        "filename": "config/config_parser/src/config_parser/project_list_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-20T23:03:24Z",
+      "side": 1,
+      "message": "I think we should call this cobalt_version.\nOtherwise it looks like it is the version of the project.\n\nShould we use \"0.1\" and \"1.0\"? Maybe those are too much internal code words? Maybe we should use version: 0  and version 1? Not sure. wdyt?",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 7
+      },
       "revId": "ea6afc640ca9458e1de1b897b625e600a5300509",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
