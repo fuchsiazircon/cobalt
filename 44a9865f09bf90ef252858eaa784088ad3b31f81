@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a123265_e11cf69f",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-20T23:53:59Z",
+      "side": 1,
+      "message": "s/temp/c",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 6
+      },
+      "revId": "44a9865f09bf90ef252858eaa784088ad3b31f81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b95bf8d1_ecebc6d2",
+        "filename": "config/config_parser/src/config_validator/validator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-20T23:53:59Z",
+      "side": 1,
+      "message": "Let\u0027s have this function accept a project name and when it returns an error, it should do:\n\nreturn fmt.Errorf(\"Error in configuration for project %s: %v\", projectName, err)",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 62
+      },
+      "revId": "44a9865f09bf90ef252858eaa784088ad3b31f81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b339f4_59e2d034",
+        "filename": "config/config_parser/src/config_validator/validator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-20T23:53:59Z",
+      "side": 1,
+      "message": "Rename to ValidateProjectConfig.",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "44a9865f09bf90ef252858eaa784088ad3b31f81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
