@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "679b5590_2a3ba158",
+        "filename": "util/datetime_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-20T17:20:30Z",
+      "side": 1,
+      "message": "If it would be helpful, it should be possible to have a shared implementation using templates.",
+      "revId": "525b8aca877d4ef329c01e1f3aa20bfb7a1fc6ee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
