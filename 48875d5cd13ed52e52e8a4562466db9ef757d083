@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52532a12_5d68784d",
+        "filename": "algorithms/rappor/rappor_analyzer_manual_tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-20T15:23:23Z",
+      "side": 1,
+      "message": "Since this is a new file, let\u0027s use the new copyright header:\n\n// Copyright 2018 The Fuchsia Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "48875d5cd13ed52e52e8a4562466db9ef757d083",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e2dcc8_f85e2f82",
+        "filename": "algorithms/rappor/rappor_analyzer_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-20T15:23:23Z",
+      "side": 1,
+      "message": "Since this is a new file, let\u0027s use the new copyright header:\n\n// Copyright 2018 The Fuchsia Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "48875d5cd13ed52e52e8a4562466db9ef757d083",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "888229d9_44980b42",
+        "filename": "algorithms/rappor/rappor_analyzer_unit_tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-20T15:23:23Z",
+      "side": 1,
+      "message": "Since this is a new file, let\u0027s use the new copyright header:\n\n// Copyright 2018 The Fuchsia Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "48875d5cd13ed52e52e8a4562466db9ef757d083",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
