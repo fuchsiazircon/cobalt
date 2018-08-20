@@ -16,6 +16,24 @@
       "revId": "525b8aca877d4ef329c01e1f3aa20bfb7a1fc6ee",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e15da52_d446fbe6",
+        "filename": "util/datetime_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-20T19:25:24Z",
+      "side": 1,
+      "message": "Thank you for the help on this. Done.",
+      "parentUuid": "679b5590_2a3ba158",
+      "revId": "525b8aca877d4ef329c01e1f3aa20bfb7a1fc6ee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
