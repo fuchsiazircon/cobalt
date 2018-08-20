@@ -6,12 +6,7 @@ package config_validator
 
 import (
 	"config"
-	"fmt"
 )
-
-func formatId(customer, project, id uint32) string {
-	return fmt.Sprintf("(%d, %d, %d)", customer, project, id)
-}
 
 func ValidateConfig(config *config.CobaltConfig) (err error) {
 	if err = validateConfiguredEncodings(config); err != nil {

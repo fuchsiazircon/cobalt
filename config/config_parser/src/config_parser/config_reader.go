@@ -21,18 +21,25 @@ import (
 // It is assumed that <rootDir>/projects.yaml contains the customers and projects list. (see project_list.go)
 // It is assumed that <rootDir>/<customerName>/<projectName>/config.yaml
 // contains the configuration for a project. (see project_config.go)
-func ReadConfigFromDir(rootDir string) (c config.CobaltConfig, err error) {
+func ReadConfigFromDir(rootDir string) (configs []config.CobaltConfig, err error) {
 	r, err := newConfigReaderForDir(rootDir)
 	if err != nil {
-		return c, err
+		return configs, err
 	}
 
 	l := []projectConfig{}
 	if err := readConfig(r, &l); err != nil {
-		return c, err
+		return configs, err
 	}
 
-	return mergeConfigs(l), nil
+	for _, i := range l {
+		var c config.CobaltConfig
+		c.EncodingConfigs = i.projectConfig.EncodingConfigs
+		c.MetricConfigs = i.projectConfig.MetricConfigs
+		c.ReportConfigs = i.projectConfig.ReportConfigs
+		configs = append(configs, c)
+	}
+	return configs, nil
 }
 
 func ReadProjectConfigFromDir(rootDir string, customerId uint32, projectId uint32) (c config.CobaltConfig, err error) {
@@ -260,14 +267,14 @@ func cmpConfigEntry(i, j interface{}) bool {
 	return false
 }
 
-// mergeConfigs accepts a list of projectConfigs each of which contains the
+// MergeConfigs accepts a list of CobaltConfig protos each of which contains the
 // encoding, metric and report configs for a particular project and aggregates
 // all those into a single CobaltConfig proto.
-func mergeConfigs(l []projectConfig) (s config.CobaltConfig) {
+func MergeConfigs(l []config.CobaltConfig) (s config.CobaltConfig) {
 	for _, c := range l {
-		s.EncodingConfigs = append(s.EncodingConfigs, c.projectConfig.EncodingConfigs...)
-		s.MetricConfigs = append(s.MetricConfigs, c.projectConfig.MetricConfigs...)
-		s.ReportConfigs = append(s.ReportConfigs, c.projectConfig.ReportConfigs...)
+		s.EncodingConfigs = append(s.EncodingConfigs, c.EncodingConfigs...)
+		s.MetricConfigs = append(s.MetricConfigs, c.MetricConfigs...)
+		s.ReportConfigs = append(s.ReportConfigs, c.ReportConfigs...)
 	}
 
 	// In order to ensure that we output a stable order in the binary protobuf, we
