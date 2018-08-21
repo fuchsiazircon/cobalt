@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2819b185_8d3f1d01",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-21T18:35:33Z",
+      "side": 1,
+      "message": "Renamed to pc because c is already used later.",
+      "parentUuid": "5a123265_e11cf69f",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 6
+      },
+      "revId": "44a9865f09bf90ef252858eaa784088ad3b31f81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b95bf8d1_ecebc6d2",
         "filename": "config/config_parser/src/config_validator/validator.go",
         "patchSetId": 1
@@ -68,6 +92,54 @@
       "revId": "44a9865f09bf90ef252858eaa784088ad3b31f81",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b6c89f_009635ec",
+        "filename": "config/config_parser/src/config_validator/validator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-21T18:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25b339f4_59e2d034",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "44a9865f09bf90ef252858eaa784088ad3b31f81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba876fa8_c5433b99",
+        "filename": "config/config_parser/src/config_validator/validator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-21T18:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b95bf8d1_ecebc6d2",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 62
+      },
+      "revId": "44a9865f09bf90ef252858eaa784088ad3b31f81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
