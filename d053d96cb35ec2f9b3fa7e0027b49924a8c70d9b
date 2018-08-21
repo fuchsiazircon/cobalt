@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2d585ae_32eba0fa",
+        "filename": "config/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-21T00:04:58Z",
+      "side": 1,
+      "message": "Maybe just a comment that associates this with \"0.1\" and \"1.0\"",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "d053d96cb35ec2f9b3fa7e0027b49924a8c70d9b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0401fd5_0bd0577b",
+        "filename": "config/config_parser/src/config_parser/project_config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-21T00:04:58Z",
+      "side": 1,
+      "message": "Don\u0027t need this iota",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "d053d96cb35ec2f9b3fa7e0027b49924a8c70d9b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
