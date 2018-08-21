@@ -102,7 +102,7 @@ TEST_F(LoggerTest, BasicClearcutDemoUpload) {
   ASSERT_TRUE(SawEventCode(4));
 }
 
-TEST_F(LoggerTest, RateLimitingWorks) {
+TEST_F(LoggerTest, DISABLED_RateLimitingWorks) {
   next_request_wait_millis = 100;
   ASSERT_TRUE(logger->LogClearcutDemoEvent(100).ok());
   ASSERT_TRUE(SawEventCode(100));
@@ -112,6 +112,8 @@ TEST_F(LoggerTest, RateLimitingWorks) {
   // With no pause, the second upload should fail.
   ASSERT_FALSE(SawEventCode(150));
 
+  // TODO(zmbush) Relying on sleep for correctness of a test is
+  // inherently flaky.
   std::this_thread::sleep_for(std::chrono::milliseconds(50));
   ASSERT_FALSE(logger->LogClearcutDemoEvent(151).ok());
 
