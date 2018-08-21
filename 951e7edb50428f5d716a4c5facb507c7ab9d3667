@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bcf48bb_01d3f015",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-21T21:32:07Z",
+      "side": 1,
+      "message": "Maybe there should be a privacy_parameters.h file where things like that are defined? That would make it easier to review all the relevant parameters without having to look through the code. What do you think?",
+      "range": {
+        "startLine": 68,
+        "startChar": 47,
+        "endLine": 68,
+        "endChar": 50
+      },
+      "revId": "951e7edb50428f5d716a4c5facb507c7ab9d3667",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b0b7ff_4448a55d",
+        "filename": "logger/project_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-21T21:32:07Z",
+      "side": 1,
+      "message": "I\u0027m concerned that it\u0027s not obvious a MetricId relies upon the Project and the MetricDefinition to still exist. Let\u0027s maybe just copy the necessary data into MetricId?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 16
+      },
+      "revId": "951e7edb50428f5d716a4c5facb507c7ab9d3667",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd124a51_459a8b4d",
+        "filename": "logger/status.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-21T21:32:07Z",
+      "side": 1,
+      "message": "Maybe there should be kNotImplemented?",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "951e7edb50428f5d716a4c5facb507c7ab9d3667",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
