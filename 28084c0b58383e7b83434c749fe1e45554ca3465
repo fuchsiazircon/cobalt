@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "065352a7_ae7a784b",
+        "filename": "logger/rappor_settings.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-22T17:54:32Z",
+      "side": 1,
+      "message": "2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "28084c0b58383e7b83434c749fe1e45554ca3465",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5224293_bc9ad6df",
+        "filename": "logger/rappor_settings.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-22T17:54:32Z",
+      "side": 1,
+      "message": "For each set of constants, can you add a comment listing the report types to which they apply?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 80
+      },
+      "revId": "28084c0b58383e7b83434c749fe1e45554ca3465",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6825dcf5_f9d83cbf",
+        "filename": "logger/status.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-22T17:54:32Z",
+      "side": 1,
+      "message": "2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "28084c0b58383e7b83434c749fe1e45554ca3465",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
