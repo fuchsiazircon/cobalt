@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6b3df5dd_47c73b69",
+        "filename": "logger/rappor_settings.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-22T19:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "065352a7_ae7a784b",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "28084c0b58383e7b83434c749fe1e45554ca3465",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5224293_bc9ad6df",
         "filename": "logger/rappor_settings.h",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6d12e091_aa21eef3",
+        "filename": "logger/rappor_settings.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-22T19:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5224293_bc9ad6df",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 80
+      },
+      "revId": "28084c0b58383e7b83434c749fe1e45554ca3465",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6825dcf5_f9d83cbf",
         "filename": "logger/status.h",
         "patchSetId": 8
@@ -68,6 +116,30 @@
       "revId": "28084c0b58383e7b83434c749fe1e45554ca3465",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f720dc7_3cce84d8",
+        "filename": "logger/status.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-22T19:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6825dcf5_f9d83cbf",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "28084c0b58383e7b83434c749fe1e45554ca3465",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
