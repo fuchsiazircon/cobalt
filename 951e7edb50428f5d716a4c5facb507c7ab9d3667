@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a790effe_829906ab",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-22T17:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bcf48bb_01d3f015",
+      "range": {
+        "startLine": 68,
+        "startChar": 47,
+        "endLine": 68,
+        "endChar": 50
+      },
+      "revId": "951e7edb50428f5d716a4c5facb507c7ab9d3667",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32b0b7ff_4448a55d",
         "filename": "logger/project_context.h",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f2b09cda_3c7950a7",
+        "filename": "logger/project_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-22T17:00:38Z",
+      "side": 1,
+      "message": "As discussed offline I have done three things about this:\n(1) Eliminated the Context parameter from the Encoder::Encode() methods. They now take three parameters instead of the single Context parameter.\n(2) Changed MetricId to ProjectContext::MetricRef and made the constructor private so that constructing one must be done through a factory method ProjectContext::RefMetric()\n(3) Added comments making clear that the owning ProjectContext is required to stay alive as long as the returned MetricRef is being used.",
+      "parentUuid": "32b0b7ff_4448a55d",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 16
+      },
+      "revId": "951e7edb50428f5d716a4c5facb507c7ab9d3667",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd124a51_459a8b4d",
         "filename": "logger/status.h",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "951e7edb50428f5d716a4c5facb507c7ab9d3667",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe0886de_e02f8eb7",
+        "filename": "logger/status.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-22T17:00:38Z",
+      "side": 1,
+      "message": "Let\u0027s add status values as the need arises.",
+      "parentUuid": "cd124a51_459a8b4d",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "951e7edb50428f5d716a4c5facb507c7ab9d3667",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
