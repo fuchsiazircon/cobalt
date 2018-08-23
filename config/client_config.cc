@@ -74,6 +74,16 @@ bool ClientConfig::ValidateSingleProjectConfig(
   return true;
 }
 
+template bool ClientConfig::ValidateSingleProjectConfig<::cobalt::Metric>(
+    const ::google::protobuf::RepeatedPtrField<::cobalt::Metric>& configs,
+    uint32_t customer_id, uint32_t project_id);
+
+template bool
+ClientConfig::ValidateSingleProjectConfig<::cobalt::EncodingConfig>(
+    const ::google::protobuf::RepeatedPtrField<::cobalt::EncodingConfig>&
+        configs,
+    uint32_t customer_id, uint32_t project_id);
+
 std::pair<std::unique_ptr<ClientConfig>, uint32_t>
 ClientConfig::CreateFromCobaltProjectConfigBytes(
     const std::string& cobalt_config_bytes) {
