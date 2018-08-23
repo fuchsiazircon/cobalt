@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "509c5953_877b2313",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T23:31:30Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this is? Is this just the sum of event_count over all event_types? We don\u0027t need to include columns that are computable from other columns. That could be added in the visualization layer if we want.",
+      "range": {
+        "startLine": 72,
+        "startChar": 12,
+        "endLine": 72,
+        "endChar": 20
+      },
+      "revId": "e6738373dc466d50ee39003e2fff5a34da79045b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a8333d_b2d743a5",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T23:31:30Z",
+      "side": 1,
+      "message": "What does \"Expected to\" mean here?",
+      "range": {
+        "startLine": 73,
+        "startChar": 40,
+        "endLine": 73,
+        "endChar": 51
+      },
+      "revId": "e6738373dc466d50ee39003e2fff5a34da79045b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56eb673a_4e979b3a",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T23:31:30Z",
+      "side": 1,
+      "message": "indentation is wonky",
+      "range": {
+        "startLine": 77,
+        "startChar": 19,
+        "endLine": 77,
+        "endChar": 20
+      },
+      "revId": "e6738373dc466d50ee39003e2fff5a34da79045b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "346742ff_7adcaf8d",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T23:31:30Z",
+      "side": 1,
+      "message": "You\u0027ve listed ObsCount twice",
+      "range": {
+        "startLine": 85,
+        "startChar": 49,
+        "endLine": 85,
+        "endChar": 57
+      },
+      "revId": "e6738373dc466d50ee39003e2fff5a34da79045b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acefa504_8e4aa730",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T23:31:30Z",
+      "side": 1,
+      "message": "I had the word \"GLOBAL\" in an earlier version also but decided against it because it doesn\u0027t seem to add any information. Let\u0027s not use it but we can add \"LOCAL\" to indicate when local aggregation is used.",
+      "range": {
+        "startLine": 125,
+        "startChar": 20,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "e6738373dc466d50ee39003e2fff5a34da79045b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
