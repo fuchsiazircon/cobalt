@@ -74,6 +74,19 @@ bool ClientConfig::ValidateSingleProjectConfig(
   return true;
 }
 
+// Enabling -O2 compiler optimizations causes errors in linking
+// ValidateSingleProjectConfig so we forward declare the only two
+// specializations that we use here.
+template bool ClientConfig::ValidateSingleProjectConfig<::cobalt::Metric>(
+    const ::google::protobuf::RepeatedPtrField<::cobalt::Metric>& configs,
+    uint32_t customer_id, uint32_t project_id);
+
+template bool
+ClientConfig::ValidateSingleProjectConfig<::cobalt::EncodingConfig>(
+    const ::google::protobuf::RepeatedPtrField<::cobalt::EncodingConfig>&
+        configs,
+    uint32_t customer_id, uint32_t project_id);
+
 std::pair<std::unique_ptr<ClientConfig>, uint32_t>
 ClientConfig::CreateFromCobaltProjectConfigBytes(
     const std::string& cobalt_config_bytes) {
