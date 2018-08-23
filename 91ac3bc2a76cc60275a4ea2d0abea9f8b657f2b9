@@ -94,6 +94,30 @@
       "revId": "91ac3bc2a76cc60275a4ea2d0abea9f8b657f2b9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b85505bb_755bb05a",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T22:20:02Z",
+      "side": 1,
+      "message": "So then actually that argues for just leaving it as it currently is in this CL, namely changing it globally, since that is the least amount of work.",
+      "parentUuid": "f25782f7_d7b76329",
+      "range": {
+        "startLine": 29,
+        "startChar": 49,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "91ac3bc2a76cc60275a4ea2d0abea9f8b657f2b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
