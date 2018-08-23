@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87f288fa_d3c3457c",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T22:14:52Z",
+      "side": 1,
+      "message": "I think this means there is an extra whitespace here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 34,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "31043df96f96d28c93cefd6b7ba1bab6d9e87603",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a73fbb9_c2494c98",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T22:14:52Z",
+      "side": 1,
+      "message": "Below you use lossmin::Weights::Zero(num_candidates). Is that the same?",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 32
+      },
+      "revId": "31043df96f96d28c93cefd6b7ba1bab6d9e87603",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "921122fc_51b9d397",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T22:14:52Z",
+      "side": 1,
+      "message": "Is this used in rappor_analyzer_unit_tests.cc. If so then you should not be logging so verbosely. If not then you can move it out of this file and move it into rappor_analyzer_manual_tests.cc",
+      "range": {
+        "startLine": 315,
+        "startChar": 2,
+        "endLine": 315,
+        "endChar": 5
+      },
+      "revId": "31043df96f96d28c93cefd6b7ba1bab6d9e87603",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7f06691_477b2900",
+        "filename": "algorithms/rappor/rappor_analyzer_unit_tests.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T22:14:52Z",
+      "side": 1,
+      "message": "In a follow-up CL please add more tests. We might want to consider adding a level of testing that takes longer than the unit test but not as long as the manual test. Then we can arrange that this \n(a) Is not run when a developer types ./cobaltb.py test\n(b) Is not run on the Commit Queue\n(c) Is run on the Continuous Integration",
+      "range": {
+        "startLine": 246,
+        "startChar": 27,
+        "endLine": 246,
+        "endChar": 44
+      },
+      "revId": "31043df96f96d28c93cefd6b7ba1bab6d9e87603",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
