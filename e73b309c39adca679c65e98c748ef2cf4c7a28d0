@@ -94,6 +94,30 @@
       "revId": "e73b309c39adca679c65e98c748ef2cf4c7a28d0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aad8efbb_0bc52d42",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-23T23:56:00Z",
+      "side": 1,
+      "message": "\u003e (2) The RAPPOR library links in lossmin so it should be applied to that as well. If it hadn\u0027t I don\u0027t think we would be seeing this speedup that we\u0027re getting experimentally with this change in.\n\nThat sounds reasonable... Perhaps its not actually adding optimizations to lossmin so we could get even more performance gains? I\u0027m not sure how the CMake for this project is set up but perhaps the lossmin build is triggered through this CMake file so the flags carry over? I have no idea.",
+      "parentUuid": "55a5ef0d_57517e27",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "e73b309c39adca679c65e98c748ef2cf4c7a28d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
