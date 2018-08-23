@@ -22,6 +22,30 @@
       "revId": "e73b309c39adca679c65e98c748ef2cf4c7a28d0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "974f4336_7f3a08bf",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-23T23:15:27Z",
+      "side": 1,
+      "message": "(1) Yes, since it\u0027s only for RAPPOR Bazyli and I thought that -O3 would be better.\n(2) The RAPPOR library links in lossmin so it should be applied to that as well. If it hadn\u0027t I don\u0027t think we would be seeing this speedup that we\u0027re getting experimentally with this change in.",
+      "parentUuid": "a9413254_1e70bd98",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "e73b309c39adca679c65e98c748ef2cf4c7a28d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
