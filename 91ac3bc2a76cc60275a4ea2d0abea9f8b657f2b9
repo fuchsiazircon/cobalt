@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d50af04_e922fe73",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T22:12:24Z",
+      "side": 1,
+      "message": "I guess the other thing to consider is this: Should we do this only on the server-side? Or only on the String RAPPOR code?",
+      "range": {
+        "startLine": 29,
+        "startChar": 49,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "91ac3bc2a76cc60275a4ea2d0abea9f8b657f2b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
