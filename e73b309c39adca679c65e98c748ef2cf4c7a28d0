@@ -70,6 +70,30 @@
       "revId": "e73b309c39adca679c65e98c748ef2cf4c7a28d0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a5ef0d_57517e27",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-08-23T23:45:07Z",
+      "side": 1,
+      "message": "(1) I am not an expert but from the (brief) descriptions I found on optimizations -O3, they look like optimizations relevant for numerical computations (e.g. vectorizing, distributing loops)\n(2) Yes it does give great improvement and even following the code execution visually it speeds up parts where it is basically just calling lossmin code.",
+      "parentUuid": "974f4336_7f3a08bf",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "e73b309c39adca679c65e98c748ef2cf4c7a28d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
