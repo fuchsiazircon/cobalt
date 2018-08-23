@@ -61,7 +61,7 @@ message ReportDefinition{
     //     Encoding: Basic RAPPOR
     //     Observation type: BasicRapporObservation
     //
-    // ReportDefintion fields particular to this type:
+    // ReportDefinition fields particular to this type:
     //   - local_privacy_noise_level # Gives Basic RAPPOR parameters
     //
     // Report fields:
@@ -69,26 +69,29 @@ message ReportDefinition{
     //          # device
     //   - system_profile # One or more fields describing the profile of the
     //                    # system on which the events occurred.
-    //   - event # The name of the event type.
-    //   - count # The total count of the event occurrence on that date, over
-    //             all reporting devices with that system profile. Unless the
-    //             local_privacy_noise_level is set to NONE, this value is an
-    //             estimate.
+    //   - obs_count      # The total number of Observations included in the
+    //                      report row. Expected to depend only on date and
+    //                      system_profile.
+    //   - event_type   # The name of the event type.
+    //   - event_count  # The total count of the event occurrences on that date,
+    //             over all reporting devices with that system profile. Unless
+    //             the local_privacy_noise_level is set to NONE, this value is
+    //             an estimate.
     //   - std_err # An estimate of the standard error in the value of Count
     //               estimate.
     //
     // Example report:
     //
-    // Date, SystemProfile, Event, Count, std_err
-    // ------------------------------------------
-    // 2018-7-25,<sys-prof 1>,"My Event 1", 12345, 1.3
-    // 2018-7-25,<sys-prof 1>,"My Event 2", 23456, 1.3
-    // 2018-7-25,<sys-prof 2>,"My Event 2", 34567, 1.3
-    // 2018-7-25,<sys-prof 2>,"My Event 3", 78901, 1.3
+    // Date, SystemProfile, ObsCount, EventType, ObsCount, EventCount, StdErr
+    // ----------------------------------------------------------------------
+    // 2018-7-25,<sys-prof 1>, 54321, "My Event 1", 12345, 1.3
+    // 2018-7-25,<sys-prof 1>, 54321, "My Event 2", 23456, 1.3
+    // 2018-7-25,<sys-prof 2>, 654321, "My Event 2", 34567, 1.1
+    // 2018-7-25,<sys-prof 2>, 654321, "My Event 3", 78901, 1.1
     SIMPLE_OCCURRENCE_COUNT = 1;
 
     // Gives the total, daily, fleet-wide count of the number of occurrences of
-    // each of a set of event types, for each of a set of omponents.
+    // each of a set of event types, for each of a set of components.
     //
     // Supported Input Types:
     //   - Metric type: EVENT_COUNT
@@ -96,84 +99,167 @@ message ReportDefinition{
     //     Observation type: IntegerEventObservation
     //     Observation value field: count
     //
-    // ReportDefintion fields particular to this type:
+    // ReportDefinition fields particular to this type:
     //   - candidate_list # All known component names
     //   - candidate_file # File with all known component names
     //
     // Report fields:
     //   - date
     //   - system_profile
-    //   - event
-    //   - component # The name of the component
-    //   - count # The total count of occurrence for that event-type, for that
-    //             component, on that date, over all reporting devices with that
-    //             system profile.
+    //   - obs_count   # The total number of Observations included in the report
+    //                   row. Expected to depend only on date and system_profile.
+    //   - event_type  # The name of the event type.
+    //   - component   # The name of the component.
+    //   - event_count # The total count of occurrence for that event-type, for
+    //                   that component, on that date, over all reporting
+    //                   devices with that system profile.
     //
     // Example report:
     //
-    // Date, SystemProfile, Component, Event, Count
-    // --------------------------------------------
+    // Date, SystemProfile, Component, EventType, EventCount
+    // -----------------------------------------------------
     // 2018-7-25,<sys-prof 1>,"Component 1","Event 1",12345
     // 2018-7-25,<sys-prof 2>,"Component 1","Event 2",34567
     // 2018-7-25,<sys-prof 1>,"Component 2","Event 2",23456
     // 2018-7-25,<sys-prof 2>,"Component 2","Event 3",78901
-    EVENT_COMPONENT_OCCURRENCE_COUNT = 2;
+    EVENT_COMPONENT_GLOBAL_OCCURRENCE_COUNT = 2;
 
-    // Gives daily, fleet-wide aggregate statistics of a numerical metric of one
-    // or more event types, associated with one or more components
+    // Gives daily, fleet-wide aggregate statistics of a numerical metric of
+    // one or more event types, associated with one or more components.
     //
     // Supported Input Types:
-    //   - Metric types: ELAPSED_TIME, FRAME_RATE, MEMORY_USAGE
+    //   - Metric types: EVENT_COUNT, ELAPSED_TIME, FRAME_RATE, MEMORY_USAGE
     //     Encoding: component name is hashed
     //     Observation type: IntegerEventObservation
-    //     Observation value field: respectiely, duration_microseconds
+    //     Observation value field: respectively, count, duration_microseconds,
     //                              round(fps * 100), bytes
     //
-    // ReportDefintion fields particular to this type:
+    // ReportDefinition fields particular to this type:
     //   - candidate_list # All known component names
     //   - candidate_file # File with all known component names
     //
     // Report fields:
     //   - date
     //   - system_profile
-    //   - event
-    //   - component
-    //   - count
+    //   - obs_count # The total number of Observations included in the report
+    //                 row. Expected to depend only on date and system_profile.
+    //   - event_type # The name of the event type.
+    //   - component  # The name of the component.
     //   - mean, median, etc # Aggregate numerical statistics for that event
     //                       # type for that component, on that date, over
     //                       # devices with that system profile.
     //
     // Example report:
     //
-    // Date, SystemProfile, Component, Event, Count, Mean, Median, Min, Max, ...
+    // Date, SystemProfile, ObsCount, Component, EventType, Mean, Median,...
     // -------------------------------------------------------------------------
-    // 2018-7-25,<sys-prof 1>,"Component 1","Event 1",12345,123.4,123.4,123.4,..
-    // 2018-7-25,<sys-prof 2>,"Component 1","Event 2",34567,123.4,123.4,123.4,..
-    // 2018-7-25,<sys-prof 1>,"Component 2","Event 1",12345,123.4,123.4,123.4,..
-    // 2018-7-25,<sys-prof 1>,"Component 2","Event 2",23456,123.4,123.4,123.4,..
-    NUMERIC_AGGREGATION = 3;
+    // 2018-7-25,<sys-prof 1>,12345,"Component 1","Event 1",123.4,123.4,123.4,..
+    // 2018-7-25,<sys-prof 2>,23456,"Component 1","Event 2",123.4,123.4,123.4,..
+    // 2018-7-25,<sys-prof 1>,12345,"Component 2","Event 1",123.4,123.4,123.4,..
+    // 2018-7-25,<sys-prof 1>,12345,"Component 2","Event 2",123.4,123.4,123.4,..
+    NUMERIC_METRIC_GLOBAL_STATISTICS = 3;
 
-    // Gives daily, fleet-wide histograms of an integer-valued metric of one or
-    // more event types, associated with one or more components
+    // Gives a histogram of the values of a numeric metric of one or more event
+    // types, for a single day, associated with one or more components.
+    // Histogram buckets are chosen automatically by the analyzer. If reporting
+    // a metric of INT_HISTOGRAM type, use IN_PROCESS_GLOBAL_HISTOGRAM instead
+    // of this ReportType.
     //
     // Supported Input Types:
-    //   - Metric types: ELAPSED_TIME, FRAME_RATE, MEMORY_USAGE
-    //     Encoding, Observation type, Observation value field: Same as
-    //         NUMERIC_AGGREGATION above.
-    //   - Metric type: INT_HISTOGRAM
-    //     Encoding: Component name is hashed, values are bucketed
-    //     Observation type: HistogramObservation
+    //   - Metric types: EVENT_COUNT, ELAPSED_TIME, FRAME_RATE, MEMORY_USAGE
+    //     Encoding: component name is hashed
+    //     Observation type: IntegerEventObservation
+    //     Observation value field: respectively, count, duration_microseconds,
+    //                              round(fps * 100), bytes
     //
-    // ReportDefintion fields particular to this type:
+    // ReportDefinition fields particular to this type:
     //   - candidate_list # All known component names
     //   - candidate_file # File with all known component names
-    //   - int_buckets # Definition of integer-range buckets for histogram
-    //                 # Not used for Metric type INT_HISTOGRAM because the
-    //                 # Metric already contains this field.
     //
     // Report fields:
     //   - date
     //   - system_profile
+    //   - obs_count  # The number of Observations included in the histogram.
+    //   - event_type # The name of the event type.
+    //   - component  # The name of the component.
+    //   - int_buckets # List of integer-range bucket endpoints.
+    //   - bucket_count-1, bucket_count-2,...
+    //         # The total count of those numeric values that fall into
+    //         # bucket n, for that event type, for that component, on that
+    //         # date, over devices with that system profile.
+    //
+    // Example report:
+    //
+    // Date,SystemProfile,ObsCount,Component,EventType,Buckets,BucketCount-1...
+    // -----------------------------------------------------------------------
+    // 2018-7-25,<sys-prof 1>,54321,"Component 1","Event 1",[0,1,2],457,...
+    // 2018-7-25,<sys-prof 2>,65432,"Component 1","Event 2",[1,2,3],467,...
+    // 2018-7-25,<sys-prof 1>,54321,"Component 2","Event 1",[1,5,9,13],567,...
+    // 2018-7-25,<sys-prof 2>,65432,"Component 2","Event 3",[0,1,2,3],456,...
+    NUMERIC_METRIC_GLOBAL_HISTOGRAM = 3;
+
+    // Gives a histogram of the values of a numeric metric of one or more event
+    // types, for a single day, associated with one or more components.
+    // Histogram buckets must be specified in the Report Definition.
+    //
+    // Observations are encoded using Basic RAPPOR. If good bucket ranges are
+    // not known, use NUMERIC_METRIC_GLOBAL_HISTOGRAM instead of or in addition
+    // to this ReportType. If reporting a metric of INT_HISTOGRAM type, use
+    // IN_PROCESS_GLOBAL_HISTOGRAM.
+    //
+    // Supported Input Types:
+    //   - Metric types: EVENT_COUNT, ELAPSED_TIME, FRAME_RATE, MEMORY_USAGE
+    //     Encoding: component name is hashed, values are bucketed, buckets
+    //               are encoded with Basic RAPPOR
+    //     Observation type: BasicRapporObservation
+    //
+    // ReportDefinition fields particular to this type:
+    //   - local_privacy_noise_level # Basic RAPPOR parameters
+    //   - candidate_list  # All known component names
+    //   - candidate_file  # File with all known component names
+    //   - int_buckets # Definition of integer-range buckets for histogram
+    //
+    // Report fields:
+    //   - date
+    //   - system_profile
+    //   - obs_count  # The number of Observations included in the histogram.
+    //   - event_type # The name of the event type.
+    //   - component  # The name of the component.
+    //   - bucket_count-1, bucket_count-2,...
+    //         # The estimated total count of those numeric values in
+    //         # bucket n, for that event type, for that component, on that
+    //         # date, over devices with that system profile.
+    //   - std_err-1, std_err-2,...
+    //         # The estimated standard error of the count in bucket n.
+    //
+    // Example report:
+    //
+    // Date,SystemProfile,ObsCount,Component,Event,BucketCount-1,..,StdErr-1,..
+    // ------------------------------------------------------------------------
+    // 2018-7-25,<sys-prof 1>,54321,"Component 1","Event 1",123,...,1.3,...
+    // 2018-7-25,<sys-prof 2>,65432,"Component 1","Event 2",123,...,1.1,...
+    // 2018-7-25,<sys-prof 1>,54321,"Component 2","Event 1",123,...,1.3,...
+    // 2018-7-25,<sys-prof 2>,65432,"Component 2","Event 3",123,...,1.1,....
+    NUMERIC_METRIC_GLOBAL_HISTOGRAM_WITH_PRIVACY = 4;
+
+    // Gives daily, fleet-wide histograms of an integer-valued metric of one or
+    // more event types, associated with one or more components. Use this
+    // ReportType when reporting a metric of INT_HISTOGRAM type.
+    //
+    // Supported Input Types:
+    //   - Metric type: INT_HISTOGRAM
+    //     Encoding: Component name is hashed, metric type has bucketed values
+    //     Observation type: HistogramObservation
+    //
+    // ReportDefinition fields particular to this type:
+    //   - candidate_list # All known component names
+    //   - candidate_file # File with all known component names
+    //
+    // Report fields:
+    //   - date
+    //   - system_profile
+    //   - obs_count  # The number of Observations included in the
+    //                  global histogram.
     //   - event
     //   - component
     //   - bucket-1, bucket-2,...
@@ -183,13 +269,13 @@ message ReportDefinition{
     //
     // Example report:
     //
-    // Date, SystemProfile, Component, Event,  Bucket-1, Bucket-2, Bucket-3, ...
+    // Date,SystemProfile,ObsCount,Component,Event,Bucket-1,Bucket-2,Bucket-3, ...
     // -------------------------------------------------------------------------
-    // 2018-7-25,<sys-prof 1>,"Component 1","Event 1",123,4567,890, ...
-    // 2018-7-25,<sys-prof 2>,"Component 1","Event 2",123,4567,890, ...
-    // 2018-7-25,<sys-prof 1>,"Component 2","Event 1",123,4567,890, ...
-    // 2018-7-25,<sys-prof 2>,"Component 2","Event 3",123,4567,890, ....
-    INT_RANGE_HISTOGRAM = 4;
+    // 2018-7-25,<sys-prof 1>,54321,"Component 1","Event 1",123,4567,890, ...
+    // 2018-7-25,<sys-prof 2>,65432,"Component 1","Event 2",123,4567,890, ...
+    // 2018-7-25,<sys-prof 1>,54321,"Component 2","Event 1",123,4567,890, ...
+    // 2018-7-25,<sys-prof 2>,65432,"Component 2","Event 3",123,4567,890, ....
+    IN_PROCESS_GLOBAL_HISTOGRAM = 5;
 
     // Gives the approximate distribution of the most commonly used strings in a
     // specific context specified by comments in the owning MetricDefinition.
@@ -209,7 +295,9 @@ message ReportDefinition{
     //
     // Report fields:
     //   - date
-    //   - systemProfile
+    //   - system_profile
+    //   - obs_count # The total number of observations received for that date
+    //                 and system profile.
     //   - string # The string that was used
     //   - count # An estimate of the total number of times the string was used
     //           # for the given date, over devices with that system profile.
@@ -217,16 +305,16 @@ message ReportDefinition{
     //
     // Example report:
     //
-    // Date, SystemProfile, String, Count, std_err
-    // ------------------------------------------
-    // 2018-7-25,<sys-prof 1>,"www.alpha.com", 12345, 1.3
-    // 2018-7-25,<sys-prof 1>,"www.beta.com", 23456, 1.3
-    // 2018-7-25,<sys-prof 2>,"www.gamma.com", 34567, 1.3
-    // 2018-7-25,<sys-prof 2>,"www.delta.com", 78901, 1.3
+    // Date, SystemProfile, ObsCount, String, Count, StdErr
+    // -----------------------------------------------------
+    // 2018-7-25,<sys-prof 1>,54321,"www.alpha.com", 12345, 1.3
+    // 2018-7-25,<sys-prof 1>,54321,"www.beta.com", 23456, 1.3
+    // 2018-7-25,<sys-prof 2>,65432,"www.gamma.com", 34567, 1.3
+    // 2018-7-25,<sys-prof 2>,65432,"www.delta.com", 78901, 1.3
     //
     // Note that the report will only include the most frequently used strings,
     // the so-called "heavy-hitters."
-    HIGH_FREQUENCY_STRING_COUNTS = 5;
+    HIGH_FREQUENCY_STRING_COUNTS = 6;
 
     // Gives the counts of sufficiently frequently used strings in a specific
     // context specified by comments in the owning MetricDefinition.
@@ -243,26 +331,227 @@ message ReportDefinition{
     //     Encoding: Forculus threshold encryption
     //     Observation type: ForculusObservation
     //
-    // ReportDefintion fields particular to this type:
+    // ReportDefinition fields particular to this type:
     //   - threshold # The number of distinct devices that must log a string
     //               # before that string my be decrypted on the server.
     //
     // Report fields:
     //   - date
-    //   - systemProfile
+    //   - system_profile
+    //   - obs_count # The total number of observations received for that
+    //                 date and system profile.
     //   - string # The string that was used
     //   - count # The total number of times the string was used
     //           # for the given date, over devices with that system profile.
     //
     // Example report:
     //
-    // Date, SystemProfile, String, Count, std_err
-    // ------------------------------------------
-    // 2018-7-25,<sys-prof 1>,"xhyeijly" ,12345
-    // 2018-7-25,<sys-prof 1>,"oywmhdyoj"  ,23456
-    // 2018-7-25,<sys-prof 2>,"25dj#^&" ,34567
-    // 2018-7-25,<sys-prof 2>,"dhaukkdi" ,8901
-    STRING_COUNTS_WITH_THRESHOLD = 6;
+    // Date, SystemProfile, ObsCount, String, Count
+    // -------------------------------------------------
+    // 2018-7-25,<sys-prof 1>,54321,"xhyeijly" ,12345
+    // 2018-7-25,<sys-prof 1>,54321,"oywmhdyoj"  ,23456
+    // 2018-7-25,<sys-prof 2>,65432,"25dj#^&" ,34567
+    // 2018-7-25,<sys-prof 2>,65432,"dhaukkdi" ,8901
+    STRING_COUNTS_WITH_THRESHOLD = 7;
+
+    // For each of a set of events, gives the estimated number of unique
+    // devices on which that event occurred during a rolling window.
+    // Supports the use of local differential privacy.
+    //
+    // Supported Input Types:
+    //   - Metric type: EVENT_OCCURRED
+    //   - Encoding: Basic RAPPOR
+    //   - Observation type: BasicRapporObservation
+    //
+    // ReportDefinition fields particular to this type:
+    //   - local_privacy_noise_level # Gives Basic RAPPOR parameters
+    //   - window_sizes # a list of window sizes in days
+    //
+    // Report fields:
+    //   - date # The date on which the events occurred, as measured on
+    //            the device.
+    //   - system_profile # One or more fields describing the profile of
+    //                      the system on which the events occurred.
+    //   - window_size # The size of the rolling window in days.
+    //   - obs_count # The number of Observations included in the report
+    //                 row. Expected to depend only on date, window size,
+    //                 and system profile.
+    //   - event     # The name of the event type.
+    //   - unique_actives # The estimated number of unique devices on
+    //                      which the event occurred at least once during
+    //                      the window of size window_size ending on date.
+    //   - std_err # The standard error in the value of the unique_actives
+    //               estimate.
+    //
+    // Example report:
+    //
+    // Date,SystemProfile,WindowSize,ObsCount,Event,UniqueActives,StdErr
+    // -----------------------------------------------------------------
+    // 2018-7-25, <sys-prof-1>, 30, 54321, "Event 1", 321, 1.3
+    // 2018-7-25, <sys-prof-2>, 30, 4321,  "Event 1", 99,  1.5
+    // 2018-7-25, <sys-prof-1>, 7,  65432, "Event 1", 123, 1.1
+    // 2018-7-25, <sys-prof-2>, 7,  6321,  "Event 1", 245, 1.8
+    // 2018-7-25, <sys-prof-1>, 30, 54321, "Event 2", 421, 1.3
+    // 2018-7-25, <sys-prof-2>, 30, 4321,  "Event 2", 145, 1.5
+    // 2018-7-25, <sys-prof-1>, 7,  65432, "Event 2", 234, 1.1
+    // 2018-7-25, <sys-prof-2>, 7,  6321,  "Event 2", 456, 1.8
+    UNIQUE_ACTIVES_IN_WINDOW = 8;
+
+    // Gives summary statistics for the aggregates of a numeric metric
+    // of one or more event types, per component, per device, over a
+    // rolling window.
+    //
+    // Supported Input Types:
+    //   - Metric type: EVENT_COUNT, ELAPSED_TIME, FRAME_RATE,
+    //                  MEMORY_USAGE
+    //   - Encoding: component name is hashed
+    //   - Observation type: IntegerEventObservation
+    //
+    // ReportDefinition fields particular to this type:
+    //   - window_sizes      # A list of window sizes in days
+    //   - event_to_day_agg  # The function used to produce daily
+    //                        aggregates from events
+    //   - day_to_window_agg # The function used to produce aggregates
+    //                         over a window from daily aggregates
+    //   - candidate_list    # A list of all known component names.
+    //   - candidate_file    # A file containing all known component
+    //                         names.
+    //
+    // Report fields:
+    //   - date # The latest date on which events included in the
+    //            report occurred, as measured on the device.
+    //   - system_profile # One or more fields describing the profile
+    //                      of the system on which the events occurred.
+    //   - window_size    # The size of the rolling window in days.
+    //   - obs_count      # The number of Observations included in the
+    //                      report row. Expected to depend only on date,
+    //                      window size, and system profile.
+    //   - component      # The name of the component.
+    //   - event_type     # The name of the event type.
+    //   - mean, median...# Statistics of the Observation values, for
+    //                      that system profile, for that event type,
+    //                      for the window of that size ending on that
+    //                      date.
+    //
+    // Example report:
+    //
+    // Date,SystemProfile,WindowSize,ObsCount,Component,Event,Mean,...
+    // -----------------------------------------------------------------
+    // 2018-7-25, <sys-prof-1>, 30, 54321, "Component 1","Event 1", 321
+    // 2018-7-25, <sys-prof-2>, 30, 4321,  "Component 1","Event 1", 99
+    // 2018-7-25, <sys-prof-1>, 7,  65432, "Component 1","Event 1", 123
+    // 2018-7-25, <sys-prof-2>, 7,  6321,  "Component 1","Event 1", 245
+    // 2018-7-25, <sys-prof-1>, 30, 54321, "Component 1","Event 2", 421
+    // 2018-7-25, <sys-prof-2>, 30, 4321,  "Component 1","Event 2", 145
+    // 2018-7-25, <sys-prof-1>, 7,  65432, "Component 1","Event 2", 234
+    // 2018-7-25, <sys-prof-2>, 7,  6321,  "Component 1","Event 2", 456
+    PER_DEVICE_NUMERIC_METRIC_IN_WINDOW_STATISTICS = 10;
+
+    // Gives a histogram of the values of a numeric metric of one or more
+    // event types, per component, per device, over a rolling window.
+    // Histogram buckets are chosen automatically by the analyzer.
+    //
+    // Supported Input Types:
+    //   - Metric type: EVENT_COUNT, ELAPSED_TIME, FRAME_RATE,
+    //                  MEMORY_USAGE
+    //     Encoding: component string is hashed
+    //     Observation type: IntegerEventObservation
+    //
+    // ReportDefinition fields particular to this type:
+    //   - window_sizes      # A list of window sizes in days.
+    //   - event_to_day_agg  # The function used to produce daily
+    //                         aggregates from events
+    //   - day_to_window_agg # The function used to produce aggregates
+    //                         over a window from daily aggregates
+    //   - candidate_list    # A list of all known component names.
+    //   - candidate_file    # A file containing all known component
+    //                        names.
+    //
+    // Report fields:
+    //   - date # The latest date on which events included in the
+    //            report occured, as measured on the device
+    //   - system_profile # One or more fields describing the profile
+    //                      of the system on which the events occurred.
+    //   - window_size    # The size of the rolling window in days.
+    //   - obs_count      # The number of Observations included in the
+    //                      report row. Expected to depend only on date,
+    //                      window size, and system profile.
+    //   - component      # The name of the component.
+    //   - event_type     # The name of the event type.
+    //   - int_buckets    # List of integer-range bucket endpoints.
+    //   - bucket_count-1, bucket_count-2,...
+    //         # The total count of those numeric values that fall into
+    //         # bucket n, for that event type, for that component, for the
+    //         # window of that size ending on that date,  over devices with
+    //         # that system profile.
+    //
+    // Example report:
+    //
+    // Date,SystemProfile,WindowSize,ObsCount,Component,EventType,
+    //                                         Buckets,BucketCount-1,....
+    // ------------------------------------------------------------------
+    // 2018-7-25, <sys-prof-1>, 30, 54321, "Component 1","Event 1",
+    //                                         [0, 10, 20], 5432,.....
+    // 2018-7-25, <sys-prof-2>, 30, 4321,  "Component 1","Event 1",
+    //                                         [2, 4, 6], 321,....
+    // 2018-7-25, <sys-prof-1>, 7,  65432, "Component 1","Event 1",
+    //                                         [3, 10, 15], 4321, .....
+    // 2018-7-25, <sys-prof-2>, 7,  6321,  "Component 1","Event 1", 245
+    //                                         [50, 100, 150], 543, ...
+    PER_DEVICE_NUMERIC_METRIC_IN_WINDOW_HISTOGRAM = 11;
+
+    // Gives a histogram of the values of a numeric metric of one or more event
+    // types, per device, associated with one or more components, over a
+    // rolling window.
+    //
+    // Histogram buckets must be specified in the Report Definition.
+    // Observation are encoded using Basic RAPPOR. If good bucket ranges are
+    // not known, use NUMERIC_METRIC_GLOBAL_HISTOGRAM instead of or in addition
+    // to this ReportType. If reporting a metric of INT_HISTOGRAM type, use
+    // IN_PROCESS_GLOBAL_HISTOGRAM.
+    //
+    // Supported Input Types:
+    //   - Metric types: EVENT_COUNT, ELAPSED_TIME, FRAME_RATE, MEMORY_USAGE
+    //     Encoding: component name is hashed, values are bucketed, buckets
+    //               are encoded with Basic RAPPOR
+    //     Observation type: BasicRapporObservation
+    //
+    // ReportDefinition fields particular to this type:
+    //   - local_privacy_noise_level # Basic RAPPOR parameters
+    //   - window_sizes    # A list of window sizes in days.
+    //   - event_to_day_agg # The function used to produce daily
+    //                        aggregates.
+    //   - day_to_window_agg # The function used to produce aggregates over
+    //                         a window from daily aggregates.
+    //   - candidate_list  # All known component names
+    //   - candidate_file  # File with all known component names
+    //   - int_buckets # Definition of integer-range buckets for histogram
+    //
+    // Report fields:
+    //   - date # The latest date on which events included in the report
+    //            occurred, as measured on the device.
+    //   - system_profile # One or more fields describing the profile
+    //                      of the system on which the events occurred.
+    //   - obs_count  # The number of Observations included in the histogram.
+    //   - event_type # The name of the event type.
+    //   - component  # The name of the component.
+    //   - bucket_count-1, bucket_count-2,...
+    //         # The estimated total count of those numeric values in
+    //         # bucket n, for that event type, for that component, on that
+    //         # date, over devices with that system profile.
+    //   - std_err-1, std_err-2,...
+    //         # The estimated standard error of the count in bucket n.
+    //
+    // Example report:
+    //
+    // Date,SystemProfile,WindowSize,ObsCount,Component,Event,BucketCount-1,..,
+    //                                                             StdErr-1,..
+    // ------------------------------------------------------------------------
+    // 2018-7-25,<sys-prof 1>,30,54321,"Component 1","Event 1",123,...,1.3,...
+    // 2018-7-25,<sys-prof 2>,30,65432,"Component 1","Event 2",123,...,1.1,...
+    // 2018-7-25,<sys-prof 1>,30,54321,"Component 2","Event 1",123,...,1.3,...
+    // 2018-7-25,<sys-prof 2>,30,65432,"Component 2","Event 3",123,...,1.1,...
+    PER_DEVICE_NUMERIC_METRIC_IN_WINDOW_HISTOGRAM_WITH_PRIVACY = 12;
 
     // Gives a raw dump of the Observations for a day of one of the numeric
     // performance metrics.
@@ -271,10 +560,10 @@ message ReportDefinition{
     //   - Metric types: ELAPSED_TIME, FRAME_RATE, MEMORY_USAGE
     //     Encoding: component name is hashed
     //     Observation type: IntegerEventObservation
-    //     Observation value field: respectiely, duration_microseconds
+    //     Observation value field: respectively, duration_microseconds
     //                              round(fps * 100), bytes
     //
-    // ReportDefintion fields particular to this type:
+    // ReportDefinition fields particular to this type:
     //   - candidate_list # All known component names
     //   - candidate_file # File with all known component names
     //
