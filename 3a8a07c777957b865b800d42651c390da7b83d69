@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68a12fd9_d1ad08a5",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T06:12:49Z",
+      "side": 1,
+      "message": "Two comments:\n(a) Do you have a way of making sure that the user has not explicitly entered an ID so that the ID does not come from the hash of the name?\nIf the user does this then this error message will not tell them how to resolve the issue.\n\n(b) In the very rare case that two names hash to the same ID, the wording of this message may be confusing. How about instead of \"have conflicting ids\" saying \"hash to the same metric ID\"?",
+      "range": {
+        "startLine": 24,
+        "startChar": 50,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "3a8a07c777957b865b800d42651c390da7b83d69",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4778cd8_9b569f06",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T06:12:49Z",
+      "side": 1,
+      "message": "Same comments (a) and (b) as above.",
+      "range": {
+        "startLine": 43,
+        "startChar": 33,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "3a8a07c777957b865b800d42651c390da7b83d69",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
