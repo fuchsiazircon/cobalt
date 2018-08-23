@@ -22,6 +22,30 @@
       "revId": "91ac3bc2a76cc60275a4ea2d0abea9f8b657f2b9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3b7aae7_3d265d40",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-23T22:15:39Z",
+      "side": 1,
+      "message": "My feeling is that we can do -O3 for either all of the String RAPPOR code or some subset of it. \n\nBut do we want to take advantage of optimizations for the rest of the Cobalt C++ code as well?",
+      "parentUuid": "5d50af04_e922fe73",
+      "range": {
+        "startLine": 29,
+        "startChar": 49,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "91ac3bc2a76cc60275a4ea2d0abea9f8b657f2b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
