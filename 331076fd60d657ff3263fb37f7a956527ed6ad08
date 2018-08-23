@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ca1d946_0ef64a03",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T22:00:41Z",
+      "side": 1,
+      "message": "Let\u0027s use -02 maybe?",
+      "range": {
+        "startLine": 29,
+        "startChar": 50,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "331076fd60d657ff3263fb37f7a956527ed6ad08",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6894f73_cd021b08",
+        "filename": "config/client_config.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T22:00:41Z",
+      "side": 1,
+      "message": "Please add comments explaining why this is being forward declared.",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 11
+      },
+      "revId": "331076fd60d657ff3263fb37f7a956527ed6ad08",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
