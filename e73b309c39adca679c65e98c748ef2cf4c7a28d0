@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9413254_1e70bd98",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-23T23:07:34Z",
+      "side": 1,
+      "message": "Two comments:\n\n(1) So you decided to go with O3 instead of O2?\n(2) This doesn\u0027t include lossmin which I think was a big part of what Bazyli wanted.",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "e73b309c39adca679c65e98c748ef2cf4c7a28d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
