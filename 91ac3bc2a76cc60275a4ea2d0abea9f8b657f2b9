@@ -46,6 +46,30 @@
       "revId": "91ac3bc2a76cc60275a4ea2d0abea9f8b657f2b9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f44a3741_961f3ddc",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-08-23T22:18:03Z",
+      "side": 1,
+      "message": "Maybe we should be conservative and first just enable optimizations just in RAPPOR files, or even just in linear algebra files (e.g. lossmin)?",
+      "parentUuid": "5d50af04_e922fe73",
+      "range": {
+        "startLine": 29,
+        "startChar": 49,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "91ac3bc2a76cc60275a4ea2d0abea9f8b657f2b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
