@@ -1,0 +1,368 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "tools/test_app2/test_app.h"
+
+#include <libgen.h>
+
+#include <chrono>
+#include <fstream>
+#include <memory>
+#include <string>
+#include <thread>
+#include <utility>
+#include <vector>
+
+#include "./observation.pb.h"
+#include "analyzer/analyzer_service/analyzer.grpc.pb.h"
+#include "config/cobalt_config.pb.h"
+#include "config/encoding_config.h"
+#include "encoder/envelope_maker.h"
+#include "encoder/memory_observation_store.h"
+#include "encoder/shipping_manager.h"
+#include "encoder/system_data.h"
+#include "gflags/gflags.h"
+#include "glog/logging.h"
+#include "logger/encoder.h"
+#include "util/clearcut/curl_http_client.h"
+#include "util/pem_util.h"
+
+namespace cobalt {
+
+using config::EncodingRegistry;
+using encoder::ClearcutV1ShippingManager;
+using encoder::ClientSecret;
+using encoder::MemoryObservationStore;
+using encoder::ShippingManager;
+using encoder::SystemData;
+using encoder::SystemDataInterface;
+using logger::Encoder;
+using logger::Logger;
+using logger::LoggerInterface;
+using logger::ProjectContext;
+using util::EncryptedMessageMaker;
+using util::PemUtil;
+
+DEFINE_string(mode, "interactive",
+              "This program may be used in 3 modes: 'interactive', "
+              "'send-once', 'automatic'");
+
+DEFINE_string(analyzer_pk_pem_file, "",
+              "Path to a file containing a PEM encoding of the public key of "
+              "the Analyzer used for Cobalt's internal encryption scheme. If "
+              "not specified then no encryption will be used.");
+DEFINE_string(shuffler_pk_pem_file, "",
+              "Path to a file containing a PEM encoding of the public key of "
+              "the Shuffler used for Cobalt's internal encryption scheme. If "
+              "not specified then no encryption will be used.");
+
+DEFINE_string(config_bin_proto_path, "",
+              "Path to the serialized CobaltConfig proto from which the "
+              "configuration is to be read. (Optional)");
+
+DEFINE_string(clearcut_endpoint, "https://jmt17.google.com/log",
+              "The URL to send clearcut requests to.");
+
+namespace {
+class RealLoggerFactory : public LoggerFactory {
+ public:
+  virtual ~RealLoggerFactory() = default;
+
+  RealLoggerFactory(
+      std::unique_ptr<EncryptedMessageMaker> observation_encrypter,
+      std::unique_ptr<EncryptedMessageMaker> envelope_encrypter,
+      std::shared_ptr<ProjectContext> project_context,
+      std::unique_ptr<MemoryObservationStore> observation_store,
+      std::unique_ptr<ClearcutV1ShippingManager> shipping_manager,
+      std::unique_ptr<SystemDataInterface> system_data)
+      : observation_encrypter_(std::move(observation_encrypter)),
+        envelope_encrypter_(std::move(envelope_encrypter)),
+        project_context_(std::move(project_context)),
+        observation_store_(std::move(observation_store)),
+        shipping_manager_(std::move(shipping_manager)),
+        system_data_(std::move(system_data)) {}
+
+  std::unique_ptr<LoggerInterface> NewLogger() override {
+    encoder_.reset(
+        new Encoder(ClientSecret::GenerateNewSecret(), system_data_.get()));
+    return std::unique_ptr<LoggerInterface>(
+        new Logger(encoder_.get(), &observation_store_, &shipping_manager_,
+                   &observation_encrypter_, &project_context_));
+  }
+
+ private:
+  std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
+  std::unique_ptr<EncryptedMessageMaker> envelope_encrypter_;
+  std::shared_ptr<ProjectContext> project_context_;
+  std::unique_ptr<MemoryObservationStore> observation_store_;
+  std::unique_ptr<ClearcutV1ShippingManager> shipping_manager_;
+  std::unique_ptr<SystemDataInterface> system_data_;
+  std::unique_ptr<Encoder> encoder_;
+};
+
+// Returns the path to the standard Cobalt configuration based on the presumed
+// location of this binary.
+std::string FindCobaltConfigProto(char* argv[]) {
+  char path[PATH_MAX], path2[PATH_MAX];
+
+  // Get the directory of this binary.
+  if (!realpath(argv[0], path)) {
+    LOG(FATAL) << "realpath(): " << argv[0];
+  }
+  char* dir = dirname(path);
+  // Set the relative path to the registry.
+  snprintf(path2, sizeof(path2),
+           "%s/../../config/third_party/config/cobalt_config.binproto", dir);
+
+  // Get the absolute path to the registry.
+  if (!realpath(path2, path)) {
+    LOG(FATAL) << "Computed path to serialized CobaltConfig is invalid: "
+               << path;
+  }
+
+  return path;
+}
+
+// Parses the mode flag.
+TestApp::Mode ParseMode() {
+  if (FLAGS_mode == "interactive") {
+    return TestApp::kInteractive;
+  }
+  if (FLAGS_mode == "send-once") {
+    return TestApp::kSendOnce;
+  }
+  if (FLAGS_mode == "automatic") {
+    return TestApp::kAutomatic;
+  }
+  LOG(FATAL) << "Unrecognized mode: " << FLAGS_mode;
+}
+
+// Reads the specified serialized CobaltConfig proto. Returns a ProjectContext
+// containing the read config and the values of the -customer and
+// -project flags.
+std::shared_ptr<ProjectContext> LoadProjectContext(
+    const std::string& config_bin_proto_path) {
+  VLOG(2) << "Loading Cobalt configuration from " << config_bin_proto_path;
+
+  std::ifstream config_file_stream;
+  config_file_stream.open(config_bin_proto_path);
+  CHECK(config_file_stream)
+      << "Could not open cobalt config proto file: " << config_bin_proto_path;
+
+  // Parse the cobalt config file.
+  cobalt::CobaltConfig cobalt_config;
+  CHECK(cobalt_config.ParseFromIstream(&config_file_stream))
+      << "Could not parse the cobalt config proto file: "
+      << config_bin_proto_path;
+
+
+  // TODO(rudominer) Fix me.
+  return std::shared_ptr<ProjectContext>(new ProjectContext(
+      FLAGS_customer_id, FLAGS_project_id, FLAGS_customer_name, metric_registry, encoding_registry));
+}
+
+}  // namespace
+
+std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(int argc, char* argv[]) {
+  std::string config_bin_proto_path = FLAGS_config_bin_proto_path;
+  // If no path is given, try to deduce it from the binary location.
+  if (config_bin_proto_path == "") {
+    config_bin_proto_path = FindCobaltConfigProto(argv);
+  }
+
+  std::shared_ptr<encoder::ProjectContext> project_context =
+      LoadProjectContext(config_bin_proto_path);
+
+  auto mode = ParseMode();
+
+  auto analyzer_encryption_scheme = EncryptedMessage::NONE;
+  std::string analyzer_public_key_pem = "";
+  if (FLAGS_analyzer_pk_pem_file.empty()) {
+    VLOG(2) << "WARNING: Encryption of Observations to the Analzyer not being "
+               "used. Pass the flag -analyzer_pk_pem_file";
+  } else if (ReadPublicKeyPem(FLAGS_analyzer_pk_pem_file,
+                              &analyzer_public_key_pem)) {
+    analyzer_encryption_scheme = EncryptedMessage::HYBRID_ECDH_V1;
+  }
+  auto shuffler_encryption_scheme = EncryptedMessage::NONE;
+  std::string shuffler_public_key_pem = "";
+  if (FLAGS_shuffler_pk_pem_file.empty()) {
+    VLOG(2) << "WARNING: Encryption of Envelopes to the Shuffler not being "
+               "used. Pass the flag -shuffler_pk_pem_file";
+  } else if (ReadPublicKeyPem(FLAGS_shuffler_pk_pem_file,
+                              &shuffler_public_key_pem)) {
+    shuffler_encryption_scheme = EncryptedMessage::HYBRID_ECDH_V1;
+
+    std::unique_ptr<SystemDataInterface> system_data(
+        new SystemData("test_app"));
+
+    auto observation_encrypter = std::make_unique<EncrptedMessageMaker>(
+        analyzer_public_key_pem, analyzer_scheme);
+    auto envelope_encrypter = std::make_unique<EncrptedMessageMaker>(
+        shuffler_public_key_pem, shuffler_scheme);
+
+    auto observation_store = std::make_unique<MemoryObservationStore>(
+        kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal);
+
+    auto shipping_manager = std::make_unique<ClearcutV1ShippingManager>(
+        schedule_params, observation_store.get(), envelope_encrypter_.get(),
+        std::make_unique<clearcut::ClearcutUploader>(
+            FLAGS_clearcut_endpoint,
+            std::make_unique<util::clearcut::CurlHTTPClient>()));
+
+    std::unique_ptr<LoggerFactory> logger_factory(new RealLoggerFactory(
+        std::move(observation_encrypter), std::move(envelope_encrypter),
+        project_context, std::move(observation_store),
+        std::move(shipping_manager), std::move(system_data)));
+
+    std::unique_ptr<TestApp> test_app(new TestApp(
+        std::move(logger_factory), project_context, mode, &std::cout));
+
+    test_app->set_metric(FLAGS_metric);
+    return test_app;
+  }
+
+  TestApp::TestApp(std::unique_ptr<LoggerFactory> logger_factory,
+                   std::shared_ptr<Logger::ProjectContext> project_context,
+                   Mode mode, std::ostream * ostream)
+      : logger_factory_(std::move(logger_factory)),
+        project_context_(project_context),
+        mode_(mode),
+        ostream_(ostream) {}
+
+  bool TestApp::ProcessCommand(const std::vector<std::string>& command) {
+    if (command.empty()) {
+      return true;
+    }
+
+    if (command[0] == "help") {
+      PrintHelp(ostream_);
+      return true;
+    }
+
+    if (command[0] == "log") {
+      Log(command);
+      return true;
+    }
+
+    if (command[0] == "ls") {
+      ListParameters();
+      return true;
+    }
+
+    if (command[0] == "send") {
+      Send(command);
+      return true;
+    }
+
+    if (command[0] == "set") {
+      SetParameter(command);
+      return true;
+    }
+
+    if (command[0] == "show") {
+      Show(command);
+      return true;
+    }
+
+    if (command[0] == "quit") {
+      return false;
+    }
+
+    *ostream_ << "Unrecognized command: " << command[0] << std::endl;
+
+    return true;
+  }
+
+  // We know that command[0] = "log"
+  void TestApp::Log(const std::vector<std::string>& command) {
+    if (command.size() < 2) {
+      *ostream_ << "Malformed log command. Expected <num> argument after 'log'."
+                << std::endl;
+      return;
+    }
+
+    int64_t num_clients;
+    if (!ParseInt(command[1], true, &num_clients)) {
+      return;
+    }
+    if (num_clients <= 0) {
+      *ostream_ << "Malformed log command. <num> must be positive: "
+                << num_clients << std::endl;
+      return;
+    }
+
+    if (command.size() < 3) {
+      *ostream_ << "Malformed log command. Expected log method to be specified "
+                   "after <num>."
+                << std::endl;
+      return;
+    }
+
+    if (command[2] == "event") {
+      LogEvent(const std::vector<std::string>& command)
+    }
+
+    *ostream_ << "Unrecognized log method specified: " << command[2]
+              << std::endl;
+    return;
+  }
+
+  // We know that command[0] = "log", command[1] = <num_clients>
+  void TestApp::LogEvent(uint64_t num_clients,
+                         const std::vector<std::string>& command) {
+    if (command.size() !3) {
+      *ostream_ << "Malformed log event command. Expected exactly one more "
+                   "argument for <event_type_index>."
+                << std::endl;
+      return;
+    }
+
+    int64_t event_type_index;
+    if (!ParseInt(command[2], true, &event_type_index)) {
+      return;
+    }
+    if (event_type_index < 0) {
+      *ostream_ << "Malformed log event command. <event_type_index> must be "
+                   "non-negative: "
+                << event_type_index << std::endl;
+      return;
+    }
+
+    LogEvent(num_clients, event_type_index);
+  }
+
+  void TestApp::LogEvent(size_t num_clients, uint32_t event_type_index) {
+    for (size_t i = 0; i < num_clients; i++) {
+      auto logger = logger_factory_->NewLogger();
+      auto result = logger->LogEvent(metric_id_, event_type_index);
+      if (result.status != Logger::kOK) {
+        LOG(ERROR) << "LogEvent() failed with status " << result.status
+                   << ". metric=" << metric_name
+                   << ". event_type_index=" << event_type_index;
+        break;
+      }
+    }
+  }
+
+  bool TestApp::ParseInt(const std::string& str, bool complain, int64_t* x) {
+    CHECK(x);
+    std::istringstream iss(str);
+    iss >> *x;
+    char c;
+    if (iss.fail() || iss.get(c)) {
+      if (complain) {
+        if (mode_ == kInteractive) {
+          *ostream_ << "Expected positive integer instead of " << str << "."
+                    << std::endl;
+        } else {
+          LOG(ERROR) << "Expected positive integer instead of " << str;
+        }
+      }
+      return false;
+    }
+    return true;
+  }
+
+}  // namespace cobalt
