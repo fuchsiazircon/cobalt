@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec8b088c_5f0ad7d0",
+        "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-08-24T17:08:48Z",
+      "side": 1,
+      "message": "Not sure, but now we are always sending to both so maybe change \"or\" to \"and\"?",
+      "range": {
+        "startLine": 589,
+        "startChar": 49,
+        "endLine": 589,
+        "endChar": 74
+      },
+      "revId": "905ad09425c538fb58e00e248310cb74833257ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd467c0a_35cd9370",
+        "filename": "tools/test_app/test_app.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-08-24T17:08:48Z",
+      "side": 1,
+      "message": "Do you now want to check that the shuffler flag is not empty? Maybe now \u0026\u0026/\"and\" is better?",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 66
+      },
+      "revId": "905ad09425c538fb58e00e248310cb74833257ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
