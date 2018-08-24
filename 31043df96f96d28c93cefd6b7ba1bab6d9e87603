@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "87d0a9d8_554c9319",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-08-24T02:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f288fa_d3c3457c",
+      "range": {
+        "startLine": 51,
+        "startChar": 34,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "31043df96f96d28c93cefd6b7ba1bab6d9e87603",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a73fbb9_c2494c98",
         "filename": "algorithms/rappor/rappor_analyzer.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "167d1eba_3a0ffe97",
+        "filename": "algorithms/rappor/rappor_analyzer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-08-24T02:10:44Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "0a73fbb9_c2494c98",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 32
+      },
+      "revId": "31043df96f96d28c93cefd6b7ba1bab6d9e87603",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "921122fc_51b9d397",
         "filename": "algorithms/rappor/rappor_analyzer_test.cc",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2018-08-23T22:14:52Z",
       "side": 1,
       "message": "Is this used in rappor_analyzer_unit_tests.cc. If so then you should not be logging so verbosely. If not then you can move it out of this file and move it into rappor_analyzer_manual_tests.cc",
+      "range": {
+        "startLine": 315,
+        "startChar": 2,
+        "endLine": 315,
+        "endChar": 5
+      },
+      "revId": "31043df96f96d28c93cefd6b7ba1bab6d9e87603",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f3e279_0b8353e0",
+        "filename": "algorithms/rappor/rappor_analyzer_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-08-24T02:10:44Z",
+      "side": 1,
+      "message": "Actually, at the moment this code is not called anywhere because it checks the correctness of a run of minimizer, but now analyze is more complicated. I may use it in some other tests.",
+      "parentUuid": "921122fc_51b9d397",
       "range": {
         "startLine": 315,
         "startChar": 2,
