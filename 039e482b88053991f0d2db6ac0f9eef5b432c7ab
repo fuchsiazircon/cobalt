@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0b00db5_561111b5",
+        "filename": "logger/logger_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-24T18:58:20Z",
+      "side": 1,
+      "message": "nit: fix spelling of Observations here and in other references to this function",
+      "revId": "039e482b88053991f0d2db6ac0f9eef5b432c7ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab17a6c8_affff4ce",
+        "filename": "logger/logger_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-24T18:58:20Z",
+      "side": 1,
+      "message": "nit: fix spelling of Observation here and in other references to this function",
+      "revId": "039e482b88053991f0d2db6ac0f9eef5b432c7ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
