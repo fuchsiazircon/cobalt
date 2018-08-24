@@ -26,11 +26,10 @@ class Project {
   Project(uint32_t customer_id, uint32_t project_id, std::string customer_name,
           std::string project_name, ReleaseStage release_stage);
 
-  uint32_t customer_id() const { return customer_id_; }
-  uint32_t project_id() const { return project_id_; }
-  const std::string customer_name() const { return customer_name_; }
-  const std::string project_name() const { return project_name_; }
-  ReleaseStage release_stage() const { return release_stage_; }
+  uint32_t customer_id() const { return project_context_->project()->customer_id(); }
+  uint32_t project_id() const { return project_context_->project()->project_id(); }
+  const std::string customer_name() const { return project_context_->project()->customer_name(); }
+  const std::string project_name() const { return project_context_->project()->roject_name(); }
 
   const std::string DebugString() const;
 
