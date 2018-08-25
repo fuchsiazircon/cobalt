@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "13acf3ca_4e0712e9",
+        "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-25T00:02:15Z",
+      "side": 1,
+      "message": "Thanks, fixed. We always send to the Shuffler now. The wording used to mean send directly to the Shuffler or directly to the Analyzer.",
+      "parentUuid": "ec8b088c_5f0ad7d0",
+      "range": {
+        "startLine": 589,
+        "startChar": 49,
+        "endLine": 589,
+        "endChar": 74
+      },
+      "revId": "905ad09425c538fb58e00e248310cb74833257ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd467c0a_35cd9370",
         "filename": "tools/test_app/test_app.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "905ad09425c538fb58e00e248310cb74833257ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0406c8d7_6536051a",
+        "filename": "tools/test_app/test_app.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-25T00:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd467c0a_35cd9370",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 66
+      },
+      "revId": "905ad09425c538fb58e00e248310cb74833257ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
