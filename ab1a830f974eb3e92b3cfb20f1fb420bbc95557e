@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16a1af5e_bf41c048",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-25T01:17:38Z",
+      "side": 1,
+      "message": "Keep line length to 80 please, here and below.",
+      "range": {
+        "startLine": 267,
+        "startChar": 80,
+        "endLine": 267,
+        "endChar": 82
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f6b9783_9b0764df",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-25T01:17:38Z",
+      "side": 1,
+      "message": "I think the encoding you have in mind is slightly different than what I call Basic RAPPOR. It is true that you are taking a bit-vector and randomly flipping the bits, just like in Basic RAPPOR. But in what I call Basic RAPPOR you start with a one-hot bit vector and in your case you do not. There is one significant difference: In my version of Basic RAPPOR the bit positions are not statistically independent but in your version of Basic RAPPOR they are. This only leads to a slight difference in how we might want to process it. But I think it means we need to give your encoding a different name so we can keep the two clear. How about if we call your encoding: \"Bit RAPPOR\" or \"Bit Vector RAPPOR\". I think you should write a short (1-2 page) design doc (or Tex-up a short paper if you prefer) explaining clearly what your encoding is and refer to that write-up here.",
+      "range": {
+        "startLine": 285,
+        "startChar": 21,
+        "endLine": 285,
+        "endChar": 33
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bc57d13_6a49b3b0",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-25T01:17:38Z",
+      "side": 1,
+      "message": "The way you have it currently written you would need a different Observation type because you would need to carry the window size too. But actually I don\u0027t think you should carry the window size anyway. See my comment below.",
+      "range": {
+        "startLine": 286,
+        "startChar": 29,
+        "endLine": 286,
+        "endChar": 51
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b10ed23d_f7e3d56d",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-25T01:17:38Z",
+      "side": 1,
+      "message": "Please include this in this CL.",
+      "range": {
+        "startLine": 290,
+        "startChar": 11,
+        "endLine": 290,
+        "endChar": 23
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5320191d_ddf561f5",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-25T01:17:38Z",
+      "side": 1,
+      "message": "\"UniqueDevices\" might be a better name? Do you have a use-case for including this in the report? Without this the report says \"You have 2,000 unique 30-day actives of your feature.\" With this the report says \"You have 2,000 unique 30-actives of your feature out of 2500 unique 30-day actives of Fuchsia\". The former is easier to grok. But if you see a good use for this field I\u0027m not necessarily opposed to it.",
+      "range": {
+        "startLine": 309,
+        "startChar": 40,
+        "endLine": 309,
+        "endChar": 48
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd1045e4_cbf50f97",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-25T01:17:38Z",
+      "side": 1,
+      "message": "I think it would be better if instead of this each ReportDefinition defined a single WindowSize, not a list of sizes. If a user wants both a 10-day and 30-day active report then they simply define two different reports for the same Metric. Then you don\u0027t need this column. I can\u0027t see why people will want the data mixed together anyway.",
+      "range": {
+        "startLine": 309,
+        "startChar": 27,
+        "endLine": 309,
+        "endChar": 38
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9745a12a_6282638a",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-25T01:17:38Z",
+      "side": 1,
+      "message": "For now at least let\u0027s just have two broad categories: Immediate and locally-aggregated. So then Raw dump report types would be included in the Immediate category and so your new report types would go below the Raw dump report types.",
+      "range": {
+        "startLine": 321,
+        "startChar": 28,
+        "endLine": 321,
+        "endChar": 48
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
