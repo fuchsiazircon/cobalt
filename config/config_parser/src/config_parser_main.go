@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 // This file contains a program that reads cobalt configuration in a YAML format
-// and outputs it as a CobaltConfig serialized protocol buffer.
+// and outputs it as a ProjectConfigYaml serialized protocol buffer.
 
 package main
 
