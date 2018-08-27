@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8111215_5868252a",
+        "filename": "config/cobalt_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-27T20:59:41Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly about this but my suggestion would be to drop the use of \"YAML\" which is inessential to the ideas at this layer. Consider calling this SingleProjectConfig, or ProjectConfigFile, or",
+      "range": {
+        "startLine": 26,
+        "startChar": 46,
+        "endLine": 26,
+        "endChar": 50
+      },
+      "revId": "1983cab5b1f29fdd36b4d34279636b8142ee0c4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf9aae8_a0681f1b",
+        "filename": "config/cobalt_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-27T20:59:41Z",
+      "side": 1,
+      "message": "How about visually separating with comments into a Cobalt 0.1 section and a Cobalt 1.0 section?",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 51
+      },
+      "revId": "1983cab5b1f29fdd36b4d34279636b8142ee0c4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8643957_3e26dd3c",
+        "filename": "config/cobalt_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-27T20:59:41Z",
+      "side": 1,
+      "message": "How about visually separating with comments into a Cobalt 0.1 section and a Cobalt 1.0 section?",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "1983cab5b1f29fdd36b4d34279636b8142ee0c4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
