@@ -23,12 +23,34 @@ import "config/metrics.proto";
 import "config/metric_definition.proto";
 import "config/report_configs.proto";
 
-// CobaltConfig holds the configuration for a Cobalt client or Cobalt analyzer.
-// It lists all available encoding, metric and report configs available for all
-// customers and all projects.
-message CobaltConfig {
+// ProjectConfigFile is a representation of a yaml config file for a single
+// cobalt project.
+message ProjectConfigFile {
   repeated EncodingConfig encoding_configs = 1;
   repeated Metric metric_configs = 2;
   repeated ReportConfig report_configs = 3;
   repeated MetricDefinition metric_definitions = 4;
+}
+
+message CustomerConfig {
+  string customer_name = 1;
+  uint32 customer_id = 2;
+  repeated ProjectConfig projects = 3;
+}
+
+message ProjectConfig {
+  string project_name = 1;
+  uint32 project_id = 2;
+  repeated MetricDefinition metrics = 3;
+}
+
+// CobaltConfig holds the configuration for a Cobalt client or Cobalt analyzer.
+// It lists all available encoding, metric and report configs available for all
+// customers and all projects.
+message CobaltConfig {
+  reserved 4;
+  repeated EncodingConfig encoding_configs = 1;
+  repeated Metric metric_configs = 2;
+  repeated ReportConfig report_configs = 3;
+  repeated CustomerConfig customers = 5;
 }
