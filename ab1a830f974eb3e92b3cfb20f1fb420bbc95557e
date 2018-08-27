@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "ea662a86_f9c8527b",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-27T23:14:22Z",
+      "side": 1,
+      "message": "(nit) s/for/over?",
+      "range": {
+        "startLine": 269,
+        "startChar": 74,
+        "endLine": 269,
+        "endChar": 77
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f6b9783_9b0764df",
         "filename": "config/report_definition.proto",
         "patchSetId": 1
@@ -94,6 +117,98 @@
     },
     {
       "key": {
+        "uuid": "372c1794_6bbaefa9",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-27T23:14:22Z",
+      "side": 1,
+      "message": "How about:\n\nThe date on which the event aggregation was measured on the device. This will be the last date included in the time window.",
+      "range": {
+        "startLine": 293,
+        "startChar": 18,
+        "endLine": 293,
+        "endChar": 83
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c353c071_347b7ff9",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-27T23:14:22Z",
+      "side": 1,
+      "message": "How about:\n\nOne or more fields describing system metadata (add link to the field or add a \u0027such as OS or device model\u0027) of the device on which the events occurred.",
+      "range": {
+        "startLine": 294,
+        "startChar": 28,
+        "endLine": 295,
+        "endChar": 64
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "156e6d37_208a3595",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-27T23:14:22Z",
+      "side": 1,
+      "message": "s/for time window ending on the specified date.",
+      "range": {
+        "startLine": 297,
+        "startChar": 63,
+        "endLine": 298,
+        "endChar": 55
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec2976db_1f8838fb",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-27T23:14:22Z",
+      "side": 1,
+      "message": "How does this relate to obs_count?",
+      "range": {
+        "startLine": 300,
+        "startChar": 11,
+        "endLine": 304,
+        "endChar": 49
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5320191d_ddf561f5",
         "filename": "config/report_definition.proto",
         "patchSetId": 1
@@ -133,6 +248,30 @@
         "startChar": 27,
         "endLine": 309,
         "endChar": 38
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a17b689_4993f3e3",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-27T23:14:22Z",
+      "side": 1,
+      "message": "I thought ObsCount is the number of times the event occured in the time window and uniqueactives is uniquedevices. Which one is the correct interpretation?",
+      "parentUuid": "5320191d_ddf561f5",
+      "range": {
+        "startLine": 309,
+        "startChar": 40,
+        "endLine": 309,
+        "endChar": 48
       },
       "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
