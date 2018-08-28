@@ -663,6 +663,30 @@
     },
     {
       "key": {
+        "uuid": "04501ae0_05c34e8f",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-28T23:16:30Z",
+      "side": 1,
+      "message": "After summing over all SystemProfiles, yes. (With the caveat that I glossed over in my last reply: ObsCount is really just the number of Fuchsia devices active on the last day of the window, not over the whole window, since a device only sends an Observation if it\u0027s awake to do so.)",
+      "parentUuid": "89d62b4e_78e1f249",
+      "range": {
+        "startLine": 309,
+        "startChar": 40,
+        "endLine": 309,
+        "endChar": 48
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9745a12a_6282638a",
         "filename": "config/report_definition.proto",
         "patchSetId": 1

@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "b4f41c54_54752bb6",
+        "filename": "window_size.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-28T23:16:30Z",
+      "side": 1,
+      "message": "I agree it\u0027s a little awkward, but enum variant names starting with \u0027\u003cnumeral\u003e_\u0027 don\u0027t get parsed properly, so 1_DAY isn\u0027t an option. (Or are you recommending changing this to DAY and leaving the other 2 variants as the are?)",
+      "parentUuid": "ae87da9b_1fa19bf1",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "505f11b7_4b928178",
         "filename": "window_size.proto",
         "patchSetId": 3
@@ -59,6 +83,30 @@
       "writtenOn": "2018-08-28T22:27:00Z",
       "side": 1,
       "message": "Why are the numbers matching the enum value in days?",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e74e65be_d546b70c",
+        "filename": "window_size.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-28T23:16:30Z",
+      "side": 1,
+      "message": "To allow us to add other window sizes between 1 and 30 in the future, if needed (Alex\u0027s suggestion).",
+      "parentUuid": "505f11b7_4b928178",
       "range": {
         "startLine": 30,
         "startChar": 17,
