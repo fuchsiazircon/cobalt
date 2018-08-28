@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5df4d5bd_23a4717d",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-28T22:21:39Z",
+      "side": 1,
+      "message": "This is a larger question for the larger cobalt team: why is SystemProto.proto in observation.proto? It seems not intuitive.",
+      "range": {
+        "startLine": 293,
+        "startChar": 28,
+        "endLine": 293,
+        "endChar": 78
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
