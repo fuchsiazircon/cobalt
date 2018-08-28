@@ -22,6 +22,52 @@
       "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae87da9b_1fa19bf1",
+        "filename": "window_size.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-28T22:27:00Z",
+      "side": 1,
+      "message": "Is the \"WINDOW_\" prefix necessary? The way I would think this is used in code is WindowSize_WINDOW_1_DAY. Are there cases when just the day would be misleading?",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505f11b7_4b928178",
+        "filename": "window_size.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-28T22:27:00Z",
+      "side": 1,
+      "message": "Why are the numbers matching the enum value in days?",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
