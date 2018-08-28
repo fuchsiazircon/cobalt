@@ -567,6 +567,30 @@
     },
     {
       "key": {
+        "uuid": "9f77853a_77526467",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-28T22:01:28Z",
+      "side": 1,
+      "message": "The UniqueActives field of a report row for a given Date/SystemProfile/WindowSize/EventType gives the number of unique devices with that SystemProfile on which EventType occurred at least once during that window.\n\nI can see that it might be confusing to call this \"UniqueActives\" (maybe UniqueActives sounds like it means \"unique active Fuchsia devices\", rather than the intended \"unique devices experiencing some event\"). I\u0027m having trouble coming up with a less ambiguous short name, though.",
+      "parentUuid": "1badec84_c7ddbe6d",
+      "range": {
+        "startLine": 309,
+        "startChar": 40,
+        "endLine": 309,
+        "endChar": 48
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9745a12a_6282638a",
         "filename": "config/report_definition.proto",
         "patchSetId": 1
