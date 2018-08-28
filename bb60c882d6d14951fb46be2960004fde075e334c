@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76bf815e_922723a2",
+        "filename": "window_size.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-28T19:53:18Z",
+      "side": 1,
+      "message": "I\u0027m curious why we went with set window sizes instead of just an integer number of days?",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "bb60c882d6d14951fb46be2960004fde075e334c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
