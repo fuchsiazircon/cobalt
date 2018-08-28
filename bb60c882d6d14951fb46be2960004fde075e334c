@@ -22,6 +22,30 @@
       "revId": "bb60c882d6d14951fb46be2960004fde075e334c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69a99a7f_7a2a8c09",
+        "filename": "window_size.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-28T20:17:38Z",
+      "side": 1,
+      "message": "There were 2 reasons: first, we\u0027ve discussed capping the window size at 30 days, and an enum is an easy way to enforce that cap. Second, most users will want some subset of these 3 options, so it\u0027s not worth providing an enum with 30 options. If you think an integer field (with the 30-day cap enforced during config validation?) would work better, though, let\u0027s talk about it.",
+      "parentUuid": "76bf815e_922723a2",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "bb60c882d6d14951fb46be2960004fde075e334c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
