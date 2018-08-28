@@ -4,6 +4,7 @@ import (
 	"config"
 	"config_parser"
 	"testing"
+	"time"
 )
 
 // Allows generating a list of MetricTypes for which we can run tests.
@@ -25,6 +26,14 @@ func metricTypesExcept(remove ...config.MetricDefinition_MetricType) (s []config
 	return
 }
 
+func makeValidMetadata() config.MetricDefinition_Metadata {
+	return config.MetricDefinition_Metadata{
+		ExpirationDate:  time.Now().AddDate(1, 0, 0).Format(dateFormat),
+		Owner:           []string{"google@example.com"},
+		MaxReleaseStage: config.ReleaseStage_DEBUG,
+	}
+}
+
 func makeValidMetric() (metric config.MetricDefinition) {
 	return makeValidMetricWithName("the_metric_name")
 }
@@ -32,11 +41,12 @@ func makeValidMetric() (metric config.MetricDefinition) {
 // makeValidMetric returns a valid instance of config.MetricDefinition which
 // can be modified to fail various validation checks for testing purposes.
 func makeValidMetricWithName(name string) (metric config.MetricDefinition) {
+	metadata := makeValidMetadata()
 	return config.MetricDefinition{
 		Id:         config_parser.IdFromName(name),
 		MetricName: name,
 		MetricType: config.MetricDefinition_EVENT_OCCURRED,
-		MetaData:   &config.MetricDefinition_Metadata{},
+		MetaData:   &metadata,
 	}
 }
 
@@ -45,6 +55,13 @@ func TestValidateMakeValidMetric(t *testing.T) {
 	m := makeValidMetric()
 	if err := validateMetricDefinition(m); err != nil {
 		t.Errorf("Rejected valid metric: %v", err)
+	}
+}
+
+func TestValidateMakeValidMetadata(t *testing.T) {
+	m := makeValidMetadata()
+	if err := validateMetadata(m); err != nil {
+		t.Errorf("Rejected valid metadata: %v", err)
 	}
 }
 
@@ -170,5 +187,59 @@ func TestValidatePartsNoMetadata(t *testing.T) {
 
 	if err := validateMetricDefinition(m); err == nil {
 		t.Error("Accepted metric definition with no meta_data set.")
+	}
+}
+
+func TestValidateMetadataNoExpirationDate(t *testing.T) {
+	m := makeValidMetadata()
+	m.ExpirationDate = ""
+
+	if err := validateMetadata(m); err == nil {
+		t.Error("Accepted metadata with no expiration date.")
+	}
+}
+
+func TestValidateMetadataInvalidExpirationDate(t *testing.T) {
+	m := makeValidMetadata()
+	m.ExpirationDate = "abcd"
+
+	if err := validateMetadata(m); err == nil {
+		t.Error("Accepted invalid expiration date")
+	}
+}
+
+func TestValidateMetadataExpirationDateTooFar(t *testing.T) {
+	m := makeValidMetadata()
+	m.ExpirationDate = time.Now().AddDate(1, 0, 1).Format(dateFormat)
+
+	if err := validateMetadata(m); err == nil {
+		t.Error("Accepted expiration date more than 1 year out.")
+	}
+}
+
+func TestValidateMetadataExpirationDateInPast(t *testing.T) {
+	m := makeValidMetadata()
+	m.ExpirationDate = "2010/01/01"
+
+	if err := validateMetadata(m); err != nil {
+		t.Errorf("Rejected expiration date in the past: %v", err)
+	}
+}
+
+func TestValidateMetadataInvalidOwner(t *testing.T) {
+	m := makeValidMetadata()
+	m.Owner = append(m.Owner, "not a valid email")
+
+	if err := validateMetadata(m); err == nil {
+		t.Error("Accepted owner with invalid email address.")
+	}
+}
+
+func TestValidateMetadataReleaseStageNotSet(t *testing.T) {
+	m := makeValidMetadata()
+	m.MaxReleaseStage = config.ReleaseStage_RELEASE_STAGE_NOT_SET
+
+	if err := validateMetadata(m); err == nil {
+		t.Error("Accepted owner with no max_release_stage set.")
 	}
 }
