@@ -8,8 +8,14 @@ import (
 	"config"
 	"config_parser"
 	"fmt"
+	"net/mail"
 	"regexp"
+	"time"
 )
+
+// Date format is yyyy/mm/dd. This is done by specifying in the desired format
+// Mon Jan 2 15:04:05 MST 2006. See time module documentation.
+const dateFormat = "2006/01/02"
 
 // This file contains logic to validate lists of MetricDefinition protos.
 
@@ -55,7 +61,10 @@ func validateMetricDefinition(m config.MetricDefinition) (err error) {
 	if m.MetaData == nil {
 		return fmt.Errorf("meta_data is not set.")
 	}
-	validateMetadata(*m.MetaData)
+
+	if err := validateMetadata(*m.MetaData); err != nil {
+		return fmt.Errorf("Error in meta_data: %v", err)
+	}
 
 	if m.MaxEventTypeIndex != 0 && m.MetricType != config.MetricDefinition_EVENT_OCCURRED {
 		return fmt.Errorf("Metric %s has max_event_type_index set. max_event_type_index can only be set for metrics for metric type EVENT_OCCURRED.", m.MetricName)
@@ -83,6 +92,31 @@ func validateMetricDefinition(m config.MetricDefinition) (err error) {
 
 // Validate a single instance of Metadata.
 func validateMetadata(m config.MetricDefinition_Metadata) (err error) {
-	// TODO(azani): Validate metadata.
+	if len(m.ExpirationDate) == 0 {
+		return fmt.Errorf("No expiration_date set.")
+	}
+
+	var exp time.Time
+	exp, err = time.Parse(dateFormat, m.ExpirationDate)
+	if err != nil {
+		return fmt.Errorf("Invalid expiration_date '%v'. expiration_date must use the yyyy/mm/dd format.", m.ExpirationDate)
+	}
+
+	// Date one year and one day from today. (The extra day is due to time zone issues.)
+	maxExp := time.Now().AddDate(1, 0, 1)
+	if exp.After(maxExp) {
+		return fmt.Errorf("The expiration_date must be set no more 1 year out.")
+	}
+
+	for _, o := range m.Owner {
+		if _, err = mail.ParseAddress(o); err != nil {
+			return fmt.Errorf("'%v' is not a valid email address in owner field")
+		}
+	}
+
+	if m.MaxReleaseStage == config.ReleaseStage_RELEASE_STAGE_NOT_SET {
+		return fmt.Errorf("No max_release_stage set.")
+	}
+
 	return nil
 }
