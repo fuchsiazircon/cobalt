@@ -615,6 +615,30 @@
     },
     {
       "key": {
+        "uuid": "946d2535_11dd0ce2",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-28T22:23:58Z",
+      "side": 1,
+      "message": "All Fuchsia devices count towards ObsCount for the device\u0027s SystemProfile, for each window, for each EventType. A device counts towards UniqueActives for the device\u0027s SystemProfile, for a given window, and for a given EventType, only if the EventType happened at least once on the device during the window.",
+      "parentUuid": "af8ec9ca_c5610173",
+      "range": {
+        "startLine": 309,
+        "startChar": 40,
+        "endLine": 309,
+        "endChar": 48
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9745a12a_6282638a",
         "filename": "config/report_definition.proto",
         "patchSetId": 1
