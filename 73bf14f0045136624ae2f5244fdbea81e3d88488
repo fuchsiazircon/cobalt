@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc670dc7_e5c7d2f3",
+        "filename": "config/cobalt_projects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-28T18:03:19Z",
+      "side": 1,
+      "message": "\\n?",
+      "revId": "73bf14f0045136624ae2f5244fdbea81e3d88488",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2671e295_5c8956af",
+        "filename": "config/cobalt_projects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-28T18:03:19Z",
+      "side": 1,
+      "message": "Maybe ProjectConfigs or ProjectConfigCollection or something along those lines might be a better name since it\u0027s dealing with configs specifically?",
+      "revId": "73bf14f0045136624ae2f5244fdbea81e3d88488",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd0d24e2_4c63439f",
+        "filename": "config/cobalt_projects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 29997
+      },
+      "writtenOn": "2018-08-28T18:03:19Z",
+      "side": 1,
+      "message": "If renamed, maybe this can be renamed GetProjectConfig?",
+      "revId": "73bf14f0045136624ae2f5244fdbea81e3d88488",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
