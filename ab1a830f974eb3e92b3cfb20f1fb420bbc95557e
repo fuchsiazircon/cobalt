@@ -543,6 +543,30 @@
     },
     {
       "key": {
+        "uuid": "1badec84_c7ddbe6d",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-28T21:39:02Z",
+      "side": 1,
+      "message": "What is UniqueActives then?",
+      "parentUuid": "c67003fe_7a961b9a",
+      "range": {
+        "startLine": 309,
+        "startChar": 40,
+        "endLine": 309,
+        "endChar": 48
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9745a12a_6282638a",
         "filename": "config/report_definition.proto",
         "patchSetId": 1
