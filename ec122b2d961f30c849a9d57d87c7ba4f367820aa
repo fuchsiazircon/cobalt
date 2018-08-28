@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d8442ecb_f3103f5f",
+        "filename": "window_size.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-28T23:35:59Z",
+      "side": 1,
+      "message": "How about ONE_DAY and SEVEN_DAYS?",
+      "parentUuid": "b4f41c54_54752bb6",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "505f11b7_4b928178",
         "filename": "window_size.proto",
         "patchSetId": 3
