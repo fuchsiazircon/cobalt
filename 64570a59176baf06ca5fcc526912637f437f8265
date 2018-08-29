@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "248765fa_004f9c45",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-29T23:56:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e15a9c60_b37463cc",
+      "range": {
+        "startLine": 104,
+        "startChar": 53,
+        "endLine": 104,
+        "endChar": 71
+      },
+      "revId": "64570a59176baf06ca5fcc526912637f437f8265",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eac59de6_a47e2f8a",
         "filename": "config/config_parser/src/config_validator/metric_definitions.go",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "64570a59176baf06ca5fcc526912637f437f8265",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebcc9531_12be731f",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-29T23:56:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eac59de6_a47e2f8a",
+      "range": {
+        "startLine": 136,
+        "startChar": 37,
+        "endLine": 136,
+        "endChar": 47
+      },
+      "revId": "64570a59176baf06ca5fcc526912637f437f8265",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
