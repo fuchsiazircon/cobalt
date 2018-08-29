@@ -6,6 +6,7 @@ syntax = "proto3";
 
 package cobalt;
 
+import "observation.proto";
 import "observation2.proto";
 
 // An Event is the unit of data logged in Cobalt.
@@ -107,8 +108,13 @@ message StringUsedEvent {
   string str = 1;
 }
 
-// Allows users of Cobalt to define custom Metrics with custom semantics.
-message CustomEvent {
-// Note(rudominer) The custom event feature is still being designed.
+// TODO(ninai) add comments
+message CustomEventValue {
+  string dimension_name = 1;
+  ValuePart value = 2;
 }
 
+// Allows users of Cobalt to define custom Metrics with custom semantics.
+message CustomEvent {
+  repeated CustomEventValue event_values = 1;
+}
