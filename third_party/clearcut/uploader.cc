@@ -78,6 +78,9 @@ Status ClearcutUploader::TryUploadEvents(
   HTTPRequest request(url_);
   log_request->mutable_client_info()->set_client_type(kFuchsiaClientType);
   log_request->SerializeToString(&request.body);
+  VLOG(5) << "ClearcutUploader: Sending POST request to " << url_
+          << " with content:\n"
+          << log_request->DebugString();
   auto response_future = client_->Post(std::move(request), deadline);
   auto response_or = response_future.get();
   if (!response_or.ok()) {
@@ -85,6 +88,8 @@ Status ClearcutUploader::TryUploadEvents(
   }
 
   auto response = response_or.ConsumeValueOrDie();
+  VLOG(5) << "ClearcutUploader: Received POST response: " << response.http_code
+          << ".";
 
   std::ostringstream s;
   s << response.http_code << ": ";
