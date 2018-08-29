@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e15a9c60_b37463cc",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T22:39:16Z",
+      "side": 1,
+      "message": "Missed the word \"than\" and \"out\" is too folksy. How about\n\"The expiration_date must be less than 1 year in the future.\"",
+      "range": {
+        "startLine": 104,
+        "startChar": 53,
+        "endLine": 104,
+        "endChar": 71
+      },
+      "revId": "64570a59176baf06ca5fcc526912637f437f8265",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eac59de6_a47e2f8a",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T22:39:16Z",
+      "side": 1,
+      "message": "is greater than the max_event_type_index of %v.",
+      "range": {
+        "startLine": 136,
+        "startChar": 37,
+        "endLine": 136,
+        "endChar": 47
+      },
+      "revId": "64570a59176baf06ca5fcc526912637f437f8265",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
