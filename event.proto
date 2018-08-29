@@ -109,6 +109,5 @@ message StringUsedEvent {
 
 // Allows users of Cobalt to define custom Metrics with custom semantics.
 message CustomEvent {
-// Note(rudominer) The custom event feature is still being designed.
+  // Note(rudominer) The custom event feature is still being designed.
 }
-

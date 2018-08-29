@@ -25,6 +25,9 @@ namespace logger {
 typedef std::unique_ptr<google::protobuf::RepeatedPtrField<HistogramBucket>>
     HistogramPtr;
 
+// A HistogramPtr provides a moveable way of passing the buckets of a Histogram.
+typedef std::unique_ptr<google::protobuf::RepeatedPtrField<CustomEventValue>>
+    EventValuesPtr;
 
 // An Encoder is used for creating Observations, including applying any
 // privacy-preserving encodings that may be employed. An Observation
