@@ -16,6 +16,7 @@ target_link_libraries(encoder2
 add_cobalt_dependencies(encoder2)
 
 add_library(logger
+            logger_interface
             logger.cc)
 target_link_libraries(logger
                       encoder2
