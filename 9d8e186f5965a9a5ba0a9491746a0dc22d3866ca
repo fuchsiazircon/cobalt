@@ -22,6 +22,30 @@
       "revId": "9d8e186f5965a9a5ba0a9491746a0dc22d3866ca",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bc48471_483f216e",
+        "filename": "logger/proto_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-08-29T22:55:58Z",
+      "side": 1,
+      "message": "Done. The HistogramPtr typedef ends up in encoder.h afterwards, so I would just point that out to check if you think that is ok.",
+      "parentUuid": "252fd76b_c5da01a0",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "9d8e186f5965a9a5ba0a9491746a0dc22d3866ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
