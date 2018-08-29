@@ -164,6 +164,16 @@ class LoggerInterface {
   //
   // |str| The human-readable string to log.
   virtual Status LogString(uint32_t metric_id, const std::string& str) = 0;
+
+  // Logs a custom event. TODO(ninai)
+  //
+  // |metric_id| ID of the Metric the logged Event will belong to. It must
+  // be one of the Metrics from the ProjectContext passed to the constructor,
+  // and it must be of type CUSTOM.
+  //
+  // |event_values| TODO(ninai)
+  virtual Status LogCustomEvent(uint32_t metric_id,
+                                EventValuesPtr event_values) = 0;
 };
 
 }  // namespace logger

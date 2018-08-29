@@ -314,6 +314,18 @@ Status Logger::LogString(uint32_t metric_id, const std::string& str) {
                            &event_record);
 }
 
+
+Status LogCustomEvent(uint32_t metric_id, EventValuesPtr event_values) {
+  EventRecord event_record;
+  auto* custom_event = event_record.event->mutable_custom_event();
+  // TODO(ninai) copy event_values to custom_event
+  // TODO(ninai) add CustomEventLogger
+  auto event_logger = std::make_unique<CustomEventLogger>(this);
+  return event_logger->Log(metric_id, MetricDefinition::CUSTOM,
+                           &event_record);
+}
+}
+
 Status Logger::WriteObservation(const Observation2& observation,
                                 std::unique_ptr<ObservationMetadata> metadata) {
   auto encrypted_observation = std::make_unique<EncryptedMessage>();
