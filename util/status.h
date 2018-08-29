@@ -5,6 +5,7 @@
 #ifndef COBALT_UTIL_STATUS_H_
 #define COBALT_UTIL_STATUS_H_
 
+#include "grpc++/grpc++.h"
 #include "util/status_codes.h"
 
 #include <string>
@@ -39,6 +40,11 @@ class Status {
   // complaints from any tools that are checking that errors are not dropped on
   // the floor.
   void IgnoreError() {}
+
+  grpc::Status ToGrpcStatus() {
+    return grpc::Status(static_cast<grpc::StatusCode>(error_code()),
+                        error_message(), error_details());
+  }
 
  private:
   StatusCode code_;

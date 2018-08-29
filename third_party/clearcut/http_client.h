@@ -8,6 +8,7 @@
 #include <future>
 #include <map>
 
+#include "third_party/abseil-cpp/absl/strings/escaping.h"
 #include "third_party/tensorflow_statusor/statusor.h"
 #include "util/status.h"
 
