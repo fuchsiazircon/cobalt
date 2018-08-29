@@ -358,5 +358,14 @@ Encoder::Result Encoder::MakeObservation(ProjectContext::MetricRef metric,
   return result;
 }
 
+Encoder::Result Encoder::EncodeCustomObservation(ProjectContext::MetricRef metric,
+                                const ReportDefinition* report,
+                                uint32_t day_index,
+                                EventValuesPtr event_values) const {
+  Result result;
+  // TODO(ninai) implement this function
+  return result;
+}
+
 }  // namespace logger
 }  // namespace cobalt
