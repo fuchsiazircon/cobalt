@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "252fd76b_c5da01a0",
+        "filename": "logger/proto_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T22:41:13Z",
+      "side": 1,
+      "message": "Cool thanks! I forgot about this. I think you should get rid of this whole file and just use this function directly.",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "9d8e186f5965a9a5ba0a9491746a0dc22d3866ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
