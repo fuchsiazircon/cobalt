@@ -151,6 +151,32 @@ message UniqueActivesObservation {
   BasicRapporObservation basic_rappor_obs = 2;
 };
 
+// A container for all supported types of data supported by custom metrics.
+// Each dimension of the cusom metric proto can be expressed as a
+// CustomDimensionValue. Both CustomEvent (the object being received by the
+// Cobalt client) and CustomObservation (the object used internally in the
+// Cobalt server) contain a CustomDimension values.
+message CustomDimensionValue {
+  oneof data {
+    // A human-readable, UTF8 string.
+    string string_value = 1;
+
+    // An integer.
+    int64 int_value = 2;
+
+    // An uninterpreted sequence of bytes.
+    bytes blob_value = 3;
+
+    // A zero-based index into some enumerated set that is specified outside
+    // of Cobalt's configuration. See comments on the INDEX DataType in
+    // metrics.proto for more about this.
+    uint32 index_value = 4;
+
+    // A double-precision floating point value.
+    double double_value = 5;
+  }
+}
+
 // Observations of this type contain a custom number of parts each with a
 // custom name and a custom type.
 //
@@ -164,7 +190,7 @@ message UniqueActivesObservation {
 // type defined in the CUSTOM. A CustomObservation directly stores those
 // pairs.
 message CustomObservation {
-  // The keys are the names of the metric dimensions to which each ValuePart
-  // is associated.
-  map<string, ValuePart> values = 1;
+  // The keys are the names of the metric dimensions to which each
+  // CustomDimensionValue is associated.
+  map<string, CustomDimensionValue> values = 1;
 }
