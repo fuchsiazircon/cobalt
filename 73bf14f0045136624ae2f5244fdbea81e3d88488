@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d8b3a694_90d8f3a6",
+        "filename": "config/cobalt_projects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T01:34:29Z",
+      "side": 1,
+      "message": "Not sure what you mean? This is how clang_format decided to do it.",
+      "parentUuid": "fc670dc7_e5c7d2f3",
+      "revId": "73bf14f0045136624ae2f5244fdbea81e3d88488",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2671e295_5c8956af",
         "filename": "config/cobalt_projects.h",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3da4e9e2_4940d6b8",
+        "filename": "config/cobalt_projects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T01:34:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2671e295_5c8956af",
+      "revId": "73bf14f0045136624ae2f5244fdbea81e3d88488",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd0d24e2_4c63439f",
         "filename": "config/cobalt_projects.h",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "73bf14f0045136624ae2f5244fdbea81e3d88488",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9eb6d2a_99a89b26",
+        "filename": "config/cobalt_projects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T01:34:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd0d24e2_4c63439f",
+      "revId": "73bf14f0045136624ae2f5244fdbea81e3d88488",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
