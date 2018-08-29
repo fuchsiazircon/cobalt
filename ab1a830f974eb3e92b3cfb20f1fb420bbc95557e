@@ -711,6 +711,30 @@
     },
     {
       "key": {
+        "uuid": "49b2e1b8_a846d484",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-08-29T21:36:00Z",
+      "side": 1,
+      "message": "Discussed in person and decided to change the name ObsCount to Samples (which is currently used for a similar field in Cobalt v0.1).",
+      "parentUuid": "76c3026d_c750bccd",
+      "range": {
+        "startLine": 309,
+        "startChar": 40,
+        "endLine": 309,
+        "endChar": 48
+      },
+      "revId": "ab1a830f974eb3e92b3cfb20f1fb420bbc95557e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9745a12a_6282638a",
         "filename": "config/report_definition.proto",
         "patchSetId": 1
