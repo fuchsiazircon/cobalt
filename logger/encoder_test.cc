@@ -105,6 +105,21 @@ metric {
     threshold: 200
   }
 }
+
+metric {
+  metric_name: "ModuleInstalls"
+  metric_type: CUSTOM
+  customer_id: 1
+  project_id: 1
+  id: 8
+  reports: {
+    report_name: "ModuleInstalls_DetailedData"
+    id: 125
+    report_type: CUSTOM_RAW_DUMP
+    system_profile_field: OS
+    system_profile_field: ARCH
+  }
+}
 )";
 
 bool PopulateMetricDefinitions(MetricDefinitions* metric_definitions) {
@@ -123,6 +138,18 @@ HistogramPtr NewHistogram(std::vector<uint32_t> indices,
     bucket->set_count(counts[i]);
   }
   return histogram;
+}
+
+EventValuesPtr NewCustomEvent(std::string module_value, int64_t number_value) {
+  EventValuesPtr custom_event =
+      std::make_unique<RepeatedPtrField<CustomEventValue>>();
+  auto* dimension = custom_event->Add();
+  dimension->set_dimension_name("module");
+  dimension->mutable_value()->set_string_value(module_value);
+  dimension = custom_event->Add();
+  dimension->set_dimension_name("number");
+  dimension->mutable_value()->set_int_value(number_value);
+  return custom_event;
 }
 
 class FakeSystemData : public SystemDataInterface {
@@ -337,6 +364,36 @@ TEST_F(EncoderTest, EncodeRapporObservation) {
       project_context_->RefMetric(pair.first), pair.second, kDayIndex,
       "Supercalifragilistic");
   EXPECT_EQ(kInvalidConfig, result.status);
+}
+
+
+TEST_F(EncoderTest, EncodeCustombservation) {
+  const char kMetricName[] = "ModuleInstalls";
+  const char kReportName[] = "ModuleInstalls_DetailedData";
+  const uint32_t kExpectedMetricId = 8;
+  const uint32_t kExpectedReportId = 125;
+  const uint32_t kDayIndex = 111;
+
+  std::string module_value = "gmail";
+  int64_t number_value = 3;
+  auto custom_event = NewCustomEvent(module_value, number_value);
+  auto pair = GetMetricAndReport(kMetricName, kReportName);
+
+  auto result = encoder_->EncodeCustomObservation(
+      project_context_->RefMetric(pair.first), pair.second, kDayIndex,
+                                  std::move(custom_event));
+  CheckResult(result, kExpectedMetricId, kExpectedReportId, kDayIndex);
+  // In the SystemProfile only the OS and ARCH should be set.
+  CheckSystemProfile(result, SystemProfile::FUCHSIA, SystemProfile::ARM_64, "",
+                     "");
+  ASSERT_TRUE(result.observation->has_custom());
+  const CustomObservation& obs = result.observation->custom();
+  auto module_dimension = obs.values().at("module");
+  EXPECT_EQ(module_dimension.data_case(), ValuePart::kStringValue);
+  EXPECT_EQ(module_dimension.string_value(), module_value);
+  auto number_dimension = obs.values().at("number");
+  EXPECT_EQ(number_dimension.data_case(), ValuePart::kIntValue);
+  EXPECT_EQ(number_dimension.int_value(), number_value);
 }
 
 }  // namespace logger

@@ -191,6 +191,8 @@ metric {
 }
 )";
 
+// TODO(ninai) write tests
+
 bool PopulateMetricDefinitions(MetricDefinitions* metric_definitions) {
   google::protobuf::TextFormat::Parser parser;
   return parser.ParseFromString(kMetricDefinitions, metric_definitions);
