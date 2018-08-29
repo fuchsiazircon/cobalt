@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "ff7d3770_101c2eb3",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T00:00:40Z",
+      "side": 1,
+      "message": "indentation is wonky",
+      "range": {
+        "startLine": 623,
+        "startChar": 8,
+        "endLine": 624,
+        "endChar": 19
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d105d4cb_0ead6484",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T00:00:40Z",
+      "side": 1,
+      "message": "indentation is wonky",
+      "range": {
+        "startLine": 632,
+        "startChar": 6,
+        "endLine": 632,
+        "endChar": 18
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e95614b_d69a982f",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T00:00:40Z",
+      "side": 1,
+      "message": "It doesn\u0027t matter too much but this is not  totally accurate. This comment\nis supposed to be a description of a column (or columns) of an output\nreport. The columns won\u0027t contain a *message*. The SystemProfile message\nis what carries the data during transport, but we won\u0027t literally be\nemitting a proto message into the report. \nInstead we will be emitting a separate column for\neach field of the SystemProfile. In fact we won\u0027t be using every field\nof SystemProfile, only those fields that are requested in the system_profile_fields field. So if system_profile_field is set to BOARD_NAME and CPU then we will have two fields here called board_name and cpu. So when I wrote system_profile here as a column title I really meant it to be a placeholder for one or more column titles.",
+      "range": {
+        "startLine": 75,
+        "startChar": 44,
+        "endLine": 75,
+        "endChar": 51
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5df4d5bd_23a4717d",
         "filename": "config/report_definition.proto",
         "patchSetId": 3
@@ -18,6 +87,214 @@
         "startChar": 28,
         "endLine": 293,
         "endChar": 78
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1da01363_09cc8d0e",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T00:00:40Z",
+      "side": 1,
+      "message": "Because it is a member of ObservationMetadata",
+      "parentUuid": "5df4d5bd_23a4717d",
+      "range": {
+        "startLine": 293,
+        "startChar": 28,
+        "endLine": 293,
+        "endChar": 78
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50922a55_1facebca",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T00:00:40Z",
+      "side": 1,
+      "message": "You called the field window_size.",
+      "range": {
+        "startLine": 336,
+        "startChar": 11,
+        "endLine": 336,
+        "endChar": 23
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52b13f36_f789551f",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T00:00:40Z",
+      "side": 1,
+      "message": "Just a suggestion: Consider calling this\nUNIQUE_N_DAY_ACTIVES\n\n\"Window\" feels technical.",
+      "range": {
+        "startLine": 375,
+        "startChar": 4,
+        "endLine": 375,
+        "endChar": 28
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "534c0517_44f80ae6",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T00:00:40Z",
+      "side": 1,
+      "message": "Careful: You are using the word \"users\" to mean two different things within three words of each other. Also decide if this is \"unique devices\" or \"unique users\"\n\nI would just get rid of that sentence anyway. The fact that the field is repeated already tells a reader that there can be more than one. I would just say \"Cobalt will send a separate Observation for each of window_size specified.\"",
+      "range": {
+        "startLine": 481,
+        "startChar": 52,
+        "endLine": 481,
+        "endChar": 57
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea963b60_c97bad15",
+        "filename": "observation2.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T00:00:40Z",
+      "side": 1,
+      "message": "If you take my advice from the other file and change the name don\u0027t forget to change it here too.",
+      "range": {
+        "startLine": 132,
+        "startChar": 29,
+        "endLine": 132,
+        "endChar": 52
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e19b76ee_a8c3c837",
+        "filename": "observation2.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T00:00:40Z",
+      "side": 1,
+      "message": "sp",
+      "range": {
+        "startLine": 142,
+        "startChar": 40,
+        "endLine": 142,
+        "endChar": 41
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c0c4ea7_52c45b41",
+        "filename": "observation2.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T00:00:40Z",
+      "side": 1,
+      "message": "nice",
+      "range": {
+        "startLine": 142,
+        "startChar": 3,
+        "endLine": 142,
+        "endChar": 18
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa890a55_9a3ce898",
+        "filename": "window_size.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T00:00:40Z",
+      "side": 1,
+      "message": "This is an old type of Copyright header. The new one we use now is:\n\n// Copyright 2018 The Fuchsia Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a50517a_b393f424",
+        "filename": "window_size.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T00:00:40Z",
+      "side": 1,
+      "message": "I would drop all of this and just keep the first sentence. You may use this in other places in the future and anyone who wants to know where you use it can search for it.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 43
       },
       "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
@@ -96,6 +373,30 @@
     },
     {
       "key": {
+        "uuid": "6b9eed4b_537839df",
+        "filename": "window_size.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T00:00:40Z",
+      "side": 1,
+      "message": "No that is not true. This will just be WINDOW_1_DAY in c++ code without the WindowSize prefix.",
+      "parentUuid": "ae87da9b_1fa19bf1",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "505f11b7_4b928178",
         "filename": "window_size.proto",
         "patchSetId": 3
@@ -130,6 +431,30 @@
       "writtenOn": "2018-08-28T23:16:30Z",
       "side": 1,
       "message": "To allow us to add other window sizes between 1 and 30 in the future, if needed (Alex\u0027s suggestion).",
+      "parentUuid": "505f11b7_4b928178",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "ec122b2d961f30c849a9d57d87c7ba4f367820aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "011a7058_bb568eae",
+        "filename": "window_size.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-29T00:00:40Z",
+      "side": 1,
+      "message": "Please see earlier rounds of the review.",
       "parentUuid": "505f11b7_4b928178",
       "range": {
         "startLine": 30,
