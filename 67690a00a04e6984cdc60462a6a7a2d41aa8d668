@@ -22,6 +22,30 @@
       "revId": "67690a00a04e6984cdc60462a6a7a2d41aa8d668",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a347198a_45910f14",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-30T22:05:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d898b29_158eb53d",
+      "range": {
+        "startLine": 136,
+        "startChar": 40,
+        "endLine": 136,
+        "endChar": 46
+      },
+      "revId": "67690a00a04e6984cdc60462a6a7a2d41aa8d668",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
