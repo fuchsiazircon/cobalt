@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d898b29_158eb53d",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-30T01:30:41Z",
+      "side": 1,
+      "message": "I suggested \"greater than\". Isn\u0027t that the appropriate wording?",
+      "range": {
+        "startLine": 136,
+        "startChar": 40,
+        "endLine": 136,
+        "endChar": 46
+      },
+      "revId": "67690a00a04e6984cdc60462a6a7a2d41aa8d668",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
