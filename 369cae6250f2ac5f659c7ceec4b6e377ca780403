@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a961ac4_eb24c32d",
+        "filename": "encoder/shipping_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-08-31T17:44:36Z",
+      "side": 1,
+      "message": "Note to reviewer (pesk): Compare to similar code in LegacyShippingManager::SendEnvelopeToBackend() above.",
+      "range": {
+        "startLine": 354,
+        "startChar": 4,
+        "endLine": 354,
+        "endChar": 25
+      },
+      "revId": "369cae6250f2ac5f659c7ceec4b6e377ca780403",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
