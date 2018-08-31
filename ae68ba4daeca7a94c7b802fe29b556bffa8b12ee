@@ -16,6 +16,24 @@
       "revId": "ae68ba4daeca7a94c7b802fe29b556bffa8b12ee",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf630b0_76308b48",
+        "filename": "config/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-08-31T23:30:57Z",
+      "side": 1,
+      "message": "I wrote a program that computed hashes for random strings of that size and composition. Ran 8 of them in parallel and waited for about 30 minutes.",
+      "parentUuid": "6fcc896c_2c105cbf",
+      "revId": "ae68ba4daeca7a94c7b802fe29b556bffa8b12ee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
