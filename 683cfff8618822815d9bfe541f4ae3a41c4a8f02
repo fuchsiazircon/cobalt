@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f41a47c_6f5dd537",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-09-03T21:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "798fc4a0_bbf69aca",
+      "range": {
+        "startLine": 176,
+        "startChar": 13,
+        "endLine": 176,
+        "endChar": 33
+      },
+      "revId": "683cfff8618822815d9bfe541f4ae3a41c4a8f02",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b22773c_9c608d05",
         "filename": "analyzer/report_master/histogram_analysis_engine.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-01T00:44:22Z",
       "side": 1,
       "message": "This would constitute a memory leak because there is no mechanism to delete candidates_. Instead of this, make demo_candidates_ a member variable of RapporAdapter and use candidates_ \u003d demo_candidates_.get().",
+      "range": {
+        "startLine": 181,
+        "startChar": 22,
+        "endLine": 181,
+        "endChar": 52
+      },
+      "revId": "683cfff8618822815d9bfe541f4ae3a41c4a8f02",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e486321_f4df578c",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-09-03T21:58:04Z",
+      "side": 1,
+      "message": "Thanks, for some reason I thought it was a smart pointer.",
+      "parentUuid": "6b22773c_9c608d05",
       "range": {
         "startLine": 181,
         "startChar": 22,
