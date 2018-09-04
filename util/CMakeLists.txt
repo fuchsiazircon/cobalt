@@ -23,9 +23,12 @@ add_cobalt_dependencies(pem_util)
 
 add_executable(util_tests
                datetime_util_test.cc
-               encrypted_message_util_test.cc)
+               encrypted_message_util_test.cc
+               atomic_proto_store_test.cc)
 target_link_libraries(util_tests
-                      datetime_util encrypted_message_util)
+                      datetime_util
+                      encrypted_message_util
+                      atomic_proto_store)
 add_cobalt_test_dependencies(util_tests ${DIR_GTESTS})
 
 add_subdirectory(clearcut)
@@ -37,3 +40,18 @@ add_library(status
             status_codes.h
             status.h)
 add_cobalt_dependencies(status)
+
+cobalt_make_protobuf_cpp_lib(atomic_proto_store_test_proto
+                             ATOMIC_PROTO_STORE_PROTO_HDRS
+                             false
+                             atomic_proto_store_test)
+
+add_library(atomic_proto_store
+            atomic_proto_store.h
+            atomic_proto_store.cc
+            ${ATOMIC_PROTO_STORE_PROTO_HDRS})
+target_link_libraries(atomic_proto_store
+                      status
+                      tensorflow_statusor
+                      atomic_proto_store_test_proto)
+add_cobalt_dependencies(atomic_proto_store)
