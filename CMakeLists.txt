@@ -703,4 +703,3 @@ add_compile_options(-Wno-sign-compare
 add_subdirectory(third_party/abseil-cpp)
 add_subdirectory(third_party/lossmin/lossmin)
 add_subdirectory(third_party/tensorflow_statusor)
-add_subdirectory(third_party/tink)

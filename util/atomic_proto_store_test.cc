@@ -1,0 +1,229 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include <sys/stat.h>
+
+#include "util/atomic_proto_store.h"
+#include "util/atomic_proto_store_test.pb.h"
+
+#include "./gtest.h"
+
+namespace cobalt {
+namespace util {
+
+int path_suffix = 0;
+const std::string &test_dir_base = "/tmp/aps_test";
+
+const Status fake_fail(StatusCode::INTERNAL, "BAD", "BAD");
+
+std::string GetTestDirName(const std::string &base) {
+  std::stringstream fname;
+  fname << base << "_"
+        << std::chrono::duration_cast<std::chrono::milliseconds>(
+               std::chrono::system_clock::now().time_since_epoch())
+               .count()
+        << "_" << path_suffix++;
+  return fname.str();
+}
+
+class TestAtomicProtoStore : public AtomicProtoStore {
+ public:
+  TestAtomicProtoStore(std::string filename)
+      : AtomicProtoStore(filename),
+        fail_rename_tmp_(false),
+        fail_delete_old_(false),
+        fail_finalize_(false) {}
+
+  void FailNextRenameTmpFile() { fail_rename_tmp_ = true; }
+  void FailNextDeleteOldData() { fail_delete_old_ = true; }
+  void FailNextFinalizeNewFile() { fail_finalize_ = true; }
+
+ private:
+  tensorflow_statusor::StatusOr<std::string> RenameTmpFile(
+      const std::string &tmp_filename) override {
+    if (fail_rename_tmp_) {
+      fail_rename_tmp_ = false;
+      return fake_fail;
+    }
+    return AtomicProtoStore::RenameTmpFile(tmp_filename);
+  }
+
+  Status DeleteOldData() override {
+    if (fail_delete_old_) {
+      fail_delete_old_ = false;
+      return fake_fail;
+    }
+    return AtomicProtoStore::DeleteOldData();
+  }
+
+  Status FinalizeNewFile(const std::string &new_filename) override {
+    if (fail_finalize_) {
+      fail_finalize_ = false;
+      return fake_fail;
+    }
+    return AtomicProtoStore::FinalizeNewFile(new_filename);
+  }
+
+  bool fail_rename_tmp_;
+  bool fail_delete_old_;
+  bool fail_finalize_;
+};
+
+class AtomicProtoStoreTest : public ::testing::Test {
+ public:
+  AtomicProtoStoreTest()
+      : directory_(GetTestDirName(test_dir_base)),
+        store_(directory_ + "/Proto") {}
+
+  void Mkdir() {
+    ASSERT_EQ(mkdir(directory_.c_str(), S_IRWXU | S_IRWXG | S_IRWXO), 0);
+  }
+
+ protected:
+  std::string directory_;
+  TestAtomicProtoStore store_;
+};
+
+TEST_F(AtomicProtoStoreTest, DirectoryMissing) {
+  TestProto p;
+  p.set_b(true);
+  auto stat = store_.Write(p);
+
+  EXPECT_FALSE(stat.ok());
+  EXPECT_EQ(stat.error_details(), "No such file or directory");
+
+  stat = store_.Read(&p);
+  EXPECT_FALSE(stat.ok());
+  EXPECT_EQ(stat.error_details(), "No such file or directory");
+}
+
+TEST_F(AtomicProtoStoreTest, NoFileToRead) {
+  Mkdir();
+  TestProto p;
+  auto stat = store_.Read(&p);
+
+  EXPECT_FALSE(stat.ok());
+  EXPECT_EQ(stat.error_details(), "No such file or directory");
+}
+
+TEST_F(AtomicProtoStoreTest, Normal) {
+  Mkdir();
+  TestProto pin, pout;
+  pin.set_b(true);
+  pin.set_i(42);
+  pin.set_s("Data!");
+  auto stat = store_.Write(pin);
+  EXPECT_TRUE(stat.ok());
+  EXPECT_EQ(stat.error_message(), "");
+  EXPECT_EQ(stat.error_details(), "");
+
+  stat = store_.Read(&pout);
+  EXPECT_TRUE(stat.ok());
+  EXPECT_EQ(stat.error_message(), "");
+  EXPECT_EQ(stat.error_details(), "");
+
+  EXPECT_EQ(pout.b(), true);
+  EXPECT_EQ(pout.i(), 42);
+  EXPECT_EQ(pout.s(), "Data!");
+}
+
+TEST_F(AtomicProtoStoreTest, ReadCompatible) {
+  Mkdir();
+  TestProto pin;
+  CompatibleProto pout;
+  pin.set_b(true);
+  pin.set_i(44);
+  auto stat = store_.Write(pin);
+  EXPECT_TRUE(stat.ok());
+  EXPECT_EQ(stat.error_message(), "");
+  EXPECT_EQ(stat.error_details(), "");
+
+  stat = store_.Read(&pout);
+  EXPECT_TRUE(stat.ok());
+  EXPECT_EQ(stat.error_message(), "");
+  EXPECT_EQ(stat.error_details(), "");
+
+  EXPECT_EQ(pout.a_boolean(), true);
+}
+
+TEST_F(AtomicProtoStoreTest, ReadIncompatible) {
+  Mkdir();
+  TestProto pin;
+  IncompatibleProto pout;
+  pin.set_s("strang");
+  auto stat = store_.Write(pin);
+  EXPECT_TRUE(stat.ok());
+  EXPECT_EQ(stat.error_message(), "");
+  EXPECT_EQ(stat.error_details(), "");
+
+  // Reading an incompatible proto works, but the data is wrong.
+  stat = store_.Read(&pout);
+  EXPECT_TRUE(stat.ok());
+  EXPECT_EQ(stat.error_message(), "");
+  EXPECT_EQ(stat.error_details(), "");
+
+  EXPECT_NE(pout.s(), "strang");
+}
+
+TEST_F(AtomicProtoStoreTest, ReadCorrupt) {
+  Mkdir();
+  {
+    std::ofstream f(directory_ + "/Proto");
+    f << "Invalid data and stuff";
+  }
+
+  TestProto p;
+  auto stat = store_.Read(&p);
+  EXPECT_FALSE(stat.ok());
+  EXPECT_EQ(stat.error_message(),
+            "Unable to parse the protobuf from the store. Data is corrupt.");
+  EXPECT_EQ(stat.error_details(), "");
+}
+
+TEST_F(AtomicProtoStoreTest, TestFailures) {
+  Mkdir();
+
+  TestProto p, pread;
+  p.set_b(true);
+  p.set_i(10000);
+  p.set_s("testing123");
+
+  store_.FailNextRenameTmpFile();
+  p.set_i(p.i() + 1);
+  EXPECT_FALSE(store_.Write(p).ok());
+  EXPECT_FALSE(store_.Read(&pread).ok());
+
+  store_.FailNextDeleteOldData();
+  p.set_i(p.i() + 1);
+  EXPECT_FALSE(store_.Write(p).ok());
+  // The read should succeed since the tmp file was renamed to new file.
+  EXPECT_TRUE(store_.Read(&pread).ok());
+  EXPECT_EQ(pread.i(), p.i());
+
+  store_.FailNextDeleteOldData();
+  p.set_i(p.i() + 1);
+  // This write should succeed, since the delete will fail during recovery,
+  // which is ignored.
+  EXPECT_TRUE(store_.Write(p).ok());
+  EXPECT_TRUE(store_.Read(&pread).ok());
+  EXPECT_EQ(pread.i(), p.i());
+
+  store_.FailNextFinalizeNewFile();
+  p.set_i(p.i() + 1);
+  EXPECT_FALSE(store_.Write(p).ok());
+  // A failed finalize should still update the value in the store.
+  EXPECT_TRUE(store_.Read(&pread).ok());
+  EXPECT_EQ(pread.i(), p.i());
+
+  store_.FailNextRenameTmpFile();
+  p.set_i(p.i() + 1);
+  EXPECT_FALSE(store_.Write(p).ok());
+  // If we fail te rename tmp, the value in the store shouldn't change, but it
+  // should still be valid.
+  EXPECT_TRUE(store_.Read(&pread).ok());
+  EXPECT_EQ(pread.i(), p.i() - 1);
+}
+
+}  // namespace util
+}  // namespace cobalt
