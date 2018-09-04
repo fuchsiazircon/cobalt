@@ -292,6 +292,28 @@ include_directories(BEFORE SYSTEM ${CMAKE_SOURCE_DIR}/third_party/curl/include)
 include_directories(BEFORE SYSTEM ${CURL_INSTALL_DIR}/src/curl_external_project-build)
 link_directories(${CURL_INSTALL_DIR}/src/curl_external_project-build)
 
+# Build tink as an external project.
+set(TINK_CC_SOURCE_DIR ${CMAKE_SOURCE_DIR}/third_party/tink/cc)
+set(TINK_INSTALL_DIR ${CMAKE_BINARY_DIR}/third_party/tink)
+# TODO(pesk): symlink instead of copy headers?
+set(TINK_CONFIGURE_SCRIPT ${CMAKE_SOURCE_DIR}/tink_cmake_configure.sh)
+execute_process(COMMAND ${TINK_CONFIGURE_SCRIPT} ${TINK_CC_SOURCE_DIR} ${TINK_INSTALL_DIR})
+file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/third_party/tink/src/tink_external_project-build/include/proto)
+ExternalProject_Add(tink_external_project
+  SOURCE_DIR  ${CMAKE_SOURCE_DIR}/third_party/tink
+  PREFIX      ${TINK_INSTALL_DIR}
+  INSTALL_DIR ${TINK_INSTALL_DIR}
+  CMAKE_ARGS  -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
+              -DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}
+              -DCMAKE_CXX_FLAGS=${EXTERNAL_PROJECT_CMAKE_CXX_FLAGS}
+              -DCMAKE_INSTALL_PREFIX:PATH=${CURL_INSTALL_DIR}
+	      -DPROTOC=${PROTOC}
+	      -DPROTOBUF_INCLUDE_DIR=${PROTOBUF_INCLUDE_DIR}
+	      -DPROTOBUF_LIB_DIR=${PROTOBUF_LIB_DIR}
+  DEPENDS protobuf_external_project
+  INSTALL_COMMAND ""
+  )
+
 # Build google_api_cpp_client as an external project.
 set(GOOGLE_API_CPP_CLIENT_INSTALL_DIR ${CMAKE_BINARY_DIR}/third_party/google-api-cpp-client)
 set(GOOGLE_API_CPP_CLIENT_INCLUDE_DIR ${GOOGLE_API_CPP_CLIENT_INSTALL_DIR}/src/google_api_cpp_client_external_project-build/include)
