@@ -25,3 +25,4 @@ add_executable(test_app2_tests
 target_link_libraries(test_app2_tests
                       logger test_app2)
 add_cobalt_test_dependencies(test_app2_tests ${DIR_GTESTS})
+
