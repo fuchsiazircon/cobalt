@@ -32,7 +32,7 @@ target_link_libraries(rappor_encoder
                       client_secret cobalt_crypto rappor_config_validator)
 
 add_library(rappor_analyzer
-            basic_rappor_analyzer.cc bloom_bit_counter.cc rappor_analyzer.cc
+            basic_rappor_analyzer.cc bloom_bit_counter.cc rappor_analyzer_utils.cc lasso_runner.cc rappor_analyzer.cc
             ${COBALT_PROTO_HDRS} ${CONFIG_PROTO_HDRS})
 target_link_libraries(rappor_analyzer
                       rappor_encoder
