@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71653cef_ebc09a28",
+        "filename": "logger/encoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-05T23:59:29Z",
+      "side": 1,
+      "message": "Let\u0027s do the following things:\n\n(1) Let\u0027s stop using ValuePart from observation.proto within CustomObservation. Two things are bad about that:\n(a) The need to depend on the older observation.proto\n(b) ValuePart is actually not the right thing because it has the int_bucket_distribution field which we would not be supporting as part of CustomMetrics in Cobalt 1.0.\n\n(2) Let\u0027s define a new message in observation2.proto called (maybe, something like) CustomValue that is just like ValuePart but without the int_bucket_distribution_field.\n\n(3) Let\u0027s use CustomValue in CustomObservation instead of ValuePart.\n\n(4) Let\u0027s define CustomEvent to use a Map just like CustomObservation. So CustomEvent will actually be identical to CustomObservation. But it is still good to have the two in case we want to evolve one differently thant the other.\n\n(4) Here instead of this typedef let\u0027s make the typedef be std::unique_ptr\u003cgoogle::protobuf::Map\u003cstring, CustomValue\u003e\u003e.\n\nThis will allow us to not do any copying when building custom Observations. We can do the whole thing with moving the way we do with HistogramObservations.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "baeffeb4787e631f79b849d201d3dd60079a57b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

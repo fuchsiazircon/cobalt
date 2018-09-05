@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2177bccf_91a807ff",
+        "filename": "event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-05T23:59:29Z",
+      "side": 1,
+      "message": "why do you need this?",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "69c455630e7e61c29895e557146c009d0aa47e70",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
