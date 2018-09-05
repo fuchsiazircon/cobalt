@@ -31,10 +31,13 @@ add_cobalt_test_dependencies(util_tests ${DIR_GTESTS})
 add_subdirectory(clearcut)
 add_subdirectory(crypto_util)
 add_subdirectory(gcs)
-add_subdirectory(proto_store)
 
 add_library(status
             status.cc
             status_codes.h
             status.h)
 add_cobalt_dependencies(status)
+
+add_library(atomic_proto_store
+            atomic_proto_store.h)
+add_cobalt_dependencies(atomic_proto_store)
