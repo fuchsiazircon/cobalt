@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f389ebbe_c106fd6f",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-09-05T00:09:07Z",
+      "side": 1,
+      "message": "Current status: \nThis script copies each non-proto header file `cobalt/third_party/tink/cc/\u003csubdirectory\u003e/\u003cfilename.h\u003e` to `cobalt/out/third_party/tink/src/tink_external_project-build/include/tink/\u003csubdirectory\u003e/\u003cfilename.h\u003e`, where \u003csubdirectory\u003e may be empty (i.e., header files under cobalt/third_party/tink/cc/ are copied too). This is done because #includes of Tink header files from Tink cc files are of the form `tink/\u003csubdirectory\u003e/\u003cfilename.h\u003e, not `tink/cc/\u003csubdirectory\u003e/\u003cfilename.h\u003e. The CMakeLists.txt files in this patch set which refer to Tink non-proto headers contain the command `include_directories(AFTER `cobalt/out/third_party/tink/src/tink_external_project-build/include/)`, and this allows CMake to successfully find the non-proto headers.\n\nTODO:\nIn a future patch set, this script should probably create symlinks in the appropriate directory under cobalt/out rather than copying the files, in order to avoid unnecessary rebuilds of libraries depending on Tink.",
+      "revId": "5607f28225955e91c1e64b846f7105f6e012acce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b87482a_fa437b83",
+        "filename": "third_party/tink/cc/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-09-05T00:09:07Z",
+      "side": 1,
+      "message": "Current status:\nBuild of cc/util is broken due to misplaced generated proto files.\nBuild of cc/subtle works but is incomplete; blocked on ability to depend on proto files.\nSeveral more subdirectories need to be added.",
+      "revId": "5607f28225955e91c1e64b846f7105f6e012acce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0fe49205_8f1dd212",
+        "filename": "third_party/tink/cc/util/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-09-05T00:09:07Z",
+      "side": 1,
+      "message": "Current status:\nBuild of validation is broken due to misplaced generated proto files.\nBuilds of status, statusor, and errors succeed.\nSeveral more libraries need to be added; blocked on proto dependencies.",
+      "revId": "5607f28225955e91c1e64b846f7105f6e012acce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e639174_28a45aa5",
+        "filename": "third_party/tink/proto/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-09-05T00:09:07Z",
+      "side": 1,
+      "message": "Current status:\nThe macro `tink_make_protobuf_cpp_lib` is copied from `cobalt_make_protobuf_cpp_lib` in cobalt/CMakeLists.txt (minus the grpc-related parts). It currently attempts to generate .pb.cc and .pb.h files from a single proto file, tink/proto/tink.proto, and in the future should do so for all proto files in tink/proto. Currently, the proto compilation step is failing with this error message: \n\n[5/11] Building CXX object proto/CMakeFiles/tink_cc_proto.dir/tink.pb.cc.o\nFAILED: proto/CMakeFiles/tink_cc_proto.dir/tink.pb.cc.o \n/usr/local/google/home/pesk/cobalt/sysroot/bin/clang++    -g -Wall -Wsign-compare -Wignored-qualifiers -std\u003dc++14 -stdlib\u003dlibc++ -pthread -fcolor-diagnostics -Wno-unused-local-typedef -Wno-sign-compare -Wno-deprecated-declarations -Wno-unused-private-field -Wno-ignored-qualifiers -Wno-deprecated-register -Wno-unused-function -Wno-unused-local-typedef -Wno-missing-field-initializers -Wno-enum-compare-switch -Wno-macro-redefined -Wno-implicit-function-declaration -Wno-unused-variable -MD -MT proto/CMakeFiles/tink_cc_proto.dir/tink.pb.cc.o -MF proto/CMakeFiles/tink_cc_proto.dir/tink.pb.cc.o.d -o proto/CMakeFiles/tink_cc_proto.dir/tink.pb.cc.o -c proto/tink.pb.cc\nproto/tink.pb.cc:4:10: fatal error: \u0027proto/tink.pb.h\u0027 file not found\n#include \"proto/tink.pb.h\"\n         ^~~~~~~~~~~~~~~~~\n\nThe pb.h file is getting generated, as \ncobalt/out/third_party/tink/src/tink_external_project-build/proto/tink.pb.h,\nbut doesn\u0027t seem to be found by the compiler. I don\u0027t know how to specify where the pb.h file should be generated, or how to tell the proto compiler where to find it.\n\nTODO:\nAdjust the flags to the proto compiler so that the generated header can be located during compilation.",
+      "revId": "5607f28225955e91c1e64b846f7105f6e012acce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
