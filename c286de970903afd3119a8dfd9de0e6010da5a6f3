@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3d51453_d8982780",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-05T14:31:09Z",
+      "side": 1,
+      "message": "couldn\u0027t you just use new_candidate in this line and not define i_as_stream?",
+      "range": {
+        "startLine": 184,
+        "startChar": 10,
+        "endLine": 184,
+        "endChar": 21
+      },
+      "revId": "c286de970903afd3119a8dfd9de0e6010da5a6f3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "433b0c0a_6934a0cc",
+        "filename": "analyzer/report_master/histogram_analysis_engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-05T14:31:09Z",
+      "side": 1,
+      "message": "analyzer_.reset(new RapporAnalyzer(config, candidates));",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 49
+      },
+      "revId": "c286de970903afd3119a8dfd9de0e6010da5a6f3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
