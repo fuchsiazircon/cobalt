@@ -46,6 +46,30 @@
       "revId": "69c455630e7e61c29895e557146c009d0aa47e70",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f577e29a_efc252df",
+        "filename": "event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-09-06T19:55:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e92e737e_a5102fbf",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "69c455630e7e61c29895e557146c009d0aa47e70",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
