@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1420f103_3b1049cb",
+        "filename": "logger/logger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-06T23:09:11Z",
+      "side": 1,
+      "message": "This is a copy. If |may_invalidate| is true you should instead do a swap here. See similar code in IntHistogramEventLogger.",
+      "range": {
+        "startLine": 745,
+        "startChar": 10,
+        "endLine": 745,
+        "endChar": 32
+      },
+      "revId": "a39e0112fe7948f4eb6b7e3f0a4c1f1cb64e154b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14cb620d_891f4755",
+        "filename": "observation2.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-06T23:09:11Z",
+      "side": 1,
+      "message": "awkward use of \"supported\" twice. Also, it\u0027s not conceptually a container. How about just \"A value for for one dimension of a Cobalt custom metric.\"",
+      "range": {
+        "startLine": 154,
+        "startChar": 23,
+        "endLine": 154,
+        "endChar": 57
+      },
+      "revId": "a39e0112fe7948f4eb6b7e3f0a4c1f1cb64e154b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b609b066_74ce580c",
+        "filename": "observation2.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-06T23:09:11Z",
+      "side": 1,
+      "message": "spelling",
+      "range": {
+        "startLine": 155,
+        "startChar": 25,
+        "endLine": 155,
+        "endChar": 30
+      },
+      "revId": "a39e0112fe7948f4eb6b7e3f0a4c1f1cb64e154b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b458780f_9fc5188b",
+        "filename": "observation2.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-06T23:09:11Z",
+      "side": 1,
+      "message": "is expressed",
+      "range": {
+        "startLine": 155,
+        "startChar": 44,
+        "endLine": 155,
+        "endChar": 60
+      },
+      "revId": "a39e0112fe7948f4eb6b7e3f0a4c1f1cb64e154b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad9c56d4_41b40cd0",
+        "filename": "observation2.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-06T23:09:11Z",
+      "side": 1,
+      "message": "How about \"Each dimension of a custom metric can...\"",
+      "range": {
+        "startLine": 155,
+        "startChar": 31,
+        "endLine": 155,
+        "endChar": 43
+      },
+      "revId": "a39e0112fe7948f4eb6b7e3f0a4c1f1cb64e154b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21620c67_3da869fc",
+        "filename": "observation2.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-06T23:09:11Z",
+      "side": 1,
+      "message": "logged to Cobalt on the client device",
+      "range": {
+        "startLine": 156,
+        "startChar": 54,
+        "endLine": 157,
+        "endChar": 16
+      },
+      "revId": "a39e0112fe7948f4eb6b7e3f0a4c1f1cb64e154b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d36c437_f0bf3dba",
+        "filename": "observation2.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-06T23:09:11Z",
+      "side": 1,
+      "message": "transmitted from the Cobalt client device to the server",
+      "range": {
+        "startLine": 157,
+        "startChar": 52,
+        "endLine": 158,
+        "endChar": 16
+      },
+      "revId": "a39e0112fe7948f4eb6b7e3f0a4c1f1cb64e154b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b84860c7_55f19229",
+        "filename": "observation2.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-06T23:09:11Z",
+      "side": 1,
+      "message": "Since we are planning to use this specifically to map to fields of a proto it might be useful to say something about that. For each of the fields below you could say what type of proto field it maps to.\n |string_value| maps to a proto string, etc.",
+      "range": {
+        "startLine": 159,
+        "startChar": 8,
+        "endLine": 159,
+        "endChar": 28
+      },
+      "revId": "a39e0112fe7948f4eb6b7e3f0a4c1f1cb64e154b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fca6271_0e3a42d6",
+        "filename": "observation2.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-06T23:09:11Z",
+      "side": 1,
+      "message": "This comment made more sense in the older Cobalt 0.1 model. In the new Cobalt 1.0 model I suppose we would use this to map to a proto enum. So maybe the comment should say:\n\"The index of an enumerated value, specified elsewhere\". Unless you want to get into details about how we are going to map to a proto message in which case you could say\n\"The index of an enum value defined in the associated .proto file\".",
+      "range": {
+        "startLine": 170,
+        "startChar": 7,
+        "endLine": 172,
+        "endChar": 41
+      },
+      "revId": "a39e0112fe7948f4eb6b7e3f0a4c1f1cb64e154b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
