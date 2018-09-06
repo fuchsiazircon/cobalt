@@ -5,11 +5,25 @@ syntax = "proto3";
 
 package cobalt;
 
-import "window_size.proto";
 import "config/metrics.proto";
 import "config/report_configs.proto";
 
 option go_package = "config";
+
+// A time window over which to aggregate Events on-device.
+// KEEP THIS IN SYNC WITH THE DEFINITIONS IN: observation2.proto
+enum WindowSize {
+  UNSET = 0;
+
+  // Window size of 1 day.
+  WINDOW_1_DAY = 1;
+
+  // Window size of 7 days.
+  WINDOW_7_DAYS = 7;
+
+  // Window size of 30 days.
+  WINDOW_30_DAYS = 30;
+}
 
 // A Report analyzes Events that were logged to Cobalt and emits an aggregated
 // output that may then be queried or visualized by an analyst user of Cobalt.
@@ -35,7 +49,7 @@ option go_package = "config";
 // A ReportDefinition defines a Cobalt Report to be generated.
 // An instance of ReportDefinition is always associated with an instance of
 // MetricDefinition called the owning MetricDefinition.
-message ReportDefinition{
+message ReportDefinition {
   // Next id: 14
 
   // Unique name for this Report within its owning MetricDefinition.

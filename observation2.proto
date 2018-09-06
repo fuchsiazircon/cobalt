@@ -7,7 +7,21 @@ syntax = "proto3";
 package cobalt;
 
 import "observation.proto";
-import "window_size.proto";
+
+// A time window over which to aggregate Events on-device.
+// KEEP THIS IN SYNC WITH THE DEFINITIONS IN: config/report_definition.proto
+enum WindowSize {
+  UNSET = 0;
+
+  // Window size of 1 day.
+  WINDOW_1_DAY = 1;
+
+  // Window size of 7 days.
+  WINDOW_7_DAYS = 7;
+
+  // Window size of 30 days.
+  WINDOW_30_DAYS = 30;
+}
 
 // An Observation is a piece of data sent from a Cobalt client to the Cobalt
 // server as input to a Report.
@@ -87,9 +101,9 @@ message IntegerEventObservation {
   // The index of the event type that occurred.
   uint32 event_type_index = 1;
 
-   // A hash of the component name. If component_name is empty then this field
-   // will be empty. Otherwise this field will contain the 32-byte SHA256
-   // hash of component_name.
+  // A hash of the component name. If component_name is empty then this field
+  // will be empty. Otherwise this field will contain the 32-byte SHA256
+  // hash of component_name.
   bytes component_name_hash = 2;
 
   int64 value = 3;
@@ -118,9 +132,9 @@ message HistogramObservation {
   // The index of the event that occurred.
   uint32 event_type_index = 1;
 
-   // A hash of the component name. If component_name is empty then this field
-   // will be empty. Otherwise this field will contain the 32-byte SHA256
-   // hash of component_name.
+  // A hash of the component name. If component_name is empty then this field
+  // will be empty. Otherwise this field will contain the 32-byte SHA256
+  // hash of component_name.
   bytes component_name_hash = 2;
 
   // The set of bucket indices and their corresponding counts.
