@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d1549db_70a65372",
+        "filename": ".gitmodules",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 8890
+      },
+      "writtenOn": "2018-09-06T21:39:35Z",
+      "side": 1,
+      "message": "This should be\n\n  https://fuchsia.googlesource.com/third_party/tink",
+      "revId": "736ca8bfd2f3f45cfe35d482fd4ba89edaf7d2e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
