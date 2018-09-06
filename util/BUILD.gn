@@ -51,4 +51,10 @@ static_library("status") {
     "status.h",
   ]
   configs += [ "//third_party/cobalt:cobalt_config" ]
+
+  if (current_os == "fuchsia") {
+    public_deps = [
+      "//third_party/grpc:grpc++",
+    ]
+  }
 }

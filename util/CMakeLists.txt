@@ -37,3 +37,4 @@ add_library(status
             status_codes.h
             status.h)
 add_cobalt_dependencies(status)
+add_definitions(-DFORCE_GRPC)

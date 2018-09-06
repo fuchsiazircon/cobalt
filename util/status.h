@@ -7,7 +7,17 @@
 
 #include <string>
 
+#if defined(__Fuchsia__) || defined(FORCE_GRPC)
 #include "grpc++/grpc++.h"
+#else
+namespace grpc {
+enum StatusCode {};
+class Status {
+ public:
+  Status(StatusCode code, std::string error_message, std::string error_details);
+};
+}  // namespace grpc
+#endif
 #include "util/status_codes.h"
 
 namespace cobalt {
