@@ -5,11 +5,25 @@ syntax = "proto3";
 
 package cobalt;
 
-import "window_size.proto";
 import "config/metrics.proto";
 import "config/report_configs.proto";
 
 option go_package = "config";
+
+// A time window over which to aggregate Events on-device.
+// KEEP THIS IN SYNC WITH THE DEFINITIONS IN: observation2.proto
+enum WindowSizeConfig {
+  UNSET = 0;
+
+  // Window size of 1 day.
+  WINDOW_1_DAY = 1;
+
+  // Window size of 7 days.
+  WINDOW_7_DAYS = 7;
+
+  // Window size of 30 days.
+  WINDOW_30_DAYS = 30;
+}
 
 // A Report analyzes Events that were logged to Cobalt and emits an aggregated
 // output that may then be queried or visualized by an analyst user of Cobalt.
@@ -35,7 +49,7 @@ option go_package = "config";
 // A ReportDefinition defines a Cobalt Report to be generated.
 // An instance of ReportDefinition is always associated with an instance of
 // MetricDefinition called the owning MetricDefinition.
-message ReportDefinition{
+message ReportDefinition {
   // Next id: 14
 
   // Unique name for this Report within its owning MetricDefinition.
@@ -349,7 +363,8 @@ message ReportDefinition{
     //   - system_profile # One or more fields from the SystemProfile message
     //                      type (cobalt/observation.proto) describing the
     //                      system on which the events occurred.
-    //   - window_size # A WindowSize enum (cobalt/window_size.proto) specifying
+    //   - window_size # A WindowSizeConfig enum (cobalt/window_size.proto)
+    //   specifying
     //                   the time window over which to report activity.
     //   - samples # The number of Observations received for the window of
     //               this window_size ending on this date, for this
@@ -370,7 +385,7 @@ message ReportDefinition{
     //
     // Example report:
     //
-    // Date,SystemProfile,WindowSize,Samples,EventType,UniqueActives,StdErr
+    // Date,SystemProfile,WindowSizeConfig,Samples,EventType,UniqueActives,StdErr
     // -------------------------------------------------------------------------
     // 2018-7-25, <sys-prof-1>, MONTHLY_WINDOW, 54321, "Event 1", 4321, 1.3
     // 2018-7-25, <sys-prof-1>, MONTHLY_WINDOW, 54321, "Event 2", 3210, 1.3
@@ -488,8 +503,8 @@ message ReportDefinition{
   // This field is used only with the UNIQUE_N_DAY_ACTIVES Report type.
   // Used to specify the length in days of the rolling window for that
   // report type. Cobalt will send a separate Observation for each
-  // WindowSize specified.
-  repeated WindowSize window_size = 11;
+  // WindowSizeConfig specified.
+  repeated WindowSizeConfig window_size = 11;
 
   ///////////////////  Fields used by all metric types ///////////////////
 
