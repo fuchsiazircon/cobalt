@@ -22,6 +22,30 @@
       "revId": "69c455630e7e61c29895e557146c009d0aa47e70",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e92e737e_a5102fbf",
+        "filename": "event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-06T00:00:51Z",
+      "side": 1,
+      "message": "Never mind. I understand now that you need it for ValuePart. But if you follow my suggestion you won\u0027t need it any more.",
+      "parentUuid": "2177bccf_91a807ff",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "69c455630e7e61c29895e557146c009d0aa47e70",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
