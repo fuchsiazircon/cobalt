@@ -7,7 +7,9 @@
 
 #include <string>
 
+#if defined(__Fuchsia__)
 #include "grpc++/grpc++.h"
+#endif
 #include "util/status_codes.h"
 
 namespace cobalt {
@@ -41,10 +43,12 @@ class Status {
   // the floor.
   void IgnoreError() {}
 
+#if defined(__Fuchsia__)
   grpc::Status ToGrpcStatus() {
     return grpc::Status(static_cast<grpc::StatusCode>(error_code()),
                         error_message(), error_details());
   }
+#endif
 
  private:
   StatusCode code_;
