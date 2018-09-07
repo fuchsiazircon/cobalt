@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c8c9329_07d668d3",
+        "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T18:54:12Z",
+      "side": 1,
+      "message": "specified encoding and metric.",
+      "range": {
+        "startLine": 686,
+        "startChar": 13,
+        "endLine": 686,
+        "endChar": 31
+      },
+      "revId": "be5ae2a03672dc9e1be7600cbd53920854404f1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03478daa_3c2eb8b1",
+        "filename": "end_to_end_tests/src/cobalt_e2e_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T18:54:12Z",
+      "side": 1,
+      "message": "no",
+      "range": {
+        "startLine": 715,
+        "startChar": 43,
+        "endLine": 715,
+        "endChar": 54
+      },
+      "revId": "be5ae2a03672dc9e1be7600cbd53920854404f1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
