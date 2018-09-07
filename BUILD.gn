@@ -13,10 +13,9 @@ config("cobalt_config") {
 
 proto_library("cobalt_proto") {
   sources = [
-    "clearcut_extensions.proto",
     "encrypted_message.proto",
     "observation.proto",
-    "window_size.proto",
+    "clearcut_extensions.proto",
   ]
   import_dirs = [ "//third_party/protobuf/src" ]
   generate_python = false
