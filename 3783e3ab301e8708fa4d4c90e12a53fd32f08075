@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f7e6478d_c35275ce",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:13:22Z",
+      "side": 1,
+      "message": "you are looking at an older patchset",
+      "parentUuid": "68fd7341_36f73491",
+      "range": {
+        "startLine": 55,
+        "startChar": 17,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "3783e3ab301e8708fa4d4c90e12a53fd32f08075",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c255d2da_9f1aad21",
         "filename": "config/metric_definition.proto",
         "patchSetId": 9
