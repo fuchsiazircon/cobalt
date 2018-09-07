@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60aa2f34_dfc0d169",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:12:45Z",
+      "side": 1,
+      "message": "maxResults is an unsigned integer so you can check \u003d\u003d 0 here.",
+      "range": {
+        "startLine": 263,
+        "startChar": 15,
+        "endLine": 263,
+        "endChar": 17
+      },
+      "revId": "2207c3750bb078f763db03f1ccb9289afa5495a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b53f68c2_3f9d34e6",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:12:45Z",
+      "side": 1,
+      "message": "change name to prefixRange?",
+      "range": {
+        "startLine": 268,
+        "startChar": 1,
+        "endLine": 268,
+        "endChar": 10
+      },
+      "revId": "2207c3750bb078f763db03f1ccb9289afa5495a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8b79c22_73a17cbd",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:12:45Z",
+      "side": 1,
+      "message": "What would be simpler is the following:\n\n\nBefore you enter the for loop do: *paginationToken \u003d \"\"\nThen you won\u0027t need this and you also won\u0027t need the first inner \"if\" above. You can just have:\nif len(obvals) \u003d\u003d int(maxResult) {\n  if iter.Next() {\n    *paginationToken \u003d string(iter.Key())\n  }\n  break\n}",
+      "range": {
+        "startLine": 316,
+        "startChar": 2,
+        "endLine": 316,
+        "endChar": 41
+      },
+      "revId": "2207c3750bb078f763db03f1ccb9289afa5495a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e076de47_9ecb9a1d",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:12:45Z",
+      "side": 1,
+      "message": "Pass a string to this function instead of a *string.",
+      "range": {
+        "startLine": 85,
+        "startChar": 42,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "2207c3750bb078f763db03f1ccb9289afa5495a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f3f6afd_f2340ac1",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:12:45Z",
+      "side": 1,
+      "message": "No need to set the pagination token in case of an error.",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 41
+      },
+      "revId": "2207c3750bb078f763db03f1ccb9289afa5495a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb4e8b50_420b0138",
+        "filename": "shuffler/src/storage/mem_store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:12:45Z",
+      "side": 1,
+      "message": "This strategy is not good. You are only shuffling a single page of results instead of shuffling the whole bucket.",
+      "range": {
+        "startLine": 185,
+        "startChar": 8,
+        "endLine": 185,
+        "endChar": 16
+      },
+      "revId": "2207c3750bb078f763db03f1ccb9289afa5495a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "feb1e8f9_6d81b39c",
+        "filename": "shuffler/src/storage/store_util.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:12:45Z",
+      "side": 1,
+      "message": "There is no need to have a function for this let alone a a whole new file. \n\nFirstly you need to decide whether or not paginationToken is allowed to be nil in the interface method GetObservations. I think we should probably not allow it to be nil--panic if it is nil. Then in places where you have calls to this function just write:\n\n*paginationToken \u003d rowKey.",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "2207c3750bb078f763db03f1ccb9289afa5495a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

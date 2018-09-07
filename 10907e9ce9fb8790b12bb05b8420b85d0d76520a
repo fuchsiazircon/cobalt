@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b355335d_6bb6183c",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:12:45Z",
+      "side": 1,
+      "message": "My problem with this is you are not really checking whether or not it is a valid row key--you are only checking whether or not it contains an underscore. Furthermore if you really wanted to check that the paginationToken was valid you would check that it is a valid row key for the specific bucket you are currently querying. I think you should either do all of that or else don\u0027t bother doing the check it all. I have a slight preference for the latter strategy but the former strategy is ok with me too.",
+      "range": {
+        "startLine": 147,
+        "startChar": 62,
+        "endLine": 147,
+        "endChar": 76
+      },
+      "revId": "10907e9ce9fb8790b12bb05b8420b85d0d76520a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1ad9264_a73ce335",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:12:45Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 246,
+        "startChar": 3,
+        "endLine": 246,
+        "endChar": 6
+      },
+      "revId": "10907e9ce9fb8790b12bb05b8420b85d0d76520a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "001559a2_9001b1b6",
+        "filename": "shuffler/src/storage/leveldb_store.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:12:45Z",
+      "side": 1,
+      "message": "maxResults",
+      "range": {
+        "startLine": 257,
+        "startChar": 50,
+        "endLine": 257,
+        "endChar": 60
+      },
+      "revId": "10907e9ce9fb8790b12bb05b8420b85d0d76520a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
