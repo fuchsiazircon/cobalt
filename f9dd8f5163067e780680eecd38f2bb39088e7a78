@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc13b711_6af15070",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:13:08Z",
+      "side": 1,
+      "message": "h",
+      "revId": "f9dd8f5163067e780680eecd38f2bb39088e7a78",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
