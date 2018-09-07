@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a032ce39_55f6ef23",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:13:30Z",
+      "side": 1,
+      "message": "You don\u0027t need this file.",
+      "range": {
+        "startLine": 53,
+        "startChar": 36,
+        "endLine": 53,
+        "endChar": 61
+      },
+      "revId": "3912991e50d8538e16558a909ae26b80f97c9fab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
