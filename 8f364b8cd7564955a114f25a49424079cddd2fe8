@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4611f2a_5d1e3038",
+        "filename": "shuffler/src/storage/leveldb_store_iter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:12:52Z",
+      "side": 1,
+      "message": "How could li.iter \u003d\u003d nil? Shouldn\u0027t this be a panic?\n\nDo you mean li.iter.Value() \u003d\u003d nil?",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 18
+      },
+      "revId": "8f364b8cd7564955a114f25a49424079cddd2fe8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
