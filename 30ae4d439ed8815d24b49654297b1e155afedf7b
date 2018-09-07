@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16758d4e_6952a10d",
+        "filename": "clearcut_extensions.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:13:15Z",
+      "side": 1,
+      "message": "Will we be sending messages of this type to the Clearcut server? If so, does the package need to be the same as the package expected by the Clearcut server",
+      "range": {
+        "startLine": 3,
+        "startChar": 1,
+        "endLine": 3,
+        "endChar": 34
+      },
+      "revId": "30ae4d439ed8815d24b49654297b1e155afedf7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edfc18d5_5bef3e0f",
+        "filename": "clearcut_extensions.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-07T13:13:15Z",
+      "side": 1,
+      "message": "Can we call this file clearcut_log_event_extension.proto?\n\nCan you write some comments about this. You can copy some of the comments from the internal copy of LogEventExtension but change them so they make sense in an open-source repo.",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "30ae4d439ed8815d24b49654297b1e155afedf7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
