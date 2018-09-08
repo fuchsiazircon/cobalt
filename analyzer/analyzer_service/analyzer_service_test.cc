@@ -100,7 +100,8 @@ TEST_F(AnalyzerServiceTest, TestGRPC) {
   // Write the Observation into an EncryptedMessage and add it to the batch.
   EncryptedMessage* encrypted_observation =
       observation_batch.add_encrypted_observation();
-  util::EncryptedMessageMaker maker("", EncryptedMessage::NONE);
+  util::EncryptedMessageMaker maker("", EncryptedMessage::NONE,
+                                    EncryptedMessage::OBSERVATION);
   maker.Encrypt(observation, encrypted_observation);
 
   // Execute the RPC

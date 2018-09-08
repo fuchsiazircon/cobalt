@@ -29,8 +29,10 @@ using ::cobalt::crypto::HybridCipher;
 
 EncryptedMessageMaker::EncryptedMessageMaker(
     const std::string& public_key_pem,
-    EncryptedMessage::EncryptionScheme scheme)
-    : cipher_(new HybridCipher()), encryption_scheme_(scheme) {
+    EncryptedMessage::EncryptionScheme scheme,
+    EncryptedMessage::PayloadType payload_type)
+    : cipher_(new HybridCipher()), encryption_scheme_(scheme),
+      payload_type_(payload_type) {
   if (!cipher_->set_public_key_pem(public_key_pem)) {
     cipher_.reset();
     return;
