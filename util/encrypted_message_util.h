@@ -43,24 +43,20 @@ namespace util {
 // encrypting Envelopes.
 class EncryptedMessageMaker {
  public:
-  // Constructs an EncryptedMessageMaker.
+  // Constructs an EncryptedMessageMaker for a specific payload type.
   //
-  // |scheme| specifies which encryption scheme should be used. As of this
-  // writing there are two schemes:
-  //   (i) EncryptedMessage::NONE means that messages will not be
-  //   encrypted: they will be sent in plain text. This scheme must
-  //   never be used in production Cobalt.
-  //
-  //   (ii) EncryptedMessage::HYBRID_ECDH_V1 indicates that version 1 of
-  //   Cobalt's Elliptic-Curve Diffie-Hellman-based hybrid
-  //   public-key/private-key encryption scheme should be used.
+  // |scheme| specifies which encryption scheme should be used.
   //
   // |public_key_pem| must be appropriate to |scheme|. If |scheme| is
   // EncryptedMessage::NONE then |public_key_pem| is ignored. If |scheme| is
   // EncryptedMessage::HYBRID_ECDH_V1 then |public_key_pem| must be a PEM
   // encoding of a public key appropriate for that scheme.
+  //
+  // |payload_type| The type of payload that this EncryptedMessageMaker
+  // will be used to encrypt.
   EncryptedMessageMaker(const std::string& public_key_pem,
-                        EncryptedMessage::EncryptionScheme scheme);
+                        EncryptedMessage::EncryptionScheme scheme
+                        EncryptedMessage::PayloadType payload_type);
 
   // Encrypts a protocol buffer |message| and populates |encrypted_message|
   // with the result. Returns true for success or false on failure.
@@ -70,6 +66,7 @@ class EncryptedMessageMaker {
  private:
   std::unique_ptr<crypto::HybridCipher> cipher_;
   EncryptedMessage::EncryptionScheme encryption_scheme_;
+  EncryptedMessage::PayloadType payload_type_;
 };
 
 class MessageDecrypter {

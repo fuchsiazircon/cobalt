@@ -1,35 +1,46 @@
-// Copyright 2016 The Fuchsia Authors
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//    http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+// Copyright 2016 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
 syntax = "proto3";
 
 package cobalt;
 
 option go_package = "cobalt";
 
-// An EncryptedMessage is used for several purposes in Cobalt. It carries
-// the bytes of the ciphertext of the standard serialization of various
-// types of proto messages.
+////////////////////////////////////////////////////////////////////////////////
+//
+// NOTE: This copy of encrypted_message.proto is used by the Cobalt client.
+// A second copy of this file is used by the Cobalt Shuffler and Analyzer
+// running in Google production. It is necessary to have two copies due to
+// requirements by the Google Logs Privacy team regarding the location of
+// of .proto files used in logs processing pipelines. Any changes to this
+// file must be replicated in the other copy of the file.
+//
+////////////////////////////////////////////////////////////////////////////////
+
+// An EncryptedMessage carries the encrypted bytes of another proto message,
+// along with information about what type of message it is and how it
+// is encrypted.
+//
+// Observations collected via Cobalt are doubly encrypted. First each individual
+// message is encrypted to the Analyzer that will process it. Second each
+// Envelope containing many observations is encrypted to the Shuffler. We use
+// the EncryptedMessage proto to carry the ciphertext in both cases.
 message EncryptedMessage {
-  // The different schemes used to encrypt a message.
+   // The different schemes used in Cobalt to encrypt a message.
   enum EncryptionScheme {
-    // The message is not encrypted. |ciphertext| contains plaintext bytes
-    // of a serialized protocol buffer message.
-    // This scheme must only be used in tests.
+    // The message is not encrypted. |ciphertext| contains plaintext bytes of a
+    // serialized protocol buffer message. This scheme must only be used in
+    // tests.
     NONE = 0;
 
     // Hybrid Cipher using elliptic curve Diffie-Hellman, version 1.
     HYBRID_ECDH_V1 = 1;
+
+    // Hybrid cipher compatible with Tink hybrid encryption/decryption
+    // primitives declared in //third_party/tink/cc/hybrid/hybrid_config.h
+    HYBRID_TINK = 2;
   }
 
   // Which scheme was used to encrypt this message?
@@ -42,4 +53,22 @@ message EncryptedMessage {
   bytes ciphertext = 3; // The encryption of the standard serialization of some
                         // proto message. Which message is determined by
                         // context.
+
+  enum PayloadType {
+    // The EncryptedMessage is invalid if this is its payload_type.
+    UNKNOWN = 0;
+
+    // The EncryptedMessage contains the ciphertext of an encrypted
+    // cobalt.Envelope.
+    // EncryptedMessages of this type are the input to the Shuffler.
+    ENVELOPE = 1;
+
+    // The EncryptedMessage contains the ciphertext of an encrypted
+    // cobalt.MetricObservation.
+    // EncrptedMessages of this type. ObservationBatches are output
+    // from the Shuffler
+    OBSERVATION = 2;
+  }
+  // The type of Cobalt proto message that is encrypted.
+  PayloadType payload_type = 4;
 }
