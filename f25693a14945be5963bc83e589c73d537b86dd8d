@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e407c533_8fa67779",
+        "filename": "algorithms/rappor/rappor_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-10T14:11:38Z",
+      "side": 1,
+      "message": "You don\u0027t need the definition of MinimizerData in the .h file and since it is pretty technical I would rather keep it out. What you can do is forward declare it here and have the member variable be a unique_ptr and define it in the .cc file.\n\nSo here you write:\nstruct MinimizerData;\n\nThen you move this definition into an anonymous namespace in the .cc file.\n\nThen you change the declaration of minimizer_data_ below to be\nstd::uniqe_ptr\u003cMinimizerData\u003e minimizer_data_;",
+      "range": {
+        "startLine": 143,
+        "startChar": 9,
+        "endLine": 143,
+        "endChar": 22
+      },
+      "revId": "f25693a14945be5963bc83e589c73d537b86dd8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8e32dc3_81c1a8f2",
+        "filename": "algorithms/rappor/rappor_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-10T14:11:38Z",
+      "side": 1,
+      "message": "This is never read. What is it for?",
+      "range": {
+        "startLine": 146,
+        "startChar": 9,
+        "endLine": 146,
+        "endChar": 25
+      },
+      "revId": "f25693a14945be5963bc83e589c73d537b86dd8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd773cee_5782d4c8",
+        "filename": "algorithms/rappor/rappor_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-10T14:11:38Z",
+      "side": 1,
+      "message": "This is never read. What is it for?",
+      "range": {
+        "startLine": 150,
+        "startChar": 7,
+        "endLine": 150,
+        "endChar": 23
+      },
+      "revId": "f25693a14945be5963bc83e589c73d537b86dd8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe0213e_04ed3c85",
+        "filename": "algorithms/rappor/rappor_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-10T14:11:38Z",
+      "side": 1,
+      "message": "This is never read. What is it for?",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 152,
+        "endChar": 21
+      },
+      "revId": "f25693a14945be5963bc83e589c73d537b86dd8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87252e2b_6fdc0e5d",
+        "filename": "algorithms/rappor/rappor_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-10T14:11:38Z",
+      "side": 1,
+      "message": "This is never read. What is it for?",
+      "range": {
+        "startLine": 156,
+        "startChar": 11,
+        "endLine": 156,
+        "endChar": 13
+      },
+      "revId": "f25693a14945be5963bc83e589c73d537b86dd8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18d5898e_387ed7e2",
+        "filename": "algorithms/rappor/rappor_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-10T14:11:38Z",
+      "side": 1,
+      "message": "This is never read. What is it for?",
+      "range": {
+        "startLine": 158,
+        "startChar": 11,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "revId": "f25693a14945be5963bc83e589c73d537b86dd8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95ad2d8c_fd6acd37",
+        "filename": "algorithms/rappor/rappor_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-10T14:11:38Z",
+      "side": 1,
+      "message": "None of these need to be in the .h file, do they? They should be in an anonymous namespace in the .cc file.",
+      "range": {
+        "startLine": 175,
+        "startChar": 25,
+        "endLine": 175,
+        "endChar": 40
+      },
+      "revId": "f25693a14945be5963bc83e589c73d537b86dd8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d377e949_62b795de",
+        "filename": "algorithms/rappor/rappor_analyzer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-10T14:11:38Z",
+      "side": 1,
+      "message": "Let\u0027s consider making this a non-member function and  moving it out of the .h file.\nWhich member variables does this need access to? Is it only minimizer_data_? If so consider moving this into an anonymous namespace in the .cc file and passing it a pointer to minimizer_data_.",
+      "range": {
+        "startLine": 253,
+        "startChar": 5,
+        "endLine": 253,
+        "endChar": 24
+      },
+      "revId": "f25693a14945be5963bc83e589c73d537b86dd8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
