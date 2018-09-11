@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ff4d2e8_2665d787",
+        "filename": "algorithms/rappor/lasso_runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-11T01:05:11Z",
+      "side": 1,
+      "message": "This is the older copyright header. Use this instead:\n\n// Copyright 2018 The Fuchsia Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n\nIn all new files.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "d6fb3dd57c6b2125b944ddeeaa6ca11866cec96a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5f0ee53_95237dd5",
+        "filename": "algorithms/rappor/lasso_runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-11T01:05:11Z",
+      "side": 1,
+      "message": "Please add top-level comments about what this class is for, what it does, and how to use it.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "d6fb3dd57c6b2125b944ddeeaa6ca11866cec96a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c0833cd_6042e570",
+        "filename": "algorithms/rappor/lasso_runner.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-11T01:05:11Z",
+      "side": 1,
+      "message": "This refactor looks good. Couldn\u0027t you have MinimizerData be a member of LassorRunner so you don\u0027t have to pass it in?",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "d6fb3dd57c6b2125b944ddeeaa6ca11866cec96a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
