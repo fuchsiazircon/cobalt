@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a1f33ba_9f88a19a",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-13T22:25:42Z",
+      "side": 0,
+      "message": "Sorry. The problem is fixed in https://fuchsia-review.googlesource.com/c/cobalt/+/195881 but I accidentally didn\u0027t commit it. Should be ok now.",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 706,
+        "endChar": 34
+      },
+      "revId": "4decde032e2b33dfb59cfb78fcd370f1a1f99bc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

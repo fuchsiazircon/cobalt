@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc6264ff_cba593ea",
+        "filename": "util/atomic_proto_store.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-13T22:25:42Z",
+      "side": 1,
+      "message": "Mixing metaphors. Is it a \"store\" or a \"method\"? Let\u0027s stick with the \"store\" metaphor. So something like:  AtomicProtoStore is a persistent store of a single protocol buffer message that guarantees consistent updates.",
+      "range": {
+        "startLine": 22,
+        "startChar": 33,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "1b7881f17fe4e72a61b1d85b869cbb5323639c43",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5ac2047_c7c9529d",
+        "filename": "util/atomic_proto_store.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-13T22:25:42Z",
+      "side": 1,
+      "message": "\"Atomic\" is OK here. What do you think about \"Consistent\" instead?",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "1b7881f17fe4e72a61b1d85b869cbb5323639c43",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0937d63_f29c6bc8",
+        "filename": "util/atomic_proto_store.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-13T22:25:42Z",
+      "side": 1,
+      "message": "These comments are great. But they describe implementation details and as such are better placed in the .cc file. In the .h file it would be better to describe the contract that this interface makes with its user. (Also I think it would be better to not refer to the private members file_name_ and TmpFileName() in describing a public interface.) So something like:\n\nWrites |proto| to the store, overwriting any previously written proto. Consistency is guaranteed in that if the operation fails, the previously written proto will not have been corrupted and may be read via the Read() method.",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "1b7881f17fe4e72a61b1d85b869cbb5323639c43",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
