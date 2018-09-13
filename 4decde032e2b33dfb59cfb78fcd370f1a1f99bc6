@@ -46,6 +46,30 @@
       "revId": "4decde032e2b33dfb59cfb78fcd370f1a1f99bc6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2015364_65498eb6",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-13T23:16:39Z",
+      "side": 0,
+      "message": "OK, this should be ok again. You should not have to delete this line.",
+      "parentUuid": "783513e9_fd5a0abf",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 706,
+        "endChar": 34
+      },
+      "revId": "4decde032e2b33dfb59cfb78fcd370f1a1f99bc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
