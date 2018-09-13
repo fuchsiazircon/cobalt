@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43e57baf_f42bec20",
+        "filename": "logger/encoder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-13T20:48:45Z",
+      "side": 1,
+      "message": "why?",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "d064b486c6b8a73dcfa50d316fcc19bc6b54d751",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8035ab89_868626bd",
+        "filename": "util/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-13T20:48:45Z",
+      "side": 1,
+      "message": "Why does a not test target depend on something with test in its name?",
+      "range": {
+        "startLine": 56,
+        "startChar": 22,
+        "endLine": 56,
+        "endChar": 51
+      },
+      "revId": "d064b486c6b8a73dcfa50d316fcc19bc6b54d751",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d42099ec_0419e047",
+        "filename": "util/atomic_proto_store.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-13T20:48:45Z",
+      "side": 1,
+      "message": "Class-level comments please. What is this class for?",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "d064b486c6b8a73dcfa50d316fcc19bc6b54d751",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5a1805c_083b024b",
+        "filename": "util/atomic_proto_store.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-13T20:48:45Z",
+      "side": 1,
+      "message": "Constructor comment. What should the value of |filename| be? A fully-qualified path?",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "d064b486c6b8a73dcfa50d316fcc19bc6b54d751",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c9127f7_a3d61515",
+        "filename": "util/atomic_proto_store.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-13T20:48:45Z",
+      "side": 1,
+      "message": "You don\u0027t need this to be a template. You can have the method take a const MessageLite\u0026 as its argument. Similarly below.\n\nIf for some reason you need to have a templatized function you can define it in the .cc file rather that in the .h file if you declare each specialization that you need to use in the .h file.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "d064b486c6b8a73dcfa50d316fcc19bc6b54d751",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4682302e_a6f56fe8",
+        "filename": "util/atomic_proto_store_test.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-13T20:48:45Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this file is about? Add some comments?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 7
+      },
+      "revId": "d064b486c6b8a73dcfa50d316fcc19bc6b54d751",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
