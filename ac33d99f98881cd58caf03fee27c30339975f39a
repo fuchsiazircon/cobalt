@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f435b17_3fe87e7c",
+        "filename": "util/CMakeLists.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T18:52:05Z",
+      "side": 1,
+      "message": "CONSISTENT?",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "ac33d99f98881cd58caf03fee27c30339975f39a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d1d8f3b_327d0d96",
+        "filename": "util/consistent_proto_store.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T18:52:05Z",
+      "side": 1,
+      "message": "You developed the notion of an abstract FileSystem for you work on FileObservationStore. Perhaps you should port that to utils and use that here. Then you could introduce Exists() method to check if a file exits. Perhaps there is a better way to do this on Fuchsia or there will be in the future. I think it would be worth asking the file system team. At any rate invoke Exists() here would be more readable.\n\nHere is a thread on different ways of checking for file existence on Linux.\nhttps://stackoverflow.com/questions/12774207/fastest-way-to-check-if-a-file-exist-using-standard-c-c11-c",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "ac33d99f98881cd58caf03fee27c30339975f39a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e94e4d66_bf960e00",
+        "filename": "util/consistent_proto_store.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T18:52:05Z",
+      "side": 1,
+      "message": "Just construct this string once in the constructor. Then can you access it as a variable and drop the getter?",
+      "range": {
+        "startLine": 139,
+        "startChar": 56,
+        "endLine": 139,
+        "endChar": 76
+      },
+      "revId": "ac33d99f98881cd58caf03fee27c30339975f39a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48a3e107_5611f6ab",
+        "filename": "util/consistent_proto_store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T18:52:05Z",
+      "side": 1,
+      "message": "s/an/a/",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "ac33d99f98881cd58caf03fee27c30339975f39a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a869debc_d31e7da5",
+        "filename": "util/consistent_proto_store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T18:52:05Z",
+      "side": 1,
+      "message": "mark const?",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "ac33d99f98881cd58caf03fee27c30339975f39a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b9d9d02_6a5dbc9b",
+        "filename": "util/consistent_proto_store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T18:52:05Z",
+      "side": 1,
+      "message": "I think we should drop the mutex for several reasons:\n\n(1) We don\u0027t intend to have more than one thread using this class. Some thread will call read one time at startup. Some thread will call write periodically after that.\n\n(2) This class has no state so you are not using the mutex to protect the state of this class.\nIt seems you are using it to make sure two different threads don\u0027t invoke Read() and Write() simultaneously. But the mutex doesn\u0027t ensure this because it is possible to create two instances of this class with the same file name. If you want to ensure this the best bet is to document it in the description of the class or methods.",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "ac33d99f98881cd58caf03fee27c30339975f39a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
