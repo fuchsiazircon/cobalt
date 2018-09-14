@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9480386c_8083fcc7",
+        "filename": "util/consistent_proto_store.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T23:18:35Z",
+      "side": 1,
+      "message": "Did you intend to do this?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "427dbc1a97b538641962f0be9714b6a0f75c7262",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68948d27_5563bc45",
+        "filename": "util/consistent_proto_store.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T23:18:35Z",
+      "side": 1,
+      "message": "std::move(filename)",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "427dbc1a97b538641962f0be9714b6a0f75c7262",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b49f17d_8d172c20",
+        "filename": "util/consistent_proto_store.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T23:18:35Z",
+      "side": 1,
+      "message": "comment for new second parameter",
+      "range": {
+        "startLine": 27,
+        "startChar": 60,
+        "endLine": 27,
+        "endChar": 62
+      },
+      "revId": "427dbc1a97b538641962f0be9714b6a0f75c7262",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
