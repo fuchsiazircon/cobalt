@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c33dfa4d_20f1b470",
+        "filename": "util/atomic_proto_store.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-09-14T15:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d42099ec_0419e047",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "d064b486c6b8a73dcfa50d316fcc19bc6b54d751",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5a1805c_083b024b",
         "filename": "util/atomic_proto_store.h",
         "patchSetId": 7

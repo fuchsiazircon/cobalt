@@ -70,6 +70,30 @@
       "revId": "4decde032e2b33dfb59cfb78fcd370f1a1f99bc6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e279757_e8c2e343",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-09-14T15:20:52Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b2015364_65498eb6",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 706,
+        "endChar": 34
+      },
+      "revId": "4decde032e2b33dfb59cfb78fcd370f1a1f99bc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
