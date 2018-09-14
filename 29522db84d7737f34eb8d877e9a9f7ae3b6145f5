@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "393a848a_067236eb",
+        "filename": "third_party/tink",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T15:34:18Z",
+      "side": 0,
+      "message": "No please remove this. You are reverting the roll I did yesterday\nhttps://fuchsia-review.googlesource.com/c/cobalt/+/195881/4/third_party/tink",
+      "revId": "29522db84d7737f34eb8d877e9a9f7ae3b6145f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
