@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f63f627_385e9f16",
+        "filename": "util/lossmin/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T19:00:39Z",
+      "side": 1,
+      "message": "2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "e32fd99426183ce5e71b6b4b98a6c40cf12b2aca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed51c0a7_054ad4bf",
+        "filename": "util/lossmin/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T19:00:39Z",
+      "side": 1,
+      "message": "Use markdown and call this file README.md. See the README.md in the root of the Cobalt directory.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 7
+      },
+      "revId": "e32fd99426183ce5e71b6b4b98a6c40cf12b2aca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14650f4d_84a40e52",
+        "filename": "util/lossmin/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T19:00:39Z",
+      "side": 1,
+      "message": "trailing whitespace",
+      "range": {
+        "startLine": 9,
+        "startChar": 70,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "e32fd99426183ce5e71b6b4b98a6c40cf12b2aca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34be7b02_f35ff367",
+        "filename": "util/lossmin/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T19:00:39Z",
+      "side": 1,
+      "message": "Stick to lines of length 80 if you can help it.",
+      "range": {
+        "startLine": 19,
+        "startChar": 101,
+        "endLine": 19,
+        "endChar": 105
+      },
+      "revId": "e32fd99426183ce5e71b6b4b98a6c40cf12b2aca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6575733_b776dbf4",
+        "filename": "util/lossmin/minimizers/loss-minimizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T19:00:39Z",
+      "side": 1,
+      "message": "This path does not match the path of the file.\n\nRun ./cobaltb.py lint.",
+      "range": {
+        "startLine": 35,
+        "startChar": 28,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "e32fd99426183ce5e71b6b4b98a6c40cf12b2aca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
