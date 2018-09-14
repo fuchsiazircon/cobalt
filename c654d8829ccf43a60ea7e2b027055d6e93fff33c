@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de84ad84_be4e3ab9",
+        "filename": "third_party/tink",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-14T15:12:08Z",
+      "side": 1,
+      "message": "This would be undoing https://fuchsia-review.googlesource.com/c/cobalt/+/195881/4/third_party/tink",
+      "range": {
+        "startLine": 1,
+        "startChar": 18,
+        "endLine": 1,
+        "endChar": 28
+      },
+      "revId": "c654d8829ccf43a60ea7e2b027055d6e93fff33c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
