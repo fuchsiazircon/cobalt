@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d99ea722_ac8244c0",
+        "filename": "util/lossmin/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-09-14T22:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f63f627_385e9f16",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "e32fd99426183ce5e71b6b4b98a6c40cf12b2aca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed51c0a7_054ad4bf",
         "filename": "util/lossmin/README",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "e32fd99426183ce5e71b6b4b98a6c40cf12b2aca",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "643a6b7e_70fe8b7b",
+        "filename": "util/lossmin/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-09-14T22:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed51c0a7_054ad4bf",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 7
+      },
+      "revId": "e32fd99426183ce5e71b6b4b98a6c40cf12b2aca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e4bf826a_a4c86530",
+        "filename": "util/lossmin/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-09-14T22:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14650f4d_84a40e52",
+      "range": {
+        "startLine": 9,
+        "startChar": 70,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "e32fd99426183ce5e71b6b4b98a6c40cf12b2aca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34be7b02_f35ff367",
         "filename": "util/lossmin/README",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "42a84769_40f8f2d1",
+        "filename": "util/lossmin/README",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-09-14T22:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34be7b02_f35ff367",
+      "range": {
+        "startLine": 19,
+        "startChar": 101,
+        "endLine": 19,
+        "endChar": 105
+      },
+      "revId": "e32fd99426183ce5e71b6b4b98a6c40cf12b2aca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6575733_b776dbf4",
         "filename": "util/lossmin/minimizers/loss-minimizer.h",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "e32fd99426183ce5e71b6b4b98a6c40cf12b2aca",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff8f5201_39a221fa",
+        "filename": "util/lossmin/minimizers/loss-minimizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 29849
+      },
+      "writtenOn": "2018-09-14T22:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6575733_b776dbf4",
+      "range": {
+        "startLine": 35,
+        "startChar": 28,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "e32fd99426183ce5e71b6b4b98a6c40cf12b2aca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
