@@ -104,6 +104,52 @@
       "revId": "2480a28c63de68da1c9d44f730898074205a1831",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a207423f_33f98ce8",
+        "filename": "util/consistent_proto_store_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-17T18:08:10Z",
+      "side": 1,
+      "message": "We will run this test on Fuchsia. Does Fuchsia have the notion of /tmp?",
+      "range": {
+        "startLine": 17,
+        "startChar": 37,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "2480a28c63de68da1c9d44f730898074205a1831",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f4a4eff_b7bb3621",
+        "filename": "util/consistent_proto_store_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-17T18:08:10Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "2480a28c63de68da1c9d44f730898074205a1831",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
