@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "f8ffbe4d_4b1daa80",
+        "filename": "util/consistent_proto_store.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-09-17T18:08:11Z",
+      "side": 1,
+      "message": "Same comment for the status code in MoveOverrideToPrimary().",
+      "parentUuid": "803791af_500167ab",
+      "revId": "2480a28c63de68da1c9d44f730898074205a1831",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4ffadce_325ddb56",
         "filename": "util/consistent_proto_store.h",
         "patchSetId": 22
