@@ -28,10 +28,6 @@ target_link_libraries(util_tests
                       datetime_util encrypted_message_util)
 add_cobalt_test_dependencies(util_tests ${DIR_GTESTS})
 
-add_subdirectory(clearcut)
-add_subdirectory(crypto_util)
-add_subdirectory(gcs)
-
 add_library(status
             status.cc
             status_codes.h
@@ -45,3 +41,8 @@ target_link_libraries(posix_file_system
                       status
                       tensorflow_statusor)
 add_cobalt_dependencies(posix_file_system)
+
+add_subdirectory(clearcut)
+add_subdirectory(crypto_util)
+add_subdirectory(gcs)
+add_subdirectory(tink)
