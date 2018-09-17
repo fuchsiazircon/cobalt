@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1952606b_e520fccf",
+        "filename": "util/consistent_proto_store.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-09-17T18:00:29Z",
+      "side": 1,
+      "message": "I think this comment is outdated. -\u003e \"If rename of override_file_ to primary_file_ fails...\"?",
+      "revId": "2480a28c63de68da1c9d44f730898074205a1831",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fdd1d84_13b9128d",
+        "filename": "util/consistent_proto_store.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-09-17T18:00:29Z",
+      "side": 1,
+      "message": "No data is actually lost in this case, since the caller of Write() can retry and then step 1 will restore the files to a valid state, right? Would StatusCode::ABORTED make sense here? Or some other way of using status codes to distinguish errors where a retry is reasonable, like here or in MoveOverrideToPrimary(), from cases where a retry will never recover data, like in MoveTmpToOverride()?",
+      "revId": "2480a28c63de68da1c9d44f730898074205a1831",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4ffadce_325ddb56",
+        "filename": "util/consistent_proto_store.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-09-17T18:00:29Z",
+      "side": 1,
+      "message": "I don\u0027t think you need \u003cmutex\u003e anymore.",
+      "revId": "2480a28c63de68da1c9d44f730898074205a1831",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
