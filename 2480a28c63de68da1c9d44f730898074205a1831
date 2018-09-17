@@ -234,6 +234,30 @@
       "revId": "2480a28c63de68da1c9d44f730898074205a1831",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d8202fb_a668db46",
+        "filename": "util/consistent_proto_store_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-17T18:29:03Z",
+      "side": 1,
+      "message": "We do run tests from the Cobalt repo on Fuchsia:\nhttps://fuchsia.googlesource.com/garnet/+/master/bin/cobalt/BUILD.gn#12\n\nAt the moment it looks like you are correct that we don\u0027t run any tests from\n//third_party/cobalt/util, only from //third_party/cobalt/encoder.\n\nBut we should be running tests like this on Fuchsia. We should be running all\nclient-side tests on Fuchsia.",
+      "parentUuid": "a8b9cc7f_2a655a94",
+      "range": {
+        "startLine": 17,
+        "startChar": 37,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "2480a28c63de68da1c9d44f730898074205a1831",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
