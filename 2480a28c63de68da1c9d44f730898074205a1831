@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "847eec10_23beb5aa",
+        "filename": "util/consistent_proto_store.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-09-17T18:15:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8ffbe4d_4b1daa80",
+      "revId": "2480a28c63de68da1c9d44f730898074205a1831",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4ffadce_325ddb56",
         "filename": "util/consistent_proto_store.h",
         "patchSetId": 22
@@ -164,6 +182,54 @@
         "startChar": 41,
         "endLine": 17,
         "endChar": 44
+      },
+      "revId": "2480a28c63de68da1c9d44f730898074205a1831",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c624a02_5e145e5a",
+        "filename": "util/consistent_proto_store_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-09-17T18:15:04Z",
+      "side": 1,
+      "message": "atomic proto store. I changed it to cps.",
+      "parentUuid": "3f4a4eff_b7bb3621",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "2480a28c63de68da1c9d44f730898074205a1831",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8b9cc7f_2a655a94",
+        "filename": "util/consistent_proto_store_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-09-17T18:15:04Z",
+      "side": 1,
+      "message": "Why would this run in fuchsia? We run tests on //garnet/bin/cobalt/utils, which does not include //third_party/cobalt/utils. Or are you talking about future plans?",
+      "parentUuid": "a207423f_33f98ce8",
+      "range": {
+        "startLine": 17,
+        "startChar": 37,
+        "endLine": 17,
+        "endChar": 40
       },
       "revId": "2480a28c63de68da1c9d44f730898074205a1831",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
