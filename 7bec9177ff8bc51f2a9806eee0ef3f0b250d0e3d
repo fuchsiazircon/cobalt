@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cf08429_a3efc3ba",
+        "filename": "util/consistent_proto_store.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-17T16:49:54Z",
+      "side": 1,
+      "message": "Could this all be\nRETURN_IF_ERROR(WriteToTmp(proto))?",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "7bec9177ff8bc51f2a9806eee0ef3f0b250d0e3d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8bce371_2694cf29",
+        "filename": "util/consistent_proto_store.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-17T16:49:54Z",
+      "side": 1,
+      "message": "That\u0027s not useful. I had in mind something about what the FileSystem would be used for. If you don\u0027t want to say that then drop the comment again.",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 47
+      },
+      "revId": "7bec9177ff8bc51f2a9806eee0ef3f0b250d0e3d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21458268_821370d7",
+        "filename": "util/consistent_proto_store.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-17T16:49:54Z",
+      "side": 1,
+      "message": "How about short descriptions of the role of each of these?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "7bec9177ff8bc51f2a9806eee0ef3f0b250d0e3d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
