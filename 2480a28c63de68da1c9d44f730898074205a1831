@@ -258,6 +258,30 @@
       "revId": "2480a28c63de68da1c9d44f730898074205a1831",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e33a2db_74dbbfdc",
+        "filename": "util/consistent_proto_store_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-09-17T18:59:13Z",
+      "side": 1,
+      "message": "True. However, this isn\u0027t the only case of a test that isn\u0027t set up to run on fuchsia. (for example file_observation_store_test isn\u0027t run on fuchsia). Maybe fixing these cases should be a separate CL where we also enable testing those targets. WDYT?",
+      "parentUuid": "7d8202fb_a668db46",
+      "range": {
+        "startLine": 17,
+        "startChar": 37,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "2480a28c63de68da1c9d44f730898074205a1831",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
