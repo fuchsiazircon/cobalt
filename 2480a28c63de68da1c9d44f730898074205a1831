@@ -306,6 +306,30 @@
       "revId": "2480a28c63de68da1c9d44f730898074205a1831",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ff00fe_31f513fe",
+        "filename": "util/consistent_proto_store_test.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-17T21:59:49Z",
+      "side": 1,
+      "message": "ok sgtm.",
+      "parentUuid": "2fa37307_5c6acb65",
+      "range": {
+        "startLine": 17,
+        "startChar": 37,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "2480a28c63de68da1c9d44f730898074205a1831",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
