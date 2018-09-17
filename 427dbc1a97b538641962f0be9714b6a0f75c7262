@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3e541500_0d044e2e",
+        "filename": "util/consistent_proto_store.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-09-17T15:45:59Z",
+      "side": 1,
+      "message": "The API used to operate on strings. Removed.",
+      "parentUuid": "9480386c_8083fcc7",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "427dbc1a97b538641962f0be9714b6a0f75c7262",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68948d27_5563bc45",
         "filename": "util/consistent_proto_store.cc",
         "patchSetId": 15
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bb5160c4_8cb9eb1e",
+        "filename": "util/consistent_proto_store.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-09-17T15:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68948d27_5563bc45",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "427dbc1a97b538641962f0be9714b6a0f75c7262",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b49f17d_8d172c20",
         "filename": "util/consistent_proto_store.h",
         "patchSetId": 15
@@ -68,6 +116,30 @@
       "revId": "427dbc1a97b538641962f0be9714b6a0f75c7262",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02c5eceb_b81c87b0",
+        "filename": "util/consistent_proto_store.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-09-17T15:45:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b49f17d_8d172c20",
+      "range": {
+        "startLine": 27,
+        "startChar": 60,
+        "endLine": 27,
+        "endChar": 62
+      },
+      "revId": "427dbc1a97b538641962f0be9714b6a0f75c7262",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
