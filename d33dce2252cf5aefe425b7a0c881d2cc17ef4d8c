@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21331fd9_de6dc955",
+        "filename": "encrypted_message.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-09-18T22:29:18Z",
+      "side": 1,
+      "message": "Can we get a link to what this means? The header file doesn\u0027t really give any information as to what this scheme is.",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 74
+      },
+      "revId": "d33dce2252cf5aefe425b7a0c881d2cc17ef4d8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
