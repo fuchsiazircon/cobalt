@@ -22,6 +22,30 @@
       "revId": "05e8d2da8bfef7fd75d34ecfd3ac167faceaad9c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bed788c_808b1e46",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-09-19T00:48:00Z",
+      "side": 0,
+      "message": "I moved it to the main app. I find that the error logging is separate from the actual parsing.",
+      "parentUuid": "c315c4db_781ab3fc",
+      "range": {
+        "startLine": 705,
+        "startChar": 6,
+        "endLine": 705,
+        "endChar": 68
+      },
+      "revId": "05e8d2da8bfef7fd75d34ecfd3ac167faceaad9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }

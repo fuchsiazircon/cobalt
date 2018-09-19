@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b0330048_e0b622a7",
+        "filename": "tools/test_app2/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-09-19T00:48:00Z",
+      "side": 1,
+      "message": "These methods were also used in the old testapp, so I assumed that the might be useful in the future. Also NewCustomObservation is used in both the logger and encoder tests in the logger library. I am trying to generalize some utils so that we can reuse them.",
+      "parentUuid": "de7b4d3a_57469fa3",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "91aedf7a626ea8e97bf2e8445f9daccb36ded18d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9598b47b_4e6710ac",
         "filename": "tools/test_app2/test_app.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-19T00:43:42Z",
       "side": 1,
       "message": "You\u0027ve lost the distinction on how to report errors based on the mode. This makes the tool less user friendly. I don\u0027t think it is a good idea to move the error reporting away from the parsing. The code that does the parsing knows how to build a good error message. \nI think your best bet is to have your parse methods take the ostream and mode_ or create a new Parser object that has these as members.",
+      "range": {
+        "startLine": 493,
+        "startChar": 3,
+        "endLine": 493,
+        "endChar": 20
+      },
+      "revId": "91aedf7a626ea8e97bf2e8445f9daccb36ded18d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31d384d5_aa0230b4",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-09-19T00:48:00Z",
+      "side": 1,
+      "message": "I do think the parsing and error logging are separate. I am ok with returning a Status rather than a bool and adding the status message there but the logging logic is app-state dependent rather than parsing dependent.",
+      "parentUuid": "9598b47b_4e6710ac",
       "range": {
         "startLine": 493,
         "startChar": 3,
