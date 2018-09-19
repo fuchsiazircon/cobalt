@@ -70,6 +70,30 @@
       "revId": "05e8d2da8bfef7fd75d34ecfd3ac167faceaad9c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05b1015a_95224b83",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-09-19T21:09:13Z",
+      "side": 0,
+      "message": "Oh that is true. Then it would skip logging the error but in both cases it would send it as a string. I would still say that it makes more sense to communicate that with a status rather than directly adding the logging logic.",
+      "parentUuid": "7b0bbd3d_c84cc172",
+      "range": {
+        "startLine": 705,
+        "startChar": 6,
+        "endLine": 705,
+        "endChar": 68
+      },
+      "revId": "05e8d2da8bfef7fd75d34ecfd3ac167faceaad9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }

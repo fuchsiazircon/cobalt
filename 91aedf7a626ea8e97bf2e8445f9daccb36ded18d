@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e06e3487_0fb3192e",
+        "filename": "tools/test_app2/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-09-19T21:09:13Z",
+      "side": 1,
+      "message": "Fair point. I will add them to the testapp library",
+      "parentUuid": "10c94366_7fa1a9ff",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "91aedf7a626ea8e97bf2e8445f9daccb36ded18d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9598b47b_4e6710ac",
         "filename": "tools/test_app2/test_app.cc",
         "patchSetId": 2
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "The reason I say that the parsing code is the best place to form an error message is that the parsing code knows what parsing error occurred and so is in the best position to give a precise, useful error message that allows the user to correct the parsing error.\n\nAt any rate you haven\u0027t addressed my concern about losing the distinction on how to report errors based on the mode.",
       "parentUuid": "31d384d5_aa0230b4",
+      "range": {
+        "startLine": 493,
+        "startChar": 3,
+        "endLine": 493,
+        "endChar": 20
+      },
+      "revId": "91aedf7a626ea8e97bf2e8445f9daccb36ded18d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5579ff80_49005e1f",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-09-19T21:09:13Z",
+      "side": 1,
+      "message": "I can add a function in the main app called Log(string error message) that does that logic. The issue was that the parser functions were checking for the mode and logging the error which is logic that the app should do rather than the parser. My point is that the parsing functions should only parse.",
+      "parentUuid": "125af64b_4eda20c0",
       "range": {
         "startLine": 493,
         "startChar": 3,
