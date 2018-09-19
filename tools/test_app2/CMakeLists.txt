@@ -3,7 +3,7 @@
 # found in the LICENSE file.
 
 # Build the test_app library.
-add_library(test_app2 test_app.cc)
+add_library(test_app2 test_app.cc parser_util.cc parser_util.h)
 target_link_libraries(test_app2
                       curl_http_client
                       encoder
