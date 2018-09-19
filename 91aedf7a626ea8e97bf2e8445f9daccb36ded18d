@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "10c94366_7fa1a9ff",
+        "filename": "tools/test_app2/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-19T15:18:04Z",
+      "side": 1,
+      "message": "The parsing functions are very specific to the test app. They will not be used anywhere else. There is no point putting them into a library. The older test_app will eventually be deleted so don\u0027t worry about sharing code with it.\n\nIf you would like to make a new library to hold the method NewCustomEvent(), that is fine. But it should not go here. What you can do is create a new library under the util directory called test_utils and put it there.",
+      "parentUuid": "b0330048_e0b622a7",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "91aedf7a626ea8e97bf2e8445f9daccb36ded18d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9598b47b_4e6710ac",
         "filename": "tools/test_app2/test_app.cc",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I do think the parsing and error logging are separate. I am ok with returning a Status rather than a bool and adding the status message there but the logging logic is app-state dependent rather than parsing dependent.",
       "parentUuid": "9598b47b_4e6710ac",
+      "range": {
+        "startLine": 493,
+        "startChar": 3,
+        "endLine": 493,
+        "endChar": 20
+      },
+      "revId": "91aedf7a626ea8e97bf2e8445f9daccb36ded18d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "125af64b_4eda20c0",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-19T15:18:04Z",
+      "side": 1,
+      "message": "The reason I say that the parsing code is the best place to form an error message is that the parsing code knows what parsing error occurred and so is in the best position to give a precise, useful error message that allows the user to correct the parsing error.\n\nAt any rate you haven\u0027t addressed my concern about losing the distinction on how to report errors based on the mode.",
+      "parentUuid": "31d384d5_aa0230b4",
       "range": {
         "startLine": 493,
         "startChar": 3,

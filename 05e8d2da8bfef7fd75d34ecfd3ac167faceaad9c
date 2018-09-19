@@ -46,6 +46,30 @@
       "revId": "05e8d2da8bfef7fd75d34ecfd3ac167faceaad9c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b0bbd3d_c84cc172",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-19T15:18:04Z",
+      "side": 0,
+      "message": "I don\u0027t think you have moved it to the main app in this case. In your refactor the method ParseIndex is not invoked directly from the main app. It is only invoked from ParseCustomDimension. That is what I meant by you have lost this error message.",
+      "parentUuid": "0bed788c_808b1e46",
+      "range": {
+        "startLine": 705,
+        "startChar": 6,
+        "endLine": 705,
+        "endChar": 68
+      },
+      "revId": "05e8d2da8bfef7fd75d34ecfd3ac167faceaad9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
