@@ -8,9 +8,15 @@ target_link_libraries(test_app2
                       curl_http_client
                       encoder
                       logger
+                      parser_util
                       pem_util
                       project_configs)
 add_cobalt_dependencies(test_app2)
+
+# Build the parser_util library.
+add_library(parser_util parser_util.cc)
+target_link_libraries(logger)
+add_cobalt_dependencies(parser_util)
 
 # Build the cobalt_test_app executable.
 add_executable(cobalt_test_app2
