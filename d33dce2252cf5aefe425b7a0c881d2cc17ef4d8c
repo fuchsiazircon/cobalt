@@ -46,6 +46,30 @@
       "revId": "d33dce2252cf5aefe425b7a0c881d2cc17ef4d8c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e826a283_6c1e5d4b",
+        "filename": "encrypted_message.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-19T18:09:52Z",
+      "side": 1,
+      "message": "I updated the comment.",
+      "parentUuid": "05c5f660_5094498a",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 74
+      },
+      "revId": "d33dce2252cf5aefe425b7a0c881d2cc17ef4d8c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
