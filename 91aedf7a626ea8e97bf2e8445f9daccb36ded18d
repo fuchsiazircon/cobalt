@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de7b4d3a_57469fa3",
+        "filename": "tools/test_app2/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-19T00:43:42Z",
+      "side": 1,
+      "message": "Why do you want to make a new library? Do you plan to use it somewhere other than in the test_app? If not then you can make a new .h file and a new .cc file without making a new library.",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "91aedf7a626ea8e97bf2e8445f9daccb36ded18d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9598b47b_4e6710ac",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-19T00:43:42Z",
+      "side": 1,
+      "message": "You\u0027ve lost the distinction on how to report errors based on the mode. This makes the tool less user friendly. I don\u0027t think it is a good idea to move the error reporting away from the parsing. The code that does the parsing knows how to build a good error message. \nI think your best bet is to have your parse methods take the ostream and mode_ or create a new Parser object that has these as members.",
+      "range": {
+        "startLine": 493,
+        "startChar": 3,
+        "endLine": 493,
+        "endChar": 20
+      },
+      "revId": "91aedf7a626ea8e97bf2e8445f9daccb36ded18d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

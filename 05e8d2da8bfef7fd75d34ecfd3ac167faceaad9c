@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c315c4db_781ab3fc",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-19T00:43:42Z",
+      "side": 0,
+      "message": "You\u0027ve lost this error message which makes the tool lest user friendly.\nI think your best bet is to have your parse methods take the ostream and mode_ or create a new Parser object that has these as members.",
+      "range": {
+        "startLine": 705,
+        "startChar": 6,
+        "endLine": 705,
+        "endChar": 68
+      },
+      "revId": "05e8d2da8bfef7fd75d34ecfd3ac167faceaad9c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
