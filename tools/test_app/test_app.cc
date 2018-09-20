@@ -452,8 +452,10 @@ TestApp::TestApp(
           new EncryptedMessageMaker(shuffler_public_key_pem, shuffler_scheme)),
       encrypt_to_analyzer_(
           new EncryptedMessageMaker(analyzer_public_key_pem, analyzer_scheme)),
+      metrics_collector_(new metrics::Collector()),
       observation_store_(new MemoryObservationStore(
-          kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal)),
+          kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal,
+          metrics_collector_.get())),
       ostream_(ostream) {
   // By using (kMaxSeconds, 0) here we are effectively putting the
   // ShippingManager in manual mode. It will never send

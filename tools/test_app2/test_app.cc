@@ -310,8 +310,10 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(int argc, char* argv[]) {
       analyzer_public_key_pem, analyzer_encryption_scheme);
   auto envelope_encrypter = std::make_unique<EncryptedMessageMaker>(
       shuffler_public_key_pem, shuffler_encryption_scheme);
+  auto metrics_collector = std::make_unique<metrics::Collector>();
   auto observation_store = std::make_unique<MemoryObservationStore>(
-      kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal);
+      kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal,
+      metrics_collector.get());
 
   // By using (kMaxSeconds, 0) here we are effectively putting the
   // ShippingDispatcher in manual mode. It will never send
