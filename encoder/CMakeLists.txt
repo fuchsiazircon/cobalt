@@ -66,7 +66,8 @@ target_link_libraries(encoder
                       shuffler_grpc_client
                       clearcut_extensions_proto_lib
                       file_observation_store_internal
-                      upload_scheduler)
+                      upload_scheduler
+                      metrics)
 add_cobalt_dependencies(encoder)
 
 add_executable(encoder_tests

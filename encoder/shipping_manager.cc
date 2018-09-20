@@ -36,12 +36,15 @@ grpc::Status CobaltStatusToGrpcStatus(util::Status status) {
 ShippingManager::ShippingManager(
     const UploadScheduler& upload_scheduler,
     ObservationStore* observation_store,
-    util::EncryptedMessageMaker* encrypt_to_shuffler)
+    util::EncryptedMessageMaker* encrypt_to_shuffler,
+    metrics::Collector* metrics_collector)
     : upload_scheduler_(upload_scheduler),
       next_scheduled_send_time_(std::chrono::system_clock::now() +
                                 upload_scheduler_.Interval()),
-      encrypt_to_shuffler_(encrypt_to_shuffler) {
+      encrypt_to_shuffler_(encrypt_to_shuffler),
+      metrics_collector_(metrics_collector) {
   CHECK(observation_store);
+  CHECK(metrics_collector);
   _mutex_protected_fields_do_not_access_directly_.observation_store =
       observation_store;
 }
@@ -276,9 +279,11 @@ LegacyShippingManager::LegacyShippingManager(
     const UploadScheduler& upload_scheduler,
     ObservationStore* observation_store,
     util::EncryptedMessageMaker* encrypt_to_shuffler,
+    metrics::Collector* metrics_collector,
     const SendRetryerParams send_retryer_params,
     SendRetryerInterface* send_retryer)
-    : ShippingManager(upload_scheduler, observation_store, encrypt_to_shuffler),
+    : ShippingManager(upload_scheduler, observation_store, encrypt_to_shuffler,
+                      metrics_collector),
       send_retryer_params_(send_retryer_params),
       send_retryer_(send_retryer) {
   CHECK(send_retryer_);
@@ -322,8 +327,10 @@ ClearcutV1ShippingManager::ClearcutV1ShippingManager(
     const UploadScheduler& upload_scheduler,
     ObservationStore* observation_store,
     util::EncryptedMessageMaker* encrypt_to_shuffler,
+    metrics::Collector* metrics_collector,
     std::unique_ptr<clearcut::ClearcutUploader> clearcut)
-    : ShippingManager(upload_scheduler, observation_store, encrypt_to_shuffler),
+    : ShippingManager(upload_scheduler, observation_store, encrypt_to_shuffler,
+                      metrics_collector),
       clearcut_(std::move(clearcut)) {}
 
 std::unique_ptr<EnvelopeHolder>
