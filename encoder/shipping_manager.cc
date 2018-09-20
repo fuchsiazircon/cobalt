@@ -41,12 +41,15 @@ const std::chrono::seconds ShippingManager::kMaxSeconds(999999999);
 
 ShippingManager::ShippingManager(
     const ScheduleParams& schedule_params, ObservationStore* observation_store,
-    util::EncryptedMessageMaker* encrypt_to_shuffler)
+    util::EncryptedMessageMaker* encrypt_to_shuffler,
+    metrics::Collector* metrics_collector)
     : schedule_params_(schedule_params),
       next_scheduled_send_time_(std::chrono::system_clock::now() +
                                 schedule_params_.Interval()),
-      encrypt_to_shuffler_(encrypt_to_shuffler) {
+      encrypt_to_shuffler_(encrypt_to_shuffler),
+      metrics_collector_(metrics_collector) {
   CHECK(observation_store);
+  CHECK(metrics_collector);
   _mutex_protected_fields_do_not_access_directly_.observation_store =
       observation_store;
 }
@@ -281,10 +284,11 @@ LegacyShippingManager::LegacyShippingManager(
     const ScheduleParams& scheduling_params,
     ObservationStore* observation_store,
     util::EncryptedMessageMaker* encrypt_to_shuffler,
+    metrics::Collector* metrics_collector,
     const SendRetryerParams send_retryer_params,
     SendRetryerInterface* send_retryer)
-    : ShippingManager(scheduling_params, observation_store,
-                      encrypt_to_shuffler),
+    : ShippingManager(scheduling_params, observation_store, encrypt_to_shuffler,
+                      metrics_collector),
       send_retryer_params_(send_retryer_params),
       send_retryer_(send_retryer) {
   CHECK(send_retryer_);
@@ -328,9 +332,10 @@ ClearcutV1ShippingManager::ClearcutV1ShippingManager(
     const ScheduleParams& scheduling_params,
     ObservationStore* observation_store,
     util::EncryptedMessageMaker* encrypt_to_shuffler,
+    metrics::Collector* metrics_collector,
     std::unique_ptr<clearcut::ClearcutUploader> clearcut)
-    : ShippingManager(scheduling_params, observation_store,
-                      encrypt_to_shuffler),
+    : ShippingManager(scheduling_params, observation_store, encrypt_to_shuffler,
+                      metrics_collector),
       clearcut_(std::move(clearcut)) {}
 
 std::unique_ptr<EnvelopeHolder>
