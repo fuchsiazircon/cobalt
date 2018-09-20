@@ -18,9 +18,10 @@ namespace encoder {
 class MemoryObservationStore : public ObservationStore {
  public:
   MemoryObservationStore(size_t max_bytes_per_observation,
-                         size_t max_bytes_per_envelope, size_t max_bytes_total);
+                         size_t max_bytes_per_envelope, size_t max_bytes_total,
+                         metrics::Collector* metrics_collector);
 
-  StoreStatus AddEncryptedObservation(
+  StoreStatus InternalAddEncryptedObservation(
       std::unique_ptr<EncryptedMessage> message,
       std::unique_ptr<ObservationMetadata> metadata) override;
   std::unique_ptr<EnvelopeHolder> TakeNextEnvelopeHolder() override;

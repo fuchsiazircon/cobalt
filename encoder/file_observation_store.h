@@ -87,10 +87,11 @@ class FileObservationStore : public ObservationStore {
   // files should be written. (e.g. /system/data/cobalt_legacy)
   FileObservationStore(size_t max_bytes_per_observation,
                        size_t max_bytes_per_envelope, size_t max_bytes_total,
+                       metrics::Collector *metrics_collector,
                        std::unique_ptr<util::FileSystem> fs,
                        const std::string &root_directory);
 
-  StoreStatus AddEncryptedObservation(
+  StoreStatus InternalAddEncryptedObservation(
       std::unique_ptr<EncryptedMessage> message,
       std::unique_ptr<ObservationMetadata> metadata) override;
   std::unique_ptr<EnvelopeHolder> TakeNextEnvelopeHolder() override;
