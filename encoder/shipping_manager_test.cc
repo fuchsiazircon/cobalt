@@ -178,7 +178,7 @@ class ShippingManagerTest : public ::testing::Test {
       : encrypt_to_shuffler_("", EncryptedMessage::NONE),
         encrypt_to_analyzer_("", EncryptedMessage::NONE),
         observation_store_(kMaxBytesPerObservation, kMaxBytesPerEnvelope,
-                           kMaxBytesTotal),
+                           kMaxBytesTotal, &metrics_collector_),
         project_(GetTestProject()),
         encoder_(project_, ClientSecret::GenerateNewSecret(), &system_data_) {}
 
@@ -193,12 +193,13 @@ class ShippingManagerTest : public ::testing::Test {
     if (metric_id == kDefaultMetricId) {
       shipping_manager_.reset(new LegacyShippingManager(
           upload_scheduler, &observation_store_, &encrypt_to_shuffler_,
-          send_retryer_params, send_retryer_.get()));
+          &metrics_collector_, send_retryer_params, send_retryer_.get()));
     } else {
       auto http_client = std::make_unique<FakeHTTPClient>();
       http_client_ = http_client.get();
       shipping_manager_.reset(new ClearcutV1ShippingManager(
           upload_scheduler, &observation_store_, &encrypt_to_shuffler_,
+          &metrics_collector_,
           std::make_unique<clearcut::ClearcutUploader>(
               "https://test.com", std::move(http_client))));
     }
@@ -235,6 +236,7 @@ class ShippingManagerTest : public ::testing::Test {
 
   EncryptedMessageMaker encrypt_to_shuffler_;
   EncryptedMessageMaker encrypt_to_analyzer_;
+  metrics::Collector metrics_collector_;
   MemoryObservationStore observation_store_;
   FakeSystemData system_data_;
   std::unique_ptr<FakeSendRetryer> send_retryer_;
