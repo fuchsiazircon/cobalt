@@ -42,6 +42,7 @@
 #include "encoder/shipping_manager.h"
 #include "encoder/shuffler_client.h"
 #include "encoder/system_data.h"
+#include "metrics/collector.h"
 
 namespace cobalt {
 
@@ -196,6 +197,7 @@ class TestApp {
   std::unique_ptr<encoder::SystemData> system_data_;
   std::unique_ptr<util::EncryptedMessageMaker> encrypt_to_shuffler_;
   std::unique_ptr<util::EncryptedMessageMaker> encrypt_to_analyzer_;
+  std::unique_ptr<metrics::Collector> metrics_collector_;
   std::unique_ptr<encoder::MemoryObservationStore> observation_store_;
   std::unique_ptr<encoder::LegacyShippingManager> shipping_manager_;
   std::ostream* ostream_;

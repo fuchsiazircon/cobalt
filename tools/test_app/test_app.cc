@@ -37,6 +37,7 @@
 #include "gflags/gflags.h"
 #include "glog/logging.h"
 #include "grpc++/grpc++.h"
+#include "metrics/rolling_average_metric.h"
 #include "util/clearcut/curl_http_client.h"
 #include "util/pem_util.h"
 
@@ -452,9 +453,21 @@ TestApp::TestApp(
           new EncryptedMessageMaker(shuffler_public_key_pem, shuffler_scheme)),
       encrypt_to_analyzer_(
           new EncryptedMessageMaker(analyzer_public_key_pem, analyzer_scheme)),
+      metrics_collector_(new metrics::Collector()),
       observation_store_(new MemoryObservationStore(
-          kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal)),
+          kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal,
+          metrics_collector_.get())),
       ostream_(ostream) {
+  metrics_collector_->RegisterMetric(
+      std::make_unique<metrics::RollingAverageMetric>("bytes_stored_per_second",
+                                                      std::chrono::seconds(1),
+                                                      std::chrono::minutes(1)));
+
+  metrics_collector_->RegisterMetric(
+      std::make_unique<metrics::RollingAverageMetric>(
+          "observations_stored_per_second", std::chrono::seconds(1),
+          std::chrono::minutes(1)));
+
   // By using (kMaxSeconds, 0) here we are effectively putting the
   // ShippingManager in manual mode. It will never send
   // automatically and it will send immediately in response to
@@ -469,6 +482,7 @@ TestApp::TestApp(
   }
   shipping_manager_.reset(new LegacyShippingManager(
       schedule_params, observation_store_.get(), encrypt_to_shuffler_.get(),
+      metrics_collector_.get(),
       LegacyShippingManager::SendRetryerParams(kInitialRpcDeadline,
                                                kDeadlinePerSendAttempt),
       send_retryer_.get()));
