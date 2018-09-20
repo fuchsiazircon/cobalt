@@ -695,6 +695,7 @@ add_subdirectory(logger)
 add_subdirectory(shuffler)
 add_subdirectory(tools)
 add_subdirectory(util)
+add_subdirectory(metrics)
 
 # Turn off extra warnings on third_party code we don't control.
 add_compile_options(-Wno-sign-compare
