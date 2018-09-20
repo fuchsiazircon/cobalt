@@ -28,13 +28,12 @@ const char kActiveFileName[] = "in_progress.data";
 // range 1000000-9999999.
 const std::regex kFinalizedFileRegex(R"(\d{13}-\d{7}.data)");
 
-FileObservationStore::FileObservationStore(size_t max_bytes_per_observation,
-                                           size_t max_bytes_per_envelope,
-                                           size_t max_bytes_total,
-                                           std::unique_ptr<FileSystem> fs,
-                                           const std::string &root_directory)
+FileObservationStore::FileObservationStore(
+    size_t max_bytes_per_observation, size_t max_bytes_per_envelope,
+    size_t max_bytes_total, metrics::Collector *metrics_collector,
+    std::unique_ptr<FileSystem> fs, const std::string &root_directory)
     : ObservationStore(max_bytes_per_observation, max_bytes_per_envelope,
-                       max_bytes_total),
+                       max_bytes_total, metrics_collector),
       fs_(std::move(fs)),
       root_directory_(root_directory),
       active_file_name_(FullPath(kActiveFileName)),
@@ -70,7 +69,8 @@ FileObservationStore::FileObservationStore(size_t max_bytes_per_observation,
   }
 }
 
-ObservationStore::StoreStatus FileObservationStore::AddEncryptedObservation(
+ObservationStore::StoreStatus
+FileObservationStore::InternalAddEncryptedObservation(
     std::unique_ptr<EncryptedMessage> message,
     std::unique_ptr<ObservationMetadata> metadata) {
   auto fields = protected_fields_.lock();
