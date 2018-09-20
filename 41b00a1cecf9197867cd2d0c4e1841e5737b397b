@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f56807e_aea99194",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-20T20:54:07Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "41b00a1cecf9197867cd2d0c4e1841e5737b397b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c00e553_24232b83",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-20T20:54:07Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 8
+      },
+      "revId": "41b00a1cecf9197867cd2d0c4e1841e5737b397b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d53900c_66adfe80",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-20T20:54:07Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 10
+      },
+      "revId": "41b00a1cecf9197867cd2d0c4e1841e5737b397b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
