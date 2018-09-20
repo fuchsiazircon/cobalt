@@ -62,7 +62,8 @@ class ShippingManager : public ObservationStoreUpdateRecipient {
   // messages to the shuffler and the analyzer.
   ShippingManager(const util::UploadScheduler& upload_scheduler,
                   ObservationStore* observation_store,
-                  util::EncryptedMessageMaker* encrypt_to_shuffler);
+                  util::EncryptedMessageMaker* encrypt_to_shuffler,
+                  metrics::Collector* metrics_collector);
 
   // The destructor will stop the worker thread and wait for it to stop
   // before exiting.
@@ -144,6 +145,8 @@ class ShippingManager : public ObservationStoreUpdateRecipient {
 
  protected:
   util::EncryptedMessageMaker* encrypt_to_shuffler_;
+
+  metrics::Collector* metrics_collector_;
 
   send_retryer::CancelHandle cancel_handle_;  // Not protected by a mutex. Only
                                               // accessed by the worker thread.
@@ -266,6 +269,7 @@ class LegacyShippingManager : public ShippingManager {
   LegacyShippingManager(const util::UploadScheduler& upload_scheduler,
                         ObservationStore* observation_store,
                         util::EncryptedMessageMaker* encrypt_to_shuffler,
+                        metrics::Collector* metrics_collector,
                         const SendRetryerParams send_retryer_params,
                         SendRetryerInterface* send_retryer);
 
@@ -284,6 +288,7 @@ class ClearcutV1ShippingManager : public ShippingManager {
       const util::UploadScheduler& upload_scheduler,
       ObservationStore* observation_store,
       util::EncryptedMessageMaker* encrypt_to_shuffler,
+      metrics::Collector* metrics_collector,
       std::unique_ptr<::clearcut::ClearcutUploader> clearcut);
 
  private:

@@ -24,6 +24,7 @@
 #include "glog/logging.h"
 #include "logger/encoder.h"
 #include "logger/project_context.h"
+#include "metrics/rolling_average_metric.h"
 #include "util/clearcut/curl_http_client.h"
 #include "util/pem_util.h"
 
@@ -310,8 +311,20 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(int argc, char* argv[]) {
       analyzer_public_key_pem, analyzer_encryption_scheme);
   auto envelope_encrypter = std::make_unique<EncryptedMessageMaker>(
       shuffler_public_key_pem, shuffler_encryption_scheme);
+  auto metrics_collector = std::make_unique<metrics::Collector>();
+  metrics_collector->RegisterMetric(
+      std::make_unique<metrics::RollingAverageMetric>("bytes_stored_per_second",
+                                                      std::chrono::seconds(1),
+                                                      std::chrono::minutes(1)));
+
+  metrics_collector->RegisterMetric(
+      std::make_unique<metrics::RollingAverageMetric>(
+          "observations_stored_per_second", std::chrono::seconds(1),
+          std::chrono::minutes(1)));
+
   auto observation_store = std::make_unique<MemoryObservationStore>(
-      kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal);
+      kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal,
+      metrics_collector.get());
 
   // By using (kMaxSeconds, 0) here we are effectively putting the
   // ShippingDispatcher in manual mode. It will never send
@@ -327,6 +340,7 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(int argc, char* argv[]) {
   }
   auto shipping_manager = std::make_unique<ClearcutV1ShippingManager>(
       upload_scheduler, observation_store.get(), envelope_encrypter.get(),
+      metrics_collector.get(),
       std::make_unique<clearcut::ClearcutUploader>(
           FLAGS_clearcut_endpoint,
           std::make_unique<util::clearcut::CurlHTTPClient>()));

@@ -91,7 +91,8 @@ class FileObservationStoreTest : public ::testing::Test {
   void MakeStore() {
     store_.reset(new FileObservationStore(
         kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal,
-        std::make_unique<PosixFileSystem>(), test_dir_name_));
+        &metrics_collector_, std::make_unique<PosixFileSystem>(),
+        test_dir_name_));
   }
 
   void TearDown() override { store_->Delete(); }
@@ -113,6 +114,7 @@ class FileObservationStoreTest : public ::testing::Test {
 
  protected:
   std::string test_dir_name_;
+  metrics::Collector metrics_collector_;
   std::unique_ptr<FileObservationStore> store_;
   FakeSystemData system_data_;
   std::shared_ptr<ProjectContext> project_;
