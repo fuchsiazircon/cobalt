@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ec34727_74067a5e",
+        "filename": "tools/test_app2/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-20T00:45:59Z",
+      "side": 1,
+      "message": "you don\u0027t need to add the .h file here.",
+      "range": {
+        "startLine": 6,
+        "startChar": 49,
+        "endLine": 6,
+        "endChar": 62
+      },
+      "revId": "94bc58bec335f907dcf976756c7742441eee7f09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
