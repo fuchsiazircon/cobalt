@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99f6bd26_a6e8acac",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-20T01:14:59Z",
+      "side": 1,
+      "message": "Instead of adding the same .cc file into three libraries, make a new library containing just this one .cc file and have the three other libraries depend on it via target_link_libraries.",
+      "range": {
+        "startLine": 34,
+        "startChar": 41,
+        "endLine": 34,
+        "endChar": 65
+      },
+      "revId": "9d463fc8113e7ee5177b28786f51b940ef425566",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bae0ac3_656456b6",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-20T01:14:59Z",
+      "side": 1,
+      "message": "You don\u0027t need this line since it already occurs above.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 87
+      },
+      "revId": "9d463fc8113e7ee5177b28786f51b940ef425566",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0810865c_c805cdeb",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-20T01:14:59Z",
+      "side": 1,
+      "message": "Stray mark?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 1
+      },
+      "revId": "9d463fc8113e7ee5177b28786f51b940ef425566",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41d469d8_a3836a64",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-20T01:14:59Z",
+      "side": 1,
+      "message": "You don\u0027t need this line since it already occurs above.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 87
+      },
+      "revId": "9d463fc8113e7ee5177b28786f51b940ef425566",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e95b4adc_58c2c71c",
+        "filename": "algorithms/rappor/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-20T01:14:59Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "9d463fc8113e7ee5177b28786f51b940ef425566",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2908fb96_69480c25",
+        "filename": "algorithms/rappor/rappor_analyzer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-20T01:14:59Z",
+      "side": 1,
+      "message": "You don\u0027t need these here. You need them in the .cc file.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 68
+      },
+      "revId": "9d463fc8113e7ee5177b28786f51b940ef425566",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02b375b3_8f0c5177",
+        "filename": "algorithms/rappor/rappor_analyzer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-20T01:14:59Z",
+      "side": 1,
+      "message": "You don\u0027t need these here. You only need them in the .cc file. And anyway we don\u0027t like to put using clauses in header files.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "9d463fc8113e7ee5177b28786f51b940ef425566",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b2819d_940979a5",
+        "filename": "algorithms/rappor/rappor_analyzer_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-20T01:14:59Z",
+      "side": 1,
+      "message": "Don\u0027t put a using clause in a header file. Instead use the fully-qualified name below.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "9d463fc8113e7ee5177b28786f51b940ef425566",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
