@@ -10,6 +10,8 @@
 #include <string>
 #include <vector>
 
+#include "metrics/collector.h"
+
 #include "./envelope.pb.h"
 #include "./observation.pb.h"
 #include "./observation_batch.pb.h"
@@ -108,7 +110,8 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // 0 <= max_bytes_per_envelope
   explicit ObservationStore(size_t max_bytes_per_observation,
                             size_t max_bytes_per_envelope,
-                            size_t max_bytes_total);
+                            size_t max_bytes_total,
+                            metrics::Collector* metrics_collector);
 
   virtual ~ObservationStore() {}
 
@@ -119,9 +122,9 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // this causes the pool of observations to exceed max_bytes_per_envelope, then
   // the ObservationStore will construct an EnvelopeHolder to be returned from
   // TakeNextEnvelopeHolder().
-  virtual StoreStatus AddEncryptedObservation(
+  StoreStatus AddEncryptedObservation(
       std::unique_ptr<EncryptedMessage> message,
-      std::unique_ptr<ObservationMetadata> metadata) = 0;
+      std::unique_ptr<ObservationMetadata> metadata);
 
   // Returns the next EnvelopeHolder from the list of EnvelopeHolders in the
   // store. If there are no more EnvelopeHolders available, this will return
@@ -147,10 +150,15 @@ class ObservationStore : public ObservationStoreWriterInterface {
   virtual bool Empty() const = 0;
 
  protected:
+  virtual StoreStatus InternalAddEncryptedObservation(
+      std::unique_ptr<EncryptedMessage> message,
+      std::unique_ptr<ObservationMetadata> metadata) = 0;
+
   const size_t max_bytes_per_observation_;
   const size_t max_bytes_per_envelope_;
   const size_t max_bytes_total_;
   const size_t almost_full_threshold_;
+  metrics::Collector* metrics_collector_;
 };
 
 }  // namespace encoder

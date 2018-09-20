@@ -178,7 +178,7 @@ class ShippingManagerTest : public ::testing::Test {
       : encrypt_to_shuffler_("", EncryptedMessage::NONE),
         encrypt_to_analyzer_("", EncryptedMessage::NONE),
         observation_store_(kMaxBytesPerObservation, kMaxBytesPerEnvelope,
-                           kMaxBytesTotal),
+                           kMaxBytesTotal, &metrics_collector_),
         project_(GetTestProject()),
         encoder_(project_, ClientSecret::GenerateNewSecret(), &system_data_) {}
 
@@ -236,6 +236,7 @@ class ShippingManagerTest : public ::testing::Test {
 
   EncryptedMessageMaker encrypt_to_shuffler_;
   EncryptedMessageMaker encrypt_to_analyzer_;
+  metrics::Collector metrics_collector_;
   MemoryObservationStore observation_store_;
   FakeSystemData system_data_;
   std::unique_ptr<FakeSendRetryer> send_retryer_;
