@@ -6,6 +6,11 @@ add_library(project_context
             project_context.cc)
 add_cobalt_dependencies(project_context)
 
+add_library(observation_writer
+            observation_writer.cc)
+add_cobalt_dependencies(observation_writer)
+
+
 add_library(encoder2
             encoder.cc)
 target_link_libraries(encoder2
@@ -16,11 +21,12 @@ target_link_libraries(encoder2
 add_cobalt_dependencies(encoder2)
 
 add_library(logger
-            logger.cc)
+  logger.cc)
 target_link_libraries(logger
-                      encoder2
-                      encrypted_message_util
-                      project_context)
+  encoder2
+  encrypted_message_util
+  observation_writer
+  project_context)
 add_cobalt_dependencies(logger)
 
 add_executable(logger_tests
