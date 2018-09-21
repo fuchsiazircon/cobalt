@@ -56,6 +56,7 @@ add_library(encoder
             file_observation_store.cc
             "../third_party/protobuf/src/google/protobuf/util/delimited_message_util.cc"
             ${COBALT_PROTO_HDRS} ${CONFIG_PROTO_HDRS}
+	    ${SHUFFLER_PROTO_HDRS}
             ${FILE_OBSERVATION_STORE_INTERNAL_HDRS})
 target_link_libraries(encoder
                       absl::synchronization
