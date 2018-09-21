@@ -6,6 +6,8 @@
 
 #include <memory>
 #include <string>
+// TODO(pesk) remove iostream
+#include <iostream>
 
 #include "./event.pb.h"
 #include "./logging.h"
@@ -14,19 +16,14 @@
 #include "config/encodings.pb.h"
 #include "config/metric_definition.pb.h"
 #include "config/report_definition.pb.h"
-#include "encoder/observation_store.h"
 #include "logger/project_context.h"
 #include "util/clock.h"
 #include "util/datetime_util.h"
-#include "util/encrypted_message_util.h"
 
 namespace cobalt {
 namespace logger {
 
-using ::cobalt::encoder::ObservationStoreUpdateRecipient;
-using ::cobalt::encoder::ObservationStoreWriterInterface;
 using ::cobalt::util::ClockInterface;
-using ::cobalt::util::EncryptedMessageMaker;
 using ::cobalt::util::SystemClock;
 using ::cobalt::util::TimeToDayIndex;
 using ::google::protobuf::RepeatedPtrField;
@@ -227,29 +224,22 @@ class CustomEventLogger : public EventLogger {
 //////////////////// Logger method implementations ////////////////////////
 
 Logger::Logger(const Encoder* encoder,
-               ObservationStoreWriterInterface* observation_store,
-               ObservationStoreUpdateRecipient* update_recipient,
-               const EncryptedMessageMaker* observation_encrypter,
+               ObservationWriterInterface* observation_writer,
                const ProjectContext* project)
     : encoder_(encoder),
-      observation_store_(observation_store),
-      update_recipient_(update_recipient),
-      observation_encrypter_(observation_encrypter),
+      observation_writer_(observation_writer),
       project_context_(project),
       clock_(new SystemClock()) {
-  // event_store is allowed to be NULL for now.
-  CHECK(observation_store);
-  CHECK(update_recipient);
-  CHECK(observation_encrypter);
   CHECK(project);
-  // system_data is allowed to be NULL.
 }
 
 Status Logger::LogEvent(uint32_t metric_id, uint32_t event_type_index) {
   EventRecord event_record;
   auto* occurrence_event = event_record.event->mutable_occurrence_event();
   occurrence_event->set_event_type_index(event_type_index);
+  std::cerr << "About to create an OccurrenceEventLogger" << "\n";
   auto event_logger = std::make_unique<OccurrenceEventLogger>(this);
+  std::cerr << "Created OccurrenceEventLogger; about to Log" << "\n";
   return event_logger->Log(metric_id, MetricDefinition::EVENT_OCCURRED,
                            &event_record);
 }
@@ -293,7 +283,7 @@ Status Logger::LogFrameRate(uint32_t metric_id, uint32_t event_type_index,
                            &event_record);
 }
 
-Status Logger::LogMemoryUsage(uint32_t metric_id, uint32_t event_type_index,
+  Status Logger::LogMemoryUsage(uint32_t metric_id, uint32_t event_type_index,
                               const std::string& component, int64_t bytes) {
   EventRecord event_record;
   auto* memory_usage_event = event_record.event->mutable_memory_usage_event();
@@ -337,27 +327,6 @@ Status Logger::LogCustomEvent(uint32_t metric_id, EventValuesPtr event_values) {
                            &event_record);
 }
 
-Status Logger::WriteObservation(const Observation2& observation,
-                                std::unique_ptr<ObservationMetadata> metadata) {
-  auto encrypted_observation = std::make_unique<EncryptedMessage>();
-  if (!observation_encrypter_->Encrypt(observation,
-                                       encrypted_observation.get())) {
-    LOG(ERROR) << "Encryption of an Observation failed.";
-    return kOther;
-  }
-  auto store_status = observation_store_->AddEncryptedObservation(
-      std::move(encrypted_observation), std::move(metadata));
-  if (store_status != ObservationStoreWriterInterface::kOk) {
-    LOG(ERROR)
-        << "ObservationStore::AddEncryptedObservation() failed with status "
-        << store_status;
-    return kOther;
-  }
-
-  update_recipient_->NotifyObservationsAdded();
-  return kOK;
-}
-
 //////////////////// EventLogger method implementations ////////////////////////
 
 Status EventLogger::Log(uint32_t metric_id,
@@ -392,6 +361,7 @@ Status EventLogger::Log(uint32_t metric_id,
     // Since the |event_record| is invalidated, any other operation on the
     // |event_record| must be performed before this for loop.
     bool may_invalidate = ++report_index == num_reports;
+    std::cerr << "About to MaybeGenerateImmediateObservation" << "\n";
     status =
         MaybeGenerateImmediateObservation(report, may_invalidate, event_record);
     if (status != kOK) {
@@ -452,7 +422,8 @@ Status EventLogger::MaybeGenerateImmediateObservation(
   if (encoder_result.observation == nullptr) {
     return kOK;
   }
-  return logger_->WriteObservation(*encoder_result.observation,
+  std::cerr << "About to WriteObservation" << "\n";
+  return logger_->observation_writer_->WriteObservation(*encoder_result.observation,
                                    std::move(encoder_result.metadata));
 }
 

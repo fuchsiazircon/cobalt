@@ -1,0 +1,59 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package cobalt;
+
+// A container for local (i.e., on-device) aggregates of logged events.
+// Keys are serializations of LocalAggregateStoreKey messages.
+message LocalAggregateStore {
+  map<string, LocalAggregateStoreValue> local_aggregates = 1;
+}
+
+// TODO(pesk): Add a |component| field to this proto once we have aggregated
+// ReportTypes supporting metrics with component fields, and add system
+// profile-related fields once we have settled on their names.
+message LocalAggregateStoreKey {
+  // The 3-part unique identifier of a metric definition.
+  uint32 customer_id = 1;
+  uint32 project_id = 2;
+  uint32 metric_id = 3;
+  // The identifier of a report definition for the metric.
+  uint32 report_id = 4;
+  // The index of the event type associated with the aggregated value.
+  uint32 event_type_index = 100;
+}
+
+// The collection of local aggregates corresponding to a given metric, report,
+// and event type. Local aggregates are stored under an integer-valued key
+// representing the size of the rolling window they belong to.
+message LocalAggregateStoreValue {
+  map<uint32, WindowDailyAggregates> window_aggregate_store = 1;
+}
+
+// A collection of daily aggregates for each day in a window of (possibly)
+// multiple days, together with some information about that window.
+message WindowDailyAggregates {
+  // A map of daily aggregates, keyed by day index, for each day in the window.
+  map<uint32, DailyAggregate> daily_aggregates = 1;
+  // The day index of the first day in the window.
+  uint32 start_day_index = 2;
+}
+
+// An aggregate of values for some metric, report, and event type, on a single
+// device, over a single day.
+message DailyAggregate {
+  // A DailyAggregate has one of the following types.
+  // TODO(pesk) Add more types after adding more aggregated ReportTypes.
+  oneof type {
+    ActivityDailyAggregate activity_daily_aggregate = 1;
+  }
+}
+
+// A message representing, for a given event type and a given day index,
+// whether that event type occurred at least once on that day.
+message ActivityDailyAggregate {
+  bool activity_indicator = 1;
+}

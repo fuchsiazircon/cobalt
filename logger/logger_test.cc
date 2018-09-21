@@ -11,6 +11,8 @@
 #include <string>
 #include <utility>
 #include <vector>
+// TODO(pesk) remove iostream
+#include <iostream>
 
 #include "./gtest.h"
 #include "./observation.pb.h"
@@ -256,24 +258,49 @@ class TestUpdateRecipient : public ObservationStoreUpdateRecipient {
 
   int invocation_count = 0;
 };
+
+class FakeObservationWriter : public ObservationWriterInterface {
+ public:
+  //  FakeObservationWriter() {
+    //    observation_encrypter_.reset(new EncryptedMessageMaker("", EncryptedMessage::NONE));
+  //}
+
+  Status WriteObservation(const Observation2& observation,
+                          std::unique_ptr<ObservationMetadata> metadata) override {
+    std::cerr << "Starting WriteObservation" << "\n";
+    auto encrypted_observation = std::make_unique<EncryptedMessage>();
+    std::cerr << "About to AddEncryptedObservation" << "\n";
+    observation_store_->AddEncryptedObservation(std::move(encrypted_observation),
+                                                std::move(metadata));
+    std::cerr << "About to NotifyObservationsAdded" << "\n";
+    update_recipient_->NotifyObservationsAdded();
+    return kOK;
+  }
+
+  std::unique_ptr<FakeObservationStore> observation_store_;
+  std::unique_ptr<TestUpdateRecipient> update_recipient_;
+  std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
+};
+
 }  // namespace
 
 class LoggerTest : public ::testing::Test {
  protected:
   void SetUp() {
+    // TODO(pesk) remove print statements
+    std::cerr << "Setting up LoggerTest" << "\n";
     auto metric_definitions = std::make_unique<MetricDefinitions>();
     ASSERT_TRUE(PopulateMetricDefinitions(metric_definitions.get()));
     project_context_.reset(new ProjectContext(kCustomerId, kProjectId,
                                               kCustomerName, kProjectName,
                                               std::move(metric_definitions)));
-    observation_encrypter_.reset(
-        new EncryptedMessageMaker("", EncryptedMessage::NONE));
 
     encoder_.reset(
         new Encoder(ClientSecret::GenerateNewSecret(), system_data_.get()));
-    logger_.reset(new Logger(encoder_.get(), &observation_store_,
-                             &update_recipient_, observation_encrypter_.get(),
+
+    logger_.reset(new Logger(encoder_.get(), observation_writer_.get(),
                              project_context_.get()));
+    std::cerr << "Finished LoggerTest setup" << "\n";
   }
 
   // Populates |observations| with the contents of the FakeObservationStore.
@@ -287,37 +314,37 @@ class LoggerTest : public ::testing::Test {
     CHECK(observations);
     size_t expected_num_received = observations->size();
     CHECK(expected_report_ids.size() == expected_num_received);
-    auto num_received = observation_store_.messages_received.size();
-    EXPECT_EQ(num_received, observation_store_.metadata_received.size());
-    if (num_received != observation_store_.metadata_received.size()) {
+    auto num_received = observation_writer_->observation_store_->messages_received.size();
+    EXPECT_EQ(num_received, observation_writer_->observation_store_->metadata_received.size());
+    if (num_received != observation_writer_->observation_store_->metadata_received.size()) {
       return false;
     }
     EXPECT_EQ(num_received, expected_num_received);
     if (num_received != expected_num_received) {
       return false;
     }
-    num_received = update_recipient_.invocation_count;
+    num_received = observation_writer_->update_recipient_->invocation_count;
     EXPECT_EQ(num_received, expected_num_received);
     if (num_received != expected_num_received) {
       return false;
     }
     MessageDecrypter message_decrypter("");
     for (auto i = 0u; i < expected_num_received; i++) {
-      bool isNull = (observation_store_.metadata_received[i].get() == nullptr);
+      bool isNull = (observation_writer_->observation_store_->metadata_received[i].get() == nullptr);
       EXPECT_FALSE(isNull);
       if (isNull) {
         return false;
       }
-      EXPECT_EQ(observation_store_.metadata_received[i]->report_id(),
+      EXPECT_EQ(observation_writer_->observation_store_->metadata_received[i]->report_id(),
                 expected_report_ids[i])
           << "i=" << i;
-      isNull = (observation_store_.messages_received[i].get() == nullptr);
+      isNull = (observation_writer_->observation_store_->messages_received[i].get() == nullptr);
       EXPECT_FALSE(isNull);
       if (isNull) {
         return false;
       }
       bool successfullyDeserialized = message_decrypter.DecryptMessage(
-          *(observation_store_.messages_received[i]), &(observations->at(i)));
+          *(observation_writer_->observation_store_->messages_received[i]), &(observations->at(i)));
       EXPECT_TRUE(successfullyDeserialized);
       if (!successfullyDeserialized) {
         return false;
@@ -386,16 +413,17 @@ class LoggerTest : public ::testing::Test {
 
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<Logger> logger_;
-  FakeObservationStore observation_store_;
-  TestUpdateRecipient update_recipient_;
-  std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
+  std::unique_ptr<FakeObservationWriter> observation_writer_;
   std::unique_ptr<ProjectContext> project_context_;
   std::unique_ptr<SystemDataInterface> system_data_;
 };
 
 // Tests the method LogEvent().
 TEST_F(LoggerTest, LogEvent) {
+  // TODO(pesk) remove print statement
+  std::cerr << "Starting LoggerTest::LogEvent" << "\n";
   ASSERT_EQ(kOK, logger_->LogEvent(kErrorOccurredMetricId, 42));
+  std::cerr << "Logged an event in LoggerTest::LogEvent" << "\n";
   Observation2 observation;
   uint32_t expected_report_id = 123;
   ASSERT_TRUE(
