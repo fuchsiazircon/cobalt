@@ -8,7 +8,10 @@ package cobalt;
 option go_package = "cobalt";
 
 import "encrypted_message.proto";
+<<<<<<< HEAD
 import "experiment.proto";
+=======
+>>>>>>> f3d87e374e7db0512fcc4b5b85a9c9c89faa8fe9
 
 ////////////////////////////////////////////////////////////////////////////////
 //

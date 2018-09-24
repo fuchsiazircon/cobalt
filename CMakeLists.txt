@@ -631,7 +631,10 @@ cobalt_protobuf_generate_go(generate_cobalt_pb_go_files
                             false
                             encrypted_message
                             envelope
+<<<<<<< HEAD
                             experiment
+=======
+>>>>>>> f3d87e374e7db0512fcc4b5b85a9c9c89faa8fe9
                             observation
                             observation_batch)
 
