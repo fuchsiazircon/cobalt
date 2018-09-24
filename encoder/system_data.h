@@ -6,7 +6,9 @@
 #define COBALT_ENCODER_SYSTEM_DATA_H_
 
 #include <string>
+#include <vector>
 
+#include "./experiment.pb.h"
 #include "./observation_batch.pb.h"
 
 namespace cobalt {
@@ -34,9 +36,19 @@ class SystemData : public SystemDataInterface {
 
   virtual ~SystemData() = default;
 
+  // Returns a vector with all experiments the system has a notion of.
+  const std::vector<Experiment>& experiments() const {
+    return experiments_;
+  }
+
   // Returns the SystemProfile for the current system.
   const SystemProfile& system_profile() const override {
     return system_profile_;
+  }
+
+  // Resets the experiment state to the one provided.
+  void SetExperimentState(std::vector<Experiment> experiments){
+    experiments_ = experiments;
   }
 
   // Overrides the stored SystemProfile. Useful for testing.
@@ -46,6 +58,7 @@ class SystemData : public SystemDataInterface {
   void PopulateSystemProfile();
 
   SystemProfile system_profile_;
+  std::vector<Experiment> experiments_;
 };
 
 }  // namespace encoder
