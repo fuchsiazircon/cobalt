@@ -171,4 +171,8 @@ message Observation {
   // same observation is transmitted to the server twice then the server will
   // store the observation only once.
   bytes random_id = 2;
+<<<<<<< HEAD   (fa5f16 [cobalt] Add experiment state to the system profile field.)
 }
+=======
+}
+>>>>>>> BRANCH (f3d87e Changing accessor to an Eigen::VectrXd to a read-only access)

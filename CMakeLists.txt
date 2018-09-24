@@ -552,7 +552,11 @@ macro(cobalt_protobuf_generate_go TARGET_NAME SRCS_OUT USE_GRPC)
             -I ${CMAKE_SOURCE_DIR}
             -I ${PROTOBUF_INCLUDE_DIR}
             -I ${CMAKE_SOURCE_DIR}/third_party/go/src
+<<<<<<< HEAD   (fa5f16 [cobalt] Add experiment state to the system profile field.)
             --go_out=plugins=${_plugin_prefix}Mobservation.proto=cobalt,Mobservation_batch.proto=cobalt,Menvelope.proto=cobalt,Mencrypted_message.proto=cobalt,Mexperiment.proto=cobalt:${_gen_root_dir}
+=======
+            --go_out=plugins=${_plugin_prefix}Mobservation.proto=cobalt,Mobservation_batch.proto=cobalt,Menvelope.proto=cobalt,Mencrypted_message.proto=cobalt:${_gen_root_dir}
+>>>>>>> BRANCH (f3d87e Changing accessor to an Eigen::VectrXd to a read-only access)
     DEPENDS ${_protofiles}
     DEPENDS build_external_projects
   )
@@ -631,7 +635,10 @@ cobalt_protobuf_generate_go(generate_cobalt_pb_go_files
                             false
                             encrypted_message
                             envelope
+<<<<<<< HEAD   (fa5f16 [cobalt] Add experiment state to the system profile field.)
                             experiment
+=======
+>>>>>>> BRANCH (f3d87e Changing accessor to an Eigen::VectrXd to a read-only access)
                             observation
                             observation_batch)
 
