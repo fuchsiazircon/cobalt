@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ca5e45a0_bbe6f153",
+        "filename": "encoder/system_data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-09-24T23:32:55Z",
+      "side": 1,
+      "message": "Done. I created a new FakeSystemData object so that all the files in the repo share it.",
+      "parentUuid": "f7373d1a_9e217fb1",
+      "range": {
+        "startLine": 41,
+        "startChar": 33,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "654241929a8a78a2a973fa3ea11a7d71db583c4c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45691e0c_a45ca5f2",
         "filename": "encoder/system_data.h",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3764c843_4ce88b50",
+        "filename": "encoder/system_data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-09-24T23:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45691e0c_a45ca5f2",
+      "range": {
+        "startLine": 54,
+        "startChar": 19,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "654241929a8a78a2a973fa3ea11a7d71db583c4c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23c9b6ce_5fdfccd5",
         "filename": "experiment.proto",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "654241929a8a78a2a973fa3ea11a7d71db583c4c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c21d3c5_b8b02983",
+        "filename": "experiment.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-09-24T23:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c9b6ce_5fdfccd5",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "654241929a8a78a2a973fa3ea11a7d71db583c4c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
