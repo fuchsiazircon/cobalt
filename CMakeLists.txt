@@ -552,7 +552,7 @@ macro(cobalt_protobuf_generate_go TARGET_NAME SRCS_OUT USE_GRPC)
             -I ${CMAKE_SOURCE_DIR}
             -I ${PROTOBUF_INCLUDE_DIR}
             -I ${CMAKE_SOURCE_DIR}/third_party/go/src
-            --go_out=plugins=${_plugin_prefix}Mobservation.proto=cobalt,Mencrypted_message.proto=cobalt:${_gen_root_dir}
+            --go_out=plugins=${_plugin_prefix}Mobservation.proto=cobalt,Mobservation_batch.proto=cobalt,Menvelope.proto=cobalt,Mencrypted_message.proto=cobalt,Mexperiment.proto=cobalt:${_gen_root_dir}
     DEPENDS ${_protofiles}
     DEPENDS build_external_projects
   )
@@ -618,16 +618,22 @@ cobalt_make_protobuf_cpp_lib(cobalt_proto_lib
                              COBALT_PROTO_HDRS
                              false
                              encrypted_message
+                             envelope
                              event
+                             experiment
                              observation
-                             observation2)
+                             observation2
+                             observation_batch)
 
 # Generate the go bindings for the Cobalt proto files in the root directory.
 cobalt_protobuf_generate_go(generate_cobalt_pb_go_files
                             COBALT_PB_GO_FILES
                             false
                             encrypted_message
-                            observation)
+                            envelope
+                            experiment
+                            observation
+                            observation_batch)
 
 # Analagous targets to the two above also appear in the config directory for
 # the config protos. But the variables that are generated there are not
@@ -662,7 +668,6 @@ macro(add_cobalt_test_dependencies target_name test_dir)
 endmacro()
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/third_party/abseil-cpp)
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/third_party/lossmin)
 include_directories(${CMAKE_BINARY_DIR}/third_party/tink/include)
 
 # //third_party/clearcut is a special case. It is code that we own but
@@ -701,6 +706,5 @@ add_compile_options(-Wno-sign-compare
 
 # Third-party directories that we include using the simpler add_subdirectory method
 add_subdirectory(third_party/abseil-cpp)
-add_subdirectory(third_party/lossmin/lossmin)
 add_subdirectory(third_party/tensorflow_statusor)
 add_subdirectory(third_party/tink)
