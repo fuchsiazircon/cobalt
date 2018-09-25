@@ -70,3 +70,11 @@ static_library("consistent_proto_store") {
   configs += [ "//third_party/cobalt:cobalt_config" ]
   deps = [ ":status" ]
 }
+
+static_library("upload_scheduler") {
+  sources = [
+    "upload_scheduler.h",
+    "upload_scheduler.cc",
+  ]
+  configs += [ "//third_party/cobalt:cobalt_config" ]
+}
