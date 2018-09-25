@@ -44,7 +44,7 @@ ShippingManager::ShippingManager(
     util::EncryptedMessageMaker* encrypt_to_shuffler)
     : schedule_params_(schedule_params),
       next_scheduled_send_time_(std::chrono::system_clock::now() +
-                                schedule_params_.schedule_interval_),
+                                schedule_params_.Interval()),
       encrypt_to_shuffler_(encrypt_to_shuffler) {
   CHECK(observation_store);
   _mutex_protected_fields_do_not_access_directly_.observation_store =
@@ -207,15 +207,16 @@ void ShippingManager::Run() {
         locked->fields->expedited_send_requested = false;
         locked->lock.unlock();
         SendAllEnvelopes();
-        next_scheduled_send_time_ = std::chrono::system_clock::now() +
-                                    schedule_params_.schedule_interval_;
+        next_scheduled_send_time_ =
+            std::chrono::system_clock::now() + schedule_params_.Interval();
         locked->lock.lock();
       } else {
         // Wait until the next scheduled send time or until notified of
         // a new request for an expedited send or we are shut down.
-        VLOG(4) << "ShippingManager worker: waiting "
-                << schedule_params_.schedule_interval_.count()
-                << " seconds for next scheduled send.";
+        auto time =
+            std::chrono::system_clock::to_time_t(next_scheduled_send_time_);
+        VLOG(4) << "ShippingManager worker: waiting until " << std::ctime(&time)
+                << " for next scheduled send.";
         locked->fields->waiting_for_schedule = true;
         locked->fields->waiting_for_schedule_notifier.notify_all();
         locked->fields->expedited_send_notifier.wait_until(

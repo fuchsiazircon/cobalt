@@ -633,5 +633,24 @@ TEST_F(ShippingManagerTest, SendObservationToClearcut) {
   CheckCallCount(0, 0);
 }
 
+TEST(ShippingManagerScheduleParams, TestBackoff) {
+  auto params = ShippingManager::ScheduleParams(
+      std::chrono::hours(1), std::chrono::seconds(0), std::chrono::seconds(3));
+
+  // Backoff should double every call to Interval, until the interval is >= 1
+  // hour.
+  auto expected_seconds = {3,   6,   12,  24,   48,   96,
+                           192, 384, 768, 1536, 3072, 3600};
+  for (auto seconds : expected_seconds) {
+    EXPECT_EQ(params.Interval(), std::chrono::seconds(seconds));
+  }
+
+  // Interval maxes out at 3600 seconds (1 hour)
+  EXPECT_EQ(params.Interval(), std::chrono::seconds(3600));
+  EXPECT_EQ(params.Interval(), std::chrono::seconds(3600));
+  EXPECT_EQ(params.Interval(), std::chrono::seconds(3600));
+  EXPECT_EQ(params.Interval(), std::chrono::seconds(3600));
+}
+
 }  // namespace encoder
 }  // namespace cobalt

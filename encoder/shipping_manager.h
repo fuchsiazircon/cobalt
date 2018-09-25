@@ -70,17 +70,40 @@ class ShippingManager : public ObservationStoreUpdateRecipient {
   // 0 <= min_interval <= schedule_interval <= kMaxSeconds
   class ScheduleParams {
    public:
-    ScheduleParams(std::chrono::seconds schedule_interval,
-                   std::chrono::seconds min_interval)
-        : schedule_interval_(schedule_interval), min_interval_(min_interval) {
+    template <class Interval, class MinInterval>
+    ScheduleParams(Interval schedule_interval, MinInterval min_interval)
+        : ScheduleParams(schedule_interval, min_interval, schedule_interval) {}
+
+    template <class Interval, class MinInterval, class InitialInterval>
+    ScheduleParams(Interval schedule_interval, MinInterval min_interval,
+                   InitialInterval initial_interval)
+        : current_interval_(std::chrono::duration_cast<std::chrono::seconds>(
+              initial_interval)),
+          target_interval_(std::chrono::duration_cast<std::chrono::seconds>(
+              schedule_interval)),
+          min_interval_(
+              std::chrono::duration_cast<std::chrono::seconds>(min_interval)) {
       CHECK_GE(min_interval.count(), 0);
-      CHECK_LE(min_interval_.count(), schedule_interval_.count());
+      CHECK_LE(current_interval_.count(), target_interval_.count());
+      CHECK_LE(min_interval_.count(), target_interval_.count());
       CHECK_LE(schedule_interval.count(), kMaxSeconds.count());
+    }
+
+    std::chrono::seconds Interval() {
+      auto interval = current_interval_;
+      if (current_interval_ < target_interval_) {
+        current_interval_ *= 2;
+        if (current_interval_ >= target_interval_) {
+          current_interval_ = target_interval_;
+        }
+      }
+      return interval;
     }
 
    private:
     friend class ShippingManager;
-    std::chrono::seconds schedule_interval_;
+    std::chrono::seconds current_interval_;
+    std::chrono::seconds target_interval_;
     std::chrono::seconds min_interval_;
   };
 
@@ -170,7 +193,7 @@ class ShippingManager : public ObservationStoreUpdateRecipient {
   SendEnvelopeToBackend(
       std::unique_ptr<ObservationStore::EnvelopeHolder> envelope_to_send) = 0;
 
-  const ScheduleParams schedule_params_;
+  ScheduleParams schedule_params_;
 
   // Variables accessed only by the worker thread. These are not
   // protected by a mutex.
