@@ -50,6 +50,7 @@ static_library("encoder") {
     "//third_party/cobalt/third_party/clearcut:clearcut",
     "//third_party/cobalt/util:clock",
     "//third_party/cobalt/util:encrypted_message_util",
+    "//third_party/cobalt/util:upload_scheduler",
     "//third_party/grpc:grpc++",
   ]
 }
