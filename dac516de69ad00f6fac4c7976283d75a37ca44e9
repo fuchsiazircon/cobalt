@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1872d89_756650d1",
+        "filename": "logger/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-25T20:58:16Z",
+      "side": 1,
+      "message": "encoder refers to the older Encoder library in the encoder directory. Why do you need to depend on that?",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "dac516de69ad00f6fac4c7976283d75a37ca44e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "569848ac_b150cc7f",
+        "filename": "logger/logger.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-25T20:58:16Z",
+      "side": 1,
+      "message": "Just phrase this in terms of ObservationWriter\u0027s abstract interface. No need to talk about how to construct the instance or what objects it encapsulates. Those comments belong in observation_writer.h So something like:\n\nAn instance of ObservationWriter used to write immediate Observations to the ObservationStore. Must remain valid as long as the Logger is in use.",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "dac516de69ad00f6fac4c7976283d75a37ca44e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c7f62e2_2fece84a",
+        "filename": "logger/observation_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-25T20:58:16Z",
+      "side": 1,
+      "message": "I don\u0027t think that sentence is correct. There will be many instances of Logger but only a single instance of ObservationWriter, no?",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 60
+      },
+      "revId": "dac516de69ad00f6fac4c7976283d75a37ca44e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e20a0b5_321e2919",
+        "filename": "logger/observation_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-25T20:58:16Z",
+      "side": 1,
+      "message": "won\u0027t you be using this for non-immediate Observations too?",
+      "range": {
+        "startLine": 32,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 32
+      },
+      "revId": "dac516de69ad00f6fac4c7976283d75a37ca44e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acbea283_fd1d055e",
+        "filename": "logger/observation_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-25T20:58:16Z",
+      "side": 1,
+      "message": "won\u0027t you be using this for non-immediate Observations too?",
+      "range": {
+        "startLine": 36,
+        "startChar": 53,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "dac516de69ad00f6fac4c7976283d75a37ca44e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78cfe70c_148c129f",
+        "filename": "logger/observation_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-25T20:58:16Z",
+      "side": 1,
+      "message": "It\u0027s a bit arbitrary that this parameter is passed by unique_ptr and the others are not. One way we could go is as follows:\n\n(1) Pass all three by unique_ptr\n(2) But pass the ObservationWriter to the Logger by raw pointer.\n\nNow you are taking the previous ownership model and just consolidating it. So the user of Logger still needs to maintain ownership of something but now it is one thing (ObservationWriter) instead of three things (ObservationStore, UpdateRecipient, EncryptedMessageMaker).\n\nThis will require you to change some tests. Instead of making a FakeObservationStore and a FakeUpdateRecipient you would now make a FakeObservationWriter.\n\nAlternatively you could go to the other extreme and pass this third parameter |obervation_encrypter| also by raw pointer.",
+      "range": {
+        "startLine": 43,
+        "startChar": 51,
+        "endLine": 43,
+        "endChar": 72
+      },
+      "revId": "dac516de69ad00f6fac4c7976283d75a37ca44e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c95d7a9_aff759c5",
+        "filename": "logger/observation_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-25T20:58:16Z",
+      "side": 1,
+      "message": "writes",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 10
+      },
+      "revId": "dac516de69ad00f6fac4c7976283d75a37ca44e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10385c61_7fc8df70",
+        "filename": "logger/observation_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-25T20:58:16Z",
+      "side": 1,
+      "message": "UpdateRecipient",
+      "range": {
+        "startLine": 50,
+        "startChar": 55,
+        "endLine": 50,
+        "endChar": 71
+      },
+      "revId": "dac516de69ad00f6fac4c7976283d75a37ca44e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73348b0d_16d91237",
+        "filename": "logger/observation_writer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-25T20:58:16Z",
+      "side": 1,
+      "message": "notifies",
+      "range": {
+        "startLine": 50,
+        "startChar": 44,
+        "endLine": 50,
+        "endChar": 50
+      },
+      "revId": "dac516de69ad00f6fac4c7976283d75a37ca44e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
