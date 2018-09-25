@@ -24,13 +24,15 @@ add_cobalt_dependencies(pem_util)
 add_executable(util_tests
                datetime_util_test.cc
                encrypted_message_util_test.cc
-               consistent_proto_store_test.cc)
+               consistent_proto_store_test.cc
+               upload_scheduler_test.cc)
 target_link_libraries(util_tests
                       datetime_util
                       encrypted_message_util
                       posix_file_system
                       consistent_proto_store
-                      consistent_proto_store_test_proto)
+                      consistent_proto_store_test_proto
+                      upload_scheduler)
 add_cobalt_test_dependencies(util_tests ${DIR_GTESTS})
 
 add_subdirectory(clearcut)
@@ -63,3 +65,8 @@ add_library(consistent_proto_store
 target_link_libraries(consistent_proto_store
                       status)
 add_cobalt_dependencies(consistent_proto_store)
+
+add_library(upload_scheduler
+            upload_scheduler.h
+            upload_scheduler.cc)
+add_cobalt_dependencies(upload_scheduler)
