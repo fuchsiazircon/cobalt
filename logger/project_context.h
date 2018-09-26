@@ -32,6 +32,7 @@ class Project {
   const std::string project_name() const { return project_name_; }
   ReleaseStage release_stage() const { return release_stage_; }
 
+  void SerializeToString(std::string* serialized) const;
   const std::string DebugString() const;
 
  private:
@@ -44,28 +45,27 @@ class Project {
   const ReleaseStage release_stage_;
 };
 
+// A reference object that gives access to the names and IDs of a Metric and
+// its owning Project and Customer. A MetricRef can obtained from ProjectContext
+// via the method RefMetric(), or can be constructed from a Project and a
+// MetricDefinition. The Project and MetricDefinition must remain valid as long
+// as the MetricRef is being used.
+class MetricRef {
+ public:
+  MetricRef(const Project* project, const MetricDefinition* metric_definition);
+  const Project& project() const;
+  uint32_t metric_id() const;
+  const std::string& metric_name() const;
+
+ private:
+  friend class ProjectContext;
+  const Project* project_;
+  const MetricDefinition* metric_definition_;
+};
+
 // ProjectContext stores the Cobalt configuration for a single Cobalt project.
 class ProjectContext {
  public:
-  // A reference object that gives access to the names and IDs of a Metric and
-  // its owning Project and Customer. A MetricRef is obtained via the method
-  // RefMetric(). The ProjectContext must remain valid as long as the MetricRef
-  // is being used.
-  class MetricRef {
-   public:
-    const Project& project() const;
-    uint32_t metric_id() const;
-    const std::string& metric_name() const;
-
-   private:
-    friend class ProjectContext;
-
-    MetricRef(const ProjectContext* project,
-              const MetricDefinition* metric_definition);
-    const ProjectContext* project_context_;
-    const MetricDefinition* metric_definition_;
-  };
-
   ProjectContext(uint32_t customer_id, uint32_t project_id,
                  std::string customer_name, std::string project_name,
                  std::unique_ptr<MetricDefinitions> metric_definitions,
@@ -74,10 +74,10 @@ class ProjectContext {
   const MetricDefinition* GetMetric(const std::string& metric_name) const;
   const MetricDefinition* GetMetric(const uint32_t metric_id) const;
 
-  // Makes a MetricRef that wraps this ProjectContext and the given
-  // metric_definition (which should have been obtained via GetMetric()).
-  // This ProjectContext must remain valid as long as the returned MetricRef
-  // is being used.
+  // Makes a MetricRef that wraps this ProjectContext's Project and the given
+  // MetricDefinition (which should have been obtained via GetMetric()).
+  // The Project and MetricDefinition must remain valid as long as the returned
+  // MetricRef is being used.
   const MetricRef RefMetric(const MetricDefinition* metric_definition) const;
 
   const Project& project() const { return project_; }
