@@ -25,7 +25,7 @@ option go_package = "config";
 //
 // When an Observation is sent from a Cobalt client to the server, it contains
 // a Metric id and a Report id. This indicates that the
-// Observation is derived from the Events belonging to the Metric for the
+// Observation is derived frogit m the Events belonging to the Metric for the
 // purpose of generating the Report.
 //
 // A MetricDefinition is used to define a Metric.
