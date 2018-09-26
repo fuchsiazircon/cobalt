@@ -7,6 +7,7 @@
 #include <sstream>
 
 #include "./logging.h"
+#include "config/project_info.pb.h"
 
 namespace cobalt {
 namespace logger {
@@ -20,25 +21,21 @@ Project::Project(uint32_t customer_id, uint32_t project_id,
       project_name_(std::move(project_name)),
       release_stage_(release_stage) {}
 
-ProjectContext::MetricRef::MetricRef(const ProjectContext* project,
-                                     const MetricDefinition* metric_definition)
-    : project_context_(project), metric_definition_(metric_definition) {}
+MetricRef::MetricRef(const Project* project,
+                     const MetricDefinition* metric_definition)
+    : project_(project), metric_definition_(metric_definition) {}
 
-const Project& ProjectContext::MetricRef::project() const {
-  return project_context_->project();
-}
+const Project& MetricRef::project() const { return *project_; }
 
-uint32_t ProjectContext::MetricRef::metric_id() const {
-  return metric_definition_->id();
-}
+uint32_t MetricRef::metric_id() const { return metric_definition_->id(); }
 
-const std::string& ProjectContext::MetricRef::metric_name() const {
+const std::string& MetricRef::metric_name() const {
   return metric_definition_->metric_name();
 }
 
-const ProjectContext::MetricRef ProjectContext::RefMetric(
+const MetricRef ProjectContext::RefMetric(
     const MetricDefinition* metric_definition) const {
-  return MetricRef(this, metric_definition);
+  return MetricRef(&project_, metric_definition);
 }
 
 ProjectContext::ProjectContext(
@@ -83,6 +80,15 @@ const MetricDefinition* ProjectContext::GetMetric(
     return nullptr;
   }
   return iter->second;
+}
+
+void Project::SerializeToString(std::string* serialized) const {
+  ProjectInfo project_info;
+  project_info.set_customer_id(customer_id_);
+  project_info.set_project_id(project_id_);
+  project_info.set_customer_name(customer_name_);
+  project_info.set_project_name(project_name_);
+  project_info.SerializeToString(serialized);
 }
 
 const std::string Project::DebugString() const {
