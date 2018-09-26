@@ -1,0 +1,32 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package cobalt;
+
+// An identifier of a locally aggregated report.
+message LocalAggregationKey {
+  uint32 customer_id = 1;
+  uint32 project_id = 2;
+  uint32 metric_id = 3;
+  uint32 report_id = 4;
+}
+
+// A representation of the configuration for a locally aggregated report and
+// of its parent metric.
+message AggregationConfig {
+  // The serialization of a Project.
+  string project = 1;
+  // The serialization of a MetricDefinition.
+  // TODO(pesk): Make this instead represent the serialization of a
+  // MetricDefinition with no ReportDefinitions.
+  string metric = 2;
+  // The serialization of a ReportDefinition.
+  // TODO(pesk): Make this instead represent the serialization of a
+  // ReportDefinition with no WindowSizes.
+  string report = 3;
+  // A list of window sizes.
+  repeated uint32 window_size = 4;
+}
