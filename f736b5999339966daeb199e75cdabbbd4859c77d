@@ -22,6 +22,30 @@
       "revId": "f736b5999339966daeb199e75cdabbbd4859c77d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d1f5cf_d3455a9e",
+        "filename": "logger/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-09-26T01:44:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8397f10d_438e0493",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "f736b5999339966daeb199e75cdabbbd4859c77d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
