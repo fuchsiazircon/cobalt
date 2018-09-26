@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e1bb3933_8f9e7b39",
+        "filename": "encoder/upload_scheduler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-09-26T15:17:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e32c302a_25d15e71",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "75917e639c9ef8c75c60ce5dbb68b7d374d75247",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e8b6d5c_acd6dbb6",
         "filename": "encoder/upload_scheduler.h",
         "patchSetId": 10
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6a3896c6_1ad0f4cf",
+        "filename": "encoder/upload_scheduler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-09-26T15:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e8b6d5c_acd6dbb6",
+      "range": {
+        "startLine": 37,
+        "startChar": 45,
+        "endLine": 37,
+        "endChar": 64
+      },
+      "revId": "75917e639c9ef8c75c60ce5dbb68b7d374d75247",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ac99937_ae486162",
         "filename": "encoder/upload_scheduler.h",
         "patchSetId": 10
@@ -68,6 +116,30 @@
       "revId": "75917e639c9ef8c75c60ce5dbb68b7d374d75247",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10b26ea1_0289a9d3",
+        "filename": "encoder/upload_scheduler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-09-26T15:17:52Z",
+      "side": 1,
+      "message": "Turns out duration_cast can be done implicitly by assignment, so templates are not necessary.",
+      "parentUuid": "9ac99937_ae486162",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "75917e639c9ef8c75c60ce5dbb68b7d374d75247",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
