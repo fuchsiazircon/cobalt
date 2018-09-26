@@ -17,9 +17,10 @@ proto_library("cobalt_proto") {
     "encrypted_message.proto",
     "envelope.proto",
     "event.proto",
-    "observation.proto",
+    "experiment.proto",
     "observation2.proto",
     "observation_batch.proto",
+    "observation.proto",
   ]
   import_dirs = [ "//third_party/protobuf/src" ]
   generate_python = false
