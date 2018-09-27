@@ -6,6 +6,8 @@ syntax = "proto3";
 
 package cobalt;
 
+option go_package = "cobalt";
+
 import "observation2.proto";
 
 // An Event is the unit of data logged in Cobalt.
