@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84f1f9ee_a365530f",
+        "filename": "config/project_info.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-27T20:26:16Z",
+      "side": 1,
+      "message": "of the project\u0027s release stage.",
+      "range": {
+        "startLine": 11,
+        "startChar": 43,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "6f821258a8e28cfa19c2dd4d88bf7e52c3a881cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "798f26af_d7776222",
+        "filename": "logger/project_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-27T20:26:16Z",
+      "side": 1,
+      "message": "A Project and a ProjectInfo are now the same thing. Let\u0027s get rid of class Project and use ProjectInfo instead. Maybe you should call the proto message Project instead of ProjectInfo?",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "6f821258a8e28cfa19c2dd4d88bf7e52c3a881cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fb26d30_655dafd9",
+        "filename": "logger/project_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-27T20:26:16Z",
+      "side": 1,
+      "message": "grammar",
+      "range": {
+        "startLine": 49,
+        "startChar": 48,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "6f821258a8e28cfa19c2dd4d88bf7e52c3a881cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

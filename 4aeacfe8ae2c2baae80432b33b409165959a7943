@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "476b82f6_2bdd65c8",
+        "filename": "logger/project_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-27T20:26:16Z",
+      "side": 1,
+      "message": "You will add another way to obtain one I think. Also RefMetric() is now in a different class. So I would change this text to say:\n\nSee the method ProjectContext::RefMetric() for one way to obtain a MetricRef.",
+      "range": {
+        "startLine": 49,
+        "startChar": 36,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "4aeacfe8ae2c2baae80432b33b409165959a7943",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84528d61_c24130ad",
+        "filename": "logger/project_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-09-27T20:26:16Z",
+      "side": 1,
+      "message": "Move this sentence to the constructor.",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "4aeacfe8ae2c2baae80432b33b409165959a7943",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
