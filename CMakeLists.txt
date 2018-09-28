@@ -112,6 +112,7 @@ ExternalProject_Add(glog_external_project
                                 -DCMAKE_CXX_FLAGS=${EXTERNAL_PROJECT_CMAKE_CXX_FLAGS}
                                 -Dcobalt_gflags_DIR=${GFLAGS_INSTALL_DIR}
                                 -DCMAKE_INSTALL_PREFIX:PATH=${GLOG_INSTALL_DIR}
+                                -DFIPS:bool=true
                     DEPENDS     gflags_external_project
                    )
 include_directories(BEFORE SYSTEM ${GLOG_INCLUDE_DIR})
@@ -707,4 +708,5 @@ add_compile_options(-Wno-sign-compare
 # Third-party directories that we include using the simpler add_subdirectory method
 add_subdirectory(third_party/abseil-cpp)
 add_subdirectory(third_party/tensorflow_statusor)
+add_subdirectory(third_party/rapidjson)
 add_subdirectory(third_party/tink)
