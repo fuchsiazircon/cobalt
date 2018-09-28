@@ -130,6 +130,7 @@ ExternalProject_Add(boringssl_external_project
                                 -DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}
                                 -DCMAKE_CXX_FLAGS=${EXTERNAL_PROJECT_CMAKE_CXX_FLAGS}
                                 -DCMAKE_INSTALL_PREFIX:PATH=${BORINGSSL_INSTALL_DIR}
+                                -DFIPS:bool=true
                     DEPENDS     gflags_external_project
                     DEPENDS     glog_external_project
                     DEPENDS     gtest_external_project
@@ -707,4 +708,5 @@ add_compile_options(-Wno-sign-compare
 # Third-party directories that we include using the simpler add_subdirectory method
 add_subdirectory(third_party/abseil-cpp)
 add_subdirectory(third_party/tensorflow_statusor)
+add_subdirectory(third_party/rapidjson)
 add_subdirectory(third_party/tink)
