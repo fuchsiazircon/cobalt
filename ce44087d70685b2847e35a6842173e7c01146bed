@@ -22,6 +22,30 @@
       "revId": "ce44087d70685b2847e35a6842173e7c01146bed",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d766c5f1_6064624e",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-02T21:27:17Z",
+      "side": 1,
+      "message": "It seemed like this flag was needed at some point. I removed it, and everything built fine.",
+      "parentUuid": "76d4637a_b5e0238e",
+      "range": {
+        "startLine": 133,
+        "startChar": 33,
+        "endLine": 133,
+        "endChar": 38
+      },
+      "revId": "ce44087d70685b2847e35a6842173e7c01146bed",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
