@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76d4637a_b5e0238e",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-02T21:17:04Z",
+      "side": 1,
+      "message": "Is this consistent with the gn build?",
+      "range": {
+        "startLine": 133,
+        "startChar": 33,
+        "endLine": 133,
+        "endChar": 38
+      },
+      "revId": "ce44087d70685b2847e35a6842173e7c01146bed",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
