@@ -60,6 +60,8 @@ class ProjectContext {
   const std::string DebugString() const { return project_.DebugString(); }
 
  private:
+  friend class Logger;
+
   Project project_;
   const std::unique_ptr<MetricDefinitions> metric_definitions_;
   std::map<const std::string, const MetricDefinition*> metrics_by_name_;
