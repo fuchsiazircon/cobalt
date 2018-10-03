@@ -12,6 +12,7 @@
 
 #include "./observation2.pb.h"
 #include "logger/encoder.h"
+#include "logger/event_aggregator.h"
 #include "logger/logger_interface.h"
 #include "logger/observation_writer.h"
 #include "logger/project_context.h"
@@ -36,14 +37,19 @@ class Logger : public LoggerInterface {
   // valid as long as the Logger is being used. The Logger uses this to
   // encode immediate Observations.
   //
+  // |event_aggregator| The system's singleton instance of EventAggregator. This
+  // must remain valid as long as the Logger is being used. The Logger uses this
+  // to aggregate values derived from Events and to produce locally aggregated
+  // Observations.
+  //
   // |observation_writer| An instance of ObservationWriter, used by the Logger
   // to write immediate Observations to an ObservationStore. Must remain valid
   // as long as the Logger is in use.
   //
   // |project| The ProjectContext of the client-side project for which the
   // Logger will log events.
-  Logger(const Encoder* encoder, ObservationWriter* observation_writer,
-         const ProjectContext* project);
+  Logger(const Encoder* encoder, EventAggregator* event_aggregator,
+         ObservationWriter* observation_writer, const ProjectContext* project);
 
   virtual ~Logger() = default;
 
@@ -72,14 +78,16 @@ class Logger : public LoggerInterface {
   Status LogCustomEvent(uint32_t metric_id,
                         EventValuesPtr event_values) override;
 
+  const std::string* GetAggregationKey(uint32_t metric_id, uint32_t report_id);
+
  private:
   friend class EventLogger;
+  friend class LoggerTest;
 
-  void SetClock(std::unique_ptr<util::ClockInterface> clock) {
-    clock_ = std::move(clock);
-  }
+  void SetClock(util::ClockInterface* clock) { clock_.reset(clock); }
 
   const Encoder* encoder_;
+  EventAggregator* event_aggregator_;
   const ObservationWriter* observation_writer_;
   const ProjectContext* project_context_;
   std::unique_ptr<util::ClockInterface> clock_;
