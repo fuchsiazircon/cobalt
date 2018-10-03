@@ -14,9 +14,11 @@
 
 #include "util/crypto_util/base64.h"
 
+#include <google/protobuf/message.h>
 #include <openssl/base64.h>
-
 #include <algorithm>
+
+using ::google::protobuf::MessageLite;
 
 namespace cobalt {
 namespace crypto {

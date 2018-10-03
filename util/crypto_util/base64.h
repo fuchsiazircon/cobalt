@@ -15,6 +15,7 @@
 #ifndef COBALT_UTIL_CRYPTO_UTIL_BASE64_H_
 #define COBALT_UTIL_CRYPTO_UTIL_BASE64_H_
 
+#include <google/protobuf/message.h>
 #include <string>
 #include <vector>
 
