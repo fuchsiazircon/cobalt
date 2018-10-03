@@ -1,0 +1,41 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package cobalt;
+
+import "config/metric_definition.proto";
+import "config/report_definition.proto";
+
+// Keyed by serializations of LocalAggregateStoreKey messages.
+message LocalAggregateStore {
+  map<string, LocalAggregateStoreValue> local_aggregates = 1;
+}
+
+message LocalAggregateStoreKey {
+  string project = 1;
+  MetricDefinition metric_definition = 2;
+  ReportDefinition report_definition = 3;
+}
+
+// Keyed by event type index.
+message LocalAggregateStoreValue {
+  map<uint32, DailyAggregatesByDayIndex> aggregates_by_event_type = 1;
+}
+
+// Keyed by day index.
+message DailyAggregatesByDayIndex {
+  map<uint32, DailyAggregate> daily_aggregates = 1;
+}
+
+message DailyAggregate {
+  oneof type {
+    ActivityDailyAggregate activity_daily_aggregate = 1;
+  }
+}
+
+message ActivityDailyAggregate {
+  bool activity_indicator = 1;
+}

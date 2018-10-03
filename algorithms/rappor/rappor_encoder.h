@@ -132,6 +132,10 @@ class BasicRapporEncoder {
   Status Encode(const ValuePart& value,
                 BasicRapporObservation* observation_out);
 
+  // Applies Basic RAPPOR encoding to a vector of zero bits.
+  // TODO(pesk) add comment explaining usage.
+  Status EncodeNullObservation(BasicRapporObservation* observation_out);
+
  private:
   friend class BasicRapporAnalyzerTest;
   friend class BasicRapporDeterministicTest;

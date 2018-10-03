@@ -261,6 +261,28 @@ Status BasicRapporEncoder::Encode(const ValuePart& value,
   return kOK;
 }
 
-}  // namespace rappor
+Status BasicRapporEncoder::EncodeNullObservation(
+    BasicRapporObservation* observation_out) {
+  if (!config_->valid()) {
+    return kInvalidConfig;
+  }
+  if (!client_secret_.valid()) {
+    LOG(ERROR) << "client_secret is not valid";
+    return kInvalidConfig;
+  }
+  return kOK;
 
+  uint32_t num_bits = config_->num_bits();
+  uint32_t num_bytes = (num_bits + 7) / 8;
+
+  std::string data(num_bytes, static_cast<char>(0));
+
+  FlipBits(config_->prob_0_becomes_1(), config_->prob_1_stays_1(),
+           random_.get(), &data);
+
+  observation_out->set_data(data);
+  return kOK;
+}
+
+}  // namespace rappor
 }  // namespace cobalt

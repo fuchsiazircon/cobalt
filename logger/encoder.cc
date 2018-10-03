@@ -52,7 +52,8 @@ Encoder::Encoder(ClientSecret client_secret,
 
 Encoder::Result Encoder::EncodeBasicRapporObservation(
     MetricRef metric, const ReportDefinition* report, uint32_t day_index,
-    uint32_t value_index, uint32_t num_categories) const {
+    uint32_t value_index, uint32_t num_categories,
+    bool set_value_index_bit) const {
   auto result = MakeObservation(metric, report, day_index);
   auto* observation = result.observation.get();
   auto* basic_rappor_observation = observation->mutable_basic_rappor();
@@ -98,9 +99,17 @@ Encoder::Result Encoder::EncodeBasicRapporObservation(
   // TODO(rudominer) Stop copying the client_secret_ on each Encode*()
   // operation.
   BasicRapporEncoder basic_rappor_encoder(basic_rappor_config, client_secret_);
-  ValuePart index_value;
-  index_value.set_index_value(value_index);
-  switch (basic_rappor_encoder.Encode(index_value, basic_rappor_observation)) {
+  rappor::Status rappor_encoder_status;
+  if (set_value_index_bit) {
+    ValuePart index_value;
+    index_value.set_index_value(value_index);
+    rappor_encoder_status =
+        basic_rappor_encoder.Encode(index_value, basic_rappor_observation);
+  } else {
+    rappor_encoder_status =
+        basic_rappor_encoder.EncodeNullObservation(basic_rappor_observation);
+  }
+  switch (rappor_encoder_status) {
     case rappor::kOK:
       break;
 
@@ -313,6 +322,28 @@ Encoder::Result Encoder::EncodeCustomObservation(
   auto* observation = result.observation.get();
   auto* custom_observation = observation->mutable_custom();
   custom_observation->mutable_values()->swap(*event_values);
+  return result;
+}
+
+Encoder::Result Encoder::EncodeActivityObservation(
+    MetricRef metric, const ReportDefinition* report, const uint32_t day_index,
+    const uint32_t event_type_index, const uint32_t max_event_type_index,
+    bool was_active, uint32_t window_size) const {
+  auto result = MakeObservation(metric, report, day_index);
+  auto basic_rappor_result =
+      EncodeBasicRapporObservation(metric, report, day_index, event_type_index,
+                                   max_event_type_index, was_active);
+  if (basic_rappor_result.status != kOK) {
+    result.status = basic_rappor_result.status;
+    return result;
+  }
+  auto* observation = result.observation.get();
+  auto* activity_observation = observation->mutable_unique_actives();
+  activity_observation->set_window_size(window_size);
+  // TODO(pesk): should be able to swap here, figure out how
+  activity_observation->mutable_basic_rappor_obs()->mutable_data()->swap(*(
+      basic_rappor_result.observation->mutable_basic_rappor()->mutable_data()));
+
   return result;
 }
 

@@ -12,11 +12,14 @@
 
 #include "./observation2.pb.h"
 #include "logger/encoder.h"
+#include "logger/event_aggregator.h"
 #include "logger/logger_interface.h"
 #include "logger/observation_writer.h"
 #include "logger/project_context.h"
 #include "logger/status.h"
 #include "util/clock.h"
+// TODO(pesk) remove datetime_util.h
+#include "util/datetime_util.h"
 
 namespace cobalt {
 namespace logger {
@@ -42,8 +45,9 @@ class Logger : public LoggerInterface {
   //
   // |project| The ProjectContext of the client-side project for which the
   // Logger will log events.
-  Logger(const Encoder* encoder, ObservationWriter* observation_writer,
-         const ProjectContext* project);
+  // TODO(pesk) add comment for |event_aggregator|.
+  Logger(const Encoder* encoder, EventAggregator* event_aggregator,
+         ObservationWriter* observation_writer, const ProjectContext* project);
 
   virtual ~Logger() = default;
 
@@ -72,17 +76,22 @@ class Logger : public LoggerInterface {
   Status LogCustomEvent(uint32_t metric_id,
                         EventValuesPtr event_values) override;
 
+  const std::string* GetAggregationKey(uint32_t metric_id, uint32_t report_id);
+
  private:
   friend class EventLogger;
+  friend class LoggerTestWithAggregation;
 
-  void SetClock(std::unique_ptr<util::ClockInterface> clock) {
-    clock_ = std::move(clock);
-  }
+  Status UpdateAggregationInfo();
+
+  void SetClock(util::ClockInterface* clock) { clock_ = clock; }
 
   const Encoder* encoder_;
+  EventAggregator* event_aggregator_;
   const ObservationWriter* observation_writer_;
   const ProjectContext* project_context_;
-  std::unique_ptr<util::ClockInterface> clock_;
+  util::ClockInterface* clock_;
+  std::map<std::pair<uint32_t, uint32_t>, std::string> aggregation_keys_;
 };
 
 }  // namespace logger
