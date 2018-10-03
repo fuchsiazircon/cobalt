@@ -50,6 +50,19 @@ void PopulateProject(uint32_t customer_id, uint32_t project_id,
   project->set_release_stage(release_stage);
 }
 
+AggregationConfig MakeAggregationConfig(std::string serialized_project,
+                                        std::string serialized_metric,
+                                        const ReportDefinition* report) {
+  AggregationConfig config;
+  config.set_project(serialized_project);
+  config.set_metric(serialized_metric);
+  report->SerializeToString(config.mutable_report());
+  for (const auto& window_size : report->window_size()) {
+    config.add_window_size(window_size);
+  }
+  return config;
+}
+
 }  // namespace
 
 ProjectContext::ProjectContext(
@@ -94,6 +107,52 @@ const MetricDefinition* ProjectContext::GetMetric(
     return nullptr;
   }
   return iter->second;
+}
+
+bool ProjectContext::PopulateAggregationMaps(
+    std::map<MetricReportId, std::string>* keys,
+    std::map<std::string, AggregationConfig>* configs) const {
+  LocalAggregationKey key_data;
+  key_data.set_customer_id(project().customer_id());
+  key_data.set_project_id(project().project_id());
+  std::string serialized_project;
+  project().SerializeToString(&serialized_project);
+  // A helper map to store serializations of MetricDefinitions which have a
+  // locally aggregated report. Keyed by metric ID.
+  std::map<uint32_t, std::string> serialized_metrics;
+  for (const auto& metric : metric_definitions_->metric()) {
+    switch (metric.metric_type()) {
+      case MetricDefinition::EVENT_OCCURRED: {
+        key_data.set_metric_id(metric.id());
+        for (const auto& report : metric.reports()) {
+          switch (report.report_type()) {
+            case ReportDefinition::UNIQUE_N_DAY_ACTIVES: {
+              if (serialized_metrics.find(metric.id()) ==
+                  serialized_metrics.end()) {
+                std::string serialized_metric;
+                metric.SerializeToString(&serialized_metric);
+                serialized_metrics[metric.id()] = std::move(serialized_metric);
+              }
+              key_data.set_report_id(report.id());
+              std::string serialized_report;
+              report.SerializeToString(&serialized_report);
+              std::string key;
+              key_data.SerializeToString(&key);
+              (*configs)[key] = MakeAggregationConfig(
+                  serialized_project, serialized_metrics[metric.id()], &report);
+              (*keys).insert(std::make_pair(
+                  MetricReportId(metric.id(), report.id()), key));
+            }
+            default:
+              continue;
+          }
+        }
+      }
+      default:
+        continue;
+    }
+  }
+  return true;
 }
 
 const MetricRef ProjectContext::RefMetric(

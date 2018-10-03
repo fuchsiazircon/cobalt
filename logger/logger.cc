@@ -9,13 +9,10 @@
 
 #include "./event.pb.h"
 #include "./logging.h"
-#include "./observation2.pb.h"
 #include "algorithms/rappor/rappor_encoder.h"
 #include "config/encodings.pb.h"
 #include "config/metric_definition.pb.h"
 #include "config/report_definition.pb.h"
-#include "logger/project_context.h"
-#include "util/clock.h"
 #include "util/datetime_util.h"
 
 namespace cobalt {
@@ -53,11 +50,16 @@ class EventLogger {
 
  protected:
   const Encoder* encoder() { return logger_->encoder_; }
+  const EventAggregator* event_aggregator() {
+    return logger_->event_aggregator_;
+  }
   const ProjectContext* project_context() { return logger_->project_context_; }
   Encoder::Result BadReportType(const MetricDefinition& metric,
                                 const ReportDefinition& report);
 
  private:
+  friend class OccurrenceEventLogger;
+
   // Sets up |event_record| with initial data.
   Status InitializeEvent(uint32_t metric_id,
                          MetricDefinition::MetricType expected_type,
@@ -68,8 +70,8 @@ class EventLogger {
   // Given an EventRecord and a ReportDefinition, determines whether or not
   // the Event should be used to update a local aggregation and if so passes
   // the Event to the Local Aggregator.
-  Status MaybeUpdateLocalAggregation(const ReportDefinition& report,
-                                     EventRecord* event_record);
+  virtual Status MaybeUpdateLocalAggregation(const ReportDefinition& report,
+                                             EventRecord* event_record);
 
   // Given an EventRecord and a ReportDefinition, determines whether or not
   // the Event should be used to generate an immediate Observation and if so
@@ -110,6 +112,8 @@ class OccurrenceEventLogger : public EventLogger {
   Encoder::Result MaybeEncodeImmediateObservation(
       const ReportDefinition& report, bool may_invalidate,
       EventRecord* event_record) override;
+  Status MaybeUpdateLocalAggregation(const ReportDefinition& report,
+                                     EventRecord* event_record) override;
 };
 
 // Implementation of EventLogger for metrics of type EVENT_COUNT.
@@ -125,8 +129,8 @@ class CountEventLogger : public EventLogger {
 };
 
 // Implementation of EventLogger for all of the numerical performance metric
-// types. This is an abstract class. There are subclasses below for each metric
-// type.
+// types. This is an abstract class. There are subclasses below for each
+// metric type.
 class IntegerPerformanceEventLogger : public EventLogger {
  protected:
   explicit IntegerPerformanceEventLogger(Logger* logger)
@@ -221,13 +225,34 @@ class CustomEventLogger : public EventLogger {
 
 //////////////////// Logger method implementations ////////////////////////
 
-Logger::Logger(const Encoder* encoder, ObservationWriter* observation_writer,
+Logger::Logger(const Encoder* encoder, EventAggregator* event_aggregator,
+               ObservationWriter* observation_writer,
                const ProjectContext* project)
     : encoder_(encoder),
+      event_aggregator_(event_aggregator),
       observation_writer_(observation_writer),
       project_context_(project),
       clock_(new SystemClock()) {
   CHECK(project);
+  if (UpdateAggregationInfo() != kOK) {
+    LOG(ERROR) << "Failed to provide aggregation configurations to the "
+                  "EventAggregator.";
+  }
+}
+
+Status Logger::UpdateAggregationInfo() {
+  std::map<std::string, AggregationConfig> configs;
+  project_context_->PopulateAggregationMaps(&aggregation_keys_, &configs);
+  return event_aggregator_->UpdateAggregationConfigs(configs);
+}
+
+const std::string* Logger::GetAggregationKey(uint32_t metric_id,
+                                             uint32_t report_id) {
+  auto iter = aggregation_keys_.find(std::make_pair(metric_id, report_id));
+  if (iter == aggregation_keys_.end()) {
+    return nullptr;
+  }
+  return &(iter->second);
 }
 
 Status Logger::LogEvent(uint32_t metric_id, uint32_t event_type_index) {
@@ -346,13 +371,14 @@ Status EventLogger::Log(uint32_t metric_id,
       return status;
     }
 
-    // If we are processing the final report, then we set may_invalidate to
-    // true in order to allow data to be moved out of |event_record| instead
-    // of being copied. One example where this is useful is when creating
-    // an immediate Observation of type Histogram. In that case we can move
-    // the histogram from the Event to the Observation and avoid copying.
-    // Since the |event_record| is invalidated, any other operation on the
-    // |event_record| must be performed before this for loop.
+    // If we are processing the final report, then we set may_invalidate
+    // to true in order to allow data to be moved out of |event_record|
+    // instead of being copied. One example where this is useful is when
+    // creating an immediate Observation of type Histogram. In that case
+    // we can move the histogram from the Event to the Observation and
+    // avoid copying. Since the |event_record| is invalidated, any other
+    // operation on the |event_record| must be performed before this for
+    // loop.
     bool may_invalidate = ++report_index == num_reports;
     status =
         MaybeGenerateImmediateObservation(report, may_invalidate, event_record);
@@ -396,9 +422,6 @@ Status EventLogger::ValidateEvent(const EventRecord& event_record) {
 // and returns OK.
 Status EventLogger::MaybeUpdateLocalAggregation(const ReportDefinition& report,
                                                 EventRecord* event_record) {
-  // TODO(pesk) Implement this method in subclasses of EventLoger corresponding
-  // to Metric types for which there exist Report types for which which
-  // you want to perform local aggregation.
   return kOK;
 }
 
@@ -417,8 +440,8 @@ Status EventLogger::MaybeGenerateImmediateObservation(
       *encoder_result.observation, std::move(encoder_result.metadata));
 }
 
-// The default implementation of MaybeEncodeImmediateObservation does nothing
-// and returns OK.
+// The default implementation of MaybeEncodeImmediateObservation does
+// nothing and returns OK.
 Encoder::Result EventLogger::MaybeEncodeImmediateObservation(
     const ReportDefinition& report, bool may_invalidate,
     EventRecord* event_record) {
@@ -472,13 +495,36 @@ Encoder::Result OccurrenceEventLogger::MaybeEncodeImmediateObservation(
           occurrence_event.event_type_index(),
           metric.max_event_type_index() + 1);
     }
+      // Report type UNIQUE_N_DAY_ACTIVES is valid but should not result in
+      // generation of an immediate observation.
+    case ReportDefinition::UNIQUE_N_DAY_ACTIVES: {
+      Encoder::Result result;
+      result.status = kOK;
+      result.observation = nullptr;
+      result.metadata = nullptr;
+      return result;
+    }
 
     default:
       return BadReportType(metric, report);
   }
 }
 
-/////////////// CountEventLogger method implementations ////////////////////////
+Status OccurrenceEventLogger::MaybeUpdateLocalAggregation(
+    const ReportDefinition& report, EventRecord* event_record) {
+  switch (report.report_type()) {
+    case ReportDefinition::UNIQUE_N_DAY_ACTIVES: {
+      auto key =
+          logger_->GetAggregationKey(event_record->metric->id(), report.id());
+      return event_aggregator()->UpdateUniqueActivesAggregation(
+          *key, event_record->event.get());
+    }
+    default:
+      return kOK;
+  }
+}
+
+///////////// CountEventLogger method implementations //////////////////////////
 
 Encoder::Result CountEventLogger::MaybeEncodeImmediateObservation(
     const ReportDefinition& report, bool may_invalidate,
@@ -526,7 +572,7 @@ Encoder::Result IntegerPerformanceEventLogger::MaybeEncodeImmediateObservation(
   }
 }
 
-////////////// ElapsedTimeEventLogger method implementations /////////////////
+////////////// ElapsedTimeEventLogger method implementations ///////////////////
 
 uint32_t ElapsedTimeEventLogger::EventTypeIndex(const Event& event) {
   CHECK(event.has_elapsed_time_event());
@@ -560,7 +606,8 @@ int64_t FrameRateEventLogger::IntValue(const Event& event) {
   return event.frame_rate_event().frames_per_1000_seconds();
 }
 
-////////////// MemoryUsageEventLogger method implementations /////////////////
+////////////// MemoryUsageEventLogger method implementations ///////////////////
+
 uint32_t MemoryUsageEventLogger::EventTypeIndex(const Event& event) {
   CHECK(event.has_memory_usage_event());
   return event.memory_usage_event().event_type_index();
@@ -576,7 +623,7 @@ int64_t MemoryUsageEventLogger::IntValue(const Event& event) {
   return event.memory_usage_event().bytes();
 }
 
-/////////////// IntHistogramEventLogger method implementations ////////////////
+/////////////// IntHistogramEventLogger method implementations /////////////////
 
 Status IntHistogramEventLogger::ValidateEvent(const EventRecord& event_record) {
   CHECK(event_record.event->has_int_histogram_event());
@@ -640,8 +687,8 @@ Encoder::Result IntHistogramEventLogger::MaybeEncodeImmediateObservation(
       HistogramPtr histogram =
           std::make_unique<RepeatedPtrField<HistogramBucket>>();
       if (may_invalidate) {
-        // We move the buckets out of |int_histogram_event| thereby invalidating
-        // that variable.
+        // We move the buckets out of |int_histogram_event| thereby
+        // invalidating that variable.
         histogram->Swap(int_histogram_event->mutable_buckets());
       } else {
         histogram->CopyFrom(int_histogram_event->buckets());
@@ -657,7 +704,8 @@ Encoder::Result IntHistogramEventLogger::MaybeEncodeImmediateObservation(
   }
 }
 
-/////////////// StringUsedEventLogger method implementations ////////////////
+/////////////// StringUsedEventLogger method implementations ///////////////////
+
 Encoder::Result StringUsedEventLogger::MaybeEncodeImmediateObservation(
     const ReportDefinition& report, bool may_invalidate,
     EventRecord* event_record) {
@@ -685,6 +733,7 @@ Encoder::Result StringUsedEventLogger::MaybeEncodeImmediateObservation(
 }
 
 /////////////// CustomEventLogger method implementations ///////////////////////
+
 Status CustomEventLogger::ValidateEvent(const EventRecord& event_record) {
   // TODO(ninai) Add proto validation.
   return kOK;
