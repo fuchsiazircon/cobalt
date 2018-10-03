@@ -621,6 +621,7 @@ cobalt_make_protobuf_cpp_lib(cobalt_proto_lib
                              envelope
                              event
                              experiment
+			     local_aggregates
                              observation
                              observation2
                              observation_batch)

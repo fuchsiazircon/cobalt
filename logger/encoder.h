@@ -129,15 +129,25 @@ class Encoder {
   //
   // day_index: The day index associated with the Observation being encoded.
   //
-  // value_index: The index  to encode using Basic RAPPOR. It must be in
+  // value_index: The index to encode using Basic RAPPOR. It must be in
   // the range [0, num_categories - 1]
   //
   // num_categories: The number of categories to use in the Basic RAPPOR
   // encoding.
+  //
+  // set_value_index_bit: True if the Observation is of the occurrence of
+  // the event corresponding to |value_index|. If |set_value_index_bit| is
+  // false, the function returns a Basic RAPPOR encoding of a vector of
+  // |num_categories| zero bits. This option is used by the EventAggregator to
+  // report the nonoccurrence of an event in a rolling window. Observations of
+  // non-occurrence are sent by the EventAggregator so that traffic between a
+  // client and the Shuffler does not leak the values of Observations for
+  // UNIQUE_N_DAY_ACTIVES reports.
   Result EncodeBasicRapporObservation(MetricRef metric,
                                       const ReportDefinition* report,
                                       uint32_t day_index, uint32_t value_index,
-                                      uint32_t num_categories) const;
+                                      uint32_t num_categories,
+                                      bool set_value_index_bit = true) const;
 
   // Encodes an Observation of type IntegerEventObservation.
   //
@@ -245,6 +255,14 @@ class Encoder {
                                    const ReportDefinition* report,
                                    uint32_t day_index,
                                    const std::string& str) const;
+
+  // TODO(pesk): comment
+  Result EncodeActivityObservation(MetricRef metric,
+                                   const ReportDefinition* report,
+                                   const uint32_t day_index,
+                                   const uint32_t event_type_index,
+                                   const uint32_t max_event_type_index,
+                                   bool was_active, uint32_t window_size) const;
 
  private:
   // Makes an Observation and ObservationMetadata with all information that

@@ -54,6 +54,9 @@ class ProjectContext {
   const MetricDefinition* GetMetric(const std::string& metric_name) const;
   const MetricDefinition* GetMetric(const uint32_t metric_id) const;
 
+  const std::string GetMetricString(const std::string& metric_name) const;
+  const std::string GetMetricString(const uint32_t metric_id) const;
+
   // Makes a MetricRef that wraps this ProjectContext's Project and the given
   // MetricDefinition (which should have been obtained via GetMetric()).
   // The Project and MetricDefinition must remain valid as long as the returned
@@ -62,7 +65,7 @@ class ProjectContext {
 
   const Project& project() const { return project_; }
 
-  const std::string& serialized_project() const { return serialized_project_; }
+  const std::string serialized_project() const { return serialized_project_; }
 
   const std::string DebugString() const { return project_.DebugString(); }
 

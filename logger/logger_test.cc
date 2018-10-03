@@ -7,6 +7,8 @@
 #include <google/protobuf/text_format.h>
 #include <google/protobuf/util/message_differencer.h>
 
+#include <chrono>
+#include <iostream>
 #include <memory>
 #include <string>
 #include <utility>
@@ -21,8 +23,11 @@
 #include "encoder/send_retryer.h"
 #include "encoder/shipping_manager.h"
 #include "logger/encoder.h"
+#include "logger/event_aggregator.h"
 #include "logger/project_context.h"
 #include "logger/status.h"
+#include "util/clock.h"
+#include "util/datetime_util.h"
 #include "util/encrypted_message_util.h"
 
 namespace cobalt {
@@ -38,11 +43,18 @@ using encoder::SystemDataInterface;
 using google::protobuf::RepeatedPtrField;
 using google::protobuf::util::MessageDifferencer;
 using util::EncryptedMessageMaker;
+using util::IncrementingClock;
 using util::MessageDecrypter;
+using util::TimeToDayIndex;
 
 namespace logger {
 
 namespace {
+// Number of seconds in a typical day
+const int kDay = 86400;
+// Number of seconds in a typical year
+const int kYear = kDay * 365;
+
 static const uint32_t kCustomerId = 1;
 static const uint32_t kProjectId = 1;
 static const char kCustomerName[] = "Fuchsia";
@@ -57,6 +69,9 @@ const uint32_t kLedgerMemoryUsageMetricId = 5;
 const uint32_t kFileSystemWriteTimesMetricId = 6;
 const uint32_t kModuleDownloadsMetricId = 7;
 const uint32_t kModuleInstallsMetricId = 8;
+const uint32_t kDeviceBootsMetricId = 9;
+const uint32_t kSomeEventsOccurredMetricId = 10;
+const uint32_t kFeaturesActiveMetricId = 11;
 
 static const char kMetricDefinitions[] = R"(
 metric {
@@ -205,6 +220,64 @@ metric {
     report_type: CUSTOM_RAW_DUMP
   }
 }
+
+metric {
+  metric_name: "DeviceBoots"
+  metric_type: EVENT_OCCURRED
+  customer_id: 1
+  project_id: 1
+  id: 9
+  max_event_type_index: 1
+  reports: {
+    report_name: "DeviceBoots_UniqueDevices"
+    id: 91
+    report_type: UNIQUE_N_DAY_ACTIVES
+    local_privacy_noise_level: SMALL
+    window_size: 1
+  }
+}
+
+metric {
+  metric_name: "SomeEventsOccurred"
+  metric_type: EVENT_OCCURRED
+  customer_id: 1
+  project_id: 1
+  id: 10
+  max_event_type_index: 5
+  reports: {
+    report_name: "SomeEventsOccurred_SimpleCount"
+    id: 301
+    report_type: SIMPLE_OCCURRENCE_COUNT
+    local_privacy_noise_level: SMALL
+  }
+  reports: {
+    report_name: "SomeEventsOccurred_UniqueDevices"
+    id: 401
+    report_type: UNIQUE_N_DAY_ACTIVES
+    local_privacy_noise_level: SMALL
+    window_size: 1
+  }
+}
+
+metric {
+  metric_name: "SomeFeatureActive"
+  metric_type: EVENT_OCCURRED
+  customer_id: 1
+  project_id: 1
+  id: 11
+  max_event_type_index: 5
+  reports: {
+    report_name: "SomeFeatureActive_UniqueDevices"
+    id: 201
+    report_type: UNIQUE_N_DAY_ACTIVES
+    local_privacy_noise_level: SMALL
+    window_size: 1
+    window_size: 7
+  }
+}
+
+
+
 )";
 
 bool PopulateMetricDefinitions(MetricDefinitions* metric_definitions) {
@@ -276,7 +349,12 @@ class LoggerTest : public ::testing::Test {
                               observation_encrypter_.get()));
     encoder_.reset(
         new Encoder(ClientSecret::GenerateNewSecret(), system_data_.get()));
-    logger_.reset(new Logger(encoder_.get(), observation_writer_.get(),
+    local_aggregate_store_.reset(new LocalAggregateStore);
+    event_aggregator_.reset(new EventAggregator(encoder_.get(),
+                                                observation_writer_.get(),
+                                                local_aggregate_store_.get()));
+    logger_.reset(new Logger(encoder_.get(), event_aggregator_.get(),
+                             observation_writer_.get(),
                              project_context_.get()));
   }
 
@@ -285,9 +363,8 @@ class LoggerTest : public ::testing::Test {
   // of expected observations. Checks the the ObservationStore contains
   // that number of Observations and that the report_ids of the Observations
   // are equal to |expected_report_ids|. Returns true iff all checks pass.
-  bool FetchImmediateObservations(
-      std::vector<Observation2>* observations,
-      const std::vector<uint32_t>& expected_report_ids) {
+  bool FetchObservations(std::vector<Observation2>* observations,
+                         const std::vector<uint32_t>& expected_report_ids) {
     CHECK(observations);
     size_t expected_num_received = observations->size();
     CHECK(expected_report_ids.size() == expected_num_received);
@@ -339,12 +416,12 @@ class LoggerTest : public ::testing::Test {
   // Populates |observation| with the contents of the FakeObservationStore,
   // which is expected to contain a single Observation with a report_id
   // of |expected_report_id|. Returns true iff all checks pass.
-  bool FetchSingleImmediateObservation(Observation2* observation,
-                                       uint32_t expected_report_id) {
+  bool FetchSingleObservation(Observation2* observation,
+                              uint32_t expected_report_id) {
     std::vector<Observation2> observations(1);
     std::vector<uint32_t> expected_report_ids;
     expected_report_ids.push_back(expected_report_id);
-    if (!FetchImmediateObservations(&observations, expected_report_ids)) {
+    if (!FetchObservations(&observations, expected_report_ids)) {
       return false;
     }
     *observation = observations[0];
@@ -360,7 +437,7 @@ class LoggerTest : public ::testing::Test {
       const std::string expected_component_name, int64_t expected_int_value) {
     size_t expected_num_observations = expected_report_ids.size();
     std::vector<Observation2> observations(expected_num_observations);
-    if (!FetchImmediateObservations(&observations, expected_report_ids)) {
+    if (!FetchObservations(&observations, expected_report_ids)) {
       return false;
     }
     for (auto i = 0u; i < expected_num_observations; i++) {
@@ -388,9 +465,17 @@ class LoggerTest : public ::testing::Test {
     return true;
   }
 
+  void ResetObservationStore() {
+    observation_store_->messages_received.clear();
+    observation_store_->metadata_received.clear();
+    update_recipient_->invocation_count = 0;
+  }
+
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<Logger> logger_;
+  std::unique_ptr<EventAggregator> event_aggregator_;
   std::unique_ptr<ObservationWriter> observation_writer_;
+  std::unique_ptr<LocalAggregateStore> local_aggregate_store_;
   std::unique_ptr<FakeObservationStore> observation_store_;
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
@@ -398,13 +483,40 @@ class LoggerTest : public ::testing::Test {
   std::unique_ptr<SystemDataInterface> system_data_;
 };
 
+class LoggerTestWithMockClock : public LoggerTest {
+ protected:
+  void SetUp() {
+    LoggerTest::SetUp();
+    mock_clock_.reset(
+        new IncrementingClock(std::chrono::system_clock::duration(0)));
+    mock_clock_->set_time(
+        std::chrono::system_clock::time_point(std::chrono::seconds(kYear)));
+    logger_->SetClock(mock_clock_.get());
+  }
+
+  // Returns the day index of the current day according to |mock_clock_|, in
+  // |time_zone|, without incrementing the clock.
+  uint32_t CurrentDayIndex(MetricDefinition::TimeZonePolicy time_zone) {
+    return TimeToDayIndex(
+        std::chrono::system_clock::to_time_t(mock_clock_->peek_now()),
+        time_zone);
+  }
+
+  // Increments |mock_clock_| by |num_days| days.
+  void AdvanceDay(int num_days) {
+    mock_clock_->increment_once(std::chrono::seconds(kDay) * num_days);
+  }
+
+ private:
+  std::unique_ptr<IncrementingClock> mock_clock_;
+};
+
 // Tests the method LogEvent().
 TEST_F(LoggerTest, LogEvent) {
   ASSERT_EQ(kOK, logger_->LogEvent(kErrorOccurredMetricId, 42));
   Observation2 observation;
   uint32_t expected_report_id = 123;
-  ASSERT_TRUE(
-      FetchSingleImmediateObservation(&observation, expected_report_id));
+  ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id));
   ASSERT_TRUE(observation.has_basic_rappor());
   EXPECT_FALSE(observation.basic_rappor().data().empty());
 }
@@ -454,8 +566,7 @@ TEST_F(LoggerTest, LogIntHistogram) {
                                           "component7", std::move(histogram)));
   Observation2 observation;
   uint32_t expected_report_id = 151;
-  ASSERT_TRUE(
-      FetchSingleImmediateObservation(&observation, expected_report_id));
+  ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id));
   ASSERT_TRUE(observation.has_histogram());
   auto histogram_observation = observation.histogram();
   EXPECT_EQ(47u, histogram_observation.event_type_index());
@@ -475,7 +586,7 @@ TEST_F(LoggerTest, LogString) {
             logger_->LogString(kModuleDownloadsMetricId, "www.mymodule.com"));
   std::vector<Observation2> observations(2);
   std::vector<uint32_t> expected_report_ids = {161, 261};
-  ASSERT_TRUE(FetchImmediateObservations(&observations, expected_report_ids));
+  ASSERT_TRUE(FetchObservations(&observations, expected_report_ids));
 
   ASSERT_TRUE(observations[0].has_string_rappor());
   EXPECT_FALSE(observations[0].string_rappor().data().empty());
@@ -496,14 +607,134 @@ TEST_F(LoggerTest, LogCustomEvent) {
                                          std::move(custom_event)));
   Observation2 observation;
   uint32_t expected_report_id = 125;
-  ASSERT_TRUE(
-      FetchSingleImmediateObservation(&observation, expected_report_id));
+  ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id));
   ASSERT_TRUE(observation.has_custom());
   const CustomObservation& custom_observation = observation.custom();
   for (auto i = 0u; i < values.size(); i++) {
     auto obs_dimension = custom_observation.values().at(dimension_names[i]);
     EXPECT_TRUE(MessageDifferencer::Equals(obs_dimension, values[i]));
   }
+}
+
+// Tests that when multiple events with the same event type are logged for
+// the UNIQUE_N_DAY_ACTIVES report type, a single Observation is generated for
+// that event type, for each window size specified in the report type, for a
+// given day.
+TEST_F(LoggerTestWithMockClock, LogOccurrenceEventWithAggregation) {
+  // Log 2 occurrences of event type 0 for the DeviceBoots metric.
+  ASSERT_EQ(kOK, logger_->LogEvent(kDeviceBootsMetricId, 0));
+  ASSERT_EQ(kOK, logger_->LogEvent(kDeviceBootsMetricId, 0));
+  // Check that the FakeObservationStore is empty. In particular, no immediate
+  // Observations were generated.
+  std::vector<Observation2> immediate_observations(0);
+  std::vector<uint32_t> expected_immediate_report_ids = {};
+  ASSERT_TRUE(FetchObservations(&immediate_observations,
+                                expected_immediate_report_ids));
+  // Generate locally aggregated observations for the day index for which
+  // the events were logged.
+  ASSERT_EQ(kOK, event_aggregator_->GenerateObservations(
+                     CurrentDayIndex(MetricDefinition::UTC)));
+  // Check that the expected Observation was generated.
+  std::vector<Observation2> aggregated_observations(1);
+  std::vector<uint32_t> expected_aggregated_report_ids = {91};
+  ASSERT_TRUE(FetchObservations(&aggregated_observations,
+                                expected_aggregated_report_ids));
+}
+
+// Tests that when an OccurrenceEvent is logged for a metric with both an
+// immediate and an aggregated ReportType, the expected numbers of Observations
+// are generated for each ReportType.
+TEST_F(LoggerTestWithMockClock, LogOccurrenceEventImmediateAndAggregated) {
+  // Log 2 occurrences of event type 1.
+  ASSERT_EQ(kOK, logger_->LogEvent(kSomeEventsOccurredMetricId, 1));
+  ASSERT_EQ(kOK, logger_->LogEvent(kSomeEventsOccurredMetricId, 1));
+  // Generate aggregated Observations for the current day.
+  ASSERT_EQ(kOK, event_aggregator_->GenerateObservations(
+                     CurrentDayIndex(MetricDefinition::UTC)));
+  // Check that the expected observations have been written to the
+  // FakeObservationStore:
+  // * For the immediate report type (Report ID 301), expect 2 observations for
+  // event type 1.
+  // * For the aggregated report type (Report ID 401), expect 1 observation for
+  // each of event types 1 through 5.
+  std::vector<Observation2> observations(7);
+  std::vector<uint32_t> expected_report_ids = {301, 301, 401, 401,
+                                               401, 401, 401};
+  ASSERT_TRUE(FetchObservations(&observations, expected_report_ids));
+}
+
+// Tests that when OccurrenceEvents are logged for a UNIQUE_N_DAY_ACTIVES report
+// with multiple aggregation windows and the EventAggregator's
+// GenerateObservations() method is called for a given day index, an Observation
+// is generated for each event type index, for each window size.
+TEST_F(LoggerTestWithMockClock, LogOccurrenceEventMultipleAggregationWindows) {
+  // Log 1 occurrence of event type 1 for the FeaturesActive metric.
+  ASSERT_EQ(kOK, logger_->LogEvent(kFeaturesActiveMetricId, 1));
+  // Log 2 occurrences of event type 2 for the FeaturesActive metric.
+  ASSERT_EQ(kOK, logger_->LogEvent(kFeaturesActiveMetricId, 2));
+  ASSERT_EQ(kOK, logger_->LogEvent(kFeaturesActiveMetricId, 2));
+  // Generate aggregated Observations for the current day
+  ASSERT_EQ(kOK, event_aggregator_->GenerateObservations(
+                     CurrentDayIndex(MetricDefinition::UTC)));
+  // The FeaturesActive metric has 1 UNIQUE_N_DAY_ACTIVES report type which
+  // has report ID 201, and has 2 aggregation windows and 5 possible event
+  // types, so we expect 10 Observations with report ID 201.
+  std::vector<Observation2> observations(10);
+  std::vector<uint32_t> expected_report_ids(10, 201);
+  ASSERT_TRUE(FetchObservations(&observations, expected_report_ids));
+}
+
+// Tests that when OccurrenceEvents are logged for a UNIQUE_N_DAY_ACTIVES report
+// over multiple days, the expected number of Observations are generated for a
+// given day index.
+TEST_F(LoggerTestWithMockClock, LogOccurrenceEventWithAggregationMultipleDays) {
+  //
+  // Day 1
+  //
+  // Log 1 occurrence of event type 1 for the DeviceBoots metric on Day 1.
+  ASSERT_EQ(kOK, logger_->LogEvent(kDeviceBootsMetricId, 0));
+  AdvanceDay(1);
+  //
+  // Day 2
+  //
+  // Generate and check aggregated observations for the previous day index.
+  // The DeviceBoots metric has 1 report of type UNIQUE_N_DAY_ACTIVES (Report
+  // ID: 91), with 1 window size and 1 possible event type index, so we expect 1
+  // Observation with Report ID 91.
+  ASSERT_EQ(kOK, event_aggregator_->GenerateObservations(
+                     CurrentDayIndex(MetricDefinition::UTC) - 1));
+  std::vector<Observation2> observations_day_1(1);
+  std::vector<uint32_t> expected_report_ids_day_1 = {91};
+  ASSERT_TRUE(
+      FetchObservations(&observations_day_1, expected_report_ids_day_1));
+  // Clear the FakeObservationStore.
+  ResetObservationStore();
+  // Log 2 occurrences of event type 1 for the DeviceBoots metric on Day 2.
+  ASSERT_EQ(kOK, logger_->LogEvent(kDeviceBootsMetricId, 0));
+  ASSERT_EQ(kOK, logger_->LogEvent(kDeviceBootsMetricId, 0));
+  AdvanceDay(1);
+  //
+  // Day 3
+  //
+  // Generate and check aggregated observations for the previous day index.
+  ASSERT_EQ(kOK, event_aggregator_->GenerateObservations(
+                     CurrentDayIndex(MetricDefinition::UTC) - 1));
+  std::vector<Observation2> observations_day_2(1);
+  std::vector<uint32_t> expected_report_ids_day_2 = {91};
+  ASSERT_TRUE(
+      FetchObservations(&observations_day_2, expected_report_ids_day_2));
+  // Clear the FakeObservationStore.
+  ResetObservationStore();
+  // No events logged for the DeviceBoots metric on Day 3.
+  AdvanceDay(1);
+  // Day 4
+  // Generate and check aggregated observations for the previous day index.
+  ASSERT_EQ(kOK, event_aggregator_->GenerateObservations(
+                     CurrentDayIndex(MetricDefinition::UTC) - 1));
+  std::vector<Observation2> observations_day_3(1);
+  std::vector<uint32_t> expected_report_ids_day_3 = {91};
+  ASSERT_TRUE(
+      FetchObservations(&observations_day_3, expected_report_ids_day_3));
 }
 
 }  // namespace logger

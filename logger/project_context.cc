@@ -83,6 +83,20 @@ const MetricDefinition* ProjectContext::GetMetric(
   return iter->second;
 }
 
+const std::string ProjectContext::GetMetricString(
+    const uint32_t metric_id) const {
+  std::string metric_str;
+  GetMetric(metric_id)->SerializeToString(&metric_str);
+  return metric_str;
+}
+
+const std::string ProjectContext::GetMetricString(
+    const std::string& metric_name) const {
+  std::string metric_str;
+  GetMetric(metric_name)->SerializeToString(&metric_str);
+  return metric_str;
+}
+
 std::string MetricDebugString(const MetricDefinition& metric) {
   std::ostringstream stream;
   stream << metric.metric_name() << " (" << metric.id() << ")";
