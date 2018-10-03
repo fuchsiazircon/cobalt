@@ -622,6 +622,7 @@ cobalt_make_protobuf_cpp_lib(cobalt_proto_lib
                              encrypted_message
                              envelope
                              event
+			     local_aggregation
                              observation
                              observation2
                              observation_batch)
