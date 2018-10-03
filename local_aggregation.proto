@@ -1,0 +1,66 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package cobalt;
+
+// An identifier of a locally aggregated report.
+message LocalAggregationKey {
+  uint32 customer_id = 1;
+  uint32 project_id = 2;
+  uint32 metric_id = 3;
+  uint32 report_id = 4;
+}
+
+// A representation of the configuration of a locally aggregated report and
+// of its parent metric.
+message AggregationConfig {
+  // The serialization of a Project.
+  string project = 1;
+  // The serialization of a MetricDefinition.
+  string metric = 2;
+  // The serialization of a ReportDefinition.
+  string report = 3;
+  // A list of window sizes.
+  repeated uint32 window_size = 4;
+}
+
+// A container used by the EventAggregator to store local aggregates of
+// logged events.
+message LocalAggregateStore {
+  // Keyed by serializations of LocalAggregationKey messages.
+  map<string, LocalAggregateStoreValue> aggregates = 1;
+}
+
+message LocalAggregateStoreValue {
+  // Keyed by event type index.
+  map<uint32, DailyAggregates> by_event_type = 1;
+  // The configuration for the report represented by the LocalAggregationKey
+  // of this LocalAggregateStoreValue.
+  AggregationConfig aggregation_config = 2;
+}
+
+message DailyAggregates {
+  // Keyed by day index.
+  map<uint32, DailyAggregate> by_day_index = 1;
+  // Keyed by window size. The value at a window size is the day index of the
+  // most recent day for which an Observation was generated for this report and
+  // event type index, for that window size.
+  map<uint32, uint32> last_generated = 2;
+}
+
+// A value formed by aggregating the events logged for a single report, event
+// type index, and day index.
+message DailyAggregate {
+  oneof type {
+    ActivityDailyAggregate activity_daily_aggregate = 1;
+  }
+}
+
+// A representation of the occurrence or non-occurrence of an event type on
+// a given day.
+message ActivityDailyAggregate {
+  bool activity_indicator = 1;
+}
