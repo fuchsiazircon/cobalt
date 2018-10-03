@@ -14,9 +14,11 @@
 
 #include "util/crypto_util/base64.h"
 
+#include <google/protobuf/message.h>
 #include <openssl/base64.h>
-
 #include <algorithm>
+
+using ::google::protobuf::MessageLite;
 
 namespace cobalt {
 namespace crypto {
@@ -101,6 +103,19 @@ bool RegexDecode(std::string encoded_in, std::string* decoded_out) {
   }
   std::replace(encoded_in.begin(), encoded_in.end(), '_', '+');
   return Base64Decode(encoded_in, decoded_out);
+}
+
+void SerializeToBase64(const MessageLite& message,
+                       std::string* encoded_message) {
+  std::string serialized_message;
+  message.SerializeToString(&serialized_message);
+  Base64Encode(serialized_message, encoded_message);
+}
+
+void DeserializeFromBase64(std::string encoded_message, MessageLite* message) {
+  std::string serialized_message;
+  Base64Decode(encoded_message, &serialized_message);
+  message->ParseFromString(serialized_message);
 }
 
 }  // namespace crypto
