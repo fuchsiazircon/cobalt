@@ -23,7 +23,7 @@ add_subdirectory(validation)
 cobalt_make_protobuf_cpp_lib(config_proto_lib
                              CONFIG_PROTO_HDRS
                              false
-                             encodings metrics metric_definition
+                             encodings local_aggregation metrics metric_definition
                              report_configs report_definition
                              cobalt_config window_size project)
 
