@@ -57,6 +57,19 @@ void PopulateProject(uint32_t customer_id, uint32_t project_id,
   project->set_release_stage(release_stage);
 }
 
+AggregationConfig MakeAggregationConfig(std::string serialized_project,
+                                        std::string serialized_metric,
+                                        const ReportDefinition* report) {
+  AggregationConfig config;
+  config.set_project(serialized_project);
+  config.set_metric(serialized_metric);
+  report->SerializeToString(config.mutable_report());
+  for (const auto& window_size : report->window_size()) {
+    config.add_window_size(window_size);
+  }
+  return config;
+}
+
 }  // namespace
 
 ProjectContext::ProjectContext(
