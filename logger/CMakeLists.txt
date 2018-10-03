@@ -10,6 +10,10 @@ add_library(observation_writer
             observation_writer.cc)
 add_cobalt_dependencies(observation_writer)
 
+add_library(event_aggregator
+  event_aggregator.cc)
+add_cobalt_dependencies(event_aggregator)
+
 
 add_library(encoder2
             encoder.cc)
@@ -25,6 +29,7 @@ add_library(logger
 target_link_libraries(logger
                       encoder2
                       encrypted_message_util
+		      event_aggregator
                       observation_writer
                       project_context)
 add_cobalt_dependencies(logger)
@@ -33,7 +38,8 @@ add_executable(logger_tests
                encoder_test.cc
                logger_test.cc)
 target_link_libraries(logger_tests
-                      encoder2
+  encoder2
+  event_aggregator
                       logger)
 add_cobalt_test_dependencies(logger_tests ${DIR_GTESTS})
 add_dependencies(logger_tests build_config_parser)
