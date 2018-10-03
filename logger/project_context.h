@@ -10,12 +10,16 @@
 #include <string>
 #include <utility>
 
+#include "./local_aggregation.pb.h"
 #include "config/metric_definition.pb.h"
 #include "config/project.pb.h"
 #include "logger/status.h"
 
 namespace cobalt {
 namespace logger {
+
+// A pair (metric ID, report ID).
+typedef std::pair<uint32_t, uint32_t> MetricReportId;
 
 std::string MetricDebugString(const MetricDefinition& metric);
 
@@ -50,6 +54,13 @@ class ProjectContext {
 
   const MetricDefinition* GetMetric(const std::string& metric_name) const;
   const MetricDefinition* GetMetric(const uint32_t metric_id) const;
+
+  // Populates a map |configs| of serialized LocalAggregationKeys to
+  // AggregationConfigs with key-value pairs produced from
+  // |metric_definitions_|.
+  bool PopulateAggregationMap(
+      std::map<std::string, AggregationConfig>* configs) const;
+
   // Makes a MetricRef that wraps this ProjectContext's Project and the given
   // metric_definition (which should have been obtained via GetMetric()).
   // The Project and MetricDefinition must remain valid as long as the returned
