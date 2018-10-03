@@ -10,12 +10,16 @@
 #include <string>
 #include <utility>
 
+#include "./local_aggregation.pb.h"
 #include "config/metric_definition.pb.h"
 #include "config/project.pb.h"
 #include "logger/status.h"
 
 namespace cobalt {
 namespace logger {
+
+// A pair (metric ID, report ID).
+typedef std::pair<uint32_t, uint32_t> MetricReportId;
 
 std::string MetricDebugString(const MetricDefinition& metric);
 
@@ -50,6 +54,19 @@ class ProjectContext {
 
   const MetricDefinition* GetMetric(const std::string& metric_name) const;
   const MetricDefinition* GetMetric(const uint32_t metric_id) const;
+
+  // Populates a map of pairs (metric ID, report ID) to serialized
+  // LocalAggregationKeys, and a map of serialized LocalAggregationKeys to
+  // AggregationConfigs, with key-value pairs produced from
+  // |metric_definitions_|. This method is called when a Logger is created: the
+  // argument passed as |configs| is a temporary map used by the Logger to
+  // provide this project's version of the Cobalt configuration to the
+  // EventAggregator when it is created, and |keys| is a member of Logger which
+  // is used to log locally aggregated events.
+  bool PopulateAggregationMaps(
+      std::map<MetricReportId, std::string>* keys,
+      std::map<std::string, AggregationConfig>* configs) const;
+
   // Makes a MetricRef that wraps this ProjectContext's Project and the given
   // metric_definition (which should have been obtained via GetMetric()).
   // The Project and MetricDefinition must remain valid as long as the returned
