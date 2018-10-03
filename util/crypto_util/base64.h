@@ -15,6 +15,7 @@
 #ifndef COBALT_UTIL_CRYPTO_UTIL_BASE64_H_
 #define COBALT_UTIL_CRYPTO_UTIL_BASE64_H_
 
+#include <google/protobuf/message.h>
 #include <string>
 #include <vector>
 
@@ -65,6 +66,16 @@ bool RegexEncode(const std::string& data, std::string* encoded_out);
 //
 // Returns true on success and false if |encoded_in| could not be decoded.
 bool RegexDecode(std::string encoded_in, std::string* decoded_out);
+
+// Given a proto message, populates a string with the base64 encoding of the
+// serialized message.
+void SerializeToBase64(const ::google::protobuf::MessageLite& message,
+                       std::string* encoded_message);
+
+// Given the base64 encoding of a serialized proto message, recovers the
+// message.
+void DeserializeFromBase64(std::string encoded_message,
+                           ::google::protobuf::MessageLite* message);
 
 }  // namespace crypto
 }  // namespace cobalt
