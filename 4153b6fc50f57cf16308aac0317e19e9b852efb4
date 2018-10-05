@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "13459a19_cbed9bd6",
+        "filename": "logger/project_context.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-05T23:43:59Z",
+      "side": 1,
+      "message": "Done. I put the other two helper functions in there too, since some other class might want its own functions with the same names.",
+      "parentUuid": "0a52badf_df86128b",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "4153b6fc50f57cf16308aac0317e19e9b852efb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16c3cc7d_c315be7e",
         "filename": "logger/project_context.cc",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "37ac0ea4_bd26ff2f",
+        "filename": "logger/project_context.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-05T23:43:59Z",
+      "side": 1,
+      "message": "Changed. I do see what\u0027s wrong with this now (I think) but a complete explanation would be great when you have a chance.",
+      "parentUuid": "16c3cc7d_c315be7e",
+      "range": {
+        "startLine": 38,
+        "startChar": 39,
+        "endLine": 38,
+        "endChar": 52
+      },
+      "revId": "4153b6fc50f57cf16308aac0317e19e9b852efb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1b132cf_4e8a4590",
         "filename": "logger/project_context.h",
         "patchSetId": 9
@@ -68,6 +116,30 @@
       "revId": "4153b6fc50f57cf16308aac0317e19e9b852efb4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2038eded_ef165434",
+        "filename": "logger/project_context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-05T23:43:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1b132cf_4e8a4590",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "4153b6fc50f57cf16308aac0317e19e9b852efb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
