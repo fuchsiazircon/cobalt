@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a52badf_df86128b",
+        "filename": "logger/project_context.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-05T23:24:01Z",
+      "side": 1,
+      "message": "Put this in an anonymous namespace.",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "4153b6fc50f57cf16308aac0317e19e9b852efb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16c3cc7d_c315be7e",
+        "filename": "logger/project_context.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-05T23:24:01Z",
+      "side": 1,
+      "message": "You don\u0027t want std::move here because:\n(a) set_customer_name() takes a const string\u0026 not a string.\n(b) If set_customer_name() did take a string I think this would not compile because your customer_name parameter is a const string\u0026 and you can\u0027t move from that.\n\nI can explain when to use std::move() on string parameters on the whiteboard if you would like.",
+      "range": {
+        "startLine": 38,
+        "startChar": 39,
+        "endLine": 38,
+        "endChar": 52
+      },
+      "revId": "4153b6fc50f57cf16308aac0317e19e9b852efb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1b132cf_4e8a4590",
+        "filename": "logger/project_context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-05T23:24:01Z",
+      "side": 1,
+      "message": "... is the method ProjectContext::RefMetric().",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "4153b6fc50f57cf16308aac0317e19e9b852efb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
