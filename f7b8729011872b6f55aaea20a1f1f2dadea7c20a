@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8fed943_1e17f331",
+        "filename": "logger/project_context.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-06T00:25:28Z",
+      "side": 1,
+      "message": "It turns out I was wrong about something: Protocol buffers now do support moving strings.\nIf you invoke project-\u003eset_customer_name(std::move(customer_name)) then this will move the string. Therefore change these parameters back to strings and move them. Sorry!",
+      "range": {
+        "startLine": 22,
+        "startChar": 29,
+        "endLine": 22,
+        "endChar": 42
+      },
+      "revId": "f7b8729011872b6f55aaea20a1f1f2dadea7c20a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f68f8bdc_500f7401",
+        "filename": "logger/project_context.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-06T00:25:28Z",
+      "side": 1,
+      "message": "Don\u0027t need const here.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 5
+      },
+      "revId": "f7b8729011872b6f55aaea20a1f1f2dadea7c20a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
