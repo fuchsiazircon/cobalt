@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0270e1ea_1912b0d7",
+        "filename": "logger/project_context.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-06T00:41:39Z",
+      "side": 1,
+      "message": "Done. The caller of PopulateProject now moves the strings to PopulateProject, and PopulateProject moves them to the proto setters. Thanks for explaining this!",
+      "parentUuid": "c8fed943_1e17f331",
+      "range": {
+        "startLine": 22,
+        "startChar": 29,
+        "endLine": 22,
+        "endChar": 42
+      },
+      "revId": "f7b8729011872b6f55aaea20a1f1f2dadea7c20a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f68f8bdc_500f7401",
         "filename": "logger/project_context.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "f7b8729011872b6f55aaea20a1f1f2dadea7c20a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f987b652_d113385a",
+        "filename": "logger/project_context.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-06T00:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f68f8bdc_500f7401",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 5
+      },
+      "revId": "f7b8729011872b6f55aaea20a1f1f2dadea7c20a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
