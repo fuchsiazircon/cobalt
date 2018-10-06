@@ -93,6 +93,29 @@
       "revId": "f7b8729011872b6f55aaea20a1f1f2dadea7c20a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebb06136_92ceb040",
+        "filename": "logger/project_context.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-06T01:06:58Z",
+      "side": 1,
+      "message": "Since this map is only ever read from GetAggregationConfig which takes a metric_id, report_id,\nhow about if instead of these two maps you have a single map of the form\nmap\u003cuint32_t, map\u003cuint32_t, pair\u003cstring, AggregationConfig\u003e\u003e\u003e\n\nIn other words a map from metric_id to a map from report_id to pairs of aggregation keys and aggregation configs.",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 64
+      },
+      "revId": "f7b8729011872b6f55aaea20a1f1f2dadea7c20a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
