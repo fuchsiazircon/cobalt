@@ -10,6 +10,7 @@
 
 #include "./event.pb.h"
 #include "./observation2.pb.h"
+#include "algorithms/rappor/rappor_encoder.h"
 #include "config/metric_definition.pb.h"
 #include "config/report_definition.pb.h"
 #include "encoder/client_secret.h"
@@ -129,7 +130,7 @@ class Encoder {
   //
   // day_index: The day index associated with the Observation being encoded.
   //
-  // value_index: The index  to encode using Basic RAPPOR. It must be in
+  // value_index: The index to encode using Basic RAPPOR. It must be in
   // the range [0, num_categories - 1]
   //
   // num_categories: The number of categories to use in the Basic RAPPOR
@@ -246,7 +247,49 @@ class Encoder {
                                    uint32_t day_index,
                                    const std::string& str) const;
 
+  // Encodes an Observation of type UniqueActivesObservation.
+  //
+  // metric: Provides access to the names and IDs of the customer, project and
+  // metric associated with the Observation being encoded.
+  //
+  // report: The definition of the Report associated with the Observation being
+  // encoded. In addition to the common fields always required, this method also
+  // requires that the |local_privacy_noise_level| field be set. This is used to
+  // determine the p and q values for Basic RAPPOR.
+  //
+  // day_index: The day index associated with the Observation being encoded.
+  // This is the last day (inclusive) of the rolling window associated with this
+  // Observation.
+  //
+  // event_type_index: The index of the event type associated with this
+  // Observation. Must be in the range [0, num_event_types - 1].
+  //
+  // num_event_types: The number of event types for the metric associated with
+  // this Observation.
+  //
+  // was_active: Set to true if an event of type |event_type_index|
+  // occurred during the window of size |window_size| ending on |day_index|,
+  // false otherwise. If |was_active| is false, the BasicRapporObservation field
+  // of the UniqueActivesObservation will be a Basic RAPPOR encoding of a vector
+  // of |num_event_types| zero bits.
+  //
+  // window_size: The number of days in the window associated with the
+  // Observation. This should be one of the window sizes specified in |report|,
+  // but it is the caller's responsibility to ensure this.
+  Result EncodeUniqueActivesObservation(
+      MetricRef metric, const ReportDefinition* report, uint32_t day_index,
+      uint32_t event_type_index, uint32_t num_event_types, bool was_active,
+      uint32_t window_size) const;
+
  private:
+  // Encodes a BasicRapporObservation for a given |metric|, |report|, and
+  // |day_index| in which the data field is a Basic RAPPOR encoding of a vector
+  // of |num_categories| zero bits.
+  Result EncodeNullBasicRapporObservation(MetricRef metric,
+                                          const ReportDefinition* report,
+                                          uint32_t day_index,
+                                          uint32_t num_categories) const;
+
   // Makes an Observation and ObservationMetadata with all information that
   // is independent of which Encode*() method is being invoked.
   Result MakeObservation(MetricRef metric, const ReportDefinition* report,

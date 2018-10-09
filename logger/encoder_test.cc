@@ -124,6 +124,25 @@ metric {
     system_profile_field: ARCH
   }
 }
+
+metric {
+  metric_name: "DeviceBoots"
+  metric_type: EVENT_OCCURRED
+  customer_id: 1
+  project_id: 1
+  id: 9
+  max_event_type_index: 1
+  reports: {
+    report_name: "DeviceBoots_UniqueDevices"
+    id: 91
+    report_type: UNIQUE_N_DAY_ACTIVES
+    local_privacy_noise_level: SMALL
+    window_size: 1
+    system_profile_field: OS
+    system_profile_field: ARCH
+  }
+}
+
 )";
 
 bool PopulateMetricDefinitions(MetricDefinitions* metric_definitions) {
@@ -349,7 +368,6 @@ TEST_F(EncoderTest, EncodeRapporObservation) {
   EXPECT_EQ(kInvalidConfig, result.status);
 }
 
-
 TEST_F(EncoderTest, EncodeCustomObservation) {
   const char kMetricName[] = "ModuleInstalls";
   const char kReportName[] = "ModuleInstalls_DetailedData";
@@ -367,7 +385,7 @@ TEST_F(EncoderTest, EncodeCustomObservation) {
 
   auto result = encoder_->EncodeCustomObservation(
       project_context_->RefMetric(pair.first), pair.second, kDayIndex,
-                                  std::move(custom_event));
+      std::move(custom_event));
   CheckResult(result, kExpectedMetricId, kExpectedReportId, kDayIndex);
   // In the SystemProfile only the OS and ARCH should be set.
   CheckSystemProfile(result, SystemProfile::FUCHSIA, SystemProfile::ARM_64, "",
@@ -378,6 +396,62 @@ TEST_F(EncoderTest, EncodeCustomObservation) {
     auto obs_dimension = obs.values().at(dimension_names[i]);
     EXPECT_TRUE(MessageDifferencer::Equals(obs_dimension, values[i]));
   }
+}
+
+TEST_F(EncoderTest, EncodeUniqueActivesObservation) {
+  const char kMetricName[] = "DeviceBoots";
+  const char kReportName[] = "DeviceBoots_UniqueDevices";
+  const uint32_t kExpectedMetricId = 9;
+  const uint32_t kExpectedReportId = 91;
+  const uint32_t kDayIndex = 111;
+  const uint32_t kEventTypeIndex = 0;
+  const uint32_t kMaxEventTypeIndex = 1;
+  const uint32_t kNumCategories = 2;
+  const uint32_t kWindowSize = 1;
+  auto pair = GetMetricAndReport(kMetricName, kReportName);
+  uint32_t num_bytes = (kNumCategories + 7) / 8;
+
+  // Attempt to encode a UniqueActivesObservation of an invalid event type.
+  auto result_invalid_event_type = encoder_->EncodeUniqueActivesObservation(
+      project_context_->RefMetric(pair.first), pair.second, kDayIndex,
+      kMaxEventTypeIndex + 1, kNumCategories, true, kWindowSize);
+  EXPECT_EQ(kInvalidArguments, result_invalid_event_type.status);
+
+  // Encode a valid UniqueActivesObservation of activity.
+  auto result_active = encoder_->EncodeUniqueActivesObservation(
+      project_context_->RefMetric(pair.first), pair.second, kDayIndex,
+      kEventTypeIndex, kNumCategories, true, kWindowSize);
+  CheckResult(result_active, kExpectedMetricId, kExpectedReportId, kDayIndex);
+  // In the SystemProfile only the OS and ARCH should be set.
+  CheckSystemProfile(result_active, SystemProfile::FUCHSIA,
+                     SystemProfile::ARM_64, "", "");
+  ASSERT_TRUE(result_active.observation->has_unique_actives());
+  EXPECT_EQ(kWindowSize,
+            result_active.observation->unique_actives().window_size());
+  ASSERT_TRUE(
+      result_active.observation->unique_actives().has_basic_rappor_obs());
+  EXPECT_EQ(num_bytes, result_active.observation->unique_actives()
+                           .basic_rappor_obs()
+                           .data()
+                           .size());
+
+  // Encode a valid UniqueActivesObservation of inactivity.
+  auto result_inactive = encoder_->EncodeUniqueActivesObservation(
+      project_context_->RefMetric(pair.first), pair.second, kDayIndex,
+      kEventTypeIndex, kNumCategories, false, kWindowSize);
+  CheckResult(result_inactive, kExpectedMetricId, kExpectedReportId, kDayIndex);
+  // In the SystemProfile only the OS and ARCH should be set.
+  CheckSystemProfile(result_inactive, SystemProfile::FUCHSIA,
+                     SystemProfile::ARM_64, "", "");
+  ASSERT_TRUE(result_inactive.observation->has_unique_actives());
+  EXPECT_EQ(kWindowSize,
+            result_inactive.observation->unique_actives().window_size());
+  ASSERT_TRUE(
+      result_inactive.observation->unique_actives().has_basic_rappor_obs());
+  EXPECT_EQ(num_bytes, result_active.observation->unique_actives()
+                           .basic_rappor_obs()
+                           .data()
+                           .size());
 }
 
 }  // namespace logger
