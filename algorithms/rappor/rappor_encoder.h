@@ -132,9 +132,20 @@ class BasicRapporEncoder {
   Status Encode(const ValuePart& value,
                 BasicRapporObservation* observation_out);
 
+  // Applies Basic RAPPOR encoding to a vector of zero bits. The length of the
+  // vector is determined by |config_|. Returns kOK on success and
+  // kInvalidConfig if the config that was passed to the constructor is not
+  // valid.
+  Status EncodeNullObservation(BasicRapporObservation* observation_out);
+
  private:
   friend class BasicRapporAnalyzerTest;
   friend class BasicRapporDeterministicTest;
+
+  // Initializes |data| with the number of 0 bytes in a BasicRapporObservation
+  // and returns |kOK|. Returns |kInvalidConfig| if |config_| or
+  // |client_secret_| is invalid.
+  Status InitializeObservation(std::string* data);
 
   // Allows Friend classess to set a special RNG for use in tests.
   void SetRandomForTesting(std::unique_ptr<crypto::Random> random) {
