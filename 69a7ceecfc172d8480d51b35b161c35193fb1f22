@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45d53c26_98c0b3ee",
+        "filename": "config/config_parser/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-09T18:39:48Z",
+      "side": 1,
+      "message": "Feel like asking infra if this would cause any problems on the bots? You could do that post submit.",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 16
+      },
+      "revId": "69a7ceecfc172d8480d51b35b161c35193fb1f22",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
