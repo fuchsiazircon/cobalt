@@ -88,8 +88,8 @@ TEST(RapporConfigValidatorTest, TestConstructor) {
 }
 
 // Constructs a RapporEncoder with the given |config|, invokes
-// encode() with a dummy string, and checks that the returned status is
-// either kOK or kInvalidConfig, whichever is expected.
+// Encode() with a dummy string and EncodeNullObservation(), and checks that the
+// returned statuses are either kOK or kInvalidConfig, whichever is expected.
 void TestRapporConfig(const RapporConfig& config, Status expected_status,
                       int caller_line_number) {
   // Make a ClientSecret once and statically store the token.
@@ -236,8 +236,8 @@ TEST(RapporEncoderTest, StringRapporConfigValidation) {
 }
 
 // Constructs a BasicRapporEncoder with the given |config|, invokes
-// encode() with a dummy string, and checks that the returned status is
-// either kOK or kInvalidConfig, whichever is expected.
+// Encode() with a dummy string and EncodeNullObservation(), and checks that the
+// returned statuses are either kOK or kInvalidConfig, whichever is expected.
 void TestBasicRapporConfig(const BasicRapporConfig& config,
                            Status expected_status, int caller_line_number) {
   // Make a ClientSecret once and statically store the token.
@@ -250,6 +250,9 @@ void TestBasicRapporConfig(const BasicRapporConfig& config,
   ValuePart value;
   value.set_string_value("cat");
   EXPECT_EQ(expected_status, encoder.Encode(value, &obs))
+      << "Invoked from line number: " << caller_line_number;
+  BasicRapporObservation null_obs;
+  EXPECT_EQ(expected_status, encoder.EncodeNullObservation(&null_obs))
       << "Invoked from line number: " << caller_line_number;
 }
 
@@ -323,6 +326,8 @@ TEST(RapporEncoderTest, BasicRapporConfigValidation) {
   ValuePart value;
   value.set_string_value("dummy");
   EXPECT_EQ(kInvalidConfig, encoder.Encode(value, &obs));
+  BasicRapporObservation null_obs;
+  EXPECT_EQ(kInvalidConfig, encoder.EncodeNullObservation(&null_obs));
 }
 
 // Test Config Validation with integer categories
@@ -346,9 +351,14 @@ TEST(RapporEncoderTest, BasicRapporWithIntsConfigValidation) {
   // Perform an encode with a value not equal to one of the listed categories
   value.set_int_value(2);
   EXPECT_EQ(kInvalidInput, encoder.Encode(value, &obs));
+
+  // Perform an encode of a null observation
+  BasicRapporObservation null_obs;
+  EXPECT_EQ(kOK, encoder.EncodeNullObservation(&null_obs));
 }
 
-// Performs a test of BasicRepporEncoder::Encode() in the two special cases that
+// Performs a test of BasicRapporEncoder::Encode() and
+// BasicRapporEncoder::EncodeNullObservation() in the two special cases that
 // that there is no randomness involved in the encoded string, namely
 // (a) p = 0, q = 1
 // (b) p = 1, q = 0
@@ -409,9 +419,23 @@ void DoBasicRapporNoRandomnessTest(int num_categories, bool q_is_one) {
         BuildBitPatternString(expected_num_bits, i, index_char, other_char);
     EXPECT_EQ(DataToBinaryString(obs.data()), expected_pattern);
   }
+
+  // Encode a null observation and check that the bit pattern is as expected.
+  BasicRapporObservation null_obs;
+  ASSERT_EQ(kOK, encoder.EncodeNullObservation(&null_obs))
+      << "Null observation";
+  std::vector<uint16_t> index_of_1s(0);
+  if (!q_is_one) {
+    for (uint16_t k = 0; k < expected_num_bits; k++) {
+      index_of_1s.push_back(k);
+    }
+  }
+  auto null_expected_pattern =
+      BuildBinaryString(expected_num_bits, index_of_1s);
+  EXPECT_EQ(DataToBinaryString(null_obs.data()), null_expected_pattern);
 }
 
-// Performs a test of BasicRepporEncoder::Encode() in the special case that
+// Performs a test of BasicRapporEncoder::Encode() in the special case that
 // the values of p and q are either 0 or 1 so that there is no randomness
 // involved in the encoded string.
 TEST(BasicRapporEncoderTest, NoRandomness) {

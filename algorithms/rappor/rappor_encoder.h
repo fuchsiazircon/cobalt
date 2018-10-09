@@ -132,6 +132,16 @@ class BasicRapporEncoder {
   Status Encode(const ValuePart& value,
                 BasicRapporObservation* observation_out);
 
+  // Applies Basic RAPPOR encoding to a vector of zero bits. The length of the
+  // vector is determined by |config_|. Returns kOK on success and
+  // kInvalidConfig if the config that was passed to the constructor is not
+  // valid.
+  //
+  // This method is used by Encoder::EncodeUniqueActivesObservation to produce
+  // an observation of the non-occurrence of an event type during a rolling
+  // window.
+  Status EncodeNullObservation(BasicRapporObservation* observation_out);
+
  private:
   friend class BasicRapporAnalyzerTest;
   friend class BasicRapporDeterministicTest;

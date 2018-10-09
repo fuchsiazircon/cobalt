@@ -129,15 +129,25 @@ class Encoder {
   //
   // day_index: The day index associated with the Observation being encoded.
   //
-  // value_index: The index  to encode using Basic RAPPOR. It must be in
+  // value_index: The index to encode using Basic RAPPOR. It must be in
   // the range [0, num_categories - 1]
   //
   // num_categories: The number of categories to use in the Basic RAPPOR
   // encoding.
+  //
+  // set_value_index_bit: True if the Observation is of the occurrence of
+  // the event corresponding to |value_index|. If |set_value_index_bit| is
+  // false, the function returns a Basic RAPPOR encoding of a vector of
+  // |num_categories| zero bits. This option is used by the EventAggregator to
+  // report the nonoccurrence of an event in a rolling window. Observations of
+  // non-occurrence are sent by the EventAggregator so that traffic between a
+  // client and the Shuffler does not leak the values of Observations for
+  // UNIQUE_N_DAY_ACTIVES reports.
   Result EncodeBasicRapporObservation(MetricRef metric,
                                       const ReportDefinition* report,
                                       uint32_t day_index, uint32_t value_index,
-                                      uint32_t num_categories) const;
+                                      uint32_t num_categories,
+                                      bool set_value_index_bit = true) const;
 
   // Encodes an Observation of type IntegerEventObservation.
   //
@@ -245,6 +255,42 @@ class Encoder {
                                    const ReportDefinition* report,
                                    uint32_t day_index,
                                    const std::string& str) const;
+
+  // Encodes an Observation of type UniqueActivesObservation.
+  //
+  // metric: Provides access to the names and IDs of the customer, project and
+  // metric associated with the Observation being encoded.
+  //
+  // report: The definition of the Report associated with the Observation being
+  // encoded. In addition to the common fields always required, this method also
+  // requires that the |threshold| field be set. This will be
+  // used as the threshold in Forculus threshold encryption.
+  //
+  // day_index: The day index associated with the Observation being encoded.
+  // This is the last day (inclusive) of the rolling window associated with this
+  // Observation.
+  //
+  // event_type_index: The index of the event type associated with this
+  // Observation.
+  //
+  // max_event_type_index: The maximum (not inclusive) index of an event type
+  // for the MetricDefinition wrapped by |metric|.
+  //
+  // bool was_active: Set to true if an event of type |event_type_index|
+  // occurred during the window of size |window_size| ending on |day_index|,
+  // false otherwise. If |was_active| is false, the BasicRapporObservation field
+  // of the UniqueActivesObservation will be a Basic RAPPOR encoding of a vector
+  // of |max_event_type_index| zero bits.
+  //
+  // window_size: The number of days in the window associated with the
+  // Observation.
+  Result EncodeUniqueActivesObservation(MetricRef metric,
+                                        const ReportDefinition* report,
+                                        const uint32_t day_index,
+                                        const uint32_t event_type_index,
+                                        const uint32_t max_event_type_index,
+                                        bool was_active,
+                                        uint32_t window_size) const;
 
  private:
   // Makes an Observation and ObservationMetadata with all information that
