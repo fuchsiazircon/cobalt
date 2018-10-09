@@ -261,6 +261,30 @@ Status BasicRapporEncoder::Encode(const ValuePart& value,
   return kOK;
 }
 
-}  // namespace rappor
+Status BasicRapporEncoder::EncodeNullObservation(
+    BasicRapporObservation* observation_out) {
+  if (!config_->valid()) {
+    return kInvalidConfig;
+  }
+  if (!client_secret_.valid()) {
+    LOG(ERROR) << "client_secret is not valid";
+    return kInvalidConfig;
+  }
 
+  uint32_t num_bits = config_->num_bits();
+  uint32_t num_bytes = (num_bits + 7) / 8;
+
+  // Initialize |data| to a string of all zero bytes.
+  // (The C++ Protocol Buffer API uses string to represent an array of bytes.)
+  std::string data(num_bytes, static_cast<char>(0));
+
+  // Randomly flip some of the bits based on the probabilities p and q.
+  FlipBits(config_->prob_0_becomes_1(), config_->prob_1_stays_1(),
+           random_.get(), &data);
+
+  observation_out->set_data(data);
+  return kOK;
+}
+
+}  // namespace rappor
 }  // namespace cobalt
