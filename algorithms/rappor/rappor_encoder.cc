@@ -222,13 +222,7 @@ BasicRapporEncoder::~BasicRapporEncoder() {}
 
 Status BasicRapporEncoder::Encode(const ValuePart& value,
                                   BasicRapporObservation* observation_out) {
-  if (!config_->valid()) {
-    return kInvalidConfig;
-  }
-  if (!client_secret_.valid()) {
-    LOG(ERROR) << "client_secret is not valid";
-    return kInvalidConfig;
-  }
+  auto num_bytes = NumBytes();
   auto bit_index = config_->bit_index(value);
   if (bit_index == -1) {
     LOG(ERROR)
@@ -236,10 +230,6 @@ Status BasicRapporEncoder::Encode(const ValuePart& value,
         << "the categories: " << DebugString(value);
     return kInvalidInput;
   }
-
-  uint32_t num_bits = config_->num_bits();
-  uint32_t num_bytes = (num_bits + 7) / 8;
-
   // Indexed from the right, i.e. the least-significant bit.
   uint32_t byte_index = bit_index / 8;
   uint32_t bit_in_byte_index = bit_index % 8;
@@ -261,6 +251,32 @@ Status BasicRapporEncoder::Encode(const ValuePart& value,
   return kOK;
 }
 
-}  // namespace rappor
+Status BasicRapporEncoder::EncodeNullObservation(
+    BasicRapporObservation* observation_out) {
+  auto num_bytes = NumBytes();
+  // Initialize |data| to a string of all zero bytes.
+  // (The C++ Protocol Buffer API uses string to represent an array of bytes.)
+  std::string data(num_bytes, static_cast<char>(0));
 
+  // Randomly flip some of the bits based on the probabilities p and q.
+  FlipBits(config_->prob_0_becomes_1(), config_->prob_1_stays_1(),
+           random_.get(), &data);
+
+  observation_out->set_data(data);
+  return kOK;
+}
+
+uint32_t BasicRapporEncoder::NumBytes() {
+  if (!config_->valid()) {
+    return kInvalidConfig;
+  }
+  if (!client_secret_.valid()) {
+    LOG(ERROR) << "client_secret is not valid";
+    return kInvalidConfig;
+  }
+  uint32_t num_bits = config_->num_bits();
+  return (num_bits + 7) / 8;
+}
+
+}  // namespace rappor
 }  // namespace cobalt
