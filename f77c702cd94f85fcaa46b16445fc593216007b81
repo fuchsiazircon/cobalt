@@ -22,6 +22,30 @@
       "revId": "f77c702cd94f85fcaa46b16445fc593216007b81",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44439a3f_ee0653db",
+        "filename": "logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-17T03:41:18Z",
+      "side": 1,
+      "message": "That\u0027s a method that\u0027s only generated for protobuf-full, and doesn\u0027t exist in the GN build (since we use proto-lite)",
+      "parentUuid": "aac2a133_cd04cc2d",
+      "range": {
+        "startLine": 379,
+        "startChar": 39,
+        "endLine": 379,
+        "endChar": 54
+      },
+      "revId": "f77c702cd94f85fcaa46b16445fc593216007b81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
