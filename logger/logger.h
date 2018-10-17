@@ -12,6 +12,7 @@
 
 #include "./observation2.pb.h"
 #include "logger/encoder.h"
+#include "logger/internal_metrics.h"
 #include "logger/logger_interface.h"
 #include "logger/observation_writer.h"
 #include "logger/project_context.h"
@@ -43,7 +44,8 @@ class Logger : public LoggerInterface {
   // |project| The ProjectContext of the client-side project for which the
   // Logger will log events.
   Logger(const Encoder* encoder, ObservationWriter* observation_writer,
-         const ProjectContext* project);
+         const ProjectContext* project,
+         InternalMetrics* internal_metrics_logger = nullptr);
 
   virtual ~Logger() = default;
 
@@ -83,6 +85,11 @@ class Logger : public LoggerInterface {
   const ObservationWriter* observation_writer_;
   const ProjectContext* project_context_;
   std::unique_ptr<util::ClockInterface> clock_;
+
+  InternalMetrics* internal_metrics_;  // not owned
+  // If nullptr is passed in to internal_metrics_logger, we construct our own
+  // stub version.
+  std::unique_ptr<InternalMetrics> owned_internal_metrics_;
 };
 
 }  // namespace logger

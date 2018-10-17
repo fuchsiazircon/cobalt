@@ -10,6 +10,10 @@ add_library(observation_writer
             observation_writer.cc)
 add_cobalt_dependencies(observation_writer)
 
+add_library(internal_logger
+            internal_logger.cc)
+add_cobalt_dependencies(internal_logger)
+
 
 add_library(encoder2
             encoder.cc)
@@ -28,7 +32,9 @@ target_link_libraries(logger
                       encrypted_message_util
                       observation_writer
                       project_context
-                      rappor_config_helper)
+                      rappor_config_helper
+                      internal_logger
+                      config_ids)
 add_cobalt_dependencies(logger)
 
 add_executable(logger_tests
