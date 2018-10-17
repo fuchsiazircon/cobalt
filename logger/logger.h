@@ -12,6 +12,7 @@
 
 #include "./observation2.pb.h"
 #include "logger/encoder.h"
+#include "logger/internal_logger.h"
 #include "logger/logger_interface.h"
 #include "logger/observation_writer.h"
 #include "logger/project_context.h"
@@ -43,7 +44,8 @@ class Logger : public LoggerInterface {
   // |project| The ProjectContext of the client-side project for which the
   // Logger will log events.
   Logger(const Encoder* encoder, ObservationWriter* observation_writer,
-         const ProjectContext* project);
+         const ProjectContext* project,
+         std::unique_ptr<LoggerInterface> cobalt_internal_logger = nullptr);
 
   virtual ~Logger() = default;
 
@@ -83,6 +85,7 @@ class Logger : public LoggerInterface {
   const ObservationWriter* observation_writer_;
   const ProjectContext* project_context_;
   std::unique_ptr<util::ClockInterface> clock_;
+  InternalLogger internal_logger_;
 };
 
 }  // namespace logger
