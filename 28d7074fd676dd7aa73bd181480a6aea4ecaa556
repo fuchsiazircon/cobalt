@@ -22,6 +22,30 @@
       "revId": "28d7074fd676dd7aa73bd181480a6aea4ecaa556",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ebf31f3_f87fb940",
+        "filename": "config/id.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-10-17T17:40:34Z",
+      "side": 1,
+      "message": "What I would favor is putting a cobalt utility library in garnet with a function called MetricIdFor that forwards calls to IdFromName and use IdFromName for testing and internally. WDYT?",
+      "parentUuid": "5bcccae5_746cf040",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "28d7074fd676dd7aa73bd181480a6aea4ecaa556",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
