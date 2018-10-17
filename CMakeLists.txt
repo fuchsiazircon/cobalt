@@ -613,6 +613,19 @@ macro(generate_test_config_h INPUT_YAML OUTFILE CUSTOMER_ID PROJECT_ID STRING_VA
   )
 endmacro()
 
+macro(generate_cobalt_config_h CUSTOMER_ID PROJECT_NAME OUTFILE)
+  set_source_files_properties(${OUTFILE} PROPERTIES GENERATED TRUE)
+  add_custom_command(OUTPUT ${OUTFILE}
+    COMMAND ${CONFIG_PARSER_BINARY}
+    ARGS -config_dir=${CMAKE_SOURCE_DIR}/third_party/cobalt_config
+    ARGS -customer_id=${CUSTOMER_ID}
+    ARGS -project_name=${PROJECT_NAME}
+    ARGS -out_format=cpp
+    ARGS -output_file=${OUTFILE}
+    DEPENDS ${CONFIG_PARSER_BINARY}
+  )
+endmacro()
+
 
 # Generate the C++ bindings for the Cobalt proto files in the root directory.
 # Also compile the generated C++ files into a static library.
