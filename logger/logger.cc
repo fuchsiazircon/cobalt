@@ -12,6 +12,7 @@
 #include "./observation2.pb.h"
 #include "algorithms/rappor/rappor_encoder.h"
 #include "config/encodings.pb.h"
+#include "config/id.h"
 #include "config/metric_definition.pb.h"
 #include "config/report_definition.pb.h"
 #include "logger/project_context.h"
@@ -222,12 +223,20 @@ class CustomEventLogger : public EventLogger {
 //////////////////// Logger method implementations ////////////////////////
 
 Logger::Logger(const Encoder* encoder, ObservationWriter* observation_writer,
-               const ProjectContext* project)
+               const ProjectContext* project,
+               InternalMetrics* internal_metrics_logger)
     : encoder_(encoder),
       observation_writer_(observation_writer),
       project_context_(project),
-      clock_(new SystemClock()) {
+      clock_(new SystemClock()),
+      internal_metrics_(internal_metrics_logger) {
   CHECK(project);
+
+  // We were not provided with a metrics logger. We must create one.
+  if (internal_metrics_ == nullptr) {
+    owned_internal_metrics_.reset(new NoOpInternalMetrics());
+    internal_metrics_ = owned_internal_metrics_.get();
+  }
 }
 
 Status Logger::LogEvent(uint32_t metric_id, uint32_t event_type_index) {
@@ -320,7 +329,8 @@ Status Logger::LogCustomEvent(uint32_t metric_id, EventValuesPtr event_values) {
   return event_logger->Log(metric_id, MetricDefinition::CUSTOM, &event_record);
 }
 
-//////////////////// EventLogger method implementations ////////////////////////
+//////////////////// EventLogger method implementations
+///////////////////////////
 
 Status EventLogger::Log(uint32_t metric_id,
                         MetricDefinition::MetricType expected_metric_type,
@@ -340,6 +350,7 @@ Status EventLogger::Log(uint32_t metric_id,
             << MetricDebugString(*event_record->metric) << "] in project "
             << project_context()->DebugString() << ".";
   }
+
   for (const auto& report : event_record->metric->reports()) {
     status = MaybeUpdateLocalAggregation(report, event_record);
     if (status != kOK) {
@@ -396,9 +407,9 @@ Status EventLogger::ValidateEvent(const EventRecord& event_record) {
 // and returns OK.
 Status EventLogger::MaybeUpdateLocalAggregation(const ReportDefinition& report,
                                                 EventRecord* event_record) {
-  // TODO(pesk) Implement this method in subclasses of EventLoger corresponding
-  // to Metric types for which there exist Report types for which which
-  // you want to perform local aggregation.
+  // TODO(pesk) Implement this method in subclasses of EventLoger
+  // corresponding to Metric types for which there exist Report types for
+  // which which you want to perform local aggregation.
   return kOK;
 }
 
@@ -417,8 +428,8 @@ Status EventLogger::MaybeGenerateImmediateObservation(
       *encoder_result.observation, std::move(encoder_result.metadata));
 }
 
-// The default implementation of MaybeEncodeImmediateObservation does nothing
-// and returns OK.
+// The default implementation of MaybeEncodeImmediateObservation does
+// nothing and returns OK.
 Encoder::Result EventLogger::MaybeEncodeImmediateObservation(
     const ReportDefinition& report, bool may_invalidate,
     EventRecord* event_record) {
@@ -439,7 +450,8 @@ Encoder::Result EventLogger::BadReportType(const MetricDefinition& metric,
   return encoder_result;
 }
 
-/////////////// OccurrenceEventLogger method implementations ///////////////////
+/////////////// OccurrenceEventLogger method implementations
+//////////////////////
 
 Status OccurrenceEventLogger::ValidateEvent(const EventRecord& event_record) {
   CHECK(event_record.event->has_occurrence_event());
@@ -478,7 +490,8 @@ Encoder::Result OccurrenceEventLogger::MaybeEncodeImmediateObservation(
   }
 }
 
-/////////////// CountEventLogger method implementations ////////////////////////
+/////////////// CountEventLogger method implementations
+///////////////////////////
 
 Encoder::Result CountEventLogger::MaybeEncodeImmediateObservation(
     const ReportDefinition& report, bool may_invalidate,
@@ -502,7 +515,8 @@ Encoder::Result CountEventLogger::MaybeEncodeImmediateObservation(
   }
 }
 
-/////////////// IntegerPerformanceEventLogger method implementations ///////////
+/////////////// IntegerPerformanceEventLogger method implementations
+//////////////
 
 Encoder::Result IntegerPerformanceEventLogger::MaybeEncodeImmediateObservation(
     const ReportDefinition& report, bool may_invalidate,
@@ -526,7 +540,8 @@ Encoder::Result IntegerPerformanceEventLogger::MaybeEncodeImmediateObservation(
   }
 }
 
-////////////// ElapsedTimeEventLogger method implementations /////////////////
+////////////// ElapsedTimeEventLogger method implementations
+////////////////////
 
 uint32_t ElapsedTimeEventLogger::EventTypeIndex(const Event& event) {
   CHECK(event.has_elapsed_time_event());
@@ -560,7 +575,8 @@ int64_t FrameRateEventLogger::IntValue(const Event& event) {
   return event.frame_rate_event().frames_per_1000_seconds();
 }
 
-////////////// MemoryUsageEventLogger method implementations /////////////////
+////////////// MemoryUsageEventLogger method implementations
+////////////////////
 uint32_t MemoryUsageEventLogger::EventTypeIndex(const Event& event) {
   CHECK(event.has_memory_usage_event());
   return event.memory_usage_event().event_type_index();
@@ -576,7 +592,8 @@ int64_t MemoryUsageEventLogger::IntValue(const Event& event) {
   return event.memory_usage_event().bytes();
 }
 
-/////////////// IntHistogramEventLogger method implementations ////////////////
+/////////////// IntHistogramEventLogger method implementations
+///////////////////
 
 Status IntHistogramEventLogger::ValidateEvent(const EventRecord& event_record) {
   CHECK(event_record.event->has_int_histogram_event());
@@ -640,8 +657,8 @@ Encoder::Result IntHistogramEventLogger::MaybeEncodeImmediateObservation(
       HistogramPtr histogram =
           std::make_unique<RepeatedPtrField<HistogramBucket>>();
       if (may_invalidate) {
-        // We move the buckets out of |int_histogram_event| thereby invalidating
-        // that variable.
+        // We move the buckets out of |int_histogram_event| thereby
+        // invalidating that variable.
         histogram->Swap(int_histogram_event->mutable_buckets());
       } else {
         histogram->CopyFrom(int_histogram_event->buckets());
@@ -657,7 +674,8 @@ Encoder::Result IntHistogramEventLogger::MaybeEncodeImmediateObservation(
   }
 }
 
-/////////////// StringUsedEventLogger method implementations ////////////////
+/////////////// StringUsedEventLogger method implementations
+///////////////////
 Encoder::Result StringUsedEventLogger::MaybeEncodeImmediateObservation(
     const ReportDefinition& report, bool may_invalidate,
     EventRecord* event_record) {
@@ -684,7 +702,8 @@ Encoder::Result StringUsedEventLogger::MaybeEncodeImmediateObservation(
   }
 }
 
-/////////////// CustomEventLogger method implementations ///////////////////////
+/////////////// CustomEventLogger method implementations
+//////////////////////////
 Status CustomEventLogger::ValidateEvent(const EventRecord& event_record) {
   // TODO(ninai) Add proto validation.
   return kOK;

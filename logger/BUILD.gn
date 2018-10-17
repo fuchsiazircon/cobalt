@@ -71,6 +71,19 @@ source_set("logger_interface") {
   ]
 }
 
+source_set("internal_metrics") {
+  sources = [
+    "internal_metrics.cc",
+    "internal_metrics.h",
+  ]
+
+  public_configs = [ "//third_party/cobalt:cobalt_config" ]
+
+  public_deps = [
+    ":logger_interface",
+  ]
+}
+
 source_set("logger") {
   sources = [
     "logger.cc",
@@ -81,6 +94,7 @@ source_set("logger") {
 
   public_deps = [
     ":encoder",
+    ":internal_metrics",
     ":logger_interface",
     ":observation_writer",
     ":project_context",
@@ -88,3 +102,4 @@ source_set("logger") {
     "//third_party/cobalt/config:id",
   ]
 }
+
