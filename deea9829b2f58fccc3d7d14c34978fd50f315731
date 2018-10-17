@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfa7c49f_e558d398",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-17T23:48:12Z",
+      "side": 1,
+      "message": "Instead of repeating the implementation of Encode(const ValuePart\u0026 value,\n                                  BasicRapporObservation* observation_out), write a third method that this method and that method invoke and that has one extra parameter that says whether to use the Value or ignore it and encode zero.",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 3
+      },
+      "revId": "deea9829b2f58fccc3d7d14c34978fd50f315731",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb495c24_7ff4f49d",
+        "filename": "algorithms/rappor/rappor_encoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-17T23:48:12Z",
+      "side": 1,
+      "message": "I think the comment is better without this part. The first sentence says exactly what this method does. The second sentence may get out of date. If somebody wants to find all uses of this function they can search for it.",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 12
+      },
+      "revId": "deea9829b2f58fccc3d7d14c34978fd50f315731",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03f871ba_cfcf236a",
+        "filename": "algorithms/rappor/rappor_encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-17T23:48:12Z",
+      "side": 1,
+      "message": "Is that what you meant to say?",
+      "range": {
+        "startLine": 597,
+        "startChar": 7,
+        "endLine": 597,
+        "endChar": 41
+      },
+      "revId": "deea9829b2f58fccc3d7d14c34978fd50f315731",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32cc4382_6b2322b7",
+        "filename": "logger/encoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-17T23:48:12Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this parameter in the public interface. This is only necessary when invoked by EncodeUniqueActivesObservation(). So hide this detail from the public interface and add this parameter to some implementation method not exposed in this .h file.",
+      "range": {
+        "startLine": 150,
+        "startChar": 38,
+        "endLine": 150,
+        "endChar": 69
+      },
+      "revId": "deea9829b2f58fccc3d7d14c34978fd50f315731",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
