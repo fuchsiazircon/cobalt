@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aac2a133_cd04cc2d",
+        "filename": "logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-17T00:57:11Z",
+      "side": 1,
+      "message": "Why this change?",
+      "range": {
+        "startLine": 379,
+        "startChar": 39,
+        "endLine": 379,
+        "endChar": 54
+      },
+      "revId": "f77c702cd94f85fcaa46b16445fc593216007b81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
