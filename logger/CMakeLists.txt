@@ -2,6 +2,9 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+generate_cobalt_config_h(2147483647 metrics
+  "${CMAKE_CURRENT_BINARY_DIR}/cobalt_config.h")
+
 add_library(project_context
             project_context.cc)
 add_cobalt_dependencies(project_context)
@@ -9,6 +12,11 @@ add_cobalt_dependencies(project_context)
 add_library(observation_writer
             observation_writer.cc)
 add_cobalt_dependencies(observation_writer)
+
+add_library(internal_metrics
+            internal_metrics.cc
+            "${CMAKE_CURRENT_BINARY_DIR}/cobalt_config.h")
+add_cobalt_dependencies(internal_metrics)
 
 
 add_library(encoder2
@@ -28,7 +36,9 @@ target_link_libraries(logger
                       encrypted_message_util
                       observation_writer
                       project_context
-                      rappor_config_helper)
+                      rappor_config_helper
+                      internal_metrics
+                      config_ids)
 add_cobalt_dependencies(logger)
 
 add_executable(logger_tests
