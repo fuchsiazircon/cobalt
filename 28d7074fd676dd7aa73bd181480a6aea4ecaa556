@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bcccae5_746cf040",
+        "filename": "config/id.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-17T03:38:57Z",
+      "side": 1,
+      "message": "I feel like this might be more ergonomic if named MetricIdFor, so then you\u0027d be making calls like LogEvent(MetricIdFor(\"metric_name\"), ...)\n\nI imagine it would be unlikely for a user to need to generate a project or a customer id from the name.",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "28d7074fd676dd7aa73bd181480a6aea4ecaa556",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
