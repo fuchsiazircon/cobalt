@@ -43,8 +43,32 @@ source_set("observation_writer") {
   public_configs = [ "//third_party/cobalt:cobalt_config" ]
 
   public_deps = [
-    "//garnet/public/lib/fxl",
-    "//third_party/cobalt/config:cobalt_config_proto",
+    ":logger_interface",
+  ]
+}
+
+source_set("logger_interface") {
+  sources = [
+    "logger_interface.h",
+  ]
+
+  public_configs = [ "//third_party/cobalt:cobalt_config" ]
+
+  public_deps = [
+    ":encoder",
+  ]
+}
+
+source_set("internal_logger") {
+  sources = [
+    "internal_logger.cc",
+    "internal_logger.h",
+  ]
+
+  public_configs = [ "//third_party/cobalt:cobalt_config" ]
+
+  public_deps = [
+    ":logger_interface",
   ]
 }
 
@@ -57,8 +81,11 @@ source_set("logger") {
   public_configs = [ "//third_party/cobalt:cobalt_config" ]
 
   deps = [
-    ":project_context",
     ":encoder",
+    ":internal_logger",
     ":observation_writer",
+    ":project_context",
+    "//third_party/cobalt/config:id",
   ]
 }
+

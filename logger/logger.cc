@@ -12,6 +12,7 @@
 #include "./observation2.pb.h"
 #include "algorithms/rappor/rappor_encoder.h"
 #include "config/encodings.pb.h"
+#include "config/id.h"
 #include "config/metric_definition.pb.h"
 #include "config/report_definition.pb.h"
 #include "logger/project_context.h"
@@ -222,11 +223,13 @@ class CustomEventLogger : public EventLogger {
 //////////////////// Logger method implementations ////////////////////////
 
 Logger::Logger(const Encoder* encoder, ObservationWriter* observation_writer,
-               const ProjectContext* project)
+               const ProjectContext* project,
+               std::unique_ptr<LoggerInterface> cobalt_internal_logger)
     : encoder_(encoder),
       observation_writer_(observation_writer),
       project_context_(project),
-      clock_(new SystemClock()) {
+      clock_(new SystemClock()),
+      internal_logger_(std::move(cobalt_internal_logger)) {
   CHECK(project);
 }
 
@@ -340,6 +343,14 @@ Status EventLogger::Log(uint32_t metric_id,
             << MetricDebugString(*event_record->metric) << "] in project "
             << project_context()->DebugString() << ".";
   }
+
+  std::stringstream ss;
+  ss << logger_->project_context_->project().customer_name()
+     << "::" << logger_->project_context_->project().project_name()
+     << "::" << MetricDebugString(*event_record->metric);
+  logger_->internal_logger_.LogString(config::IdFromName("metric_logged"),
+                                      ss.str());
+
   for (const auto& report : event_record->metric->reports()) {
     status = MaybeUpdateLocalAggregation(report, event_record);
     if (status != kOK) {
