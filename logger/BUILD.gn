@@ -8,7 +8,10 @@ source_set("project_context") {
     "project_context.h",
   ]
 
-  public_configs = [ "//third_party/cobalt:cobalt_config" ]
+  public_configs = [
+    "//third_party/cobalt:cobalt_config",
+    "//third_party/cobalt/config:proto_config",
+  ]
 
   public_deps = [
     "//garnet/public/lib/fxl",
