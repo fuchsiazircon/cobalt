@@ -46,6 +46,30 @@
       "revId": "28d7074fd676dd7aa73bd181480a6aea4ecaa556",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f428ba8e_255ed57e",
+        "filename": "config/id.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-17T17:47:17Z",
+      "side": 1,
+      "message": "Sure, that seems reasonable. This change looks fine to me then.",
+      "parentUuid": "0ebf31f3_f87fb940",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "28d7074fd676dd7aa73bd181480a6aea4ecaa556",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
