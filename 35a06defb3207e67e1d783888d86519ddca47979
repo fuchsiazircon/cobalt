@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1f49cc7b_4938e5c8",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-18T19:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d243b354_58710956",
+      "range": {
+        "startLine": 91,
+        "startChar": 19,
+        "endLine": 91,
+        "endChar": 39
+      },
+      "revId": "35a06defb3207e67e1d783888d86519ddca47979",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b30e570_3e16941b",
         "filename": "logger/project_context.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "35a06defb3207e67e1d783888d86519ddca47979",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf10e5f3_26c80d22",
+        "filename": "logger/project_context.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-18T19:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b30e570_3e16941b",
+      "range": {
+        "startLine": 26,
+        "startChar": 29,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "35a06defb3207e67e1d783888d86519ddca47979",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
