@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a87c56fb_f2ae083e",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-19T21:26:28Z",
+      "side": 1,
+      "message": "I\u0027d prefer to avoid making the caller of that function create a ValuePart just to have it ignored. Instead I added a third method that validates the config and the client secret and then returns the number of bytes in a BasicRapporObservation for that config, which eliminates almost all of the duplicated code in the two methods here. Does that look OK?",
+      "parentUuid": "bfa7c49f_e558d398",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 3
+      },
+      "revId": "deea9829b2f58fccc3d7d14c34978fd50f315731",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb495c24_7ff4f49d",
         "filename": "algorithms/rappor/rappor_encoder.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "deea9829b2f58fccc3d7d14c34978fd50f315731",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b92560fe_2e2b1be8",
+        "filename": "algorithms/rappor/rappor_encoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-19T21:26:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb495c24_7ff4f49d",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 12
+      },
+      "revId": "deea9829b2f58fccc3d7d14c34978fd50f315731",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "976df3ff_af3d78be",
+        "filename": "algorithms/rappor/rappor_encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-19T21:26:28Z",
+      "side": 1,
+      "message": "Nope, changed, thanks.",
+      "parentUuid": "03f871ba_cfcf236a",
+      "range": {
+        "startLine": 597,
+        "startChar": 7,
+        "endLine": 597,
+        "endChar": 41
+      },
+      "revId": "deea9829b2f58fccc3d7d14c34978fd50f315731",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32cc4382_6b2322b7",
         "filename": "logger/encoder.h",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2018-10-17T23:48:12Z",
       "side": 1,
       "message": "I don\u0027t think you need this parameter in the public interface. This is only necessary when invoked by EncodeUniqueActivesObservation(). So hide this detail from the public interface and add this parameter to some implementation method not exposed in this .h file.",
+      "range": {
+        "startLine": 150,
+        "startChar": 38,
+        "endLine": 150,
+        "endChar": 69
+      },
+      "revId": "deea9829b2f58fccc3d7d14c34978fd50f315731",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0be1aca4_aea8c9df",
+        "filename": "logger/encoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-19T21:26:28Z",
+      "side": 1,
+      "message": "I think it might be confusing if UniqueActivesObservations contained BasicRapporObservations which can\u0027t be produced by EncodeBasicRapporObservation or any other similarly-named function in the public interface. Some alternatives I\u0027d prefer, in order of preference:\n1. Add a method EncodeNullBasicRapporObservation to logger/encoder.h which has signature \nEncodeNullBasicRapporObservation(MetricRef metric, const ReportDefinition* report, uint32_t day_index, uint32_t num_categories)\nand remove the |set_value_index_bit| argument from EncodeBasicRapporObservation.\n\n2. Rather than having UniqueActivesObservations contain BasicRapporObservations, define a new field name for the data payload of a UniqueActivesObservation and populated it using a non-public variation on EncodeBasicRapporObservation.\n\nWhat would you think about one of those alternatives?",
+      "parentUuid": "32cc4382_6b2322b7",
       "range": {
         "startLine": 150,
         "startChar": 38,
