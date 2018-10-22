@@ -66,6 +66,9 @@ func parseCustomerList(content string, l *[]ProjectConfig) (err error) {
 		if customerId < 0 {
 			return fmt.Errorf("Customer id for '%v' is negative. Customer ids must be positive.", customerName)
 		}
+		if customerId == 0 && customerName != "cobalt_internal" {
+			return fmt.Errorf("Customer '%v' tried to register id 0, which is reserved for the internal customer 'cobalt_internal'.", customerName)
+		}
 		if customerIds[customerId] {
 			return fmt.Errorf("Customer id %v for customer '%v' repeated. Customer names must be unique.", customerId, customerName)
 		}
