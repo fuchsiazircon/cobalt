@@ -5,7 +5,10 @@
 #ifndef COBALT_LOGGER_EVENT_AGGREGATOR_H_
 #define COBALT_LOGGER_EVENT_AGGREGATOR_H_
 
+#include <condition_variable>
+#include <memory>
 #include <string>
+#include <thread>
 
 #include "./event.pb.h"
 #include "./logging.h"
@@ -17,6 +20,9 @@
 #include "logger/local_aggregation.pb.h"
 #include "logger/observation_writer.h"
 #include "logger/status.h"
+#include "util/clock.h"
+#include "util/consistent_proto_store.h"
+#include "util/protected_fields.h"
 
 namespace cobalt {
 namespace logger {
@@ -27,6 +33,10 @@ static const size_t kEventAggregatorMaxAllowedBackfillDays = 1000;
 // EventAggregator::GenerateObservations() ignores all aggregation window sizes
 // larger than this value.
 static const size_t kMaxAllowedAggregationWindowSize = 365;
+// The number of seconds in an hour.
+static const size_t kHour = 3600;
+// The number of seconds in a day.
+static const size_t kDay = kHour * 24;
 
 // The EventAggregator class manages an in-memory store of aggregated values of
 // Events logged for locally aggregated report types. For each day, this
@@ -53,6 +63,7 @@ static const size_t kMaxAllowedAggregationWindowSize = 365;
 class EventAggregator {
  public:
   // Constructs an EventAggregator.
+  // TODO(pesk) update comment.
   //
   // An EventAggregator maintains daily aggregates of Events in a
   // LocalAggregateStore, uses an Encoder to generate Observations for rolling
@@ -76,11 +87,20 @@ class EventAggregator {
   // the comment above EventAggregator::GenerateObservations for more detail.
   // The constructor CHECK-fails if a value larger than
   // |kEventAggregatorMaxAllowedBackfillDays| is passed.
-  EventAggregator(const Encoder* encoder,
-                  const ObservationWriter* observation_writer,
-                  LocalAggregateStore* local_aggregate_store,
-                  AggregatedObservationHistory* obs_history,
-                  const size_t backfill_days = 0);
+  EventAggregator(
+      const Encoder* encoder, const ObservationWriter* observation_writer,
+      util::ConsistentProtoStore* local_aggregate_proto_store,
+      util::ConsistentProtoStore* obs_history_proto_store,
+      const size_t backfill_days = 0,
+      const std::chrono::seconds aggregate_backup_interval =
+          std::chrono::seconds(10),
+      const std::chrono::seconds generate_obs_interval =
+          std::chrono::seconds(kHour),
+      const std::chrono::seconds gc_interval = std::chrono::seconds(kDay));
+
+  virtual ~EventAggregator();
+
+  void Start();
 
   // Updates the EventAggregator's view of the set of locally aggregated report
   // configurations.
@@ -114,8 +134,24 @@ class EventAggregator {
   // aggregates associated with invalid event codes will be garbage-collected
   // together with valid aggregates when EventAggregator::GarbageCollect() is
   // called.
-  Status LogUniqueActivesEvent(uint32_t report_id,
-                               EventRecord* event_record) const;
+  Status LogUniqueActivesEvent(uint32_t report_id, EventRecord* event_record);
+
+ private:
+  friend class LoggerTest;
+  friend class EventAggregatorTest;
+  friend class EventAggregatorWorkerTest;
+
+  void ShutDown();
+
+  void Run();
+
+  void DoScheduledTasks(std::chrono::system_clock::time_point current_time,
+                        std::chrono::system_clock::time_point next_generate_obs,
+                        std::chrono::system_clock::time_point next_gc);
+
+  Status BackUpLocalAggregateStore();
+
+  Status BackUpObservationHistory();
 
   // Generates one or more Observations for all of the registered locally
   // aggregated reports known to this EventAggregator, for rolling windows
@@ -142,16 +178,6 @@ class EventAggregator {
   // GenerateObservations() with |day_index + k| for any k >= 0.
   Status GarbageCollect(uint32_t day_index);
 
- private:
-  friend class LoggerTest;
-  friend class EventAggregatorTest;
-
-  // Sets the number of days of Observations to backfill. Increasing this number
-  // after data collection has begun will result in corrupted Observations
-  // for the number of days equal to the difference between the new value and
-  // the old value.
-  void set_backfill_days(size_t num_days) { backfill_days_ = num_days; }
-
   // Returns the most recent day index for which an Observation was generated
   // for a given report, event code, and window size, according to
   // |obs_history_|. Returns 0 if no Observation has been generated for the
@@ -173,7 +199,7 @@ class EventAggregator {
   Status GenerateUniqueActivesObservations(
       const MetricRef metric_ref, const std::string& report_key,
       const ReportAggregates& report_aggregates, uint32_t num_event_codes,
-      uint32_t final_day_index) const;
+      uint32_t final_day_index);
 
   // Helper method called by GenerateUniqueActivesObservations() to generate and
   // write a single Observation.
@@ -184,11 +210,46 @@ class EventAggregator {
                                                 uint32_t window_size,
                                                 bool was_active) const;
 
+  // Sets the number of days of Observations to backfill. Increasing this number
+  // after data collection has begun will result in corrupted Observations
+  // for the number of days equal to the difference between the new value and
+  // the old value.
+  void set_backfill_days(size_t num_days) { backfill_days_ = num_days; }
+
+  // Sets the EventAggregator's ClockInterface.
+  void SetClock(util::ClockInterface* clock) { clock_.reset(clock); }
+
+  // Returns a copy of the LocalAggregateStore. Does not assume that the caller
+  // holds the mutex of |protected_aggregate_store_|.
+  LocalAggregateStore local_aggregate_store() {
+    auto local_aggregate_store =
+        protected_aggregate_store_.lock()->local_aggregate_store;
+    return local_aggregate_store;
+  }
+
+  struct AggregateStoreFields {
+    LocalAggregateStore local_aggregate_store;
+  };
+
+  struct ShutDownFlag {
+    bool shut_down = true;
+    std::condition_variable shutdown_notifier;
+  };
+
   const Encoder* encoder_;
   const ObservationWriter* observation_writer_;
-  LocalAggregateStore* local_aggregate_store_;
-  AggregatedObservationHistory* obs_history_;
+  util::ProtectedFields<AggregateStoreFields> protected_aggregate_store_;
+  AggregatedObservationHistory obs_history_;
   size_t backfill_days_ = 0;
+
+  std::thread worker_thread_;
+  util::ProtectedFields<ShutDownFlag> protected_shutdown_flag_;
+  std::chrono::seconds aggregate_backup_interval_;
+  std::chrono::seconds generate_obs_interval_;
+  std::chrono::seconds gc_interval_;
+  util::ConsistentProtoStore* aggregate_proto_store_;
+  util::ConsistentProtoStore* obs_history_proto_store_;
+  std::unique_ptr<util::ClockInterface> clock_;
 };
 
 }  // namespace logger

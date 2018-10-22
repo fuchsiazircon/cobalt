@@ -35,6 +35,7 @@ add_cobalt_dependencies(internal_metrics)
 add_library(event_aggregator
             event_aggregator.cc)
 target_link_libraries(event_aggregator
+                      consistent_proto_store
                       local_aggregation_proto_lib
                       proto_util)
 add_cobalt_dependencies(event_aggregator)
@@ -65,6 +66,7 @@ add_cobalt_dependencies(logger)
 add_library(logger_test_utils
             logger_test_utils.cc)
 target_link_libraries(logger_test_utils
+                      consistent_proto_store
                       encoder2
                       encoder
                       logger
@@ -80,6 +82,8 @@ target_link_libraries(logger_tests
                       encoder2
                       event_aggregator
                       logger
-                      logger_test_utils)
+                      logger_test_utils
+                      consistent_proto_store
+                      posix_file_system)
 add_cobalt_test_dependencies(logger_tests ${DIR_GTESTS})
 add_dependencies(logger_tests build_config_parser)
