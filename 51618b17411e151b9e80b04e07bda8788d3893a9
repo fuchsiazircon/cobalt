@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69bbfa72_74aa5cca",
+        "filename": "logger/encoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-22T22:49:50Z",
+      "side": 1,
+      "message": "why?",
+      "range": {
+        "startLine": 276,
+        "startChar": 40,
+        "endLine": 276,
+        "endChar": 53
+      },
+      "revId": "51618b17411e151b9e80b04e07bda8788d3893a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

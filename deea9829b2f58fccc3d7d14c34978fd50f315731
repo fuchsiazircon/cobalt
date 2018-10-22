@@ -211,6 +211,30 @@
       "revId": "deea9829b2f58fccc3d7d14c34978fd50f315731",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8124888_3a689512",
+        "filename": "logger/encoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-22T22:49:50Z",
+      "side": 1,
+      "message": "\u003e I think it might be confusing if UniqueActivesObservations contained BasicRapporObservations which can\u0027t be produced by EncodeBasicRapporObservation or any other similarly-named function in the public interface. \nI don\u0027t see that as being confusing. I think it is more confusing to muddy the public interface for the sake of an implementaiton.\n\n\nSome alternatives I\u0027d prefer, in order of preference:\n\u003e 1. Add a method EncodeNullBasicRapporObservation to logger/encoder.h which has signature \n\u003e EncodeNullBasicRapporObservation(MetricRef metric, const ReportDefinition* report, uint32_t day_index, uint32_t num_categories)\n\u003e and remove the |set_value_index_bit| argument from EncodeBasicRapporObservation.\nOK but I think that should be a private method not a public method. The shape of this public interface is that there is one method per Observation type and EncodeUniqueActivesObservation is your new one.\n\u003e \n\u003e 2. Rather than having UniqueActivesObservations contain BasicRapporObservations, define a new field name for the data payload of a UniqueActivesObservation and populated it using a non-public variation on EncodeBasicRapporObservation.\nThat would be ok except that then you couldn\u0027t re-use the Flume code I just wrote. It the two ReportGenerators really can share processing code then they probably need to share some proto message.\n\u003e \n\u003e What would you think about one of those alternatives?",
+      "parentUuid": "0be1aca4_aea8c9df",
+      "range": {
+        "startLine": 150,
+        "startChar": 38,
+        "endLine": 150,
+        "endChar": 69
+      },
+      "revId": "deea9829b2f58fccc3d7d14c34978fd50f315731",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
