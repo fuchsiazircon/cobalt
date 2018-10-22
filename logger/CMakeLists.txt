@@ -35,6 +35,7 @@ add_cobalt_dependencies(internal_metrics)
 add_library(event_aggregator
             event_aggregator.cc)
 target_link_libraries(event_aggregator
+                      consistent_proto_store
                       local_aggregation_proto_lib
                       proto_util)
 add_cobalt_dependencies(event_aggregator)
