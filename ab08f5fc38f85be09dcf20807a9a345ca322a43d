@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa4b9246_7b9b79c5",
+        "filename": "config/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-22T22:35:13Z",
+      "side": 1,
+      "message": "Because zero is the default value in protobuf it also is useful for meaning unset. Maybe we should reserve MAXINT instead. wdyt?",
+      "range": {
+        "startLine": 69,
+        "startChar": 19,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "ab08f5fc38f85be09dcf20807a9a345ca322a43d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
