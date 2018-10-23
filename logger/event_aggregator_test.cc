@@ -264,9 +264,17 @@ class EventAggregatorTest : public ::testing::Test {
     encoder_.reset(
         new Encoder(ClientSecret::GenerateNewSecret(), system_data_.get()));
     local_aggregate_store_.reset(new LocalAggregateStore);
-    event_aggregator_.reset(new EventAggregator(encoder_.get(),
-                                                observation_writer_.get(),
-                                                local_aggregate_store_.get()));
+    history_.reset(new AggregatedObservationHistory);
+    event_aggregator_.reset(
+        new EventAggregator(encoder_.get(), observation_writer_.get(),
+                            local_aggregate_store_.get(), history_.get(), 0));
+    SetBackfillDays(0);
+  }
+
+  size_t GetBackfillDays() { return event_aggregator_->backfill_days_; }
+
+  void SetBackfillDays(size_t num_days) {
+    event_aggregator_->set_backfill_days(num_days);
   }
 
   // Clears the FakeObservationStore and resets the TestUpdateRecipient's count
@@ -453,43 +461,54 @@ class EventAggregatorTest : public ::testing::Test {
   // Given the AggregationConfig of a locally aggregated report, returns the
   // earliest (smallest) day index for which an aggregate may exist in the
   // LocalAggregateStore for that report, accounting for garbage
-  // collection.
+  // collection and the number of backfill days.
   uint32_t EarliestAllowedDayIndex(const AggregationConfig& config) {
     // If the LocalAggregateStore has never been garbage-collected, then the
-    // earliest allowed day index is just the day when the store was created;
-    // i.e., |kStartDayIndex|.
+    // earliest allowed day index is just the day when the store was created,
+    // minus the number of backfill days.
+    auto backfill_days = GetBackfillDays();
+    EXPECT_GE(kStartDayIndex, backfill_days)
+        << "The day index of store creation must be larger than the number "
+           "of backfill days.";
     if (day_last_garbage_collected_ == 0u) {
-      return kStartDayIndex;
+      return kStartDayIndex - backfill_days;
     } else {
       // Otherwise, it is the later of:
-      // (a) The day index on which the store was created.
-      // (b) The day index for which the store was last garbage-collected,
-      // minus the largest window size in the report associated to |config|,
-      // plus 1.
+      // (a) The day index on which the store was created minus the number
+      // of backfill days.
+      // (b) The day index for which the store was last garbage-collected minus
+      // the number of backfill days, minus the largest window size in the
+      // report associated to |config|, plus 1.
+      EXPECT_GE(day_last_garbage_collected_, backfill_days)
+          << "The day index of last garbage collection must be larger than "
+             "the number of backfill days.";
       uint32_t max_window_size = 1;
       for (uint32_t window_size : config.report().window_size()) {
         if (window_size > max_window_size) {
           max_window_size = window_size;
         }
       }
-      if (day_last_garbage_collected_ < (max_window_size + 1)) {
-        return kStartDayIndex;
+      if (day_last_garbage_collected_ - backfill_days < (max_window_size + 1)) {
+        return kStartDayIndex - backfill_days;
       }
       return (kStartDayIndex <
               (day_last_garbage_collected_ - max_window_size + 1))
-                 ? (day_last_garbage_collected_ - max_window_size + 1)
-                 : kStartDayIndex;
+                 ? (day_last_garbage_collected_ - backfill_days -
+                    max_window_size + 1)
+                 : kStartDayIndex - backfill_days;
     }
   }
 
   std::unique_ptr<LocalAggregateStore> local_aggregate_store_;
+  std::unique_ptr<AggregatedObservationHistory> history_;
   std::unique_ptr<EventAggregator> event_aggregator_;
 
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
   std::unique_ptr<FakeObservationStore> observation_store_;
 
-  // The day index on which the LocalAggregateStore was last garbage-collected.
-  // A value of 0 indicates that the store has never been garbage-collected.
+  // The day index on which the LocalAggregateStore was last
+  // garbage-collected. A value of 0 indicates that the store has never been
+  // garbage-collected.
   uint32_t day_last_garbage_collected_ = 0u;
 
   std::unique_ptr<ObservationWriter> observation_writer_;
@@ -513,8 +532,8 @@ class EventAggregatorTestWithProjectContext : public EventAggregatorTest {
     event_aggregator_->UpdateAggregationConfigs(*project_context_);
   }
 
-  // Logs a UniqueActivesEvent for the MetricReportId of a locally aggregated
-  // report in |metric_string|. Overrides the method
+  // Logs a UniqueActivesEvent for the MetricReportId of a locally
+  // aggregated report in |metric_string|. Overrides the method
   // EventAggregatorTest::LogUniqueActivesEvent.
   Status LogUniqueActivesEvent(const MetricReportId& metric_report_id,
                                uint32_t day_index, uint32_t event_code,
@@ -525,8 +544,8 @@ class EventAggregatorTestWithProjectContext : public EventAggregatorTest {
   }
 
  private:
-  // A ProjectContext wrapping the MetricDefinitions passed to the constructor
-  // in |metric_string|.
+  // A ProjectContext wrapping the MetricDefinitions passed to the
+  // constructor in |metric_string|.
   std::unique_ptr<ProjectContext> project_context_;
 };
 
@@ -554,8 +573,8 @@ class NoiseFreeUniqueActivesEventAggregatorTest
   void SetUp() { EventAggregatorTestWithProjectContext::SetUp(); }
 };
 
-// Tests that an empty LocalAggregateStore is updated with ReportAggregationKeys
-// and AggregationConfigs as expected when
+// Tests that an empty LocalAggregateStore is updated with
+// ReportAggregationKeys and AggregationConfigs as expected when
 // EventAggregator::UpdateAggregationConfigs is called.
 TEST_F(EventAggregatorTest, UpdateAggregationConfigs) {
   // Check that the LocalAggregateStore is empty.
@@ -594,12 +613,12 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigs) {
 // customer ID and project ID provide configurations to the EventAggregator.
 // These assumptions are:
 // (1) If the second project provides a report with a
-// ReportAggregationKey which was not provided by the first project, then the
-// EventAggregator accepts the new report.
-// (2) If a report provided by the second project has a ReportAggregationKey
-// which was already provided by the first project, then the EventAggregator
-// rejects the new report, even if its ReportDefinition differs from that of
-// existing report with the same ReportAggregationKey.
+// ReportAggregationKey which was not provided by the first project, then
+// the EventAggregator accepts the new report. (2) If a report provided by
+// the second project has a ReportAggregationKey which was already provided
+// by the first project, then the EventAggregator rejects the new report,
+// even if its ReportDefinition differs from that of existing report with
+// the same ReportAggregationKey.
 TEST_F(EventAggregatorTest, UpdateAggregationConfigsWithSameKey) {
   // Provide the EventAggregator with |kUniqueActivesMetricDefinitions|.
   auto unique_actives_project_context =
@@ -618,8 +637,8 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigsWithSameKey) {
   EXPECT_EQ(kOK, event_aggregator_->UpdateAggregationConfigs(
                      *noise_free_unique_actives_project_context));
   // Check that the number of key-value pairs in the LocalAggregateStore is
-  // now equal to the number of distinct MetricReportIds of locally aggregated
-  // reports in |kUniqueActivesMetricDefinitions| and
+  // now equal to the number of distinct MetricReportIds of locally
+  // aggregated reports in |kUniqueActivesMetricDefinitions| and
   // |kNoiseFreeUniqueActivesMetricDefinitions|.
   EXPECT_EQ(4u, local_aggregate_store_->aggregates().size());
   // The MetricReportId |kFeaturesActiveMetricReportId| appears in both
@@ -628,10 +647,10 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigsWithSameKey) {
   // ReportAggregationKeys are identical, but the AggregationConfigs are
   // different.
   //
-  // Check that the AggregationConfig stored in the LocalAggregateStore under
-  // the key associated to |kFeaturesActiveMetricReportId| is the first
-  // AggregationConfig that was provided for that key; i.e., is derived from
-  // |kUniqueActivesMetricDefinitions|.
+  // Check that the AggregationConfig stored in the LocalAggregateStore
+  // under the key associated to |kFeaturesActiveMetricReportId| is the
+  // first AggregationConfig that was provided for that key; i.e., is
+  // derived from |kUniqueActivesMetricDefinitions|.
   std::string key;
   EXPECT_TRUE(
       SerializeToBase64(MakeAggregationKey(*unique_actives_project_context,
@@ -654,17 +673,18 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigsWithSameKey) {
 
 // Tests that EventAggregator::LogUniqueActivesEvent returns
 // |kInvalidArguments| when passed a report ID which is not associated to a
-// key of the LocalAggregateStore, or when passed an EventRecord containing an
-// Event proto message which is not of type OccurrenceEvent.
+// key of the LocalAggregateStore, or when passed an EventRecord containing
+// an Event proto message which is not of type OccurrenceEvent.
 TEST_F(EventAggregatorTest, LogBadEvents) {
   // Provide the EventAggregator with |kUniqueActivesMetricDefinitions|.
   auto unique_actives_project_context =
       MakeProjectContext(kUniqueActivesMetricDefinitions);
   EXPECT_EQ(kOK, event_aggregator_->UpdateAggregationConfigs(
                      *unique_actives_project_context));
-  // Attempt to log a UniqueActivesEvent for |kEventsOccurredMetricReportId|,
-  // which is not in |kUniqueActivesMetricDefinitions|. Check that the result
-  // is |kInvalidArguments|.
+  // Attempt to log a UniqueActivesEvent for
+  // |kEventsOccurredMetricReportId|, which is not in
+  // |kUniqueActivesMetricDefinitions|. Check that the result is
+  // |kInvalidArguments|.
   auto noise_free_project_context =
       MakeProjectContext(kNoiseFreeUniqueActivesMetricDefinitions);
   EventRecord bad_event_record;
@@ -689,7 +709,8 @@ TEST_F(EventAggregatorTest, LogBadEvents) {
 // Tests that the LocalAggregateStore is updated as expected when
 // EventAggregator::LogUniqueActivesEvent() is called with valid arguments;
 // i.e., with a report ID associated to an existing key of the
-// LocalAggregateStore, and with an EventRecord which wraps an OccurrenceEvent.
+// LocalAggregateStore, and with an EventRecord which wraps an
+// OccurrenceEvent.
 //
 // Logs some valid events each day for 35 days, checking the contents of the
 // LocalAggregateStore each day.
@@ -698,8 +719,8 @@ TEST_F(UniqueActivesEventAggregatorTest, LogUniqueActivesEvents) {
   uint32_t num_days = 35;
   for (uint32_t offset = 0; offset < num_days; offset++) {
     // Log an event for the FeaturesActive_UniqueDevices report of
-    // |kUniqueActivesMetricDefinitions| with event code 0. Check the contents
-    // of the LocalAggregateStore.
+    // |kUniqueActivesMetricDefinitions| with event code 0. Check the
+    // contents of the LocalAggregateStore.
     EXPECT_EQ(kOK, LogUniqueActivesEvent(kFeaturesActiveMetricReportId,
                                          kStartDayIndex + offset, 0u,
                                          &logged_activity));
@@ -710,8 +731,8 @@ TEST_F(UniqueActivesEventAggregatorTest, LogUniqueActivesEvents) {
                                          kStartDayIndex + offset, 0u,
                                          &logged_activity));
     EXPECT_TRUE(CheckAggregateStore(logged_activity, kStartDayIndex));
-    // Log several more events for various valid reports and event codes. Check
-    // the contents of the LocalAggregateStore.
+    // Log several more events for various valid reports and event codes.
+    // Check the contents of the LocalAggregateStore.
     EXPECT_EQ(kOK, LogUniqueActivesEvent(kDeviceBootsMetricReportId,
                                          kStartDayIndex + offset, 0u,
                                          &logged_activity));
@@ -727,9 +748,10 @@ TEST_F(UniqueActivesEventAggregatorTest, LogUniqueActivesEvents) {
 
 // Tests the method EventAggregator::GarbageCollect().
 //
-// For each value of N in the range [0, 34], logs some UniqueActivesEvents each
-// day for N consecutive days and then garbage-collect the LocalAggregateStore.
-// After garbage collection, verifies the contents of the LocalAggregateStore.
+// For each value of N in the range [0, 34], logs some UniqueActivesEvents
+// each day for N consecutive days and then garbage-collect the
+// LocalAggregateStore. After garbage collection, verifies the contents of
+// the LocalAggregateStore.
 TEST_F(UniqueActivesEventAggregatorTest, GarbageCollect) {
   uint32_t max_days_before_gc = 35;
   for (uint32_t days_before_gc = 0; days_before_gc < max_days_before_gc;
@@ -759,9 +781,9 @@ TEST_F(UniqueActivesEventAggregatorTest, GarbageCollect) {
   }
 }
 
-// Tests that EventAggregator::GenerateObservations() returns a positive status
-// and that the expected number of Observations is generated when no Events have
-// been logged to the EventAggregator.
+// Tests that EventAggregator::GenerateObservations() returns a positive
+// status and that the expected number of Observations is generated when no
+// Events have been logged to the EventAggregator.
 TEST_F(UniqueActivesEventAggregatorTest, GenerateObservationsNoEvents) {
   EXPECT_EQ(kOK, event_aggregator_->GenerateObservations(kStartDayIndex));
 
@@ -771,17 +793,18 @@ TEST_F(UniqueActivesEventAggregatorTest, GenerateObservationsNoEvents) {
       update_recipient_.get()));
 }
 
-// Tests that EventAggregator::GenerateObservations() returns a positive status
-// and that the expected number of Observations is generated after some
-// UniqueActivesEvents have been logged, without any garbage collection.
+// Tests that EventAggregator::GenerateObservations() returns a positive
+// status and that the expected number of Observations is generated after
+// some UniqueActivesEvents have been logged, without any garbage
+// collection.
 //
 // For 35 days, logs 2 events each day for the ErrorsOccurred_UniqueDevices
 // report and 2 events for the FeaturesActive_UniqueDevices report, all
-// with event type index 0.
+// with event code 0.
 //
-// Each day following the first day, calls GenerateObservations() with the day
-// index of the previous day. Checks that a positive status is returned and
-// that the FakeObservationStore has received the expected number of new
+// Each day following the first day, calls GenerateObservations() with the
+// day index of the previous day. Checks that a positive status is returned
+// and that the FakeObservationStore has received the expected number of new
 // observations for each locally aggregated report ID in
 // |kUniqueActivesMetricDefinitions|.
 TEST_F(UniqueActivesEventAggregatorTest, GenerateObservations) {
@@ -814,20 +837,21 @@ TEST_F(UniqueActivesEventAggregatorTest, GenerateObservations) {
 }
 
 // Tests that GenerateObservations() returns a positive status and that the
-// expected number of Observations is generated after some UniqueActivesEvents
-// have been logged, in the presence of daily garbage collection.
+// expected number of Observations is generated after some
+// UniqueActivesEvents have been logged, in the presence of daily garbage
+// collection.
 //
 // For 35 days, logs 2 events each day for the ErrorsOccurred_UniqueDevices
 // report and 2 events for the FeaturesActive_UniqueDevices report, all
-// with event type index 0.
+// with event code 0.
 //
 // Each day following the first day, calls GenerateObservations() and then
-// GarbageCollect() with the day index of the current day. Checks that positive
-// statuses are returned and that the FakeObservationStore has received the
-// expected number of new observations for each locally aggregated report ID in
-// |kUniqueActivesMetricDefinitions|.
+// GarbageCollect() with the day index of the current day. Checks that
+// positive statuses are returned and that the FakeObservationStore has
+// received the expected number of new observations for each locally
+// aggregated report ID in |kUniqueActivesMetricDefinitions|.
 TEST_F(UniqueActivesEventAggregatorTest,
-       GenerateObservationWithGarbageCollection) {
+       GenerateObservationsWithGarbageCollection) {
   int num_days = 35;
   std::vector<Observation2> observations(0);
   for (uint32_t day_index = kStartDayIndex;
@@ -858,67 +882,150 @@ TEST_F(UniqueActivesEventAggregatorTest,
   EXPECT_EQ(kOK, event_aggregator_->GarbageCollect(kStartDayIndex + num_days));
 }
 
+// Tests that GenerateObservations() returns a positive status and that the
+// expected number of Observations is generated when a positive number of
+// days are backfilled, without any garbage collection.
+//
+// Sets the |backfill_days_| field of the EventAggregator to 3. For 35 days,
+// logs 2 events each day for the SomeErrorsOccurred_UniqueDevices report
+// and 2 events for the SomeFeaturesActive_Unique_Devices report, all with
+// event code 0.
+//
+// Calls GenerateObservations() on the 1st through 5th and the 7th out of
+// every 10. It is expected that 4 days' worth of Observations are generated on
+// the first day of every 10 (the day index for which GenerateObservations() was
+// called, plus 3 days of backfill), that 1 day's worth of Observations
+// are generated on the 2nd through 5th day of every 10, that 2 days'
+// worth of Observations are generated on the 7th day of every 10 (the
+// day index for which GenerateObservations() was called, plus 1 day of
+// backfill), and that no Observations are generated on the remaining days.
+TEST_F(UniqueActivesEventAggregatorTest, GenerateObservationsWithBackfill) {
+  // Set |backfill_days_| to 3.
+  size_t backfill_days = 3;
+  SetBackfillDays(backfill_days);
+  // Starting on kStartDayIndex, log 2 events each day for 35 days. Call
+  // GenerateObservations() on the first 5 day indices, and the 7th, out of
+  // every 10.
+  for (uint32_t day_index = kStartDayIndex; day_index < kStartDayIndex + 35;
+       day_index++) {
+    for (int i = 0; i < 2; i++) {
+      EXPECT_EQ(kOK, LogUniqueActivesEvent(kErrorsOccurredMetricReportId,
+                                           day_index, 0u));
+      EXPECT_EQ(kOK, LogUniqueActivesEvent(kFeaturesActiveMetricReportId,
+                                           day_index, 0u));
+    }
+    auto num_obs_before = observation_store_->messages_received.size();
+    if ((day_index - kStartDayIndex) % 10 < 5 ||
+        (day_index - kStartDayIndex) % 10 == 6) {
+      EXPECT_EQ(kOK, event_aggregator_->GenerateObservations(day_index));
+    }
+    auto num_obs_after = observation_store_->messages_received.size();
+    EXPECT_GE(num_obs_after, num_obs_before);
+    // Check that the expected daily number of Observations was generated.
+    switch ((day_index - kStartDayIndex) % 10) {
+      case 0:
+        EXPECT_EQ(
+            kUniqueActivesExpectedParams.daily_num_obs * (backfill_days + 1),
+            num_obs_after - num_obs_before);
+        break;
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+        EXPECT_EQ(kUniqueActivesExpectedParams.daily_num_obs,
+                  num_obs_after - num_obs_before);
+        break;
+      case 6:
+        EXPECT_EQ(kUniqueActivesExpectedParams.daily_num_obs * 2,
+                  num_obs_after - num_obs_before);
+        break;
+      default:
+        EXPECT_EQ(num_obs_after, num_obs_before);
+    }
+  }
+}
+
+// Tests that GenerateObservations() returns a positive status and that the
+// expected number of Observations is generated when a positive number of
+// days are backfilled, with garbage collection.
+//
+// Sets the |backfill_days_| field of the EventAggregator to 3. For 35 days,
+// logs 2 events each day for the SomeErrorsOccurred_UniqueDevices report
+// and 2 events for the SomeFeaturesActive_Unique_Devices report, all with
+// event code 0.
+//
+// Calls GenerateObservations() on the 1st through 5th and the 7th out of
+// every 10. It is expected that 4 days' worth of Observations are generated on
+// the first day of every 10 (the day index for which GenerateObservations() was
+// called, plus 3 days of backfill), that 1 day's worth of Observations
+// are generated on the 2nd through 5th day of every 10, that 2 days'
+// worth of Observations are generated on the 7th day of every 10 (the
+// day index for which GenerateObservations() was called, plus 1 day of
+// backfill), and that no Observations are generated on the remaining days.
+TEST_F(UniqueActivesEventAggregatorTest,
+       GenerateObservationsWithBackfillAndGc) {
+  // Set |backfill_days_| to 3.
+  size_t backfill_days = 3;
+  SetBackfillDays(backfill_days);
+  // Starting on kStartDayIndex, log 2 events each day for 35 days. Call
+  // GenerateObservations() on the first 5 day indices, and the 7th, out of
+  // every 10.
+  for (uint32_t day_index = kStartDayIndex; day_index < kStartDayIndex + 35;
+       day_index++) {
+    for (int i = 0; i < 2; i++) {
+      EXPECT_EQ(kOK, LogUniqueActivesEvent(kErrorsOccurredMetricReportId,
+                                           day_index, 0u));
+      EXPECT_EQ(kOK, LogUniqueActivesEvent(kFeaturesActiveMetricReportId,
+                                           day_index, 0u));
+    }
+    auto num_obs_before = observation_store_->messages_received.size();
+    if ((day_index - kStartDayIndex) % 10 < 5 ||
+        (day_index - kStartDayIndex) % 10 == 6) {
+      EXPECT_EQ(kOK, event_aggregator_->GenerateObservations(day_index));
+      EXPECT_EQ(kOK, event_aggregator_->GarbageCollect(day_index));
+    }
+    auto num_obs_after = observation_store_->messages_received.size();
+    EXPECT_GE(num_obs_after, num_obs_before);
+    // Check that the expected daily number of Observations was generated.
+    switch ((day_index - kStartDayIndex) % 10) {
+      case 0:
+        EXPECT_EQ(
+            kUniqueActivesExpectedParams.daily_num_obs * (backfill_days + 1),
+            num_obs_after - num_obs_before);
+        break;
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+        EXPECT_EQ(kUniqueActivesExpectedParams.daily_num_obs,
+                  num_obs_after - num_obs_before);
+        break;
+      case 6:
+        EXPECT_EQ(kUniqueActivesExpectedParams.daily_num_obs * 2,
+                  num_obs_after - num_obs_before);
+        break;
+      default:
+        EXPECT_EQ(num_obs_after, num_obs_before);
+    }
+  }
+}
+
 // Checks that UniqueActivesObservations with the expected values (i.e.,
-// non-active for all window sizes and event types) are generated when no Events
-// have been logged to the EventAggregator.
+// non-active for all window sizes and event codes) are generated when no
+// Events have been logged to the EventAggregator.
 TEST_F(NoiseFreeUniqueActivesEventAggregatorTest,
        CheckObservationValuesNoEvents) {
   EXPECT_EQ(kOK, event_aggregator_->GenerateObservations(kStartDayIndex));
-
-  auto expected_activity =
-      MakeNullExpectedActivity(kNoiseFreeUniqueActivesExpectedParams);
-
+  auto expected_activity = MakeNullExpectedActivity(
+      kNoiseFreeUniqueActivesExpectedParams, kStartDayIndex);
   EXPECT_TRUE(CheckUniqueActivesObservations(
-      expected_activity, kNoiseFreeUniqueActivesExpectedParams,
-      observation_store_.get(), update_recipient_.get()));
+      expected_activity, observation_store_.get(), update_recipient_.get()));
 }
 
-// Checks that UniqueActivesObservations with the expected values are generated
-// when some events have been logged for a UNIQUE_N_DAY_ACTIVES report for over
-// multiple days, without garbage collection.
-//
-// Logs events for the SomeEventsOccurred_UniqueDevices report (whose parent
-// metric has max_event_type_index = 4) for 10 days, according to the following
-// pattern:
-//
-// * Never log event type 0.
-// * On the i-th day (0-indexed) of logging, log an event for event type k,
-// 1 <= k < 5, if 3*k divides i.
-//
-// Each day following the first day, generates Observations for the previous
-// day index and check them against the expected set of Observations. Also
-// generates and check Observations for the last day of logging.
-//
-// The SomeEventsOccurred_UniqueDevices report has window sizes 1 and 7, and
-// the expected pattern of those Observations' values on the i-th day is:
-//
-// (i, window size)            true for event types
-// ------------------------------------------------------
-// (0, 1)                           1, 2, 3, 4
-// (0, 7)                           1, 2, 3, 4
-// (1, 1)                          ---
-// (1, 7)                           1, 2, 3, 4
-// (2, 1)                          ---
-// (2, 7)                           1, 2, 3, 4
-// (3, 1)                           1
-// (3, 7)                           1, 2, 3, 4
-// (4, 1)                          ---
-// (4, 7)                           1, 2, 3, 4
-// (5, 1)                          ---
-// (5, 7)                           1, 2, 3, 4
-// (6, 1)                           1, 2
-// (6, 7)                           1, 2, 3, 4
-// (7, 1)                          ---
-// (7, 7)                           1, 2
-// (8, 1)                          ---
-// (8, 7)                           1, 2
-// (9, 1)                           1, 3
-// (9, 7)                           1, 2, 3
-// All Observations for all other locally aggregated reports should be
-// observations of non-occurrence.
+// TODO(pesk): comment
 TEST_F(NoiseFreeUniqueActivesEventAggregatorTest,
        CheckObservationValuesSingleDay) {
-  // Log several events.
+  // Log several events on |kStartDayIndex|.
   EXPECT_EQ(kOK, LogUniqueActivesEvent(kFeaturesActiveMetricReportId,
                                        kStartDayIndex, 0u));
   EXPECT_EQ(kOK, LogUniqueActivesEvent(kFeaturesActiveMetricReportId,
@@ -929,95 +1036,33 @@ TEST_F(NoiseFreeUniqueActivesEventAggregatorTest,
   EXPECT_EQ(kOK, event_aggregator_->GenerateObservations(kStartDayIndex));
 
   // Form the expected activity map.
-  auto expected_activity =
-      MakeNullExpectedActivity(kNoiseFreeUniqueActivesExpectedParams);
-  expected_activity[kFeaturesActiveMetricReportId] = {
+  auto expected_activity = MakeNullExpectedActivity(
+      kNoiseFreeUniqueActivesExpectedParams, kStartDayIndex);
+  expected_activity.at(
+      std::make_pair(kFeaturesActiveMetricReportId, kStartDayIndex)) = {
       {1, {true, false, false, false, false}},
       {7, {true, false, false, false, false}},
       {30, {true, false, false, false, false}}};
-  expected_activity[kEventsOccurredMetricReportId] = {
+  expected_activity.at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex)) = {
       {1, {false, true, false, false, false}},
       {7, {false, true, false, false, false}}};
 
   // Check the contents of the FakeObservationStore.
   EXPECT_TRUE(CheckUniqueActivesObservations(
-      expected_activity, kNoiseFreeUniqueActivesExpectedParams,
-      observation_store_.get(), update_recipient_.get()));
+      expected_activity, observation_store_.get(), update_recipient_.get()));
 }
 
-TEST_F(NoiseFreeUniqueActivesEventAggregatorTest,
-       CheckObservationValuesMultiDay) {
-  // Generate expected activity maps for the 10 days of logging.
-  uint32_t num_days = 10;
-  std::vector<ExpectedActivity> expected_activity(num_days);
-  for (uint32_t offset = 0; offset < num_days; offset++) {
-    expected_activity[offset] =
-        MakeNullExpectedActivity(kNoiseFreeUniqueActivesExpectedParams);
-  }
-  expected_activity[0][kEventsOccurredMetricReportId] = {
-      {1, {false, true, true, true, true}},
-      {7, {false, true, true, true, true}}};
-  expected_activity[1][kEventsOccurredMetricReportId] = {
-      {1, {false, false, false, false, false}},
-      {7, {false, true, true, true, true}}};
-  expected_activity[2][kEventsOccurredMetricReportId] = {
-      {1, {false, false, false, false, false}},
-      {7, {false, true, true, true, true}}};
-  expected_activity[3][kEventsOccurredMetricReportId] = {
-      {1, {false, true, false, false, false}},
-      {7, {false, true, true, true, true}}};
-  expected_activity[4][kEventsOccurredMetricReportId] = {
-      {1, {false, false, false, false, false}},
-      {7, {false, true, true, true, true}}};
-  expected_activity[5][kEventsOccurredMetricReportId] = {
-      {1, {false, false, false, false, false}},
-      {7, {false, true, true, true, true}}};
-  expected_activity[6][kEventsOccurredMetricReportId] = {
-      {1, {false, true, true, false, false}},
-      {7, {false, true, true, true, true}}};
-  expected_activity[7][kEventsOccurredMetricReportId] = {
-      {1, {false, false, false, false, false}},
-      {7, {false, true, true, false, false}}};
-  expected_activity[8][kEventsOccurredMetricReportId] = {
-      {1, {false, false, false, false, false}},
-      {7, {false, true, true, false, false}}};
-  expected_activity[9][kEventsOccurredMetricReportId] = {
-      {1, {false, true, false, true, false}},
-      {7, {false, true, true, true, false}}};
-
-  for (uint32_t offset = 0; offset < num_days; offset++) {
-    for (uint32_t event_code = 1;
-         event_code < kNoiseFreeUniqueActivesExpectedParams.num_event_codes.at(
-                          kEventsOccurredMetricReportId);
-         event_code++) {
-      if (offset % (3 * event_code) == 0) {
-        EXPECT_EQ(kOK,
-                  LogUniqueActivesEvent(kEventsOccurredMetricReportId,
-                                        kStartDayIndex + offset, event_code));
-      }
-    }
-    // Clear the FakeObservationStore.
-    ResetObservationStore();
-    // Generate locally aggregated Observations.
-    EXPECT_EQ(kOK,
-              event_aggregator_->GenerateObservations(kStartDayIndex + offset));
-    // Check the generated Observations against the expectation.
-    EXPECT_TRUE(CheckUniqueActivesObservations(
-        expected_activity[offset], kNoiseFreeUniqueActivesExpectedParams,
-        observation_store_.get(), update_recipient_.get()));
-  }
-}
-
-// Checks that UniqueActivesObservations with the expected values are generated
-// when some events have been logged for a UNIQUE_N_DAY_ACTIVES report for over
-// multiple days, with daily garbage collection.
+// Checks that UniqueActivesObservations with the expected values are
+// generated when some events have been logged for a UNIQUE_N_DAY_ACTIVES
+// report for over multiple days, without garbage collection.
 //
 // Logs events for the SomeEventsOccurred_UniqueDevices report (whose parent
-// metric has max_event_type_index = 4) for 10 days, according to the following
+// metric has max_event_code = 4) for 10 days, according to the following
 // pattern:
 //
-// * Never log event type 0.
-// * On the i-th day (0-indexed) of logging, log an event for event type k,
+// * Never log event code 0.
+// * On the i-th day (0-indexed) of logging, log an event for event code k,
 // 1 <= k < 5, if 3*k divides i.
 //
 // Each day following the first day, generates Observations for the previous
@@ -1027,7 +1072,7 @@ TEST_F(NoiseFreeUniqueActivesEventAggregatorTest,
 // The SomeEventsOccurred_UniqueDevices report has window sizes 1 and 7, and
 // the expected pattern of those Observations' values on the i-th day is:
 //
-// (i, window size)            true for event types
+// (i, window size)            true for event codes
 // ------------------------------------------------------
 // (0, 1)                           1, 2, 3, 4
 // (0, 7)                           1, 2, 3, 4
@@ -1052,42 +1097,52 @@ TEST_F(NoiseFreeUniqueActivesEventAggregatorTest,
 // All Observations for all other locally aggregated reports should be
 // observations of non-occurrence.
 TEST_F(NoiseFreeUniqueActivesEventAggregatorTest,
-       CheckObservationValuesMultiDayWithGarbageCollection) {
+       CheckObservationValuesMultiDay) {
   // Generate expected activity maps for the 10 days of logging.
   uint32_t num_days = 10;
   std::vector<ExpectedActivity> expected_activity(num_days);
   for (uint32_t offset = 0; offset < num_days; offset++) {
-    expected_activity[offset] =
-        MakeNullExpectedActivity(kNoiseFreeUniqueActivesExpectedParams);
+    expected_activity[offset] = MakeNullExpectedActivity(
+        kNoiseFreeUniqueActivesExpectedParams, kStartDayIndex + offset);
   }
-  expected_activity[0][kEventsOccurredMetricReportId] = {
+  expected_activity[0].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex)) = {
       {1, {false, true, true, true, true}},
       {7, {false, true, true, true, true}}};
-  expected_activity[1][kEventsOccurredMetricReportId] = {
+  expected_activity[1].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 1)) = {
       {1, {false, false, false, false, false}},
       {7, {false, true, true, true, true}}};
-  expected_activity[2][kEventsOccurredMetricReportId] = {
+  expected_activity[2].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 2)) = {
       {1, {false, false, false, false, false}},
       {7, {false, true, true, true, true}}};
-  expected_activity[3][kEventsOccurredMetricReportId] = {
+  expected_activity[3].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 3)) = {
       {1, {false, true, false, false, false}},
       {7, {false, true, true, true, true}}};
-  expected_activity[4][kEventsOccurredMetricReportId] = {
+  expected_activity[4].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 4)) = {
       {1, {false, false, false, false, false}},
       {7, {false, true, true, true, true}}};
-  expected_activity[5][kEventsOccurredMetricReportId] = {
+  expected_activity[5].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 5)) = {
       {1, {false, false, false, false, false}},
       {7, {false, true, true, true, true}}};
-  expected_activity[6][kEventsOccurredMetricReportId] = {
+  expected_activity[6].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 6)) = {
       {1, {false, true, true, false, false}},
       {7, {false, true, true, true, true}}};
-  expected_activity[7][kEventsOccurredMetricReportId] = {
+  expected_activity[7].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 7)) = {
       {1, {false, false, false, false, false}},
       {7, {false, true, true, false, false}}};
-  expected_activity[8][kEventsOccurredMetricReportId] = {
+  expected_activity[8].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 8)) = {
       {1, {false, false, false, false, false}},
       {7, {false, true, true, false, false}}};
-  expected_activity[9][kEventsOccurredMetricReportId] = {
+  expected_activity[9].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 9)) = {
       {1, {false, true, false, true, false}},
       {7, {false, true, true, true, false}}};
 
@@ -1108,14 +1163,367 @@ TEST_F(NoiseFreeUniqueActivesEventAggregatorTest,
     EXPECT_EQ(kOK,
               event_aggregator_->GenerateObservations(kStartDayIndex + offset));
     // Check the generated Observations against the expectation.
-    EXPECT_TRUE(CheckUniqueActivesObservations(
-        expected_activity[offset], kNoiseFreeUniqueActivesExpectedParams,
-        observation_store_.get(), update_recipient_.get()));
+    EXPECT_TRUE(CheckUniqueActivesObservations(expected_activity[offset],
+                                               observation_store_.get(),
+                                               update_recipient_.get()));
+  }
+}
+
+// Checks that UniqueActivesObservations with the expected values are generated
+// when some events have been logged for a UNIQUE_N_DAY_ACTIVES report for over
+// multiple days, with daily garbage collection.
+//
+// Logs events for the SomeEventsOccurred_UniqueDevices report (whose
+// parent metric has max_event_code = 4) for 10 days, according to
+// the following pattern:
+//
+// * Never log event code 0.
+// * On the i-th day (0-indexed) of logging, log an event for event
+// code k, 1 <= k < 5, if 3*k divides i.
+//
+// Each day following the first day, generates Observations for the
+// previous day index and check them against the expected set of
+// Observations. Also generates and check Observations for the last
+// day of logging.
+//
+// The SomeEventsOccurred_UniqueDevices report has window sizes 1
+// and 7, and the expected pattern of those Observations' values on
+// the i-th day is:
+//
+// (i, window size)            true for event codes
+// ------------------------------------------------------
+// (0, 1)                           1, 2, 3, 4
+// (0, 7)                           1, 2, 3, 4
+// (1, 1)                          ---
+// (1, 7)                           1, 2, 3, 4
+// (2, 1)                          ---
+// (2, 7)                           1, 2, 3, 4
+// (3, 1)                           1
+// (3, 7)                           1, 2, 3, 4
+// (4, 1)                          ---
+// (4, 7)                           1, 2, 3, 4
+// (5, 1)                          ---
+// (5, 7)                           1, 2, 3, 4
+// (6, 1)                           1, 2
+// (6, 7)                           1, 2, 3, 4
+// (7, 1)                          ---
+// (7, 7)                           1, 2
+// (8, 1)                          ---
+// (8, 7)                           1, 2
+// (9, 1)                           1, 3
+// (9, 7)                           1, 2, 3
+// All Observations for all other locally aggregated reports should
+// be observations of non-occurrence.
+TEST_F(NoiseFreeUniqueActivesEventAggregatorTest,
+       CheckObservationValuesMultiDayWithGarbageCollection) {
+  // Generate expected activity maps for the 10 days of logging.
+  uint32_t num_days = 10;
+  std::vector<ExpectedActivity> expected_activity(num_days);
+  for (uint32_t offset = 0; offset < num_days; offset++) {
+    expected_activity[offset] = MakeNullExpectedActivity(
+        kNoiseFreeUniqueActivesExpectedParams, kStartDayIndex + offset);
+  }
+  expected_activity[0].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex)) = {
+      {1, {false, true, true, true, true}},
+      {7, {false, true, true, true, true}}};
+  expected_activity[1].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 1)) = {
+      {1, {false, false, false, false, false}},
+      {7, {false, true, true, true, true}}};
+  expected_activity[2].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 2)) = {
+      {1, {false, false, false, false, false}},
+      {7, {false, true, true, true, true}}};
+  expected_activity[3].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 3)) = {
+      {1, {false, true, false, false, false}},
+      {7, {false, true, true, true, true}}};
+  expected_activity[4].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 4)) = {
+      {1, {false, false, false, false, false}},
+      {7, {false, true, true, true, true}}};
+  expected_activity[5].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 5)) = {
+      {1, {false, false, false, false, false}},
+      {7, {false, true, true, true, true}}};
+  expected_activity[6].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 6)) = {
+      {1, {false, true, true, false, false}},
+      {7, {false, true, true, true, true}}};
+  expected_activity[7].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 7)) = {
+      {1, {false, false, false, false, false}},
+      {7, {false, true, true, false, false}}};
+  expected_activity[8].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 8)) = {
+      {1, {false, false, false, false, false}},
+      {7, {false, true, true, false, false}}};
+  expected_activity[9].at(
+      std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex + 9)) = {
+      {1, {false, true, false, true, false}},
+      {7, {false, true, true, true, false}}};
+
+  for (uint32_t offset = 0; offset < num_days; offset++) {
+    for (uint32_t event_code = 1;
+         event_code < kNoiseFreeUniqueActivesExpectedParams.num_event_codes.at(
+                          kEventsOccurredMetricReportId);
+         event_code++) {
+      if (offset % (3 * event_code) == 0) {
+        EXPECT_EQ(kOK,
+                  LogUniqueActivesEvent(kEventsOccurredMetricReportId,
+                                        kStartDayIndex + offset, event_code));
+      }
+    }
+    // Clear the FakeObservationStore.
+    ResetObservationStore();
+    // Generate locally aggregated Observations.
+    EXPECT_EQ(kOK,
+              event_aggregator_->GenerateObservations(kStartDayIndex + offset));
+    // Check the generated Observations against the expectation.
+    EXPECT_TRUE(CheckUniqueActivesObservations(expected_activity[offset],
+                                               observation_store_.get(),
+                                               update_recipient_.get()));
     // Garbage collect for the next day index.
     EXPECT_EQ(kOK,
               event_aggregator_->GarbageCollect(kStartDayIndex + offset + 1));
   }
 }
+
+// Tests that GenerateObservations() returns a positive status and that the
+// expected number of Observations is generated when a positive number of
+// days are backfilled, without any garbage collection.
+//
+// Sets the |backfill_days_| field of the EventAggregator to 3. For i = 0 to i =
+// 7, logs events according to the following pattern:
+//
+// * Log event code i on day kStartDayIndex + i and kStartDayIndex + 2*i.
+//
+// Calls GenerateObservations() on the 1st through 5th and the 8th. It is
+// expected that 4 days' worth of Observations are generated on the first day
+// (the day index for which GenerateObservations() was called, plus 3 days of
+// backfill), that 1 day's worth of Observations are generated on the 2nd
+// through 5th day, that 3 days' worth of Observations are generated
+// on the 8th day (the day index for which GenerateObservations()
+// was called, plus 2 days of backfill), and that no Observations are generated
+// on the remaining days.
+//
+// The expected values of the Observations for the i-th day of logging are:
+//
+// (i, window size)                      true for event codes
+// -------------------------------------------------------------------------
+// (0, 1)                           0
+// (0, 7)                           0
+// (1, 1)                           1
+// (1, 7)                           0, 1
+// (2, 1)                           1, 2
+// (2, 7)                           0, 1, 2
+// (3, 1)                           3
+// (3, 7)                           0, 1, 2, 3
+// (4, 1)                           2, 4
+// (4, 7)                           0, 1, 2, 3, 4
+// (5, 1)                          ---
+// (5, 7)                           0, 1, 2, 3, 4
+// (6, 1)                           3
+// (6, 7)                           0, 1, 2, 3, 4
+// (7, 1)                          ---
+// (7, 7)                           1, 2, 3, 4
+// All Observations for all other locally aggregated reports should be
+// observations of non-occurrence.
+TEST_F(NoiseFreeUniqueActivesEventAggregatorTest,
+       CheckObservationValuesWithBackfill) {
+  // Set |backfill_days_| to 3.
+  size_t backfill_days = 3;
+  SetBackfillDays(backfill_days);
+  // Log events for 10 days. Call GenerateObservations() on the first 5 day
+  // indices, and the 8th.
+  for (uint32_t offset = 0; offset < 8; offset++) {
+    ResetObservationStore();
+    for (uint32_t event_code = 0;
+         event_code < kNoiseFreeUniqueActivesExpectedParams.num_event_codes.at(
+                          kEventsOccurredMetricReportId);
+         event_code++) {
+      if (event_code == offset || (2 * event_code) == offset) {
+        EXPECT_EQ(kOK,
+                  LogUniqueActivesEvent(kEventsOccurredMetricReportId,
+                                        kStartDayIndex + offset, event_code));
+      }
+    }
+    if (offset < 5 || offset == 7) {
+      EXPECT_EQ(kOK, event_aggregator_->GenerateObservations(kStartDayIndex +
+                                                             offset));
+    }
+    // Make the set of Observations which are expected to be generated on
+    // |kStartDayIndex + offset| and check it against the contents of the
+    // FakeObservationStore.
+    ExpectedActivity expected_activity;
+    switch (offset) {
+      case 0: {
+        for (uint32_t day_index = kStartDayIndex - backfill_days;
+             day_index <= kStartDayIndex; day_index++) {
+          for (const auto& pair : MakeNullExpectedActivity(
+                   kNoiseFreeUniqueActivesExpectedParams, day_index)) {
+            expected_activity.insert(pair);
+          }
+        }
+        expected_activity.at(
+            std::make_pair(kEventsOccurredMetricReportId, kStartDayIndex)) = {
+            {1, {true, false, false, false, false}},
+            {7, {true, false, false, false, false}}};
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_activity,
+                                                   observation_store_.get(),
+                                                   update_recipient_.get()));
+        break;
+      }
+      case 1: {
+        expected_activity = MakeNullExpectedActivity(
+            kNoiseFreeUniqueActivesExpectedParams, kStartDayIndex + 1);
+        expected_activity.at(std::make_pair(kEventsOccurredMetricReportId,
+                                            kStartDayIndex + 1)) = {
+            {1, {false, true, false, false, false}},
+            {7, {true, true, false, false, false}}};
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_activity,
+                                                   observation_store_.get(),
+                                                   update_recipient_.get()));
+        break;
+      }
+      case 2: {
+        expected_activity = MakeNullExpectedActivity(
+            kNoiseFreeUniqueActivesExpectedParams, kStartDayIndex + 2);
+        expected_activity.at(std::make_pair(kEventsOccurredMetricReportId,
+                                            kStartDayIndex + 2)) = {
+            {1, {false, true, true, false, false}},
+            {7, {true, true, true, false, false}}};
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_activity,
+                                                   observation_store_.get(),
+                                                   update_recipient_.get()));
+        break;
+      }
+      case 3: {
+        expected_activity = MakeNullExpectedActivity(
+            kNoiseFreeUniqueActivesExpectedParams, kStartDayIndex + 3);
+        expected_activity.at(std::make_pair(kEventsOccurredMetricReportId,
+                                            kStartDayIndex + 3)) = {
+            {1, {false, false, false, true, false}},
+            {7, {true, true, true, true, false}}};
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_activity,
+                                                   observation_store_.get(),
+                                                   update_recipient_.get()));
+        break;
+      }
+      case 4: {
+        expected_activity = MakeNullExpectedActivity(
+            kNoiseFreeUniqueActivesExpectedParams, kStartDayIndex + 4);
+        expected_activity.at(std::make_pair(kEventsOccurredMetricReportId,
+                                            kStartDayIndex + 4)) = {
+            {1, {false, false, true, false, true}},
+            {7, {true, true, true, true, true}}};
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_activity,
+                                                   observation_store_.get(),
+                                                   update_recipient_.get()));
+        break;
+      }
+      case 7: {
+        for (uint32_t day_index = kStartDayIndex + 5;
+             day_index <= kStartDayIndex + 7; day_index++) {
+          for (const auto& pair : MakeNullExpectedActivity(
+                   kNoiseFreeUniqueActivesExpectedParams, day_index)) {
+            expected_activity.insert(pair);
+          }
+        }
+        expected_activity.at(std::make_pair(kEventsOccurredMetricReportId,
+                                            kStartDayIndex + 5)) = {
+            {1, {false, false, false, false, false}},
+            {7, {true, true, true, true, true}}};
+        expected_activity.at(std::make_pair(kEventsOccurredMetricReportId,
+                                            kStartDayIndex + 6)) = {
+            {1, {false, false, false, true, false}},
+            {7, {true, true, true, true, true}}};
+        expected_activity.at(std::make_pair(kEventsOccurredMetricReportId,
+                                            kStartDayIndex + 7)) = {
+            {1, {false, false, false, false, false}},
+            {7, {false, true, true, true, true}}};
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_activity,
+                                                   observation_store_.get(),
+                                                   update_recipient_.get()));
+        break;
+      }
+      default:
+        EXPECT_TRUE(CheckUniqueActivesObservations(expected_activity,
+                                                   observation_store_.get(),
+                                                   update_recipient_.get()));
+    }
+  }
+}
+
+// // Tests that GenerateObservations() returns a positive status and that the
+// // expected number of Observations is generated when a positive number of
+// // days are backfilled, with garbage collection.
+// //
+// // Sets the |backfill_days_| field of the EventAggregator to 3. For 35
+// days,
+// // logs 2 events each day for the SomeErrorsOccurred_UniqueDevices report
+// // and 2 events for the SomeFeaturesActive_Unique_Devices report, all with
+// // event code 0.
+// //
+// // Calls GenerateObservations() on the 1st through 5th and the 7th out of
+// // every 10. It is expected that 4 days' worth of Observations are
+// generated on
+// // the first day of every 10 (the day index for which
+// GenerateObservations() was
+// // called, plus 3 days of backfill), that 1 day's worth of Observations
+// // are generated on the 2nd through 5th day of every 10, that 2 days'
+// // worth of Observations are generated on the 7th day of every 10 (the
+// // day index for which GenerateObservations() was called, plus 1 day of
+// // backfill), and that no Observations are generated on the remaining days.
+// TEST_F(UniqueActivesEventAggregatorTest,
+//        CheckObservationValuesWithBackfillAndGc) {
+//   // Set |backfill_days_| to 3.
+//   size_t backfill_days = 3;
+//   SetBackfillDays(backfill_days);
+//   // Starting on kStartDayIndex, log 2 events each day for 35 days. Call
+//   // GenerateObservations() on the first 5 day indices, and the 7th, out of
+//   // every 10.
+//   for (uint32_t day_index = kStartDayIndex; day_index < kStartDayIndex +
+//   35;
+//        day_index++) {
+//     for (int i = 0; i < 2; i++) {
+//       EXPECT_EQ(kOK, LogUniqueActivesEvent(kErrorsOccurredMetricReportId,
+//                                            day_index, 0u));
+//       EXPECT_EQ(kOK, LogUniqueActivesEvent(kFeaturesActiveMetricReportId,
+//                                            day_index, 0u));
+//     }
+//     auto num_obs_before = observation_store_->messages_received.size();
+//     if ((day_index - kStartDayIndex) % 10 < 5 ||
+//         (day_index - kStartDayIndex) % 10 == 6) {
+//       EXPECT_EQ(kOK, event_aggregator_->GenerateObservations(day_index));
+//       EXPECT_EQ(kOK, event_aggregator_->GarbageCollect(day_index));
+//     }
+//     auto num_obs_after = observation_store_->messages_received.size();
+//     EXPECT_GE(num_obs_after, num_obs_before);
+//     // Check that the expected daily number of Observations was generated.
+//     switch ((day_index - kStartDayIndex) % 10) {
+//       case 0:
+//         EXPECT_EQ(
+//             kUniqueActivesExpectedParams.daily_num_obs * (backfill_days +
+//             1), num_obs_after - num_obs_before);
+//         break;
+//       case 1:
+//       case 2:
+//       case 3:
+//       case 4:
+//         EXPECT_EQ(kUniqueActivesExpectedParams.daily_num_obs,
+//                   num_obs_after - num_obs_before);
+//         break;
+//       case 6:
+//         EXPECT_EQ(kUniqueActivesExpectedParams.daily_num_obs * 2,
+//                   num_obs_after - num_obs_before);
+//         break;
+//       default:
+//         EXPECT_EQ(num_obs_after, num_obs_before);
+//     }
+//   }
+// }
 
 }  // namespace logger
 }  // namespace cobalt
