@@ -37,9 +37,12 @@ message LocalAggregateStore {
 message LocalAggregateStoreValue {
   // Keyed by event type index.
   map<uint32, DailyAggregates> by_event_type = 1;
+  // Keyed by event type index.
+  map<uint32, LastGenerated> last_gen_by_event_type = 2;
   // The configuration for the report represented by the LocalAggregationKey
   // of this LocalAggregateStoreValue.
-  AggregationConfig aggregation_config = 2;
+  AggregationConfig aggregation_config = 3;
+
 }
 
 message DailyAggregates {
@@ -63,4 +66,8 @@ message DailyAggregate {
 // a given day.
 message ActivityDailyAggregate {
   bool activity_indicator = 1;
+}
+
+message LastGenerated {
+  map<uint32, uint32> by_window_size = 1;
 }

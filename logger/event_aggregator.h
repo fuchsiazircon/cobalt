@@ -38,12 +38,18 @@ namespace logger {
 // TODO(pesk): Write the following worker thread.
 // In the future, a worker thread will do the following on a daily schedule:
 // (1) Call GenerateObservations() with the previous day's day index to generate
-// all Observations for rolling windows ending on that day index.
+// all Observations for rolling windows ending on that day index, as well as any
+// missing Observations for a specified number of days in the past.
 // (2) Call GarbageCollect() to delete daily aggregates which are not needed to
-// compute aggregates for any windows of interest.
+// compute aggregates for any windows of interest in the future.
 class EventAggregator {
  public:
   // Constructs an EventAggregator.
+  //
+  // An EventAggregator maintains daily aggregates of Events in a
+  // LocalAggregateStore, uses an Encoder to generate Observations for rolling
+  // windows ending on a specified day index, and writes the Observations to an
+  // ObservationStore using an ObservationWriter.
   //
   // encoder: the singleton instance of an Encoder on the system.
   //
@@ -51,9 +57,14 @@ class EventAggregator {
   // system.
   //
   // local_aggregate_store: a LocalAggregateStore proto message.
+  //
+  // backfill_days: the number of past days for which the EventAggregator
+  // generates and sends Observations, in addition to a requested day index. See
+  // the comment above EventAggregator::GenerateObservations for more detail.
   EventAggregator(const Encoder* encoder,
                   const ObservationWriter* observation_writer,
-                  LocalAggregateStore* local_aggregate_store);
+                  LocalAggregateStore* local_aggregate_store,
+                  const size_t backfill_days = 0);
 
   // Updates the EventAggregator's view of the set of locally aggregated report
   // configurations.
@@ -98,15 +109,29 @@ class EventAggregator {
   // LocalAggregateStore), for each event type index less than the parent
   // MetricDefinition's max_event_type_index, for the rolling window ending on
   // |day_index|.
+  //
+  // In addition, checks whether an Observation has been generated for each
+  // rolling window ending on each day up to |backfill_days_| before
+  // |day_index|, and generates any missing Observations.
+  //
+  // Does not generate duplicate Observations when called multiple times with
+  // the same day index.
   Status GenerateObservations(uint32_t day_index);
 
   // Removes from the LocalAggregateStore all daily aggregates which are too old
-  // to contribute to their parent report's largest rolling window on
-  // |day_index|.
+  // to contribute to their parent report's largest rolling window on the day
+  // which is |backfill_days| before |day_index|.
   Status GarbageCollect(uint32_t day_index);
 
  private:
   friend class LoggerTest;
+  friend class EventAggregatorTest;
+
+  // Sets the number of days of Observations to backfill. Increasing this number
+  // after data collection has begun will result in corrupted Observations
+  // for the number of days equal to the difference between the new value and
+  // the old value.
+  void set_backfill_days(size_t num_days) { backfill_days_ = num_days; }
 
   // For a fixed report of type UNIQUE_N_DAY_ACTIVES, generates an Observation
   // for each event type index, for each window size of the report, for the
@@ -117,24 +142,24 @@ class EventAggregator {
   // a given event type during the rolling window. In this case, the
   // UniqueActivesObservation contains a BasicRapporObservation which is a Basic
   // RAPPOR encoding of a zero bitvector of length |max_event_type_index|.
-  Status GenerateUniqueActivesObservations(
-      ::google::protobuf::Map<::google::protobuf::uint32, DailyAggregates>*
-          aggregates_by_day_index,
-      const ReportDefinition* report, const MetricRef metric_ref,
-      const uint32_t final_day_index,
-      const uint32_t max_event_type_index) const;
+  Status GenerateUniqueActivesObservations(const std::string& aggregation_key,
+                                           const MetricRef metric_ref,
+                                           const ReportDefinition* report,
+                                           const uint32_t max_event_type_index,
+                                           const uint32_t final_day_index);
 
   // Called by GenerateUniqueActivesObservations to generate a single
   // Observation.
   Status GenerateSingleUniqueActivesObservation(
       const MetricRef metric_ref, const ReportDefinition* report,
-      const uint32_t final_day_index, const uint32_t event_type_index,
-      const uint32_t max_event_type_index, bool was_active,
-      uint32_t window_size) const;
+      const uint32_t event_type_index, const uint32_t max_event_type_index,
+      const uint32_t window_size, const uint32_t final_day_index,
+      bool was_active) const;
 
   const Encoder* encoder_;
   const ObservationWriter* observation_writer_;
   LocalAggregateStore* local_aggregate_store_;
+  size_t backfill_days_;
 };
 
 }  // namespace logger
