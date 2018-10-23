@@ -40,22 +40,39 @@ namespace logger {
 // TODO(pesk): Write the following worker thread.
 // In the future, a worker thread will do the following on a daily schedule:
 // (1) Call GenerateObservations() with the previous day's day index to generate
-// all Observations for rolling windows ending on that day index.
+// all Observations for rolling windows ending on that day index, as well as any
+// missing Observations for a specified number of days in the past.
 // (2) Call GarbageCollect() to delete daily aggregates which are not needed to
-// compute aggregates for any windows of interest.
+// compute aggregates for any windows of interest in the future.
 class EventAggregator {
  public:
   // Constructs an EventAggregator.
+  //
+  // An EventAggregator maintains daily aggregates of Events in a
+  // LocalAggregateStore, uses an Encoder to generate Observations for rolling
+  // windows ending on a specified day index, and writes the Observations to an
+  // ObservationStore using an ObservationWriter.
   //
   // encoder: the singleton instance of an Encoder on the system.
   //
   // observation_writer: the singleton instance of an ObservationWriter on the
   // system.
   //
-  // local_aggregate_store: a LocalAggregateStore proto message.
+  // local_aggregate_store: a LocalAggregateStore proto message which stores
+  // aggregates of logged Events.
+  //
+  // history: an AggregatedObservationHistory proto message which stores the
+  // latest day index for which an Observation has been generated for each
+  // report, event code, and window size.
+  //
+  // backfill_days: the number of past days for which the EventAggregator
+  // generates and sends Observations, in addition to a requested day index. See
+  // the comment above EventAggregator::GenerateObservations for more detail.
   EventAggregator(const Encoder* encoder,
                   const ObservationWriter* observation_writer,
-                  LocalAggregateStore* local_aggregate_store);
+                  LocalAggregateStore* local_aggregate_store,
+                  AggregatedObservationHistory* history,
+                  const size_t backfill_days = 0);
 
   // Updates the EventAggregator's view of the set of locally aggregated report
   // configurations.
@@ -96,22 +113,39 @@ class EventAggregator {
   // known to the EventAggregator, for each event code less than the parent
   // MetricDefinition's max_event_code, for the rolling window of that size
   // ending on |day_index|.
+  //
+  // In addition, checks whether an Observation has been generated for each
+  // rolling window ending on |day_index| and for the windows ending on the
+  // |backfill_days| days before |day_index|. Generates any missing
+  // Observations.
+  //
+  // Does not generate duplicate Observations when called multiple times with
+  // the same day index.
   Status GenerateObservations(uint32_t day_index);
 
   // Removes from the LocalAggregateStore all daily aggregates which are too old
-  // to contribute to their parent report's largest rolling window on
-  // |day_index|.
+  // to contribute to their parent report's largest rolling window on the day
+  // which is |backfill_days| before |day_index|.
   Status GarbageCollect(uint32_t day_index);
 
  private:
   friend class LoggerTest;
+  friend class EventAggregatorTest;
+
+  // Sets the number of days of Observations to backfill. Increasing this number
+  // after data collection has begun will result in corrupted Observations
+  // for the number of days equal to the difference between the new value and
+  // the old value.
+  void set_backfill_days(size_t num_days) { backfill_days_ = num_days; }
 
   // For a fixed report of type UNIQUE_N_DAY_ACTIVES, generates an Observation
   // for each event code of the parent metric, for each window size of the
   // report, for the window of that size ending on |final_day_index|. Writes the
-  // Observation to an ObservationStore via the ObservationWriter.
+  // Observation to an ObservationStore via the ObservationWriter. Also
+  // generates Observations for each day within the |backfill_days| before
+  // |final_day_index| for which an Observation has not already been generated.
   Status GenerateUniqueActivesObservations(
-      const ReportAggregates& report_aggregates,
+      const std::pair<std::string, ReportAggregates>& aggregates,
       uint32_t final_day_index) const;
 
   // Called by GenerateUniqueActivesObservations to generate a single
@@ -123,9 +157,18 @@ class EventAggregator {
                                                 bool was_active,
                                                 uint32_t window_size) const;
 
+  // Returns the most recent day index for which an Observation was generated
+  // for a given report, event code, and window size, according to |history_|.
+  // Returns 0 if no Observation has been generated for the given arguments.
+  uint32_t LastGeneratedDayIndex(const std::string& report_key,
+                                 uint32_t event_code,
+                                 uint32_t window_size) const;
+
   const Encoder* encoder_;
   const ObservationWriter* observation_writer_;
   LocalAggregateStore* local_aggregate_store_;
+  AggregatedObservationHistory* history_;
+  size_t backfill_days_;
 };
 
 }  // namespace logger
