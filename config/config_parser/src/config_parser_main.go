@@ -26,6 +26,9 @@ var (
 	configDir      = flag.String("config_dir", "", "Directory containing the config. Exactly one of 'repo_url', 'config_file' or 'config_dir' must be specified.")
 	configFile     = flag.String("config_file", "", "File containing the config for a single project. Exactly one of 'repo_url', 'config_file' or 'config_dir' must be specified.")
 	outFile        = flag.String("output_file", "", "File to which the serialized config should be written. Defaults to stdout. When multiple output formats are specified, it will append the format to the filename")
+	outFilename    = flag.String("out_filename", "", "The base name to use for writing files. Should not be used with output_file.")
+	outDir         = flag.String("out_dir", "", "The directory into which files should be written.")
+	dartOutDir     = flag.String("dart_out_dir", "", "The directory to write dart files to (if different from out_dir)")
 	addFileSuffix  = flag.Bool("add_file_suffix", false, "Append the out_format to the out_file, even if there is only one out_format specified")
 	checkOnly      = flag.Bool("check_only", false, "Only check that the configuration is valid.")
 	skipValidation = flag.Bool("skip_validation", false, "Skip validating the config, write it no matter what.")
@@ -83,6 +86,18 @@ func main() {
 		glog.Exit("-dep_file requires -output_file")
 	}
 
+	if *outFile != "" && *outFilename != "" {
+		glog.Exit("-output_file and -out_filename are mutually exclusive.")
+	}
+
+	if (*outDir != "" || *dartOutDir != "") && *outFile != "" {
+		glog.Exit("-output_file should not be set at the same time as -out_dir or -dart_out_dir")
+	}
+
+	if (*outDir != "" || *dartOutDir != "") && *outFilename == "" {
+		glog.Exit("-out_dir or -dart_out_dir require specifying -out_filename.")
+	}
+
 	var configLocation string
 	if *repoUrl != "" {
 		configLocation = *repoUrl
@@ -137,7 +152,10 @@ func main() {
 
 	c := config_parser.MergeConfigs(configs)
 
-	outFormats := strings.Split(*outFormat, " ")
+	f := func(c rune) bool {
+		return c == ' '
+	}
+	outFormats := strings.FieldsFunc(*outFormat, f)
 	for _, format := range outFormats {
 		var outputFormatter config_parser.OutputFormatter
 		switch format {
@@ -194,11 +212,30 @@ func main() {
 			glog.Exit(err)
 		}
 
-		if *outFile != "" {
-			fname := *outFile
-			if len(outFormats) > 1 || *addFileSuffix {
-				fname = fmt.Sprintf("%s.%s", *outFile, format)
+		fname := ""
+		if *outFilename != "" {
+			dir := *outDir
+			if format == "dart" && *dartOutDir != "" {
+				dir = *dartOutDir
 			}
+			fnameBase := fmt.Sprintf("%s/%s", dir, *outFilename)
+			switch format {
+			case "bin":
+				fname = fmt.Sprintf("%s.pb", fnameBase)
+			case "cpp":
+				fname = fmt.Sprintf("%s.h", fnameBase)
+			default:
+				fname = fmt.Sprintf("%s.%s", fnameBase, format)
+			}
+		} else if *outFile != "" {
+			fname = *outFile
+		}
+
+		if format == "dart" {
+			glog.Exitf("WRITING TO %s", fname)
+		}
+
+		if fname != "" {
 			if err := os.Rename(w.Name(), fname); err != nil {
 				// Rename doesn't work if /tmp is in a different partition. Attempting to copy.
 				// TODO(azani): Look into doing this atomically.
