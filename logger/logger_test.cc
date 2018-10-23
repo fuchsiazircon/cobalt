@@ -461,9 +461,10 @@ class LoggerTest : public ::testing::Test {
     encoder_.reset(
         new Encoder(ClientSecret::GenerateNewSecret(), system_data_.get()));
     local_aggregate_store_.reset(new LocalAggregateStore);
-    event_aggregator_.reset(new EventAggregator(encoder_.get(),
-                                                observation_writer_.get(),
-                                                local_aggregate_store_.get()));
+    history_.reset(new AggregatedObservationHistory);
+    event_aggregator_.reset(new EventAggregator(
+        encoder_.get(), observation_writer_.get(), local_aggregate_store_.get(),
+        history_.get(), /* backfill_days */ 0));
     logger_.reset(new Logger(encoder_.get(), event_aggregator_.get(),
                              observation_writer_.get(),
                              project_context_.get()));
@@ -502,6 +503,7 @@ class LoggerTest : public ::testing::Test {
   std::unique_ptr<EventAggregator> event_aggregator_;
   std::unique_ptr<ObservationWriter> observation_writer_;
   std::unique_ptr<LocalAggregateStore> local_aggregate_store_;
+  std::unique_ptr<AggregatedObservationHistory> history_;
   std::unique_ptr<FakeObservationStore> observation_store_;
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
