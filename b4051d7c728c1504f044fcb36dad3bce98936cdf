@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d86090bd_53315289",
+        "filename": "logger/logger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-23T23:40:16Z",
+      "side": 1,
+      "message": "Did you do this just so OccurrenceEventLogger:::MaybeUpdateLocalAggregation\ncould invoke logger_-\u003eGetAggregationKey()? If so I think it would be better to just make a protected const Logger* logger() method.",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "b4051d7c728c1504f044fcb36dad3bce98936cdf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4d88435_eb7d4824",
+        "filename": "logger/logger.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-23T23:40:16Z",
+      "side": 1,
+      "message": "This is a problem because there is no clarity on whether or not this class owns clock_ and SetClock() causes a memory leak because it overwrites the pointer that was set in the constructor. Here is are two solution:\n\nSolution 1:\n(a) Keep clock_ as a unique_ptr\n(b) Instead of SetClock() have a getter method\nClockInterface* clock() {\n   return clock_.get();\n}\n(c) This getter() should be a private method and then you need to make tests that invoke it friend classes. (The reason I say private is we want to avoid the possibility of it being used outside of a test.)\n\nSolution 2:\n(a) Change clock_ to a raw pointer\n(b) This class does not own the pointer\n(c) The constructor takes a ClockInterface* parameter that defaults to null\n(d) Replace the all uses of  clock_-\u003enow() with a function GetCurrentTime() that\nchecks to see if clock_ is null. If it is not null it invokes clock_-\u003enow(), otherwise\nit invokes std::chrono::system_clock::now();",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "b4051d7c728c1504f044fcb36dad3bce98936cdf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

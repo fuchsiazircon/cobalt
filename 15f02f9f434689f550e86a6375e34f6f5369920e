@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db5401cf_687dd25e",
+        "filename": "logger/logger.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-23T23:40:16Z",
+      "side": 1,
+      "message": "I would prefer to get Logger out of the loop in this and have EventAggregator deal directly with ProjectContext. So how about\n\nStatus UpdateAggregationConfigs(const ProjectContext\u0026 project_context);\n\nConsider this suggestion in conjunction with my suggestion to either get rid of the aggregation_keys_ map or else move it into ProjectContext.",
+      "range": {
+        "startLine": 246,
+        "startChar": 28,
+        "endLine": 246,
+        "endChar": 52
+      },
+      "revId": "15f02f9f434689f550e86a6375e34f6f5369920e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95f24509_73b3a0fe",
+        "filename": "logger/logger.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-23T23:40:16Z",
+      "side": 1,
+      "message": "This feel very awkward and overly complicated to me for a relatively simple goal. I suggest we replace the use of this map with one of two options:\n\n(1) Change the signature of UpdateUniqueActivesAggregation() to be:\nStatus UpdateUniqueActivesAggregation(const LocalAggregationKey\u0026 store_key,\n                                        Event* event) const;\nand have the implementation of that method invoke SerializeToString every time in order to build the key. I know I may have in the\npast said not to serialize a proto on every Log() call but I change my mind in\nthis case. This is a small fixed size message (just four 32-bit integers). I don\u0027t\nthink serializing it will be too expensive to do on every Log() call and it removes\nthe need for this map. This option is my first choice.\n\n(2) If you want to keep the map I would prefer to move it out of Logger and put it in ProjectContext and move GetAggregationKey() to ProjectContext.",
+      "range": {
+        "startLine": 96,
+        "startChar": 40,
+        "endLine": 96,
+        "endChar": 56
+      },
+      "revId": "15f02f9f434689f550e86a6375e34f6f5369920e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
