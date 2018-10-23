@@ -4,13 +4,21 @@
 
 #include "logger/event_aggregator.h"
 
-#include <utility>
+#include <string>
 
 #include "algorithms/rappor/rappor_config_helper.h"
 #include "logger/project_context.h"
 #include "util/proto_util.h"
 
 namespace cobalt {
+// Maximum value of |backfill_days| allowed by the constructor of
+// EventAggregator. The constructor of EventAggregator CHECK-fails if a larger
+// value is passed.
+static const size_t kMaxBackfillDays = 1000;
+// Maximum number of days in the aggregation window for a report.
+// EventAggregator::GenerateUniqueActivesObservations() CHECK-fails if invoked
+// for a report with a larger window size.
+static const size_t kMaxWindowSize = 365;
 
 using rappor::RapporConfigHelper;
 using util::SerializeToBase64;
@@ -19,10 +27,16 @@ namespace logger {
 
 EventAggregator::EventAggregator(const Encoder* encoder,
                                  const ObservationWriter* observation_writer,
-                                 LocalAggregateStore* local_aggregate_store)
+                                 LocalAggregateStore* local_aggregate_store,
+                                 AggregatedObservationHistory* history,
+                                 const size_t backfill_days)
     : encoder_(encoder),
       observation_writer_(observation_writer),
-      local_aggregate_store_(local_aggregate_store) {}
+      local_aggregate_store_(local_aggregate_store),
+      history_(history) {
+  CHECK_LE(backfill_days, kMaxBackfillDays)
+      << "backfill_days must be less than or equal to " << kMaxBackfillDays;
+}
 
 Status EventAggregator::UpdateAggregationConfigs(
     const ProjectContext& project_context) {
@@ -98,22 +112,61 @@ Status EventAggregator::LogUniqueActivesEvent(uint32_t report_id,
   return kOK;
 }
 
+// Iterates over the LocalAggregateStore. For each top-level bucket, calls the
+// Generate*Observations() method for the report type corresponding to that
+// bucket. Generate*Observations() is called for each day in the backfill period
+// as well as for |final_day_index|.
 Status EventAggregator::GenerateObservations(uint32_t final_day_index) {
   for (auto pair : local_aggregate_store_->aggregates()) {
     const auto& config = pair.second.aggregation_config();
-    switch (config.metric().metric_type()) {
-      case MetricDefinition::EVENT_OCCURRED:
-        switch (config.report().report_type()) {
+
+    const auto& metric = config.metric();
+    auto metric_ref = MetricRef(&config.project(), &metric);
+
+    const auto& report = config.report();
+    auto max_window_size = 0u;
+    for (uint32_t window_size : report.window_size()) {
+      if (window_size > max_window_size) {
+        max_window_size = window_size;
+      }
+    }
+    // TODO(pesk): Have the config parser verify that each locally aggregated
+    // report has at least one window size and that all window sizes are <= the
+    // maximum allowed size.
+    CHECK_LE(max_window_size, kMaxWindowSize)
+        << "All aggregationwindows must contain at most " << kMaxWindowSize
+        << " days.";
+    if (max_window_size == 0) {
+      LOG(ERROR) << "Each locally aggregated report must specify a positive "
+                    "window size.";
+      return kInvalidConfig;
+    }
+    if (final_day_index < max_window_size) {
+      LOG(ERROR) << "final_day_index must be >= max_window_size.";
+      return kInvalidArguments;
+    }
+
+    switch (metric.metric_type()) {
+      case MetricDefinition::EVENT_OCCURRED: {
+        auto num_event_codes =
+            RapporConfigHelper::BasicRapporNumCategories(metric);
+
+        switch (report.report_type()) {
           case ReportDefinition::UNIQUE_N_DAY_ACTIVES: {
-            auto status =
-                GenerateUniqueActivesObservations(pair.second, final_day_index);
-            if (status != kOK) {
-              return status;
+            for (uint32_t obs_day_index = final_day_index - backfill_days_;
+                 obs_day_index <= final_day_index; obs_day_index++) {
+              auto status = GenerateUniqueActivesObservations(
+                  metric_ref, pair.first, pair.second, num_event_codes,
+                  max_window_size, obs_day_index);
+              if (status != kOK) {
+                return status;
+              }
             }
           }
           default:
             continue;
         }
+      }
       default:
         continue;
     }
@@ -132,13 +185,26 @@ Status EventAggregator::GarbageCollect(uint32_t day_index) {
         max_window_size = window_size;
       }
     }
+    CHECK_LE(max_window_size, kMaxWindowSize)
+        << "All aggregation windows must contain at most " << kMaxWindowSize
+        << " days.";
+    if (max_window_size == 0) {
+      LOG(ERROR) << "Each locally aggregated report must specify a positive "
+                    "window size.";
+      return kInvalidConfig;
+    }
+    if (day_index < backfill_days_ + max_window_size) {
+      LOG(ERROR) << "day_index must be >= backfill_days_ + max_window_size.";
+      return kInvalidArguments;
+    }
     // For each event code, iterate over the sub-map of local aggregates
     // keyed by day index. Keep buckets with day indices greater than
-    // |day_index| - |max_window_size|, and remove all buckets with smaller day
-    // indices.
+    // |day_index| - |backfill_days_| - |max_window_size|, and remove all
+    // buckets with smaller day indices.
     for (auto event_code_aggregates : pair.second.by_event_code()) {
       for (auto day_aggregates : event_code_aggregates.second.by_day_index()) {
-        if (day_aggregates.first <= day_index - max_window_size) {
+        if (day_aggregates.first <=
+            day_index - backfill_days_ - max_window_size) {
           local_aggregate_store_->mutable_aggregates()
               ->at(pair.first)
               .mutable_by_event_code()
@@ -165,71 +231,100 @@ Status EventAggregator::GarbageCollect(uint32_t day_index) {
   return kOK;
 }
 
+// For a report of type UNIQUE_N_DAY_ACTIVES and a day index |final_day_index|,
+// generates a UniqueActivesObservation with that day index for each event code
+// and window size associated to that report, unless an Observation has already
+// been generated for that day index, event code, and window size. This is done
+// using the following algorithm.
+//
+// 1. For each event code and window size of the report:
+//
+// Query |history_| for the latest date of Observation generation for that event
+// code and window size. If that date is later than or equal to
+// |final_day_index|, then assume that an Observation has already been generated
+// for |final_day_index| for that event code and window size. Otherwise, add the
+// event code and window size to a list of the parameters for which we need to
+// generate an Observation.
+//
+// 2. For each event code which is in need of an Observation for at least one
+// window size:
+//
+// Find the latest day index in the period [final_day_index -
+// max_window_size + 1, final_day_index], inclusive of endpoints, on which
+// that event code occurred. If no occurrence is found, use the default day
+// index 0, which falls strictly before the first day of each aggregation
+// window for this report.
+//
+// 3. For each window size corresponding to an event code from step 2:
+//
+// Check whether the most recent occurrence found in step 2 falls less than
+// |window_size| days before |final_day_index|. If so, then the event code
+// occurred during the window of |window_size| days ending on |final_day_index|;
+// generate an Observation of activity for that event code and window size.
+// Otherwise, the event code did not occur in the window; generate an
+// Observation of inactivity for that event code and window size. Finally,
+// update |history_| with the latest date of Observation generation for that
+// report, event code, and window size.
 Status EventAggregator::GenerateUniqueActivesObservations(
-    const ReportAggregates& report_aggregates, uint32_t final_day_index) const {
-  const auto& config = report_aggregates.aggregation_config();
-  auto metric_ref = MetricRef(&config.project(), &config.metric());
-  auto num_event_codes =
-      RapporConfigHelper::BasicRapporNumCategories(config.metric());
-
-  Status status;
+    const MetricRef metric_ref, const std::string& report_key,
+    const ReportAggregates& report_aggregates, uint32_t num_event_codes,
+    uint32_t max_window_size, uint32_t final_day_index) const {
+  // Keys of |needs_obs| are event codes such that we need to generate an
+  // Observation with day index |final_day_index| for at least one window size.
+  // The value at a key is a vector of the window sizes for which we need to
+  // generate Observations.
+  std::map<uint32_t, std::vector<uint32_t>> needs_obs;
   for (uint32_t event_code = 0; event_code < num_event_codes; event_code++) {
-    // If no occurrences have been logged for this event code, generate
-    // a negative Observation for each window size specified in |report|.
-    if (report_aggregates.by_event_code().count(event_code) == 0) {
-      for (auto window_size : config.report().window_size()) {
-        status = GenerateSingleUniqueActivesObservation(
-            metric_ref, &config.report(), final_day_index, event_code, false,
-            window_size);
-        if (status != kOK) {
-          return status;
-        }
+    for (uint32_t window_size :
+         report_aggregates.aggregation_config().report().window_size()) {
+      if (final_day_index >
+          LastGeneratedDayIndex(report_key, event_code, window_size)) {
+        needs_obs[event_code].push_back(window_size);
       }
-    } else {
-      // If an occurrence has been logged for this event code, then
-      // for each window size, check whether a logged occurrence fell within
-      // the window and generate a positive or null Observation
-      // accordingly.
-      const auto& daily_aggregates =
-          report_aggregates.by_event_code().at(event_code).by_day_index();
-      uint32_t max_window_size = 0;
-      for (uint32_t window_size : config.report().window_size()) {
-        if (window_size > max_window_size) {
-          max_window_size = window_size;
-        }
-      }
-      if (max_window_size <= 0) {
-        LOG(ERROR) << "Maximum window size must be positive";
-        return kInvalidConfig;
-      }
-      uint32_t days_since_activity = max_window_size;
+    }
+  }
+  // If |needs_obs| is empty, then all Observations for this report and day
+  // index have already been generated; return kOK.
+  //
+  // Otherwise, generate a UniqueActivesObservation for each window size, for
+  // each event code in |needs_obs|.
+  for (const auto& pair : needs_obs) {
+    auto event_code = pair.first;
+    const auto& window_sizes = pair.second;
+    uint32_t last_active_day = 0;
+    Status status;
+    // Find the most recent day in the |max_window_size| days before
+    // |final_day_index| on which |event_code| occurred.
+    auto daily_aggregates = report_aggregates.by_event_code().find(event_code);
+    if (daily_aggregates != report_aggregates.by_event_code().end()) {
       for (uint32_t day_index = final_day_index;
            day_index > final_day_index - max_window_size; day_index--) {
-        if (daily_aggregates.count(day_index) > 0 &&
-            daily_aggregates.at(day_index)
-                    .activity_daily_aggregate()
+        auto daily_aggregate =
+            daily_aggregates->second.by_day_index().find(day_index);
+        if (daily_aggregate != daily_aggregates->second.by_day_index().end() &&
+            daily_aggregate->second.activity_daily_aggregate()
                     .activity_indicator() == true) {
-          days_since_activity = final_day_index - day_index;
+          last_active_day = day_index;
           break;
         }
       }
-      // If the most recent activity falls within a given window, generate an
-      // observation of activity. Otherwise, generate an observation of
-      // inactivity.
-      for (uint32_t window_size : config.report().window_size()) {
-        if (window_size > days_since_activity) {
-          status = GenerateSingleUniqueActivesObservation(
-              metric_ref, &config.report(), final_day_index, event_code,
-              /* was_active */ true, window_size);
-        } else {
-          status = GenerateSingleUniqueActivesObservation(
-              metric_ref, &config.report(), final_day_index, event_code,
-              /* was_active */ false, window_size);
-        }
-      }
+    }
+    // For each window size, check whether the most recent occurrence of
+    // |event_code| was within the window of that size ending on
+    // |final_day_index|, and generate an Observation accordingly.
+    for (auto window_size : window_sizes) {
+      bool was_active = (last_active_day > final_day_index - window_size);
+      status = GenerateSingleUniqueActivesObservation(
+          metric_ref, &report_aggregates.aggregation_config().report(),
+          final_day_index, event_code, was_active, window_size);
       if (status != kOK) {
         return status;
       }
+      // Update |history_| with the latest date of Observation generation for
+      // this report, event code, and window size.
+      (*(*(*history_->mutable_by_report_key())[report_key]
+              .mutable_by_event_code())[event_code]
+            .mutable_by_window_size())[window_size] = final_day_index;
     }
   }
   return kOK;
@@ -256,6 +351,27 @@ Status EventAggregator::GenerateSingleUniqueActivesObservation(
     return writer_status;
   }
   return kOK;
+}
+
+uint32_t EventAggregator::LastGeneratedDayIndex(const std::string& report_key,
+                                                uint32_t event_code,
+                                                uint32_t window_size) const {
+  auto report_history = history_->by_report_key().find(report_key);
+  if (report_history == history_->by_report_key().end()) {
+    return 0u;
+  }
+  auto event_code_history =
+      report_history->second.by_event_code().find(event_code);
+  if (event_code_history == report_history->second.by_event_code().end()) {
+    return 0u;
+  }
+  auto window_size_history =
+      event_code_history->second.by_window_size().find(window_size);
+  if (window_size_history ==
+      event_code_history->second.by_window_size().end()) {
+    return 0u;
+  }
+  return window_size_history->second;
 }
 
 }  // namespace logger
