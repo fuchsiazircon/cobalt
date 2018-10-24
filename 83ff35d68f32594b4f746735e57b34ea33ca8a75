@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6810e48a_ae45d6a0",
+        "filename": "algorithms/rappor/rappor_config_helper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-24T21:34:09Z",
+      "side": 1,
+      "message": "relevent -\u003e relevant (in each comment)",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "83ff35d68f32594b4f746735e57b34ea33ca8a75",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b6fa08_e0453152",
+        "filename": "algorithms/rappor/rappor_config_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-24T21:34:09Z",
+      "side": 1,
+      "message": "stray \"s\"",
+      "revId": "83ff35d68f32594b4f746735e57b34ea33ca8a75",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
