@@ -235,6 +235,30 @@
       "revId": "deea9829b2f58fccc3d7d14c34978fd50f315731",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cdbd1a2_75729c27",
+        "filename": "logger/encoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-24T00:47:30Z",
+      "side": 1,
+      "message": "Added EncodeNullBasicRapporObservation as a private method. Also added some private methods to reduce duplication between EncodeBasicRapporObservation and EncodeNullBasicRapporObservation; let me know if you think that\u0027s overkill.",
+      "parentUuid": "d8124888_3a689512",
+      "range": {
+        "startLine": 150,
+        "startChar": 38,
+        "endLine": 150,
+        "endChar": 69
+      },
+      "revId": "deea9829b2f58fccc3d7d14c34978fd50f315731",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }

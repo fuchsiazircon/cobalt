@@ -22,6 +22,30 @@
       "revId": "51618b17411e151b9e80b04e07bda8788d3893a9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f61d475_bc9c6fe8",
+        "filename": "logger/encoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-24T00:47:30Z",
+      "side": 1,
+      "message": "I just meant that |max_event_type_index| is not a valid event type index. I wasn\u0027t sure about this when I first looked at the config, since the maximum of a set is usually a member of that set. But if this is more confusing than clarifying, I can change or remove it.",
+      "parentUuid": "69bbfa72_74aa5cca",
+      "range": {
+        "startLine": 276,
+        "startChar": 40,
+        "endLine": 276,
+        "endChar": 53
+      },
+      "revId": "51618b17411e151b9e80b04e07bda8788d3893a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
