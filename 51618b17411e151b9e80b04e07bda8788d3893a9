@@ -46,6 +46,30 @@
       "revId": "51618b17411e151b9e80b04e07bda8788d3893a9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd1b8f1f_7d00b46f",
+        "filename": "logger/encoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-24T00:57:44Z",
+      "side": 1,
+      "message": "But max_event_type_index is a valid index.",
+      "parentUuid": "5f61d475_bc9c6fe8",
+      "range": {
+        "startLine": 276,
+        "startChar": 40,
+        "endLine": 276,
+        "endChar": 53
+      },
+      "revId": "51618b17411e151b9e80b04e07bda8788d3893a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
