@@ -70,6 +70,30 @@
       "revId": "51618b17411e151b9e80b04e07bda8788d3893a9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "447cdfb9_2c911a69",
+        "filename": "logger/encoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-24T01:25:27Z",
+      "side": 1,
+      "message": "Thanks for pointing this out! Changed the comment. I\u0027ll make some related changes in the next CL in this chain.",
+      "parentUuid": "bd1b8f1f_7d00b46f",
+      "range": {
+        "startLine": 276,
+        "startChar": 40,
+        "endLine": 276,
+        "endChar": 53
+      },
+      "revId": "51618b17411e151b9e80b04e07bda8788d3893a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
