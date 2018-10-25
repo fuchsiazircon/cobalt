@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "85ab99ae_59676ce8",
+        "filename": "logger/logger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-25T22:17:48Z",
+      "side": 1,
+      "message": "Thanks, noted for similar situations in the future. GetAggregationKey() no longer exists so I just removed the friend class statement.",
+      "parentUuid": "d86090bd_53315289",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "b4051d7c728c1504f044fcb36dad3bce98936cdf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4d88435_eb7d4824",
         "filename": "logger/logger.h",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "b4051d7c728c1504f044fcb36dad3bce98936cdf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c87aaad_1b357e37",
+        "filename": "logger/logger.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-25T22:17:48Z",
+      "side": 1,
+      "message": "Thanks for pointing this out! Changed to solution 1-prime:\n(a) Logger has a unique pointer |clock_| to a ClockInterface\n(b) SetClock is a private method that resets |clock_| \n(b) LoggerTest resets |clock_| with a pointer to an IncrementingClock, which it keeps a raw pointer to.",
+      "parentUuid": "e4d88435_eb7d4824",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "b4051d7c728c1504f044fcb36dad3bce98936cdf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

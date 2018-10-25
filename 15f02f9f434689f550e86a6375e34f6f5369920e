@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29d02d15_643eeaf2",
+        "filename": "logger/logger.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-25T22:17:48Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "db5401cf_687dd25e",
+      "range": {
+        "startLine": 246,
+        "startChar": 28,
+        "endLine": 246,
+        "endChar": 52
+      },
+      "revId": "15f02f9f434689f550e86a6375e34f6f5369920e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95f24509_73b3a0fe",
         "filename": "logger/logger.h",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "15f02f9f434689f550e86a6375e34f6f5369920e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "202f936b_7d8b646c",
+        "filename": "logger/logger.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-25T22:17:48Z",
+      "side": 1,
+      "message": "Option (1) is done.",
+      "parentUuid": "95f24509_73b3a0fe",
+      "range": {
+        "startLine": 96,
+        "startChar": 40,
+        "endLine": 96,
+        "endChar": 56
+      },
+      "revId": "15f02f9f434689f550e86a6375e34f6f5369920e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
