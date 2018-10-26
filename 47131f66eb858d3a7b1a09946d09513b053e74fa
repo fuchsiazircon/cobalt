@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "efcb6c00_bbb3ce99",
+        "filename": "logger/encoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-26T22:30:28Z",
+      "side": 1,
+      "message": "Sorry, fixed to the relevant statement (that the |local_privacy_noise_level| must be set).",
+      "parentUuid": "4d60e013_8bfd7081",
+      "range": {
+        "startLine": 257,
+        "startChar": 14,
+        "endLine": 257,
+        "endChar": 47
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edc5319d_9da622f5",
         "filename": "logger/encoder.h",
         "patchSetId": 10
@@ -115,6 +139,30 @@
       "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b516ae3_c6f2cf97",
+        "filename": "logger/encoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-26T22:30:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edc5319d_9da622f5",
+      "range": {
+        "startLine": 258,
+        "startChar": 30,
+        "endLine": 258,
+        "endChar": 40
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "0cd1922f_54bb3920",
+        "filename": "logger/encoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-26T22:30:28Z",
+      "side": 1,
+      "message": "Changed to |event_type_index| and |num_event_types|. I still agree that switching to |event_code| is a good idea but I\u0027d rather do that for all the currently-in-progress EventAggregator-related code at once.",
+      "parentUuid": "d60875a0_b2a6fd27",
+      "range": {
+        "startLine": 266,
+        "startChar": 5,
+        "endLine": 266,
+        "endChar": 19
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b789aef_2026e953",
         "filename": "logger/encoder.h",
         "patchSetId": 10
@@ -152,6 +224,30 @@
       "writtenOn": "2018-10-26T21:50:19Z",
       "side": 1,
       "message": "Since this interface explicitly doesn\u0027t deal with MetricDefinitions but instead receives all of the data it needs directly, I think we should not refer to MetricDefinitions here. Just think of these parameters as being the data necessary to build a UniqueActivesObservation. So I am suggesting that you drop the words \"The number of event types for the MetricDefinition.....\"",
+      "range": {
+        "startLine": 267,
+        "startChar": 4,
+        "endLine": 267,
+        "endChar": 80
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8754628c_c2ebb706",
+        "filename": "logger/encoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-26T22:30:28Z",
+      "side": 1,
+      "message": "I think it\u0027s helpful to mention what it has to do with |metric|. Is this OK?",
+      "parentUuid": "3b789aef_2026e953",
       "range": {
         "startLine": 267,
         "startChar": 4,
@@ -187,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "bc7d445b_5e9833c3",
+        "filename": "logger/encoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-26T22:30:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13140ed9_bc82390b",
+      "range": {
+        "startLine": 273,
+        "startChar": 9,
+        "endLine": 273,
+        "endChar": 29
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ba9741d_1941d28e",
         "filename": "logger/encoder.h",
         "patchSetId": 10
@@ -198,6 +318,30 @@
       "writtenOn": "2018-10-26T21:50:19Z",
       "side": 1,
       "message": "Same name-change suggestion as above.",
+      "range": {
+        "startLine": 295,
+        "startChar": 51,
+        "endLine": 295,
+        "endChar": 65
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "723a18a9_c7052d99",
+        "filename": "logger/encoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-26T22:30:28Z",
+      "side": 1,
+      "message": "I\u0027d prefer to leave this equal to the argument name in EncodeBasicRapporObservation. This function is currently specific to EncodeUniqueActives but might not always be.",
+      "parentUuid": "8ba9741d_1941d28e",
       "range": {
         "startLine": 295,
         "startChar": 51,
