@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfe61877_3615e0fd",
+        "filename": "logger/internal_logger.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T19:36:53Z",
+      "side": 1,
+      "message": "I don\u0027t see the advantage of having InternalLogger implement LoggerInterface. The constructor for Logger takes an argument named |cobalt_internal_logger| but that argument is not of type InternalLogger. So this class is not part of any public interface.\n\nAlso it is a little confusing that the term \"internal logger\" can mean both an instance of this class and an instance of Logger that is passed to the constructor of this class.\n\nWhat about if instead of this class you have a class called SelfLogger (or something) but SelfLogger doesn\u0027t implement LoggerInterface. Instead SelfLogger would have methods like LogMetricLogged(EventRecord* event_record)  and then the code that you currently have on line 346 of logger.cc would go there. In other words SelfLogger would encapsulate the logic for forming the Events you want to log rather than having that logic interspersed with the code.",
+      "range": {
+        "startLine": 16,
+        "startChar": 30,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "a6d34372a9e1a6439f1611f58e9d73b5805d3c06",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6dc91ef_9d351fe3",
+        "filename": "logger/logger.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T19:36:53Z",
+      "side": 1,
+      "message": "A few comments:\n(1) Let\u0027s move the logic for computing the fully-qualified name for a metric into MetricRef. There already is a method in there called FullyQualifiedName() that is similar to this method. It uses periods instead of colons. You could just change that.\n\n(2) I\u0027m a little concerned about building these strings on every log call. We might want to consider caching the strings in a map in project_context.\n\n(3) But actually, (1) and (2) above might be irrelevant because I\u0027m also wondering if maybe we don\u0027t actually want to measure the particular thing you are using these strings for. Do we really want to count how many times each individual metric is used? We kind of already have that information through the metric itself. I\u0027m not convinced that is useful. I think the kind of thing we want to know is the rate at which our API methods are invoked and the number of bytes we are sending per day. Things that don\u0027t necessarily depend on the names of the individual metrics.",
+      "range": {
+        "startLine": 347,
+        "startChar": 1,
+        "endLine": 347,
+        "endChar": 23
+      },
+      "revId": "a6d34372a9e1a6439f1611f58e9d73b5805d3c06",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5147e712_cf4083e8",
+        "filename": "logger/logger.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T19:36:53Z",
+      "side": 1,
+      "message": "I thought we were going to go with integer metric_ids in the config files.\nWe definitely do not want us (or our clients) to invoke IdFromName() on every log call. If anything they should do it once and keep the result in a static variable. But it is exactly that complexity I wanted to avoid by switching to metric_ids in the config file.",
+      "range": {
+        "startLine": 351,
+        "startChar": 38,
+        "endLine": 351,
+        "endChar": 73
+      },
+      "revId": "a6d34372a9e1a6439f1611f58e9d73b5805d3c06",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "573ce630_898dd383",
+        "filename": "logger/logger.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T19:36:53Z",
+      "side": 1,
+      "message": "Please add a comment for this new parameter.",
+      "range": {
+        "startLine": 48,
+        "startChar": 42,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "a6d34372a9e1a6439f1611f58e9d73b5805d3c06",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11de9502_bfedfca8",
+        "filename": "logger/logger.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T19:36:53Z",
+      "side": 1,
+      "message": "Why should there be a separate instance of the internal logger for each instance of Logger? I would have thought there would be a singleton internal logger in the application.",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "a6d34372a9e1a6439f1611f58e9d73b5805d3c06",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
