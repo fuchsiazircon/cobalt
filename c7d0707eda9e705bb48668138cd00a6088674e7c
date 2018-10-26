@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0734b324_22196365",
+        "filename": "algorithms/rappor/rappor_encoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-26T21:50:55Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c15d7ef7_3169c715",
+      "range": {
+        "startLine": 135,
+        "startChar": 62,
+        "endLine": 136,
+        "endChar": 38
+      },
+      "revId": "c7d0707eda9e705bb48668138cd00a6088674e7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "596de66e_1b29845c",
         "filename": "logger/encoder.cc",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "c7d0707eda9e705bb48668138cd00a6088674e7c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5f44e4_f2f4f197",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-26T21:50:55Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "596de66e_1b29845c",
+      "range": {
+        "startLine": 250,
+        "startChar": 16,
+        "endLine": 250,
+        "endChar": 19
+      },
+      "revId": "c7d0707eda9e705bb48668138cd00a6088674e7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
