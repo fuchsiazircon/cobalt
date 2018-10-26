@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "0f604591_940dffe9",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T22:01:21Z",
+      "side": 1,
+      "message": "After in-person conversation with you about this I retract this suggestion.",
+      "parentUuid": "5a9fc5b5_9b5e06d0",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 15
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d60e013_8bfd7081",
         "filename": "logger/encoder.h",
         "patchSetId": 10
