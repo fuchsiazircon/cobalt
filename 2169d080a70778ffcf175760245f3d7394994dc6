@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "063286c3_895cf001",
+        "filename": "local_aggregation.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T23:39:10Z",
+      "side": 1,
+      "message": "aka event_code",
+      "range": {
+        "startLine": 38,
+        "startChar": 14,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e591d3ed_e842172c",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T23:39:10Z",
+      "side": 1,
+      "message": "Don\u0027t change anything in this CL. We should talk about this after the next layer out of your design is in play. But we may want to consider not passing this in but instead having the EventAggregator just make and own one of these.",
+      "range": {
+        "startLine": 56,
+        "startChar": 39,
+        "endLine": 56,
+        "endChar": 60
+      },
+      "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59fc9ae4_80ff3490",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T23:39:10Z",
+      "side": 1,
+      "message": "This description doesn\u0027t make sense for the current API. Can you phrase it in a way that doesn\u0027t depend on details of the implementation?",
+      "range": {
+        "startLine": 62,
+        "startChar": 19,
+        "endLine": 62,
+        "endChar": 49
+      },
+      "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f09c27d2_8cf3bd96",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T23:39:10Z",
+      "side": 1,
+      "message": "I think we should get rid of the |store_key| parameter. A LocalAggregationKey can be an internal implementation detail of EventAggregator. The parameters to this method can be an Event and a report_id. The Event already has customer_id, project_id, metric_id. (Though its possible those are currently not being populated by Logger--not sure.)",
+      "range": {
+        "startLine": 87,
+        "startChar": 67,
+        "endLine": 87,
+        "endChar": 76
+      },
+      "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f649a90_26cbb96e",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T23:39:10Z",
+      "side": 1,
+      "message": "Or to change the perspective, what if you called this EventOccurred() or LogEventOccurred(). That hides the implementation details and just allows the caller to think of it as saying: \"Hey EventAggregator, event foo occurred, do what you will with that information.\"",
+      "range": {
+        "startLine": 87,
+        "startChar": 9,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3184f7e3_f362455a",
+        "filename": "logger/project_context.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T23:39:10Z",
+      "side": 1,
+      "message": "Sorry, I know the following suggestion is different from what I earlier suggested. I think this new suggestion is in the same direction as the previous suggestion only it goes even further. I *think* it shouldn\u0027t be too much work to make this change: Instead of exposing this method and having it be invoked in the body of EventAggregator::UpdateAggregationConfigs(), how about if we just expose here the method: const MetricDefinitions* metric_definitions(). In other words I am suggesting that you move the entire implementation of this method into the body of EventAggregator::UpdateAggreagtionConfigs() and  then make sure that EventAggregator has access to whatever it needs from ProjectContext to allow that. The reason I am suggesting that is that the immplementation of this method has a lot of specific knowledge about how the EventAggregator works and it would be better to encapsulate that inside of EventAggregator.",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 29
+      },
+      "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
