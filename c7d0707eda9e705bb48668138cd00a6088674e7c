@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c15d7ef7_3169c715",
+        "filename": "algorithms/rappor/rappor_encoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T18:25:39Z",
+      "side": 1,
+      "message": "Please be more explicit and say it is equal to num_bits(). Also since |config_| is a private member and this is a comment on a public method let\u0027s say \"the |config| passed to the constructor.\"",
+      "range": {
+        "startLine": 135,
+        "startChar": 62,
+        "endLine": 136,
+        "endChar": 38
+      },
+      "revId": "c7d0707eda9e705bb48668138cd00a6088674e7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "596de66e_1b29845c",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T18:25:39Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be a method of Encoder. Can you make it a function in the anonymous namespace? Also can we call it TranslateRapporStatus(). It is not *getting* a Basic RAPPOR encoder status it is taking one and translating it to something else.",
+      "range": {
+        "startLine": 250,
+        "startChar": 16,
+        "endLine": 250,
+        "endChar": 19
+      },
+      "revId": "c7d0707eda9e705bb48668138cd00a6088674e7c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
