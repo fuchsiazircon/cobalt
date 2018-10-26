@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55dffdf5_1aeeaec8",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T21:50:19Z",
+      "side": 1,
+      "message": "Suggestion from an earlier round of comments: Call this TranslateRapporStatus",
+      "range": {
+        "startLine": 75,
+        "startChar": 18,
+        "endLine": 75,
+        "endChar": 45
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a9fc5b5_9b5e06d0",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T21:50:19Z",
+      "side": 1,
+      "message": "What do you think about this idea? I see that this method returns an Encoder::Result which contains a single Observation2. So I presume that for a single logical observation you plan to invoke this method multiple times, one for each index, since you are planning to encode the single logical observation as many actual observations. But the problem with that is that the logic for how to encode data as one or more Observations really belongs here in this class, the Encoder class. So how about if you do this: Change Encoder::Result so that the Encode*() methods can return multiple Observations, i.e. change the current |observation| field to be of type std::vector\u003cstd::unique_ptr\u003cObservation2\u003e\u003e.",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 15
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d60e013_8bfd7081",
+        "filename": "logger/encoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T21:50:19Z",
+      "side": 1,
+      "message": "No true.",
+      "range": {
+        "startLine": 257,
+        "startChar": 14,
+        "endLine": 257,
+        "endChar": 47
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edc5319d_9da622f5",
+        "filename": "logger/encoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T21:50:19Z",
+      "side": 1,
+      "message": "copy-paste problem",
+      "range": {
+        "startLine": 258,
+        "startChar": 30,
+        "endLine": 258,
+        "endChar": 40
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d60875a0_b2a6fd27",
+        "filename": "logger/encoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T21:50:19Z",
+      "side": 1,
+      "message": "You copied the names of the parameters from EncodeBasicRapporObservation but changed the descriptions so now it feels disjointed. How about if we change the names to go with your descriptions? Also we lost an important comment about value_index needing to be in the range [0, num_categories-1].\n\nHow about instead of value_index and num_categories we use event_type_index and num_event_types and say event_type_index must be in the range [0, num_event_types -1]\n\nor go with the new \"event_code\" that we want to switch to\n\n|event_code| and |num_event_codes|. (I think Zach has already made that switch in at least one place.)",
+      "range": {
+        "startLine": 266,
+        "startChar": 5,
+        "endLine": 266,
+        "endChar": 19
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b789aef_2026e953",
+        "filename": "logger/encoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T21:50:19Z",
+      "side": 1,
+      "message": "Since this interface explicitly doesn\u0027t deal with MetricDefinitions but instead receives all of the data it needs directly, I think we should not refer to MetricDefinitions here. Just think of these parameters as being the data necessary to build a UniqueActivesObservation. So I am suggesting that you drop the words \"The number of event types for the MetricDefinition.....\"",
+      "range": {
+        "startLine": 267,
+        "startChar": 4,
+        "endLine": 267,
+        "endChar": 80
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13140ed9_bc82390b",
+        "filename": "logger/encoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T21:50:19Z",
+      "side": 1,
+      "message": "You mean |num_categories| (or |num_event_types| or |num_event_codes|)",
+      "range": {
+        "startLine": 273,
+        "startChar": 9,
+        "endLine": 273,
+        "endChar": 29
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba9741d_1941d28e",
+        "filename": "logger/encoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-26T21:50:19Z",
+      "side": 1,
+      "message": "Same name-change suggestion as above.",
+      "range": {
+        "startLine": 295,
+        "startChar": 51,
+        "endLine": 295,
+        "endChar": 65
+      },
+      "revId": "47131f66eb858d3a7b1a09946d09513b053e74fa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
