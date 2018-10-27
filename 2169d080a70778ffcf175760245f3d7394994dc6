@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "bb2de963_1558ef60",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-10-27T00:27:55Z",
+      "side": 1,
+      "message": "The Logger isn\u0027t currently populating those fields, but I do like this idea. My only hesitation is that the current signature makes it easy to change the definition of the LocalAggregateStore\u0027s top-level keys in the future, which we might eventually want to do if we revisit the issue of config changes. However, even if we decide to pass some serialized part of the ReportDefinition to the EventAggregator on each log in order to ensure that the Logger and EventAggregator have compatible views of the config, I think it would work well to keep the top-level key as is and to pass the serialized thing as an extra argument.",
+      "parentUuid": "f09c27d2_8cf3bd96",
+      "range": {
+        "startLine": 87,
+        "startChar": 67,
+        "endLine": 87,
+        "endChar": 76
+      },
+      "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3184f7e3_f362455a",
         "filename": "logger/project_context.h",
         "patchSetId": 14
