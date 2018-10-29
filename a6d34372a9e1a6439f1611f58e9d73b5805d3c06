@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fcd502e3_2146894b",
+        "filename": "logger/internal_logger.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-29T20:01:09Z",
+      "side": 1,
+      "message": "Fair. I\u0027ve replaced InternalLogger with InternalMetrics, which will just have the methods we need for logging our internal metrics.",
+      "parentUuid": "bfe61877_3615e0fd",
+      "range": {
+        "startLine": 16,
+        "startChar": 30,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "a6d34372a9e1a6439f1611f58e9d73b5805d3c06",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6dc91ef_9d351fe3",
         "filename": "logger/logger.cc",
         "patchSetId": 27
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "68780cef_04a37467",
+        "filename": "logger/logger.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-29T20:01:09Z",
+      "side": 1,
+      "message": "This metric has been removed.",
+      "parentUuid": "f6dc91ef_9d351fe3",
+      "range": {
+        "startLine": 347,
+        "startChar": 1,
+        "endLine": 347,
+        "endChar": 23
+      },
+      "revId": "a6d34372a9e1a6439f1611f58e9d73b5805d3c06",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5147e712_cf4083e8",
         "filename": "logger/logger.cc",
         "patchSetId": 27
@@ -68,6 +116,30 @@
       "revId": "a6d34372a9e1a6439f1611f58e9d73b5805d3c06",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8e33282_4786e5d8",
+        "filename": "logger/logger.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-29T20:01:09Z",
+      "side": 1,
+      "message": "We are, but that is an orthogonal change. I\u0027ve switched to using the config_parser c++ generator so this is no longer necessary.",
+      "parentUuid": "5147e712_cf4083e8",
+      "range": {
+        "startLine": 351,
+        "startChar": 38,
+        "endLine": 351,
+        "endChar": 73
+      },
+      "revId": "a6d34372a9e1a6439f1611f58e9d73b5805d3c06",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -114,6 +186,54 @@
       "revId": "a6d34372a9e1a6439f1611f58e9d73b5805d3c06",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "406d685e_7e296e07",
+        "filename": "logger/logger.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-29T20:01:09Z",
+      "side": 1,
+      "message": "I\u0027ve replaced it with a shared instance.",
+      "parentUuid": "11de9502_bfedfca8",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "a6d34372a9e1a6439f1611f58e9d73b5805d3c06",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0fddaeb0_b08d03d1",
+        "filename": "logger/logger.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-29T20:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "573ce630_898dd383",
+      "range": {
+        "startLine": 48,
+        "startChar": 42,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "a6d34372a9e1a6439f1611f58e9d73b5805d3c06",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
