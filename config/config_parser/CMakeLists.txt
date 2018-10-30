@@ -47,7 +47,8 @@ set(CONFIG_WRITER_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/config_writer/source_outpu
                       ${CMAKE_CURRENT_SOURCE_DIR}/src/config_writer/ident.go
                       ${CMAKE_CURRENT_SOURCE_DIR}/src/config_writer/simple.go
                       ${CMAKE_CURRENT_SOURCE_DIR}/src/config_writer/cpp.go
-                      ${CMAKE_CURRENT_SOURCE_DIR}/src/config_writer/dart.go)
+                      ${CMAKE_CURRENT_SOURCE_DIR}/src/config_writer/dart.go
+                      ${CMAKE_CURRENT_SOURCE_DIR}/src/config_writer/rust.go)
 
 add_custom_command(OUTPUT ${CONFIG_PARSER_BINARY}
   # Compiles config_parser_main and all its dependencies.
