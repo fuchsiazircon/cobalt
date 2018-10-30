@@ -49,6 +49,14 @@ type sourceOutputType int
 const (
 	CPP sourceOutputType = iota
 	Dart
+	Rust
+)
+
+type constType int
+
+const (
+	Int constType = iota
+	Str
 )
 
 type sourceOutputter struct {
@@ -127,6 +135,18 @@ func toIdent(name string) string {
 	return sanitizeIdent(strings.Join(strings.Split(capitalizedWords, " "), ""))
 }
 
+// toRustConstant converts an arbitrary string into a valid constant (should be
+// valid in all supported languages).
+//
+// Examples:
+//
+//   toRustConstant("this is a string") = "THIS_IS_A_STRING"
+//   toRustConstant("testing_a_string") = "TESTING_A_STRING"
+//   toRustConstant("more word(s)") = "MORE_WORDS_S_"
+func toRustConstant(name string) string {
+	return sanitizeIdent(strings.ToUpper(wordSeparator.ReplaceAllString(name, " ")))
+}
+
 // writeIdConstants prints out a list of constants to be used in testing. It
 // uses the Name attribute of each Metric, Report, and Encoding to construct the
 // constants.
@@ -155,6 +175,8 @@ func (so *sourceOutputter) writeIdConstants(constType string, entries map[uint32
 		case Dart:
 			so.writeComment("ignore: constant_identifier_names")
 			so.writeLineFmt("const int k%s%sId = %d;", name, constType, id)
+		case Rust:
+			so.writeLineFmt("const %s_%s_ID = %d;", toRustConstant(entries[id]), toRustConstant(constType), id)
 		}
 	}
 	so.writeLine("")
@@ -185,12 +207,14 @@ func (so *sourceOutputter) writeEnum(prefix string, suffix string, entries map[u
 		so.writeLineFmt("enum class %s {", enumName)
 	case Dart:
 		so.writeLineFmt("class %s {", enumName)
+	case Rust:
+		so.writeLineFmt("enum %s {", enumName)
 	}
 	for _, id := range keys {
 		name := entries[id]
 		name = toIdent(name)
 		switch so.outputType {
-		case CPP:
+		case CPP, Rust:
 			so.writeLineFmt("  %s = %d,", name, id)
 		case Dart:
 			so.writeLineFmt("  static const int %s = %d;", name, id)
@@ -199,7 +223,7 @@ func (so *sourceOutputter) writeEnum(prefix string, suffix string, entries map[u
 	switch so.outputType {
 	case CPP:
 		so.writeLine("};")
-	case Dart:
+	case Dart, Rust:
 		so.writeLine("}")
 	}
 	for _, id := range keys {
@@ -278,9 +302,14 @@ func (so *sourceOutputter) writeFile(c *config.CobaltConfig) error {
 		so.writeLine("")
 	}
 
-	if so.outputType == CPP {
+	if so.outputType == CPP || so.outputType == Rust {
 		for _, name := range so.namespaces {
-			so.writeLineFmt("namespace %s {", name)
+			switch so.outputType {
+			case CPP:
+				so.writeLineFmt("namespace %s {", name)
+			case Rust:
+				so.writeLineFmt("pub mod %s {", name)
+			}
 		}
 	}
 
@@ -301,9 +330,11 @@ func (so *sourceOutputter) writeFile(c *config.CobaltConfig) error {
 		so.writeLineFmt("const char %s[] = \"%s\";", so.varName, b64Bytes)
 	case Dart:
 		so.writeLineFmt("const String %s = '%s';", so.varName, b64Bytes)
+	case Rust:
+		so.writeLineFmt("const %s: &str = \"%s\";", toRustConstant(so.varName), b64Bytes)
 	}
 
-	if so.outputType == CPP {
+	if so.outputType == CPP || so.outputType == Rust {
 		for _, name := range so.namespaces {
 			so.writeLineFmt("}  // %s", name)
 		}
@@ -337,4 +368,8 @@ func CppOutputFactory(varName string, namespace []string) OutputFormatter {
 // namespace is a list of nested namespaces inside of which the variable will be defined.
 func DartOutputFactory(varName string) OutputFormatter {
 	return newSourceOutputter(Dart, varName).getOutputFormatter()
+}
+
+func RustOutputFactory(varName string, namespace []string) OutputFormatter {
+	return newSourceOutputterWithNamespaces(Rust, varName, namespace).getOutputFormatter()
 }
