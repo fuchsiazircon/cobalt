@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f45bf1d8_230be9ec",
+        "filename": "config/config_parser/src/config_parser/output.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-30T20:58:06Z",
+      "side": 1,
+      "message": "Maybe give an example to help a reader understand what this does?",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 12
+      },
+      "revId": "38062d5f0c0fcbfa91fd477a4cfe63f1c5653c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d9ead4_936b7d41",
+        "filename": "config/config_parser/src/config_parser/output.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-30T20:58:06Z",
+      "side": 1,
+      "message": "Comments? Similar to writeIdConstants.\nMaybe give an example to help a reader understand what this does?",
+      "range": {
+        "startLine": 136,
+        "startChar": 27,
+        "endLine": 136,
+        "endChar": 36
+      },
+      "revId": "38062d5f0c0fcbfa91fd477a4cfe63f1c5653c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
