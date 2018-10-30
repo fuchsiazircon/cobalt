@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46f29803_e9929c11",
+        "filename": "logger/logger.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-30T18:33:21Z",
+      "side": 1,
+      "message": "\"log events about Cobalt to Cobalt \" is a better wording in my opinion.",
+      "range": {
+        "startLine": 48,
+        "startChar": 22,
+        "endLine": 48,
+        "endChar": 62
+      },
+      "revId": "656b641eddef24343972cb4967d4e6871c1fe1ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e48b931_b252e549",
+        "filename": "logger/logger.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-30T18:33:21Z",
+      "side": 1,
+      "message": "Logger",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 18
+      },
+      "revId": "656b641eddef24343972cb4967d4e6871c1fe1ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eff6e91d_630ca179",
+        "filename": "logger/logger.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-30T18:33:21Z",
+      "side": 1,
+      "message": "Feels like an implementation detail. A better comment might be \"If nullptr, no such internal logging will be performed by this Logger.\"",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 61
+      },
+      "revId": "656b641eddef24343972cb4967d4e6871c1fe1ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8bc97e2_ede36f14",
+        "filename": "logger/internal_metrics.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-30T18:33:21Z",
+      "side": 1,
+      "message": "Where is this .proto file? Did you forget to add it to this CL?",
+      "range": {
+        "startLine": 13,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 45
+      },
+      "revId": "f7a82f0c5ff655935e9c820939e6fbf4704c1703",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feea13b6_12271cd8",
+        "filename": "logger/logger.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-30T18:33:21Z",
+      "side": 1,
+      "message": "These line breaks are not what we want probably. Would you mind instead doing what Laura did here:\nhttps://fuchsia-review.googlesource.com/c/cobalt/+/207440/15/logger/logger.cc#695",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 22
+      },
+      "revId": "f7a82f0c5ff655935e9c820939e6fbf4704c1703",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
