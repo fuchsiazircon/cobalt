@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf0d64db_86a2562c",
+        "filename": "logger/logger.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-30T22:11:02Z",
+      "side": 1,
+      "message": "Could you send me a copy of the generated code? Just curious.\nWhat namespace is this in?",
+      "range": {
+        "startLine": 245,
+        "startChar": 34,
+        "endLine": 245,
+        "endChar": 68
+      },
+      "revId": "c97ed5127207cb3db412f9efb3dd58d6928db75e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
