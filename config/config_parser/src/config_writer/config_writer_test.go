@@ -131,6 +131,8 @@ var cfgTests = []struct {
 	{v1ProjectConfigYaml, "golden_v1.cb.h", CobaltVersion1, CppOutputFactory("config", []string{})},
 	{v0ProjectConfigYaml, "golden_v0.cb.dart", CobaltVersion0, DartOutputFactory("config")},
 	{v1ProjectConfigYaml, "golden_v1.cb.dart", CobaltVersion1, DartOutputFactory("config")},
+	{v0ProjectConfigYaml, "golden_v0.cb.rs", CobaltVersion0, RustOutputFactory("config", []string{"a", "b"})},
+	{v1ProjectConfigYaml, "golden_v1.cb.rs", CobaltVersion1, RustOutputFactory("config", []string{})},
 }
 
 func TestPrintConfig(t *testing.T) {
