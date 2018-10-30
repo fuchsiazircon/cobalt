@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "72f47769_911f6d14",
+        "filename": "config/config_parser/src/config_parser/output.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-10-30T22:12:48Z",
+      "side": 1,
+      "message": "Maybe make these global vars so we don\u0027t recompile the regex on every single call.\n\nMaybe also can you find more descriptive names? \"words\" and \"re\" are confusing to me. (Comment would also work)",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "38062d5f0c0fcbfa91fd477a4cfe63f1c5653c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57d9ead4_936b7d41",
         "filename": "config/config_parser/src/config_parser/output.go",
         "patchSetId": 6
