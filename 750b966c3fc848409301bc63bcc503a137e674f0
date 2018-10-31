@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "05b7a74a_535e6298",
+        "filename": "logger/internal_metrics.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-31T17:12:58Z",
+      "side": 1,
+      "message": "See: logger/CMakeLists.txt and logger/BUILD.gn",
+      "parentUuid": "afafcd25_53371be6",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 40
+      },
+      "revId": "750b966c3fc848409301bc63bcc503a137e674f0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1523815_e3e164ee",
+        "filename": "logger/internal_metrics.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-31T17:12:58Z",
+      "side": 1,
+      "message": "Because the gen dir is included as an include directory in both GN and CMake. and by default the file is generated at \"out/logger/...\". It\u0027s basically doing the same thing that the protoc is doing.",
+      "parentUuid": "fa96d3f8_dd1f7ff8",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "750b966c3fc848409301bc63bcc503a137e674f0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75294ab8_051daa46",
         "filename": "logger/internal_metrics.h",
         "patchSetId": 47
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ceb98868_2da78de7",
+        "filename": "logger/internal_metrics.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-31T17:12:58Z",
+      "side": 1,
+      "message": "I don\u0027t know what you mean. We can generate namespaces if we want to, we just currently aren\u0027t. To be clear this *is* working.",
+      "parentUuid": "75294ab8_051daa46",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 44
+      },
+      "revId": "750b966c3fc848409301bc63bcc503a137e674f0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fee607e5_9188270e",
         "filename": "logger/internal_metrics.h",
         "patchSetId": 47
@@ -82,6 +154,30 @@
       "writtenOn": "2018-10-31T16:45:54Z",
       "side": 1,
       "message": "It seems to me what you have in mind is that a user of the Logger interface should pass in an a pointer to ConcreteInternalMetrics if he wants his Logger to do internal logging. Is that what you are thinking? I think rather than that a user of the Logger interface should pass in an instance of LoggerInterface. InternalMetrics should be an implementation detail.\n\nHow about this: Logger has a member variable of type std::unique_ptr\u003cInternalMetrics\u003e. If the Logger constructor gets a nullptr for its internal Logger then it sets this to a new NoOpnInternalMetrics, otherwise it sets it to a ConcreteInternalMetrics that wraps the provided LoggerInterface*.\n\nNaming of this class: Consider alternatively calling the concrete class InternalMetrics and the interface InternalMetricsInterface.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "750b966c3fc848409301bc63bcc503a137e674f0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7754d42e_e84e01de",
+        "filename": "logger/internal_metrics.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-31T17:12:58Z",
+      "side": 1,
+      "message": "The reason I had logger take a reference to an InternalMetrics, is so that (if needed) some metrics could do some amount of aggregation before passing them down to logger. But if we want to preclude that possibility and rely on cobalt\u0027s standard aggregations to be sufficient, then we could just take a LoggerInterface*. wdyt?",
+      "parentUuid": "fee607e5_9188270e",
       "range": {
         "startLine": 42,
         "startChar": 5,
