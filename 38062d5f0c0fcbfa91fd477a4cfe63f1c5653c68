@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c0021582_24fa1178",
+        "filename": "config/config_parser/src/config_parser/output.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-31T15:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f45bf1d8_230be9ec",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 12
+      },
+      "revId": "38062d5f0c0fcbfa91fd477a4cfe63f1c5653c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72f47769_911f6d14",
         "filename": "config/config_parser/src/config_parser/output.go",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5e3e4c06_0213a155",
+        "filename": "config/config_parser/src/config_parser/output.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-31T15:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72f47769_911f6d14",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "38062d5f0c0fcbfa91fd477a4cfe63f1c5653c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57d9ead4_936b7d41",
         "filename": "config/config_parser/src/config_parser/output.go",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "38062d5f0c0fcbfa91fd477a4cfe63f1c5653c68",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c1ea98_ec25f52e",
+        "filename": "config/config_parser/src/config_parser/output.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-10-31T15:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d9ead4_936b7d41",
+      "range": {
+        "startLine": 136,
+        "startChar": 27,
+        "endLine": 136,
+        "endChar": 36
+      },
+      "revId": "38062d5f0c0fcbfa91fd477a4cfe63f1c5653c68",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
