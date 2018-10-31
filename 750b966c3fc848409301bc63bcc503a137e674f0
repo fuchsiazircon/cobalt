@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afafcd25_53371be6",
+        "filename": "logger/internal_metrics.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-31T16:45:54Z",
+      "side": 1,
+      "message": "I don\u0027t understand where the string \"internal_metrics_config\" came from if this file is generated.",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 40
+      },
+      "revId": "750b966c3fc848409301bc63bcc503a137e674f0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa96d3f8_dd1f7ff8",
+        "filename": "logger/internal_metrics.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-31T16:45:54Z",
+      "side": 1,
+      "message": "I don\u0027t understand. How id a generated file end up under the path \"logger\"?",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "750b966c3fc848409301bc63bcc503a137e674f0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75294ab8_051daa46",
+        "filename": "logger/internal_metrics.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-31T16:45:54Z",
+      "side": 1,
+      "message": "How is this going to work if \"LoggerCallsMade\" is based on the simple name of the metric and no C++ namespaces are used?",
+      "range": {
+        "startLine": 34,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 44
+      },
+      "revId": "750b966c3fc848409301bc63bcc503a137e674f0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fee607e5_9188270e",
+        "filename": "logger/internal_metrics.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-31T16:45:54Z",
+      "side": 1,
+      "message": "It seems to me what you have in mind is that a user of the Logger interface should pass in an a pointer to ConcreteInternalMetrics if he wants his Logger to do internal logging. Is that what you are thinking? I think rather than that a user of the Logger interface should pass in an instance of LoggerInterface. InternalMetrics should be an implementation detail.\n\nHow about this: Logger has a member variable of type std::unique_ptr\u003cInternalMetrics\u003e. If the Logger constructor gets a nullptr for its internal Logger then it sets this to a new NoOpnInternalMetrics, otherwise it sets it to a ConcreteInternalMetrics that wraps the provided LoggerInterface*.\n\nNaming of this class: Consider alternatively calling the concrete class InternalMetrics and the interface InternalMetricsInterface.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "750b966c3fc848409301bc63bcc503a137e674f0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3783449_4893096a",
+        "filename": "logger/logger.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-31T16:45:54Z",
+      "side": 1,
+      "message": "This is not what I had in mind. What I had in mind is that this parameter be of type LoggerInterface*, but the LoggerClass has a member variable of type InternalMetrics that wraps the pointer passed in here. I don\u0027t think we need to promote InternalMetrics to the public interface. The way it is now, a user of Logger has to know about the InternalMetrics interface. It would be better if the InternalMetrics interface were a hidden implementation detail.",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "750b966c3fc848409301bc63bcc503a137e674f0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
