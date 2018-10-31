@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "129c7f26_007f61e8",
+        "filename": "logger/internal_metrics.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-10-31T18:30:15Z",
+      "side": 1,
+      "message": "Yes, I think the internal logging feature should not add any additional aggregation. Let\u0027s make sure regular Cobalt aggregation is sufficient to support internal logging.",
+      "parentUuid": "7754d42e_e84e01de",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "750b966c3fc848409301bc63bcc503a137e674f0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3783449_4893096a",
         "filename": "logger/logger.h",
         "patchSetId": 47
