@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20565434_f28530e0",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-11-02T23:48:34Z",
+      "side": 1,
+      "message": "This looks duplicated from the util.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 54
+      },
+      "revId": "08163f9ff252a5dc1eb2b4abf4316db018937acc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe64625_fe37db16",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-11-02T23:48:34Z",
+      "side": 1,
+      "message": "I\u0027m kind of confused as to whether this API is meant to be thread-safe or not.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "08163f9ff252a5dc1eb2b4abf4316db018937acc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a923808a_191fdc00",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-11-02T23:48:34Z",
+      "side": 1,
+      "message": "any reason this is const?",
+      "range": {
+        "startLine": 91,
+        "startChar": 31,
+        "endLine": 91,
+        "endChar": 55
+      },
+      "revId": "08163f9ff252a5dc1eb2b4abf4316db018937acc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ccc9cf_49a666ec",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-11-02T23:48:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is the right approach, but it seems to me if we plan on expanding the number of kind of reports, we may want to organize the code a bit differently. Perhaps we should have separate classes for the separate report types that hold the data for those report types?",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 112,
+        "endChar": 42
+      },
+      "revId": "08163f9ff252a5dc1eb2b4abf4316db018937acc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
