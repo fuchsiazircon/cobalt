@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "13123c84_ae22b2ee",
+        "filename": "local_aggregation.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-02T23:40:31Z",
+      "side": 1,
+      "message": "Done. Switched to event_code everywhere.",
+      "parentUuid": "063286c3_895cf001",
+      "range": {
+        "startLine": 38,
+        "startChar": 14,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e591d3ed_e842172c",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 14
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2f72f899_a5f1d7d9",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-02T23:40:31Z",
+      "side": 1,
+      "message": "Ack. I don\u0027t have a strong opinion about this right now and I agree it\u0027s best to look at it again after I finish an iteration of the worker thread.",
+      "parentUuid": "e591d3ed_e842172c",
+      "range": {
+        "startLine": 56,
+        "startChar": 39,
+        "endLine": 56,
+        "endChar": 60
+      },
+      "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59fc9ae4_80ff3490",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 14
@@ -68,6 +116,30 @@
       "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7922201c_25612e05",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-02T23:40:31Z",
+      "side": 1,
+      "message": "Done (see what you think).",
+      "parentUuid": "59fc9ae4_80ff3490",
+      "range": {
+        "startLine": 62,
+        "startChar": 19,
+        "endLine": 62,
+        "endChar": 49
+      },
+      "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +213,54 @@
     },
     {
       "key": {
+        "uuid": "d882af7e_7ca6cbaf",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-02T23:40:31Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "5f649a90_26cbb96e",
+      "range": {
+        "startLine": 87,
+        "startChar": 9,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fee99cd5_42a6de4e",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-02T23:40:31Z",
+      "side": 1,
+      "message": "This is now done.",
+      "parentUuid": "bb2de963_1558ef60",
+      "range": {
+        "startLine": 87,
+        "startChar": 67,
+        "endLine": 87,
+        "endChar": 76
+      },
+      "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3184f7e3_f362455a",
         "filename": "logger/project_context.h",
         "patchSetId": 14
@@ -161,6 +281,30 @@
       "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b40045_d7132dd7",
+        "filename": "logger/project_context.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-02T23:40:31Z",
+      "side": 1,
+      "message": "Done. This logic now lives in EventAggregator::UpdateAggregationConfigs(), which takes a ProjectContext as an argument.",
+      "parentUuid": "3184f7e3_f362455a",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 29
+      },
+      "revId": "2169d080a70778ffcf175760245f3d7394994dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
