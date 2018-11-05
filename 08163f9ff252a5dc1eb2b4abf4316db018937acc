@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "362a83d1_5808294a",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-05T22:28:52Z",
+      "side": 1,
+      "message": "Moved this + DeserializeFromBase64 to cobalt/util/crypto_utils/base64.h and removed the similar method from logger/logger_test_utils.h.",
+      "parentUuid": "20565434_f28530e0",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 54
+      },
+      "revId": "08163f9ff252a5dc1eb2b4abf4316db018937acc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbe64625_fe37db16",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 17
@@ -45,6 +69,30 @@
       "revId": "08163f9ff252a5dc1eb2b4abf4316db018937acc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c6c7cbd_90e42bf8",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-05T22:28:52Z",
+      "side": 1,
+      "message": "In this iteration it is not, but it will become so in a follow-up. Thanks for discussing this with me.",
+      "parentUuid": "fbe64625_fe37db16",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "08163f9ff252a5dc1eb2b4abf4316db018937acc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "807f29ef_8376bf7b",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-05T22:28:52Z",
+      "side": 1,
+      "message": "Just forgot that integer args are not supposed to be marked as const even if \"morally const\". Changed this here and in other EventAggregator methods.",
+      "parentUuid": "a923808a_191fdc00",
+      "range": {
+        "startLine": 91,
+        "startChar": 31,
+        "endLine": 91,
+        "endChar": 55
+      },
+      "revId": "08163f9ff252a5dc1eb2b4abf4316db018937acc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5ccc9cf_49a666ec",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 17
@@ -91,6 +163,30 @@
       "revId": "08163f9ff252a5dc1eb2b4abf4316db018937acc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d582385_b14c38f9",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-05T22:28:52Z",
+      "side": 1,
+      "message": "I considered structuring this in a similar way to the Logger (with subclasses for different kinds of events) but decided it would be overkill for now. I\u0027ll think about it again once we have more locally aggregated report types, but either way I think it\u0027s preferable to keep all of the local aggregates in a single data structure since they need to be backed up to disk. (Marking as resolved after in-person discussion.)",
+      "parentUuid": "a5ccc9cf_49a666ec",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 112,
+        "endChar": 42
+      },
+      "revId": "08163f9ff252a5dc1eb2b4abf4316db018937acc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
