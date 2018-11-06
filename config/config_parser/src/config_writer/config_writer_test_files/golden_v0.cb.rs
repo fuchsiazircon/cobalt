@@ -5,12 +5,14 @@ pub mod b {
 // Metric ID Constants
 // Daily rare event counts
 pub const DAILY_RARE_EVENT_COUNTS_METRIC_ID = 1;
+
 // Module views
 pub const MODULE_VIEWS_METRIC_ID = 2;
 
 // Report ID Constants
 // Fuchsia Ledger Daily Rare Events
 pub const FUCHSIA_LEDGER_DAILY_RARE_EVENTS_REPORT_ID = 1;
+
 // Fuchsia Module Daily Launch Counts
 pub const FUCHSIA_MODULE_DAILY_LAUNCH_COUNTS_REPORT_ID = 2;
 

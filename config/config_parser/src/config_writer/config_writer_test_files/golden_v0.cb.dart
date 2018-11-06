@@ -4,6 +4,7 @@
 // Daily rare event counts
 // ignore: constant_identifier_names
 const int dailyRareEventCountsMetricId = 1;
+
 // Module views
 // ignore: constant_identifier_names
 const int moduleViewsMetricId = 2;
@@ -12,6 +13,7 @@ const int moduleViewsMetricId = 2;
 // Fuchsia Ledger Daily Rare Events
 // ignore: constant_identifier_names
 const int fuchsiaLedgerDailyRareEventsReportId = 1;
+
 // Fuchsia Module Daily Launch Counts
 // ignore: constant_identifier_names
 const int fuchsiaModuleDailyLaunchCountsReportId = 2;

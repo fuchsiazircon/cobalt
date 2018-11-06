@@ -7,12 +7,14 @@ namespace b {
 // Metric ID Constants
 // Daily rare event counts
 const uint32_t kDailyRareEventCountsMetricId = 1;
+
 // Module views
 const uint32_t kModuleViewsMetricId = 2;
 
 // Report ID Constants
 // Fuchsia Ledger Daily Rare Events
 const uint32_t kFuchsiaLedgerDailyRareEventsReportId = 1;
+
 // Fuchsia Module Daily Launch Counts
 const uint32_t kFuchsiaModuleDailyLaunchCountsReportId = 2;
 
