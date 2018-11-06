@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3f49e4d_7d15057c",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2018-11-06T22:46:13Z",
+      "side": 1,
+      "message": "Done.  The input parsing code itself right now makes a bad assumption that the component string is one word.  I\u0027d like to do a better job parsing of strings in quotes, but due to the corner case checking (no end quote, escaped quotes, etc), decided that for now time would be better spent keeping that assumption and working on the report generator, then coming back to that later.",
+      "parentUuid": "e719de7e_76981388",
+      "range": {
+        "startLine": 105,
+        "startChar": 66,
+        "endLine": 105,
+        "endChar": 74
+      },
+      "revId": "830fec6b9e780b5cf6e874b2487008625217885f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9308f89f_b08d6100",
         "filename": "tools/test_app2/test_app.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "11258e98_23dfad3e",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2018-11-06T22:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9308f89f_b08d6100",
+      "range": {
+        "startLine": 107,
+        "startChar": 59,
+        "endLine": 107,
+        "endChar": 69
+      },
+      "revId": "830fec6b9e780b5cf6e874b2487008625217885f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e858060_7b35e154",
         "filename": "tools/test_app2/test_app.cc",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2018-11-06T20:04:59Z",
       "side": 1,
       "message": "You might as well drop this parameter for now since we won\u0027t be using it in the first ReportGenerator.",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 43
+      },
+      "revId": "830fec6b9e780b5cf6e874b2487008625217885f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c9057ea_afd22af3",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2018-11-06T22:46:13Z",
+      "side": 1,
+      "message": "Is EVENT_COMPONENT_OCCURRENCE_COUNT going to be the only report we currently forsee using the EVENT_COUNT metric?  I was viewing this test app as basically a test app for sending to any of the API calls (rather than to specific reports), and wanted to mirror the order of inputs of the API.  So if in the future we do add another report that uses the EVENT_COUNT metric and also makes use of the duration, unless you feel strongly otherwise I\u0027d personally prefer to add it in now, so that we don\u0027t get used to sending commands with \u003ccount\u003e as the third event_count parameter instead of the 4th.",
+      "parentUuid": "1e858060_7b35e154",
       "range": {
         "startLine": 108,
         "startChar": 15,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "cbab378d_2807a5cc",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2018-11-06T22:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3afb2d09_ff84e4b8",
+      "range": {
+        "startLine": 111,
+        "startChar": 18,
+        "endLine": 111,
+        "endChar": 22
+      },
+      "revId": "830fec6b9e780b5cf6e874b2487008625217885f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96e29937_171932a8",
         "filename": "tools/test_app2/test_app.cc",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "830fec6b9e780b5cf6e874b2487008625217885f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64c0172e_c281a2e4",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2018-11-06T22:46:13Z",
+      "side": 1,
+      "message": "Done.  I had interpreted \"know\" as what this function itself knows and was doing to the command input.",
+      "parentUuid": "96e29937_171932a8",
+      "range": {
+        "startLine": 545,
+        "startChar": 31,
+        "endLine": 546,
+        "endChar": 48
+      },
+      "revId": "830fec6b9e780b5cf6e874b2487008625217885f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
