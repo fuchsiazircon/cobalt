@@ -1,4 +1,4 @@
-package config_parser
+package config_writer
 
 import (
 	"config"

@@ -4,7 +4,7 @@
 
 // This file implements output formatting for the cobalt config parser.
 
-package config_parser
+package config_writer
 
 import (
 	"bytes"
