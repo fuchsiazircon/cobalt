@@ -22,6 +22,30 @@
       "revId": "41b20237512c40c1a87c13cd0e217799fc8b63a7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02dd6abd_7c1a965c",
+        "filename": "algorithms/rappor/rappor_encoder.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-06T22:51:16Z",
+      "side": 1,
+      "message": "Done. Sorry, didn\u0027t register the difference between the constructor arg and |config_|.",
+      "parentUuid": "e45d1a3d_dce2a905",
+      "range": {
+        "startLine": 135,
+        "startChar": 38,
+        "endLine": 136,
+        "endChar": 40
+      },
+      "revId": "41b20237512c40c1a87c13cd0e217799fc8b63a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
