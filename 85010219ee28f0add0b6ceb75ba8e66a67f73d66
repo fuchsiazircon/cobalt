@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14e0bf4b_c2c291d1",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-06T02:40:06Z",
+      "side": 1,
+      "message": "You are not really using the MetricDefinition from EventReocrd. I don\u0027t think you needed to move it into its own header file and pass it in here. The parameters to this method could be similar to the parameters to Encoder::EncodeBasicRapporObservation. They could be \nMetricRef metric, uint32_t report_id, uint32_t day_index, uint32_t event_code.\n\n\nThis is not a big deal but the lack of parallelism is noticeable if you compare in the code review tool lines 478 -490 of logger.cc (in MaybeEncodeImmediateObservation) vs your new lines 508-512 (in MaybeUpdateLocalAggregation).\n\nIn MaybeEncodeImmediateObservation() we see\nCHECK(event.has_occurrence_event());\nconst auto\u0026 occurrence_event \u003d event.occurrence_event();\nccurrence_event.event_code(),\n\nwhereas you have moved that logic out of logger.cc and put it below in this file.\n\nAlso in MaybeEncodeImmediateObservation() we use project_context()-\u003eRefMetrc() in order to pass a MetricRef to EncodeBasicRApporObservation(), and that would have sufficed here but instead you are passing the EventRecord.\n\nAnyway, consider changing the signature and eliminating your change to make EventRecord public.",
+      "range": {
+        "startLine": 88,
+        "startChar": 46,
+        "endLine": 88,
+        "endChar": 57
+      },
+      "revId": "85010219ee28f0add0b6ceb75ba8e66a67f73d66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc365719_82ea5399",
+        "filename": "logger/event_record.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-06T02:40:06Z",
+      "side": 1,
+      "message": "Since this has been elevated to a public interface let\u0027s give a small comment about what it is.",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "85010219ee28f0add0b6ceb75ba8e66a67f73d66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44bb17fe_3f2c60bc",
+        "filename": "logger/project_context.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-06T02:40:06Z",
+      "side": 1,
+      "message": "Do you still need this here?",
+      "range": {
+        "startLine": 60,
+        "startChar": 18,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "revId": "85010219ee28f0add0b6ceb75ba8e66a67f73d66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ce85223_3e2456ce",
+        "filename": "util/crypto_util/base64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-06T02:40:06Z",
+      "side": 1,
+      "message": "const std::string\u0026",
+      "range": {
+        "startLine": 115,
+        "startChar": 27,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "85010219ee28f0add0b6ceb75ba8e66a67f73d66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b51db9a_e302f74e",
+        "filename": "util/crypto_util/base64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-06T02:40:06Z",
+      "side": 1,
+      "message": "Both of these return success bools that you are dropping on the floor. We should propagate them out as a return value from this function.",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 47
+      },
+      "revId": "85010219ee28f0add0b6ceb75ba8e66a67f73d66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02c9eb56_38a3f077",
+        "filename": "util/crypto_util/base64.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-06T02:40:06Z",
+      "side": 1,
+      "message": "This is a bit picky of me, but so far the contents of the crypto_util directory are utilities that are fairly thin wrappers around Boring SSL. In particular there is not currently any (I believe) dependency on protobuf because this library is conceptually at a lower layer than protobuf. So I would prefer if this doesn\u0027t go in this file. But I don\u0027t see a better file for it to go in so I think you should make a new file util/proto_utils.h and put your new function there.\n\nAlso, don\u0027t change it now, but in the future this is a good example of something you could peel off into a small preliminary CL so that you don\u0027t have to have such a large CL.",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "85010219ee28f0add0b6ceb75ba8e66a67f73d66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

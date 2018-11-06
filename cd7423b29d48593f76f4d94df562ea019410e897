@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99150fe5_e81b15c3",
+        "filename": "local_aggregation.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-06T02:40:06Z",
+      "side": 1,
+      "message": "Should this be in the file below LocalAggregateStore since the other submessages are?",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "cd7423b29d48593f76f4d94df562ea019410e897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d480821f_e374ba86",
+        "filename": "local_aggregation.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-06T02:40:06Z",
+      "side": 1,
+      "message": "What do you need from Project?",
+      "range": {
+        "startLine": 20,
+        "startChar": 28,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "cd7423b29d48593f76f4d94df562ea019410e897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bcd6cda_d44a6106",
+        "filename": "local_aggregation.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-06T02:40:06Z",
+      "side": 1,
+      "message": "Does the MetricDefinition have the ReportDefinitions removed from it? You don\u0027t need all of the other ReprtDefinitions since this record is about a specific ReportDefinition.",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 44
+      },
+      "revId": "cd7423b29d48593f76f4d94df562ea019410e897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86ca586d_4a3a039b",
+        "filename": "local_aggregation.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-06T02:40:06Z",
+      "side": 1,
+      "message": "Why are these three fields serialized. Why not a Project, MetricDefinition and ReportDefinition?",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "cd7423b29d48593f76f4d94df562ea019410e897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "507870c0_7ed5653a",
+        "filename": "local_aggregation.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-06T02:40:06Z",
+      "side": 1,
+      "message": "Isn\u0027t the list of window sizes taken from the ReportDefinition? Why do you need it again here?",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "cd7423b29d48593f76f4d94df562ea019410e897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
