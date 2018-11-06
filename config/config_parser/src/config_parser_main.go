@@ -36,12 +36,13 @@ var (
 	customerId     = flag.Int64("customer_id", -1, "Customer Id for the config to be read. Must be set if and only if 'config_file' is set.")
 	projectId      = flag.Int64("project_id", -1, "Project Id for the config to be read. Must be set if and only if 'config_file' is set.")
 	projectName    = flag.String("project_name", "", "Project name for the config to be read. Must be set if and only if 'config_dir' is set.")
-	outFormat      = flag.String("out_format", "bin", "Specifies the output formats (separated by ' '). Supports 'bin' (serialized proto), 'b64' (serialized proto to base 64), 'cpp' (a C++ file containing a variable with a base64-encoded serialized proto.) 'dart' (a Dart library), and 'rust' (a rust crate)")
+	outFormat      = flag.String("out_format", "bin", "Specifies the output formats (separated by ' '). Supports 'bin' (serialized proto), 'b64' (serialized proto to base 64), 'cpp' (a C++ file containing a variable with a base64-encoded serialized proto.) 'dart' (a Dart library), and 'rust' (a rust crate), and 'go' (a go package)")
 	varName        = flag.String("var_name", "config", "When using the 'cpp' or 'dart' output format, this will specify the variable name to be used in the output.")
 	namespace      = flag.String("namespace", "", "When using the 'cpp' or 'rust' output format, this will specify the comma-separated namespace within which the config variable must be places.")
 	depFile        = flag.String("dep_file", "", "Generate a depfile (see gn documentation) that lists all the project configuration files. Requires -output_file and -config_dir.")
 
 	dartOutDir = flag.String("dart_out_dir", "", "The root directory of the dart library (if different from out_dir)")
+	goOutDir   = flag.String("go_out_dir", "", "The root directory of the go library (if different from out_dir)")
 )
 
 func generateFilename(format string) string {
@@ -49,6 +50,9 @@ func generateFilename(format string) string {
 		dir := *outDir
 		if format == "dart" && *dartOutDir != "" {
 			dir = *dartOutDir
+		}
+		if format == "go" && *goOutDir != "" {
+			dir = *goOutDir
 		}
 		fnameBase := fmt.Sprintf("%s/%s", dir, *outFilename)
 		switch format {
@@ -207,8 +211,13 @@ func main() {
 				namespaceList = strings.Split(*namespace, ".")
 			}
 			outputFormatter = config_writer.RustOutputFactory(*varName, namespaceList)
+		case "go":
+			if len(configs) > 1 {
+				glog.Exitf("Go output can only be used with a single project config.")
+			}
+			outputFormatter = config_writer.GoOutputFactory(*varName)
 		default:
-			glog.Exitf("'%v' is an invalid out_format parameter. 'bin', 'b64', 'cpp', 'dart', and 'rust' are the only valid values for out_format.", *outFormat)
+			glog.Exitf("'%v' is an invalid out_format parameter. 'bin', 'b64', 'cpp', 'dart', 'rust', and 'go' are the only valid values for out_format.", *outFormat)
 		}
 
 		// Then, we serialize the configuration.
