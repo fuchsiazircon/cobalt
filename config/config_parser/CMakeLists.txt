@@ -31,7 +31,6 @@ add_custom_command(OUTPUT ${YAMLPB_TEST_BIN}
 set(CONFIG_PARSER_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser/project_list.go
                       ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser/project_config.go
                       ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser/git.go
-                      ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser/output.go
                       ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser/config_reader.go
                       ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser/id.go)
 
@@ -44,12 +43,15 @@ set(CONFIG_VALIDATOR_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/valida
                          ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/common_validator.go
                          ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/reports.go)
 
+set(CONFIG_WRITER_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/config_writer/output.go)
+
 add_custom_command(OUTPUT ${CONFIG_PARSER_BINARY}
   # Compiles config_parser_main and all its dependencies.
   COMMAND ${GO_BIN} build -o ${CONFIG_PARSER_BINARY} config_parser_main.go
   DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser_main.go
   DEPENDS ${CONFIG_PARSER_SRC}
   DEPENDS ${CONFIG_VALIDATOR_SRC}
+  DEPENDS ${CONFIG_WRITER_SRC}
   DEPENDS ${CONFIG_PB_GO_FILES}
   DEPENDS ${YAMLPB_SRC}
   DEPENDS ../validation/validator
@@ -87,6 +89,16 @@ add_custom_command(OUTPUT ${CONFIG_VALIDATOR_TEST_BIN}
   COMMAND ${GO_BIN} test -c -o ${CONFIG_VALIDATOR_TEST_BIN} ${CONFIG_VALIDATOR_TEST_SRC} ${CONFIG_VALIDATOR_SRC}
   DEPENDS ${CONFIG_VALIDATOR_SRC}
   DEPENDS ${CONFIG_VALIDATOR_TEST_SRC}
+  DEPENDS ${CONFIG_PB_GO_FILES}
+  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+set(CONFIG_WRITER_TEST_BIN ${GO_TESTS}/config_writer_test)
+set(CONFIG_WRITER_TEST_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/config_writer/config_writer_test.go)
+add_custom_command(OUTPUT ${CONFIG_WRITER_TEST_BIN}
+  COMMAND ${GO_BIN} test -c -o ${CONFIG_WRITER_TEST_BIN} ${CONFIG_WRITER_TEST_SRC} ${CONFIG_WRITER_SRC}
+  DEPENDS ${CONFIG_WRITER_SRC}
+  DEPENDS ${CONFIG_WRITER_TEST_SRC}
   DEPENDS ${CONFIG_PB_GO_FILES}
   WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
