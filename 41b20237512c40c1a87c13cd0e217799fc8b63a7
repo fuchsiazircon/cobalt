@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e45d1a3d_dce2a905",
+        "filename": "algorithms/rappor/rappor_encoder.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-06T19:53:48Z",
+      "side": 1,
+      "message": "|config_| is private. The object passed to the constructor is not of the same type as |config_|.\n\nHow about:\n\n\"to the sequence of 0-bits of length (in bits) equal to the number of categories in the the config passed to the constructor\"",
+      "range": {
+        "startLine": 135,
+        "startChar": 38,
+        "endLine": 136,
+        "endChar": 40
+      },
+      "revId": "41b20237512c40c1a87c13cd0e217799fc8b63a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
