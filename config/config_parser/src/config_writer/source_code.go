@@ -84,12 +84,12 @@ var (
 // sanitizeIdent takes an ident and replaces all invalid characters with _.
 //
 // Examples:
-//   sanitizeIdent("0Test") = "_0Test"
+//   sanitizeIdent("0Test") = "X0Test"
 //   sanitizeIdent("THIS IS A TEST") = "THIS_IS_A_TEST"
 //   sanitizeIdent("IHopeThisWorks(DoesIt?)") = "IHopeThisWorks_DoesIT__"
 func sanitizeIdent(name string) string {
 	if !validFirstChar.MatchString(name) {
-		name = "_" + name
+		name = "X" + name
 	}
 
 	return invalidIdentChars.ReplaceAllString(name, "_")
@@ -104,7 +104,7 @@ func sanitizeIdent(name string) string {
 //   toSnakeCase("testing_a_string") = "testing_a_string"
 //   toSnakeCase("more word(s)") = "more_word_s_"
 func toSnakeCase(nameParts ...string) string {
-	return sanitizeIdent(strings.ToLower(wordSeparator.ReplaceAllString(strings.Join(nameParts, " "), " ")))
+	return strings.ToLower(sanitizeIdent(wordSeparator.ReplaceAllString(strings.Join(nameParts, " "), " ")))
 }
 
 // toUpperSnakeCase converts an arbitrary string into UPPER_SNAKE_CASE (should
