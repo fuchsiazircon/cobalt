@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd716a63_793ccf17",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-07T16:31:50Z",
+      "side": 1,
+      "message": "What if someone did manually set the metric ID to zero? How about:\n\n\"Metric ID of zero is not allowed. Please specify a positive metric ID.\"\nIn the extremely rare case that someone chose a name that hashes to zero this message is still appropriate.",
+      "range": {
+        "startLine": 49,
+        "startChar": 70,
+        "endLine": 49,
+        "endChar": 92
+      },
+      "revId": "e6617b3a5e0164a591b755c0f62b72da0593b260",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
