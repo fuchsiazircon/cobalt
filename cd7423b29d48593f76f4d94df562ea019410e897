@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05beb20c_b4829859",
+        "filename": "local_aggregation.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-07T23:41:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "99150fe5_e81b15c3",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "cd7423b29d48593f76f4d94df562ea019410e897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d480821f_e374ba86",
         "filename": "local_aggregation.proto",
         "patchSetId": 18
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-06T02:40:06Z",
       "side": 1,
       "message": "What do you need from Project?",
+      "range": {
+        "startLine": 20,
+        "startChar": 28,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "cd7423b29d48593f76f4d94df562ea019410e897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01607f64_3204e6c6",
+        "filename": "local_aggregation.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-07T23:41:24Z",
+      "side": 1,
+      "message": "The EventAggregator needs to pass a MetricRef to the Encoder in GenerateObservations(), and the constructor of MetricRef takes a Project.",
+      "parentUuid": "d480821f_e374ba86",
       "range": {
         "startLine": 20,
         "startChar": 28,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "49390e2e_92fccf68",
+        "filename": "local_aggregation.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-07T23:41:24Z",
+      "side": 1,
+      "message": "It\u0027s currently just the MetricDefinition with all of its ReportDefinitions. I was planning to remove the ReportDefinitions in a later CL which adds some handling of config changes, but I didn\u0027t think there\u0027s a strong reason to do that in this CL (which ignores config changes). I agree that there\u0027s some redundancy now and will make the change in this CL if that redundancy is best avoided. For now I\u0027ve added a TODO about this.",
+      "parentUuid": "4bcd6cda_d44a6106",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 44
+      },
+      "revId": "cd7423b29d48593f76f4d94df562ea019410e897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86ca586d_4a3a039b",
         "filename": "local_aggregation.proto",
         "patchSetId": 18
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "cd1b0c58_5be1ae14",
+        "filename": "local_aggregation.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-07T23:41:24Z",
+      "side": 1,
+      "message": "To be honest, I forgot to revisit the definition of this proto after making a bunch of changes to this CL, and I\u0027m changing the fields to unserialized protos in this PS. \n\nI realized I have a question about the original reason I did this, though: I was assuming that serializing a proto with only string and int fields is less expensive than serializing a proto whose fields are also proto messages. Is that true?\n\n(For context, here\u0027s the reason: this is a vestige from a previous version of the CL where I was trying to handle config changes, and so wanted to be able to check the project, metric, and report against objects passed by the Logger on each log. When I defined AggregationConfig in this way, I was assuming that I\u0027d remove the ReportDefinitions from the MetricDefinition and the WindowSizes from the ReportDefinition, so that I\u0027d just have to check that every non-window_size field of AggregationConfig matched in order to decide that the configs were compatible.\n\nThe reason I serialized each field individually, but didn\u0027t serialize the AggregationConfig itself in the LocalAggregateStore, was to balance 2 concerns:\n1. The EventAggregator shouldn\u0027t have to serialize/deserialize anything on each log. (-\u003e don\u0027t serialize the AggregationConfig.)\n2. The ConsistentProtoStore should have to serialize as little as possible each time it backs up the LocalAggregateStore. (-\u003e Serialize all the proto fields when forming the AggregationConfig).\nBehind the conclusion in (2) is the assumption I\u0027m wondering about.)\n\nThis would be good to know for this CL (if the assumption is true then I should have the EventAggregator serialize the AggregationConfigs before storing them in the LocalAggregateStore) and for a future CL which handles config changes (where I might go back to serializing the fields individually).",
+      "parentUuid": "86ca586d_4a3a039b",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "cd7423b29d48593f76f4d94df562ea019410e897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "507870c0_7ed5653a",
         "filename": "local_aggregation.proto",
         "patchSetId": 18
@@ -105,6 +201,30 @@
       "writtenOn": "2018-11-06T02:40:06Z",
       "side": 1,
       "message": "Isn\u0027t the list of window sizes taken from the ReportDefinition? Why do you need it again here?",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "cd7423b29d48593f76f4d94df562ea019410e897",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a444301_beb7491e",
+        "filename": "local_aggregation.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-07T23:41:24Z",
+      "side": 1,
+      "message": "Same status as the MetricDefinition/ReportDefinitions issue.",
+      "parentUuid": "507870c0_7ed5653a",
       "range": {
         "startLine": 27,
         "startChar": 18,

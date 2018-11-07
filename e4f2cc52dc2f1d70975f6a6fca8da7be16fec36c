@@ -22,6 +22,30 @@
       "revId": "e4f2cc52dc2f1d70975f6a6fca8da7be16fec36c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6ce0d95_921a4f1a",
+        "filename": "util/clock.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-07T23:41:24Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c6bac4b5_02073263",
+      "range": {
+        "startLine": 59,
+        "startChar": 17,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "e4f2cc52dc2f1d70975f6a6fca8da7be16fec36c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
