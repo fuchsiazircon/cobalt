@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1e37612c_d2b0f667",
+        "filename": "config/local_aggregation.proto",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-08T01:10:07Z",
+      "side": 1,
+      "message": "OK. Moved local_aggregation.proto to logger/. I didn\u0027t have any issue doing a clean build with the version of logger/CMakeLists.txt that\u0027s in the latest PS, but let me know if what I\u0027m doing in that file is not optimal.",
+      "parentUuid": "e628abb5_08f62dcc",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "d07e88a697e6e95fafcb39856f749acf3f4e38fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a268a45_dbbb333b",
         "filename": "config/local_aggregation.proto",
         "patchSetId": 26
@@ -45,6 +69,30 @@
       "revId": "d07e88a697e6e95fafcb39856f749acf3f4e38fb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a9ccd11_f0e8d52b",
+        "filename": "config/local_aggregation.proto",
+        "patchSetId": 26
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-08T01:10:07Z",
+      "side": 1,
+      "message": "No particularly good reason for now. Removed. (I left it in earlier because I think I\u0027ll probably want to store the window sizes separately in the future, but I\u0027ll make that change later if needed.)",
+      "parentUuid": "1a268a45_dbbb333b",
+      "range": {
+        "startLine": 51,
+        "startChar": 34,
+        "endLine": 51,
+        "endChar": 63
+      },
+      "revId": "d07e88a697e6e95fafcb39856f749acf3f4e38fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
