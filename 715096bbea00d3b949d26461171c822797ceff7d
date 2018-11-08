@@ -46,6 +46,30 @@
       "revId": "715096bbea00d3b949d26461171c822797ceff7d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1684cbbb_f44ea804",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-08T21:34:00Z",
+      "side": 1,
+      "message": "OK. sgtm. I\u0027ll do another pass on this in a little while.",
+      "parentUuid": "40159500_61ddbf4f",
+      "range": {
+        "startLine": 280,
+        "startChar": 41,
+        "endLine": 280,
+        "endChar": 62
+      },
+      "revId": "715096bbea00d3b949d26461171c822797ceff7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
