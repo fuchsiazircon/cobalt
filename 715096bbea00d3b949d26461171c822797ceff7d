@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df4e61a0_bb4b0307",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-08T19:29:21Z",
+      "side": 1,
+      "message": "LocalAggregateStore is a protobuf message that is an internal implementation detail of EventAggregator/Manager. It feels weird that I would have to know about it and make one here.\nI think you decided that you want for the AggregationManager to own the LocalAggregateStore, right? So what if we hide EventAggregator and LocalAggregateStore as implementation details of AggregationManager and only expose AggregationManager. So here I would write:\n\nAggregationManager aggregation_manager(encoder_.get(), observation_writer_.get());\nThen pass \u0026aggregation_manager to the Logger() constructor.\n\nIn other words, why should a user of your new local aggregation system need to separately create a LocalAggregateStore, an EventAggregator and an AggregationManager and know how those things fit together? Why can\u0027t a user just make an AggregationManager and then it deals with the rest? In other words, is there any reason that the EventAggregator couldn\u0027t own all of the other pieces?",
+      "range": {
+        "startLine": 280,
+        "startChar": 41,
+        "endLine": 280,
+        "endChar": 62
+      },
+      "revId": "715096bbea00d3b949d26461171c822797ceff7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
