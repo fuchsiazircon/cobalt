@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e628abb5_08f62dcc",
+        "filename": "config/local_aggregation.proto",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-08T00:14:32Z",
+      "side": 1,
+      "message": "I\u0027m sorry to cause you churn, but this file does not belong in the config directory. The config directory is all about our metrics registration system. The system that end-users interact with in order to register new metrics and reports.\n\nThese protos are used at runtime by the EventAggregator. I think they belong in the same directory as the EventAggregator. Let me know if you experience some technical difficulty with the build trying to put them there. I can help.",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "d07e88a697e6e95fafcb39856f749acf3f4e38fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a268a45_dbbb333b",
+        "filename": "config/local_aggregation.proto",
+        "patchSetId": 26
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-08T00:14:32Z",
+      "side": 1,
+      "message": "Why? Why not just get rid of the window_size field below now?",
+      "range": {
+        "startLine": 51,
+        "startChar": 34,
+        "endLine": 51,
+        "endChar": 63
+      },
+      "revId": "d07e88a697e6e95fafcb39856f749acf3f4e38fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
