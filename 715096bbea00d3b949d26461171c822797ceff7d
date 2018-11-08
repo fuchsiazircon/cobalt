@@ -22,6 +22,30 @@
       "revId": "715096bbea00d3b949d26461171c822797ceff7d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40159500_61ddbf4f",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-08T20:56:48Z",
+      "side": 1,
+      "message": "The AggregationManager isn\u0027t included in this CL -- I\u0027m working on it in a follow-up CL. I was planning to make the change to the test app that you suggest in that CL.\n\nI could add to this CL an AggregationManager class that just creates a LocalAggregateStore and EventAggregator and doesn\u0027t yet do any of the other AM\u0027s other tasks. I\u0027d prefer not to add any more functionality than that in this CL, and really I\u0027d prefer to leave the AM to a separate CL. What do you think?",
+      "parentUuid": "df4e61a0_bb4b0307",
+      "range": {
+        "startLine": 280,
+        "startChar": 41,
+        "endLine": 280,
+        "endChar": 62
+      },
+      "revId": "715096bbea00d3b949d26461171c822797ceff7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
