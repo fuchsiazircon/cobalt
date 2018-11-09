@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95386686_23064296",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-09T23:43:30Z",
+      "side": 1,
+      "message": "I would change the signature of GenerateUniqueActivesObservations() to\n(const LocalAggregateStoreValue\u0026 store_value, uint32_t final_day_index)\nand compute num_event_codes inside that method.\n\nSo here the code would be\nauto status \u003d GenerateUniqueActivesObservations(pair.second, final_day_index);\n\nand inside that method.",
+      "range": {
+        "startLine": 107,
+        "startChar": 17,
+        "endLine": 107,
+        "endChar": 32
+      },
+      "revId": "8ab93b12b592a8634b3299458edefddf6ed44cff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c2f732c_ca0e99ed",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-09T23:43:30Z",
+      "side": 1,
+      "message": "I would pass a const LocalAggregateStoreValue\u0026 store_value instead.",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 74
+      },
+      "revId": "8ab93b12b592a8634b3299458edefddf6ed44cff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
