@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "851b9f35_5dc9fb00",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-09T23:02:01Z",
+      "side": 1,
+      "message": "Done: https://fuchsia.atlassian.net/browse/CB-193",
+      "parentUuid": "3e03da34_80e386be",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "715096bbea00d3b949d26461171c822797ceff7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83b6b8d2_d6204dcb",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 30
@@ -45,6 +69,30 @@
       "revId": "715096bbea00d3b949d26461171c822797ceff7d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "658f01d2_ae81680b",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-09T23:02:01Z",
+      "side": 1,
+      "message": "Done. (Let me know if there\u0027s a more concise way to check that key is not in the store, given the returned iterator.)",
+      "parentUuid": "83b6b8d2_d6204dcb",
+      "range": {
+        "startLine": 80,
+        "startChar": 43,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "715096bbea00d3b949d26461171c822797ceff7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "480d685f_9e575863",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-09T23:02:01Z",
+      "side": 1,
+      "message": "Done. Also moved the check on |event_record| to the top of this function, since there\u0027s no point in creating a key if the Event has the wrong type.",
+      "parentUuid": "9c9a0137_69fe3d40",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 37
+      },
+      "revId": "715096bbea00d3b949d26461171c822797ceff7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f4ae6cc_72dfcd11",
         "filename": "logger/local_aggregation.proto",
         "patchSetId": 30
@@ -82,6 +154,30 @@
       "writtenOn": "2018-11-09T20:32:35Z",
       "side": 1,
       "message": "Yeah so then maybe not even a MetricDefinition any more. Maybe just put the relevant data directly into AggregationConfig.",
+      "range": {
+        "startLine": 46,
+        "startChar": 12,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "715096bbea00d3b949d26461171c822797ceff7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce07f5c8_ac9ef968",
+        "filename": "logger/local_aggregation.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-09T23:02:01Z",
+      "side": 1,
+      "message": "At GenerateObservation time, the EventAggregator needs a MetricDefinition in order to create a MetricRef for the Encoder, so I think it\u0027s probably simpler to store that data in a MetricDefinition.",
+      "parentUuid": "5f4ae6cc_72dfcd11",
       "range": {
         "startLine": 46,
         "startChar": 12,
