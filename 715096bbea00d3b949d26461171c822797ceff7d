@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "3e03da34_80e386be",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-09T20:32:35Z",
+      "side": 1,
+      "message": "How about file a bug to remember that we need to revisit updating the config and add a very brief TODO here about it.",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "715096bbea00d3b949d26461171c822797ceff7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83b6b8d2_d6204dcb",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-09T20:32:35Z",
+      "side": 1,
+      "message": "Use find() instead of count() and hold on to the returned iterator so that you don\u0027t have to do the lookup a second time using at() on line 93.",
+      "range": {
+        "startLine": 80,
+        "startChar": 43,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "715096bbea00d3b949d26461171c822797ceff7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c9a0137_69fe3d40",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-09T20:32:35Z",
+      "side": 1,
+      "message": "operator[] performs an insert if necessary. So all of this can be replaced by one line:\n\n(*(*(*local_aggregate_store_-\u003emutable_aggregates())[key].mutable_by_event_code())[event_code].mutable_by_day_index())[day_index].set_activity_indicator(true);\n\nOr if you follow my advice above you will already have an iterator to the MapEntry for the key so you can start with:\n\niterator-\u003esecond().mutable_by_event_code()\n\nIf you don\u0027t like this one line you can still do something similar by giving names to the intermediate objects as you have, but you don\u0027t need the if statements.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 37
+      },
+      "revId": "715096bbea00d3b949d26461171c822797ceff7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f4ae6cc_72dfcd11",
+        "filename": "logger/local_aggregation.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-09T20:32:35Z",
+      "side": 1,
+      "message": "Yeah so then maybe not even a MetricDefinition any more. Maybe just put the relevant data directly into AggregationConfig.",
+      "range": {
+        "startLine": 46,
+        "startChar": 12,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "715096bbea00d3b949d26461171c822797ceff7d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df4e61a0_bb4b0307",
         "filename": "tools/test_app2/test_app.cc",
         "patchSetId": 30
