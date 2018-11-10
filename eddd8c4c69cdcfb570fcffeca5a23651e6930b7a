@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2eca4b3_e6e49eec",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-10T01:31:05Z",
+      "side": 1,
+      "message": "We should make sure that the config parser enforces that there is at least one window_size set.",
+      "range": {
+        "startLine": 179,
+        "startChar": 46,
+        "endLine": 179,
+        "endChar": 57
+      },
+      "revId": "eddd8c4c69cdcfb570fcffeca5a23651e6930b7a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93fb5f64_f3ddecba",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-10T01:31:05Z",
+      "side": 1,
+      "message": "Suggestion for a different algorithm:\n(1) Find max_window_size \u003d max of the window sizes\n(2) Let k \u003d the most recent day_index in the range [final_day_index - max_window_size, final_day_index] for which activity_indicator \u003d true.\n(3) Then iterate through the window sizes and send \"No\" for window_size \u003c k and \"Yes\" for window size \u003e\u003d k.\n\nThe difference between what I am suggesting and the current algorithm  is that with the current algorithm we perform the same search (backwards from final_day_index to final_day_index - max_window_size) for each window_size.",
+      "range": {
+        "startLine": 196,
+        "startChar": 8,
+        "endLine": 196,
+        "endChar": 46
+      },
+      "revId": "eddd8c4c69cdcfb570fcffeca5a23651e6930b7a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5f1657e_d4fd244e",
+        "filename": "logger/local_aggregation.proto",
+        "patchSetId": 32
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-10T01:31:05Z",
+      "side": 1,
+      "message": "optional: Consider calling this ReportAggregates or something similar since it is for a single report. I came upon this suggestion when reading the code for GenerateUniqueActivesObservations() and realizing that the name LocalAggregateStoreValue didn\u0027t make me understand that it was all the data for a single report.",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "eddd8c4c69cdcfb570fcffeca5a23651e6930b7a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
