@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bd305511_e3a496e1",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-10T00:30:50Z",
+      "side": 1,
+      "message": "Done. I agree this is better now that the fields of AggregationConfig are not being serialized.",
+      "parentUuid": "95386686_23064296",
+      "range": {
+        "startLine": 107,
+        "startChar": 17,
+        "endLine": 107,
+        "endChar": 32
+      },
+      "revId": "8ab93b12b592a8634b3299458edefddf6ed44cff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c2f732c_ca0e99ed",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 31
@@ -45,6 +69,30 @@
       "revId": "8ab93b12b592a8634b3299458edefddf6ed44cff",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e21c2443_d12820d3",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-10T00:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c2f732c_ca0e99ed",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 74
+      },
+      "revId": "8ab93b12b592a8634b3299458edefddf6ed44cff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
