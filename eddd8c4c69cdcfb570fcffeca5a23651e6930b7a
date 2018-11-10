@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "212444e6_d88e4695",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-10T02:56:04Z",
+      "side": 1,
+      "message": "Filed a bug for this: https://fuchsia.atlassian.net/browse/CB-194\n\n(I\u0027m actually not sure what, if anything, the config parser is doing for this report type, so maybe a bug isn\u0027t the ideal way to track this. But at least I won\u0027t forget about it.)",
+      "parentUuid": "c2eca4b3_e6e49eec",
+      "range": {
+        "startLine": 179,
+        "startChar": 46,
+        "endLine": 179,
+        "endChar": 57
+      },
+      "revId": "eddd8c4c69cdcfb570fcffeca5a23651e6930b7a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93fb5f64_f3ddecba",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 32
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "cf5f3eba_65a56151",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-10T02:56:04Z",
+      "side": 1,
+      "message": "Sounds good, done.",
+      "parentUuid": "93fb5f64_f3ddecba",
+      "range": {
+        "startLine": 196,
+        "startChar": 8,
+        "endLine": 196,
+        "endChar": 46
+      },
+      "revId": "eddd8c4c69cdcfb570fcffeca5a23651e6930b7a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5f1657e_d4fd244e",
         "filename": "logger/local_aggregation.proto",
         "patchSetId": 32
@@ -68,6 +116,30 @@
       "revId": "eddd8c4c69cdcfb570fcffeca5a23651e6930b7a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebb8babd_ab53daf5",
+        "filename": "logger/local_aggregation.proto",
+        "patchSetId": 32
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-10T02:56:04Z",
+      "side": 1,
+      "message": "Sure, done. Also changed LocalAggregationKey to ReportAggregationKey.",
+      "parentUuid": "a5f1657e_d4fd244e",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "eddd8c4c69cdcfb570fcffeca5a23651e6930b7a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
