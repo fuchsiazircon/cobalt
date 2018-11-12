@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5340be9_16d20fec",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-12T18:31:18Z",
+      "side": 1,
+      "message": "Maybe initialize to 0 and then sanity check the max you found is positive and return an error status if it is not?",
+      "range": {
+        "startLine": 195,
+        "startChar": 33,
+        "endLine": 195,
+        "endChar": 34
+      },
+      "revId": "4a128c2c52145d28d0de111e5899c80b1735ab86",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4dd8913_82da12db",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-12T18:31:18Z",
+      "side": 1,
+      "message": "Perhaps I\u0027m just being picky here, but you are performing two subtractions in addition to the index increment each time through this loop and you could be performing zero additional subtractions if your loop index instead ran from final_day_index to \n(final_day_index - max_window_size).",
+      "range": {
+        "startLine": 204,
+        "startChar": 33,
+        "endLine": 204,
+        "endChar": 56
+      },
+      "revId": "4a128c2c52145d28d0de111e5899c80b1735ab86",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
