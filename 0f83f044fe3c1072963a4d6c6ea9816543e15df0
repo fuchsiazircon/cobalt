@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50d481ab_03f8729a",
+        "filename": "logger/project_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-13T19:23:35Z",
+      "side": 1,
+      "message": "client_config.h is deprecated in Cobalt 1.0. Can you switch to using project_configs.h instead? That was designed to replace it.",
+      "range": {
+        "startLine": 13,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "0f83f044fe3c1072963a4d6c6ea9816543e15df0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "909c2e11_7632d34f",
+        "filename": "logger/project_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-13T19:23:35Z",
+      "side": 1,
+      "message": "What about customer_name?",
+      "range": {
+        "startLine": 58,
+        "startChar": 58,
+        "endLine": 58,
+        "endChar": 70
+      },
+      "revId": "0f83f044fe3c1072963a4d6c6ea9816543e15df0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
