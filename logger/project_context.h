@@ -10,6 +10,7 @@
 #include <string>
 #include <utility>
 
+#include "config/client_config.h"
 #include "config/metric_definition.pb.h"
 #include "config/project.pb.h"
 #include "logger/status.h"
@@ -52,6 +53,10 @@ class ProjectContext {
   ProjectContext(uint32_t customer_id, uint32_t project_id,
                  std::string customer_name, std::string project_name,
                  std::unique_ptr<MetricDefinitions> metric_definitions,
+                 ReleaseStage release_stage = GA);
+
+  ProjectContext(uint32_t customer_id, const std::string& project_name,
+                 std::shared_ptr<config::ClientConfig> client_config,
                  ReleaseStage release_stage = GA);
 
   const MetricDefinition* GetMetric(const std::string& metric_name) const;

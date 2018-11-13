@@ -78,24 +78,36 @@ class ClientConfig {
   const class Metric* Metric(uint32_t customer_id, uint32_t project_id,
                              const std::string& metric_name);
 
-  bool IsLegacy() {
-    return encoding_configs_ != nullptr && metrics_ != nullptr;
-  }
+  bool IsLegacy() { return customer_configs_.empty(); }
 
   std::unique_ptr<CustomerConfig> TakeCustomerConfig() {
-    return std::move(customer_config_);
+    return std::move(customer_configs_[0]);
+  }
+
+  std::vector<std::unique_ptr<CustomerConfig>> TakeCustomerConfigs() {
+    return std::move(customer_configs_);
+  }
+
+  std::pair<const google::protobuf::RepeatedPtrField<MetricDefinition>*,
+            uint32_t>
+  GetProject(uint32_t customer_id, const std::string& project_name);
+
+  const std::string& CustomerNameFromId(uint32_t customer_id) {
+    return customers_by_id_[customer_id]->customer_name();
   }
 
  private:
   // Constructs an ClientConfig that wraps the given registries. (v0.1)
   ClientConfig(std::shared_ptr<config::EncodingRegistry> encoding_configs,
-               std::shared_ptr<config::MetricRegistry> metrics);
-
-  explicit ClientConfig(std::unique_ptr<CustomerConfig> customer_config);
+               std::shared_ptr<config::MetricRegistry> metrics,
+               std::vector<std::unique_ptr<CustomerConfig>> customer_configs);
 
   std::shared_ptr<config::EncodingRegistry> encoding_configs_;
   std::shared_ptr<config::MetricRegistry> metrics_;
-  std::unique_ptr<CustomerConfig> customer_config_;
+
+  std::vector<std::unique_ptr<CustomerConfig>> customer_configs_;
+  std::map<const std::string, const CustomerConfig*> customers_by_name_;
+  std::map<const uint32_t, const CustomerConfig*> customers_by_id_;
 };
 
 }  // namespace config
