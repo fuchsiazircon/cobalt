@@ -123,35 +123,36 @@ ClientConfig::CreateFromCobaltProjectConfigBytes(
 
 std::unique_ptr<ClientConfig> ClientConfig::CreateFromCobaltConfig(
     CobaltConfig* cobalt_config) {
-  if (cobalt_config->customers_size() > 0) {
-    auto customer = std::make_unique<CustomerConfig>();
-    cobalt_config->mutable_customers(0)->Swap(customer.get());
-    return std::unique_ptr<ClientConfig>(new ClientConfig(std::move(customer)));
-  } else {
-    RegisteredEncodings registered_encodings;
-    registered_encodings.mutable_element()->Swap(
-        cobalt_config->mutable_encoding_configs());
-    auto encodings = EncodingRegistry::TakeFrom(&registered_encodings, nullptr);
-    if (encodings.second != config::kOK) {
-      LOG(ERROR) << "Invalid EncodingConfigs. "
-                 << ErrorMessage(encodings.second);
-      return std::unique_ptr<ClientConfig>(nullptr);
-    }
-
-    RegisteredMetrics registered_metrics;
-    registered_metrics.mutable_element()->Swap(
-        cobalt_config->mutable_metric_configs());
-    auto metrics = MetricRegistry::TakeFrom(&registered_metrics, nullptr);
-    if (metrics.second != config::kOK) {
-      LOG(ERROR) << "Error getting Metrics from registry. "
-                 << ErrorMessage(metrics.second);
-      return std::unique_ptr<ClientConfig>(nullptr);
-    }
-
-    return std::unique_ptr<ClientConfig>(new ClientConfig(
-        std::shared_ptr<config::EncodingRegistry>(encodings.first.release()),
-        std::shared_ptr<config::MetricRegistry>(metrics.first.release())));
+  std::vector<std::unique_ptr<CustomerConfig>> customer_configs;
+  for (auto customer : *cobalt_config->mutable_customers()) {
+    auto c = std::make_unique<CustomerConfig>();
+    customer.Swap(c.get());
+    customer_configs.push_back(std::move(c));
   }
+
+  RegisteredEncodings registered_encodings;
+  registered_encodings.mutable_element()->Swap(
+      cobalt_config->mutable_encoding_configs());
+  auto encodings = EncodingRegistry::TakeFrom(&registered_encodings, nullptr);
+  if (encodings.second != config::kOK) {
+    LOG(ERROR) << "Invalid EncodingConfigs. " << ErrorMessage(encodings.second);
+    return std::unique_ptr<ClientConfig>(nullptr);
+  }
+
+  RegisteredMetrics registered_metrics;
+  registered_metrics.mutable_element()->Swap(
+      cobalt_config->mutable_metric_configs());
+  auto metrics = MetricRegistry::TakeFrom(&registered_metrics, nullptr);
+  if (metrics.second != config::kOK) {
+    LOG(ERROR) << "Error getting Metrics from registry. "
+               << ErrorMessage(metrics.second);
+    return std::unique_ptr<ClientConfig>(nullptr);
+  }
+
+  return std::unique_ptr<ClientConfig>(new ClientConfig(
+      std::shared_ptr<config::EncodingRegistry>(encodings.first.release()),
+      std::shared_ptr<config::MetricRegistry>(metrics.first.release()),
+      std::move(customer_configs)));
 }
 
 const EncodingConfig* ClientConfig::EncodingConfig(
@@ -169,17 +170,39 @@ const Metric* ClientConfig::Metric(uint32_t customer_id, uint32_t project_id,
   return metrics_->Get(customer_id, project_id, metric_name);
 }
 
+const google::protobuf::RepeatedPtrField<MetricDefinition>*
+ClientConfig::MetricDefinitions(uint32_t customer_id,
+                                const std::string& project_name) {
+  for (const auto& project : customers_by_id_[customer_id]->projects()) {
+    if (project.project_name() == project_name) {
+      return &project.metrics();
+    }
+  }
+  return nullptr;
+}
+
+uint32_t ClientConfig::ProjectIdFromName(uint32_t customer_id,
+                                         const std::string& project_name) {
+  for (const auto& project : customers_by_id_[customer_id]->projects()) {
+    if (project.project_name() == project_name) {
+      return project.project_id();
+    }
+  }
+  return 0;
+}
+
 ClientConfig::ClientConfig(
     std::shared_ptr<config::EncodingRegistry> encoding_configs,
-    std::shared_ptr<config::MetricRegistry> metrics)
+    std::shared_ptr<config::MetricRegistry> metrics,
+    std::vector<std::unique_ptr<CustomerConfig>> customer_configs)
     : encoding_configs_(encoding_configs),
       metrics_(metrics),
-      customer_config_(nullptr) {}
-
-ClientConfig::ClientConfig(std::unique_ptr<CustomerConfig> customer_config)
-    : encoding_configs_(nullptr),
-      metrics_(nullptr),
-      customer_config_(std::move(customer_config)) {}
+      customer_configs_(std::move(customer_configs)) {
+  for (const auto& customer : customer_configs_) {
+    customers_by_name_[customer->customer_name()] = customer.get();
+    customers_by_id_[customer->customer_id()] = customer.get();
+  }
+}
 
 }  // namespace config
 }  // namespace cobalt
