@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5a0937cd_fa1e9528",
+        "filename": "logger/project_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-11-13T20:26:35Z",
+      "side": 1,
+      "message": "Good to know. Fixed.",
+      "parentUuid": "50d481ab_03f8729a",
+      "range": {
+        "startLine": 13,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "0f83f044fe3c1072963a4d6c6ea9816543e15df0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "909c2e11_7632d34f",
         "filename": "logger/project_context.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "0f83f044fe3c1072963a4d6c6ea9816543e15df0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b382cb45_699294df",
+        "filename": "logger/project_context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-11-13T20:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "909c2e11_7632d34f",
+      "range": {
+        "startLine": 58,
+        "startChar": 58,
+        "endLine": 58,
+        "endChar": 70
+      },
+      "revId": "0f83f044fe3c1072963a4d6c6ea9816543e15df0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
