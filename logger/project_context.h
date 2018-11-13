@@ -12,6 +12,7 @@
 
 #include "config/metric_definition.pb.h"
 #include "config/project.pb.h"
+#include "config/project_configs.h"
 #include "logger/status.h"
 
 namespace cobalt {
@@ -52,6 +53,11 @@ class ProjectContext {
   ProjectContext(uint32_t customer_id, uint32_t project_id,
                  std::string customer_name, std::string project_name,
                  std::unique_ptr<MetricDefinitions> metric_definitions,
+                 ReleaseStage release_stage = GA);
+
+  ProjectContext(const std::string& customer_name,
+                 const std::string& project_name,
+                 std::shared_ptr<config::ProjectConfigs> project_configs,
                  ReleaseStage release_stage = GA);
 
   const MetricDefinition* GetMetric(const std::string& metric_name) const;
