@@ -85,6 +85,27 @@ ProjectContext::ProjectContext(
   }
 }
 
+ProjectContext::ProjectContext(
+    uint32_t customer_id, const std::string& project_name,
+    std::shared_ptr<config::ClientConfig> client_config,
+    ReleaseStage release_stage)
+    : metric_definitions_(new MetricDefinitions()) {
+  auto [definitions, project_id] =
+      client_config->GetProject(customer_id, project_name);
+  if (!definitions) {
+    LOG(ERROR) << "ProjectContext construct could not find the specified "
+                  "project in the client config. (Tried to find customer_id="
+               << customer_id << ", project_name=" << project_name << ").";
+    return;
+  }
+  for (const auto& metric : *definitions) {
+    metric_definitions_->add_metric()->CopyFrom(metric);
+  }
+  PopulateProject(customer_id, project_id,
+                  client_config->CustomerNameFromId(customer_id), project_name,
+                  release_stage, &project_);
+}
+
 const MetricDefinition* ProjectContext::GetMetric(
     const uint32_t metric_id) const {
   auto iter = metrics_by_id_.find(metric_id);
