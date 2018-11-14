@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa9a1507_3bc702af",
+        "filename": "logger/project_context.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-14T01:44:49Z",
+      "side": 1,
+      "message": "This seems wrong to me. You are passing in a shared_ptr\u003cProjectConfigs\u003e so that implies that this object could have shared ownership of the ProjectConfigs. So I don\u0027t think you should be doing any copying. In the case where a ProjectContext is constructed using a ProjectConfigs then it should use the ProjectConfigs instead of the MetricDefinitions. Then there should be a version of PopulateProject that sets up pointers into the ProjectConfigs rather than pointers into the MetricDefinitions.",
+      "range": {
+        "startLine": 103,
+        "startChar": 38,
+        "endLine": 103,
+        "endChar": 47
+      },
+      "revId": "922c8c0c2f985de1a4dd5d1348d9b61c5bd03496",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
