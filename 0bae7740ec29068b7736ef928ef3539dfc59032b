@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "932751a4_b3e0fef0",
+        "filename": "logger/project_context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-14T22:30:41Z",
+      "side": 1,
+      "message": "comment: Under what conditions will the operation fail.",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "0bae7740ec29068b7736ef928ef3539dfc59032b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea037636_3869442e",
+        "filename": "logger/project_context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-14T22:30:41Z",
+      "side": 1,
+      "message": "comment: You are assuming that the given project is include in ProjectConfigs. Or else what will happen? CHECK fail? Returning null down the line?",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 16
+      },
+      "revId": "0bae7740ec29068b7736ef928ef3539dfc59032b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fc98b82_fe3b12c5",
+        "filename": "logger/project_context.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-14T22:30:41Z",
+      "side": 1,
+      "message": "comment: Exactly one of metric_definitions_ or project_configs_ will be non null.\nAlternatively, you could change this to only use the ProjectConfigs by building a ProjectConfigs to house the MetricDefinitions in the other constructor. Up to you.",
+      "range": {
+        "startLine": 86,
+        "startChar": 48,
+        "endLine": 86,
+        "endChar": 63
+      },
+      "revId": "0bae7740ec29068b7736ef928ef3539dfc59032b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
