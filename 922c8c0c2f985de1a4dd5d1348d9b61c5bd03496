@@ -22,6 +22,30 @@
       "revId": "922c8c0c2f985de1a4dd5d1348d9b61c5bd03496",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84b9d354_7e6a6d03",
+        "filename": "logger/project_context.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-11-14T19:31:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "aa9a1507_3bc702af",
+      "range": {
+        "startLine": 103,
+        "startChar": 38,
+        "endLine": 103,
+        "endChar": 47
+      },
+      "revId": "922c8c0c2f985de1a4dd5d1348d9b61c5bd03496",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
