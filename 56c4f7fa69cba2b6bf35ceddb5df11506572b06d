@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f545a565_ca6df32f",
+        "filename": "logger/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-11-15T22:37:07Z",
+      "side": 1,
+      "message": "This should be removed.",
+      "revId": "56c4f7fa69cba2b6bf35ceddb5df11506572b06d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
