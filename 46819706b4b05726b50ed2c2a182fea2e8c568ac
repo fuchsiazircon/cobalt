@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2340a0d_4ba65d8e",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-15T02:32:36Z",
+      "side": 1,
+      "message": "It would be better to change this to two parameters. There is no advantage to passing a pair.",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 63
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "271e3d74_17aa93d2",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-15T02:32:36Z",
+      "side": 1,
+      "message": "This seems wrong. You are comparing a value to a delta.",
+      "range": {
+        "startLine": 188,
+        "startChar": 6,
+        "endLine": 188,
+        "endChar": 38
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "815ff860_f46281ae",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-15T02:32:36Z",
+      "side": 1,
+      "message": "It\u0027s an unsigned int so use \u003d\u003d 0",
+      "range": {
+        "startLine": 204,
+        "startChar": 22,
+        "endLine": 204,
+        "endChar": 24
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4bc1ccb_0ef313e3",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-15T02:32:36Z",
+      "side": 1,
+      "message": "Or just last_active_day \u003d 0;",
+      "range": {
+        "startLine": 223,
+        "startChar": 22,
+        "endLine": 223,
+        "endChar": 45
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "719a2b40_e2b603d6",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-15T02:32:36Z",
+      "side": 1,
+      "message": "This would read better if it said\n\"day_index \u003e\u003d kFirstDayIndex\"\n\nSo I am proposing changing\n\nuint32_t default_last_active_day \u003d\n      final_day_index - max_window_size - backfill_days_;\n\nto\n\nconst uint32_t kFirstDayIndex \u003d final_day_index - max_window_size - backfill_days_ + 1;",
+      "range": {
+        "startLine": 227,
+        "startChar": 23,
+        "endLine": 227,
+        "endChar": 46
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08269f5b_76c4742a",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-15T02:32:36Z",
+      "side": 1,
+      "message": "Use find() instead so you are not doing the lookup twice. (Here and on line 230)",
+      "range": {
+        "startLine": 228,
+        "startChar": 52,
+        "endLine": 228,
+        "endChar": 68
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7fc78e3_c3b1673f",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-15T02:32:36Z",
+      "side": 1,
+      "message": "There is an inner for loop. So it looks like it is: For each window, for each....",
+      "range": {
+        "startLine": 238,
+        "startChar": 7,
+        "endLine": 238,
+        "endChar": 22
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8780db4_5bb73b82",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-15T02:32:36Z",
+      "side": 1,
+      "message": "bool was_active \u003d obs_day_index - window_size \u003c last_active_day;\nstatus \u003d GenerateSingleUniqueActivesObservation(...was_active...);",
+      "range": {
+        "startLine": 250,
+        "startChar": 8,
+        "endLine": 258,
+        "endChar": 9
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
