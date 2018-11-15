@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4bd4e83_6971e340",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-15T23:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2340a0d_4ba65d8e",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 63
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "271e3d74_17aa93d2",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-15T02:32:36Z",
       "side": 1,
       "message": "This seems wrong. You are comparing a value to a delta.",
+      "range": {
+        "startLine": 188,
+        "startChar": 6,
+        "endLine": 188,
+        "endChar": 38
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f5577e7_e2be090e",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-15T23:58:41Z",
+      "side": 1,
+      "message": "Actually, what I really want to check is that final_day_index - backfill_days_ - max_window_size is nonnegative. \n\nI really would like to check this, since the rest of this method doesn\u0027t make sense if this is true. I\u0027m mainly concerned that someone will write a test with a mock clock which starts at Unix time 0 and not realize immediately that this messes up the EventAggregator, but also slightly worried about real devices trying to use the EventAggregator with extremely inaccurate system clocks (how much should I worry about that?). If tests are the only real issue, I could just document in event_aggregator.h that mock clocks in tests involving the EventAggregator should have their starting times set to \u003e\u003d 1 year after the beginning of time to be safe, but it seems better to check this in code somewhere.",
+      "parentUuid": "271e3d74_17aa93d2",
       "range": {
         "startLine": 188,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ea175616_d30a58e9",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-15T23:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "815ff860_f46281ae",
+      "range": {
+        "startLine": 204,
+        "startChar": 22,
+        "endLine": 204,
+        "endChar": 24
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4bc1ccb_0ef313e3",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb0d408b_d2dd46df",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-15T23:58:41Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "c4bc1ccb_0ef313e3",
+      "range": {
+        "startLine": 223,
+        "startChar": 22,
+        "endLine": 223,
+        "endChar": 45
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7109f2de_b27f8010",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-15T23:58:41Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "719a2b40_e2b603d6",
+      "range": {
+        "startLine": 227,
+        "startChar": 23,
+        "endLine": 227,
+        "endChar": 46
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08269f5b_76c4742a",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 6
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "57b8cde0_d9b4006a",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-15T23:58:41Z",
+      "side": 1,
+      "message": "Done. BTW, the reason that I always want to use count() rather than find() is that (I think) one has to name the resulting iterator when using find(), and it can be hard to come up with helpful names for iterators over map pairs, especially if they\u0027re nested. When I\u0027m reading other people\u0027s code, I find generic names like \"iter\" or \"pair\" a bit uninviting, but a generic name is probably better than a misleading one. Do you have any go-to solutions for this?",
+      "parentUuid": "08269f5b_76c4742a",
+      "range": {
+        "startLine": 228,
+        "startChar": 52,
+        "endLine": 228,
+        "endChar": 68
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7fc78e3_c3b1673f",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 6
@@ -151,6 +295,30 @@
       "writtenOn": "2018-11-15T02:32:36Z",
       "side": 1,
       "message": "There is an inner for loop. So it looks like it is: For each window, for each....",
+      "range": {
+        "startLine": 238,
+        "startChar": 7,
+        "endLine": 238,
+        "endChar": 22
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a992e46d_7ad2c5f3",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-15T23:58:41Z",
+      "side": 1,
+      "message": "I was thinking of a window as determined by both a window size and an end date. Changed to make this clearer.",
+      "parentUuid": "a7fc78e3_c3b1673f",
       "range": {
         "startLine": 238,
         "startChar": 7,
@@ -183,6 +351,30 @@
       "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dee5a2bd_a2931bf2",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-15T23:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8780db4_5bb73b82",
+      "range": {
+        "startLine": 250,
+        "startChar": 8,
+        "endLine": 258,
+        "endChar": 9
+      },
+      "revId": "46819706b4b05726b50ed2c2a182fea2e8c568ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
