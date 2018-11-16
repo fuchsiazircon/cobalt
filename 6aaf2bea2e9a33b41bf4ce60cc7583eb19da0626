@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5011694b_b5ce8b73",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-16T03:14:29Z",
+      "side": 1,
+      "message": "A better set of checks than your two might be:\n(i) Check that backfill_days is not absurdly large (maybe bound it by 10 years or something) (This you could do in the constructor and CHECK fail if it is too large. It is ok to check fail in response to a programming error. Just not in response to user input.)\n(ii) Check that max_windw_size is not absurdly large (maybe bound it by 1 year or something)\n(iii) check that day_index \u003e\u003d backfill_days + max_window_size.\n\n(i) and (ii) are necessary to avoid the possibility that backfill_days+max_window_size exceeds max uint_32t.",
+      "range": {
+        "startLine": 145,
+        "startChar": 8,
+        "endLine": 145,
+        "endChar": 52
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b14abf_33dee808",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-16T03:14:29Z",
+      "side": 1,
+      "message": "As above I would additionally check that max_window_size is not absurdly large.",
+      "range": {
+        "startLine": 203,
+        "startChar": 41,
+        "endLine": 203,
+        "endChar": 56
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc0a256e_63d68012",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-16T03:14:29Z",
+      "side": 1,
+      "message": "Nobody will understand what this means without reading the code so you may as well just say\nfinal_day_index must be \u003e\u003d backfill_days + max_window_size.",
+      "range": {
+        "startLine": 205,
+        "startChar": 12,
+        "endLine": 206,
+        "endChar": 63
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49c733ec_9bc0e0a4",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-16T03:14:29Z",
+      "side": 1,
+      "message": "I think it would be more clear if you called this kBackFillPeriodStart\nbecause it is the start of the backfill period. The way you have named it feels like an implementation detail. (Oh maybe then you don\u0027t want the -1 ?)",
+      "range": {
+        "startLine": 218,
+        "startChar": 17,
+        "endLine": 218,
+        "endChar": 40
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ee3eb4a_b4fee1bc",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-16T03:14:29Z",
+      "side": 1,
+      "message": "Declare this variable on line 252.",
+      "range": {
+        "startLine": 220,
+        "startChar": 11,
+        "endLine": 220,
+        "endChar": 23
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0115771a_7bc7c050",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-16T03:14:29Z",
+      "side": 1,
+      "message": "Declare this variable on line 231",
+      "range": {
+        "startLine": 221,
+        "startChar": 11,
+        "endLine": 221,
+        "endChar": 25
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "189fd1c7_c7ef9683",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-16T03:14:29Z",
+      "side": 1,
+      "message": "Declare this variable on line 253",
+      "range": {
+        "startLine": 222,
+        "startChar": 11,
+        "endLine": 222,
+        "endChar": 23
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "381ce977_6faa6755",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-16T03:14:29Z",
+      "side": 1,
+      "message": "Or if you have renamed (kDefaultLastGenDayIndex+1) to kBackfillPeriodStart then\n\nnext_obs_day \u003d max(last_gen_day, kBackfillPeriodStart) + 1;",
+      "range": {
+        "startLine": 253,
+        "startChar": 21,
+        "endLine": 255,
+        "endChar": 55
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c8ae063_de60f0e3",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-16T03:14:29Z",
+      "side": 1,
+      "message": "Or: before this for loop: \nconst uint32_t cutoff \u003d last_active_day + window_size;\nand then here\nbool was_active \u003d obs_day_index \u003c cutoff;\nThat saves doing a subtraction each time through the loop.\n\nBut actually I think there is a problem with this algorithm. As we discussed in person, considering only the most recent active day is not sufficient in the presences of backfill.",
+      "range": {
+        "startLine": 258,
+        "startChar": 27,
+        "endLine": 258,
+        "endChar": 72
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cc72322_2c88ea02",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-16T03:14:29Z",
+      "side": 1,
+      "message": "Use find() instead.",
+      "range": {
+        "startLine": 300,
+        "startChar": 32,
+        "endLine": 300,
+        "endChar": 37
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06595049_67a3dd62",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-16T03:14:29Z",
+      "side": 1,
+      "message": "This is the third lookup by report_key in this method. You only need one.",
+      "range": {
+        "startLine": 312,
+        "startChar": 12,
+        "endLine": 312,
+        "endChar": 21
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
