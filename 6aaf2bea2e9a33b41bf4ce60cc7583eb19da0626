@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "16021efc_3d8e3185",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-21T01:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5011694b_b5ce8b73",
+      "range": {
+        "startLine": 145,
+        "startChar": 8,
+        "endLine": 145,
+        "endChar": 52
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6b14abf_33dee808",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6815d36_2751881a",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-21T01:09:41Z",
+      "side": 1,
+      "message": "Done, and moved to GenerateObservations() to avoid redundant checks.",
+      "parentUuid": "d6b14abf_33dee808",
+      "range": {
+        "startLine": 203,
+        "startChar": 41,
+        "endLine": 203,
+        "endChar": 56
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3368721f_47488483",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-21T01:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc0a256e_63d68012",
+      "range": {
+        "startLine": 205,
+        "startChar": 12,
+        "endLine": 206,
+        "endChar": 63
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49c733ec_9bc0e0a4",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b57f7d98_12c64463",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-21T01:09:41Z",
+      "side": 1,
+      "message": "Removed this variable.",
+      "parentUuid": "49c733ec_9bc0e0a4",
+      "range": {
+        "startLine": 218,
+        "startChar": 17,
+        "endLine": 218,
+        "endChar": 40
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f4fd2d40_55b88074",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-21T01:09:41Z",
+      "side": 1,
+      "message": "Removed this variable.",
+      "parentUuid": "7ee3eb4a_b4fee1bc",
+      "range": {
+        "startLine": 220,
+        "startChar": 11,
+        "endLine": 220,
+        "endChar": 23
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0115771a_7bc7c050",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 7
@@ -137,6 +257,30 @@
       "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da0dec10_56e2d0ed",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-21T01:09:41Z",
+      "side": 1,
+      "message": "Now declared in a smaller scope. (Question: the reason I did this originally is that I thought it\u0027s good practice to avoid lots of small allocations by reusing variables in loops, within reason. Is that still something I should aim for?)",
+      "parentUuid": "0115771a_7bc7c050",
+      "range": {
+        "startLine": 221,
+        "startChar": 11,
+        "endLine": 221,
+        "endChar": 25
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "cb38baf3_8810f0c2",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-21T01:09:41Z",
+      "side": 1,
+      "message": "Removed this variable.",
+      "parentUuid": "189fd1c7_c7ef9683",
+      "range": {
+        "startLine": 222,
+        "startChar": 11,
+        "endLine": 222,
+        "endChar": 23
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "381ce977_6faa6755",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 7
@@ -183,6 +351,30 @@
       "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b89eea1_79c92fb8",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-21T01:09:41Z",
+      "side": 1,
+      "message": "Removed this.",
+      "parentUuid": "381ce977_6faa6755",
+      "range": {
+        "startLine": 253,
+        "startChar": 21,
+        "endLine": 255,
+        "endChar": 55
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "807efdc0_eeac3b5c",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-21T01:09:41Z",
+      "side": 1,
+      "message": "Agreed, thanks for pointing this out. As we talked about yesterday, I changed the algorithm in the following way:\n* GenerateUniqueActivesObservations now only generates observations for a single day index rather than trying to generate for all days in the backfill period. The algorithm is back to the one you suggested last week: find the most recent occurrence and check whether it was less than |window_size| days before the specified day index. In addition, before doing anything this method checks the history and makes a table of the pairs (event_code, window_size) for which it needs to generate an observation for the specified day index. If there are no such pairs, it returns.\n* GenerateObservations is now responsible for calling GenerateUniqueActivesObservations for each day in the backfill period. Since it is rare to actually need backfill, most of these calls will result in GenerateUniqueActivesObservations just checking the history and returning.\n* GenerateObservations is now also responsible for validating the day index argument, since this only needs to be done once per report.",
+      "parentUuid": "2c8ae063_de60f0e3",
+      "range": {
+        "startLine": 258,
+        "startChar": 27,
+        "endLine": 258,
+        "endChar": 72
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cc72322_2c88ea02",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 7
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "641e8a7e_4debfef1",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-21T01:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cc72322_2c88ea02",
+      "range": {
+        "startLine": 300,
+        "startChar": 32,
+        "endLine": 300,
+        "endChar": 37
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06595049_67a3dd62",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 7
@@ -252,6 +492,30 @@
       "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ad2ef0_fe95e989",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-21T01:09:41Z",
+      "side": 1,
+      "message": "Done. Also changed these lookups in event_aggregator_test.",
+      "parentUuid": "06595049_67a3dd62",
+      "range": {
+        "startLine": 312,
+        "startChar": 12,
+        "endLine": 312,
+        "endChar": 21
+      },
+      "revId": "6aaf2bea2e9a33b41bf4ce60cc7583eb19da0626",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

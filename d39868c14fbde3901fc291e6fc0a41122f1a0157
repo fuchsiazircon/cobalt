@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ac5f8c1_3d8951ec",
+        "filename": "logger/event_aggregator_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-21T01:09:41Z",
+      "side": 1,
+      "message": "FYI, this test would have failed with the previous, buggy version of GenerateUniqueActivesObservations, and now passes.\n\nSpecifically, when the call to GenerateObservations() on day |kStartDayIndex + 8| backfills the missing observation for EventsOccurred_UniqueDevices with day index |kStartDayIndex + 7|, event code 4, and window size 1, it\u0027s now recognized that the occurrence of event code 4 on day |kStartDayIndex + 8| fell outside the 1-day window ending on |kStartDayIndex + 7|, even though it is more recent than the first day of that window.",
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
