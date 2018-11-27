@@ -7,6 +7,7 @@ package config_validator
 import (
 	"config"
 	"fmt"
+	"math"
 	"net/mail"
 	"regexp"
 	"time"
@@ -113,22 +114,44 @@ func validateMetadata(m config.MetricDefinition_Metadata) (err error) {
 
 // Validate the event_codes and max_event_code fields.
 func validateEventCodes(m config.MetricDefinition) error {
-	if len(m.EventCodes) == 0 {
-		return fmt.Errorf("no event_codes listed for metric of type %s.", m.MetricType)
-	}
-
-	if m.MaxEventCode >= 1024 {
-		return fmt.Errorf("max_event_code must be less than 1024.")
-	}
-
-	if m.MaxEventCode == 0 {
-		return nil
-	}
-
-	for i, _ := range m.EventCodes {
-		if i > m.MaxEventCode {
-			return fmt.Errorf("Event index %v is greater than max_event_code %v.", i, m.MaxEventCode)
+	if len(m.EventCodes) > 0 {
+		if m.MaxEventCode >= 1024 {
+			return fmt.Errorf("max_event_code must be less than 1024. (Configured: %v)", m.MaxEventCode)
 		}
+
+		if m.MaxEventCode == 0 {
+			return nil
+		}
+
+		for i, _ := range m.EventCodes {
+			if i > m.MaxEventCode {
+				return fmt.Errorf("Event index %v is greater than max_event_code %v.", i, m.MaxEventCode)
+			}
+		}
+	} else if len(m.EventCodeGroups) > 0 {
+		seen_names := make(map[string]bool)
+		bits := 0
+		for i, mec := range m.EventCodeGroups {
+			if seen_names[mec.Name] {
+				return fmt.Errorf("duplicate event_code_group name %s", mec.Name)
+			}
+			seen_names[mec.Name] = true
+
+			if len(mec.EventCodes) == 0 {
+				return fmt.Errorf("no event_codes listed for event_code_group %v in metric of type %s.", i, m.MetricType)
+			}
+			for j, _ := range mec.EventCodes {
+				if j > mec.MaxEventCode {
+					return fmt.Errorf("Event index %v in event_code_group %v is greater than max_event_code %v.", j, i, mec.MaxEventCode)
+				}
+			}
+			bits += math.Ilogb(float64(mec.MaxEventCode)) + 1
+		}
+		if bits > 10 {
+			return fmt.Errorf("event_code_groups must be representable in 10 bits or less. (Configured: %v)", bits)
+		}
+	} else {
+		return fmt.Errorf("no event_codes or event_code_groups listed for metric of type %s.", m.MetricType)
 	}
 
 	return nil
@@ -162,8 +185,14 @@ func validateMetricDefinitionForType(m config.MetricDefinition) error {
 }
 
 func validateEventOccurred(m config.MetricDefinition) error {
-	if m.MaxEventCode == 0 {
+	if m.MaxEventCode == 0 && len(m.EventCodeGroups) == 0 {
 		return fmt.Errorf("No max_event_code specified for metric of type EVENT_OCCURRED.")
+	}
+
+	for i, mec := range m.EventCodeGroups {
+		if mec.MaxEventCode == 0 {
+			return fmt.Errorf("No max_event_code specified for event_code_group %v.", i)
+		}
 	}
 
 	return validateEventCodes(m)

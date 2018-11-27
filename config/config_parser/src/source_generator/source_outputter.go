@@ -10,7 +10,9 @@ import (
 	"bytes"
 	"config"
 	"fmt"
+	"math"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -163,6 +165,11 @@ func (so *sourceOutputter) writeLegacyConstants(c *config.CobaltConfig) {
 	so.writeIdConstants("Encoding", encodings)
 }
 
+type MultiEventCode struct {
+	name string
+	code uint32
+}
+
 func (so *sourceOutputter) writeV1Constants(c *config.CobaltConfig) error {
 	metrics := make(map[uint32]string)
 	if len(c.Customers) > 1 || len(c.Customers[0].Projects) > 1 {
@@ -181,6 +188,23 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltConfig) error {
 			events[value] = name
 		}
 		so.writeEnum(metric.MetricName, "EventCode", events)
+
+		if len(metric.EventCodeGroups) > 0 {
+			bits := 0
+			for i, mec := range metric.EventCodeGroups {
+				events := make(map[uint32]string)
+				for value, name := range mec.EventCodes {
+					events[value<<uint32(bits)] = name
+				}
+				varname := "EventCodeGroup" + strconv.Itoa(i)
+				if mec.Name != "" {
+					varname = "EventCode" + mec.Name
+				}
+				so.writeEnum(metric.MetricName, varname, events)
+
+				bits += math.Ilogb(float64(mec.MaxEventCode)) + 1
+			}
+		}
 	}
 
 	return nil
