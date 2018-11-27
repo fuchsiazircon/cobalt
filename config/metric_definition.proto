@@ -189,6 +189,15 @@ message MetricDefinition {
 
   MetricType metric_type = 5;
 
+  message EventCodeMap {
+    string name = 1;
+    map<uint32, string> event_codes = 2;
+    uint32 max_event_code = 3;
+  }
+
+  repeated EventCodeMap multi_event_codes = 13
+      [(cobalt_options).hide_on_client = true];
+
   // The enumerated set of event types for the event_code parameter.
   //
   // This field is used in most Metric types.
