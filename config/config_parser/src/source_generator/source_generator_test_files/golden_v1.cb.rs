@@ -2,9 +2,11 @@
 // YAML in the cobalt_config repository. Edit the YAML there to make changes.
 // Metric ID Constants
 // the_metric_name
-pub const THE_METRIC_NAME_METRIC_ID = 238615413;
+pub const THE_METRIC_NAME_METRIC_ID = 1;
 // the_other_metric_name
-pub const THE_OTHER_METRIC_NAME_METRIC_ID = 2739731282;
+pub const THE_OTHER_METRIC_NAME_METRIC_ID = 2;
+// multi event codes
+pub const MULTI_EVENT_CODES_METRIC_ID = 3;
 
 // Enum for the_other_metric_name (EventCode)
 pub enum TheOtherMetricNameEventCode {
@@ -13,5 +15,20 @@ pub enum TheOtherMetricNameEventCode {
   AThirdEvent = 2,
 }
 
+// Enum for multi event codes (EventCodeA name!)
+pub enum MultiEventCodesEventCodeAName_ {
+  AnEvent = 0,
+  AnotherEvent = 1,
+  AThirdEvent = 2,
+}
+
+// Enum for multi event codes (EventCodeGroup1)
+pub enum MultiEventCodesEventCodeGroup1 {
+  This = 1,
+  Is = 2,
+  Another = 3,
+  Test = 4,
+}
+
 // The base64 encoding of the bytes of a serialized CobaltConfig proto message.
-pub const CONFIG: &str = "KtsBCghjdXN0b21lchAKGswBCgdwcm9qZWN0EAUaTQoPdGhlX21ldHJpY19uYW1lEAoYBSD19uNxYhUKCnRoZV9yZXBvcnQQu6WL8QgYj05iGgoQdGhlX290aGVyX3JlcG9ydBDK3M3qARgGGnAKFXRoZV9vdGhlcl9tZXRyaWNfbmFtZRAKGAUg0vazmgooATILCAASB0FuRXZlbnQyEAgBEgxBbm90aGVyRXZlbnQyEQgCEg1BIHRoaXJkIGV2ZW50OMgBUAFiFAoKdGhlX3JlcG9ydBC7pYvxCBgH";
+pub const CONFIG: &str = "KvYCCghjdXN0b21lchAKGucCCgdwcm9qZWN0EAUaSgoPdGhlX21ldHJpY19uYW1lEAoYBSABYhUKCnRoZV9yZXBvcnQQu6WL8QgYj05iGgoQdGhlX290aGVyX3JlcG9ydBDK3M3qARgGGmwKFXRoZV9vdGhlcl9tZXRyaWNfbmFtZRAKGAUgAigBMgsIABIHQW5FdmVudDIQCAESDEFub3RoZXJFdmVudDIRCAISDUEgdGhpcmQgZXZlbnQ4yAFQAWIUCgp0aGVfcmVwb3J0ELuli/EIGAcanwEKEW11bHRpIGV2ZW50IGNvZGVzEAoYBSADKAFQAWIUCgp0aGVfcmVwb3J0ELuli/EIGAdqPQoHQSBuYW1lIRILCAASB0FuRXZlbnQSEAgBEgxBbm90aGVyRXZlbnQSEQgCEg1BIHRoaXJkIGV2ZW50GAJqKxIICAESBFRoaXMSBggCEgJJcxILCAMSB2Fub3RoZXISCAgEEgRUZXN0GAQ=";
