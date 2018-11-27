@@ -11,6 +11,7 @@ import (
 	"config"
 	"fmt"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -181,6 +182,20 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltConfig) error {
 			events[value] = name
 		}
 		so.writeEnum(metric.MetricName, "EventCode", events)
+
+		if len(metric.EventCodeDimensions) > 0 {
+			for i, ecd := range metric.EventCodeDimensions {
+				events := make(map[uint32]string)
+				for value, name := range ecd.EventCodes {
+					events[value] = name
+				}
+				varname := "EventCodeDimension" + strconv.Itoa(i)
+				if ecd.Dimension != "" {
+					varname = "EventCodeDimension" + ecd.Dimension
+				}
+				so.writeEnum(metric.MetricName, varname, events)
+			}
+		}
 	}
 
 	return nil

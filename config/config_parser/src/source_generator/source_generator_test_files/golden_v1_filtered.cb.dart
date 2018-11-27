@@ -7,6 +7,9 @@ const int theMetricNameMetricId = 100;
 // the_other_metric_name
 // ignore: constant_identifier_names
 const int theOtherMetricNameMetricId = 200;
+// event groups
+// ignore: constant_identifier_names
+const int eventGroupsMetricId = 300;
 
 // Enum for the_other_metric_name (EventCode)
 class TheOtherMetricNameEventCode {
@@ -18,5 +21,27 @@ const int TheOtherMetricNameEventCode_AnEvent = TheOtherMetricNameEventCode::AnE
 const int TheOtherMetricNameEventCode_AnotherEvent = TheOtherMetricNameEventCode::AnotherEvent;
 const int TheOtherMetricNameEventCode_AThirdEvent = TheOtherMetricNameEventCode::AThirdEvent;
 
+// Enum for event groups (EventCodeDimensionThe First Group)
+class EventGroupsEventCodeDimensionTheFirstGroup {
+  static const int AnEvent = 0;
+  static const int AnotherEvent = 1;
+  static const int AThirdEvent = 2;
+}
+const int EventGroupsEventCodeDimensionTheFirstGroup_AnEvent = EventGroupsEventCodeDimensionTheFirstGroup::AnEvent;
+const int EventGroupsEventCodeDimensionTheFirstGroup_AnotherEvent = EventGroupsEventCodeDimensionTheFirstGroup::AnotherEvent;
+const int EventGroupsEventCodeDimensionTheFirstGroup_AThirdEvent = EventGroupsEventCodeDimensionTheFirstGroup::AThirdEvent;
+
+// Enum for event groups (EventCodeDimensionA second group)
+class EventGroupsEventCodeDimensionASecondGroup {
+  static const int This = 1;
+  static const int Is = 2;
+  static const int Another = 3;
+  static const int Test = 4;
+}
+const int EventGroupsEventCodeDimensionASecondGroup_This = EventGroupsEventCodeDimensionASecondGroup::This;
+const int EventGroupsEventCodeDimensionASecondGroup_Is = EventGroupsEventCodeDimensionASecondGroup::Is;
+const int EventGroupsEventCodeDimensionASecondGroup_Another = EventGroupsEventCodeDimensionASecondGroup::Another;
+const int EventGroupsEventCodeDimensionASecondGroup_Test = EventGroupsEventCodeDimensionASecondGroup::Test;
+
 // The base64 encoding of the bytes of a serialized CobaltConfig proto message.
-const String config = 'KqMBCghjdXN0b21lchAKGpQBCgdwcm9qZWN0EAUaSgoPdGhlX21ldHJpY19uYW1lEAoYBSBkYhUKCnRoZV9yZXBvcnQQu6WL8QgYj05iGgoQdGhlX290aGVyX3JlcG9ydBDK3M3qARgGGjsKFXRoZV9vdGhlcl9tZXRyaWNfbmFtZRAKGAUgyAEoATjIAVABYhQKCnRoZV9yZXBvcnQQu6WL8QgYBw==';
+const String config = 'KtQBCghjdXN0b21lchAKGsUBCgdwcm9qZWN0EAUaSgoPdGhlX21ldHJpY19uYW1lEAoYBSBkYhUKCnRoZV9yZXBvcnQQu6WL8QgYj05iGgoQdGhlX290aGVyX3JlcG9ydBDK3M3qARgGGjsKFXRoZV9vdGhlcl9tZXRyaWNfbmFtZRAKGAUgyAEoATjIAVABYhQKCnRoZV9yZXBvcnQQu6WL8QgYBxovCgxldmVudCBncm91cHMQChgFIKwCKAFQAWIUCgp0aGVfcmVwb3J0ELuli/EIGAc=';

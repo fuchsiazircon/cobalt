@@ -7,6 +7,8 @@
 const uint32_t kTheMetricNameMetricId = 100;
 // the_other_metric_name
 const uint32_t kTheOtherMetricNameMetricId = 200;
+// event groups
+const uint32_t kEventGroupsMetricId = 300;
 
 // Enum for the_other_metric_name (EventCode)
 enum class TheOtherMetricNameEventCode {
@@ -18,5 +20,27 @@ const TheOtherMetricNameEventCode TheOtherMetricNameEventCode_AnEvent = TheOther
 const TheOtherMetricNameEventCode TheOtherMetricNameEventCode_AnotherEvent = TheOtherMetricNameEventCode::AnotherEvent;
 const TheOtherMetricNameEventCode TheOtherMetricNameEventCode_AThirdEvent = TheOtherMetricNameEventCode::AThirdEvent;
 
+// Enum for event groups (EventCodeDimensionThe First Group)
+enum class EventGroupsEventCodeDimensionTheFirstGroup {
+  AnEvent = 0,
+  AnotherEvent = 1,
+  AThirdEvent = 2,
+};
+const EventGroupsEventCodeDimensionTheFirstGroup EventGroupsEventCodeDimensionTheFirstGroup_AnEvent = EventGroupsEventCodeDimensionTheFirstGroup::AnEvent;
+const EventGroupsEventCodeDimensionTheFirstGroup EventGroupsEventCodeDimensionTheFirstGroup_AnotherEvent = EventGroupsEventCodeDimensionTheFirstGroup::AnotherEvent;
+const EventGroupsEventCodeDimensionTheFirstGroup EventGroupsEventCodeDimensionTheFirstGroup_AThirdEvent = EventGroupsEventCodeDimensionTheFirstGroup::AThirdEvent;
+
+// Enum for event groups (EventCodeDimensionA second group)
+enum class EventGroupsEventCodeDimensionASecondGroup {
+  This = 1,
+  Is = 2,
+  Another = 3,
+  Test = 4,
+};
+const EventGroupsEventCodeDimensionASecondGroup EventGroupsEventCodeDimensionASecondGroup_This = EventGroupsEventCodeDimensionASecondGroup::This;
+const EventGroupsEventCodeDimensionASecondGroup EventGroupsEventCodeDimensionASecondGroup_Is = EventGroupsEventCodeDimensionASecondGroup::Is;
+const EventGroupsEventCodeDimensionASecondGroup EventGroupsEventCodeDimensionASecondGroup_Another = EventGroupsEventCodeDimensionASecondGroup::Another;
+const EventGroupsEventCodeDimensionASecondGroup EventGroupsEventCodeDimensionASecondGroup_Test = EventGroupsEventCodeDimensionASecondGroup::Test;
+
 // The base64 encoding of the bytes of a serialized CobaltConfig proto message.
-const char kConfig[] = "KtUBCghjdXN0b21lchAKGsYBCgdwcm9qZWN0EAUaSgoPdGhlX21ldHJpY19uYW1lEAoYBSBkYhUKCnRoZV9yZXBvcnQQu6WL8QgYj05iGgoQdGhlX290aGVyX3JlcG9ydBDK3M3qARgGGm0KFXRoZV9vdGhlcl9tZXRyaWNfbmFtZRAKGAUgyAEoATILCAASB0FuRXZlbnQyEAgBEgxBbm90aGVyRXZlbnQyEQgCEg1BIHRoaXJkIGV2ZW50OMgBUAFiFAoKdGhlX3JlcG9ydBC7pYvxCBgH";
+const char kConfig[] = "KokDCghjdXN0b21lchAKGvoCCgdwcm9qZWN0EAUaSgoPdGhlX21ldHJpY19uYW1lEAoYBSBkYhUKCnRoZV9yZXBvcnQQu6WL8QgYj05iGgoQdGhlX290aGVyX3JlcG9ydBDK3M3qARgGGm0KFXRoZV9vdGhlcl9tZXRyaWNfbmFtZRAKGAUgyAEoATILCAASB0FuRXZlbnQyEAgBEgxBbm90aGVyRXZlbnQyEQgCEg1BIHRoaXJkIGV2ZW50OMgBUAFiFAoKdGhlX3JlcG9ydBC7pYvxCBgHGrEBCgxldmVudCBncm91cHMQChgFIKwCKAFQAWIUCgp0aGVfcmVwb3J0ELuli/EIGAdyRQoPVGhlIEZpcnN0IEdyb3VwEgsIABIHQW5FdmVudBIQCAESDEFub3RoZXJFdmVudBIRCAISDUEgdGhpcmQgZXZlbnQYAnI5Cg5BIHNlY29uZCBncm91cBIICAESBFRoaXMSBggCEgJJcxILCAMSB2Fub3RoZXISCAgEEgRUZXN0";
