@@ -3,10 +3,8 @@
 #pragma once
 
 // Metric ID Constants
-// the_metric_name
-const uint32_t kTheMetricNameMetricId = 238615413;
-// the_other_metric_name
-const uint32_t kTheOtherMetricNameMetricId = 2739731282;
+// multi event codes
+const uint32_t kMultiEventCodesMetricId = 0;
 
 // Enum for the_other_metric_name (EventCode)
 enum class TheOtherMetricNameEventCode {
@@ -19,4 +17,4 @@ const TheOtherMetricNameEventCode TheOtherMetricNameEventCode_AnotherEvent = The
 const TheOtherMetricNameEventCode TheOtherMetricNameEventCode_AThirdEvent = TheOtherMetricNameEventCode::AThirdEvent;
 
 // The base64 encoding of the bytes of a serialized CobaltConfig proto message.
-const char kConfig[] = "KtsBCghjdXN0b21lchAKGswBCgdwcm9qZWN0EAUaTQoPdGhlX21ldHJpY19uYW1lEAoYBSD19uNxYhUKCnRoZV9yZXBvcnQQu6WL8QgYj05iGgoQdGhlX290aGVyX3JlcG9ydBDK3M3qARgGGnAKFXRoZV9vdGhlcl9tZXRyaWNfbmFtZRAKGAUg0vazmgooATILCAASB0FuRXZlbnQyEAgBEgxBbm90aGVyRXZlbnQyEQgCEg1BIHRoaXJkIGV2ZW50OMgBUAFiFAoKdGhlX3JlcG9ydBC7pYvxCBgH";
+const char kConfig[] = "Kt8BCghjdXN0b21lchAKGtABCgdwcm9qZWN0EAUaOAoPdGhlX21ldHJpY19uYW1lYg8KCnRoZV9yZXBvcnQYj05iFAoQdGhlX290aGVyX3JlcG9ydBgGGmAKFXRoZV9vdGhlcl9tZXRyaWNfbmFtZSgBMgsIABIHQW5FdmVudDIQCAESDEFub3RoZXJFdmVudDIRCAISDUEgdGhpcmQgZXZlbnQ4yAFQAWIOCgp0aGVfcmVwb3J0GAcaJwoRbXVsdGkgZXZlbnQgY29kZXMoAVABYg4KCnRoZV9yZXBvcnQYBw==";
