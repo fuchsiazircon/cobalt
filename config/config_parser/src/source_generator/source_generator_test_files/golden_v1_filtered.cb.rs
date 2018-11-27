@@ -5,6 +5,8 @@
 pub const THE_METRIC_NAME_METRIC_ID = 100;
 // the_other_metric_name
 pub const THE_OTHER_METRIC_NAME_METRIC_ID = 200;
+// event groups
+pub const EVENT_GROUPS_METRIC_ID = 300;
 
 // Enum for the_other_metric_name (EventCode)
 pub enum TheOtherMetricNameEventCode {
@@ -13,5 +15,20 @@ pub enum TheOtherMetricNameEventCode {
   AThirdEvent = 2,
 }
 
+// Enum for event groups (EventCodeDimensionThe First Group)
+pub enum EventGroupsEventCodeDimensionTheFirstGroup {
+  AnEvent = 0,
+  AnotherEvent = 1,
+  AThirdEvent = 2,
+}
+
+// Enum for event groups (EventCodeDimensionA second group)
+pub enum EventGroupsEventCodeDimensionASecondGroup {
+  This = 1,
+  Is = 2,
+  Another = 3,
+  Test = 4,
+}
+
 // The base64 encoding of the bytes of a serialized CobaltConfig proto message.
-pub const CONFIG: &str = "KqMBCghjdXN0b21lchAKGpQBCgdwcm9qZWN0EAUaSgoPdGhlX21ldHJpY19uYW1lEAoYBSBkYhUKCnRoZV9yZXBvcnQQu6WL8QgYj05iGgoQdGhlX290aGVyX3JlcG9ydBDK3M3qARgGGjsKFXRoZV9vdGhlcl9tZXRyaWNfbmFtZRAKGAUgyAEoATjIAVABYhQKCnRoZV9yZXBvcnQQu6WL8QgYBw==";
+pub const CONFIG: &str = "KtQBCghjdXN0b21lchAKGsUBCgdwcm9qZWN0EAUaSgoPdGhlX21ldHJpY19uYW1lEAoYBSBkYhUKCnRoZV9yZXBvcnQQu6WL8QgYj05iGgoQdGhlX290aGVyX3JlcG9ydBDK3M3qARgGGjsKFXRoZV9vdGhlcl9tZXRyaWNfbmFtZRAKGAUgyAEoATjIAVABYhQKCnRoZV9yZXBvcnQQu6WL8QgYBxovCgxldmVudCBncm91cHMQChgFIKwCKAFQAWIUCgp0aGVfcmVwb3J0ELuli/EIGAc=";

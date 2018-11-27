@@ -123,22 +123,50 @@ func validateMetadata(m config.MetricDefinition_Metadata) (err error) {
 
 // Validate the event_codes and max_event_code fields.
 func validateEventCodes(m config.MetricDefinition) error {
-	if len(m.EventCodes) == 0 {
-		return fmt.Errorf("no event_codes listed for metric of type %s.", m.MetricType)
-	}
-
-	if m.MaxEventCode >= 1024 {
-		return fmt.Errorf("max_event_code must be less than 1024.")
-	}
-
-	if m.MaxEventCode == 0 {
-		return nil
-	}
-
-	for i, _ := range m.EventCodes {
-		if i > m.MaxEventCode {
-			return fmt.Errorf("Event index %v is greater than max_event_code %v.", i, m.MaxEventCode)
+	if len(m.EventCodes) > 0 {
+		if m.MaxEventCode >= 1024 {
+			return fmt.Errorf("max_event_code must be less than 1024. (Configured: %v)", m.MaxEventCode)
 		}
+
+		if m.MaxEventCode == 0 {
+			return nil
+		}
+
+		for i, _ := range m.EventCodes {
+			if i > m.MaxEventCode {
+				return fmt.Errorf("Event index %v is greater than max_event_code %v.", i, m.MaxEventCode)
+			}
+		}
+	} else if len(m.EventCodeDimensions) > 0 {
+		if len(m.EventCodeDimensions) > 5 {
+			return fmt.Errorf("event_code_dimensions must have no more than 5 groups.")
+		}
+
+		seen_names := make(map[string]bool)
+		num_options := 1
+		for i, ecd := range m.EventCodeDimensions {
+			if seen_names[ecd.Dimension] {
+				return fmt.Errorf("duplicate event_code_dimension dimension name %s", ecd.Dimension)
+			}
+			seen_names[ecd.Dimension] = true
+
+			if len(ecd.EventCodes) == 0 {
+				return fmt.Errorf("no event_codes listed for event_code_dimension %v in metric of type %s.", i, m.MetricType)
+			}
+			if m.MaxEventCode != 0 {
+				for j, _ := range ecd.EventCodes {
+					if j > ecd.MaxEventCode {
+						return fmt.Errorf("Event index %v in event_code_dimension %v is greater than max_event_code %v.", j, i, ecd.MaxEventCode)
+					}
+				}
+			}
+			num_options *= len(ecd.EventCodes)
+		}
+		if num_options >= 1024 {
+			return fmt.Errorf("event_code_dimensions have too many possible representations: %v. May be no more than 1024", num_options)
+		}
+	} else {
+		return fmt.Errorf("no event_codes or event_code_dimensions listed for metric of type %s.", m.MetricType)
 	}
 
 	return nil
@@ -172,8 +200,14 @@ func validateMetricDefinitionForType(m config.MetricDefinition) error {
 }
 
 func validateEventOccurred(m config.MetricDefinition) error {
-	if m.MaxEventCode == 0 {
+	if m.MaxEventCode == 0 && len(m.EventCodeDimensions) == 0 {
 		return fmt.Errorf("No max_event_code specified for metric of type EVENT_OCCURRED.")
+	}
+
+	for i, ecd := range m.EventCodeDimensions {
+		if ecd.MaxEventCode == 0 {
+			return fmt.Errorf("No max_event_code specified for event_code_dimension %v.", i)
+		}
 	}
 
 	return validateEventCodes(m)
