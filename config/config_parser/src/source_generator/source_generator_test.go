@@ -127,6 +127,26 @@ metric_definitions:
   reports:
   - report_name: the_report
     report_type: NUMERIC_PERF_RAW_DUMP
+- id: 3
+  metric_name: "multi event codes"
+  time_zone_policy: LOCAL
+  metric_type: EVENT_OCCURRED
+  event_code_groups:
+    - name: "A name!"
+      event_codes:
+        0: AnEvent
+        1: AnotherEvent
+        2: A third event
+      max_event_code: 2
+    - max_event_code: 4
+      event_codes:
+        1: This
+        2: Is
+        3: another
+        4: Test
+  reports:
+  - report_name: the_report
+    report_type: NUMERIC_PERF_RAW_DUMP
 `
 
 func readGoldenFile(filename string) (string, error) {
@@ -198,7 +218,7 @@ func TestPrintConfig(t *testing.T) {
 		goldenLines := strings.Split(goldenFile, "\n")
 		generatedLines := strings.Split(generatedConfig, "\n")
 		if diff := cmp.Diff(goldenLines, generatedLines); diff != "" {
-			genFile := "/tmp/" + tt.goldenFile + ".gen"
+			genFile := "/tmp/" + tt.goldenFile
 			ioutil.WriteFile(genFile, configBytes, 0644)
 			t.Errorf("Golden file %s dosen't match the generated config (%s). Diff: %s", tt.goldenFile, genFile, diff)
 		}
