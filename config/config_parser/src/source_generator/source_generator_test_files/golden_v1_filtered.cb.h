@@ -7,6 +7,8 @@
 const uint32_t kTheMetricNameMetricId = 100;
 // the_other_metric_name
 const uint32_t kTheOtherMetricNameMetricId = 200;
+// event groups
+const uint32_t kEventGroupsMetricId = 300;
 
 // Enum for the_other_metric_name (EventCode)
 enum class TheOtherMetricNameEventCode {
@@ -18,5 +20,27 @@ const TheOtherMetricNameEventCode TheOtherMetricNameEventCode_AnEvent = TheOther
 const TheOtherMetricNameEventCode TheOtherMetricNameEventCode_AnotherEvent = TheOtherMetricNameEventCode::AnotherEvent;
 const TheOtherMetricNameEventCode TheOtherMetricNameEventCode_AThirdEvent = TheOtherMetricNameEventCode::AThirdEvent;
 
+// Enum for event groups (EventCodeThe First Group)
+enum class EventGroupsEventCodeTheFirstGroup {
+  AnEvent = 0,
+  AnotherEvent = 1,
+  AThirdEvent = 2,
+};
+const EventGroupsEventCodeTheFirstGroup EventGroupsEventCodeTheFirstGroup_AnEvent = EventGroupsEventCodeTheFirstGroup::AnEvent;
+const EventGroupsEventCodeTheFirstGroup EventGroupsEventCodeTheFirstGroup_AnotherEvent = EventGroupsEventCodeTheFirstGroup::AnotherEvent;
+const EventGroupsEventCodeTheFirstGroup EventGroupsEventCodeTheFirstGroup_AThirdEvent = EventGroupsEventCodeTheFirstGroup::AThirdEvent;
+
+// Enum for event groups (EventCodeA second group)
+enum class EventGroupsEventCodeASecondGroup {
+  This = 1,
+  Is = 2,
+  Another = 3,
+  Test = 4,
+};
+const EventGroupsEventCodeASecondGroup EventGroupsEventCodeASecondGroup_This = EventGroupsEventCodeASecondGroup::This;
+const EventGroupsEventCodeASecondGroup EventGroupsEventCodeASecondGroup_Is = EventGroupsEventCodeASecondGroup::Is;
+const EventGroupsEventCodeASecondGroup EventGroupsEventCodeASecondGroup_Another = EventGroupsEventCodeASecondGroup::Another;
+const EventGroupsEventCodeASecondGroup EventGroupsEventCodeASecondGroup_Test = EventGroupsEventCodeASecondGroup::Test;
+
 // The base64 encoding of the bytes of a serialized CobaltConfig proto message.
-const char kConfig[] = "KqMBCghjdXN0b21lchAKGpQBCgdwcm9qZWN0EAUaSgoPdGhlX21ldHJpY19uYW1lEAoYBSBkYhUKCnRoZV9yZXBvcnQQu6WL8QgYj05iGgoQdGhlX290aGVyX3JlcG9ydBDK3M3qARgGGjsKFXRoZV9vdGhlcl9tZXRyaWNfbmFtZRAKGAUgyAEoATjIAVABYhQKCnRoZV9yZXBvcnQQu6WL8QgYBw==";
+const char kConfig[] = "KtQBCghjdXN0b21lchAKGsUBCgdwcm9qZWN0EAUaSgoPdGhlX21ldHJpY19uYW1lEAoYBSBkYhUKCnRoZV9yZXBvcnQQu6WL8QgYj05iGgoQdGhlX290aGVyX3JlcG9ydBDK3M3qARgGGjsKFXRoZV9vdGhlcl9tZXRyaWNfbmFtZRAKGAUgyAEoATjIAVABYhQKCnRoZV9yZXBvcnQQu6WL8QgYBxovCgxldmVudCBncm91cHMQChgFIKwCKAFQAWIUCgp0aGVfcmVwb3J0ELuli/EIGAc=";
