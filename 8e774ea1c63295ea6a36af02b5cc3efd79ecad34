@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a580a503_7656b542",
+        "filename": "util/protected_fields.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-11-28T22:31:37Z",
+      "side": 1,
+      "message": "I might change this method name to indicate that you are providing the condition variable. Maybe \u0027wait_for_with\u0027.",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "8e774ea1c63295ea6a36af02b5cc3efd79ecad34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8648030_979ada33",
+        "filename": "util/protected_fields.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-11-28T22:31:37Z",
+      "side": 1,
+      "message": "If you change the method name to wait_for_with, this should be the first argument.",
+      "range": {
+        "startLine": 42,
+        "startChar": 34,
+        "endLine": 42,
+        "endChar": 61
+      },
+      "revId": "8e774ea1c63295ea6a36af02b5cc3efd79ecad34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95cb7a44_5a30d738",
+        "filename": "util/protected_fields.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-11-28T22:31:37Z",
+      "side": 1,
+      "message": "I wonder if we might want to make pred take a single argument of this. That way, the use would look like:\n\n    fields.wait_for_with(cv, interval, [](auto fields) { fields.value \u003d\u003d \"expected\" })\n\nThis way, it would be clearer from the interface that it is expected to operate on fields. WDYT?",
+      "range": {
+        "startLine": 43,
+        "startChar": 43,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "8e774ea1c63295ea6a36af02b5cc3efd79ecad34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
