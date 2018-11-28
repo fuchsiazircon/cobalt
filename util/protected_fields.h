@@ -35,6 +35,14 @@ class ProtectedFields {
     Fields* operator->() { return fields_; }
     Fields& operator*() { return *fields_; }
 
+    // Calls the wait_for() method of a condition variable with a reference to
+    // the mutex.
+    template <class Rep, class Period, class Predicate>
+    bool wait_for(const std::chrono::duration<Rep, Period> interval,
+                  Predicate pred, std::condition_variable* cv) {
+      return cv->wait_for(lock_, interval, pred);
+    }
+
    private:
     friend class ProtectedFields;
     LockedFieldsPtr(std::mutex* mutex, Fields* fields)
@@ -59,6 +67,14 @@ class ProtectedFields {
    public:
     const Fields* operator->() { return fields_; }
     const Fields& operator*() { return *fields_; }
+
+    // Calls the wait_for() method of a condition variable with a reference to
+    // the mutex.
+    template <class Rep, class Period, class Predicate>
+    bool wait_for(const std::chrono::duration<Rep, Period> interval,
+                  Predicate pred, std::condition_variable* cv) {
+      return cv->wait_for(lock_, interval, pred);
+    }
 
    private:
     friend class ProtectedFields;
