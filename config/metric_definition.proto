@@ -7,6 +7,7 @@ package cobalt;
 
 import "config/metrics.proto";
 import "config/report_definition.proto";
+import "config/annotations.proto";
 
 option go_package = "config";
 
@@ -194,7 +195,8 @@ message MetricDefinition {
     uint32 max_event_code = 3;
   }
 
-  repeated EventCodeMap multi_event_codes = 13;
+  repeated EventCodeMap multi_event_codes = 13
+      [(cobalt_options).hide_on_client = true];
 
   // The enumerated set of event types for the event_code parameter.
   //
@@ -204,8 +206,7 @@ message MetricDefinition {
   // the event types. It is OK to add new elements to this  map or to change
   // the spelling of event names after data collection has
   // started. It is not OK to change the meaning of any of the indices.
-  // ##DO_NOT_POPULATE_ON_CLIENT##
-  map<uint32, string> event_codes = 6;
+  map<uint32, string> event_codes = 6 [(cobalt_options).hide_on_client = true];
 
   // Only needed with Metrics of type EVENT_OCCURRED.
   // While additional event_codes may be added after data collection has begun,
