@@ -32,7 +32,8 @@ set(CONFIG_PARSER_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser/project_list
                       ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser/project_config.go
                       ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser/git.go
                       ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser/config_reader.go
-                      ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser/id.go)
+                      ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser/id.go
+                      ${CMAKE_CURRENT_SOURCE_DIR}/src/config_parser/filter.go)
 
 set(CONFIG_VALIDATOR_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/validator.go
                          ${CMAKE_CURRENT_SOURCE_DIR}/src/config_validator/system_profile_field.go
