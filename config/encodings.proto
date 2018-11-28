@@ -15,6 +15,8 @@ syntax = "proto3";
 
 package cobalt;
 
+import "config/annotations.proto";
+
 option go_package = "config";
 
 // A Cobalt Epoch is a contiguous sequence of days used to aggregate
@@ -88,7 +90,7 @@ message RapporConfig {
 // of categories, k, must satisfy 1 < k < 1024. The zero-based index of a
 // category in the list is its bit position in the encoding.
 message StringCategories {
-  repeated string category = 1;
+  repeated string category = 1 [(cobalt_options).hide_on_client = true];
 }
 
 // A range of integer categories to be used in Basic RAPPOR for a metric part of
