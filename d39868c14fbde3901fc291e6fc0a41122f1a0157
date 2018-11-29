@@ -2,6 +2,282 @@
   "comments": [
     {
       "key": {
+        "uuid": "5b8abf22_18c2cdc8",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-29T01:55:02Z",
+      "side": 1,
+      "message": "Then you should say so in the comments to the constructor and move this constant to the .h file. Similarly with kMaxWindowSize.",
+      "range": {
+        "startLine": 15,
+        "startChar": 55,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cdf801c_cc30e7e3",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-29T01:55:02Z",
+      "side": 1,
+      "message": "Since you have a variable called max_window_size how about calling this kMaxAllowedWindowSize?",
+      "range": {
+        "startLine": 21,
+        "startChar": 20,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "557f5570_59d2cdc0",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-29T01:55:02Z",
+      "side": 1,
+      "message": "This is a public method that already has a description in the .h file. If there is any information from this description that you want to include in the public description, move it to there. If you have more implementation details you want to write about, I would put those comments inside of the method rather than here.",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 12
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "743d177d_22ca69e4",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-29T01:55:02Z",
+      "side": 1,
+      "message": "It is unusual to change the name of the parameter in the .cc file.",
+      "range": {
+        "startLine": 119,
+        "startChar": 54,
+        "endLine": 119,
+        "endChar": 69
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759bea10_0b01b514",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-29T01:55:02Z",
+      "side": 1,
+      "message": "Here we should not CHECK fail since this is not a problem due to a local programming error. Currently this could happen just due to a bad config and in the future it could happen due to a programming error in a distant component (the config parser.) Can we either ignore window sizes that are two big or else return an error status?",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 12
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c39e01_9a061930",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-29T01:55:02Z",
+      "side": 1,
+      "message": "Should this for loop be outside of the switch statement?",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 156,
+        "endChar": 15
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca2f61d0_04ebe8d9",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-29T01:55:02Z",
+      "side": 1,
+      "message": "At the call site for this method the argument for this parameter is called obs_day_index and there is a different variable named final_day_index that means something else. That may be confusing. Want to call this obs_day_index?",
+      "range": {
+        "startLine": 271,
+        "startChar": 39,
+        "endLine": 271,
+        "endChar": 54
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bcd139d_1b2ea02e",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-29T01:55:02Z",
+      "side": 1,
+      "message": "I believe the fact that you first iterate over the days in the backfill period and then iterate over window size and event code is making this more complicated. If you iterated in a different order I think it would be simpler:\n\nFix a |window_size| and an |event_code|.\n\nLet |last_generated| \u003d LastGeneratedDayIndex(event_code, window_size).\nLet first_needed \u003d max(last_generated+1, current_day_index - backfill_days)\n\nThen the set of days for which you need to generate an observation is\n[first_needed, current_day_index].",
+      "range": {
+        "startLine": 276,
+        "startChar": 7,
+        "endLine": 276,
+        "endChar": 10
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7615344_f8029ee4",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-29T01:55:02Z",
+      "side": 1,
+      "message": "As per our offline conversation, consider replacing these two parameters with two ConsistentProtoStores.",
+      "range": {
+        "startLine": 72,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b7e74b_bd35190f",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-29T01:55:02Z",
+      "side": 1,
+      "message": "This description is a bit hard to understand and also I think it may contain too many implementation details. For example \"for each event code\" implies a certain implementation and also might not be appropriate for some report types in the future. Also it doesn\u0027t talk about where those generated Observations are written. How about something like:\n\nGenerates one or more observations for all of the registered local aggregation reports known to this EventAggregator, for rolling windows ending on |day_index|. The generated Observations are written to the |observation_writer| passed to the constructor.\n\nThis class maintains a history of generated observations and this method additionally performs backfill: observations are also generated for rolling windows ending on any day in the interval [day_index - backfill_days, day_index], if this history indicates they were not previously generated.\n\nDoes not generate duplicate Observations when called multiple times with the same day index.",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 27
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fb024ca_79da80af",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-29T01:55:02Z",
+      "side": 1,
+      "message": "a little vague",
+      "range": {
+        "startLine": 130,
+        "startChar": 41,
+        "endLine": 130,
+        "endChar": 61
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82283cef_e52fce7e",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-11-29T01:55:02Z",
+      "side": 1,
+      "message": "So if back_fill_days \u003d 0 then GarbageCollect() doesn\u0027t delete data for day_index itself?",
+      "range": {
+        "startLine": 131,
+        "startChar": 32,
+        "endLine": 131,
+        "endChar": 33
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ac5f8c1_3d8951ec",
         "filename": "logger/event_aggregator_test.cc",
         "patchSetId": 10
