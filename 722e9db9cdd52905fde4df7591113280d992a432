@@ -22,6 +22,30 @@
       "revId": "722e9db9cdd52905fde4df7591113280d992a432",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d2825b7_965c77f9",
+        "filename": "config/encodings.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-11-29T22:14:44Z",
+      "side": 1,
+      "message": "Yeah, I was just testing to see if it worked. I realized later that we actually shouldn\u0027t be filtering this.",
+      "parentUuid": "573f2c2e_37035b70",
+      "range": {
+        "startLine": 93,
+        "startChar": 49,
+        "endLine": 93,
+        "endChar": 54
+      },
+      "revId": "722e9db9cdd52905fde4df7591113280d992a432",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
