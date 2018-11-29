@@ -140,6 +140,30 @@
       "revId": "8e774ea1c63295ea6a36af02b5cc3efd79ecad34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db02b8f_93f5d6f4",
+        "filename": "util/protected_fields.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-11-29T19:15:35Z",
+      "side": 1,
+      "message": "I did intend for fields to be a type of LockedFieldsPtr. I think you could define the body of the method as:\n\n    return cv-\u003ewait_for(lock_, interval, [this, pred]() { return pred(this); }\n\nand I don\u0027t think you actually need to change the method signature.",
+      "parentUuid": "bebc9483_40d1706c",
+      "range": {
+        "startLine": 43,
+        "startChar": 43,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "8e774ea1c63295ea6a36af02b5cc3efd79ecad34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
