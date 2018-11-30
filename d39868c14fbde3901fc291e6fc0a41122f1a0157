@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5f8418a3_fc2db3bb",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T22:57:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b8abf22_18c2cdc8",
+      "range": {
+        "startLine": 15,
+        "startChar": 55,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cdf801c_cc30e7e3",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6b0293e_2fc02477",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T22:57:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cdf801c_cc30e7e3",
+      "range": {
+        "startLine": 21,
+        "startChar": 20,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bd837b79_69917daf",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T22:57:14Z",
+      "side": 1,
+      "message": "Comment removed (and this method is simpler now).",
+      "parentUuid": "557f5570_59d2cdc0",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 12
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "743d177d_22ca69e4",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 10
@@ -91,6 +163,30 @@
       "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b544476d_f432d720",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T22:57:14Z",
+      "side": 1,
+      "message": "Changed the name in the .h file.",
+      "parentUuid": "743d177d_22ca69e4",
+      "range": {
+        "startLine": 119,
+        "startChar": 54,
+        "endLine": 119,
+        "endChar": 69
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "acbbb210_c61957f1",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T22:57:14Z",
+      "side": 1,
+      "message": "I think the right thing to do is to have UpdateAggregationConfigs filter out any too-big window sizes, and then to let the other methods assume that all window sizes are smaller than kMaxAllowedWindowSize. (The config parser should also enforce the window size limit.) However, I think it would make more sense to add that feature to UpdateAggregationConfigs at the same time that I change it to separate ReportDefinitions from MetricDefinitions and window sizes from ReportDefinitions. So I\u0027ll ignore too-large window sizes now and then come back and change UpdateAggregationConfigs in a later CL.",
+      "parentUuid": "759bea10_0b01b514",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 12
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56c39e01_9a061930",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 10
@@ -137,6 +257,30 @@
       "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2872ad16_b3c066cd",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T22:57:14Z",
+      "side": 1,
+      "message": "I did mean to put it here, but now it\u0027s no longer part of this method.",
+      "parentUuid": "56c39e01_9a061930",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 156,
+        "endChar": 15
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "df5c3933_286739d0",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T22:57:14Z",
+      "side": 1,
+      "message": "The definition and calling pattern for this method have changed such that I think it makes sense to leave this as final_day_index.",
+      "parentUuid": "ca2f61d0_04ebe8d9",
+      "range": {
+        "startLine": 271,
+        "startChar": 39,
+        "endLine": 271,
+        "endChar": 54
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bcd139d_1b2ea02e",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 10
@@ -183,6 +351,30 @@
       "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e3576d4_43a27493",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T22:57:14Z",
+      "side": 1,
+      "message": "I rewrote this method to iterate over the backfill days after fixing an event code and window size, and removed the iteration over backfill days from GenerateObservations(). I think the new version\u0027s efficiency is comparable to the previous one\u0027s (there are a few different factors here -- frequency of event occurrences, frequency of needing to do backfill, etc, which could push the advantage either way) and it\u0027s somewhat simpler.\n\nThere are still a couple small complications which make the definition less readable than I would like, but I think they\u0027re worth it:\n* Short-cut through the observation generation logic if no events have ever been logged for this event code.\n* For fixed event code and window size and for all days in the backfill period, look at each day-indexed bucket in the LocalAggregateStore at most once.",
+      "parentUuid": "6bcd139d_1b2ea02e",
+      "range": {
+        "startLine": 276,
+        "startChar": 7,
+        "endLine": 276,
+        "endChar": 10
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "db59624b_cf966318",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T22:57:14Z",
+      "side": 1,
+      "message": "I agree with this suggestion but I\u0027ll make this change in another CL that adds methods to back up the LocalAggregateStore and AggregatedObservationHistory.",
+      "parentUuid": "f7615344_f8029ee4",
+      "range": {
+        "startLine": 72,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12b7e74b_bd35190f",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 10
@@ -229,6 +445,30 @@
       "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be2a4f7a_e02beac9",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T22:57:14Z",
+      "side": 1,
+      "message": "Sure, thanks for writing this.",
+      "parentUuid": "12b7e74b_bd35190f",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 114,
+        "endChar": 27
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "4aa823c9_2d1eea36",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T22:57:14Z",
+      "side": 1,
+      "message": "Made this comment more specific.",
+      "parentUuid": "3fb024ca_79da80af",
+      "range": {
+        "startLine": 130,
+        "startChar": 41,
+        "endLine": 130,
+        "endChar": 61
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82283cef_e52fce7e",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 10
@@ -275,6 +539,30 @@
       "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77dfc23e_f56857f8",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T22:57:14Z",
+      "side": 1,
+      "message": "That\u0027s right. I think either definition (delete data for day_index, or not) could be someone\u0027s reasonable expectation, so I went with the more forgiving one.",
+      "parentUuid": "82283cef_e52fce7e",
+      "range": {
+        "startLine": 131,
+        "startChar": 32,
+        "endLine": 131,
+        "endChar": 33
+      },
+      "revId": "d39868c14fbde3901fc291e6fc0a41122f1a0157",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
