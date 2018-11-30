@@ -188,6 +188,30 @@
       "revId": "8e774ea1c63295ea6a36af02b5cc3efd79ecad34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6714d62_a0b4028b",
+        "filename": "util/protected_fields.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-11-30T17:22:48Z",
+      "side": 1,
+      "message": "Hm, that\u0027s a good point. I guess realistically, you\u0027d probably want to pass a const reference to LockedFieldsPtr to the lambda if you were going to do things that way. What happens if you change the lambda to:\n\n    [](auto \u0026fields) { fields-\u003evalue \u003d\u003d \"expected\" }\n\nand change the call to\n\n    return cv-\u003ewait_for(lock_, interval, [this, pred]() { return pred(*this); })\n\nIf that doesn\u0027t work, I\u0027m fine just leaving them as-is.",
+      "parentUuid": "52cd86ea_91a658a4",
+      "range": {
+        "startLine": 43,
+        "startChar": 43,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "8e774ea1c63295ea6a36af02b5cc3efd79ecad34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
