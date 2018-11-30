@@ -236,6 +236,30 @@
       "revId": "8e774ea1c63295ea6a36af02b5cc3efd79ecad34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e913255_28331856",
+        "filename": "util/protected_fields.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-11-30T20:36:29Z",
+      "side": 1,
+      "message": "That\u0027s fine. I\u0027m okay with it being argument free. LGTM.",
+      "parentUuid": "778a6548_b5812b25",
+      "range": {
+        "startLine": 43,
+        "startChar": 43,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "8e774ea1c63295ea6a36af02b5cc3efd79ecad34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
