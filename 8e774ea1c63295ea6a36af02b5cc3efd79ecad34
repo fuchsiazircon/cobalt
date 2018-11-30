@@ -164,6 +164,30 @@
       "revId": "8e774ea1c63295ea6a36af02b5cc3efd79ecad34",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52cd86ea_91a658a4",
+        "filename": "util/protected_fields.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T01:52:45Z",
+      "side": 1,
+      "message": "The combination of method definition + usage you suggested doesn\u0027t quite compile. At first I guessed that the fix would be to change this:\nfields.value \u003d\u003d \"expected\"\nto this:\nfields-\u003evalue \u003d\u003d \"expected\",\nbut that\u0027s not right either. I realized that the reason is that the type of |this| is LockedFieldsPtr\u003cFields\u003e*, not LockedFieldsPtr\u003cFields\u003e, so \"fields-\u003evalue\" means \"look for the member |value| of this LockedFieldsPtr\u003cFields\u003e\", rather than referring to the -\u003e operator defined in the LockedFieldsPtr class. So, with the definition of wait_for_with that you suggested, the right usage is:\nfields.wait_for_with(cv, interval, [](auto fields) { (*fields)-\u003evalue \u003d\u003d \"expected\" })\n\nI\u0027d rather not define wait_*_with in such a way that the user has to dereference |fields| in order to define the predicate, since that seems at odds with the intended usage of LockedFieldsPtr. Is there a way to capture |this| which would let the user just write \"fields-\u003evalue \u003d\u003d ...\" in the predicate definition? If not, I\u0027m happy to just to have pred take no arguments, with usage like this:\nwait_for_with(cv, interval, [\u0026fields]() { return fields-\u003evalue \u003d\u003d ... } )",
+      "parentUuid": "3db02b8f_93f5d6f4",
+      "range": {
+        "startLine": 43,
+        "startChar": 43,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "8e774ea1c63295ea6a36af02b5cc3efd79ecad34",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12fd355c_e09c84cd",
+        "filename": "util/protected_fields.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T01:52:45Z",
+      "side": 1,
+      "message": "Bah, yes, thanks. Added.",
+      "parentUuid": "990a8131_84ccf6b2",
+      "range": {
+        "startLine": 54,
+        "startChar": 59,
+        "endLine": 54,
+        "endChar": 60
+      },
+      "revId": "a0a86fe1206307d0ee6d8109aa6c19723bf20c3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc5ba2c2_395c5cc8",
         "filename": "util/protected_fields.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "a0a86fe1206307d0ee6d8109aa6c19723bf20c3a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fab6b4c_932a38aa",
+        "filename": "util/protected_fields.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-11-30T01:52:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc5ba2c2_395c5cc8",
+      "range": {
+        "startLine": 127,
+        "startChar": 59,
+        "endLine": 127,
+        "endChar": 60
+      },
+      "revId": "a0a86fe1206307d0ee6d8109aa6c19723bf20c3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
