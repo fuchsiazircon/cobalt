@@ -5,10 +5,13 @@
 # Build the test_app library.
 add_library(test_app2 test_app.cc)
 target_link_libraries(test_app2
+                      consistent_proto_store
                       curl_http_client
                       encoder
+                      event_aggregator
                       logger
                       pem_util
+                      posix_file_system
                       project_configs)
 add_cobalt_dependencies(test_app2)
 
@@ -23,5 +26,5 @@ add_cobalt_dependencies(cobalt_test_app2)
 add_executable(test_app2_tests
                test_app_test.cc)
 target_link_libraries(test_app2_tests
-                      logger test_app2)
+                      logger event_aggregator test_app2)
 add_cobalt_test_dependencies(test_app2_tests ${DIR_GTESTS})
