@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47720f22_587688d5",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-01T01:35:37Z",
+      "side": 1,
+      "message": "Another way to say this is\nfirst_obs_day_index \u003d max(last_gen + 1, final_day_index - backfill_days_);",
+      "range": {
+        "startLine": 242,
+        "startChar": 11,
+        "endLine": 242,
+        "endChar": 30
+      },
+      "revId": "40cc6ddd75028152ff3e5222757449ce8884b8db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55cfad17_b46d387a",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-01T01:35:37Z",
+      "side": 1,
+      "message": "or \u003e\u003d without the -1",
+      "range": {
+        "startLine": 243,
+        "startChar": 56,
+        "endLine": 243,
+        "endChar": 59
+      },
+      "revId": "40cc6ddd75028152ff3e5222757449ce8884b8db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f914e86_02bbe7cc",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-01T01:35:37Z",
+      "side": 1,
+      "message": "Because this method is so long it may make it more readable to pull some of this out into a separate method. One simple way that comes to my mind is make lines 246 through 290 a separate method.\n\nI also considered suggesting making lines 266 through 279 its own method but this looks like it would be a bit messier so maybe not worth it.",
+      "revId": "40cc6ddd75028152ff3e5222757449ce8884b8db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dbbc23c_f9cf2caf",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-01T01:35:37Z",
+      "side": 1,
+      "message": "I think it would be more natural to check if (found_event_code) before the if statement on line 262.\n\nbool was active \u003d false;\nif (found_event_code) {\n  if (active_day_index \u003c\u003d obs_day_index \u0026\u0026\n            active_day_index \u003e obs_day_index - window_size) {\n       was_active \u003d true;\n  } else {\n     // lines 266 through 277\n  }\n}",
+      "range": {
+        "startLine": 265,
+        "startChar": 15,
+        "endLine": 265,
+        "endChar": 36
+      },
+      "revId": "40cc6ddd75028152ff3e5222757449ce8884b8db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a50918e_3dec89bc",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-01T01:35:37Z",
+      "side": 1,
+      "message": "We don\u0027t use unnamed namespaces in .h files.\nhttp://go/cstyle#Unnamed_Namespaces_and_Static_Variables\n\nSo just let these constants be defined in the cobalt::logger namespace.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "40cc6ddd75028152ff3e5222757449ce8884b8db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
