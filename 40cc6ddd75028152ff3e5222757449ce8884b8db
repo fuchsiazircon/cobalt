@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66f22b3a_caa349db",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-03T23:22:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "47720f22_587688d5",
+      "range": {
+        "startLine": 242,
+        "startChar": 11,
+        "endLine": 242,
+        "endChar": 30
+      },
+      "revId": "40cc6ddd75028152ff3e5222757449ce8884b8db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55cfad17_b46d387a",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2d1cefa9_282c2afd",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-03T23:22:53Z",
+      "side": 1,
+      "message": "Previous suggestion applied",
+      "parentUuid": "55cfad17_b46d387a",
+      "range": {
+        "startLine": 243,
+        "startChar": 56,
+        "endLine": 243,
+        "endChar": 59
+      },
+      "revId": "40cc6ddd75028152ff3e5222757449ce8884b8db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f914e86_02bbe7cc",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 11
@@ -62,6 +110,24 @@
       "revId": "40cc6ddd75028152ff3e5222757449ce8884b8db",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6df02829_26a656a4",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-03T23:22:53Z",
+      "side": 1,
+      "message": "I moved 2 small parts of this into helper methods: FirstActiveDayIndexInWindow does the search through daily aggregates for a particular aggregation window, and IsActivityInWindow returns true or false depending on whether a specified day index falls within a specified aggregation window. I experimented with a few partitions like the one you suggested, but felt stuck between handing a kitchen sink full of arguments over to a helper and making the helper repeat lookups that the caller had already done.",
+      "parentUuid": "5f914e86_02bbe7cc",
+      "revId": "40cc6ddd75028152ff3e5222757449ce8884b8db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "4f19a15d_4a777b41",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-03T23:22:53Z",
+      "side": 1,
+      "message": "Moved this check to an equivalent place to the one you suggested in the new version.",
+      "parentUuid": "1dbbc23c_f9cf2caf",
+      "range": {
+        "startLine": 265,
+        "startChar": 15,
+        "endLine": 265,
+        "endChar": 36
+      },
+      "revId": "40cc6ddd75028152ff3e5222757449ce8884b8db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a50918e_3dec89bc",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 11
@@ -108,6 +198,30 @@
       "revId": "40cc6ddd75028152ff3e5222757449ce8884b8db",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9087b9d_1a5245e1",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-03T23:22:53Z",
+      "side": 1,
+      "message": "Made the names more specific and removed the namespace.",
+      "parentUuid": "8a50918e_3dec89bc",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "40cc6ddd75028152ff3e5222757449ce8884b8db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
