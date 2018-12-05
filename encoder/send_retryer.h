@@ -9,6 +9,7 @@
 
 #include "encoder/shuffler_client.h"
 #include "util/clock.h"
+#include "util/status.h"
 
 namespace cobalt {
 namespace encoder {
@@ -24,7 +25,7 @@ class SendRetryerInterface {
  public:
   virtual ~SendRetryerInterface() = default;
 
-  virtual grpc::Status SendToShuffler(
+  virtual util::Status SendToShuffler(
       std::chrono::seconds initial_rpc_deadline,
       std::chrono::seconds overerall_deadline,
       send_retryer::CancelHandle* cancel_handle,
@@ -80,7 +81,7 @@ class SendRetryer : public SendRetryerInterface {
   //   |cancel_handle|. May return CANCELLED in this case if the call
   //   was successfully canceled. Other responses including OK are possible
   //   after a TryCancel() because the cancellation is not guaranteed.
-  grpc::Status SendToShuffler(
+  util::Status SendToShuffler(
       std::chrono::seconds initial_rpc_deadline,
       std::chrono::seconds overerall_deadline,
       send_retryer::CancelHandle* cancel_handle,
