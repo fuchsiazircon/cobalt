@@ -74,7 +74,7 @@ struct FakeSendRetryer : public SendRetryerInterface {
   explicit FakeSendRetryer(uint32_t metric_id = kDefaultMetricId)
       : SendRetryerInterface(), metric_id(metric_id) {}
 
-  grpc::Status SendToShuffler(
+  util::Status SendToShuffler(
       std::chrono::seconds initial_rpc_deadline,
       std::chrono::seconds overerall_deadline,
       send_retryer::CancelHandle* cancel_handle,
@@ -96,7 +96,7 @@ struct FakeSendRetryer : public SendRetryerInterface {
     // thread to wait for us to block, then change the value of
     // status_to_return for the *next* send without changing it for
     // the currently blocking send.
-    grpc::Status status = status_to_return;
+    util::Status status = status_to_return;
     if (should_block) {
       is_blocking = true;
       send_is_blocking_notifier.notify_all();
@@ -111,7 +111,7 @@ struct FakeSendRetryer : public SendRetryerInterface {
   std::condition_variable send_can_exit_notifier;
   bool is_blocking = false;
   std::condition_variable send_is_blocking_notifier;
-  grpc::Status status_to_return = grpc::Status::OK;
+  util::Status status_to_return = util::Status::OK;
   int send_call_count = 0;
   int observation_count = 0;
   uint32_t metric_id;
@@ -267,7 +267,7 @@ TEST_F(ShippingManagerTest, SendOne) {
   // Confirm it has been sent.
   EXPECT_EQ(1u, shipping_manager_->num_send_attempts());
   EXPECT_EQ(0u, shipping_manager_->num_failed_attempts());
-  EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
+  EXPECT_EQ(util::OK, shipping_manager_->last_send_status().error_code());
   CheckCallCount(1, 1);
 }
 
@@ -295,7 +295,7 @@ TEST_F(ShippingManagerTest, SendTwo) {
   // Confirm the two Observations were sent together in a single Envelope.
   EXPECT_EQ(1u, shipping_manager_->num_send_attempts());
   EXPECT_EQ(0u, shipping_manager_->num_failed_attempts());
-  EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
+  EXPECT_EQ(util::OK, shipping_manager_->last_send_status().error_code());
   CheckCallCount(1, 2);
 }
 
@@ -330,7 +330,7 @@ TEST_F(ShippingManagerTest, ScheduledSend) {
   // would be flaky. Just check that all 3 Observations were sent.
   std::unique_lock<std::mutex> lock(send_retryer_->mutex);
   EXPECT_EQ(2, send_retryer_->observation_count);
-  EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
+  EXPECT_EQ(util::OK, shipping_manager_->last_send_status().error_code());
 }
 
 // Tests the ShippingManager in the case that the ObservationStore returns
@@ -347,7 +347,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   // Configure the FakeSendRetryer to fail every time.
   {
     std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::CANCELLED;
+    send_retryer_->status_to_return = util::Status::CANCELLED;
   }
 
   // We can add 15 observations without the ObservationStore reporting that
@@ -369,7 +369,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   auto num_send_attempts = shipping_manager_->num_send_attempts();
   EXPECT_GT(num_send_attempts, 0u);
   EXPECT_EQ(num_send_attempts, shipping_manager_->num_failed_attempts());
-  EXPECT_EQ(grpc::CANCELLED,
+  EXPECT_EQ(util::CANCELLED,
             shipping_manager_->last_send_status().error_code());
 
   // We can add 10 more Observations bringing the total to 26,
@@ -384,7 +384,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   EXPECT_GT(shipping_manager_->num_send_attempts(), num_send_attempts);
   num_send_attempts = shipping_manager_->num_send_attempts();
   EXPECT_EQ(num_send_attempts, shipping_manager_->num_failed_attempts());
-  EXPECT_EQ(grpc::CANCELLED,
+  EXPECT_EQ(util::CANCELLED,
             shipping_manager_->last_send_status().error_code());
 
   // The 27th Observation will be rejected with kStoreFull.
@@ -394,7 +394,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   // and reset the counts.
   {
     std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::OK;
+    send_retryer_->status_to_return = util::Status::OK;
     send_retryer_->send_call_count = 0;
     send_retryer_->observation_count = 0;
   }
@@ -406,18 +406,18 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   // All 26 successfully-added Observations should have been sent in six
   // envelopes
   CheckCallCount(6, 26);
-  EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
+  EXPECT_EQ(util::OK, shipping_manager_->last_send_status().error_code());
   EXPECT_GT(shipping_manager_->num_send_attempts(), num_send_attempts);
   num_send_attempts = shipping_manager_->num_send_attempts();
   EXPECT_GT(num_send_attempts, shipping_manager_->num_failed_attempts());
-  EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
+  EXPECT_EQ(util::OK, shipping_manager_->last_send_status().error_code());
 
   // Now we can add a 27th Observation and send it.
   EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
   shipping_manager_->RequestSendSoon();
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
   CheckCallCount(7, 27);
-  EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
+  EXPECT_EQ(util::OK, shipping_manager_->last_send_status().error_code());
 }
 
 // Tests that when the total amount of accumulated Observation data exceeds
@@ -431,7 +431,7 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   // accumulate Observation data in memory.
   {
     std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::CANCELLED;
+    send_retryer_->status_to_return = util::Status::CANCELLED;
   }
 
   // total_bytes_send_threshold_ = 0.6 * max_bytes_total_.
@@ -482,7 +482,7 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   // and reset the counts.
   {
     std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::OK;
+    send_retryer_->status_to_return = util::Status::OK;
     send_retryer_->send_call_count = 0;
     send_retryer_->observation_count = 0;
   }
@@ -521,7 +521,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
   // Arrange for the first send to fail.
   {
     std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::CANCELLED;
+    send_retryer_->status_to_return = util::Status::CANCELLED;
   }
 
   // Add an Observation, invoke RequestSendSoon() with a callback.
@@ -542,7 +542,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
   // Arrange for the next send to succeed.
   {
     std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::OK;
+    send_retryer_->status_to_return = util::Status::OK;
   }
 
   // Don't add another Observation but invoke RequestSendSoon() with a
@@ -561,7 +561,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
   // Arrange for the next send to fail.
   {
     std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::CANCELLED;
+    send_retryer_->status_to_return = util::Status::CANCELLED;
   }
 
   // Invoke RequestSendSoon without a callback just so that there is an
@@ -577,7 +577,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
   // Arrange for the next send to succeed.
   {
     std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::OK;
+    send_retryer_->status_to_return = util::Status::OK;
   }
 
   // Add an Observation, invoke RequestSendSoon() with a callback.

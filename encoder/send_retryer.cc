@@ -29,12 +29,12 @@ constexpr std::chrono::seconds kMaxRpcDeadline = std::chrono::seconds(80);
 
 // Returns whether or not an operation should be retried based on its returned
 // status.
-bool ShouldRetry(const grpc::Status& status) {
+bool ShouldRetry(const util::Status& status) {
   switch (status.error_code()) {
-    case grpc::ABORTED:
-    case grpc::DEADLINE_EXCEEDED:
-    case grpc::INTERNAL:
-    case grpc::UNAVAILABLE:
+    case util::ABORTED:
+    case util::DEADLINE_EXCEEDED:
+    case util::INTERNAL:
+    case util::UNAVAILABLE:
       return true;
     default:
       return false;
@@ -57,7 +57,7 @@ SendRetryer::SendRetryer(ShufflerClientInterface* shuffler_client)
   CHECK(shuffler_client);
 }
 
-grpc::Status SendRetryer::SendToShuffler(
+util::Status SendRetryer::SendToShuffler(
     std::chrono::seconds initial_rpc_deadline,
     std::chrono::seconds overall_deadline, CancelHandle* cancel_handle,
     const EncryptedMessage& encrypted_message) {
@@ -97,7 +97,7 @@ grpc::Status SendRetryer::SendToShuffler(
 
       // Quit now if we were cancelled.
       if (cancel_handle->cancelled_) {
-        return grpc::Status(grpc::CANCELLED, "Cancelled from CancelHandle.");
+        return util::Status(util::CANCELLED, "Cancelled from CancelHandle.");
       }
 
       // We need a new ClientContext for every request.
@@ -133,7 +133,7 @@ grpc::Status SendRetryer::SendToShuffler(
              << " seconds would be exceeded";
       auto s = stream.str();
       VLOG(3) << s;
-      return grpc::Status(grpc::DEADLINE_EXCEEDED, s);
+      return util::Status(util::DEADLINE_EXCEEDED, s);
     }
 
     // We know there are at least two seconds left before the absolute deadline.
@@ -151,7 +151,7 @@ grpc::Status SendRetryer::SendToShuffler(
     // round(n * kGrowthFactor) > n. We chose 1.51 instead of 1.5 out of
     // superstition.
     static const double kGrowthFactor = 1.5;
-    if (status.error_code() == grpc::DEADLINE_EXCEEDED) {
+    if (status.error_code() == util::DEADLINE_EXCEEDED) {
       rpc_deadline = std::chrono::seconds(static_cast<int>(
           round(static_cast<double>(rpc_deadline.count()) * kGrowthFactor)));
     }
@@ -180,7 +180,7 @@ grpc::Status SendRetryer::SendToShuffler(
       std::unique_lock<std::mutex> lock(cancel_handle->mutex_);
       if (cancel_handle->cancelled_) {
         VLOG(3) << "SendRetryer::SendToShuffler() cancelled between attempts.";
-        return grpc::Status(grpc::CANCELLED, "Cancelled from CancelHandle.");
+        return util::Status(util::CANCELLED, "Cancelled from CancelHandle.");
       }
 
       // Wait until cancelled or wakeup_time.
@@ -196,7 +196,7 @@ grpc::Status SendRetryer::SendToShuffler(
           [cancel_handle] { return cancel_handle->cancelled_; });
       if (cancel_handle->cancelled_) {
         VLOG(3) << "SendRetryer::SendToShuffler() cancelled during wait.";
-        return grpc::Status(grpc::CANCELLED, "Cancelled from CancelHandle.");
+        return util::Status(util::CANCELLED, "Cancelled from CancelHandle.");
       }
     }
 

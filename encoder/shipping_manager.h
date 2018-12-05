@@ -112,7 +112,7 @@ class ShippingManager : public ObservationStoreUpdateRecipient {
   // may possibly prove useful in production also.
   size_t num_send_attempts();
   size_t num_failed_attempts();
-  grpc::Status last_send_status();
+  util::Status last_send_status();
 
  private:
   // Has the ShippingManager been shut down?
@@ -181,7 +181,7 @@ class ShippingManager : public ObservationStoreUpdateRecipient {
     // may possibly prove useful in production also.
     size_t num_send_attempts = 0;
     size_t num_failed_attempts = 0;
-    grpc::Status last_send_status;
+    util::Status last_send_status;
 
     ObservationStore* observation_store;
 
