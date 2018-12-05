@@ -55,16 +55,15 @@ TEST_F(ShufflerClientTest, SmokeTest) {
   context->set_deadline(std::chrono::system_clock::now());
   auto status =
       shuffler_client->SendToShuffler(encrypted_message, context.get());
-  EXPECT_EQ(grpc::DEADLINE_EXCEEDED, status.error_code());
+  EXPECT_EQ(util::DEADLINE_EXCEEDED, status.error_code());
 
   // Try again with use_tls = true.
   use_tls = true;
   // A context can only be used once.
   context.reset(new grpc::ClientContext());
   context->set_deadline(std::chrono::system_clock::now());
-  status =
-      shuffler_client->SendToShuffler(encrypted_message, context.get());
-  EXPECT_EQ(grpc::DEADLINE_EXCEEDED, status.error_code());
+  status = shuffler_client->SendToShuffler(encrypted_message, context.get());
+  EXPECT_EQ(util::DEADLINE_EXCEEDED, status.error_code());
 }
 
 }  // namespace encoder

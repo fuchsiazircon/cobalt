@@ -38,7 +38,7 @@ class FakeShufflerClient : public ShufflerClientInterface {
 
   ~FakeShufflerClient() {}
 
-  grpc::Status SendToShuffler(const EncryptedMessage& encrypted_message,
+  util::Status SendToShuffler(const EncryptedMessage& encrypted_message,
                               grpc::ClientContext* context = nullptr) override {
     call_count++;
     CHECK(context);
@@ -62,7 +62,7 @@ class FakeShufflerClient : public ShufflerClientInterface {
   }
 
   IncrementingClock* incrementing_clock;  // not owned.
-  std::vector<grpc::Status> statuses_to_return = {grpc::Status::OK};
+  std::vector<util::Status> statuses_to_return = {util::Status::OK};
   size_t call_count = 0;
   std::vector<int64_t> deadlines;
   size_t cancel_on_this_call_count = -1;
@@ -91,7 +91,7 @@ class SendRetryerTest : public ::testing::Test {
   // Invokes SendToShuffler() with an initial_rpc_deadline of 10 seconds,
   // the given overall_deadline (also defaulting to 10 seconds), and our fixed
   // cancel_handle and encrypted_message.
-  grpc::Status SendToShuffler(
+  util::Status SendToShuffler(
       std::chrono::seconds overerall_deadline = std::chrono::seconds(10)) {
     return retryer_->SendToShuffler(std::chrono::seconds(10),
                                     overerall_deadline, cancel_handle_.get(),
@@ -99,7 +99,7 @@ class SendRetryerTest : public ::testing::Test {
   }
 
   // Checks that the status, call_count and deadlines are as expected.
-  void CheckResults(grpc::Status status, grpc::StatusCode expected_code,
+  void CheckResults(util::Status status, util::StatusCode expected_code,
                     uint32_t expected_call_count,
                     std::vector<int> expected_deadline_seconds) {
     EXPECT_EQ(expected_code, status.error_code());
@@ -138,29 +138,29 @@ class SendRetryerTest : public ::testing::Test {
 TEST_F(SendRetryerTest, ReturnsOkIn1) {
   auto status = SendToShuffler();
   // Expect 1 call with a deadline of 10 seconds to return OK.
-  CheckResults(status, grpc::OK, 1u, {10u});
+  CheckResults(status, util::OK, 1u, {10u});
 }
 
 // Tests that when the ShufflerClient retruns a non-retryable status code
 // the first time then the Retryer return it and does not retry.
 TEST_F(SendRetryerTest, ReturnsInvalidArgIn1) {
   shuffler_client_->statuses_to_return = {
-      grpc::Status(grpc::INVALID_ARGUMENT, "Invalid Argument")};
+      util::Status(util::INVALID_ARGUMENT, "Invalid Argument")};
   auto status = SendToShuffler();
 
   // Expect 1 call with a deadline of 10 seconds to return INVALID_ARGUMENT.
-  CheckResults(status, grpc::INVALID_ARGUMENT, 1u, {10u});
+  CheckResults(status, util::INVALID_ARGUMENT, 1u, {10u});
 }
 
 // Tests that when the ShufflerClient returns ABORTED the first time and OK
 // the second time then the Retryer tries a total of 2 times and returns OK.
 TEST_F(SendRetryerTest, ReturnsAbortedThenOk) {
   shuffler_client_->statuses_to_return = {
-      grpc::Status(grpc::ABORTED, "Aborted"), grpc::Status::OK};
+      util::Status(util::ABORTED, "Aborted"), util::Status::OK};
   auto status = SendToShuffler(std::chrono::seconds::max());
 
   // Expect 2 call with deadlines seconds {10, 10} to return OK.
-  CheckResults(status, grpc::OK, 2u, {10u, 10u});
+  CheckResults(status, util::OK, 2u, {10u, 10u});
 }
 
 // Tests that when the ShufflerClient returns UNAVAILABLE the first time and
@@ -168,12 +168,12 @@ TEST_F(SendRetryerTest, ReturnsAbortedThenOk) {
 // and returns INVALID_ARGUMENT.
 TEST_F(SendRetryerTest, ReturnsUnavailableThenInvalidArgument) {
   shuffler_client_->statuses_to_return = {
-      grpc::Status(grpc::UNAVAILABLE, "UNAVAILABLE"),
-      grpc::Status(grpc::INVALID_ARGUMENT, "Invalid Argument")};
+      util::Status(util::UNAVAILABLE, "UNAVAILABLE"),
+      util::Status(util::INVALID_ARGUMENT, "Invalid Argument")};
   auto status = SendToShuffler(std::chrono::seconds::max());
 
   // Expect 2 call with deadlines seconds {10, 10} to return INVALID_ARGUMENT.
-  CheckResults(status, grpc::INVALID_ARGUMENT, 2u, {10u, 10u});
+  CheckResults(status, util::INVALID_ARGUMENT, 2u, {10u, 10u});
 }
 
 // Tests that when the ShufflerClient returns ABORTED the first time and
@@ -181,26 +181,26 @@ TEST_F(SendRetryerTest, ReturnsUnavailableThenInvalidArgument) {
 // tries a total of 3 times and returns OK.
 TEST_F(SendRetryerTest, ReturnsAbortedThenInternalThenOk) {
   shuffler_client_->statuses_to_return = {
-      grpc::Status(grpc::ABORTED, "Aborted"),
-      grpc::Status(grpc::INTERNAL, "Internal"), grpc::Status::OK};
+      util::Status(util::ABORTED, "Aborted"),
+      util::Status(util::INTERNAL, "Internal"), util::Status::OK};
   auto status = SendToShuffler(std::chrono::seconds::max());
 
   // Expect 3 call with deadlines seconds {10, 10, 10} to return OK.
-  CheckResults(status, grpc::OK, 3u, {10u, 10u, 10u});
+  CheckResults(status, util::OK, 3u, {10u, 10u, 10u});
 }
 
 // Tests that when the ShufflerClient returns DEADLINE_EXCEEDED multiple times
 // then OK, the Retryer increases the RPC deadline by a factor of 1.5 each time.
 TEST_F(SendRetryerTest, ReturnsDeadlineExceededTwiceThenOk) {
   shuffler_client_->statuses_to_return = {
-      grpc::Status(grpc::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
-      grpc::Status(grpc::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
-      grpc::Status(grpc::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
-      grpc::Status(grpc::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
-      grpc::Status::OK};
+      util::Status(util::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
+      util::Status(util::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
+      util::Status(util::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
+      util::Status(util::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
+      util::Status::OK};
   auto status = SendToShuffler(std::chrono::seconds::max());
 
-  CheckResults(status, grpc::OK, 5u, {10u, 15u, 23u, 35u, 53u});
+  CheckResults(status, util::OK, 5u, {10u, 15u, 23u, 35u, 53u});
 }
 
 // Tests that the Retryer quits when the overall deadline is reached.
@@ -213,8 +213,8 @@ TEST_F(SendRetryerTest, DeadlineExceededAfterOne) {
   // then OK. But it will never get a chance to return OK because it will
   // only be invoked once.
   shuffler_client_->statuses_to_return = {
-      grpc::Status(grpc::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
-      grpc::Status::OK};
+      util::Status(util::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
+      util::Status::OK};
 
   // Invoke SendToShuffler() with an overall deadline of 21s.
   // Note that SendToShuffler() invokes clock_->now() twice in the while loop:
@@ -227,7 +227,7 @@ TEST_F(SendRetryerTest, DeadlineExceededAfterOne) {
   // After the first DEADLINE_EXCEEDED the Retryer will give up and
   // return DEADLINE_EXCEEDED. We expect only one attempt with a gRPC
   // deadline of 10s.
-  CheckResults(status, grpc::DEADLINE_EXCEEDED, 1u, {10u});
+  CheckResults(status, util::DEADLINE_EXCEEDED, 1u, {10u});
 }
 
 // Tests that the Retryer quits when the overall deadline is reached.
@@ -240,9 +240,9 @@ TEST_F(SendRetryerTest, DeadlineExceededAfterTwo) {
   // then OK. But it will never get a chance to return OK because it will
   // only be invoked twice.
   shuffler_client_->statuses_to_return = {
-      grpc::Status(grpc::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
-      grpc::Status(grpc::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
-      grpc::Status::OK};
+      util::Status(util::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
+      util::Status(util::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
+      util::Status::OK};
 
   // Invoke SendToShuffler() with an overall deadline of 25s.
   // Note that SendToShuffler() invokes clock_->now() twice in the while loop:
@@ -255,7 +255,7 @@ TEST_F(SendRetryerTest, DeadlineExceededAfterTwo) {
   // After the second DEADLINE_EXCEEDED the Retryer will give up and return
   // DEADLINE_EXCEEDED. We expecte two attempts with gRPC deadlines of 10s
   // and 5s respectively.
-  CheckResults(status, grpc::DEADLINE_EXCEEDED, 2u, {10u, 5u});
+  CheckResults(status, util::DEADLINE_EXCEEDED, 2u, {10u, 5u});
 }
 
 // Tests that when the ShufflerClient returns DEADLINE_EXCEEDED multiple times
@@ -264,11 +264,11 @@ TEST_F(SendRetryerTest, TestCancel) {
   // Instruct the FakeShufflerClient to return DEADLINE_EXCEEDED 4 times and
   // then return OK.
   shuffler_client_->statuses_to_return = {
-      grpc::Status(grpc::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
-      grpc::Status(grpc::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
-      grpc::Status(grpc::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
-      grpc::Status(grpc::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
-      grpc::Status::OK};
+      util::Status(util::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
+      util::Status(util::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
+      util::Status(util::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
+      util::Status(util::DEADLINE_EXCEEDED, "DEADLINE_EXCEEDED"),
+      util::Status::OK};
   // But also instruct it to invoke TryCancel() on the CancelHandle after
   // the second call to Send().
   shuffler_client_->cancel_on_this_call_count = 2;
@@ -277,7 +277,7 @@ TEST_F(SendRetryerTest, TestCancel) {
 
   // We expect Send() to have been invoked twice with deadlines of 10s and 15,
   // and then for the Retryer to notice the cancellation and return CANCELLED.
-  CheckResults(status, grpc::CANCELLED, 2u, {10u, 15u});
+  CheckResults(status, util::CANCELLED, 2u, {10u, 15u});
 }
 
 }  // namespace send_retryer
