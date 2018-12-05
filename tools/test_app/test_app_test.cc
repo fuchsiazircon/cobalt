@@ -218,10 +218,10 @@ class FakeShufflerClient : public ShufflerClientInterface {
  public:
   FakeShufflerClient() : decrypter_("") {}
 
-  grpc::Status SendToShuffler(const EncryptedMessage& encrypted_message,
+  util::Status SendToShuffler(const EncryptedMessage& encrypted_message,
                               grpc::ClientContext* context = nullptr) override {
     EXPECT_TRUE(decrypter_.DecryptMessage(encrypted_message, &envelope));
-    return grpc::Status::OK;
+    return util::Status::OK;
   }
   Envelope envelope;
 
