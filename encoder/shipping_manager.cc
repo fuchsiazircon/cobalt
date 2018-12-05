@@ -26,11 +26,6 @@ std::string ToString(const std::chrono::system_clock::time_point& t) {
   return std::ctime(&time_struct);
 }
 
-grpc::Status CobaltStatusToGrpcStatus(util::Status status) {
-  return grpc::Status(static_cast<grpc::StatusCode>(status.error_code()),
-                      status.error_message(), status.error_details());
-}
-
 }  // namespace
 
 ShippingManager::ShippingManager(
@@ -145,7 +140,7 @@ size_t ShippingManager::num_failed_attempts() {
   return locked->fields->num_failed_attempts;
 }
 
-grpc::Status ShippingManager::last_send_status() {
+util::Status ShippingManager::last_send_status() {
   auto locked = lock();
   return locked->fields->last_send_status;
 }
@@ -356,7 +351,7 @@ ClearcutV1ShippingManager::SendEnvelopeToBackend(
     if (!status.ok()) {
       locked->fields->num_failed_attempts++;
     }
-    locked->fields->last_send_status = CobaltStatusToGrpcStatus(status);
+    locked->fields->last_send_status = status;
   }
   if (status.ok()) {
     VLOG(4) << "ShippingManager::SendEnvelopeToBackend: OK";

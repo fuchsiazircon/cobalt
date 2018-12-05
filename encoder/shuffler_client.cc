@@ -46,7 +46,7 @@ ShufflerClient::ShufflerClient(const std::string& uri, bool use_tls,
     : shuffler_stub_(Shuffler::NewStub(grpc::CreateChannel(
           uri, CreateChannelCredentials(use_tls, pem_root_certs)))) {}
 
-grpc::Status ShufflerClient::SendToShuffler(
+util::Status ShufflerClient::SendToShuffler(
     const EncryptedMessage& encrypted_message, grpc::ClientContext* context) {
   std::unique_ptr<grpc::ClientContext> temp_context;
   if (context == nullptr) {
@@ -56,7 +56,10 @@ grpc::Status ShufflerClient::SendToShuffler(
   shuffler::ShufflerResponse resp;
   // TODO(rudominer): Re-enable when can be confirmed to work with endpoints.
   // context->set_idempotent(true);
-  return shuffler_stub_->Process(context, encrypted_message, &resp);
+  auto status = shuffler_stub_->Process(context, encrypted_message, &resp);
+
+  return util::Status((util::StatusCode)status.error_code(),
+                      status.error_message(), status.error_details());
 }
 
 }  // namespace encoder
