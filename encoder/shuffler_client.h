@@ -20,6 +20,7 @@
 
 #include "grpc++/grpc++.h"
 #include "shuffler/shuffler.grpc.pb.h"
+#include "util/status.h"
 
 namespace cobalt {
 namespace encoder {
@@ -35,7 +36,7 @@ class ShufflerClientInterface {
   // context. An optional grpc::Client context may be passed in allowing the
   // caller more control over the gRPC call. The context may be used for example
   // to set the deadline or to cancel the call.
-  virtual grpc::Status SendToShuffler(
+  virtual util::Status SendToShuffler(
       const EncryptedMessage& encrypted_message,
       grpc::ClientContext* context = nullptr) = 0;
 };
@@ -69,7 +70,7 @@ class ShufflerClient : public ShufflerClientInterface {
   // context. An optional grpc::Client context may be passed in allowing the
   // caller more control over the gRPC call. The context may be used for example
   // to set the deadline or to cancel the call.
-  grpc::Status SendToShuffler(const EncryptedMessage& encrypted_message,
+  util::Status SendToShuffler(const EncryptedMessage& encrypted_message,
                               grpc::ClientContext* context = nullptr) override;
 
  private:
