@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "729a7830_0caf0d6f",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75f8f1f8_48fbf0f7",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4c9a74f_7f6647af",
         "filename": "config/config_parser/src/config_parser/filter.go",
         "patchSetId": 22
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "b8bacd1c_58108a56",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4c9a74f_7f6647af",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d7462ab_4de31385",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50afd556_2d6d5139",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "722059ae_94b47a76",
         "filename": "config/config_parser/src/config_parser/filter.go",
         "patchSetId": 22
@@ -91,6 +163,30 @@
       "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce43946d_93449c4e",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "The wrapper structs are all called is{something}, so that\u0027s what I was referring to. It\u0027s not necessary to include that though.",
+      "parentUuid": "722059ae_94b47a76",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 46
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e286c083_8d109456",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a34ab506_8e3e677a",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 52
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb747dc6_3168aee5",
         "filename": "config/config_parser/src/config_parser/filter.go",
         "patchSetId": 22
@@ -137,6 +257,30 @@
       "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "807acfe9_d219a2b8",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb747dc6_3168aee5",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "1fac86a4_c18b6291",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf7bb41e_c499f24c",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7ca170a_57b9769e",
         "filename": "config/config_parser/src/config_parser/filter.go",
         "patchSetId": 22
@@ -183,6 +351,30 @@
       "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc340033_6efe114c",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7ca170a_57b9769e",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "1c072843_5960bba6",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41b376bd_35011416",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 9
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38da6b4c_6d4d9c2b",
         "filename": "config/config_parser/src/config_parser/filter.go",
         "patchSetId": 22
@@ -229,6 +445,30 @@
       "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62348691_a431cc46",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38da6b4c_6d4d9c2b",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "7dcabf2d_284b419f",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d3c54a0_06b8fd71",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 80
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f095cc8d_cd9cf933",
         "filename": "config/config_parser/src/config_parser/filter.go",
         "patchSetId": 22
@@ -275,6 +539,30 @@
       "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a74138d_3ad465c8",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "I added more clarifying comments. I have no idea how we could implement it such that it is not broken.",
+      "parentUuid": "f095cc8d_cd9cf933",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 73
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "7921c47c_959347f9",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a82450d_e2202092",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 86
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a4063f7_502d60e8",
         "filename": "config/config_parser/src/config_parser/filter.go",
         "patchSetId": 22
@@ -324,6 +636,30 @@
     },
     {
       "key": {
+        "uuid": "3f26a82b_0451f178",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Since this should only happen when we add a new field to the .proto files, users should never be able to trigger this simply by editing their config.",
+      "parentUuid": "8a4063f7_502d60e8",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 129
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7413e4ee_908f95c2",
         "filename": "config/config_parser/src/config_parser/filter_test.go",
         "patchSetId": 22
@@ -338,6 +674,24 @@
       "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b1f5dfe_5a2c8472",
+        "filename": "config/config_parser/src/config_parser/filter_test.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "I can agree with your sentiment, but I\u0027m not sure I could create a general purpose solution to this. (specifically oneof fields are complicated). I can look into it, but I might want to make it a separate CL if it gets too painful.",
+      "parentUuid": "7413e4ee_908f95c2",
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -364,6 +718,30 @@
     },
     {
       "key": {
+        "uuid": "4ab92b89_2ac50499",
+        "filename": "config/config_parser/src/config_parser/filter_test.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Weird, I had written a better test, but it got lost somehow. Re-added it.",
+      "parentUuid": "b2d8be17_e7bcdb67",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ee69267_c4e369c5",
         "filename": "config/config_parser/src/config_parser_main.go",
         "patchSetId": 22
@@ -375,6 +753,30 @@
       "writtenOn": "2018-12-06T00:24:30Z",
       "side": 1,
       "message": "Gotta love that auto formatting.",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53a90292_60c0377a",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Yep. I shortened the name though, so that\u0027s nice.",
+      "parentUuid": "6ee69267_c4e369c5",
       "range": {
         "startLine": 28,
         "startChar": 8,
@@ -410,6 +812,30 @@
     },
     {
       "key": {
+        "uuid": "a9924fdf_c59cc2f0",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "I renamed it to \"--for_client\"",
+      "parentUuid": "9b437039_cb82b18a",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20a912d4_8108a00f",
         "filename": "config/config_parser/src/source_generator/source_outputter.go",
         "patchSetId": 22
@@ -433,6 +859,30 @@
     },
     {
       "key": {
+        "uuid": "51856b69_54897016",
+        "filename": "config/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "No. For outputted source code, we need the unfiltered proto in order to do things like \u0027writeV1Constants\u0027.",
+      "parentUuid": "20a912d4_8108a00f",
+      "range": {
+        "startLine": 31,
+        "startChar": 26,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62304313_41fe4d83",
         "filename": "config/encodings.proto",
         "patchSetId": 22
@@ -453,6 +903,30 @@
       "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef816af2_d4ec83cc",
+        "filename": "config/encodings.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-06T18:47:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "62304313_41fe4d83",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
