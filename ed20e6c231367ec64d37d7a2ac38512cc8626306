@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74b97d89_897fcc80",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-06T02:19:57Z",
+      "side": 1,
+      "message": "Maybe comment that the lock is released temporarily each time through the loop. Otherwise it seems like the ShutDown() method could never succeed.",
+      "range": {
+        "startLine": 202,
+        "startChar": 7,
+        "endLine": 202,
+        "endChar": 14
+      },
+      "revId": "ed20e6c231367ec64d37d7a2ac38512cc8626306",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54d5ab4c_c576f00e",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-06T02:19:57Z",
+      "side": 1,
+      "message": "Doing this makes sense as long as backup_interval_ is less than and divides the other two intervals. That seems like a reasonable assumption to make. So lets either\n(i) Document that fact and CHECK fail in the constructor if it is not true, or\n(ii) Modify the values of the intervals to make it true and document that you are going to do that.\n\nAlso, we are making the assumption that the backup interval is *small* relative to the other two intervals. That is because as it stands, if the last backup operation finishes, say 1 second before the next generation time is scheduled, then the next generation will have to wait until the next backup operation finishes. That is fine as long as the backup interval is small relative to the generation interval. If this is what we want, we should also document that. Otherwise, if you don\u0027t want that, another possibility is to instead do something like the following: If backup_interval is 1 minute and generate_interval is 1 hour then compute at the outset that you want to generate observations every 60 times that you backup.",
+      "range": {
+        "startLine": 209,
+        "startChar": 19,
+        "endLine": 209,
+        "endChar": 44
+      },
+      "revId": "ed20e6c231367ec64d37d7a2ac38512cc8626306",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6549161_9567eebe",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-06T02:19:57Z",
+      "side": 1,
+      "message": "This if statement seems wrong to me because you don\u0027t know whether or not you did just generate observations so you don\u0027t necessarily want to advance next_generate_obs. A better solution would be to have next_generate_obs be a member variable instead of a local variable and increment it right after you generate observations.\n\nSimilarly with next_gc below.",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 6
+      },
+      "revId": "ed20e6c231367ec64d37d7a2ac38512cc8626306",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e70d423f_4cf3eeb2",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-06T02:19:57Z",
+      "side": 1,
+      "message": "As these defaults may very well be the one\u0027s that are used in production, let\u0027s think about what we really want. I think checkpointing to disk every 10 seconds is too much. I think 1 minute or maybe even 5 minutes is better. I suggest changing to 1 minute for now. The other values feel ok to me.",
+      "range": {
+        "startLine": 103,
+        "startChar": 31,
+        "endLine": 103,
+        "endChar": 33
+      },
+      "revId": "ed20e6c231367ec64d37d7a2ac38512cc8626306",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
