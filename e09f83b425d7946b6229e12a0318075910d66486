@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fcac5125_3b8ac7fb",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-06T01:33:40Z",
+      "side": 1,
+      "message": "Done (I went with \"snapshot\")",
+      "parentUuid": "21277dc0_046c8c1f",
+      "range": {
+        "startLine": 67,
+        "startChar": 57,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "e09f83b425d7946b6229e12a0318075910d66486",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33385dfc_d549ebaf",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "adf0b96a_f4c90e08",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-06T01:33:40Z",
+      "side": 1,
+      "message": "Comment changed. After in-person discussion agreed to keep the 2 proto stores separate so that the observation history can be backed up less frequently than the local aggregate store.",
+      "parentUuid": "33385dfc_d549ebaf",
+      "range": {
+        "startLine": 70,
+        "startChar": 53,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "e09f83b425d7946b6229e12a0318075910d66486",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04d7fcd3_015cd9a4",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2018-12-06T00:10:54Z",
       "side": 1,
       "message": "Do GenerateObservations and GarbageCollect still need to be public?",
+      "range": {
+        "startLine": 135,
+        "startChar": 9,
+        "endLine": 135,
+        "endChar": 29
+      },
+      "revId": "e09f83b425d7946b6229e12a0318075910d66486",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30fd8fe9_7566611e",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-06T01:33:40Z",
+      "side": 1,
+      "message": "No, and they\u0027re made private in the next CL in this chain (230795), since that adds the worker thread which calls these 2 methods. Is it OK with you to leave the change in that CL?",
+      "parentUuid": "04d7fcd3_015cd9a4",
       "range": {
         "startLine": 135,
         "startChar": 9,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4df38755_fe9d13c4",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-06T01:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26b0ef18_f34f30dd",
+      "range": {
+        "startLine": 150,
+        "startChar": 48,
+        "endLine": 150,
+        "endChar": 54
+      },
+      "revId": "e09f83b425d7946b6229e12a0318075910d66486",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d7bc2b6_8ecd8f6e",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 6
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "698a8e84_1d438e7d",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-06T01:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d7bc2b6_8ecd8f6e",
+      "range": {
+        "startLine": 154,
+        "startChar": 57,
+        "endLine": 154,
+        "endChar": 64
+      },
+      "revId": "e09f83b425d7946b6229e12a0318075910d66486",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4782a550_90ffe87e",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "e09f83b425d7946b6229e12a0318075910d66486",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38c6ac39_899f7c66",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-06T01:33:40Z",
+      "side": 1,
+      "message": "Nothing realistic, removed.",
+      "parentUuid": "4782a550_90ffe87e",
+      "range": {
+        "startLine": 194,
+        "startChar": 8,
+        "endLine": 194,
+        "endChar": 24
+      },
+      "revId": "e09f83b425d7946b6229e12a0318075910d66486",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
