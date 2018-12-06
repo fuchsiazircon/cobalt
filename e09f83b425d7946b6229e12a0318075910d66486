@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21277dc0_046c8c1f",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-06T00:10:54Z",
+      "side": 1,
+      "message": "Don\u0027t need to comment on the constructor. Think of the parameter more abstractly. It might in the future be a different implementation. Also it works when you pass it a mock store.\n\nAlso consider whether \"checkpoint\" might be more descriptive than \"backup\".\nAlso isn\u0027t LocalAggregateStore an internal implementation detail now?\n\n\"A ConsistentProtoStore to be used by the EventAggregator to store checkpoints of its in-memory store\"",
+      "range": {
+        "startLine": 67,
+        "startChar": 57,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "e09f83b425d7946b6229e12a0318075910d66486",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33385dfc_d549ebaf",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-06T00:10:54Z",
+      "side": 1,
+      "message": "Similar comments to above. How about \"A ConsistentProtoStore to be used by the EventAggregator to store checkpoints of its in-memory history\".\n\nAlso, what if you made a single proto to hold your two protos and then you would only need one ConsistentProtoStore? Would that work? Looking at your changes to test_app.cc, it would be nice to only have one file and one ConsistentProtoStore.",
+      "range": {
+        "startLine": 70,
+        "startChar": 53,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "e09f83b425d7946b6229e12a0318075910d66486",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d7fcd3_015cd9a4",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-06T00:10:54Z",
+      "side": 1,
+      "message": "Do GenerateObservations and GarbageCollect still need to be public?",
+      "range": {
+        "startLine": 135,
+        "startChar": 9,
+        "endLine": 135,
+        "endChar": 29
+      },
+      "revId": "e09f83b425d7946b6229e12a0318075910d66486",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26b0ef18_f34f30dd",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-06T00:10:54Z",
+      "side": 1,
+      "message": "to local_aggregate_proto_store_. (The fact that it is a file is abstracted from this class.)",
+      "range": {
+        "startLine": 150,
+        "startChar": 48,
+        "endLine": 150,
+        "endChar": 54
+      },
+      "revId": "e09f83b425d7946b6229e12a0318075910d66486",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d7bc2b6_8ecd8f6e",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-06T00:10:54Z",
+      "side": 1,
+      "message": "Similar comment to above.",
+      "range": {
+        "startLine": 154,
+        "startChar": 57,
+        "endLine": 154,
+        "endChar": 64
+      },
+      "revId": "e09f83b425d7946b6229e12a0318075910d66486",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4782a550_90ffe87e",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2018-12-06T00:10:54Z",
+      "side": 1,
+      "message": "What is the use case for setting this after construction? Seems surprising to me.",
+      "range": {
+        "startLine": 194,
+        "startChar": 8,
+        "endLine": 194,
+        "endChar": 24
+      },
+      "revId": "e09f83b425d7946b6229e12a0318075910d66486",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
