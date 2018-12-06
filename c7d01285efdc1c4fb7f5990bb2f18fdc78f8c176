@@ -1,0 +1,458 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75f8f1f8_48fbf0f7",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "Can you abstract the code in this case to a function? It\u0027s kind of hard to read.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4c9a74f_7f6647af",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "After this, all references to rc use rc.Elem() maybe do msg/msgValue \u003d rc.Elem() to make the code a bit nicer. Also, that way you can document what rc.Elem() means here for readers not quite as smart as you and me who might come along later. ;)",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50afd556_2d6d5139",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "Switch to camelCase.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "722059ae_94b47a76",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "What does \"oneof is* wrapper struct\" mean? Or is \"is*\" a typo?",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 46
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a34ab506_8e3e677a",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": ":) They certainly seem weird. But could you specify what special handling is required for them in that comment?",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 52
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb747dc6_3168aee5",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "Given that your using both go\u0027s and proto\u0027s reflection interfaces, let\u0027s make it clear this is proto\u0027s:\n\n\"Get the message\u0027s proto descriptor\"",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf7bb41e_c499f24c",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "Maybe messageDescriptor? Or msgDesc?",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7ca170a_57b9769e",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "Let\u0027s define a function which finds the field index. The name of such a function will go a long way towards documenting what is going on here.",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41b376bd_35011416",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "How about \"nameField\" or \"nameTag\" or some such?",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 9
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38da6b4c_6d4d9c2b",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "Maybe this whole thing could benefit from being in a function whose name would document what is going on.",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d3c54a0_06b8fd71",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "Maybe add a short comment here about the fact that protobuf adds those tags in the go generated code and that they contain the field name.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 80
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f095cc8d_cd9cf933",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "Hm... That\u0027s not very reassuring... In what way is it broken? Could we make it not be broken?",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 73
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a82450d_e2202092",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "Add documentation:\n\n// Delete the field value.",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 86
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a4063f7_502d60e8",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "Do we have a test that makes such this will never happen to a user? From a user\u0027s pov, the filter just shrinks the size of the client data. I\u0027m not sure it\u0027s reasonable to error our on them because we were not able to do so.",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 129
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7413e4ee_908f95c2",
+        "filename": "config/config_parser/src/config_parser/filter_test.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "Since you\u0027re already elbow-deep in reflection, \u003e:) could you figure out a way to create messages that have everything set and try to filter on them? I really want to avoid the case where we add a new field type that the filtering code chokes on.",
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2d8be17_e7bcdb67",
+        "filename": "config/config_parser/src/config_parser/filter_test.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "Add one of two fields that won\u0027t be filtered in your test.",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ee69267_c4e369c5",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "Gotta love that auto formatting.",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b437039_cb82b18a",
+        "filename": "config/config_parser/src/config_parser_main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "Just a thought: \"hide_on_client\" is the name of the annotation and so the semantics of it are already implied by that name. How about maybe \"target_is_client\" or some such?",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20a912d4_8108a00f",
+        "filename": "config/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "What is the purpose of have both c and filtered passed in. Don\u0027t you use \u0027filtered\u0027 everywhere?",
+      "range": {
+        "startLine": 31,
+        "startChar": 26,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62304313_41fe4d83",
+        "filename": "config/encodings.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-06T00:24:30Z",
+      "side": 1,
+      "message": "not used here.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
