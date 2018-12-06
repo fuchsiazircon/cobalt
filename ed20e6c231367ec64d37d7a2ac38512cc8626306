@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2b849d3e_8573a901",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-06T20:02:58Z",
+      "side": 1,
+      "message": "Added a CHECK that aggregate_backup_interval is smaller than or equal to the other two intervals, and added a comment that observation generation and GC will be done at multiples of aggregate_backup_interval so should be large in comparison.",
+      "parentUuid": "54d5ab4c_c576f00e",
+      "range": {
+        "startLine": 209,
+        "startChar": 19,
+        "endLine": 209,
+        "endChar": 44
+      },
+      "revId": "ed20e6c231367ec64d37d7a2ac38512cc8626306",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6549161_9567eebe",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 6
@@ -59,6 +83,30 @@
       "writtenOn": "2018-12-06T02:19:57Z",
       "side": 1,
       "message": "This if statement seems wrong to me because you don\u0027t know whether or not you did just generate observations so you don\u0027t necessarily want to advance next_generate_obs. A better solution would be to have next_generate_obs be a member variable instead of a local variable and increment it right after you generate observations.\n\nSimilarly with next_gc below.",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 6
+      },
+      "revId": "ed20e6c231367ec64d37d7a2ac38512cc8626306",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adf5b603_7d935080",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-06T20:02:58Z",
+      "side": 1,
+      "message": "Agreed that it\u0027s better to have DoScheduledTasks schedule the next occurrence, done. It seems preferable to schedule the next occurrence |*_interval_| in the future whether or not the operation was successful, though-- otherwise the EventAggregator could keep trying to generate observations every |aggregate_backup_interval| seconds without success. Alternatively, I could specify a certain number of retries before rescheduling a failed operation. Do you have thoughts about this?",
+      "parentUuid": "a6549161_9567eebe",
       "range": {
         "startLine": 225,
         "startChar": 4,
@@ -91,6 +139,30 @@
       "revId": "ed20e6c231367ec64d37d7a2ac38512cc8626306",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45700387_09813a20",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-06T20:02:58Z",
+      "side": 1,
+      "message": "Changed to 1 minute for now. I don\u0027t have a clear idea of how much data loss our users can tolerate vs how expensive it is to write to the file system -- I was thinking I\u0027d get some input about that from users of this feature.",
+      "parentUuid": "e70d423f_4cf3eeb2",
+      "range": {
+        "startLine": 103,
+        "startChar": 31,
+        "endLine": 103,
+        "endChar": 33
+      },
+      "revId": "ed20e6c231367ec64d37d7a2ac38512cc8626306",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
