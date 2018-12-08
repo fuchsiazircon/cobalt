@@ -660,6 +660,30 @@
     },
     {
       "key": {
+        "uuid": "955c60fa_c2526de2",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-08T00:24:00Z",
+      "side": 1,
+      "message": "What happens if we add a new field but not use it in any registration that gets parsed by the config parser? Would this be triggered?",
+      "parentUuid": "3f26a82b_0451f178",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 129
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7413e4ee_908f95c2",
         "filename": "config/config_parser/src/config_parser/filter_test.go",
         "patchSetId": 22
