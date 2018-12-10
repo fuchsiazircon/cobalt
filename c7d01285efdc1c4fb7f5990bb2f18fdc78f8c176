@@ -684,6 +684,30 @@
     },
     {
       "key": {
+        "uuid": "41bb4b93_b4a04a72",
+        "filename": "config/config_parser/src/config_parser/filter.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-10T17:26:41Z",
+      "side": 1,
+      "message": "If that field is in a message that is never set, then it may not get triggered. But adding a new field to an already used message should always be caught immediately. \n\nAdditionally, filter_test should also help with this case, if a new message is added, it should be able to generate a config for it.",
+      "parentUuid": "955c60fa_c2526de2",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 129
+      },
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7413e4ee_908f95c2",
         "filename": "config/config_parser/src/config_parser/filter_test.go",
         "patchSetId": 22
