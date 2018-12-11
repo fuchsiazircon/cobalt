@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5eeeb2b8_f1b51983",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-11T20:37:31Z",
+      "side": 1,
+      "message": "That seems like it would be a good idea. I don\u0027t know if there\u0027s anything we can do, but a failure to read properly means that the proto will have undefined contents.",
+      "parentUuid": "764612db_e185441a",
+      "revId": "768d279127bcdcbc57f15351b8ec3cc701404072",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f58eebb1_8c7baf1f",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 7
