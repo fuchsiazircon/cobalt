@@ -181,7 +181,7 @@ Status EventAggregator::LogUniqueActivesEvent(uint32_t report_id,
     return kInvalidArguments;
   }
   (*(*aggregates->second.mutable_by_event_code())
-        [event_record->event->occurrence_event().event_code()]
+        [event_record->event->occurrence_event().event_code(0)]
             .mutable_by_day_index())[event_record->event->day_index()]
       .mutable_activity_daily_aggregate()
       ->set_activity_indicator(true);
