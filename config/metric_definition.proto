@@ -31,6 +31,8 @@ option go_package = "config";
 //
 // A MetricDefinition is used to define a Metric.
 message MetricDefinition {
+  // Next id: 14
+
   // Unique name for this Metric within its owning project.
   // The name must obey the syntax of a C variable name and must have length
   // at most 64.
@@ -52,7 +54,8 @@ message MetricDefinition {
     // Records that an event has occurred.
     //
     // Event fields:
-    // - uint32 event_code # The index of the event type that occurred.
+    // - repeated uint32 event_code # The indices of the event types that
+    //                                occurred.
     //
     // MetricDefinition fields:
     // - event_codes # Enumerated list of all possible event types
@@ -65,7 +68,8 @@ message MetricDefinition {
     // Records that an event occurred a number of times.
     //
     // Event fields:
-    // - uint32 event_code # The index of the event type that occurred.
+    // - repeated uint32 event_code # The indices of the event types that
+    //                                occurred.
     // - string component # The associated system component
     // - int64 period_duration_micros # Time over which the count was taken
     // - uint32 count # The number of times the event occurred.
@@ -80,7 +84,8 @@ message MetricDefinition {
     // Records an elapsed time.
     //
     // Event fields:
-    // - uint32 event_code # The index of the event type that occurred.
+    // - repeated uint32 event_code # The indices of the event types that
+    //                                occurred.
     // - string component # The associated system component
     // - int64 elapsed_micros # The elapsed time in microseconds.
     //
@@ -96,7 +101,8 @@ message MetricDefinition {
     // Records a frame-rate.
     //
     // Event fields:
-    // - uint32 event_code # The index of the event type that occurred.
+    // - repeated uint32 event_code # The indices of the event types that
+    //                                occurred.
     // - string component # The associated system component
     // - int32 frame_rate # round(frames-per-second * 1000)
     //
@@ -112,7 +118,8 @@ message MetricDefinition {
     // Records a memory-usage.
     //
     // Event fields:
-    // - uint32 event_code # The index of the event type that occurred.
+    // - repeated uint32 event_code # The indices of the event types that
+    //                                occurred.
     // - string component # The associated system component
     // - int64 bytes # Memory usage in bytes.
     //
@@ -135,7 +142,8 @@ message MetricDefinition {
     // *in-process*, prior to submitting the data to Cobalt.
     //
     // Event fields:
-    // - uint32 event_code # The index of the event type that occurred.
+    // - repeated uint32 event_code # The indices of the event types that
+    //                                occurred.
     // - string component # The associated system component
     // - vector<HistogramBucket> histogram # The histogram being logged.
     //
@@ -184,6 +192,24 @@ message MetricDefinition {
 
   MetricType metric_type = 5;
 
+  // A container for enumerated sets of event codes.
+  //
+  // The keys of `event_codes` are the numeric codes and the values are the
+  // human-readable labels for the codes. It is OK to add new elements to this
+  // map or to change the spelling of labels after data collection has started.
+  // It is not OK to change the meaning of any of the codes.
+  message EventCodeGroup {
+    string name = 1;
+    map<uint32, string> event_codes = 2;
+    uint32 max_event_code = 3;
+  }
+
+  // A list of EventCodeGroups.
+  //
+  // This field is used in most Metric types.
+  repeated EventCodeGroup event_code_groups = 13
+      [(cobalt_options).hide_on_client = true];
+
   // The enumerated set of event codes.
   //
   // This field is used in most Metric types.
@@ -192,7 +218,8 @@ message MetricDefinition {
   // for the codes. It is OK to add new elements to this map or to change the
   // spelling of labels after data collection has started. It is not OK to
   // change the meaning of any of the codes.
-  map<uint32, string> event_codes = 6 [(cobalt_options).hide_on_client = true];
+  map<uint32, string> event_codes = 6
+      [(cobalt_options).hide_on_client = true, deprecated = true];
 
   // Only needed with Metrics of type EVENT_OCCURRED.
   // While additional event_codes may be added after data collection has begun,
