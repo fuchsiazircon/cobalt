@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b894eff_02b38500",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-11T20:20:42Z",
+      "side": 1,
+      "message": "Might we want to do something different here depending on the error?\n\nIn the case of StatusCode::NOT_FOUND, we probably don\u0027t even need to log anything as the file doesn\u0027t even exist. On the other hand, StatusCode::INVALID_ARGUMENT, and StatusCode::DATA_LOSS might indicate corruption or other issues with the consistent proto store. Also, for accuracy\u0027s sake, a failed read does not mean that local_aggregate_store_ will be empty.\n\n(same for obs_history_ below)",
+      "revId": "768d279127bcdcbc57f15351b8ec3cc701404072",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f58eebb1_8c7baf1f",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-11T20:20:42Z",
+      "side": 1,
+      "message": "We should log the status code here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 53,
+        "endLine": 43,
+        "endChar": 54
+      },
+      "revId": "768d279127bcdcbc57f15351b8ec3cc701404072",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32f3e4ac_d59515ba",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-11T20:20:42Z",
+      "side": 1,
+      "message": "I don\u0027t see this called anywhere, is this expected?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 53
+      },
+      "revId": "768d279127bcdcbc57f15351b8ec3cc701404072",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a25e2089_ba704f1d",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-11T20:20:42Z",
+      "side": 1,
+      "message": "Not sure if this needs to be included, the end user doesn\u0027t care what type the error object is.",
+      "range": {
+        "startLine": 138,
+        "startChar": 19,
+        "endLine": 138,
+        "endChar": 42
+      },
+      "revId": "768d279127bcdcbc57f15351b8ec3cc701404072",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4cbf140_de00b4d9",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-11T20:20:42Z",
+      "side": 1,
+      "message": "Should we be calling BackUpLocalAggregateStore here?",
+      "revId": "768d279127bcdcbc57f15351b8ec3cc701404072",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
