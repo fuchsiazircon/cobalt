@@ -298,7 +298,7 @@ class EventAggregatorTest : public ::testing::Test {
     EventRecord event_record;
     event_record.metric = project_context.GetMetric(metric_report_id.first);
     event_record.event->set_day_index(day_index);
-    event_record.event->mutable_occurrence_event()->set_event_code(event_code);
+    event_record.event->mutable_occurrence_event()->add_event_code(event_code);
     auto status = event_aggregator_->LogUniqueActivesEvent(
         metric_report_id.second, &event_record);
     if (logged_activity == nullptr) {
@@ -669,7 +669,7 @@ TEST_F(EventAggregatorTest, LogBadEvents) {
   bad_event_record.metric = noise_free_project_context->GetMetric(
       kEventsOccurredMetricReportId.first);
   bad_event_record.event->set_day_index(kStartDayIndex);
-  bad_event_record.event->mutable_occurrence_event()->set_event_code(0u);
+  bad_event_record.event->mutable_occurrence_event()->add_event_code(0u);
   EXPECT_EQ(kInvalidArguments,
             event_aggregator_->LogUniqueActivesEvent(
                 kEventsOccurredMetricReportId.second, &bad_event_record));

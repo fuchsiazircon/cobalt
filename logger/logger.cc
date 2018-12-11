@@ -261,7 +261,7 @@ Status Logger::LogEvent(uint32_t metric_id, uint32_t event_code) {
   EventRecord event_record;
   internal_metrics_->LoggerCalled(LoggerCallsMadeEventCode::LogEvent);
   auto* occurrence_event = event_record.event->mutable_occurrence_event();
-  occurrence_event->set_event_code(event_code);
+  occurrence_event->add_event_code(event_code);
   auto event_logger = std::make_unique<OccurrenceEventLogger>(this);
   return event_logger->Log(metric_id, MetricDefinition::EVENT_OCCURRED,
                            &event_record);
@@ -273,7 +273,7 @@ Status Logger::LogEventCount(uint32_t metric_id, uint32_t event_code,
   internal_metrics_->LoggerCalled(LoggerCallsMadeEventCode::LogEventCount);
   EventRecord event_record;
   auto* count_event = event_record.event->mutable_count_event();
-  count_event->set_event_code(event_code);
+  count_event->add_event_code(event_code);
   count_event->set_component(component);
   count_event->set_period_duration_micros(period_duration_micros);
   count_event->set_count(count);
@@ -288,7 +288,7 @@ Status Logger::LogElapsedTime(uint32_t metric_id, uint32_t event_code,
   internal_metrics_->LoggerCalled(LoggerCallsMadeEventCode::LogElapsedTime);
   EventRecord event_record;
   auto* elapsed_time_event = event_record.event->mutable_elapsed_time_event();
-  elapsed_time_event->set_event_code(event_code);
+  elapsed_time_event->add_event_code(event_code);
   elapsed_time_event->set_component(component);
   elapsed_time_event->set_elapsed_micros(elapsed_micros);
   auto event_logger = std::make_unique<ElapsedTimeEventLogger>(this);
@@ -301,7 +301,7 @@ Status Logger::LogFrameRate(uint32_t metric_id, uint32_t event_code,
   internal_metrics_->LoggerCalled(LoggerCallsMadeEventCode::LogFrameRate);
   EventRecord event_record;
   auto* frame_rate_event = event_record.event->mutable_frame_rate_event();
-  frame_rate_event->set_event_code(event_code);
+  frame_rate_event->add_event_code(event_code);
   frame_rate_event->set_component(component);
   frame_rate_event->set_frames_per_1000_seconds(std::round(fps * 1000.0));
   auto event_logger = std::make_unique<FrameRateEventLogger>(this);
@@ -314,7 +314,7 @@ Status Logger::LogMemoryUsage(uint32_t metric_id, uint32_t event_code,
   internal_metrics_->LoggerCalled(LoggerCallsMadeEventCode::LogMemoryUsage);
   EventRecord event_record;
   auto* memory_usage_event = event_record.event->mutable_memory_usage_event();
-  memory_usage_event->set_event_code(event_code);
+  memory_usage_event->add_event_code(event_code);
   memory_usage_event->set_component(component);
   memory_usage_event->set_bytes(bytes);
   auto event_logger = std::make_unique<MemoryUsageEventLogger>(this);
@@ -328,7 +328,7 @@ Status Logger::LogIntHistogram(uint32_t metric_id, uint32_t event_code,
   internal_metrics_->LoggerCalled(LoggerCallsMadeEventCode::LogIntHistogram);
   EventRecord event_record;
   auto* int_histogram_event = event_record.event->mutable_int_histogram_event();
-  int_histogram_event->set_event_code(event_code);
+  int_histogram_event->add_event_code(event_code);
   int_histogram_event->set_component(component);
   int_histogram_event->mutable_buckets()->Swap(histogram.get());
   auto event_logger = std::make_unique<IntHistogramEventLogger>(this);
@@ -478,8 +478,8 @@ Encoder::Result EventLogger::BadReportType(const MetricDefinition& metric,
 Status OccurrenceEventLogger::ValidateEvent(const EventRecord& event_record) {
   CHECK(event_record.event->has_occurrence_event());
   const auto& occurrence_event = event_record.event->occurrence_event();
-  if (occurrence_event.event_code() > event_record.metric->max_event_code()) {
-    LOG(ERROR) << "The event_code " << occurrence_event.event_code()
+  if (occurrence_event.event_code(0) > event_record.metric->max_event_code()) {
+    LOG(ERROR) << "The event_code " << occurrence_event.event_code(0)
                << " exceeds " << event_record.metric->max_event_code()
                << ", the max_event_code for Metric "
                << MetricDebugString(*event_record.metric) << " in project "
@@ -502,7 +502,7 @@ Encoder::Result OccurrenceEventLogger::MaybeEncodeImmediateObservation(
     case ReportDefinition::SIMPLE_OCCURRENCE_COUNT: {
       return encoder()->EncodeBasicRapporObservation(
           project_context()->RefMetric(&metric), &report, event.day_index(),
-          occurrence_event.event_code(),
+          occurrence_event.event_code(0),
           RapporConfigHelper::BasicRapporNumCategories(metric));
     }
       // Report type UNIQUE_N_DAY_ACTIVES is valid but should not result in
@@ -554,7 +554,7 @@ Encoder::Result CountEventLogger::MaybeEncodeImmediateObservation(
     case ReportDefinition::EVENT_COMPONENT_OCCURRENCE_COUNT: {
       return encoder()->EncodeIntegerEventObservation(
           project_context()->RefMetric(&metric), &report, event.day_index(),
-          count_event.event_code(), count_event.component(),
+          count_event.event_code(0), count_event.component(),
           count_event.count());
     }
 
@@ -591,7 +591,7 @@ Encoder::Result IntegerPerformanceEventLogger::MaybeEncodeImmediateObservation(
 
 uint32_t ElapsedTimeEventLogger::EventCode(const Event& event) {
   CHECK(event.has_elapsed_time_event());
-  return event.elapsed_time_event().event_code();
+  return event.elapsed_time_event().event_code(0);
 }
 
 std::string ElapsedTimeEventLogger::Component(const Event& event) {
@@ -608,7 +608,7 @@ int64_t ElapsedTimeEventLogger::IntValue(const Event& event) {
 
 uint32_t FrameRateEventLogger::EventCode(const Event& event) {
   CHECK(event.has_frame_rate_event());
-  return event.frame_rate_event().event_code();
+  return event.frame_rate_event().event_code(0);
 }
 
 std::string FrameRateEventLogger::Component(const Event& event) {
@@ -624,7 +624,7 @@ int64_t FrameRateEventLogger::IntValue(const Event& event) {
 ////////////// MemoryUsageEventLogger method implementations ///////////////////
 uint32_t MemoryUsageEventLogger::EventCode(const Event& event) {
   CHECK(event.has_memory_usage_event());
-  return event.memory_usage_event().event_code();
+  return event.memory_usage_event().event_code(0);
 }
 
 std::string MemoryUsageEventLogger::Component(const Event& event) {
@@ -709,7 +709,7 @@ Encoder::Result IntHistogramEventLogger::MaybeEncodeImmediateObservation(
       }
       return encoder()->EncodeHistogramObservation(
           project_context()->RefMetric(&metric), &report, event.day_index(),
-          int_histogram_event->event_code(), int_histogram_event->component(),
+          int_histogram_event->event_code(0), int_histogram_event->component(),
           std::move(histogram));
     }
 
