@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "764612db_e185441a",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-11T20:29:18Z",
+      "side": 1,
+      "message": "Thanks for pointing this out. If the read fails with a status code other than NOT_FOUND, does it seem reasonable to you to reset the proto so that it is in fact empty?",
+      "parentUuid": "6b894eff_02b38500",
+      "revId": "768d279127bcdcbc57f15351b8ec3cc701404072",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f58eebb1_8c7baf1f",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 7
