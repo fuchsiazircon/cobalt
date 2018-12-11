@@ -64,7 +64,7 @@ message EventComponentOccurrenceCountReportRow {
   // the event code has not been assigned a label (in the event_codes field of
   // the MetricDefinition) then this will be a string of the form
   // "<event-code-42>".
-  string event_code = 3;
+  repeated string event_code = 3;
 
   // The component string associated with the events that occurred. This string
   // must have been pre-registered in the ReportDefinition (using the
@@ -105,7 +105,7 @@ message IntRangeHistogramReportRow {
   // the event code has not been assigned a label (in the event_codes field of
   // the MetricDefinition) then this will be a string of the form
   // "<event-code-42>".
-  string event_code = 3;
+  repeated string event_code = 3;
 
   // The component string associated with the events that occurred. This string
   // must have been pre-registered in the ReportDefinition (using the
