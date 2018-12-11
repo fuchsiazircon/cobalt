@@ -779,6 +779,24 @@
     },
     {
       "key": {
+        "uuid": "b79e505c_eb58939c",
+        "filename": "config/config_parser/src/config_parser/filter_test.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-11T18:23:16Z",
+      "side": 1,
+      "message": "Works for me. It\u0027s pretty ugly, and I\u0027m not sure how much value it added.",
+      "parentUuid": "01151789_fbce25e8",
+      "revId": "c7d01285efdc1c4fb7f5990bb2f18fdc78f8c176",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2d8be17_e7bcdb67",
         "filename": "config/config_parser/src/config_parser/filter_test.go",
         "patchSetId": 22
