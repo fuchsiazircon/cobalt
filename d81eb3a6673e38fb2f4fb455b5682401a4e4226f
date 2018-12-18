@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "118a0dcf_7e7bbf84",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-18T21:54:19Z",
+      "side": 1,
+      "message": "trailing whitespace",
+      "range": {
+        "startLine": 26,
+        "startChar": 75,
+        "endLine": 26,
+        "endChar": 76
+      },
+      "revId": "d81eb3a6673e38fb2f4fb455b5682401a4e4226f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd8c8421_e7cde991",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-18T21:54:19Z",
+      "side": 1,
+      "message": "trailing whitespace",
+      "revId": "d81eb3a6673e38fb2f4fb455b5682401a4e4226f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33292983_a4f81eb1",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-18T21:54:19Z",
+      "side": 1,
+      "message": "That will break on the existing registration.\n\nWhat I suggest is to create two functions: validateCustomOld (with the old code) and validateCutomNew with the new code.\n\nThen here, call both and if either of them passes, consider validation to have passed. If they both fail, return the error for the new.\n\nThen, after updating the existing registration, we can delete validateCustomOld",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 0
+      },
+      "revId": "d81eb3a6673e38fb2f4fb455b5682401a4e4226f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9be93d6_3e30a28c",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-18T21:54:19Z",
+      "side": 1,
+      "message": "trailing whitespace",
+      "range": {
+        "startLine": 220,
+        "startChar": 78,
+        "endLine": 220,
+        "endChar": 79
+      },
+      "revId": "d81eb3a6673e38fb2f4fb455b5682401a4e4226f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
