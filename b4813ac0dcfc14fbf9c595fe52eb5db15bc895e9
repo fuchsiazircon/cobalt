@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc6e757d_977633fe",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-18T22:02:22Z",
+      "side": 1,
+      "message": "Add [deprecated \u003d true]\n\nhttps://developers.google.com/protocol-buffers/docs/proto",
+      "range": {
+        "startLine": 217,
+        "startChar": 35,
+        "endLine": 217,
+        "endChar": 36
+      },
+      "revId": "b4813ac0dcfc14fbf9c595fe52eb5db15bc895e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
