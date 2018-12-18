@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09579366_4e03aa0f",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-18T23:54:25Z",
+      "side": 1,
+      "message": "nit: TODO(ninai): Remove when we have migrated metrics from using parts.",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "e56beb350d21844c9a87c1a2a5b5c2680ec99db6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b607b2_55d5c311",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-18T23:54:25Z",
+      "side": 1,
+      "message": "trailing whitespace",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 6
+      },
+      "revId": "e56beb350d21844c9a87c1a2a5b5c2680ec99db6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87bdc856_22f1577c",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2018-12-18T23:54:25Z",
+      "side": 1,
+      "message": "trailing whitespace",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 1
+      },
+      "revId": "e56beb350d21844c9a87c1a2a5b5c2680ec99db6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
