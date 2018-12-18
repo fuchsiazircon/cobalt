@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a2127d6b_726cca2b",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-12-18T23:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "118a0dcf_7e7bbf84",
+      "range": {
+        "startLine": 26,
+        "startChar": 75,
+        "endLine": 26,
+        "endChar": 76
+      },
+      "revId": "d81eb3a6673e38fb2f4fb455b5682401a4e4226f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd8c8421_e7cde991",
         "filename": "config/config_parser/src/config_validator/metric_definitions.go",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "d81eb3a6673e38fb2f4fb455b5682401a4e4226f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7af67b76_82fb85a8",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-12-18T23:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd8c8421_e7cde991",
+      "revId": "d81eb3a6673e38fb2f4fb455b5682401a4e4226f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "2243bcb8_822f8b83",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-12-18T23:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33292983_a4f81eb1",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 0
+      },
+      "revId": "d81eb3a6673e38fb2f4fb455b5682401a4e4226f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9be93d6_3e30a28c",
         "filename": "config/metric_definition.proto",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "d81eb3a6673e38fb2f4fb455b5682401a4e4226f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b989b26_8d93d6c5",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-12-18T23:49:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f9be93d6_3e30a28c",
+      "range": {
+        "startLine": 220,
+        "startChar": 78,
+        "endLine": 220,
+        "endChar": 79
+      },
+      "revId": "d81eb3a6673e38fb2f4fb455b5682401a4e4226f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
