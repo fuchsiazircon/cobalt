@@ -27,7 +27,7 @@ message LocalAggregateStore {
 
 message ReportAggregates {
   // Keyed by event code.
-  map<uint32, DailyAggregates> by_event_code = 1;
+  map<uint32, ComponentAggregates> by_event_code = 1;
   // The configuration for the report represented by the ReportAggregationKey
   // of this ReportAggregates.
   AggregationConfig aggregation_config = 2;
@@ -54,6 +54,11 @@ message AggregationConfig {
   ReportDefinition report = 3;
 }
 
+message ComponentAggregates {
+  // Keyed by component string.
+  map<string, DailyAggregates> by_component = 1;
+}
+
 message DailyAggregates {
   // Keyed by day index.
   map<uint32, DailyAggregate> by_day_index = 1;
@@ -64,6 +69,7 @@ message DailyAggregates {
 message DailyAggregate {
   oneof type {
     ActivityDailyAggregate activity_daily_aggregate = 1;
+    EventCountDailyAggregate event_count_daily_aggregate = 2;
   }
 }
 
@@ -71,6 +77,12 @@ message DailyAggregate {
 // a given day.
 message ActivityDailyAggregate {
   bool activity_indicator = 1;
+}
+
+// A count of occurrences of an event code, associated with a component, on
+// a given day.
+message EventCountDailyAggregate {
+  int64 count = 1;
 }
 
 // A container used by the EventAggregator to store the latest day index for

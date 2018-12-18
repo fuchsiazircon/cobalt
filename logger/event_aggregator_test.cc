@@ -474,13 +474,19 @@ class EventAggregatorTest : public ::testing::Test {
         // Check that this event code is in |logged_activity| under this
         // ReportAggregationKey.
         auto event_code = event_pair.first;
-        auto event_activity = expected_events.find(event_code);
+        const auto& event_activity = expected_events.find(event_code);
         EXPECT_NE(event_activity, expected_events.end());
         if (event_activity == expected_events.end()) {
           return false;
         }
+        const auto& daily_aggregates =
+            event_pair.second.by_component().find("");
+        EXPECT_NE(daily_aggregates, event_pair.second.by_component().end());
+        if (daily_aggregates == event_pair.second.by_component().end()) {
+          return false;
+        }
         const auto& expected_days = event_activity->second;
-        for (const auto& day_pair : event_pair.second.by_day_index()) {
+        for (const auto& day_pair : daily_aggregates->second.by_day_index()) {
           // Check that this day index is in |logged_activity| under this
           // ReportAggregationKey and event code.
           const auto& day_index = day_pair.first;
@@ -508,7 +514,7 @@ class EventAggregatorTest : public ::testing::Test {
       const auto& logged_key = logged_pair.first;
       const auto& logged_event_map = logged_pair.second;
       // Check that this ReportAggregationKey is in the LocalAggregateStore.
-      auto report_aggregates =
+      const auto& report_aggregates =
           local_aggregate_store.aggregates().find(logged_key);
       EXPECT_NE(report_aggregates, local_aggregate_store.aggregates().end());
       if (report_aggregates == local_aggregate_store.aggregates().end()) {
@@ -523,7 +529,7 @@ class EventAggregatorTest : public ::testing::Test {
         // under this ReportAggregationKey. If not, check that all day indices
         // for this event code are smaller than the day index of the earliest
         // allowed aggregate.
-        auto event_code_aggregates =
+        const auto& event_code_aggregates =
             report_aggregates->second.by_event_code().find(logged_event_code);
         if (event_code_aggregates ==
             report_aggregates->second.by_event_code().end()) {
@@ -541,14 +547,22 @@ class EventAggregatorTest : public ::testing::Test {
         // survived any garbage collection. Check that each aggregate has its
         // activity field set to true.
         for (const auto& logged_day_index : logged_days) {
-          auto day_aggregate =
-              event_code_aggregates->second.by_day_index().find(
+          const auto& component_aggregates =
+              event_code_aggregates->second.by_component().find("");
+          EXPECT_NE(component_aggregates,
+                    event_code_aggregates->second.by_component().end());
+          if (component_aggregates ==
+              event_code_aggregates->second.by_component().end()) {
+            return false;
+          }
+          const auto& day_aggregate =
+              component_aggregates->second.by_day_index().find(
                   logged_day_index);
           if (logged_day_index >= earliest_allowed) {
             EXPECT_NE(day_aggregate,
-                      event_code_aggregates->second.by_day_index().end());
+                      component_aggregates->second.by_day_index().end());
             if (day_aggregate ==
-                event_code_aggregates->second.by_day_index().end()) {
+                component_aggregates->second.by_day_index().end()) {
               return false;
             }
             EXPECT_TRUE(day_aggregate->second.activity_daily_aggregate()

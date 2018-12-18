@@ -180,9 +180,10 @@ Status EventAggregator::LogUniqueActivesEvent(uint32_t report_id,
     LOG(ERROR) << "The Local Aggregate Store received an unexpected key.";
     return kInvalidArguments;
   }
-  (*(*aggregates->second.mutable_by_event_code())
-        [event_record->event->occurrence_event().event_code()]
-            .mutable_by_day_index())[event_record->event->day_index()]
+  (*(*(*aggregates->second.mutable_by_event_code())
+          [event_record->event->occurrence_event().event_code()]
+              .mutable_by_component())[""]
+        .mutable_by_day_index())[event_record->event->day_index()]
       .mutable_activity_daily_aggregate()
       ->set_activity_indicator(true);
   return kOK;
@@ -409,24 +410,47 @@ Status EventAggregator::GarbageCollect(uint32_t day_index_utc,
     // |day_index| - |backfill_days_| - |max_window_size|, and remove
     // all buckets with smaller day indices.
     for (auto event_code_aggregates : pair.second.by_event_code()) {
-      for (auto day_aggregates : event_code_aggregates.second.by_day_index()) {
-        if (day_aggregates.first <=
-            day_index - backfill_days_ - max_window_size) {
+      for (auto component_aggregates :
+           event_code_aggregates.second.by_component()) {
+        for (auto day_aggregates : component_aggregates.second.by_day_index()) {
+          if (day_aggregates.first <=
+              day_index - backfill_days_ - max_window_size) {
+            locked->local_aggregate_store.mutable_aggregates()
+                ->at(pair.first)
+                .mutable_by_event_code()
+                ->at(event_code_aggregates.first)
+                .mutable_by_component()
+                ->at(component_aggregates.first)
+                .mutable_by_day_index()
+                ->erase(day_aggregates.first);
+          }
+        }
+
+        // If the day index map under this component is empty, remove the
+        // component from the component map under this event code.
+        if (locked->local_aggregate_store.aggregates()
+                .at(pair.first)
+                .by_event_code()
+                .at(event_code_aggregates.first)
+                .by_component()
+                .at(component_aggregates.first)
+                .by_day_index()
+                .empty()) {
           locked->local_aggregate_store.mutable_aggregates()
               ->at(pair.first)
               .mutable_by_event_code()
               ->at(event_code_aggregates.first)
-              .mutable_by_day_index()
-              ->erase(day_aggregates.first);
+              .mutable_by_component()
+              ->erase(component_aggregates.first);
         }
       }
-      // If the day index map under this event code is empty, remove the event
+      // If the component map under this event code is empty, remove the event
       // code from the event code map under this ReportAggregationKey.
       if (locked->local_aggregate_store.aggregates()
               .at(pair.first)
               .by_event_code()
               .at(event_code_aggregates.first)
-              .by_day_index()
+              .by_component()
               .empty()) {
         locked->local_aggregate_store.mutable_aggregates()
             ->at(pair.first)
@@ -517,10 +541,19 @@ Status EventAggregator::GenerateUniqueActivesObservations(
     const ReportAggregates& report_aggregates, uint32_t num_event_codes,
     uint32_t final_day_index) {
   for (uint32_t event_code = 0; event_code < num_event_codes; event_code++) {
-    auto daily_aggregates = report_aggregates.by_event_code().find(event_code);
+    auto event_iter = report_aggregates.by_event_code().find(event_code);
     // Have any events ever been logged for this report and event code?
     bool found_event_code =
-        (daily_aggregates != report_aggregates.by_event_code().end());
+        (event_iter != report_aggregates.by_event_code().end());
+    bool found_daily_aggregates = false;
+    DailyAggregates daily_aggregates;
+    if (found_event_code) {
+      auto component_iter = event_iter->second.by_component().find("");
+      if (component_iter != event_iter->second.by_component().end()) {
+        found_daily_aggregates = true;
+        daily_aggregates = component_iter->second;
+      }
+    }
     for (uint32_t window_size :
          report_aggregates.aggregation_config().report().window_size()) {
       // Skip any window size larger than
@@ -550,7 +583,7 @@ Status EventAggregator::GenerateUniqueActivesObservations(
       for (uint32_t obs_day_index = first_day_index;
            obs_day_index <= final_day_index; obs_day_index++) {
         bool was_active = false;
-        if (found_event_code) {
+        if (found_daily_aggregates) {
           // If the current value of |active_day_index| falls within the
           // window, generate an Observation of activity. If not, search
           // forward in the window, update |active_day_index|, and generate an
@@ -561,7 +594,7 @@ Status EventAggregator::GenerateUniqueActivesObservations(
             was_active = true;
           } else {
             active_day_index = FirstActiveDayIndexInWindow(
-                daily_aggregates->second, obs_day_index, window_size);
+                daily_aggregates, obs_day_index, window_size);
             was_active = IsActivityInWindow(active_day_index, obs_day_index,
                                             window_size);
           }
