@@ -174,3 +174,93 @@ message UniqueActivesReportRow {
   // during the window.
   int64 sample_size = 7;
 }
+
+// Gives summary statistics of the distribution of the number of
+// occurrences of each of a number of event types, associated with one or
+// more components, over a rolling window of some number of days.
+message AggregatedEventComponentCountReportRow {
+  // The date on which the logged events occurred, as measured on the device.
+  // This is a string in yyyy-mm-dd format.
+  string date = 1;
+
+  // A profile of the system from which the events were logged. This will be
+  // populated with only the fields that are specified in the
+  // |system_profile_field| entry in the ReportDefinition for this report.
+  SystemProfile system_profile = 2;
+
+  // The label for the event code associated with the events that occurred. If
+  // the event code has not been assigned a label (in the event_codes field of
+  // the MetricDefinition) then this will be a string of the form
+  // "<event-code-42>".
+  string event_code = 3;
+
+  // The component string associated with the events that occurred. This string
+  // must have been pre-registered in the ReportDefinition (using the
+  // |candidate_list| or |candidate_file| fields). There are also two special
+  // values of |component|.
+  // "<NONE>" is the component associated with logged events that
+  // contained an empty component string.
+  // "<OTHER>" is the component associated with logged events that contained
+  // a non-empty component string that was not pre-registered.
+  string component = 4;
+
+  // The size in days of the aggregation window.
+  uint32 window_size = 5;
+
+  // The total number of times that the event occurred over the aggregation
+  // window of |window_size| days ending on |date|, for events with the
+  // |event_code| and |component|, over all reporting devices with the
+  // |system_profile|.
+  int64 sum = 6;
+
+  // The mean number of times that the event occurred on a single device
+  // over the aggregation window of |window_size| days ending on |date|,
+  // for events with the |event_code| and |component|, over all reporting
+  // devices with the |system_profile|.
+  float mean = 7;
+
+  // The median number of times that the event occurred on a single device
+  // over the aggregation window of |window_size| days ending on |date|,
+  // for events with the |event_code| and |component|, over all reporting
+  // devices with the |system_profile|.
+  float median = 8;
+
+  // The maximum number of times that the event occurred on a single device
+  // over the aggregation window of |window_size| days ending on |date|,
+  // for events with the |event_code| and |component|, over all reporting
+  // devices with the |system_profile|.
+  int64 maximum = 9;
+
+  // The minimum number of times that the event occurred on a single device
+  // over the aggregation window of |window_size| days ending on |date|,
+  // for events with the |event_code| and |component|, over all reporting
+  // devices with the |system_profile|.
+  int64 minimum = 10;
+
+  // The 5th percentile of the number of times that the event occurred on a
+  // single device over the aggregation window of |window_size| days ending on
+  // |date|, for events with the |event_code| and |component|, over all reporting
+  // devices with the |system_profile|.
+  int64 percentile_5 = 11;
+
+  // The 25th percentile of the number of times that the event occurred on a
+  // single device over the aggregation window of |window_size| days ending on
+  // |date|, for events with the |event_code| and |component|, over all reporting
+  // devices with the |system_profile|.
+  int64 percentile_25 = 12;
+
+  // The 75th percentile of the number of times that the event occurred on a
+  // single device over the aggregation window of |window_size| days ending on
+  // |date|, for events with the |event_code| and |component|, over all reporting
+  // devices with the |system_profile|.
+  int64 percentile_75 = 13;
+
+  // The 95th percentile of the number of times that the event occurred on a
+  // single device over the aggregation window of |window_size| days ending on
+  // |date|, for events with the |event_code| and |component|, over all reporting
+  // devices with the |system_profile|.
+  int64 percentile_95 = 14;
+
+  // The count of Observations that contributed to the |sum|.
+  int64 count = 100;
+}

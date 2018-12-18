@@ -291,6 +291,25 @@ message ReportDefinition {
     // (see report_row.proto)
     UNIQUE_N_DAY_ACTIVES = 8;
 
+    // Gives summary statistics of the distribution of the number of
+    // occurrences of each of a number of event types, associated with one or
+    // more components, over a rolling window of some number of days.
+    //
+    // Supported Input Types:
+    //   - Metric type: EVENT_COUNT
+    //     Encoding: component name is hashed
+    //     Observation type: IntegerEventObservation
+    //     Observation value field: count
+    //
+    // ReportDefinition fields particular to this type:
+    //   - candidate_list # All known component names
+    //   - candidate_file # File with all known component names
+    //   - window_size # A list of window sizes in days.
+    //
+    // Report row type: AggregatedEventComponentCountReportRow.
+    // (See report_row.proto)
+    AGGREGATED_EVENT_COMPONENT_COUNT = 9;
+
     /////////////////////// Custom Raw Dump Report /////////////////////////////
 
     // Gives a raw dump of the Observations for a CustomMetric for a day.
