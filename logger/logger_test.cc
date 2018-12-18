@@ -198,6 +198,7 @@ metric {
   metric_type: CUSTOM
   customer_id: 1
   project_id: 1
+  proto_name: "fuchsia.test.ModuleInstalls"
   id: 8
   reports: {
     report_name: "ModuleInstalls_DetailedData"

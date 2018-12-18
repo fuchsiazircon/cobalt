@@ -154,9 +154,9 @@ func TestValidateIntBucketsSetOnlyForIntHistogram(t *testing.T) {
 }
 
 // Test that parts can only be set if the metric type is CUSTOM.
-func TestValidatePartsSetOnlyForCustom(t *testing.T) {
+func TestValidateProtoSetOnlyForCustom(t *testing.T) {
 	m := makeValidMetric()
-	m.Parts = map[string]*config.MetricPart{"hello": nil}
+	m.ProtoName = "$team_name.test.ProtoName"
 	m.MetricType = config.MetricDefinition_CUSTOM
 	m.EventTypes = map[uint32]string{}
 
@@ -167,7 +167,7 @@ func TestValidatePartsSetOnlyForCustom(t *testing.T) {
 	for _, mt := range metricTypesExcept(config.MetricDefinition_CUSTOM) {
 		m.MetricType = mt
 		if err := validateMetricDefinition(m); err == nil {
-			t.Errorf("Accepted metric definition with type %s with parts set.", mt)
+			t.Errorf("Accepted metric definition with type %s with proto_name set.", mt)
 		}
 	}
 }
@@ -299,7 +299,7 @@ func TestValidateStringUsedEventTypesSet(t *testing.T) {
 
 func TestValidateCustomEventTypesSet(t *testing.T) {
 	m := makeValidMetric()
-	m.Parts = map[string]*config.MetricPart{"hello": nil}
+	m.ProtoName = "test.ProtoName"
 	m.EventTypes = map[uint32]string{1: "hello"}
 
 	if err := validateCustom(m); err == nil {
@@ -307,22 +307,21 @@ func TestValidateCustomEventTypesSet(t *testing.T) {
 	}
 }
 
-func TestValidateCustomNoParts(t *testing.T) {
+func TestValidateCustomNoProtoName(t *testing.T) {
 	m := makeValidMetric()
-	m.EventTypes = map[uint32]string{}
 	m.Parts = map[string]*config.MetricPart{}
 
 	if err := validateCustom(m); err == nil {
-		t.Error("Accepted CUSTOM metric with no parts.")
+		t.Error("Accepted CUSTOM metric with no proto_name.")
 	}
 }
 
-func TestValidateCustomInvalidPartName(t *testing.T) {
+func TestValidateCustomInvalidProtoName(t *testing.T) {
 	m := makeValidMetric()
 	m.EventTypes = map[uint32]string{}
-	m.Parts = map[string]*config.MetricPart{"_invalid_name": nil}
+	m.ProtoName = "_invalid.ProtoName"
 
 	if err := validateCustom(m); err == nil {
-		t.Error("Accepted CUSTOM metric with invalid part name.")
+		t.Error("Accepted CUSTOM metric with invalid proto_name.")
 	}
 }
