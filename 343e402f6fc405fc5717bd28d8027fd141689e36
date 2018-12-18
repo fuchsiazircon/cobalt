@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d2ee078_6dc19b1e",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2018-12-18T22:09:41Z",
+      "side": 1,
+      "message": "Since this operation requires allocation, I think this should be named like LocalAggregateStore. I also think it should be clearer that this is *copying* the aggregate store. Maybe call it CopyLocalAggregateStore or something. (Might also be nice to note that this is only used in tests).\n\nActually, since this is only used in tests, perhaps we should not even have this here, and add it in a TestEventAggregator in the tests.",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 47
+      },
+      "revId": "343e402f6fc405fc5717bd28d8027fd141689e36",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
