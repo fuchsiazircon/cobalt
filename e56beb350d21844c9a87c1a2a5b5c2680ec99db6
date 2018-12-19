@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9d9e80b6_35b5ea99",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-12-19T00:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09579366_4e03aa0f",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "e56beb350d21844c9a87c1a2a5b5c2680ec99db6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47b607b2_55d5c311",
         "filename": "config/config_parser/src/config_validator/metric_definitions.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ce6a9698_f64ecca0",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-12-19T00:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47b607b2_55d5c311",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 6
+      },
+      "revId": "e56beb350d21844c9a87c1a2a5b5c2680ec99db6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87bdc856_22f1577c",
         "filename": "config/config_parser/src/config_validator/metric_definitions.go",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "e56beb350d21844c9a87c1a2a5b5c2680ec99db6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "159bcbc4_dcbce5c1",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2018-12-19T00:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87bdc856_22f1577c",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 1
+      },
+      "revId": "e56beb350d21844c9a87c1a2a5b5c2680ec99db6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
