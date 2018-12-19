@@ -22,6 +22,30 @@
       "revId": "343e402f6fc405fc5717bd28d8027fd141689e36",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a266fa91_2a9eae21",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2018-12-19T00:08:09Z",
+      "side": 1,
+      "message": "Thanks, Zach. I changed the name to CopyLocalAggregateStore. I actually did mean to use this in event_aggregator.cc in a few places, so I also replaced the equivalent code there with the method call.",
+      "parentUuid": "7d2ee078_6dc19b1e",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 47
+      },
+      "revId": "343e402f6fc405fc5717bd28d8027fd141689e36",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
