@@ -36,6 +36,11 @@ message MetricDefinition {
   // at most 64.
   string metric_name = 1;
 
+  // The Cobalt config YAML parser will automatically set the values of
+  // customer_name and project_name based on the context of the YAML file.
+  string customer_name = 14 [(cobalt_options).hide_on_client = true];
+  string project_name = 15 [(cobalt_options).hide_on_client = true];
+
   // These three numbers form this Metric's unique numerical ID in Cobalt. The
   // Cobalt config YAML parser will automatically set the value of
   // customer_id and project_id based on the context of the YAML file.
