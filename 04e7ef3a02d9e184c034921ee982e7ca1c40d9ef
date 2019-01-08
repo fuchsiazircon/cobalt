@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0f3ca8f_155fc32c",
+        "filename": "config/config_parser/src/source_generator/source_generator_test.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-08T06:54:22Z",
+      "side": 1,
+      "message": "What do you think about calling this \"event_dimensions\" or \"extra_dimensions\" or \"dimensions\"?",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 20
+      },
+      "revId": "04e7ef3a02d9e184c034921ee982e7ca1c40d9ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f772834_f5546d99",
+        "filename": "config/config_parser/src/source_generator/source_generator_test.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-08T06:54:22Z",
+      "side": 1,
+      "message": "And calling this \"dimension\" or \"dimension_name\"?",
+      "range": {
+        "startLine": 137,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 10
+      },
+      "revId": "04e7ef3a02d9e184c034921ee982e7ca1c40d9ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28497e19_2830b074",
+        "filename": "config/config_parser/src/source_generator/source_generator_test.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-08T06:54:22Z",
+      "side": 1,
+      "message": "This would remain \"event_codes\".\n\nThe idea is that we are allowing users to specify extra custom dimensions on their metrics. Each extra dimension is of enum type. Each enum is specified as a set of event codes.",
+      "range": {
+        "startLine": 138,
+        "startChar": 6,
+        "endLine": 138,
+        "endChar": 17
+      },
+      "revId": "04e7ef3a02d9e184c034921ee982e7ca1c40d9ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
