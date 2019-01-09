@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "264176c1_3025f355",
+        "filename": "config/config_parser/src/source_generator/source_generator_test.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-09T15:17:35Z",
+      "side": 1,
+      "message": "Actually maybe better than \"event_dimension\" is \"metric_dimension\" because this is a metric definition. I think of the metric as the type and the event as an instance of the type.",
+      "parentUuid": "8dfeaeec_5679c411",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 20
+      },
+      "revId": "04e7ef3a02d9e184c034921ee982e7ca1c40d9ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f772834_f5546d99",
         "filename": "config/config_parser/src/source_generator/source_generator_test.go",
         "patchSetId": 42
