@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d29f1f1a_63fe7ee4",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-09T15:41:28Z",
+      "side": 1,
+      "message": "I commented in event.proto. Let\u0027s consider not having this repeated for this metric type.",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b94d7a51_ef1f1694",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-09T15:41:28Z",
+      "side": 1,
+      "message": "// The event codes for the event that occurred. There must be one event code\n// given for each dimension specified in the metric definition.\n\nand similarly below",
+      "range": {
+        "startLine": 71,
+        "startChar": 38,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "647af3bd_92178b7e",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-09T15:41:28Z",
+      "side": 1,
+      "message": "Fix this to accurately describe the new multiple dimensions. And below.",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 67
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "698f7e0a_da88bd14",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-09T15:41:28Z",
+      "side": 1,
+      "message": "I would put this comment below, right above the map itself.",
+      "range": {
+        "startLine": 197,
+        "startChar": 5,
+        "endLine": 200,
+        "endChar": 60
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc550dd9_6896b644",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-09T15:41:28Z",
+      "side": 1,
+      "message": "My current advice: \"MetricDimension\"",
+      "range": {
+        "startLine": 201,
+        "startChar": 10,
+        "endLine": 201,
+        "endChar": 28
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feebd63c_9479a9f8",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-09T15:41:28Z",
+      "side": 1,
+      "message": "Contradicting what I said earlier, I am now thinking that max_event_code should be mandatory. The reason is that we need to ensure that the cartesian product has cardinality less than 1024 and there is no way to do that without all of the max_event_codes being declared.",
+      "range": {
+        "startLine": 204,
+        "startChar": 11,
+        "endLine": 204,
+        "endChar": 25
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edec6a7e_1be84a86",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-09T15:41:28Z",
+      "side": 1,
+      "message": "We only want to hide the strings. We need to know the number of dimensions and the max_event_codes. Maybe we need a separate annotation for this?\nAlso, (sorry I know this comment should have come in a different CL) I think \"omit_on_client\" is better then \"hide_on_client\". Hiding seems to imply it is somehow private and maybe even it is present but cannot be seen whereas it is simply being omitted to conserve memory.",
+      "range": {
+        "startLine": 211,
+        "startChar": 24,
+        "endLine": 211,
+        "endChar": 37
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2ac1791_69b3ed45",
+        "filename": "event.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-09T15:41:28Z",
+      "side": 1,
+      "message": "I think we need to special case OccurrenceEvent. Events of this type must always have exactly one dimension because of the fact that we use Basic RAPPOR to encode the Observations. We could use \"repeated\" here and always do a check later that there is exactly one, but perhaps it would be better to not use repeated here. That would save some boilerplate code later and would be safer.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f738f867_57859b61",
+        "filename": "event.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-09T15:41:28Z",
+      "side": 1,
+      "message": "// The event codes for the event that occurred. There must be one event code\n// given for each dimension specified in the metric definition.\n\nand similarly below",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 47
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57b7f18d_a112387b",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-09T15:41:28Z",
+      "side": 1,
+      "message": "I think we need to special case OccurrenceEvent. Events of this type must always have exactly one dimension because of the fact that we use Basic RAPPOR to encode the Observations. I think we should do a check here that there is exactly one event_code and return an error otherwise.",
+      "range": {
+        "startLine": 184,
+        "startChar": 60,
+        "endLine": 184,
+        "endChar": 61
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9be69aac_2815d75d",
+        "filename": "logger/logger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-09T15:41:28Z",
+      "side": 1,
+      "message": "I think we need to special case OccurrenceEvent. Events of this type must always have exactly one dimension because of the fact that we use Basic RAPPOR to encode the Observations. I think we should do a check here that there is exactly one event_code and return an error otherwise.",
+      "range": {
+        "startLine": 479,
+        "startChar": 6,
+        "endLine": 479,
+        "endChar": 36
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
