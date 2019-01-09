@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8dfeaeec_5679c411",
+        "filename": "config/config_parser/src/source_generator/source_generator_test.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-09T05:28:27Z",
+      "side": 1,
+      "message": "I\u0027m not going to insist, but I don\u0027t like \"event_code_dimension\". It is too long and to my ear it sounds like it might be the dimension of an event code. I would go with \"event_dimensions\".\n\nIs it your intention that this will replace the stand-alone event_code stanza eventually or will a user be able to use either?",
+      "parentUuid": "5405bc2c_e82fdaa3",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 20
+      },
+      "revId": "04e7ef3a02d9e184c034921ee982e7ca1c40d9ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f772834_f5546d99",
         "filename": "config/config_parser/src/source_generator/source_generator_test.go",
         "patchSetId": 42
