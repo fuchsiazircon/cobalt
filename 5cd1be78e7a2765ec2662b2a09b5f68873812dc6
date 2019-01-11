@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "304e1d52_4ac53e2f",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-11T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d29f1f1a_63fe7ee4",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b94d7a51_ef1f1694",
         "filename": "config/metric_definition.proto",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "613684fd_b65db1b9",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-11T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b94d7a51_ef1f1694",
+      "range": {
+        "startLine": 71,
+        "startChar": 38,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1309b475_6bb18a74",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-11T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "647af3bd_92178b7e",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 67
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "698f7e0a_da88bd14",
         "filename": "config/metric_definition.proto",
         "patchSetId": 10
@@ -91,6 +163,30 @@
       "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0913f45_077f0c52",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-11T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "698f7e0a_da88bd14",
+      "range": {
+        "startLine": 197,
+        "startChar": 5,
+        "endLine": 200,
+        "endChar": 60
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f0f570d0_f79e4b10",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-11T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc550dd9_6896b644",
+      "range": {
+        "startLine": 201,
+        "startChar": 10,
+        "endLine": 201,
+        "endChar": 28
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "feebd63c_9479a9f8",
         "filename": "config/metric_definition.proto",
         "patchSetId": 10
@@ -128,6 +248,30 @@
       "writtenOn": "2019-01-09T15:41:28Z",
       "side": 1,
       "message": "Contradicting what I said earlier, I am now thinking that max_event_code should be mandatory. The reason is that we need to ensure that the cartesian product has cardinality less than 1024 and there is no way to do that without all of the max_event_codes being declared.",
+      "range": {
+        "startLine": 204,
+        "startChar": 11,
+        "endLine": 204,
+        "endChar": 25
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e7d744c_c331445c",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-11T17:29:18Z",
+      "side": 1,
+      "message": "If we have the rule that event codes can never be removed, then the Cartesian product can be calculated from the product of the number of event codes in each dimension. (In fact I wrote validation for that). Am I missing something?",
+      "parentUuid": "feebd63c_9479a9f8",
       "range": {
         "startLine": 204,
         "startChar": 11,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "e88b9908_10b55e81",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-11T17:29:18Z",
+      "side": 1,
+      "message": "I\u0027ve moved this annotation to the event_codes map in MetricDimension.\n\nIf you\u0027d like me to change the name of the annotation, I can do that, but I\u0027ll do it in a separate CL. (Feel free to assign me a bug).",
+      "parentUuid": "edec6a7e_1be84a86",
+      "range": {
+        "startLine": 211,
+        "startChar": 24,
+        "endLine": 211,
+        "endChar": 37
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2ac1791_69b3ed45",
         "filename": "event.proto",
         "patchSetId": 10
@@ -183,6 +351,30 @@
       "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f26a7cf_011e0e82",
+        "filename": "event.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-11T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2ac1791_69b3ed45",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "88935be3_e8c03a09",
+        "filename": "event.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-11T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f738f867_57859b61",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 47
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57b7f18d_a112387b",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 10
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "9093ea87_ae9a8d2a",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-11T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57b7f18d_a112387b",
+      "range": {
+        "startLine": 184,
+        "startChar": 60,
+        "endLine": 184,
+        "endChar": 61
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9be69aac_2815d75d",
         "filename": "logger/logger.cc",
         "patchSetId": 10
@@ -252,6 +492,30 @@
       "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e6e84ac_f8ccb253",
+        "filename": "logger/logger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-11T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9be69aac_2815d75d",
+      "range": {
+        "startLine": 479,
+        "startChar": 6,
+        "endLine": 479,
+        "endChar": 36
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
