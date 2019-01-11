@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "8609e43a_f8921c78",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-11T20:46:14Z",
+      "side": 1,
+      "message": "The user is allowed to log an event code that is not registered. (At least that is the current plan.) But they are not allowed to log an event code greater than max_event_code. The thinking here is that registering an event_code assigns a label to that code but the event code can be used even if the user has not yet assigned a label to it. In this case the event code gets a default label of the form \"\u003cevent 42\u003e\" (or something similar.) So for example suppose the user is using some API that returns status codes and they want to log each time they receive a certain status code. Then they are allowed to do this without editing Cobalt\u0027s YAML file to type a label for each status code.\n\nThis is not set in stone. I\u0027m open to discussing other ways to manage event codes. I\u0027m not sure what the best solution is.\n\nConsider the case where there is only one dimension and they are allowed to have 1024 different event codes. It seems unreasonable to demand that they type 1024 labels.",
+      "parentUuid": "7e7d744c_c331445c",
+      "range": {
+        "startLine": 204,
+        "startChar": 11,
+        "endLine": 204,
+        "endChar": 25
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edec6a7e_1be84a86",
         "filename": "config/metric_definition.proto",
         "patchSetId": 10
