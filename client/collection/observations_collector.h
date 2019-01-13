@@ -65,6 +65,7 @@
 #include <vector>
 
 #include "client/collection/observation.h"
+#include "./function.h"
 
 namespace cobalt {
 namespace client {
@@ -74,7 +75,7 @@ namespace client {
 // observations that failed to be sent. An empty list is returned on success.
 // The expectation is that this function will send observations to a consumer
 // such as sending observations to the Cobalt FIDL service on Fuchsia.
-typedef std::function<std::vector<size_t>(std::vector<Observation>*)>
+typedef FUNCTION_TYPE<std::vector<size_t>(std::vector<Observation>*)>
     SendObservationsFn;
 
 // A Counter allows you to keep track of the number of times an event has
@@ -399,7 +400,7 @@ class ObservationsCollector {
 
   // Map of metric id -> MetricObservers.
   std::map<uint32_t, std::shared_ptr<MetricObservers>> metrics_;
-  std::vector<std::function<void(std::vector<Observation>*)>>
+  std::vector<FUNCTION_TYPE<void(std::vector<Observation>*)>>
       reservoir_samplers_;
   std::vector<std::shared_ptr<EventLogger>> event_loggers_;
   // Thread on which the collection loop is run.

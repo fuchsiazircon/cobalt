@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "encoder/shuffler_client.h"
+#include "./function.h"
 #include "util/clock.h"
 
 namespace cobalt {
@@ -121,7 +122,7 @@ class CancelHandle {
   // |sleep_millis| just prior to a sleep of |sleep_millis| milliseconds
   // commencing. This is only used for tests so far but may prove useful
   // for other purposes in the future.
-  std::function<void(int)> sleep_notification_function_;
+  FUNCTION_TYPE<void(int)> sleep_notification_function_;
 };
 
 }  // namespace send_retryer
