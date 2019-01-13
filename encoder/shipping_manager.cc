@@ -114,7 +114,7 @@ void ShippingManager::RequestSendSoon(SendCallback send_callback) {
       send_callback(true);
     } else {
       // Otherwise, we should put the callback into the send callback queue.
-      locked->fields->send_callback_queue.push_back(send_callback);
+      locked->fields->send_callback_queue.push_back(std::move(send_callback));
     }
   }
 }

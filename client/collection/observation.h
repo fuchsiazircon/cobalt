@@ -15,12 +15,14 @@
 #include <string>
 #include <vector>
 
+#include "./function.h"
+
 namespace cobalt {
 namespace client {
 
 // An UndoFunction is called to indicate a collection attempt has failed and
 // must be undone.
-typedef std::function<void()> UndoFunction;
+typedef FUNCTION_TYPE<void()> UndoFunction;
 
 // The value of a MetricPart to be sent to Cobalt.
 // The value and type of a ValuePart cannot be changed.

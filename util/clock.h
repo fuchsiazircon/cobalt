@@ -10,6 +10,8 @@
 #include <sstream>
 #include <string>
 
+#include "./function.h"
+
 namespace cobalt {
 namespace util {
 
@@ -67,8 +69,8 @@ class IncrementingClock : public ClockInterface {
   void set_time(std::chrono::system_clock::time_point t) { time_ = t; }
 
   void set_callback(
-      std::function<void(std::chrono::system_clock::time_point)> c) {
-    callback_ = c;
+      FUNCTION_TYPE<void(std::chrono::system_clock::time_point)> c) {
+    callback_ = std::move(c);
   }
 
   std::string DebugString() {
@@ -84,7 +86,7 @@ class IncrementingClock : public ClockInterface {
           std::chrono::system_clock::duration(0));
   std::chrono::system_clock::duration increment_ =
       std::chrono::system_clock::duration(1);
-  std::function<void(std::chrono::system_clock::time_point)> callback_;
+  FUNCTION_TYPE<void(std::chrono::system_clock::time_point)> callback_;
 };
 
 }  // namespace util

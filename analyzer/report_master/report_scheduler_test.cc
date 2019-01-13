@@ -15,6 +15,7 @@
 #include "analyzer/report_master/report_master_service.h"
 #include "analyzer/store/memory_store.h"
 #include "config/config_text_parser.h"
+#include "./function.h"
 #include "gflags/gflags.h"
 #include "glog/logging.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
@@ -162,7 +163,7 @@ class FakeReportStarter : public ReportStarterInterface {
     return temp;
   }
 
-  void set_notifier_func(std::function<void(size_t)> f) { notifier_f_ = f; }
+  void set_notifier_func(FUNCTION_TYPE<void(size_t)> f) { notifier_f_ = f; }
   void set_should_complete_reports(bool b) { should_complete_reports_ = b; }
 
  private:
@@ -171,7 +172,7 @@ class FakeReportStarter : public ReportStarterInterface {
   std::vector<uint32_t> last_day_indices_;
   std::vector<std::string> export_names_;
   std::shared_ptr<ReportStore> report_store_;
-  std::function<void(size_t)> notifier_f_;
+  FUNCTION_TYPE<void(size_t)> notifier_f_;
   bool should_complete_reports_ = false;
 };
 

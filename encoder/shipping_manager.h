@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "./logging.h"
+#include "./function.h"
 #include "encoder/envelope_maker.h"
 #include "encoder/observation_store.h"
 #include "encoder/observation_store_update_recipient.h"
@@ -80,7 +81,7 @@ class ShippingManager : public ObservationStoreUpdateRecipient {
   // seconds after the previous send operation has completed.
   void RequestSendSoon();
 
-  using SendCallback = std::function<void(bool)>;
+  using SendCallback = FUNCTION_TYPE<void(bool)>;
 
   // A version of RequestSendSoon() that provides feedback about the send.
   // |send_callback| will be invoked with the result of the requested send
