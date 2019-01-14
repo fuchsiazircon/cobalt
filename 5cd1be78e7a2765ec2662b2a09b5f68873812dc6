@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "2f4c0309_44b9b497",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-14T15:47:55Z",
+      "side": 1,
+      "message": "What if we instead took a hybrid approach. If the user specifies a max_event_code, then they can report unregistered event codes. If they don\u0027t then they need to be enumerated. That way, we either calculate the event_code count by multiplying the number of registered event codes *or* if max_event_code is present, calculate it that way. WDYT?",
+      "parentUuid": "8609e43a_f8921c78",
+      "range": {
+        "startLine": 204,
+        "startChar": 11,
+        "endLine": 204,
+        "endChar": 25
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edec6a7e_1be84a86",
         "filename": "config/metric_definition.proto",
         "patchSetId": 10
