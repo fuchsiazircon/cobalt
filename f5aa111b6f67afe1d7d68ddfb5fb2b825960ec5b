@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2f7b568c_a440140e",
+        "filename": "analyzer/report_master/report_scheduler_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-14T07:29:57Z",
+      "side": 1,
+      "message": "This may not be relevant any more if you are planning to abandon this CL, but FYI the reason we use this syntax is the following:\n\nWe (perhaps unwisely) have some .h files in the root of our source tree. The example you site, logger.h, is one such .h file. So naturally one would think the way to include this would be:\n\n#include \"logger.h\"\n\nBut the linting tool doesn\u0027t like that. The linting tool interprets this as a header file in the same directory as the file in which the #include occurs and it complains that we should be\nusing an absolute path. (Well we are using an absolute path, its just that its an absolute path to the root directory).\n\nSo we use:\n\n#include \"./logging.h\" \n\nand clang still resolves this to the file in the root directory and makes the linter happy.\n\nThere are other solutions to this problem if this solution makes people sad.",
+      "parentUuid": "019bae66_ea447556",
+      "revId": "f5aa111b6f67afe1d7d68ddfb5fb2b825960ec5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a8da1c4_f4a40f3f",
         "filename": "function.h",
         "patchSetId": 2
