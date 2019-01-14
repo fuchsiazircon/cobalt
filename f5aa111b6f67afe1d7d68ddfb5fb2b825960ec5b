@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "019bae66_ea447556",
+        "filename": "analyzer/report_master/report_scheduler_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 33589
+      },
+      "writtenOn": "2019-01-14T02:07:59Z",
+      "side": 1,
+      "message": "I included it the same way someone else included \"./logger.h\"\n\nJust trying to follow the same pattern originally used.",
+      "parentUuid": "bb53950c_b7973a15",
+      "revId": "f5aa111b6f67afe1d7d68ddfb5fb2b825960ec5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a8da1c4_f4a40f3f",
         "filename": "function.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-01-14T01:56:30Z",
       "side": 1,
       "message": "Code is wrong.  We should use the same function type regardless of platform.  Sounds like we should keep this code using std::function, even on Fuchsia.  Can we adjust Fuchsia to be able to use std::function when interfacing with this library?",
+      "revId": "f5aa111b6f67afe1d7d68ddfb5fb2b825960ec5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aea8381_61aa7fa7",
+        "filename": "function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 33589
+      },
+      "writtenOn": "2019-01-14T02:07:59Z",
+      "side": 1,
+      "message": "This is similar to what was done for the logger API.\n\nBut if you don\u0027t want to do it this way, the way to use std::function is to set its BUILD.gn to \"cpp_legacy_callbacks \u003d true\", which was my original approach in the two CL\u0027s that you and PY were looking at last night.",
+      "parentUuid": "9a8da1c4_f4a40f3f",
       "revId": "f5aa111b6f67afe1d7d68ddfb5fb2b825960ec5b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
