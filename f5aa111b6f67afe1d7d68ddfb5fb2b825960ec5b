@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb53950c_b7973a15",
+        "filename": "analyzer/report_master/report_scheduler_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2019-01-14T01:56:30Z",
+      "side": 1,
+      "message": "This syntax is not the proper way to state this include.  Maybe we should include this header as \"analyzer/report_master/function.h\" ?",
+      "revId": "f5aa111b6f67afe1d7d68ddfb5fb2b825960ec5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a8da1c4_f4a40f3f",
+        "filename": "function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2019-01-14T01:56:30Z",
+      "side": 1,
+      "message": "Code is wrong.  We should use the same function type regardless of platform.  Sounds like we should keep this code using std::function, even on Fuchsia.  Can we adjust Fuchsia to be able to use std::function when interfacing with this library?",
+      "revId": "f5aa111b6f67afe1d7d68ddfb5fb2b825960ec5b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
