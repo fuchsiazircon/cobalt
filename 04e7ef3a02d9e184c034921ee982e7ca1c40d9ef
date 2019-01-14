@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "0e526637_ee3167b3",
+        "filename": "config/config_parser/src/source_generator/source_generator_test.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-14T15:49:30Z",
+      "side": 1,
+      "message": "This has been renamed metric_dimensions as discussed in the other CL.",
+      "parentUuid": "264176c1_3025f355",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 20
+      },
+      "revId": "04e7ef3a02d9e184c034921ee982e7ca1c40d9ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f772834_f5546d99",
         "filename": "config/config_parser/src/source_generator/source_generator_test.go",
         "patchSetId": 42
