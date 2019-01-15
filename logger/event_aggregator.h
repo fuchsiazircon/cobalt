@@ -155,6 +155,23 @@ class EventAggregator {
   // called.
   Status LogUniqueActivesEvent(uint32_t report_id, EventRecord* event_record);
 
+  // Logs an Event associated to a report of type
+  // PER_DEVICE_COUNT_STATS to the EventAggregator.
+  //
+  // report_id: the ID of the report associated to the logged Event.
+  //
+  // event_record: an EventRecord wrapping an Event of type CountEvent
+  // and the MetricDefinition for which the Event is to be logged.
+  //
+  // Returns kOK if the LocalAggregateStore was successfully updated, and
+  // kInvalidArguments if either a lookup key corresponding to |report_id| was
+  // not found in the LocalAggregateStore, or if the Event wrapped by
+  // EventRecord is not of type CountEvent.
+  //
+  // Currently compatible only with EVENT_COUNT metrics with a single event code
+  // dimension. TODO(pesk): support multiple event codes.
+  Status LogPerDeviceCountEvent(uint32_t report_id, EventRecord* event_record);
+
   // Checks that the worker thread is shut down, and if so, calls the private
   // method GenerateObservations() and returns its result. Returns kOther if the
   // worker thread is joinable. See the documentation on GenerateObservations()
@@ -248,12 +265,21 @@ class EventAggregator {
   Status GarbageCollect(uint32_t day_index_utc, uint32_t day_index_local = 0u);
 
   // Returns the most recent day index for which an Observation was generated
-  // for a given report, event code, and window size, according to
-  // |obs_history_|. Returns 0 if no Observation has been generated for the
-  // given arguments.
-  uint32_t LastGeneratedDayIndex(const std::string& report_key,
-                                 uint32_t event_code,
-                                 uint32_t window_size) const;
+  // for a given UNIQUE_N_DAY_ACTIVES report, event code, and window size,
+  // according to |obs_history_|. Returns 0 if no Observation has been generated
+  // for the given arguments.
+  uint32_t UniqueActivesLastGeneratedDayIndex(const std::string& report_key,
+                                              uint32_t event_code,
+                                              uint32_t window_size) const;
+
+  // Returns the most recent day index for which an Observation was generated
+  // for a given PER_DEVICE_COUNT_STATS report, component, event code,
+  // and window size, according to |obs_history_|. Returns 0 if no Observation
+  // has been generated for the given arguments.
+  uint32_t PerDeviceCountLastGeneratedDayIndex(const std::string& report_key,
+                                               const std::string& component,
+                                               uint32_t event_code,
+                                               uint32_t window_size) const;
 
   // For a fixed report of type UNIQUE_N_DAY_ACTIVES, generates an Observation
   // for each event code of the parent metric, for each window size of the
@@ -305,7 +331,7 @@ class EventAggregator {
   util::ConsistentProtoStore* obs_history_proto_store_;
   util::ProtectedFields<AggregateStoreFields> protected_aggregate_store_;
   // Not protected by a mutex. Should only be accessed by |worker_thread_|.
-  AggregatedObservationHistory obs_history_;
+  AggregatedObservationHistoryStore obs_history_;
   size_t backfill_days_ = 0;
 
   std::thread worker_thread_;
