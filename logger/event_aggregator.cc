@@ -76,14 +76,14 @@ EventAggregator::EventAggregator(
   auto restore_history_status = obs_history_proto_store_->Read(&obs_history_);
   switch (restore_history_status.error_code()) {
     case StatusCode::OK: {
-      VLOG(4) << "Read AggregatedObservationHistory from disk.";
+      VLOG(4) << "Read AggregatedObservationHistoryStore from disk.";
       break;
     }
     case StatusCode::NOT_FOUND: {
-      VLOG(4)
-          << "No file found for obs_history_proto_store. Proceeding "
-             "with empty AggregatedObservationHistory. File will be created on "
-             "first snapshot of the AggregatedObservationHistory.";
+      VLOG(4) << "No file found for obs_history_proto_store. Proceeding "
+                 "with empty AggregatedObservationHistoryStore. File will be "
+                 "created on first snapshot of the "
+                 "AggregatedObservationHistoryStore.";
       break;
     }
     default: {
@@ -93,7 +93,7 @@ EventAggregator::EventAggregator(
                  << "\nError details: "
                  << restore_history_status.error_details()
                  << "\nProceeding with empty AggregatedObservationHistory.";
-      obs_history_ = AggregatedObservationHistory();
+      obs_history_ = AggregatedObservationHistoryStore();
     }
   }
   clock_.reset(new SystemClock());
@@ -106,11 +106,27 @@ void EventAggregator::Start() {
   worker_thread_ = std::move(t);
 }
 
+ReportAggregates MakeReportAggregates(const ProjectContext& project_context,
+                                      const MetricDefinition& metric,
+                                      const ReportDefinition& report) {
+  AggregationConfig aggregation_config;
+  *aggregation_config.mutable_project() = project_context.project();
+  *aggregation_config.mutable_metric() =
+      *project_context.GetMetric(metric.id());
+  *aggregation_config.mutable_report() = report;
+  ReportAggregates report_aggregates;
+  *report_aggregates.mutable_aggregation_config() = aggregation_config;
+  return report_aggregates;
+}
+
 // TODO(pesk): Have the config parser verify that each locally
 // aggregated report has at least one window size and that all window
 // sizes are <= |kMaxAllowedAggregationWindowSize|. Additionally, have
 // this method filter out any window sizes larger than
 // |kMaxAllowedAggregationWindowSize|.
+//
+// TODO(pesk): update the EventAggregator's view of a Metric
+// or ReportDefinition when appropriate.
 Status EventAggregator::UpdateAggregationConfigs(
     const ProjectContext& project_context) {
   auto locked = protected_aggregate_store_.lock();
@@ -129,26 +145,49 @@ Status EventAggregator::UpdateAggregationConfigs(
               if (!SerializeToBase64(key_data, &key)) {
                 return kInvalidArguments;
               }
-              // TODO(pesk): update the EventAggregator's view of a Metric
-              // or ReportDefinition when appropriate.
-              if (locked->local_aggregate_store.aggregates().count(key) == 0) {
-                AggregationConfig aggregation_config;
-                *aggregation_config.mutable_project() =
-                    project_context.project();
-                *aggregation_config.mutable_metric() =
-                    *project_context.GetMetric(metric.id());
-                *aggregation_config.mutable_report() = report;
-                ReportAggregates report_aggregates;
-                *report_aggregates.mutable_aggregation_config() =
-                    aggregation_config;
-                (*locked->local_aggregate_store.mutable_aggregates())[key] =
+              if (locked->local_aggregate_store.by_report_key().count(key) ==
+                  0) {
+                auto report_aggregates =
+                    MakeReportAggregates(project_context, metric, report);
+                report_aggregates.set_allocated_unique_actives_aggregates(
+                    new UniqueActivesReportAggregates);
+                (*locked->local_aggregate_store.mutable_by_report_key())[key] =
                     report_aggregates;
               }
+              break;
             }
             default:
               continue;
           }
         }
+        break;
+      }
+      case MetricDefinition::EVENT_COUNT: {
+        key_data.set_metric_id(metric.id());
+        for (const auto& report : metric.reports()) {
+          switch (report.report_type()) {
+            case ReportDefinition::AGGREGATED_EVENT_COMPONENT_COUNT: {
+              key_data.set_report_id(report.id());
+              if (!SerializeToBase64(key_data, &key)) {
+                return kInvalidArguments;
+              }
+              if (locked->local_aggregate_store.by_report_key().count(key) ==
+                  0) {
+                auto report_aggregates =
+                    MakeReportAggregates(project_context, metric, report);
+                auto event_count_aggregates = EventCountReportAggregates();
+                report_aggregates.set_allocated_event_count_aggregates(
+                    new EventCountReportAggregates);
+                (*locked->local_aggregate_store.mutable_by_report_key())[key] =
+                    report_aggregates;
+              }
+              break;
+            }
+            default:
+              continue;
+          }
+        }
+        break;
       }
       default:
         continue;
@@ -175,16 +214,65 @@ Status EventAggregator::LogUniqueActivesEvent(uint32_t report_id,
   }
   auto locked = protected_aggregate_store_.lock();
   auto aggregates =
-      locked->local_aggregate_store.mutable_aggregates()->find(key);
-  if (aggregates == locked->local_aggregate_store.mutable_aggregates()->end()) {
+      locked->local_aggregate_store.mutable_by_report_key()->find(key);
+  if (aggregates ==
+      locked->local_aggregate_store.mutable_by_report_key()->end()) {
     LOG(ERROR) << "The Local Aggregate Store received an unexpected key.";
     return kInvalidArguments;
   }
-  (*(*aggregates->second.mutable_by_event_code())
-        [event_record->event->occurrence_event().event_code()]
-            .mutable_by_day_index())[event_record->event->day_index()]
+  if (!aggregates->second.has_unique_actives_aggregates()) {
+    LOG(ERROR) << "The local aggregates for this report key are not of type "
+                  "UniqueActivesReportAggregates.";
+    return kInvalidArguments;
+  }
+  (*(*aggregates->second.mutable_unique_actives_aggregates()
+          ->mutable_by_event_code())[event_record->event->occurrence_event()
+                                         .event_code()]
+        .mutable_by_day_index())[event_record->event->day_index()]
       .mutable_activity_daily_aggregate()
       ->set_activity_indicator(true);
+  return kOK;
+}
+
+Status EventAggregator::LogAggregatedCountEvent(uint32_t report_id,
+                                                EventRecord* event_record) {
+  if (!event_record->event->has_count_event()) {
+    LOG(ERROR) << "EventAggregator::LogAggregatedCountEvent can only accept "
+                  "CountEvents.";
+    return kInvalidArguments;
+  }
+  ReportAggregationKey key_data;
+  key_data.set_customer_id(event_record->metric->customer_id());
+  key_data.set_project_id(event_record->metric->project_id());
+  key_data.set_metric_id(event_record->metric->id());
+  key_data.set_report_id(report_id);
+  std::string key;
+  if (!SerializeToBase64(key_data, &key)) {
+    return kInvalidArguments;
+  }
+  auto locked = protected_aggregate_store_.lock();
+  auto aggregates =
+      locked->local_aggregate_store.mutable_by_report_key()->find(key);
+  if (aggregates ==
+      locked->local_aggregate_store.mutable_by_report_key()->end()) {
+    LOG(ERROR) << "The Local Aggregate Store received an unexpected key.";
+    return kInvalidArguments;
+  }
+  if (!aggregates->second.has_event_count_aggregates()) {
+    LOG(ERROR) << "The local aggregates for this report key are not of type "
+                  "EventCountReportAggregates.";
+    return kInvalidArguments;
+  }
+  auto daily_aggregate =
+      (*(*(*aggregates->second.mutable_event_count_aggregates()
+                ->mutable_by_component())[event_record->event->count_event()
+                                              .component()]
+              .mutable_by_event_code())[event_record->event->count_event()
+                                            .event_code()]
+            .mutable_by_day_index())[event_record->event->day_index()]
+          .mutable_event_count_daily_aggregate();
+  daily_aggregate->set_event_count(daily_aggregate->event_count() +
+                                   event_record->event->count_event().count());
   return kOK;
 }
 
@@ -206,7 +294,7 @@ Status EventAggregator::BackUpLocalAggregateStore() {
 Status EventAggregator::BackUpObservationHistory() {
   auto status = obs_history_proto_store_->Write(obs_history_);
   if (!status.ok()) {
-    LOG(ERROR) << "Failed to back up the AggregatedObservationHistory. "
+    LOG(ERROR) << "Failed to back up the AggregatedObservationHistoryStore. "
                   "::cobalt::util::Status error code: "
                << status.error_code()
                << "\nError message: " << status.error_message()
@@ -298,7 +386,7 @@ Status EventAggregator::GenerateObservations(uint32_t final_day_index_utc,
   // Lock, copy the LocalAggregateStore, and release the lock. Use the copy to
   // generate observations.
   auto local_aggregate_store = CopyLocalAggregateStore();
-  for (auto pair : local_aggregate_store.aggregates()) {
+  for (auto pair : local_aggregate_store.by_report_key()) {
     const auto& config = pair.second.aggregation_config();
 
     const auto& metric = config.metric();
@@ -370,7 +458,7 @@ Status EventAggregator::GarbageCollect(uint32_t day_index_utc,
     day_index_local = day_index_utc;
   }
   auto locked = protected_aggregate_store_.lock();
-  for (auto pair : locked->local_aggregate_store.aggregates()) {
+  for (auto pair : locked->local_aggregate_store.by_report_key()) {
     uint32_t day_index;
     switch (pair.second.aggregation_config().metric().time_zone_policy()) {
       case MetricDefinition::UTC: {
@@ -404,35 +492,108 @@ Status EventAggregator::GarbageCollect(uint32_t day_index_utc,
       LOG(ERROR) << "day_index must be >= backfill_days_ + max_window_size.";
       return kInvalidArguments;
     }
-    // For each event code, iterate over the sub-map of local aggregates
-    // keyed by day index. Keep buckets with day indices greater than
-    // |day_index| - |backfill_days_| - |max_window_size|, and remove
-    // all buckets with smaller day indices.
-    for (auto event_code_aggregates : pair.second.by_event_code()) {
-      for (auto day_aggregates : event_code_aggregates.second.by_day_index()) {
-        if (day_aggregates.first <=
-            day_index - backfill_days_ - max_window_size) {
-          locked->local_aggregate_store.mutable_aggregates()
-              ->at(pair.first)
-              .mutable_by_event_code()
-              ->at(event_code_aggregates.first)
-              .mutable_by_day_index()
-              ->erase(day_aggregates.first);
+    // For each ReportAggregates, descend to and iterate over the sub-map of
+    // local aggregates keyed by day index. Keep buckets with day indices
+    // greater than |day_index| - |backfill_days_| - |max_window_size|, and
+    // remove all buckets with smaller day indices.
+    switch (pair.second.type_case()) {
+      case ReportAggregates::kUniqueActivesAggregates: {
+        for (auto event_code_aggregates :
+             pair.second.unique_actives_aggregates().by_event_code()) {
+          for (auto day_aggregates :
+               event_code_aggregates.second.by_day_index()) {
+            if (day_aggregates.first <=
+                day_index - backfill_days_ - max_window_size) {
+              locked->local_aggregate_store.mutable_by_report_key()
+                  ->at(pair.first)
+                  .mutable_unique_actives_aggregates()
+                  ->mutable_by_event_code()
+                  ->at(event_code_aggregates.first)
+                  .mutable_by_day_index()
+                  ->erase(day_aggregates.first);
+            }
+          }
+          // If the day index map under this event code is empty, remove the
+          // event code from the event code-keyed map under this
+          // ReportAggregationKey.
+          if (locked->local_aggregate_store.by_report_key()
+                  .at(pair.first)
+                  .unique_actives_aggregates()
+                  .by_event_code()
+                  .at(event_code_aggregates.first)
+                  .by_day_index()
+                  .empty()) {
+            locked->local_aggregate_store.mutable_by_report_key()
+                ->at(pair.first)
+                .mutable_unique_actives_aggregates()
+                ->mutable_by_event_code()
+                ->erase(event_code_aggregates.first);
+          }
         }
+        break;
       }
-      // If the day index map under this event code is empty, remove the event
-      // code from the event code map under this ReportAggregationKey.
-      if (locked->local_aggregate_store.aggregates()
-              .at(pair.first)
-              .by_event_code()
-              .at(event_code_aggregates.first)
-              .by_day_index()
-              .empty()) {
-        locked->local_aggregate_store.mutable_aggregates()
-            ->at(pair.first)
-            .mutable_by_event_code()
-            ->erase(event_code_aggregates.first);
+      case ReportAggregates::kEventCountAggregates: {
+        for (auto component_aggregates :
+             pair.second.event_count_aggregates().by_component()) {
+          for (auto event_code_aggregates :
+               component_aggregates.second.by_event_code()) {
+            for (auto day_aggregates :
+                 event_code_aggregates.second.by_day_index()) {
+              if (day_aggregates.first <=
+                  day_index - backfill_days_ - max_window_size) {
+                locked->local_aggregate_store.mutable_by_report_key()
+                    ->at(pair.first)
+                    .mutable_event_count_aggregates()
+                    ->mutable_by_component()
+                    ->at(component_aggregates.first)
+                    .mutable_by_event_code()
+                    ->at(event_code_aggregates.first)
+                    .mutable_by_day_index()
+                    ->erase(day_aggregates.first);
+              }
+            }
+            // If the day index map under this event code is empty, remove the
+            // event code from the event code-keyed map under this
+            // ReportAggregationKey.
+            if (locked->local_aggregate_store.by_report_key()
+                    .at(pair.first)
+                    .event_count_aggregates()
+                    .by_component()
+                    .at(component_aggregates.first)
+                    .by_event_code()
+                    .at(event_code_aggregates.first)
+                    .by_day_index()
+                    .empty()) {
+              locked->local_aggregate_store.mutable_by_report_key()
+                  ->at(pair.first)
+                  .mutable_event_count_aggregates()
+                  ->mutable_by_component()
+                  ->at(component_aggregates.first)
+                  .mutable_by_event_code()
+                  ->erase(event_code_aggregates.first);
+            }
+          }
+          // If the event code map under this component string is empty, remove
+          // the component string from the component-keyed map under this
+          // ReportAggregationKey.
+          if (locked->local_aggregate_store.by_report_key()
+                  .at(pair.first)
+                  .event_count_aggregates()
+                  .by_component()
+                  .at(component_aggregates.first)
+                  .by_event_code()
+                  .empty()) {
+            locked->local_aggregate_store.mutable_by_report_key()
+                ->at(pair.first)
+                .mutable_event_count_aggregates()
+                ->mutable_by_component()
+                ->erase(component_aggregates.first);
+          }
+        }
+        break;
       }
+      default:
+        continue;
     }
   }
   return kOK;
@@ -468,16 +629,46 @@ bool IsActivityInWindow(uint32_t active_day_index, uint32_t obs_day_index,
           active_day_index > obs_day_index - window_size);
 }
 
-uint32_t EventAggregator::LastGeneratedDayIndex(const std::string& report_key,
-                                                uint32_t event_code,
-                                                uint32_t window_size) const {
+uint32_t EventAggregator::UniqueActivesLastGeneratedDayIndex(
+    const std::string& report_key, uint32_t event_code,
+    uint32_t window_size) const {
   auto report_history = obs_history_.by_report_key().find(report_key);
   if (report_history == obs_history_.by_report_key().end()) {
     return 0u;
   }
   auto event_code_history =
-      report_history->second.by_event_code().find(event_code);
-  if (event_code_history == report_history->second.by_event_code().end()) {
+      report_history->second.unique_actives_history().by_event_code().find(
+          event_code);
+  if (event_code_history ==
+      report_history->second.unique_actives_history().by_event_code().end()) {
+    return 0u;
+  }
+  auto window_size_history =
+      event_code_history->second.by_window_size().find(window_size);
+  if (window_size_history ==
+      event_code_history->second.by_window_size().end()) {
+    return 0u;
+  }
+  return window_size_history->second;
+}
+
+uint32_t EventAggregator::EventCountLastGeneratedDayIndex(
+    const std::string& report_key, const std::string& component,
+    uint32_t event_code, uint32_t window_size) const {
+  auto report_history = obs_history_.by_report_key().find(report_key);
+  if (report_history == obs_history_.by_report_key().end()) {
+    return 0u;
+  }
+  auto component_history =
+      report_history->second.event_count_history().by_component().find(
+          component);
+  if (component_history ==
+      report_history->second.event_count_history().by_component().end()) {
+    return 0u;
+  }
+  auto event_code_history =
+      component_history->second.by_event_code().find(event_code);
+  if (event_code_history == component_history->second.by_event_code().end()) {
     return 0u;
   }
   auto window_size_history =
@@ -517,10 +708,13 @@ Status EventAggregator::GenerateUniqueActivesObservations(
     const ReportAggregates& report_aggregates, uint32_t num_event_codes,
     uint32_t final_day_index) {
   for (uint32_t event_code = 0; event_code < num_event_codes; event_code++) {
-    auto daily_aggregates = report_aggregates.by_event_code().find(event_code);
+    auto daily_aggregates =
+        report_aggregates.unique_actives_aggregates().by_event_code().find(
+            event_code);
     // Have any events ever been logged for this report and event code?
     bool found_event_code =
-        (daily_aggregates != report_aggregates.by_event_code().end());
+        (daily_aggregates !=
+         report_aggregates.unique_actives_aggregates().by_event_code().end());
     for (uint32_t window_size :
          report_aggregates.aggregation_config().report().window_size()) {
       // Skip any window size larger than
@@ -534,8 +728,8 @@ Status EventAggregator::GenerateUniqueActivesObservations(
       // been generated for this report, event code, and window size. If
       // that day index is later than |final_day_index|, no Observation is
       // generated on this invocation.
-      auto last_gen =
-          LastGeneratedDayIndex(report_key, event_code, window_size);
+      auto last_gen = UniqueActivesLastGeneratedDayIndex(report_key, event_code,
+                                                         window_size);
       auto first_day_index =
           std::max(last_gen + 1, uint32_t(final_day_index - backfill_days_));
       // The latest day index on which |event_type| is known to have
@@ -575,7 +769,8 @@ Status EventAggregator::GenerateUniqueActivesObservations(
         // Update |obs_history_| with the latest date of Observation
         // generation for this report, event code, and window size.
         (*(*(*obs_history_.mutable_by_report_key())[report_key]
-                .mutable_by_event_code())[event_code]
+                .mutable_unique_actives_history()
+                ->mutable_by_event_code())[event_code]
               .mutable_by_window_size())[window_size] = obs_day_index;
       }
     }
