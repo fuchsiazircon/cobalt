@@ -69,6 +69,30 @@
       "revId": "8dcbac09c24a97005903a8aa56ed66644ff579cb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa173ec_08483d39",
+        "filename": "observation2.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-01-15T20:31:32Z",
+      "side": 1,
+      "message": "How about ReportDeviceCountObservation? Since it\u0027s used to count the number of devices contributing to a particular report.",
+      "parentUuid": "aba1252e_78b46173",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 225,
+        "endChar": 22
+      },
+      "revId": "8dcbac09c24a97005903a8aa56ed66644ff579cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
