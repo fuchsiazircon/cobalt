@@ -18,6 +18,7 @@
 #include "logger/observation_writer.h"
 #include "logger/project_context.h"
 #include "logger/status.h"
+#include "logger/tracer.h"
 #include "util/clock.h"
 
 namespace cobalt {
@@ -53,6 +54,14 @@ class Logger : public LoggerInterface {
   // |internal_logger| An instance of LoggerInterface, used internally by the
   // Logger to send metrics about Cobalt to Cobalt. If nullptr, no such
   // internal logging will be performed by this Logger.
+  Logger(const Encoder* encoder, EventAggregator* event_aggregator,
+         ObservationWriter* observation_writer, const ProjectContext* project,
+         Tracer* tracer, LoggerInterface* internal_logger = nullptr);
+
+  // Deprecated constructor
+  //
+  // This constructor does not take a Tracer. Loggers created with this
+  // constructor will not trace any events.
   Logger(const Encoder* encoder, EventAggregator* event_aggregator,
          ObservationWriter* observation_writer, const ProjectContext* project,
          LoggerInterface* internal_logger = nullptr);
@@ -104,6 +113,8 @@ class Logger : public LoggerInterface {
   EventAggregator* event_aggregator_;
   const ObservationWriter* observation_writer_;
   const ProjectContext* project_context_;
+  std::unique_ptr<Tracer> stub_tracer_;
+  Tracer* tracer_;
   std::unique_ptr<util::ClockInterface> clock_;
 
   std::unique_ptr<InternalMetrics> internal_metrics_;

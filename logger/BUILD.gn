@@ -135,6 +135,23 @@ source_set("event_aggregator") {
   ]
 }
 
+source_set("tracer") {
+  sources = [
+    "tracer.cc",
+    "tracer.h",
+  ]
+
+  public_configs = [
+    "//third_party/cobalt:cobalt_config",
+    "//third_party/cobalt/config:proto_config",
+  ]
+
+  public_deps = [
+    "//third_party/cobalt/config:cobalt_config_proto",
+    "//garnet/public/lib/fxl",
+  ]
+}
+
 source_set("logger_interface") {
   sources = [
     "logger_interface.h",
@@ -180,6 +197,7 @@ source_set("logger") {
     ":observation_writer",
     ":project_context",
     ":status",
+    ":tracer",
     "//third_party/cobalt/config:id",
   ]
 }

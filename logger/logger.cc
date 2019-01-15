@@ -41,7 +41,7 @@ class EventLogger {
   // If so then Logs the Event specified by |event_record| to Cobalt.
   Status Log(uint32_t metric_id,
              MetricDefinition::MetricType expected_metric_type,
-             EventRecord* event_record);
+             EventRecord* event_record, Tracer* tracer);
 
  protected:
   const Encoder* encoder() { return logger_->encoder_; }
@@ -218,11 +218,13 @@ class CustomEventLogger : public EventLogger {
 
 Logger::Logger(const Encoder* encoder, EventAggregator* event_aggregator,
                ObservationWriter* observation_writer,
-               const ProjectContext* project, LoggerInterface* internal_logger)
+               const ProjectContext* project, Tracer* tracer,
+               LoggerInterface* internal_logger)
     : encoder_(encoder),
       event_aggregator_(event_aggregator),
       observation_writer_(observation_writer),
       project_context_(project),
+      tracer_(tracer),
       clock_(new SystemClock()) {
   CHECK(project);
 
@@ -238,22 +240,18 @@ Logger::Logger(const Encoder* encoder, EventAggregator* event_aggregator,
   }
 }
 
+Logger::Logger(const Encoder* encoder, EventAggregator* event_aggregator,
+               ObservationWriter* observation_writer,
+               const ProjectContext* project, LoggerInterface* internal_logger)
+    : Logger(encoder, event_aggregator, observation_writer, project, nullptr,
+             internal_logger) {
+  stub_tracer_.reset(new Tracer());
+  tracer_ = stub_tracer_.get();
+}
+
 Logger::Logger(const Encoder* encoder, ObservationWriter* observation_writer,
                const ProjectContext* project, LoggerInterface* internal_logger)
-    : encoder_(encoder),
-      event_aggregator_(nullptr),
-      observation_writer_(observation_writer),
-      project_context_(project),
-      clock_(new SystemClock()) {
-  CHECK(project);
-
-  if (internal_logger) {
-    internal_metrics_.reset(new InternalMetricsImpl(internal_logger));
-  } else {
-    // We were not provided with a metrics logger. We must create one.
-    internal_metrics_.reset(new NoOpInternalMetrics());
-  }
-}
+    : Logger(encoder, nullptr, observation_writer, project, internal_logger) {}
 
 Status Logger::LogEvent(uint32_t metric_id, uint32_t event_code) {
   VLOG(4) << "Logger::LogEvent(" << metric_id << ", " << event_code
@@ -264,7 +262,7 @@ Status Logger::LogEvent(uint32_t metric_id, uint32_t event_code) {
   occurrence_event->set_event_code(event_code);
   auto event_logger = std::make_unique<OccurrenceEventLogger>(this);
   return event_logger->Log(metric_id, MetricDefinition::EVENT_OCCURRED,
-                           &event_record);
+                           &event_record, tracer_);
 }
 
 Status Logger::LogEventCount(uint32_t metric_id, uint32_t event_code,
@@ -279,7 +277,7 @@ Status Logger::LogEventCount(uint32_t metric_id, uint32_t event_code,
   count_event->set_count(count);
   auto event_logger = std::make_unique<CountEventLogger>(this);
   return event_logger->Log(metric_id, MetricDefinition::EVENT_COUNT,
-                           &event_record);
+                           &event_record, tracer_);
 }
 
 Status Logger::LogElapsedTime(uint32_t metric_id, uint32_t event_code,
@@ -293,7 +291,7 @@ Status Logger::LogElapsedTime(uint32_t metric_id, uint32_t event_code,
   elapsed_time_event->set_elapsed_micros(elapsed_micros);
   auto event_logger = std::make_unique<ElapsedTimeEventLogger>(this);
   return event_logger->Log(metric_id, MetricDefinition::ELAPSED_TIME,
-                           &event_record);
+                           &event_record, tracer_);
 }
 
 Status Logger::LogFrameRate(uint32_t metric_id, uint32_t event_code,
@@ -306,7 +304,7 @@ Status Logger::LogFrameRate(uint32_t metric_id, uint32_t event_code,
   frame_rate_event->set_frames_per_1000_seconds(std::round(fps * 1000.0));
   auto event_logger = std::make_unique<FrameRateEventLogger>(this);
   return event_logger->Log(metric_id, MetricDefinition::FRAME_RATE,
-                           &event_record);
+                           &event_record, tracer_);
 }
 
 Status Logger::LogMemoryUsage(uint32_t metric_id, uint32_t event_code,
@@ -319,7 +317,7 @@ Status Logger::LogMemoryUsage(uint32_t metric_id, uint32_t event_code,
   memory_usage_event->set_bytes(bytes);
   auto event_logger = std::make_unique<MemoryUsageEventLogger>(this);
   return event_logger->Log(metric_id, MetricDefinition::MEMORY_USAGE,
-                           &event_record);
+                           &event_record, tracer_);
 }
 
 Status Logger::LogIntHistogram(uint32_t metric_id, uint32_t event_code,
@@ -333,7 +331,7 @@ Status Logger::LogIntHistogram(uint32_t metric_id, uint32_t event_code,
   int_histogram_event->mutable_buckets()->Swap(histogram.get());
   auto event_logger = std::make_unique<IntHistogramEventLogger>(this);
   return event_logger->Log(metric_id, MetricDefinition::INT_HISTOGRAM,
-                           &event_record);
+                           &event_record, tracer_);
 }
 
 Status Logger::LogString(uint32_t metric_id, const std::string& str) {
@@ -343,7 +341,7 @@ Status Logger::LogString(uint32_t metric_id, const std::string& str) {
   string_used_event->set_str(str);
   auto event_logger = std::make_unique<StringUsedEventLogger>(this);
   return event_logger->Log(metric_id, MetricDefinition::STRING_USED,
-                           &event_record);
+                           &event_record, tracer_);
 }
 
 Status Logger::LogCustomEvent(uint32_t metric_id, EventValuesPtr event_values) {
@@ -352,14 +350,15 @@ Status Logger::LogCustomEvent(uint32_t metric_id, EventValuesPtr event_values) {
   auto* custom_event = event_record.event->mutable_custom_event();
   custom_event->mutable_values()->swap(*event_values);
   auto event_logger = std::make_unique<CustomEventLogger>(this);
-  return event_logger->Log(metric_id, MetricDefinition::CUSTOM, &event_record);
+  return event_logger->Log(metric_id, MetricDefinition::CUSTOM, &event_record,
+                           tracer_);
 }
 
 //////////////////// EventLogger method implementations ////////////////////////
 
 Status EventLogger::Log(uint32_t metric_id,
                         MetricDefinition::MetricType expected_metric_type,
-                        EventRecord* event_record) {
+                        EventRecord* event_record, Tracer* tracer) {
   // TODO(rudominer) Check the ReleaseStage of the Metric against the
   // ReleaseStage of the project.
   auto status = InitializeEvent(metric_id, expected_metric_type, event_record);
@@ -379,6 +378,7 @@ Status EventLogger::Log(uint32_t metric_id,
   for (const auto& report : event_record->metric->reports()) {
     status = MaybeUpdateLocalAggregation(report, event_record);
     if (status != kOK) {
+      tracer->TraceLogFailure(status, event_record, report);
       return status;
     }
 
@@ -394,10 +394,12 @@ Status EventLogger::Log(uint32_t metric_id,
     status =
         MaybeGenerateImmediateObservation(report, may_invalidate, event_record);
     if (status != kOK) {
+      tracer->TraceLogFailure(status, event_record, report);
       return status;
     }
   }
 
+  tracer->TraceLogSuccess(event_record);
   return kOK;
 }
 
@@ -447,6 +449,7 @@ Status EventLogger::MaybeGenerateImmediateObservation(
   if (encoder_result.observation == nullptr) {
     return kOK;
   }
+
   return logger_->observation_writer_->WriteObservation(
       *encoder_result.observation, std::move(encoder_result.metadata));
 }
