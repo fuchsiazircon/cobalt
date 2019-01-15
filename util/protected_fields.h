@@ -101,8 +101,8 @@ class ProtectedFields {
   // The semantics of this object is similar to a const pointer.
   class ConstLockedFieldsPtr {
    public:
-    const Fields* operator->() { return fields_; }
-    const Fields& operator*() { return *fields_; }
+    const Fields* operator->() const { return fields_; }
+    const Fields& operator*() const { return *fields_; }
 
     // Calls the wait() method of a condition variable with a reference to the
     // mutex.
