@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dcdec72a_b2e77b77",
+        "filename": "report_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-01-15T20:11:55Z",
+      "side": 1,
+      "message": "How about PER_DEVICE_COUNT_STATS?",
+      "parentUuid": "c4e3cfb2_e2bf905a",
+      "range": {
+        "startLine": 178,
+        "startChar": 40,
+        "endLine": 178,
+        "endChar": 72
+      },
+      "revId": "7b63f931b83ce3f77eb53e382feec93a5ca0c75e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "799bc807_0febb6ba",
         "filename": "report_row.proto",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e7fd9026_b22c3e5f",
+        "filename": "report_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-01-15T20:11:55Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "799bc807_0febb6ba",
+      "range": {
+        "startLine": 180,
+        "startChar": 3,
+        "endLine": 183,
+        "endChar": 8
+      },
+      "revId": "7b63f931b83ce3f77eb53e382feec93a5ca0c75e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00ef0654_7cc0928a",
         "filename": "report_row.proto",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "7b63f931b83ce3f77eb53e382feec93a5ca0c75e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb6280c3_6bb4606e",
+        "filename": "report_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-01-15T20:11:55Z",
+      "side": 1,
+      "message": "Tried another way of wording this statement.",
+      "parentUuid": "00ef0654_7cc0928a",
+      "range": {
+        "startLine": 217,
+        "startChar": 53,
+        "endLine": 217,
+        "endChar": 63
+      },
+      "revId": "7b63f931b83ce3f77eb53e382feec93a5ca0c75e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
