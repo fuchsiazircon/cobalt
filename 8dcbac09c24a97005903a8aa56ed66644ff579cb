@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e931ec5_e154252e",
+        "filename": "observation2.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-01-15T20:15:55Z",
+      "side": 1,
+      "message": "Please increment the next count.  If you fetch the latest code from master, it should already be updated to 7, so you\u0027ll need to bump it to 8.",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "8dcbac09c24a97005903a8aa56ed66644ff579cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
