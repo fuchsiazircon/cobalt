@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b948fdee_ac0ff81e",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-15T14:51:03Z",
+      "side": 1,
+      "message": "code",
+      "range": {
+        "startLine": 137,
+        "startChar": 29,
+        "endLine": 137,
+        "endChar": 34
+      },
+      "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2004dbc_eb74b206",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-15T14:51:03Z",
+      "side": 1,
+      "message": "there can be at most 5 dimensions in metric_dimensions",
+      "range": {
+        "startLine": 142,
+        "startChar": 22,
+        "endLine": 142,
+        "endChar": 76
+      },
+      "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "163b0525_f814d6ee",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-15T14:51:03Z",
+      "side": 1,
+      "message": "duplicate dimension name in metric_dimensions",
+      "range": {
+        "startLine": 149,
+        "startChar": 33,
+        "endLine": 149,
+        "endChar": 63
+      },
+      "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d24e741_2dc1cc88",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-15T14:51:03Z",
+      "side": 1,
+      "message": "Why is it useful to give the type in this message? Why not the name or ID of the metric so the user can locate the problem?",
+      "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22d27579_68954259",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-15T14:51:03Z",
+      "side": 1,
+      "message": "metric dimension",
+      "range": {
+        "startLine": 154,
+        "startChar": 49,
+        "endLine": 154,
+        "endChar": 69
+      },
+      "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1379af72_e23ea440",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-15T14:51:03Z",
+      "side": 1,
+      "message": "I think the fact that currently we support either the stand-alone event_codes and the metric_dimensions is confusing. We should support only the  metric_dimensions. But we need to keep them both for now so we can transition the report generators. Is that what you are thinking?\n\nThe logic in this section of the code is confusing. Why do you want to check the stand-alone max_event_code here? Are you somehow thinking the stand-alone max_event_code controls the max_event_codes for the individual dimensions? I don\u0027t think we should do that.",
+      "range": {
+        "startLine": 156,
+        "startChar": 8,
+        "endLine": 156,
+        "endChar": 20
+      },
+      "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf99d351_3aeaf220",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-15T14:51:03Z",
+      "side": 1,
+      "message": "Please fix everywhere.",
+      "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
