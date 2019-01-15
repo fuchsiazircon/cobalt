@@ -67,6 +67,9 @@ const MetricReportId kDeviceBootsMetricReportId = MetricReportId(10, 101);
 const MetricReportId kFeaturesActiveMetricReportId = MetricReportId(20, 201);
 const MetricReportId kErrorsOccurredMetricReportId = MetricReportId(30, 302);
 const MetricReportId kEventsOccurredMetricReportId = MetricReportId(40, 402);
+const MetricReportId kConnectionFailuresMetricReportId =
+    MetricReportId(50, 501);
+const MetricReportId kSettingsChangedMetricReportId = MetricReportId(60, 601);
 
 // A set of metric definitions of type EVENT_OCCURRED, each of which has a
 // UNIQUE_N_DAY_ACTIVES report.
@@ -238,6 +241,40 @@ configuration. */
     {{kDeviceBootsMetricReportId, {1}},
      {kFeaturesActiveMetricReportId, {1, 7, 30}},
      {kEventsOccurredMetricReportId, {1, 7}}}};
+
+// A set of MetricDefinitions of type EVENT_COUNT, each of which has a
+// ReportDefinition of type PER_DEVICE_COUNT_STATS.
+static const char kPerDeviceCountMetricDefinitions[] = R"(
+metric {
+  metric_name: "ConnectionFailures"
+  metric_type: EVENT_COUNT
+  customer_id: 1
+  project_id: 1
+  id: 50
+  reports: {
+    report_name: "ConnectionFailures_AggregatedCount"
+    id: 501
+    report_type: PER_DEVICE_COUNT_STATS
+    window_size: 1
+  }
+}
+
+metric {
+  metric_name: "SettingsChanged"
+  metric_type: EVENT_COUNT
+  customer_id: 1
+  project_id: 1
+  id: 60
+  reports: {
+    report_name: "SettingsChanged_AggregatedCount"
+    id: 601
+    report_type: PER_DEVICE_COUNT_STATS
+    window_size: 7
+    window_size: 30
+  }
+}
+
+)";
 
 // A set of MetricDefinitions including one with TimeZonePolicy UTC and one with
 // TimeZonePolicy LOCAL.
@@ -415,7 +452,7 @@ class EventAggregatorTest : public ::testing::Test {
 
   // Given a ProjectContext |project_context| and the MetricReportId of a
   // UNIQUE_N_DAY_ACTIVES report in |project_context|, as well as a day index
-  // and an event code, logs a UniqueActivesEvent to the EventAggregator for
+  // and an event code, logs an OccurrenceEvent to the EventAggregator for
   // that report, day index, and event code. If a non-null LoggedActivity map is
   // provided, updates the map with information about the logged Event.
   Status LogUniqueActivesEvent(const ProjectContext& project_context,
@@ -440,9 +477,30 @@ class EventAggregatorTest : public ::testing::Test {
     return status;
   }
 
-  // Given a LoggedActivity map describing the events that have been logged to
-  // the EventAggregator, checks whether the contents of the LocalAggregateStore
-  // are as expected, accounting for any garbage collection.
+  // Given a ProjectContext |project_context| and the MetricReportId of an
+  // PER_DEVICE_COUNT_STATS report in |project_context|, as well as a
+  // day index, a component string, and an event code, logs a CountEvent to the
+  // EventAggregator for that report, day index, component, and event code.
+  Status LogPerDeviceCountEvent(const ProjectContext& project_context,
+                                const MetricReportId& metric_report_id,
+                                uint32_t day_index,
+                                const std::string& component,
+                                uint32_t event_code, int64_t count) {
+    EventRecord event_record;
+    event_record.metric = project_context.GetMetric(metric_report_id.first);
+    event_record.event->set_day_index(day_index);
+    auto count_event = event_record.event->mutable_count_event();
+    count_event->set_component(component);
+    count_event->set_event_code(event_code);
+    count_event->set_count(count);
+    return event_aggregator_->LogPerDeviceCountEvent(metric_report_id.second,
+                                                     &event_record);
+  }
+
+  // Given a LoggedActivity map describing the events that have been logged
+  // to the EventAggregator, checks whether the contents of the
+  // LocalAggregateStore are as expected, accounting for any garbage
+  // collection.
   //
   // logged_activity: a LoggedActivity representing event occurrences
   // since the LocalAggregateStore was created. All day indices should be
@@ -451,26 +509,33 @@ class EventAggregatorTest : public ::testing::Test {
   //
   // current_day_index: The day index of the current day in the test's frame
   // of reference.
-  bool CheckAggregateStore(const LoggedActivity& logged_activity,
-                           uint32_t current_day_index) {
+  bool CheckUniqueActivesAggregates(const LoggedActivity& logged_activity,
+                                    uint32_t current_day_index) {
     auto local_aggregate_store = event_aggregator_->CopyLocalAggregateStore();
-    // Check that the LocalAggregateStore contains no more aggregates than
-    // |logged_activity| and |day_last_garbage_collected_| should imply.
-    for (const auto& report_pair : local_aggregate_store.aggregates()) {
-      const auto& report_key = report_pair.first;
+    // Check that the LocalAggregateStore contains no more UniqueActives
+    // aggregates than |logged_activity| and |day_last_garbage_collected_|
+    // should imply.
+    for (const auto& report_pair : local_aggregate_store.by_report_key()) {
       const auto& aggregates = report_pair.second;
+      if (aggregates.type_case() !=
+          ReportAggregates::kUniqueActivesAggregates) {
+        continue;
+      }
+      const auto& report_key = report_pair.first;
       // Check whether this ReportAggregationKey is in |logged_activity|. If
       // not, expect that its by_event_code map is empty.
       auto report_activity = logged_activity.find(report_key);
       if (report_activity == logged_activity.end()) {
-        EXPECT_TRUE(aggregates.by_event_code().empty());
-        if (!aggregates.by_event_code().empty()) {
+        EXPECT_TRUE(
+            aggregates.unique_actives_aggregates().by_event_code().empty());
+        if (!aggregates.unique_actives_aggregates().by_event_code().empty()) {
           return false;
         }
         break;
       }
       auto expected_events = report_activity->second;
-      for (const auto& event_pair : aggregates.by_event_code()) {
+      for (const auto& event_pair :
+           aggregates.unique_actives_aggregates().by_event_code()) {
         // Check that this event code is in |logged_activity| under this
         // ReportAggregationKey.
         auto event_code = event_pair.first;
@@ -509,9 +574,9 @@ class EventAggregatorTest : public ::testing::Test {
       const auto& logged_event_map = logged_pair.second;
       // Check that this ReportAggregationKey is in the LocalAggregateStore.
       auto report_aggregates =
-          local_aggregate_store.aggregates().find(logged_key);
-      EXPECT_NE(report_aggregates, local_aggregate_store.aggregates().end());
-      if (report_aggregates == local_aggregate_store.aggregates().end()) {
+          local_aggregate_store.by_report_key().find(logged_key);
+      EXPECT_NE(report_aggregates, local_aggregate_store.by_report_key().end());
+      if (report_aggregates == local_aggregate_store.by_report_key().end()) {
         return false;
       }
       for (const auto& logged_event_pair : logged_event_map) {
@@ -523,10 +588,18 @@ class EventAggregatorTest : public ::testing::Test {
         // under this ReportAggregationKey. If not, check that all day indices
         // for this event code are smaller than the day index of the earliest
         // allowed aggregate.
+        if (report_aggregates->second.type_case() !=
+            ReportAggregates::kUniqueActivesAggregates) {
+          return false;
+        }
         auto event_code_aggregates =
-            report_aggregates->second.by_event_code().find(logged_event_code);
+            report_aggregates->second.unique_actives_aggregates()
+                .by_event_code()
+                .find(logged_event_code);
         if (event_code_aggregates ==
-            report_aggregates->second.by_event_code().end()) {
+            report_aggregates->second.unique_actives_aggregates()
+                .by_event_code()
+                .end()) {
           for (auto day_index : logged_days) {
             EXPECT_LT(day_index, earliest_allowed);
             if (day_index >= earliest_allowed) {
@@ -638,7 +711,7 @@ class EventAggregatorTestWithProjectContext : public EventAggregatorTest {
     event_aggregator_->UpdateAggregationConfigs(*project_context_);
   }
 
-  // Logs a UniqueActivesEvent for the MetricReportId of a locally
+  // Logs an OccurrenceEvent for the MetricReportId of a locally
   // aggregated report in |metric_string|. Overrides the method
   // EventAggregatorTest::LogUniqueActivesEvent.
   Status LogUniqueActivesEvent(const MetricReportId& metric_report_id,
@@ -647,6 +720,18 @@ class EventAggregatorTestWithProjectContext : public EventAggregatorTest {
     return EventAggregatorTest::LogUniqueActivesEvent(
         *project_context_, metric_report_id, day_index, event_code,
         logged_activity);
+  }
+
+  // Logs a CountEvent for the MetricReportId of a locally
+  // aggregated report in |metric_string|. Overrides the method
+  // EventAggregatorTest::LogPerDeviceCountEvent.
+  Status LogPerDeviceCountEvent(const MetricReportId& metric_report_id,
+                                uint32_t day_index,
+                                const std::string& component,
+                                uint32_t event_code, int64_t count) {
+    return EventAggregatorTest::LogPerDeviceCountEvent(
+        *project_context_, metric_report_id, day_index, component, event_code,
+        count);
   }
 
  private:
@@ -673,6 +758,16 @@ class NoiseFreeUniqueActivesEventAggregatorTest
   NoiseFreeUniqueActivesEventAggregatorTest()
       : EventAggregatorTestWithProjectContext(
             kNoiseFreeUniqueActivesMetricDefinitions) {}
+};
+
+// Creates an EventAggregator as in EventAggregatorTest and provides it with
+// |kPerDeviceCountMetricDefinitions|.
+class PerDeviceCountEventAggregatorTest
+    : public EventAggregatorTestWithProjectContext {
+ protected:
+  PerDeviceCountEventAggregatorTest()
+      : EventAggregatorTestWithProjectContext(
+            kPerDeviceCountMetricDefinitions) {}
 };
 
 // Creates an EventAggregator as in EventAggregatorTest and provides it with
@@ -728,7 +823,7 @@ TEST_F(EventAggregatorTest, BackUpProtos) {
 // EventAggregator::UpdateAggregationConfigs is called.
 TEST_F(EventAggregatorTest, UpdateAggregationConfigs) {
   // Check that the LocalAggregateStore is empty.
-  EXPECT_EQ(0u, CopyLocalAggregateStore().aggregates().size());
+  EXPECT_EQ(0u, CopyLocalAggregateStore().by_report_key().size());
   // Provide |kUniqueActivesMetricDefinitions| to the EventAggregator.
   auto unique_actives_project_context =
       MakeProjectContext(kUniqueActivesMetricDefinitions);
@@ -738,7 +833,7 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigs) {
   // now equal to the number of locally aggregated reports in
   // |kUniqueActivesMetricDefinitions|.
   EXPECT_EQ(kUniqueActivesExpectedParams.metric_report_ids.size(),
-            CopyLocalAggregateStore().aggregates().size());
+            CopyLocalAggregateStore().by_report_key().size());
   // Check that the LocalAggregateStore contains the expected
   // ReportAggregationKey and AggregationConfig for each locally aggregated
   // report in |kUniqueActivesMetricDefinitions|,
@@ -751,8 +846,8 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigs) {
     auto config = MakeAggregationConfig(*unique_actives_project_context,
                                         metric_report_id);
     LocalAggregateStore local_aggregate_store = CopyLocalAggregateStore();
-    auto report_aggregates = local_aggregate_store.aggregates().find(key);
-    EXPECT_NE(local_aggregate_store.aggregates().end(), report_aggregates);
+    auto report_aggregates = local_aggregate_store.by_report_key().find(key);
+    EXPECT_NE(local_aggregate_store.by_report_key().end(), report_aggregates);
     EXPECT_TRUE(MessageDifferencer::Equals(
         config, report_aggregates->second.aggregation_config()));
   }
@@ -779,7 +874,7 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigsWithSameKey) {
   // now equal to the number of locally aggregated reports in
   // |kUniqueActivesMetricDefinitions|.
   EXPECT_EQ(kUniqueActivesExpectedParams.metric_report_ids.size(),
-            CopyLocalAggregateStore().aggregates().size());
+            CopyLocalAggregateStore().by_report_key().size());
   // Provide the EventAggregator with
   // |kNoiseFreeUniqueActivesMetricDefinitions|.
   auto noise_free_unique_actives_project_context =
@@ -791,7 +886,7 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigsWithSameKey) {
   // aggregated reports in |kUniqueActivesMetricDefinitions| and
   // |kNoiseFreeUniqueActivesMetricDefinitions|.
   auto local_aggregate_store = CopyLocalAggregateStore();
-  EXPECT_EQ(4u, local_aggregate_store.aggregates().size());
+  EXPECT_EQ(4u, local_aggregate_store.by_report_key().size());
   // The MetricReportId |kFeaturesActiveMetricReportId| appears in both
   // |kUniqueActivesMetricDefinitions| and
   // |kNoiseFreeUniqueActivesMetricDefinitions|. The associated
@@ -809,8 +904,8 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigsWithSameKey) {
                         &key));
   auto unique_actives_config = MakeAggregationConfig(
       *unique_actives_project_context, kFeaturesActiveMetricReportId);
-  auto report_aggregates = local_aggregate_store.aggregates().find(key);
-  EXPECT_NE(local_aggregate_store.aggregates().end(), report_aggregates);
+  auto report_aggregates = local_aggregate_store.by_report_key().find(key);
+  EXPECT_NE(local_aggregate_store.by_report_key().end(), report_aggregates);
   EXPECT_TRUE(MessageDifferencer::Equals(
       unique_actives_config, report_aggregates->second.aggregation_config()));
   auto noise_free_config =
@@ -873,12 +968,12 @@ TEST_F(UniqueActivesEventAggregatorTest, LogUniqueActivesEvents) {
     auto day_index = CurrentDayIndex();
     EXPECT_EQ(kOK, LogUniqueActivesEvent(kFeaturesActiveMetricReportId,
                                          day_index, 0u, &logged_activity));
-    EXPECT_TRUE(CheckAggregateStore(logged_activity, day_index));
+    EXPECT_TRUE(CheckUniqueActivesAggregates(logged_activity, day_index));
     // Log another event for the same report, event code, and day index.
     // Check the contents of the LocalAggregateStore.
     EXPECT_EQ(kOK, LogUniqueActivesEvent(kFeaturesActiveMetricReportId,
                                          day_index, 0u, &logged_activity));
-    EXPECT_TRUE(CheckAggregateStore(logged_activity, day_index));
+    EXPECT_TRUE(CheckUniqueActivesAggregates(logged_activity, day_index));
     // Log several more events for various valid reports and event codes.
     // Check the contents of the LocalAggregateStore.
     EXPECT_EQ(kOK, LogUniqueActivesEvent(kDeviceBootsMetricReportId, day_index,
@@ -887,7 +982,7 @@ TEST_F(UniqueActivesEventAggregatorTest, LogUniqueActivesEvents) {
                                          day_index, 4u, &logged_activity));
     EXPECT_EQ(kOK, LogUniqueActivesEvent(kErrorsOccurredMetricReportId,
                                          day_index, 1u, &logged_activity));
-    EXPECT_TRUE(CheckAggregateStore(logged_activity, day_index));
+    EXPECT_TRUE(CheckUniqueActivesAggregates(logged_activity, day_index));
     AdvanceClock(kDay);
   }
 }
@@ -923,7 +1018,7 @@ TEST_F(UniqueActivesEventAggregatorTest, GarbageCollect) {
     auto end_day_index = CurrentDayIndex();
     EXPECT_EQ(kOK, GarbageCollect(end_day_index));
     day_last_garbage_collected_ = end_day_index;
-    EXPECT_TRUE(CheckAggregateStore(logged_activity, end_day_index));
+    EXPECT_TRUE(CheckUniqueActivesAggregates(logged_activity, end_day_index));
     TearDown();
   }
 }
@@ -1494,7 +1589,7 @@ TEST_F(NoiseFreeUniqueActivesEventAggregatorTest,
     // Generate locally aggregated Observations and garbage-collect the
     // LocalAggregateStore, both for the previous day as measured by
     // |mock_clock_|. Back up the LocalAggregateStore and
-    // AggregatedObservationHistory.
+    // AggregatedObservationHistoryStore.
     DoScheduledTasksNow();
     // Check the generated Observations against the expectation.
     EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[offset],
@@ -1760,7 +1855,7 @@ TEST_F(NoiseFreeUniqueActivesEventAggregatorTest,
     if (offset < 6 || offset == 9) {
       // Generate Observations and garbage-collect, both for the previous day
       // index according to |mock_clock_|. Back up the LocalAggregateStore and
-      // the AggregatedObservationHistory.
+      // the AggregatedObservationHistoryStore.
       DoScheduledTasksNow();
     }
     // Make the set of Observations which are expected to be generated on
@@ -1859,6 +1954,17 @@ TEST_F(NoiseFreeUniqueActivesEventAggregatorTest,
             expected_obs, observation_store_.get(), update_recipient_.get()));
     }
   }
+}
+
+TEST_F(PerDeviceCountEventAggregatorTest, LogEvents) {
+  EXPECT_EQ(kOK, LogPerDeviceCountEvent(kConnectionFailuresMetricReportId,
+                                        CurrentDayIndex(), "abcde", 0u, 5));
+  EXPECT_EQ(kOK, LogPerDeviceCountEvent(kConnectionFailuresMetricReportId,
+                                        CurrentDayIndex(), "fghij", 0u, 10));
+  EXPECT_EQ(kOK, LogPerDeviceCountEvent(kSettingsChangedMetricReportId,
+                                        CurrentDayIndex(), "abcde", 0u, 2));
+  EXPECT_EQ(kOK, LogPerDeviceCountEvent(kConnectionFailuresMetricReportId,
+                                        CurrentDayIndex(), "vwxyz", 0u, 15));
 }
 
 // Tests GenerateObservations() and GarbageCollect() in the case where the
@@ -2015,7 +2121,7 @@ TEST_F(EventAggregatorWorkerTest, UpdateAggregationConfigs) {
   // now equal to the number of locally aggregated reports in
   // |kUniqueActivesMetricDefinitions|.
   EXPECT_EQ(kUniqueActivesExpectedParams.metric_report_ids.size(),
-            CopyLocalAggregateStore().aggregates().size());
+            CopyLocalAggregateStore().by_report_key().size());
 }
 
 // Starts the worker thread, provides a ProjectContext, logs some events, and
@@ -2040,7 +2146,7 @@ TEST_F(EventAggregatorWorkerTest, LogEvents) {
   EXPECT_EQ(kOK, LogUniqueActivesEvent(*unique_actives_project_context,
                                        kErrorsOccurredMetricReportId, day_index,
                                        1u, &logged_activity));
-  EXPECT_TRUE(CheckAggregateStore(logged_activity, day_index));
+  EXPECT_TRUE(CheckUniqueActivesAggregates(logged_activity, day_index));
   ShutDownWorkerThread();
   EXPECT_GE(local_aggregate_proto_store_->write_count_, 1);
 }
