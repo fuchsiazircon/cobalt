@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4e3cfb2_e2bf905a",
+        "filename": "report_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-15T17:31:22Z",
+      "side": 1,
+      "message": "\"aggregated\" is not specific enough (almost all of our reports involve aggregation)\nI think we should stop saying \"event-component\" because otherwise we will say it for\nalmost every report type.\n\nHow about LOCAL_COUNT_STATISTICS or ON_DEVICE_COUNT_STATS",
+      "range": {
+        "startLine": 178,
+        "startChar": 40,
+        "endLine": 178,
+        "endChar": 72
+      },
+      "revId": "7b63f931b83ce3f77eb53e382feec93a5ca0c75e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "799bc807_0febb6ba",
+        "filename": "report_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-15T17:31:22Z",
+      "side": 1,
+      "message": "Suggestion:\n\nGives statistics over all devices of the number of occurrences on each device, over a particular time window, of a particular event.",
+      "range": {
+        "startLine": 180,
+        "startChar": 3,
+        "endLine": 183,
+        "endChar": 8
+      },
+      "revId": "7b63f931b83ce3f77eb53e382feec93a5ca0c75e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ef0654_7cc0928a",
+        "filename": "report_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-15T17:31:22Z",
+      "side": 1,
+      "message": "perhaps insert \"(one such count from each reporting device)\"",
+      "range": {
+        "startLine": 217,
+        "startChar": 53,
+        "endLine": 217,
+        "endChar": 63
+      },
+      "revId": "7b63f931b83ce3f77eb53e382feec93a5ca0c75e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
