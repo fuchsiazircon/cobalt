@@ -89,6 +89,10 @@ class EventLogger {
       const ReportDefinition& report, bool may_invalidate,
       EventRecord* event_record);
 
+  void LogFailure(const Status& status, EventRecord* event_record,
+                  const ReportDefinition& report);
+  void LogSuccess(EventRecord* event_record);
+
   Logger* logger_;
 };
 
@@ -356,6 +360,31 @@ Status Logger::LogCustomEvent(uint32_t metric_id, EventValuesPtr event_values) {
 }
 
 //////////////////// EventLogger method implementations ////////////////////////
+
+void EventLogger::LogFailure(const Status& status, EventRecord* event_record,
+                             const ReportDefinition& report) {
+  if (!event_record->metric->meta_data().debug()) {
+    return;
+  }
+
+  LOG(ERROR) << "[COBALT_TRACE] Saw error while trying to log metric ("
+             << event_record->metric->customer_id() << ", "
+             << event_record->metric->project_id() << ", "
+             << event_record->metric->metric_name() << "): " << status;
+  LOG(ERROR) << "[COBALT_TRACE] While trying to send report: "
+             << report.report_name();
+}
+
+void EventLogger::LogSuccess(EventRecord* event_record) {
+  if (!event_record->metric->meta_data().debug()) {
+    return;
+  }
+
+  LOG(WARNING) << "[COBALT_TRACE] Successfully logged metric: ("
+               << event_record->metric->customer_id() << ", "
+               << event_record->metric->project_id() << ", "
+               << event_record->metric->metric_name() << ")";
+}
 
 Status EventLogger::Log(uint32_t metric_id,
                         MetricDefinition::MetricType expected_metric_type,
