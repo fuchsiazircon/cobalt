@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5ee83dc_6969185c",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-16T22:12:57Z",
+      "side": 1,
+      "message": "I wonder if this should mean *only* logs to the console and does not write into the Observation store? I can see this going either way.\n\nEither way I think we want a longer name for this so it is  more obvious and easy to search for.\n\nIf we do not also write to the observation store how about:\n\n\"disabled_only_log_locally\"\n\nIf we do also write to the observation store how about:\n\n\"also_log_locally\"\n\nI suppose you could support both of them.",
+      "range": {
+        "startLine": 259,
+        "startChar": 9,
+        "endLine": 259,
+        "endChar": 14
+      },
+      "revId": "81ea1dceac96bca32763c9e0c838a7f5cfbe00bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "367cde93_d3f65578",
+        "filename": "logger/logger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-16T22:12:57Z",
+      "side": 1,
+      "message": "How about calling this TraceLogSuccess and TraceLogFailure? (We are tracing the fact that the  log operation succeeded or failed.)\n\nAlso, I wonder if (maybe in later work) we would want to write this to the Fuchsia tracing system?",
+      "range": {
+        "startLine": 378,
+        "startChar": 18,
+        "endLine": 378,
+        "endChar": 28
+      },
+      "revId": "81ea1dceac96bca32763c9e0c838a7f5cfbe00bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "876d3f76_4fceb3aa",
+        "filename": "logger/logger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-16T22:12:57Z",
+      "side": 1,
+      "message": "I had in mind that we would log the data, not just the metadata.\n\nAlso how about \"[COBALT_EVENT_TRACE] \u003cmetadata\u003e \u003cdata\u003e\"\n\nIn other words I am suggesting getting rid of \"Successfully logged metric\" because there will be many copies of that string.",
+      "range": {
+        "startLine": 383,
+        "startChar": 34,
+        "endLine": 383,
+        "endChar": 61
+      },
+      "revId": "81ea1dceac96bca32763c9e0c838a7f5cfbe00bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
