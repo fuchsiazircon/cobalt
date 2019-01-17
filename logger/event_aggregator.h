@@ -155,6 +155,15 @@ class EventAggregator {
   // called.
   Status LogUniqueActivesEvent(uint32_t report_id, EventRecord* event_record);
 
+  // Checks that the worker thread is shut down, and if so, calls the private
+  // method GenerateObservations() and returns its result. Returns kOther if the
+  // worker thread is joinable.
+  //
+  // This method is intended for use in tests which require a single thread to
+  // both log events to and generate Observations from an EventAggregator.
+  Status GenerateObservationsNoWorker(uint32_t final_day_index_utc,
+                                      uint32_t final_day_index_local = 0u);
+
  private:
   friend class LoggerTest;
   friend class EventAggregatorTest;
