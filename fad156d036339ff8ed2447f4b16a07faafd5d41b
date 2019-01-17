@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "61fa9b93_2c76e3c5",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T18:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b948fdee_ac0ff81e",
+      "range": {
+        "startLine": 137,
+        "startChar": 29,
+        "endLine": 137,
+        "endChar": 34
+      },
+      "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2004dbc_eb74b206",
         "filename": "config/config_parser/src/config_validator/metric_definitions.go",
         "patchSetId": 48
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "46d76b81_56a59d3a",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T18:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2004dbc_eb74b206",
+      "range": {
+        "startLine": 142,
+        "startChar": 22,
+        "endLine": 142,
+        "endChar": 76
+      },
+      "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "163b0525_f814d6ee",
         "filename": "config/config_parser/src/config_validator/metric_definitions.go",
         "patchSetId": 48
@@ -68,6 +116,30 @@
       "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b865c9a_5c684c14",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T18:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "163b0525_f814d6ee",
+      "range": {
+        "startLine": 149,
+        "startChar": 33,
+        "endLine": 149,
+        "endChar": 63
+      },
+      "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +183,48 @@
     },
     {
       "key": {
+        "uuid": "ac588b75_33e51a67",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T18:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22d27579_68954259",
+      "range": {
+        "startLine": 154,
+        "startChar": 49,
+        "endLine": 154,
+        "endChar": 69
+      },
+      "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52cb6bae_fca8bb7c",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T18:14:08Z",
+      "side": 1,
+      "message": "The metric ID is prepended to the error message in higher layers. The MetricType has been removed from the error.",
+      "parentUuid": "0d24e741_2dc1cc88",
+      "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1379af72_e23ea440",
         "filename": "config/config_parser/src/config_validator/metric_definitions.go",
         "patchSetId": 48
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "075edf5b_66749dfc",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T18:14:08Z",
+      "side": 1,
+      "message": "Whoops, I think this is supposed to be checking against md.MaxEventCode not m.MaxEventCode.\n\nAlso, I\u0027m intending to migrate all metrics to use metric_dimensions in a later CL, and then delete the field. For the moment, however, we need both checks.",
+      "parentUuid": "1379af72_e23ea440",
+      "range": {
+        "startLine": 156,
+        "startChar": 8,
+        "endLine": 156,
+        "endChar": 20
+      },
+      "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf99d351_3aeaf220",
         "filename": "config/config_parser/src/config_validator/metric_definitions.go",
         "patchSetId": 48
@@ -148,6 +286,24 @@
       "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "363313f4_734c597c",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T18:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf99d351_3aeaf220",
+      "revId": "fad156d036339ff8ed2447f4b16a07faafd5d41b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
