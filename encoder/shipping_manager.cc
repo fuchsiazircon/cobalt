@@ -44,6 +44,7 @@ ShippingManager::ShippingManager(
   CHECK(observation_store);
   _mutex_protected_fields_do_not_access_directly_.observation_store =
       observation_store;
+  num_observations_added_ = 0;
 }
 
 ShippingManager::~ShippingManager() {
@@ -85,7 +86,10 @@ void ShippingManager::NotifyObservationsAdded() {
     locked->fields->idle = false;
     locked->fields->add_observation_notifier.notify_all();
   }
+  num_observations_added_++;
 }
+
+void ShippingManager::ResetObservationCounter() { num_observations_added_ = 0; }
 
 // The caller must hold a lock on mutex_.
 void ShippingManager::RequestSendSoonLockHeld(MutexProtectedFields* fields) {
@@ -137,6 +141,10 @@ void ShippingManager::ShutDown() {
     locked->fields->waiting_for_schedule_notifier.notify_all();
   }
   VLOG(4) << name() << ": shut-down requested.";
+}
+
+size_t ShippingManager::num_observations_added() {
+  return num_observations_added_;
 }
 
 size_t ShippingManager::num_send_attempts() {

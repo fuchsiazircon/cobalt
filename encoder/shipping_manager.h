@@ -74,6 +74,8 @@ class ShippingManager : public ObservationStoreUpdateRecipient {
 
   void NotifyObservationsAdded() override;
 
+  void ResetObservationCounter() override;
+
   // Register a request with the ShippingManager for an expedited send. The
   // ShippingManager's worker thread will try to send all of the accumulated,
   // unsent Observations as soon as possible but not sooner than |min_interval|
@@ -110,6 +112,7 @@ class ShippingManager : public ObservationStoreUpdateRecipient {
 
   // These diagnostic stats are mostly useful in a testing environment but
   // may possibly prove useful in production also.
+  size_t num_observations_added() override;
   size_t num_send_attempts();
   size_t num_failed_attempts();
   grpc::Status last_send_status();
@@ -137,6 +140,9 @@ class ShippingManager : public ObservationStoreUpdateRecipient {
       std::unique_ptr<ObservationStore::EnvelopeHolder> envelope_to_send) = 0;
 
   virtual std::string name() const = 0;
+
+  // The number of Observations that have been added to the store.
+  std::atomic<size_t> num_observations_added_;
 
   UploadScheduler upload_scheduler_;
 

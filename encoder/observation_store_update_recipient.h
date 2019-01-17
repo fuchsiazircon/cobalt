@@ -16,7 +16,17 @@ class ObservationStoreUpdateRecipient {
 
   // Notifies the Recipient that AddEncryptedObservation() has been invoked on
   // the ObservationStore.
+  // TODO(pesk): is this called exactly once per observation, or should it take
+  // an argument giving the number of observations being added?
   virtual void NotifyObservationsAdded() = 0;
+
+  // Returns the number of Observations that have been added to the
+  // ObservationStore.
+  virtual size_t num_observations_added() = 0;
+
+  // Resets the count of Observations that have been added to the Observation
+  // store.
+  virtual void ResetObservationCounter() = 0;
 };
 
 }  // namespace encoder

@@ -46,7 +46,11 @@ class TestUpdateRecipient
  public:
   void NotifyObservationsAdded() override { invocation_count++; }
 
-  int invocation_count = 0;
+  size_t num_observations_added() override { return invocation_count; }
+
+  void ResetObservationCounter() override { invocation_count = 0; }
+
+  size_t invocation_count = 0;
 };
 
 // A mock ConsistentProtoStore. Its Read() and Write() methods simply increment

@@ -245,6 +245,23 @@ TEST_F(ShippingManagerTest, AddOneObservationAndDestruct) {
   EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
 }
 
+// Construct a ShippingManager and add some small Observations to it. Check that
+// the count of Observations is correct. Check that ResetObservationCount()
+// zeros the count. Destruct the ShippingManager before any Observations are
+// sent.
+TEST_F(ShippingManagerTest, CountObservationsAdded) {
+  Init(kMaxSeconds, kMaxSeconds);
+  // Check that the count is 0 before any Observations are added to the
+  // ObservationStore.
+  EXPECT_EQ(shipping_manager_->num_observations_added(), 0u);
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_EQ(shipping_manager_->num_observations_added(), 1u);
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_EQ(shipping_manager_->num_observations_added(), 2u);
+  shipping_manager_->ResetObservationCounter();
+  EXPECT_EQ(shipping_manager_->num_observations_added(), 0u);
+}
+
 // We add one Observation, confirm that it is not immediately sent,
 // invoke RequestSendSoon, wait for the Observation to be sent, confirm
 // that it was sent.
