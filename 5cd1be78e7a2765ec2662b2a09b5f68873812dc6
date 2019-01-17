@@ -332,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "0e4da224_f3c3fc1b",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T18:04:50Z",
+      "side": 1,
+      "message": "Hey, not sure if you saw this comment. I\u0027m not sure that having max_event_code on each dimension is necessary, but if it is not present, we should not accept unknown event codes in the encoder. My concern with requiring max_event_code is that it\u0027s really easy to get to 1024 with 5 event codes, and if you accidentally gave one group too high of a max_event_code, when another needs to grow it\u0027s difficult to fix without making a new metric.",
+      "parentUuid": "2f4c0309_44b9b497",
+      "range": {
+        "startLine": 204,
+        "startChar": 11,
+        "endLine": 204,
+        "endChar": 25
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edec6a7e_1be84a86",
         "filename": "config/metric_definition.proto",
         "patchSetId": 10

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8af7c730_3056cd09",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T18:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6791e81_b49bf559",
+      "range": {
+        "startLine": 63,
+        "startChar": 33,
+        "endLine": 63,
+        "endChar": 73
+      },
+      "revId": "deb56f9641ac64623665c6faeee7c10aa2d2ef5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e9d1809_0829f3e5",
         "filename": "config/metric_definition.proto",
         "patchSetId": 15
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4ef63947_327080ee",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T18:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e9d1809_0829f3e5",
+      "range": {
+        "startLine": 67,
+        "startChar": 69,
+        "endLine": 68,
+        "endChar": 45
+      },
+      "revId": "deb56f9641ac64623665c6faeee7c10aa2d2ef5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dcc63c4_b6c04be0",
         "filename": "event.proto",
         "patchSetId": 15
@@ -68,6 +116,30 @@
       "revId": "deb56f9641ac64623665c6faeee7c10aa2d2ef5d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c9245bc_fe63f146",
+        "filename": "event.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T18:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dcc63c4_b6c04be0",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 47
+      },
+      "revId": "deb56f9641ac64623665c6faeee7c10aa2d2ef5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "57f34808_ac7f0f15",
+        "filename": "logger/logger.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T18:04:50Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "6868462c_1e2126d8",
+      "range": {
+        "startLine": 555,
+        "startChar": 32,
+        "endLine": 555,
+        "endChar": 34
+      },
+      "revId": "deb56f9641ac64623665c6faeee7c10aa2d2ef5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57e2174f_7fae8227",
         "filename": "observation2.proto",
         "patchSetId": 15
@@ -134,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "999c36c1_652d1068",
+        "filename": "observation2.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T18:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57e2174f_7fae8227",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 47
+      },
+      "revId": "deb56f9641ac64623665c6faeee7c10aa2d2ef5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33a23793_0db89092",
         "filename": "report_row.proto",
         "patchSetId": 15
@@ -154,6 +274,30 @@
       "revId": "deb56f9641ac64623665c6faeee7c10aa2d2ef5d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cdc157c_d4087a2d",
+        "filename": "report_row.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T18:04:50Z",
+      "side": 1,
+      "message": "\u003e \"The labels for the event codes associated with the events that occurred.\n\u003e There is one label for each metric_dimension in the metric definition.\n\u003e If an event code has not been assigned a label this this will be a string of the form...\"\n\nDone\n \n\u003e Note that this change will break the compilation of one of the Report Generators in Google 3.\n\u003e So you will have to find a way to shepherd this change through copybara.\n\nI will make sure I do that.",
+      "parentUuid": "33a23793_0db89092",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 63,
+        "endChar": 75
+      },
+      "revId": "deb56f9641ac64623665c6faeee7c10aa2d2ef5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
