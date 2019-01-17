@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "43768aaa_30c478a2",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T17:21:59Z",
+      "side": 1,
+      "message": "I\u0027ve added \u0027also_log_locally\u0027. I think \u0027disabled\u0027 should be a separate flag (but is also outside the scope of this CL).",
+      "parentUuid": "c5ee83dc_6969185c",
+      "range": {
+        "startLine": 259,
+        "startChar": 9,
+        "endLine": 259,
+        "endChar": 14
+      },
+      "revId": "81ea1dceac96bca32763c9e0c838a7f5cfbe00bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "367cde93_d3f65578",
         "filename": "logger/logger.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "198c5091_1b5d21a0",
+        "filename": "logger/logger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T17:21:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "367cde93_d3f65578",
+      "range": {
+        "startLine": 378,
+        "startChar": 18,
+        "endLine": 378,
+        "endChar": 28
+      },
+      "revId": "81ea1dceac96bca32763c9e0c838a7f5cfbe00bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "876d3f76_4fceb3aa",
         "filename": "logger/logger.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "81ea1dceac96bca32763c9e0c838a7f5cfbe00bb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20d66d82_40e8c15a",
+        "filename": "logger/logger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-17T17:21:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "876d3f76_4fceb3aa",
+      "range": {
+        "startLine": 383,
+        "startChar": 34,
+        "endLine": 383,
+        "endChar": 61
+      },
+      "revId": "81ea1dceac96bca32763c9e0c838a7f5cfbe00bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
