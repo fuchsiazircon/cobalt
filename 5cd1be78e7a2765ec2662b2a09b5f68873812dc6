@@ -356,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "5011142c_413c84b7",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-17T19:11:31Z",
+      "side": 1,
+      "message": "OK sgtm. So the rules are:\n(i) If you specify max_event_code you cannot use a value greater than than that.\n(ii) If you do not specify max_event_code you can only use one of the explicitly registered values.\n(iii) For the purposes of validation each dimension is assigned a number which is equal to\nmax_event_code+1 if max_event_code is present or else equal to the number of registered values. (In case one dimension has no max_event_code and also no registered values, that dimension is not usable. Maybe that is a validation error by itself? Or else we don\u0027t count that dimension.) The product over all of the dimensions of that number must be at most 1024.\n(iv) I think adding, removing and changing max_event_code values should be allowed subject to\nthe above checks.\n(v) There is an exception to the above rules for SimpleOccurrenceCount metrics. In that case\nthe rule is there must be exactly one dimension and max_event_code must be specified and\nit cannot be changed.",
+      "parentUuid": "0e4da224_f3c3fc1b",
+      "range": {
+        "startLine": 204,
+        "startChar": 11,
+        "endLine": 204,
+        "endChar": 25
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edec6a7e_1be84a86",
         "filename": "config/metric_definition.proto",
         "patchSetId": 10

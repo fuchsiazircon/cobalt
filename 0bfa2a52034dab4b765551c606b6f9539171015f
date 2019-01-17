@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67cf1cde_0eadbbbc",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-17T19:11:31Z",
+      "side": 1,
+      "message": "Suggest new wording for this (and below)\n\n\"Extra user defined-dimensions for this metric. Each dimension consists of an enumerated set of event codes.\"",
+      "range": {
+        "startLine": 88,
+        "startChar": 29,
+        "endLine": 88,
+        "endChar": 67
+      },
+      "revId": "0bfa2a52034dab4b765551c606b6f9539171015f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
