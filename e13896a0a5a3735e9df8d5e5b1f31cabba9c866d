@@ -22,6 +22,30 @@
       "revId": "e13896a0a5a3735e9df8d5e5b1f31cabba9c866d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28bcb5ab_4365ab1c",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-01-18T01:56:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb92b109_f28036d8",
+      "range": {
+        "startLine": 164,
+        "startChar": 48,
+        "endLine": 164,
+        "endChar": 66
+      },
+      "revId": "e13896a0a5a3735e9df8d5e5b1f31cabba9c866d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
