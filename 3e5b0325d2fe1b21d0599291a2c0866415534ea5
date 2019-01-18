@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eae23b89_31914db6",
+        "filename": "logger/logger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-18T00:13:20Z",
+      "side": 1,
+      "message": "Do we have the project name? The project_id is a hash that will be meaningless to the user. The customer ID is not as bad but it would be better to use the customer name also.",
+      "range": {
+        "startLine": 450,
+        "startChar": 45,
+        "endLine": 450,
+        "endChar": 56
+      },
+      "revId": "3e5b0325d2fe1b21d0599291a2c0866415534ea5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
