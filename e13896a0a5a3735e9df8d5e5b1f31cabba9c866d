@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb92b109_f28036d8",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-18T00:06:00Z",
+      "side": 1,
+      "message": "Maybe \"See the documention on GenerateObservations() for a description of the parameters\"",
+      "range": {
+        "startLine": 164,
+        "startChar": 48,
+        "endLine": 164,
+        "endChar": 66
+      },
+      "revId": "e13896a0a5a3735e9df8d5e5b1f31cabba9c866d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
