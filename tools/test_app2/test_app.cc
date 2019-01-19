@@ -28,9 +28,12 @@
 #include "logger/project_context.h"
 #include "logger/status.h"
 #include "util/clearcut/curl_http_client.h"
+#include "util/clock.h"
 #include "util/consistent_proto_store.h"
+#include "util/datetime_util.h"
 #include "util/pem_util.h"
 #include "util/posix_file_system.h"
+#include "util/status.h"
 
 namespace cobalt {
 
@@ -54,8 +57,12 @@ using logger::ProjectContext;
 using logger::Status;
 using util::ConsistentProtoStore;
 using util::EncryptedMessageMaker;
+using util::IncrementingClock;
 using util::PemUtil;
 using util::PosixFileSystem;
+using util::StatusCode;
+using util::SystemClock;
+using util::TimeToDayIndex;
 
 // There are three modes of operation of the Cobalt TestClient program
 // determined by the value of this flag.
@@ -63,7 +70,7 @@ using util::PosixFileSystem;
 // - send-once: The program sends a single Envelope described by flags.
 // - automatic: The program runs forever sending many Envelopes with randomly
 //              generated values.
-DEFINE_string(mode, "interactive",
+DEFINE_string(run_mode, "interactive",
               "This program may be used in 3 modes: 'interactive', "
               "'send-once', 'automatic'");
 
@@ -105,47 +112,59 @@ const std::chrono::seconds kDeadlinePerSendAttempt(60);
 void PrintHelp(std::ostream* ostream) {
   *ostream << "Cobalt command-line testing client" << std::endl;
   *ostream << "----------------------------------" << std::endl;
-  *ostream << "help                     \tPrint this help message."
+  *ostream << "help                           \tPrint this help message."
            << std::endl;
-  *ostream << "log <num> event <index>  \tLog <num> independent copies "
-              "of the event with event_code = <index>"
+  *ostream << "log <num> event <index>        \tLog <num> independent copies "
+              "of the event with event_code = <index>."
            << std::endl;
-  *ostream << "log <num> event_count <index> <component> <duration> <count>"
-           << std::endl
-           << "                         \tLog <num> independent copies of an "
-              "event that has occurred a given number of times."
-           << std::endl
-           << "                         \t- The <index> is the event_code of "
-              "the event."
-           << std::endl
-           << "                         \t- The <component> is the component "
-              "name.  Pass in \"\" if your metric does not use this field."
-           << std::endl
-           << "                         \t- The <duration> specifies the "
-              "period of time over which <count> events occurred.  Pass in 0 "
-           << "if your metric does not use this field." << std::endl
-           << "                         \t- The <count> specifies the number "
-              "of times the event occurred."
-           << std::endl;
+  *ostream
+      << "log <num> event_count <index> <component> <duration> <count>"
+      << std::endl
+      << "                               \tLog <num> independent copies of an "
+         "event that has occurred a given number of times."
+      << std::endl
+      << "                               \t- The <index> is the event_code of "
+         "the event."
+      << std::endl
+      << "                               \t- The <component> is the component "
+         "name.  Pass in \"\" if your metric does not use this field."
+      << std::endl
+      << "                               \t- The <duration> specifies the "
+         "period of time over which <count> events occurred.  Pass in 0 "
+      << "if your metric does not use this field." << std::endl
+      << "                               \t- The <count> specifies the number "
+         "of times the event occurred."
+      << std::endl;
   *ostream << "log <num> custom <part>:<val> <part>:<val>..." << std::endl;
-  *ostream << "                         \tLog <num> independent copies of a "
-           << "custom event." << std::endl;
-  *ostream << "                         \t- Each <part> is an event dimension "
-           << "name." << std::endl;
-  *ostream << "                         \t- Each <val> is an int or string "
-              "value or an index <n> if <val>='index=<n>'."
+  *ostream
+      << "                               \tLog <num> independent copies of a "
+      << "custom event." << std::endl;
+  *ostream
+      << "                               \t- Each <part> is an event dimension "
+      << "name." << std::endl;
+  *ostream
+      << "                               \t- Each <val> is an int or string "
+         "value or an index <n> if <val>='index=<n>'."
+      << std::endl;
+  *ostream << "generate <day>                 \tGenerate and send observations "
+              "for <day> for all locally aggregated reports. <day> may be a "
+              "day index, \'today\', \'today+N\', or \'today-N\'."
            << std::endl;
-  *ostream << "ls                       \tList current values of "
+  *ostream
+      << "reset-aggregation              \tDelete all state related to local "
+         "aggregation."
+      << std::endl;
+  *ostream << "ls                             \tList current values of "
               "parameters."
            << std::endl;
-  *ostream << "send                     \tSend all previously encoded "
+  *ostream << "send                           \tSend all previously encoded "
               "observations and clear the observation cache."
            << std::endl;
-  *ostream << "set metric <name>        \tSet metric." << std::endl;
-  *ostream
-      << "show config              \tDisplay the current Metric definition."
-      << std::endl;
-  *ostream << "quit                     \tQuit." << std::endl;
+  *ostream << "set metric <name>              \tSet metric." << std::endl;
+  *ostream << "show config                    \tDisplay the current "
+              "Metric definition."
+           << std::endl;
+  *ostream << "quit                           \tQuit." << std::endl;
   *ostream << std::endl;
 }
 
@@ -172,18 +191,18 @@ std::string FindCobaltConfigProto(char* argv[]) {
   return path;
 }
 
-// Parses the mode flag.
-TestApp::Mode ParseMode() {
-  if (FLAGS_mode == "interactive") {
+// Parses the run_mode flag.
+TestApp::RunMode ParseRunMode() {
+  if (FLAGS_run_mode == "interactive") {
     return TestApp::kInteractive;
   }
-  if (FLAGS_mode == "send-once") {
+  if (FLAGS_run_mode == "send-once") {
     return TestApp::kSendOnce;
   }
-  if (FLAGS_mode == "automatic") {
+  if (FLAGS_run_mode == "automatic") {
     return TestApp::kAutomatic;
   }
-  LOG(FATAL) << "Unrecognized mode: " << FLAGS_mode;
+  LOG(FATAL) << "Unrecognized run mode: " << FLAGS_run_mode;
 }
 
 // Reads the PEM file at the specified path and writes the contents into
@@ -267,6 +286,10 @@ class RealLoggerFactory : public LoggerFactory {
       std::unique_ptr<SystemDataInterface> system_data);
 
   std::unique_ptr<LoggerInterface> NewLogger() override;
+  size_t ObservationCount() override;
+  void ResetObservationCount() override;
+  void ResetLocalAggregation() override;
+  bool GenerateAggregatedObservations(uint32_t day_index) override;
   bool SendAccumulatedObservations() override;
   const ProjectContext* project_context() override {
     return project_context_.get();
@@ -302,9 +325,7 @@ RealLoggerFactory::RealLoggerFactory(
       shipping_manager_(std::move(shipping_manager)),
       local_aggregate_proto_store_(std::move(local_aggregate_proto_store)),
       obs_history_proto_store_(std::move(obs_history_proto_store)),
-      system_data_(std::move(system_data)) {}
-
-std::unique_ptr<LoggerInterface> RealLoggerFactory::NewLogger() {
+      system_data_(std::move(system_data)) {
   encoder_.reset(
       new Encoder(ClientSecret::GenerateNewSecret(), system_data_.get()));
   observation_writer_.reset(
@@ -313,9 +334,35 @@ std::unique_ptr<LoggerInterface> RealLoggerFactory::NewLogger() {
   event_aggregator_.reset(new EventAggregator(
       encoder_.get(), observation_writer_.get(),
       local_aggregate_proto_store_.get(), obs_history_proto_store_.get()));
+}
+
+std::unique_ptr<LoggerInterface> RealLoggerFactory::NewLogger() {
   return std::unique_ptr<LoggerInterface>(
       new Logger(encoder_.get(), event_aggregator_.get(),
                  observation_writer_.get(), project_context_.get()));
+}
+
+size_t RealLoggerFactory::ObservationCount() {
+  return observation_store_->num_observations_added();
+}
+
+void RealLoggerFactory::ResetObservationCount() {
+  observation_store_->ResetObservationCounter();
+}
+
+// TODO(pesk): also clear the contents of the ConsistentProtoStores if we
+// implement a mode which uses them.
+void RealLoggerFactory::ResetLocalAggregation() {
+  event_aggregator_.reset(new EventAggregator(
+      encoder_.get(), observation_writer_.get(),
+      local_aggregate_proto_store_.get(), obs_history_proto_store_.get()));
+}
+
+bool RealLoggerFactory::GenerateAggregatedObservations(uint32_t day_index) {
+  if (kOK == event_aggregator_->GenerateObservationsNoWorker(day_index)) {
+    return true;
+  }
+  return false;
 }
 
 bool RealLoggerFactory::SendAccumulatedObservations() {
@@ -337,7 +384,7 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(int argc, char* argv[]) {
   std::unique_ptr<ProjectContext> project_context =
       LoadProjectContext(config_bin_proto_path);
 
-  auto mode = ParseMode();
+  auto run_mode = ParseRunMode();
 
   auto analyzer_encryption_scheme = EncryptedMessage::NONE;
   std::string analyzer_public_key_pem = "";
@@ -377,7 +424,7 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(int argc, char* argv[]) {
   // RequestSendSoon().
   auto upload_scheduler = encoder::UploadScheduler(
       encoder::UploadScheduler::kMaxSeconds, std::chrono::seconds(0));
-  if (mode == TestApp::kAutomatic) {
+  if (run_mode == TestApp::kAutomatic) {
     // In automatic mode, let the ShippingManager send to the Shuffler
     // every 10 seconds.
     upload_scheduler = encoder::UploadScheduler(std::chrono::seconds(10),
@@ -397,20 +444,21 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(int argc, char* argv[]) {
       std::move(obs_history_proto_store), std::move(system_data)));
 
   std::unique_ptr<TestApp> test_app(new TestApp(
-      std::move(logger_factory), FLAGS_metric_name, mode, &std::cout));
+      std::move(logger_factory), FLAGS_metric_name, run_mode, &std::cout));
   return test_app;
 }
 
 TestApp::TestApp(std::unique_ptr<LoggerFactory> logger_factory,
-                 const std::string initial_metric_name, Mode mode,
+                 const std::string initial_metric_name, RunMode run_mode,
                  std::ostream* ostream)
-    : mode_(mode),
+    : run_mode_(run_mode),
       logger_factory_(std::move(logger_factory)),
       ostream_(ostream) {
   CHECK(logger_factory_);
   CHECK(logger_factory_->project_context());
   CHECK(ostream_);
   CHECK(SetMetric(initial_metric_name));
+  clock_ = new SystemClock();
 }
 
 bool TestApp::SetMetric(const std::string& metric_name) {
@@ -427,7 +475,7 @@ bool TestApp::SetMetric(const std::string& metric_name) {
 }
 
 void TestApp::Run() {
-  switch (mode_) {
+  switch (run_mode_) {
     case kInteractive:
       CommandLoop();
       break;
@@ -466,6 +514,16 @@ bool TestApp::ProcessCommand(const std::vector<std::string>& command) {
     return true;
   }
 
+  if (command[0] == "generate") {
+    GenerateAggregatedObservations(command);
+    return true;
+  }
+
+  if (command[0] == "reset-aggregation") {
+    ResetLocalAggregation();
+    return true;
+  }
+
   if (command[0] == "ls") {
     ListParameters();
     return true;
@@ -493,6 +551,16 @@ bool TestApp::ProcessCommand(const std::vector<std::string>& command) {
   *ostream_ << "Unrecognized command: " << command[0] << std::endl;
 
   return true;
+}
+
+void TestApp::UseIncrementingClock() {
+  // TODO(pesk)
+  return;
+}
+
+void TestApp::UseSystemClock() {
+  // TODO(pesk)
+  return;
 }
 
 // We know that command[0] = "log"
@@ -688,6 +756,51 @@ void TestApp::LogCustomEvent(uint64_t num_clients,
   *ostream_ << "Done." << std::endl;
 }
 
+// We know that command[0] = "generate"
+void TestApp::GenerateAggregatedObservations(
+    const std::vector<std::string>& command) {
+  if (command.size() > 2) {
+    *ostream_ << "Malformed log command. Expected optional <day> "
+                 "argument after 'generate'."
+              << std::endl;
+    return;
+  }
+  uint32_t day_index;
+  if (command.size() < 2) {
+    day_index = TimeToDayIndex(
+        std::chrono::system_clock::to_time_t(clock_->now()), Metric::UTC);
+  } else if (!ParseDay(command[1], &day_index)) {
+    *ostream_ << "Could not parse argument " << command[1] << " to a day index"
+              << std::endl;
+    return;
+  }
+  GenerateAggregatedObservationsAndSend(day_index);
+  return;
+}
+
+void TestApp::GenerateAggregatedObservationsAndSend(uint32_t day_index) {
+  logger_factory_->NewLogger();
+  logger_factory_->ResetObservationCount();
+  if (logger_factory_->GenerateAggregatedObservations(day_index)) {
+    *ostream_ << "Generated " << logger_factory_->ObservationCount()
+              << " locally aggregated observations for day index " << day_index
+              << std::endl;
+  } else {
+    *ostream_
+        << "Failed to generate locally aggregated observations for day index "
+        << day_index << std::endl;
+    return;
+  }
+  if (!logger_factory_->SendAccumulatedObservations()) {
+    *ostream_ << "Failed to send locally aggregated observations" << std::endl;
+  }
+}
+
+void TestApp::ResetLocalAggregation() {
+  logger_factory_->NewLogger();
+  logger_factory_->ResetLocalAggregation();
+}
+
 void TestApp::ListParameters() {
   std::string metric_name = "No metric set";
   if (current_metric_) {
@@ -735,13 +848,13 @@ void TestApp::Send(const std::vector<std::string>& command) {
   }
 
   if (logger_factory_->SendAccumulatedObservations()) {
-    if (mode_ == TestApp::kInteractive) {
+    if (run_mode_ == TestApp::kInteractive) {
       std::cout << "Send to server succeeded." << std::endl;
     } else {
       VLOG(2) << "Send to server succeeded";
     }
   } else {
-    if (mode_ == TestApp::kInteractive) {
+    if (run_mode_ == TestApp::kInteractive) {
       std::cout << "Send to server failed." << std::endl;
     } else {
       LOG(ERROR) << "Send to server failed.";
@@ -776,7 +889,7 @@ bool TestApp::ParseNonNegativeInt(const std::string& str, bool complain,
   char c;
   if (*x == -1 || iss.fail() || iss.get(c)) {
     if (complain) {
-      if (mode_ == kInteractive) {
+      if (run_mode_ == kInteractive) {
         *ostream_ << "Expected non-negative integer instead of " << str << "."
                   << std::endl;
       } else {
@@ -796,7 +909,7 @@ bool TestApp::ParseInt(const std::string& str, bool complain, int64_t* x) {
   char c;
   if (*x == 0 || iss.fail() || iss.get(c)) {
     if (complain) {
-      if (mode_ == kInteractive) {
+      if (run_mode_ == kInteractive) {
         *ostream_ << "Expected positive integer instead of " << str << "."
                   << std::endl;
       } else {
@@ -823,7 +936,7 @@ bool TestApp::ParseIndex(const std::string& str, uint32_t* index) {
   char c;
   if (iss.fail() || iss.get(c) || possible_index < 0 ||
       possible_index > UINT32_MAX) {
-    if (mode_ == kInteractive) {
+    if (run_mode_ == kInteractive) {
       *ostream_ << "Expected small non-negative integer instead of "
                 << index_string << "." << std::endl;
     } else {
@@ -836,9 +949,73 @@ bool TestApp::ParseIndex(const std::string& str, uint32_t* index) {
   return true;
 }
 
-// Parses a string of the form <part>:<value> and writes <part> into |part_name|
-// and <value> into |value|.
-// Returns true if and only if this succeeds.
+bool TestApp::ParseDay(const std::string& str, uint32_t* day_index) {
+  CHECK(index);
+  if (str.size() < 5) {
+    return false;
+  }
+  if (str.substr(0, 4) != "day=") {
+    *ostream_ << "Expected prefix 'day='." << std::endl;
+    return false;
+  }
+  auto day_string = str.substr(4);
+
+  // Handle the case where |day_string| is "today", "today+N", or "today-N".
+  if (day_string.size() >= 5 && day_string.substr(0, 5) == "today") {
+    auto current_day_index = TimeToDayIndex(
+        std::chrono::system_clock::to_time_t(clock_->now()), Metric::UTC);
+    if (day_string.size() == 5) {
+      *day_index = current_day_index;
+      return true;
+    }
+
+    if (day_string.size() > 6) {
+      int64_t offset;
+      if (!ParseNonNegativeInt(day_string.substr(6), true, &offset)) {
+        return false;
+      }
+      auto modifier = day_string.substr(5, 1);
+      if (modifier == "+") {
+        *day_index = (current_day_index + offset);
+        return true;
+      } else if (modifier == "-") {
+        if (offset > current_day_index) {
+          *ostream_
+              << "Negative offset cannot be larger than the current day index"
+              << std::endl;
+          return false;
+        }
+        *day_index = (current_day_index - offset);
+        return true;
+      } else {
+        return false;
+      }
+    }
+  }
+
+  // Handle the case where |day_string| is an integer.
+  std::istringstream iss(day_string);
+  int64_t possible_day_index;
+  iss >> possible_day_index;
+  char c;
+  if (iss.fail() || iss.get(c) || possible_day_index < 0 ||
+      possible_day_index > UINT32_MAX) {
+    if (run_mode_ == kInteractive) {
+      *ostream_ << "Expected small non-negative integer instead of "
+                << day_string << "." << std::endl;
+    } else {
+      LOG(ERROR) << "Expected small non-negative integer instead of  "
+                 << day_string;
+    }
+    return false;
+  }
+  *day_index = possible_day_index;
+  return true;
+}
+
+// Parses a string of the form <part>:<value> and writes <part> into
+// |part_name| and <value> into |value|. Returns true if and only if this
+// succeeds.
 bool TestApp::ParsePartValuePair(const std::string& pair,
                                  std::string* part_name, std::string* value) {
   CHECK(part_name);

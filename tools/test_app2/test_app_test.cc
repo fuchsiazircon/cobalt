@@ -60,6 +60,23 @@ metric {
   }
 }
 
+metric {
+  metric_name: "FeaturesActive"
+  metric_type: EVENT_OCCURRED
+  customer_id: 1
+  project_id: 1
+  id: 3
+  max_event_code: 9
+  reports: {
+    report_name: "FeaturesActiveUniqueDevices"
+    id: 301
+    report_type: UNIQUE_N_DAY_ACTIVES
+    local_privacy_noise_level: SMALL
+    window_size: 1
+    window_size: 7
+  }
+}
+
 )";
 
 bool PopulateMetricDefinitions(MetricDefinitions* metric_definitions) {
@@ -74,6 +91,15 @@ class TestLoggerFactory : public LoggerFactory {
   std::unique_ptr<LoggerInterface> NewLogger() override;
 
   const ProjectContext* project_context() override;
+
+  size_t ObservationCount() override;
+
+  void ResetObservationCount() override;
+
+  void ResetLocalAggregation() override;
+
+  bool GenerateAggregatedObservations(uint32_t day_index) override;
+
   bool SendAccumulatedObservations() override;
 
  private:
@@ -89,6 +115,16 @@ std::unique_ptr<LoggerInterface> TestLoggerFactory::NewLogger() {
 
 const ProjectContext* TestLoggerFactory::project_context() {
   return project_context_;
+}
+
+size_t TestLoggerFactory::ObservationCount() { return 0; }
+
+void TestLoggerFactory::ResetObservationCount() { return; }
+
+void TestLoggerFactory::ResetLocalAggregation() { return; }
+
+bool TestLoggerFactory::GenerateAggregatedObservations(uint32_t day_index) {
+  return true;
 }
 
 bool TestLoggerFactory::SendAccumulatedObservations() { return true; }
