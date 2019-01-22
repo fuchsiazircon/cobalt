@@ -11,11 +11,14 @@ const uint32_t kTheOtherMetricNameMetricId = 200;
 const uint32_t kEventGroupsMetricId = 300;
 
 // Enum for the_other_metric_name (EventCode)
-enum class TheOtherMetricNameEventCode {
+namespace the_other_metric_name_event_code_scope {
+enum Enum {
   AnEvent = 0,
   AnotherEvent = 1,
   AThirdEvent = 2,
 };
+}  // the_other_metric_name_event_code_scope
+typedef the_other_metric_name_event_code_scope::Enum TheOtherMetricNameEventCode;
 const TheOtherMetricNameEventCode TheOtherMetricNameEventCode_AnEvent = TheOtherMetricNameEventCode::AnEvent;
 const TheOtherMetricNameEventCode TheOtherMetricNameEventCode_AnotherEvent = TheOtherMetricNameEventCode::AnotherEvent;
 const TheOtherMetricNameEventCode TheOtherMetricNameEventCode_AThirdEvent = TheOtherMetricNameEventCode::AThirdEvent;
