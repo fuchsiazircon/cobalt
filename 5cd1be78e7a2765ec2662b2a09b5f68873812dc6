@@ -380,6 +380,30 @@
     },
     {
       "key": {
+        "uuid": "b77d62cd_8caf7687",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-22T18:37:28Z",
+      "side": 1,
+      "message": "Done. I\u0027ve documented these rules in the proto.",
+      "parentUuid": "5011142c_413c84b7",
+      "range": {
+        "startLine": 204,
+        "startChar": 11,
+        "endLine": 204,
+        "endChar": 25
+      },
+      "revId": "5cd1be78e7a2765ec2662b2a09b5f68873812dc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edec6a7e_1be84a86",
         "filename": "config/metric_definition.proto",
         "patchSetId": 10
