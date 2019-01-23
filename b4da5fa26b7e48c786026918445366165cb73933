@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eae6a05_6e98ec7a",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-23T23:19:39Z",
+      "side": 1,
+      "message": "This phrase is no longer necessary.",
+      "range": {
+        "startLine": 119,
+        "startChar": 32,
+        "endLine": 119,
+        "endChar": 75
+      },
+      "revId": "b4da5fa26b7e48c786026918445366165cb73933",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
