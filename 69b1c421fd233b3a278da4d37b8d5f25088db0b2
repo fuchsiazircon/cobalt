@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7087fd44_5f420d7d",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-23T16:05:39Z",
+      "side": 1,
+      "message": "The help string doesn\u0027t distinguish the different types of metrics. I notice that\nthe help text for some of the existing commands above also does not. Can you fix\nthose too please? Let\u0027s switch all of the help text to mention the metric type.\n\nSo how about something like\n\nlog \u003cnum\u003e independent copies of an ELAPSED_TIME event.",
+      "range": {
+        "startLine": 136,
+        "startChar": 14,
+        "endLine": 136,
+        "endChar": 63
+      },
+      "revId": "69b1c421fd233b3a278da4d37b8d5f25088db0b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
