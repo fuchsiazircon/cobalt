@@ -274,13 +274,16 @@ Status Logger::LogEvent(uint32_t metric_id, uint32_t event_code) {
                            &event_record);
 }
 
-Status Logger::LogEventCount(uint32_t metric_id, uint32_t event_code,
+Status Logger::LogEventCount(uint32_t metric_id,
+                             std::vector<uint32_t> event_codes,
                              const std::string& component,
                              int64_t period_duration_micros, uint32_t count) {
   internal_metrics_->LoggerCalled(LoggerCallsMadeEventCode::LogEventCount);
   EventRecord event_record;
   auto* count_event = event_record.event->mutable_count_event();
-  count_event->add_event_code(event_code);
+  for (auto event_code : event_codes) {
+    count_event->add_event_code(event_code);
+  }
   count_event->set_component(component);
   count_event->set_period_duration_micros(period_duration_micros);
   count_event->set_count(count);
@@ -289,13 +292,16 @@ Status Logger::LogEventCount(uint32_t metric_id, uint32_t event_code,
                            &event_record);
 }
 
-Status Logger::LogElapsedTime(uint32_t metric_id, uint32_t event_code,
+Status Logger::LogElapsedTime(uint32_t metric_id,
+                              std::vector<uint32_t> event_codes,
                               const std::string& component,
                               int64_t elapsed_micros) {
   internal_metrics_->LoggerCalled(LoggerCallsMadeEventCode::LogElapsedTime);
   EventRecord event_record;
   auto* elapsed_time_event = event_record.event->mutable_elapsed_time_event();
-  elapsed_time_event->add_event_code(event_code);
+  for (auto event_code : event_codes) {
+    elapsed_time_event->add_event_code(event_code);
+  }
   elapsed_time_event->set_component(component);
   elapsed_time_event->set_elapsed_micros(elapsed_micros);
   auto event_logger = std::make_unique<ElapsedTimeEventLogger>(this);
@@ -303,12 +309,15 @@ Status Logger::LogElapsedTime(uint32_t metric_id, uint32_t event_code,
                            &event_record);
 }
 
-Status Logger::LogFrameRate(uint32_t metric_id, uint32_t event_code,
+Status Logger::LogFrameRate(uint32_t metric_id,
+                            std::vector<uint32_t> event_codes,
                             const std::string& component, float fps) {
   internal_metrics_->LoggerCalled(LoggerCallsMadeEventCode::LogFrameRate);
   EventRecord event_record;
   auto* frame_rate_event = event_record.event->mutable_frame_rate_event();
-  frame_rate_event->add_event_code(event_code);
+  for (auto event_code : event_codes) {
+    frame_rate_event->add_event_code(event_code);
+  }
   frame_rate_event->set_component(component);
   frame_rate_event->set_frames_per_1000_seconds(std::round(fps * 1000.0));
   auto event_logger = std::make_unique<FrameRateEventLogger>(this);
@@ -316,12 +325,15 @@ Status Logger::LogFrameRate(uint32_t metric_id, uint32_t event_code,
                            &event_record);
 }
 
-Status Logger::LogMemoryUsage(uint32_t metric_id, uint32_t event_code,
+Status Logger::LogMemoryUsage(uint32_t metric_id,
+                              std::vector<uint32_t> event_codes,
                               const std::string& component, int64_t bytes) {
   internal_metrics_->LoggerCalled(LoggerCallsMadeEventCode::LogMemoryUsage);
   EventRecord event_record;
   auto* memory_usage_event = event_record.event->mutable_memory_usage_event();
-  memory_usage_event->add_event_code(event_code);
+  for (auto event_code : event_codes) {
+    memory_usage_event->add_event_code(event_code);
+  }
   memory_usage_event->set_component(component);
   memory_usage_event->set_bytes(bytes);
   auto event_logger = std::make_unique<MemoryUsageEventLogger>(this);
@@ -329,13 +341,16 @@ Status Logger::LogMemoryUsage(uint32_t metric_id, uint32_t event_code,
                            &event_record);
 }
 
-Status Logger::LogIntHistogram(uint32_t metric_id, uint32_t event_code,
+Status Logger::LogIntHistogram(uint32_t metric_id,
+                               std::vector<uint32_t> event_codes,
                                const std::string& component,
                                HistogramPtr histogram) {
   internal_metrics_->LoggerCalled(LoggerCallsMadeEventCode::LogIntHistogram);
   EventRecord event_record;
   auto* int_histogram_event = event_record.event->mutable_int_histogram_event();
-  int_histogram_event->add_event_code(event_code);
+  for (auto event_code : event_codes) {
+    int_histogram_event->add_event_code(event_code);
+  }
   int_histogram_event->set_component(component);
   int_histogram_event->mutable_buckets()->Swap(histogram.get());
   auto event_logger = std::make_unique<IntHistogramEventLogger>(this);
