@@ -241,8 +241,7 @@ message MetricDefinition {
     // human-readable labels for the codes. It is OK to add new elements to this
     // map or to change the spelling of labels after data collection has
     // started. It is not OK to change the meaning of any of the codes.
-    map<uint32, string> event_codes = 2
-        [(cobalt_options).hide_on_client = true];
+    map<uint32, string> event_codes = 2;
 
     // max_event_code is the maximal value for any event in this dimension.
     // Subject to the following rules:
