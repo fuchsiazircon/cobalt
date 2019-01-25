@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d451bb7a_fff2d9c6",
+        "filename": "logger/project_context.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-01-25T20:33:48Z",
+      "side": 1,
+      "message": "Should this instead return a util::Status(StatusCode::INVALID_ARGUMENT, \"no project_configs supplied\") instead?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 25
+      },
+      "revId": "3dcab3934678a2c18fcc15ba3ab2fba4e877078e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
