@@ -449,5 +449,50 @@ TEST_F(EncoderTest, EncodeUniqueActivesObservation) {
                     .size());
 }
 
+TEST_F(EncoderTest, EncodePerDeviceCountObservation) {
+  const char kMetricName[] = "ConnectionFailures";
+  const char kReportName[] = "ConnectionFailures_PerDeviceCount";
+  const uint32_t kExpectedMetricId = 10;
+  const uint32_t kExpectedReportId = 101;
+  const uint32_t kDayIndex = 111;
+  const char kComponent[] = "Some Component";
+  const uint32_t kEventCode = 0;
+  const int64_t kCount = 1728;
+  const uint32_t kWindowSize = 7;
+  auto pair = GetMetricAndReport(kMetricName, kReportName);
+
+  auto result = encoder_->EncodePerDeviceCountObservation(
+      project_context_->RefMetric(pair.first), pair.second, kDayIndex,
+      kComponent, kEventCode, kCount, kWindowSize);
+  CheckResult(result, kExpectedMetricId, kExpectedReportId, kDayIndex);
+  // In the SystemProfile only the OS and ARCH should be set.
+  CheckSystemProfile(result, SystemProfile::FUCHSIA, SystemProfile::ARM_64, "",
+                     "");
+  ASSERT_TRUE(result.observation->has_per_device_count());
+  EXPECT_EQ(kWindowSize, result.observation->per_device_count().window_size());
+  ASSERT_TRUE(result.observation->per_device_count().has_integer_event_obs());
+  auto integer_obs = result.observation->per_device_count().integer_event_obs();
+  EXPECT_EQ(kEventCode, integer_obs.event_code());
+  EXPECT_EQ(32u, integer_obs.component_name_hash().size());
+  EXPECT_EQ(kCount, integer_obs.value());
+}
+
+TEST_F(EncoderTest, EncodeReportDeviceCountObservation) {
+  const char kMetricName[] = "ConnectionFailures";
+  const char kReportName[] = "ConnectionFailures_PerDeviceCount";
+  const uint32_t kExpectedMetricId = 10;
+  const uint32_t kExpectedReportId = 101;
+  const uint32_t kDayIndex = 111;
+  auto pair = GetMetricAndReport(kMetricName, kReportName);
+
+  auto result = encoder_->EncodeReportDeviceCountObservation(
+      project_context_->RefMetric(pair.first), pair.second, kDayIndex);
+  CheckResult(result, kExpectedMetricId, kExpectedReportId, kDayIndex);
+  // In the SystemProfile only the OS and ARCH should be set.
+  CheckSystemProfile(result, SystemProfile::FUCHSIA, SystemProfile::ARM_64, "",
+                     "");
+  ASSERT_TRUE(result.observation->has_report_device_count());
+}
+
 }  // namespace logger
 }  // namespace cobalt
