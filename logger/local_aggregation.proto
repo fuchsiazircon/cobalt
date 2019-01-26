@@ -109,7 +109,7 @@ message AggregatedObservationHistoryStore {
 message AggregatedObservationHistory {
   oneof type {
     UniqueActivesObservationHistory unique_actives_history = 1;
-    PerDeviceCountObservationHistory count_history = 2;
+    PerDeviceCountObservationHistory per_device_count_history = 2;
   }
 }
 
@@ -119,8 +119,17 @@ message UniqueActivesObservationHistory {
 }
 
 message PerDeviceCountObservationHistory {
-  // Keyed by component string.
+  // The history of PerDeviceCount Observations. Keyed by component string.
   map<string, HistoryByEventCode> by_component = 1;
+  // The history of ReportDeviceCount Observations for this report.
+  HistoryByWindowSize report_device_count_history = 2;
+}
+
+message ReportDeviceCountObservationHistory {
+  // Keyed by window size. The value at a window size is the latest day index
+  // for which an Observation has been generated for this report and window
+  // size.
+  map<uint32, uint32> by_window_size = 1;
 }
 
 message HistoryByEventCode {
