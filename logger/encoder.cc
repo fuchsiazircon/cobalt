@@ -272,6 +272,35 @@ Encoder::Result Encoder::EncodeUniqueActivesObservation(
   return result;
 }
 
+Encoder::Result Encoder::EncodePerDeviceCountObservation(
+    MetricRef metric, const ReportDefinition* report, uint32_t day_index,
+    const std::string component, uint32_t event_code, int64_t count,
+    uint32_t window_size) const {
+  auto result = MakeObservation(metric, report, day_index);
+  auto integer_event_result = EncodeIntegerEventObservation(
+      metric, report, day_index, event_code, component, count);
+  if (integer_event_result.status != kOK) {
+    result.status = integer_event_result.status;
+    return result;
+  }
+  auto* observation = result.observation.get();
+  auto* count_observation = observation->mutable_per_device_count();
+  count_observation->set_window_size(window_size);
+  count_observation->mutable_integer_event_obs()->Swap(
+      integer_event_result.observation->mutable_numeric_event());
+  return result;
+}
+
+Encoder::Result Encoder::EncodeReportDeviceCountObservation(
+    MetricRef metric, const ReportDefinition* report, uint32_t day_index,
+    uint32_t window_size) const {
+  auto result = MakeObservation(metric, report, day_index);
+  auto* observation = result.observation.get();
+  auto* count_observation = observation->mutable_report_device_count();
+  count_observation->set_window_size(window_size);
+  return result;
+}
+
 Encoder::Result Encoder::EncodeNullBasicRapporObservation(
     MetricRef metric, const ReportDefinition* report, uint32_t day_index,
     uint32_t num_categories) const {
