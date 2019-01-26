@@ -22,6 +22,30 @@
       "revId": "3dcab3934678a2c18fcc15ba3ab2fba4e877078e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73d5b60c_aeb0fb6f",
+        "filename": "logger/project_context.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-26T15:46:57Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "d451bb7a_fff2d9c6",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 25
+      },
+      "revId": "3dcab3934678a2c18fcc15ba3ab2fba4e877078e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
