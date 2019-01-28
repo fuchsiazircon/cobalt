@@ -259,6 +259,10 @@ message MetricDefinition {
     //    above rules are not violated.
     // 5. For metrics of the type EVENT_OCCURRED, there may be only 1 dimension.
     uint32 max_event_code = 3;
+
+    // Enables soft transitions in the source_generator. Will generate enums for
+    // this dimension, as well as enums as if this was a legacy event_codes map.
+    bool also_treat_as_legacy = 4;
   }
 
   // A list of MetricDimensions.
@@ -330,7 +334,9 @@ message MetricDefinition {
     ReleaseStage max_release_stage = 4;
 
     // If 'also_log_locally' is true, Cobalt will log it when it receives events
-    // associated with this metric.
+    // associated with this metric. This is only a temporary field, and will
+    // only work if there is only a single metric_dimension. TODO(zmbush):
+    // Remove once metric_dimension migration is complete.
     bool also_log_locally = 5;
   }
   Metadata meta_data = 11;
