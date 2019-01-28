@@ -126,7 +126,11 @@ float RapporConfigHelper::ProbBitFlip(const ReportDefinition& report_definition,
 
 size_t RapporConfigHelper::BasicRapporNumCategories(
     const MetricDefinition& metric_definition) {
-  return metric_definition.max_event_code() + 1;
+  if (metric_definition.metric_dimensions_size() > 0) {
+    return metric_definition.metric_dimensions(0).max_event_code() + 1;
+  } else {
+    return 1;
+  }
 }
 
 size_t RapporConfigHelper::StringRapporNumCohorts(
