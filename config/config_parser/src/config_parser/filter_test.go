@@ -29,12 +29,19 @@ var filterTests = []struct {
 	{
 		before: &config.MetricDefinition{
 			MetricName: "A Metric!",
-			EventCodes: map[uint32]string{
-				0: "An event code",
+			MetricDimensions: []*config.MetricDefinition_MetricDimension{
+				&config.MetricDefinition_MetricDimension{
+					EventCodes: map[uint32]string{
+						0: "An event code",
+					},
+				},
 			},
 		},
 		after: &config.MetricDefinition{
 			MetricName: "A Metric!",
+			MetricDimensions: []*config.MetricDefinition_MetricDimension{
+				&config.MetricDefinition_MetricDimension{},
+			},
 		},
 	},
 
@@ -57,8 +64,12 @@ var filterTests = []struct {
 							Metrics: []*config.MetricDefinition{
 								&config.MetricDefinition{
 									MetricName: "A Metric!",
-									EventCodes: map[uint32]string{
-										0: "An event code",
+									MetricDimensions: []*config.MetricDefinition_MetricDimension{
+										&config.MetricDefinition_MetricDimension{
+											EventCodes: map[uint32]string{
+												0: "An event code",
+											},
+										},
 									},
 								},
 							},
@@ -75,6 +86,9 @@ var filterTests = []struct {
 							Metrics: []*config.MetricDefinition{
 								&config.MetricDefinition{
 									MetricName: "A Metric!",
+									MetricDimensions: []*config.MetricDefinition_MetricDimension{
+										&config.MetricDefinition_MetricDimension{},
+									},
 								},
 							},
 						},
