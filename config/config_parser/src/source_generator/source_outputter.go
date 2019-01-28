@@ -177,12 +177,14 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 	so.writeIdConstants("Metric", metrics)
 
 	for _, metric := range c.Customers[0].Projects[0].Metrics {
+		/* DO NOT SUBMIT
 		events := make(map[uint32]string)
 		// TODO(zmbush): Remove once EventCodes deprecation is complete.
 		for value, name := range metric.EventCodes {
 			events[value] = name
 		}
 		so.writeEnum(metric.MetricName, "EventCode", events)
+		*/
 
 		if len(metric.MetricDimensions) > 0 {
 			for i, md := range metric.MetricDimensions {
@@ -194,10 +196,10 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 				if md.Dimension != "" {
 					varname = "MetricDimension" + md.Dimension
 				}
-				so.writeEnum(metric.MetricName, varname, events)
 				if md.AlsoTreatAsLegacy {
 					so.writeEnum(metric.MetricName, "EventCode", events)
 				}
+				so.writeEnum(metric.MetricName, varname, events)
 			}
 		}
 	}
