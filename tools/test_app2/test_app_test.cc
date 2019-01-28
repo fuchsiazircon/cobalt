@@ -38,7 +38,9 @@ metric {
   customer_id: 1
   project_id: 1
   id: 1
-  max_event_code: 100
+  metric_dimensions: {
+    max_event_code: 100
+  }
   reports: {
     report_name: "ErrorCountsByType"
     id: 123
@@ -326,11 +328,11 @@ TEST_F(TestAppTest, ParseIndex) {
   uint32_t x;
   // Test basic valid inputs.
   EXPECT_TRUE(test_app_->ParseIndex("index=1", &x));
-  EXPECT_EQ(x, (uint32_t) 1);
+  EXPECT_EQ(x, (uint32_t)1);
   EXPECT_TRUE(test_app_->ParseIndex("index=503", &x));
-  EXPECT_EQ(x, (uint32_t) 503);
+  EXPECT_EQ(x, (uint32_t)503);
   EXPECT_TRUE(test_app_->ParseIndex("index=1534", &x));
-  EXPECT_EQ(x, (uint32_t) 1534);
+  EXPECT_EQ(x, (uint32_t)1534);
   ClearOutput();
 
   // Input should contain 'index='.
