@@ -98,7 +98,9 @@ metric {
   customer_id: 1
   project_id: 1
   id: 1
-  max_event_code: 100
+  metric_dimensions: {
+    max_event_code: 100
+  }
   reports: {
     report_name: "ErrorCountsByCode"
     id: 123
@@ -245,7 +247,9 @@ metric {
   customer_id: 1
   project_id: 1
   id: 9
-  max_event_code: 1
+  metric_dimensions: {
+    max_event_code: 1
+  }
   reports: {
     report_name: "DeviceBoots_UniqueDevices"
     id: 91
@@ -261,7 +265,9 @@ metric {
   customer_id: 1
   project_id: 1
   id: 10
-  max_event_code: 4
+  metric_dimensions: {
+    max_event_code: 4
+  }
   reports: {
     report_name: "FeaturesActive_UniqueDevices"
     id: 201
@@ -279,7 +285,9 @@ metric {
   customer_id: 1
   project_id: 1
   id: 11
-  max_event_code: 4
+  metric_dimensions: {
+    max_event_code: 4
+  }
   reports: {
     report_name: "SomeEventsOccurred_SimpleCount"
     id: 301
@@ -332,7 +340,9 @@ metric {
   customer_id: 1
   project_id: 1
   id: 9
-  max_event_code: 1
+  metric_dimensions: {
+    max_event_code: 1
+  }
   reports: {
     report_name: "DeviceBoots_UniqueDevices"
     id: 91
@@ -348,7 +358,9 @@ metric {
   customer_id: 1
   project_id: 1
   id: 10
-  max_event_code: 4
+  metric_dimensions: {
+    max_event_code: 4
+  }
   reports: {
     report_name: "SomeFeaturesActive_UniqueDevices"
     id: 201
@@ -366,7 +378,9 @@ metric {
   customer_id: 1
   project_id: 1
   id: 11
-  max_event_code: 4
+  metric_dimensions: {
+    max_event_code: 4
+  }
   reports: {
     report_name: "SomeEventsOccurred_SimpleCount"
     id: 301
