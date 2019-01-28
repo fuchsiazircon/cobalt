@@ -625,9 +625,11 @@ Encoder::Result EventLogger::BadReportType(const MetricDefinition& metric,
 Status OccurrenceEventLogger::ValidateEvent(const EventRecord& event_record) {
   CHECK(event_record.event->has_occurrence_event());
   const auto& occurrence_event = event_record.event->occurrence_event();
-  if (occurrence_event.event_code() > event_record.metric->max_event_code()) {
+  if (occurrence_event.event_code() >
+      event_record.metric->metric_dimensions(0).max_event_code()) {
     LOG(ERROR) << "The event_code " << occurrence_event.event_code()
-               << " exceeds " << event_record.metric->max_event_code()
+               << " exceeds "
+               << event_record.metric->metric_dimensions(0).max_event_code()
                << ", the max_event_code for Metric "
                << MetricDebugString(*event_record.metric) << " in project "
                << project_context()->DebugString() << ".";
