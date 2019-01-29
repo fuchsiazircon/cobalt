@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a63764b_b2b50a9d",
+        "filename": "algorithms/rappor/rappor_config_helper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-29T01:13:08Z",
+      "side": 1,
+      "message": "Please add a comment explaining that this type of metric can only have one dimension. And LOG(ERROR) if there is more than one dimension? Also a repeated proto field can be empty. We need to check for that everywhere.",
+      "range": {
+        "startLine": 129,
+        "startChar": 28,
+        "endLine": 129,
+        "endChar": 47
+      },
+      "revId": "085f163b06ccba39fdd73b7a20aede3c30123792",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7746d0d_1337a5fa",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-29T01:13:08Z",
+      "side": 1,
+      "message": "Is this field intended only to be used temporarily during the transition? If so please say so and add a TODO to remove it. Also what will you do if this is set true in two different dimensions?",
+      "range": {
+        "startLine": 259,
+        "startChar": 58,
+        "endLine": 259,
+        "endChar": 79
+      },
+      "revId": "085f163b06ccba39fdd73b7a20aede3c30123792",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b333ffd3_f8c7d660",
+        "filename": "logger/logger.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-29T01:13:08Z",
+      "side": 1,
+      "message": "We might as well start to do some of that now in this CL. Make sure there is exactly one dimension before you access dimension (0).",
+      "revId": "085f163b06ccba39fdd73b7a20aede3c30123792",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
