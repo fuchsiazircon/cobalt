@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f78c07cf_ae4250e5",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-29T19:40:58Z",
+      "side": 1,
+      "message": "How about\n\nAllows users of Cobalt to define custom Metrics with custom semantics\nand multiple parts, each with their own data type. A metric of this type\nis associated with a protocol buffer definition and proto messages of that\ntype will be populated with the data logged for this metric. The semantics of\nthe Metric and its parts should be specified in the .proto file. Each event\nlogged for this Metric must have parts with names and types that corresponding to\nthe fields of the associated proto.",
+      "range": {
+        "startLine": 212,
+        "startChar": 7,
+        "endLine": 214,
+        "endChar": 72
+      },
+      "revId": "a59b824439e6a028f1067adaed56612061617558",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63a1149e_6bccc2e9",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-29T19:40:58Z",
+      "side": 1,
+      "message": "Given the suggestion for the comment above, for here how about:\n\nThe fully qualified name of the protobuf associated with this Metric.",
+      "revId": "a59b824439e6a028f1067adaed56612061617558",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4347da_da524600",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-29T19:40:58Z",
+      "side": 1,
+      "message": "How about:\n\nThe fully qualified name of the type of protobuf message that",
+      "range": {
+        "startLine": 220,
+        "startChar": 62,
+        "endLine": 221,
+        "endChar": 29
+      },
+      "revId": "a59b824439e6a028f1067adaed56612061617558",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
