@@ -217,7 +217,8 @@ message MetricDefinition {
     //   vector<CustomEventValue> event_values # Named, typed values
     //
     // MetricDefinition fields:
-    // - parts # The definition of the names and types of the parts.
+    // - proto_name # The fully qualified name of the protobuf this metric
+    //                tracks.
     //
     // Compatible report types:
     // - CUSTOM_RAW_DUMP
