@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d3388f9_7baec412",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-01-30T03:13:24Z",
+      "side": 1,
+      "message": "Minor optimization to avoid creating the ObservationMetadata twice:\n\nauto result \u003d EncodeIntegerEventObservation();\nauto* integer_event_observation \u003d result.observation-\u003erelease_numeric_event();\nauto* count_observation \u003d result.observation-\u003emutable_per_device_count();\ncount_observation-\u003eset_allocated_integer_event_obs(integer_event_observation);",
+      "revId": "7877c4ecd182d8edfd07132a7610f248afd8f801",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
