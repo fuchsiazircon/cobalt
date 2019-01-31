@@ -39,7 +39,7 @@ class AnalyzerConfigManager {
   // Constructor.
   // |config| is the initial configuration to be held.
   // |cobalt_config_proto_path| is the path on disk where the serialized
-  // CobaltConfig is to be stored.
+  // CobaltRegistry is to be stored.
   // |config_update_repository_url| is the url for a git repository containing
   // cobalt configuration information. It is parsed using config_parser. See
   // the documentation for config_parser to understand the format of the repo.
@@ -49,9 +49,9 @@ class AnalyzerConfigManager {
                         std::string config_update_repository_url,
                         std::string config_parser_bin_path);
 
-  // Reads the configuration from a file containing a serialized CobaltConfig.
+  // Reads the configuration from a file containing a serialized CobaltRegistry.
   static std::unique_ptr<AnalyzerConfig>
-  ReadConfigFromSerializedCobaltConfigFile(std::string config_path);
+  ReadConfigFromSerializedCobaltRegistryFile(std::string config_path);
 
   std::shared_ptr<AnalyzerConfig> ptr_;
   // This mutex protects ptr_. A thread dereferencing or updating ptr_ should
