@@ -16,6 +16,24 @@
       "revId": "7877c4ecd182d8edfd07132a7610f248afd8f801",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bec149c7_9222dcf3",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-01-31T01:00:34Z",
+      "side": 1,
+      "message": "Thanks! Done.",
+      "parentUuid": "1d3388f9_7baec412",
+      "revId": "7877c4ecd182d8edfd07132a7610f248afd8f801",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
