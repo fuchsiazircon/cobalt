@@ -25,7 +25,7 @@ namespace cobalt {
 namespace config {
 
 DEFINE_string(cobalt_config_proto_path, "",
-              "Location on disk of the serialized CobaltConfig proto from "
+              "Location on disk of the serialized CobaltRegistry proto from "
               "which the Report Master's configuration is to be read.");
 DEFINE_string(config_update_repository_url, "",
               "URL to a git repository containing a cobalt configuration in "
@@ -39,7 +39,7 @@ DEFINE_string(config_parser_bin_path, "/usr/local/bin/config_parser",
 // Stackdriver metric constants
 namespace {
 const char kUpdateFailure[] = "analyzer-config-manager-update-failure";
-const char kReadConfigFromCobaltConfigFileFailure[] =
+const char kReadConfigFromCobaltRegistryFileFailure[] =
     "analyzer-config-manager-read-config-from-cobalt-config-file-failure";
 }  // namespace
 
@@ -72,10 +72,10 @@ AnalyzerConfigManager::CreateFromFlagsOrDie() {
         new AnalyzerConfigManager(std::move(config)));
   }
 
-  // If a file containing a serialized CobaltConfig is specified, we load the
+  // If a file containing a serialized CobaltRegistry is specified, we load the
   // initial configuration from that file.
   auto config =
-      ReadConfigFromSerializedCobaltConfigFile(FLAGS_cobalt_config_proto_path);
+      ReadConfigFromSerializedCobaltRegistryFile(FLAGS_cobalt_config_proto_path);
   if (!config) {
     LOG(FATAL) << "Could not load the initial configuration.";
   }
@@ -152,7 +152,7 @@ bool AnalyzerConfigManager::Update(unsigned int timeout_seconds) {
             << update_repository_path_;
 
   auto config =
-      ReadConfigFromSerializedCobaltConfigFile(cobalt_config_proto_path_);
+      ReadConfigFromSerializedCobaltRegistryFile(cobalt_config_proto_path_);
   std::lock_guard<std::mutex> lock(m_);
   ptr_.reset(config.release());
 
@@ -161,26 +161,26 @@ bool AnalyzerConfigManager::Update(unsigned int timeout_seconds) {
 }
 
 std::unique_ptr<AnalyzerConfig>
-AnalyzerConfigManager::ReadConfigFromSerializedCobaltConfigFile(
+AnalyzerConfigManager::ReadConfigFromSerializedCobaltRegistryFile(
     std::string config_path) {
   std::ifstream config_file_stream;
   config_file_stream.open(config_path);
   if (!config_file_stream) {
-    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kReadConfigFromCobaltConfigFileFailure)
+    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kReadConfigFromCobaltRegistryFileFailure)
         << "Could not open config proto: " << config_path;
     return nullptr;
   }
 
-  CobaltConfig cobalt_config;
+  CobaltRegistry cobalt_config;
   if (!cobalt_config.ParseFromIstream(&config_file_stream)) {
-    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kReadConfigFromCobaltConfigFileFailure)
+    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kReadConfigFromCobaltRegistryFileFailure)
         << "Could not parse config proto: " << config_path;
     return nullptr;
   }
 
-  auto config = AnalyzerConfig::CreateFromCobaltConfigProto(&cobalt_config);
+  auto config = AnalyzerConfig::CreateFromCobaltRegistryProto(&cobalt_config);
   if (!config) {
-    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kReadConfigFromCobaltConfigFileFailure)
+    LOG_STACKDRIVER_COUNT_METRIC(ERROR, kReadConfigFromCobaltRegistryFileFailure)
         << "Error creating AnalyzerConfig: " << config_path;
     return nullptr;
   }
