@@ -150,18 +150,17 @@ class Encoder {
   //
   // day_index: The day index associated with the Observation being encoded.
   //
-  // event_code: This will populate the Observation's |event_code|
+  // event_codes: This will populate the Observation's |event_code|
   // field.
   //
   // component: The hash of this value will populate the Observation's
   // |component_name_hash| field.
   //
   // value: This will populate the Observation's |value| field.
-  Result EncodeIntegerEventObservation(MetricRef metric,
-                                       const ReportDefinition* report,
-                                       uint32_t day_index, uint32_t event_code,
-                                       const std::string component,
-                                       int64_t value) const;
+  Result EncodeIntegerEventObservation(
+      MetricRef metric, const ReportDefinition* report, uint32_t day_index,
+      const google::protobuf::RepeatedField<uint32_t>& event_codes,
+      const std::string component, int64_t value) const;
 
   // Encodes an Observation of type HistogramObservation.
   //
@@ -173,7 +172,7 @@ class Encoder {
   //
   // day_index: The day index associated with the Observation being encoded.
   //
-  // event_code: This will populate the Observation's |event_code|
+  // event_codes: This will populate the Observation's |event_code|
   // field.
   //
   // component: The hash of this value will populate the Observation's
@@ -182,11 +181,10 @@ class Encoder {
   // histogram: This will be used to populate the Observation's |buckets| field.
   // This method does not validate |histogram| against the Metric definition.
   // That is the caller's responsibility.
-  Result EncodeHistogramObservation(MetricRef metric,
-                                    const ReportDefinition* report,
-                                    uint32_t day_index, uint32_t event_code,
-                                    const std::string component,
-                                    HistogramPtr histogram) const;
+  Result EncodeHistogramObservation(
+      MetricRef metric, const ReportDefinition* report, uint32_t day_index,
+      const google::protobuf::RepeatedField<uint32_t>& event_codes,
+      const std::string component, HistogramPtr histogram) const;
 
   // Encodes an Observation of type CustomObservation.
   //
@@ -279,6 +277,8 @@ class Encoder {
                                         uint32_t day_index, uint32_t event_code,
                                         bool was_active,
                                         uint32_t window_size) const;
+
+  static std::vector<uint32_t> DecodeEventCodes(uint64_t event_code);
 
  private:
   // Encodes a BasicRapporObservation for a given |metric|, |report|, and
