@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0fbb54f7_70cbe94a",
+        "filename": "algorithms/rappor/rappor_config_helper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-04T19:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a63764b_b2b50a9d",
+      "range": {
+        "startLine": 129,
+        "startChar": 28,
+        "endLine": 129,
+        "endChar": 47
+      },
+      "revId": "085f163b06ccba39fdd73b7a20aede3c30123792",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7746d0d_1337a5fa",
         "filename": "config/metric_definition.proto",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0057b345_371da654",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-04T19:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7746d0d_1337a5fa",
+      "range": {
+        "startLine": 259,
+        "startChar": 58,
+        "endLine": 259,
+        "endChar": 79
+      },
+      "revId": "085f163b06ccba39fdd73b7a20aede3c30123792",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b333ffd3_f8c7d660",
         "filename": "logger/logger.cc",
         "patchSetId": 12
@@ -62,6 +110,24 @@
       "revId": "085f163b06ccba39fdd73b7a20aede3c30123792",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "627a4de2_9ef50249",
+        "filename": "logger/logger.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-04T19:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b333ffd3_f8c7d660",
+      "revId": "085f163b06ccba39fdd73b7a20aede3c30123792",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
