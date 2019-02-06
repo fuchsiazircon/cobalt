@@ -113,20 +113,40 @@ ProjectContext::ConstructWithProjectConfigs(
   }
   return std::unique_ptr<ProjectContext>(new ProjectContext(
       customer_cfg->customer_id(), project_cfg->project_id(), customer_name,
-      project_name, project_configs, release_stage));
+      project_name, *project_configs, release_stage));
+}
+
+StatusOr<std::unique_ptr<ProjectContext>>
+ProjectContext::ConstructFromSingleProjectConfigs(
+    std::unique_ptr<config::ProjectConfigs> project_configs,
+    ReleaseStage release_stage) {
+  auto customer_cfg = project_configs->GetUniqueCustomerConfig();
+  if (!customer_cfg) {
+    return util::Status(
+        StatusCode::INVALID_ARGUMENT,
+        "The ProjectConfigs did not contain a unique customer.");
+  }
+  auto project_cfg = project_configs->GetUniqueProjectConfig();
+  if (!project_cfg) {
+    return util::Status(StatusCode::INVALID_ARGUMENT,
+                        "The ProjectConfigs did not contain a unique project.");
+  }
+  return std::unique_ptr<ProjectContext>(new ProjectContext(
+      customer_cfg->customer_id(), project_cfg->project_id(),
+      customer_cfg->customer_name(), project_cfg->project_name(),
+      *project_configs, release_stage));
 }
 
 ProjectContext::ProjectContext(
     uint32_t customer_id, uint32_t project_id, const std::string& customer_name,
     const std::string& project_name,
-    std::shared_ptr<config::ProjectConfigs> project_configs,
+    const config::ProjectConfigs& project_configs,
     ReleaseStage release_stage)
-    : metric_definitions_(new MetricDefinitions()),
-      project_configs_(project_configs) {
+    : metric_definitions_(new MetricDefinitions()){
   PopulateProject(customer_id, project_id, customer_name, project_name,
                   release_stage, &project_);
   auto project_cfg =
-      project_configs->GetProjectConfig(customer_name, project_name);
+      project_configs.GetProjectConfig(customer_name, project_name);
 
   CHECK(project_cfg) << "Customer " << customer_name << " with project "
                      << project_name << " was not found.";

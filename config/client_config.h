@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_CONFIG_CLIENT_CONFIG_H_
-#define COBALT_CONFIG_CLIENT_CONFIG_H_
+#ifndef THIRD_PARTY_COBALT_CONFIG_CLIENT_CONFIG_H_
+#define THIRD_PARTY_COBALT_CONFIG_CLIENT_CONFIG_H_
 
 #include <memory>
 #include <string>
@@ -20,6 +20,11 @@ namespace config {
 
 // ClientConfig provides a convenient interface to the Cobalt configuration
 // system that is intended to be used by the Encoder client.
+//
+// Note that this class is part of Cobalt 0.1. A CobaltConfig may contain
+// a mixture of Cobalt 1.0 and Cobalt 0.1 projects. A ClientConfig will
+// ignore the Cobalt 1.0 projects and expose only the Cobalt 0.1 projects.
+// See the class |ProjectConfigs| for the Cobalt 1.0 analogue of this class.
 class ClientConfig {
  public:
   // Constructs and returns an instance of ClientConfig by first parsing
@@ -27,6 +32,14 @@ class ClientConfig {
   // contain the Base64 encoding of the bytes of the binary serialization of
   // such a message, and then extracting the Metrics and EncodingConfigs from
   // that.
+  //
+  // As a ClientConfig is part of Cobalt 0.1, only the |encoding_configs|
+  // and |metric_configs| fields os the CobaltConfig will be used.
+  // Any project data contained in the |customers| field of the CobaltConfig
+  // will be ignored. (Also the |report_configs| field is not used in the
+  // Cobalt 0.1 client.)
+  //
+  // Returns nullptr to indicate failure.
   static std::unique_ptr<ClientConfig> CreateFromCobaltConfigBase64(
       const std::string& cobalt_config_base64);
 
@@ -34,7 +47,24 @@ class ClientConfig {
   // a CobaltConfig proto message from |cobalt_config_bytes|, which should
   // contain the bytes of the binary serialization of such a message, and then
   // extracting the Metrics and EncodingConfigs from that.
+  //
+  // As a ClientConfig is part of Cobalt 0.1, only the |encoding_configs|
+  // and |metric_configs| fields os the CobaltConfig will be used.
+  // Any project data contained in the |customers| field of the CobaltConfig
+  // will be ignored. (Also the |report_configs| field is not used in the
+  // Cobalt 0.1 client.)
+  //
+  // Returns nullptr to indicate failure.
   static std::unique_ptr<ClientConfig> CreateFromCobaltConfigBytes(
+      const std::string& cobalt_config_bytes);
+
+  // This method is similar to CreateFromCobaltConfigBytes() except that
+  // the provided CobaltConfig must contain data for only a sinlge Cobalt 0.1
+  // project. The second element of the returned pair is the project ID.
+  //
+  // Returns nullptr as the first element of the pair to indicate failure.
+  static std::pair<std::unique_ptr<ClientConfig>, uint32_t>
+  CreateFromCobaltConfigBytesSingleProject(
       const std::string& cobalt_config_bytes);
 
   // Checks list of Metrics or EncodingConfigs to  make sure that |customer_id|
@@ -45,18 +75,16 @@ class ClientConfig {
       const ::google::protobuf::RepeatedPtrField<Config>& configs,
       uint32_t customer_id, uint32_t project_id);
 
-  // Constructs and returns an instance of ClientConfig by first parsing
-  // a CobaltConfig proto message with configuration only for a single project
-  // from |cobalt_config_bytes|. This should contain the bytes of the binary
-  // serialization of such a message. Then extracts the Metrics and
-  // EncodingConfigs from that. Also validates that the CobaltConfig only
-  // contains a single customer_id and project_id and returns the project_id
-  // as the second value in the pair.
-  static std::pair<std::unique_ptr<ClientConfig>, uint32_t>
-  CreateFromCobaltProjectConfigBytes(const std::string& cobalt_config_bytes);
-
   // Constructs and returns an instance of ClientConfig by swapping all of
   // the Metrics and EncodingConfigs from the given |cobalt_config|.
+  //
+  // As a ClientConfig is part of Cobalt 0.1, only the |encoding_configs|
+  // and |metric_configs| fields os the CobaltConfig will be used.
+  // Any project data contained in the |customers| field of the CobaltConfig
+  // will be ignored. (Also the |report_configs| field is not used in the
+  // Cobalt 0.1 client.)
+  //
+  // Returns nullptr to indicate failure.
   static std::unique_ptr<ClientConfig> CreateFromCobaltConfig(
       CobaltConfig* cobalt_config);
 
@@ -78,27 +106,16 @@ class ClientConfig {
   const class Metric* Metric(uint32_t customer_id, uint32_t project_id,
                              const std::string& metric_name);
 
-  bool IsLegacy() {
-    return encoding_configs_ != nullptr && metrics_ != nullptr;
-  }
-
-  std::unique_ptr<CustomerConfig> TakeCustomerConfig() {
-    return std::move(customer_config_);
-  }
-
  private:
   // Constructs an ClientConfig that wraps the given registries. (v0.1)
   ClientConfig(std::shared_ptr<config::EncodingRegistry> encoding_configs,
                std::shared_ptr<config::MetricRegistry> metrics);
 
-  explicit ClientConfig(std::unique_ptr<CustomerConfig> customer_config);
-
   std::shared_ptr<config::EncodingRegistry> encoding_configs_;
   std::shared_ptr<config::MetricRegistry> metrics_;
-  std::unique_ptr<CustomerConfig> customer_config_;
 };
 
 }  // namespace config
 }  // namespace cobalt
 
-#endif  // COBALT_CONFIG_CLIENT_CONFIG_H_
+#endif  // THIRD_PARTY_COBALT_CONFIG_CLIENT_CONFIG_H_

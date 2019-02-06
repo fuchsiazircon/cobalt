@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_CONFIG_PROJECT_CONFIGS_H_
-#define COBALT_CONFIG_PROJECT_CONFIGS_H_
+#ifndef THIRD_PARTY_COBALT_CONFIG_PROJECT_CONFIGS_H_
+#define THIRD_PARTY_COBALT_CONFIG_PROJECT_CONFIGS_H_
 
 #include <map>
 #include <memory>
@@ -18,6 +18,11 @@ namespace config {
 
 // ProjectConfigs wraps a CobaltConfig and offers convenient and efficient
 // methods for looking up a project.
+//
+// Note that this class is part of Cobalt 1.0. A CobaltConfig may contain
+// a mixture of Cobalt 1.0 and Cobalt 0.1 projects. A ProjectConfigs will
+// ignore the Cobalt 0.1 projects and expose only the Cobalt 1.0 projects.
+// See the class |ClientConfig| for the Cobalt 0.1 analogue of this class.
 class ProjectConfigs {
  public:
   // Constructs and returns an instance of ProjectConfigs by first parsing
@@ -49,6 +54,8 @@ class ProjectConfigs {
   // nullptr if there is no such customer.
   const CustomerConfig* GetCustomerConfig(uint32_t customer_id) const;
 
+  const CustomerConfig* GetUniqueCustomerConfig() const;
+
   // Returns the ProjectConfig for the project with the given
   // (customer_name, project_name), or nullptr if there is no such project.
   const ProjectConfig* GetProjectConfig(const std::string& customer_name,
@@ -58,6 +65,8 @@ class ProjectConfigs {
   // (customer_id, project_id), or nullptr if there is no such project.
   const ProjectConfig* GetProjectConfig(uint32_t customer_id,
                                         uint32_t project_id) const;
+
+  const ProjectConfig* GetUniqueProjectConfig() const;
 
   // Returns the MetricDefinition for the metric with the given
   // (customer_id, project_id, metric_id), or nullptr if no such metric exists.
@@ -97,4 +106,4 @@ class ProjectConfigs {
 }  // namespace config
 }  // namespace cobalt
 
-#endif  // COBALT_CONFIG_PROJECT_CONFIGS_H_
+#endif  // THIRD_PARTY_COBALT_CONFIG_PROJECT_CONFIGS_H_

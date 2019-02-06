@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_LOGGER_PROJECT_CONTEXT_H_
-#define COBALT_LOGGER_PROJECT_CONTEXT_H_
+#ifndef THIRD_PARTY_COBALT_LOGGER_PROJECT_CONTEXT_H_
+#define THIRD_PARTY_COBALT_LOGGER_PROJECT_CONTEXT_H_
 
 #include <map>
 #include <memory>
@@ -70,6 +70,11 @@ class ProjectContext {
       std::shared_ptr<config::ProjectConfigs> project_configs,
       ReleaseStage release_stage = GA);
 
+  static tensorflow_statusor::StatusOr<std::unique_ptr<ProjectContext>>
+  ConstructFromSingleProjectConfigs(
+      std::unique_ptr<config::ProjectConfigs> project_configs,
+      ReleaseStage release_stage = GA);
+
   const MetricDefinition* GetMetric(const std::string& metric_name) const;
   const MetricDefinition* GetMetric(const uint32_t metric_id) const;
 
@@ -97,14 +102,12 @@ class ProjectContext {
   ProjectContext(uint32_t customer_id, uint32_t project_id,
                  const std::string& customer_name,
                  const std::string& project_name,
-                 std::shared_ptr<config::ProjectConfigs> project_configs,
+                 const config::ProjectConfigs& project_configs,
                  ReleaseStage release_stage);
 
   Project project_;
 
-  // Exactly one of metric_definitions_ or project_configs_ will be non-null.
   const std::unique_ptr<MetricDefinitions> metric_definitions_;
-  const std::shared_ptr<config::ProjectConfigs> project_configs_;
 
   std::map<const std::string, const MetricDefinition*> metrics_by_name_;
   std::map<const uint32_t, const MetricDefinition*> metrics_by_id_;
@@ -113,4 +116,4 @@ class ProjectContext {
 }  // namespace logger
 }  // namespace cobalt
 
-#endif  // COBALT_LOGGER_PROJECT_CONTEXT_H_
+#endif  // THIRD_PARTY_COBALT_LOGGER_PROJECT_CONTEXT_H_

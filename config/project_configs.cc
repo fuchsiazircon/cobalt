@@ -76,6 +76,14 @@ const CustomerConfig* ProjectConfigs::GetCustomerConfig(
   return iter->second;
 }
 
+const CustomerConfig* ProjectConfigs::GetUniqueCustomerConfig() const {
+  if (customers_by_name_.size() == 1) {
+    return customers_by_name_.begin()->second;
+  }
+  return nullptr;
+}
+
+
 const ProjectConfig* ProjectConfigs::GetProjectConfig(
     const std::string& customer_name, const std::string& project_name) const {
   auto iter =
@@ -92,6 +100,13 @@ const ProjectConfig* ProjectConfigs::GetProjectConfig(
     return nullptr;
   }
   return iter->second;
+}
+
+const ProjectConfig* ProjectConfigs::GetUniqueProjectConfig() const {
+  if (projects_by_name_.size() == 1) {
+    return projects_by_name_.begin()->second;
+  }
+  return nullptr;
 }
 
 const MetricDefinition* ProjectConfigs::GetMetricDefinition(
