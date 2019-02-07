@@ -47,30 +47,6 @@ void AddEncodingConfig(int id, CobaltRegistry* cobalt_config) {
 
 }  // namespace
 
-TEST(ClientConfigTest, ValidateSingleProjectConfig) {
-  CobaltRegistry cobalt_config;
-  AddMetric(1, 1, 42, &cobalt_config);
-  AddMetric(1, 1, 43, &cobalt_config);
-  AddEncodingConfig(1, 1, 42, &cobalt_config);
-  AddEncodingConfig(1, 1, 43, &cobalt_config);
-  EXPECT_FALSE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.metric_configs(), 1, 2));
-  EXPECT_FALSE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.encoding_configs(), 1, 2));
-  EXPECT_FALSE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.metric_configs(), 2, 1));
-  EXPECT_FALSE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.encoding_configs(), 2, 1));
-  EXPECT_FALSE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.metric_configs(), 2, 2));
-  EXPECT_FALSE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.encoding_configs(), 2, 2));
-  EXPECT_TRUE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.metric_configs(), 1, 1));
-  EXPECT_TRUE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.encoding_configs(), 1, 1));
-}
-
 TEST(ClientConfigTest, CreateFromCobaltProjectRegistryBytesValidConfig) {
   std::string cobalt_config_bytes;
   CobaltRegistry cobalt_config;
