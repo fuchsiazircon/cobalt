@@ -47,65 +47,6 @@ void AddEncodingConfig(int id, CobaltRegistry* cobalt_config) {
 
 }  // namespace
 
-TEST(ClientConfigTest, ValidateSingleProjectConfig) {
-  CobaltRegistry cobalt_config;
-  AddMetric(1, 1, 42, &cobalt_config);
-  AddMetric(1, 1, 43, &cobalt_config);
-  AddEncodingConfig(1, 1, 42, &cobalt_config);
-  AddEncodingConfig(1, 1, 43, &cobalt_config);
-  EXPECT_FALSE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.metric_configs(), 1, 2));
-  EXPECT_FALSE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.encoding_configs(), 1, 2));
-  EXPECT_FALSE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.metric_configs(), 2, 1));
-  EXPECT_FALSE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.encoding_configs(), 2, 1));
-  EXPECT_FALSE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.metric_configs(), 2, 2));
-  EXPECT_FALSE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.encoding_configs(), 2, 2));
-  EXPECT_TRUE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.metric_configs(), 1, 1));
-  EXPECT_TRUE(ClientConfig::ValidateSingleProjectConfig(
-      cobalt_config.encoding_configs(), 1, 1));
-}
-
-TEST(ClientConfigTest, CreateFromCobaltProjectRegistryBytesValidConfig) {
-  std::string cobalt_config_bytes;
-  CobaltRegistry cobalt_config;
-  AddMetric(1, 1, 42, &cobalt_config);
-  AddMetric(1, 1, 43, &cobalt_config);
-  AddEncodingConfig(1, 1, 42, &cobalt_config);
-  AddEncodingConfig(1, 1, 43, &cobalt_config);
-  ASSERT_TRUE(cobalt_config.SerializeToString(&cobalt_config_bytes));
-  auto client_config_project_id_pair =
-      ClientConfig::CreateFromCobaltProjectRegistryBytes(cobalt_config_bytes);
-  auto client_config = std::move(client_config_project_id_pair.first);
-  ASSERT_NE(nullptr, client_config);
-  EXPECT_EQ(1u, client_config_project_id_pair.second);
-  EXPECT_EQ(nullptr, client_config->EncodingConfig(1, 1, 41));
-  EXPECT_NE(nullptr, client_config->EncodingConfig(1, 1, 42));
-  EXPECT_NE(nullptr, client_config->EncodingConfig(1, 1, 43));
-  EXPECT_EQ(nullptr, client_config->Metric(1, 1, 41));
-  EXPECT_NE(nullptr, client_config->Metric(1, 1, 42));
-  EXPECT_NE(nullptr, client_config->Metric(1, 1, 43));
-}
-
-TEST(ClientConfigTest, CreateFromCobaltProjectRegistryBytesInvalidConfig) {
-  std::string cobalt_config_bytes;
-  CobaltRegistry cobalt_config;
-  AddMetric(1, 1, 42, &cobalt_config);
-  AddMetric(1, 1, 43, &cobalt_config);
-  AddEncodingConfig(1, 2, 42, &cobalt_config);
-  AddEncodingConfig(1, 2, 43, &cobalt_config);
-  ASSERT_TRUE(cobalt_config.SerializeToString(&cobalt_config_bytes));
-  auto client_config_project_id_pair =
-      ClientConfig::CreateFromCobaltProjectRegistryBytes(cobalt_config_bytes);
-  auto client_config = std::move(client_config_project_id_pair.first);
-  ASSERT_EQ(nullptr, client_config);
-}
-
 TEST(ClientConfigTest, CreateFromCobaltRegistryBytes) {
   std::string cobalt_config_bytes;
   CobaltRegistry cobalt_config;
