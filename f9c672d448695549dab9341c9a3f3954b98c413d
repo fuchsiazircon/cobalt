@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07b6521a_27ae763f",
+        "filename": "encoder/system_data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-08T22:05:17Z",
+      "side": 1,
+      "message": "Mention in the comments in the .h file that \"\" indicates that the caller does not have any information about the board name.",
+      "range": {
+        "startLine": 74,
+        "startChar": 31,
+        "endLine": 74,
+        "endChar": 33
+      },
+      "revId": "f9c672d448695549dab9341c9a3f3954b98c413d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "847a6955_38652e8e",
+        "filename": "encoder/system_data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-08T22:05:17Z",
+      "side": 1,
+      "message": "Should we call it \"suggested_board_name\" since you say the object is free to ignore the suggestion?\n\nAlso let\u0027s not mention the private variable system_profile_.\n\nAlso let\u0027s format so as to make the parameter descriptions first-class.\n\nAlso populates is spelled wrong.\n\nSo:\n\n  // Constructor: Uses the real SystemProfile of the actual running system.\n  //\n  // |product_name| : The value to use for the |product_name| field of the \n  // embedded SystemProfile.\n  //\n  // |board_name_suggestion|: A suggestion for the value to use for the |board_name|\n  // field of the embedded SystemProfile. This may be ignored if SystemData is able\n  // to determine the the board name directly.",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 13
+      },
+      "revId": "f9c672d448695549dab9341c9a3f3954b98c413d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
