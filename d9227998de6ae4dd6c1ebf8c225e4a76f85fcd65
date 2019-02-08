@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97ca134a_224b7774",
+        "filename": "encoder/system_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-08T23:12:49Z",
+      "side": 1,
+      "message": "spelling",
+      "range": {
+        "startLine": 52,
+        "startChar": 41,
+        "endLine": 52,
+        "endChar": 48
+      },
+      "revId": "d9227998de6ae4dd6c1ebf8c225e4a76f85fcd65",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
