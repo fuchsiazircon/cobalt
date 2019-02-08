@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "99e559b0_70a4af35",
+        "filename": "encoder/system_data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-08T22:10:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "07b6521a_27ae763f",
+      "range": {
+        "startLine": 74,
+        "startChar": 31,
+        "endLine": 74,
+        "endChar": 33
+      },
+      "revId": "f9c672d448695549dab9341c9a3f3954b98c413d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "847a6955_38652e8e",
         "filename": "encoder/system_data.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "f9c672d448695549dab9341c9a3f3954b98c413d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "660d6762_d4d5511f",
+        "filename": "encoder/system_data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-08T22:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "847a6955_38652e8e",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 13
+      },
+      "revId": "f9c672d448695549dab9341c9a3f3954b98c413d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
