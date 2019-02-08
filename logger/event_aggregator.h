@@ -178,6 +178,15 @@ class EventAggregator {
   Status GenerateObservationsNoWorker(uint32_t final_day_index_utc,
                                       uint32_t final_day_index_local = 0u);
 
+  // Checks that the worker thread is shut down, and if so, reads the contents
+  // of |local_aggregate_proto_store| and |obs_history_proto_store| into the
+  // EventAggregator's in-memory aggregate and history stores, respectively,
+  // overwriting the contents of the in-memory stores.
+  //
+  // This method is intended for use in tests which need to manipulate the
+  // internal state of the EventAggregator.
+  Status ReadFromProtoStoresNoWorker();
+
  private:
   friend class LoggerTest;
   friend class EventAggregatorTest;

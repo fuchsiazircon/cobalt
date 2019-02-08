@@ -766,6 +766,11 @@ class EventAggregatorWorkerTest : public EventAggregatorTest {
   bool worker_joinable() {
     return event_aggregator_->worker_thread_.joinable();
   }
+
+  // Call this method only when the worker thread is inactive.
+  AggregatedObservationHistoryStore CopyObservationHistoryStore() {
+    return event_aggregator_->obs_history_;
+  }
 };
 
 // Tests that the Read() method of each ConsistentProtoStore is called once
@@ -3395,6 +3400,40 @@ TEST_F(EventAggregatorWorkerTest, LogEvents) {
   EXPECT_TRUE(CheckUniqueActivesAggregates(logged_activity, day_index));
   ShutDownWorkerThread();
   EXPECT_GE(local_aggregate_proto_store_->write_count_, 1);
+}
+
+// Tests that GenerateObservationsNoWorker returns the error status kOther if
+// called while the worker thread is running, and returns kOK if called while
+// the worker thread is stopped.
+TEST_F(EventAggregatorWorkerTest, GenerateObservationsNoWorker) {
+  event_aggregator_->Start();
+  ASSERT_TRUE(in_run_state());
+  EXPECT_EQ(kOther,
+            event_aggregator_->GenerateObservationsNoWorker(CurrentDayIndex()));
+  ShutDownWorkerThread();
+  ASSERT_TRUE(in_shutdown_state());
+  EXPECT_EQ(kOK,
+            event_aggregator_->GenerateObservationsNoWorker(CurrentDayIndex()));
+}
+
+// Tests that ReadFromProtoStoresNoWorker returns the error status kOther if
+// called while the worker thread is running, and returns kOK if called while
+// the worker thread is stopped. Also checks that the read count for each proto
+// store is incremented once if ReadFromProtoStoresNoWorker is called while the
+// worker thread is stopped.
+TEST_F(EventAggregatorWorkerTest, ReadFromProtoStoresNoWorker) {
+  ASSERT_EQ(local_aggregate_proto_store_->read_count_, 1);
+  ASSERT_EQ(obs_history_proto_store_->read_count_, 1);
+
+  event_aggregator_->Start();
+  ASSERT_TRUE(in_run_state());
+  EXPECT_EQ(kOther, event_aggregator_->ReadFromProtoStoresNoWorker());
+
+  ShutDownWorkerThread();
+  ASSERT_TRUE(in_shutdown_state());
+  EXPECT_EQ(kOK, event_aggregator_->ReadFromProtoStoresNoWorker());
+  EXPECT_EQ(local_aggregate_proto_store_->read_count_, 2);
+  EXPECT_EQ(obs_history_proto_store_->read_count_, 2);
 }
 
 }  // namespace logger
