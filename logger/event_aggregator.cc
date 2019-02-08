@@ -65,7 +65,7 @@ EventAggregator::EventAggregator(
     }
     default: {
       LOG(ERROR)
-          << "Read to local_aggregate_proto_store failed with status code: "
+          << "Read from local_aggregate_proto_store failed with status code: "
           << restore_aggregates_status.error_code()
           << "\nError message: " << restore_aggregates_status.error_message()
           << "\nError details: " << restore_aggregates_status.error_details()
@@ -87,12 +87,12 @@ EventAggregator::EventAggregator(
       break;
     }
     default: {
-      LOG(ERROR) << "Read to obs_history_proto_store failed with status code: "
-                 << restore_history_status.error_code() << "\nError message: "
-                 << restore_history_status.error_message()
-                 << "\nError details: "
-                 << restore_history_status.error_details()
-                 << "\nProceeding with empty AggregatedObservationHistory.";
+      LOG(ERROR)
+          << "Read from obs_history_proto_store failed with status code: "
+          << restore_history_status.error_code()
+          << "\nError message: " << restore_history_status.error_message()
+          << "\nError details: " << restore_history_status.error_details()
+          << "\nProceeding with empty AggregatedObservationHistory.";
       obs_history_ = AggregatedObservationHistory();
     }
   }
@@ -196,6 +196,39 @@ Status EventAggregator::GenerateObservationsNoWorker(
     return kOther;
   }
   return GenerateObservations(final_day_index_utc, final_day_index_local);
+}
+
+Status EventAggregator::ReadFromProtoStoresNoWorker() {
+  if (worker_thread_.joinable()) {
+    LOG(ERROR) << "ReadFromProtoStoresNoWorker() was called while worker "
+                  "thread was running.";
+    return kOther;
+  }
+  auto read_history_status = obs_history_proto_store_->Read(&obs_history_);
+  if (!read_history_status.ok()) {
+    LOG(ERROR) << "Read from obs_history_proto_store failed with status code: "
+               << read_history_status.error_code()
+               << "\nError message: " << read_history_status.error_message()
+               << "\nError details: " << read_history_status.error_details()
+               << "\nResetting observation history to empty proto.";
+    obs_history_ = AggregatedObservationHistory();
+    return kOther;
+  }
+
+  auto locked = protected_aggregate_store_.lock();
+  auto read_aggregates_status =
+      local_aggregate_proto_store_->Read(&locked->local_aggregate_store);
+  if (!read_aggregates_status.ok()) {
+    LOG(ERROR)
+        << "Read from local_aggregate_proto_store failed with status code: "
+        << read_aggregates_status.error_code()
+        << "\nError message: " << read_aggregates_status.error_message()
+        << "\nError details: " << read_aggregates_status.error_details()
+        << "\nResetting local aggregate store to empty proto.";
+    locked->local_aggregate_store = LocalAggregateStore();
+    return kOther;
+  }
+  return kOK;
 }
 
 Status EventAggregator::BackUpLocalAggregateStore() {

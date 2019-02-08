@@ -2043,13 +2043,37 @@ TEST_F(EventAggregatorWorkerTest, LogEvents) {
 }
 
 // Tests that GenerateObservationsNoWorker returns the error status kOther if
-// called while the worker thread is running.
+// called while the worker thread is running, and returns kOK if called while
+// the worker thread is stopped.
 TEST_F(EventAggregatorWorkerTest, GenerateObservationsNoWorker) {
   event_aggregator_->Start();
   ASSERT_TRUE(in_run_state());
   EXPECT_EQ(kOther,
             event_aggregator_->GenerateObservationsNoWorker(CurrentDayIndex()));
   ShutDownWorkerThread();
+  ASSERT_TRUE(in_shutdown_state());
+  EXPECT_EQ(kOK,
+            event_aggregator_->GenerateObservationsNoWorker(CurrentDayIndex()));
+}
+
+// Tests that ReadFromProtoStoresNoWorker returns the error status kOther if
+// called while the worker thread is running, and returns kOK if called while
+// the worker thread is stopped. Also checks that the read count for each proto
+// store is incremented once if ReadFromProtoStoresNoWorker is called while the
+// worker thread is stopped.
+TEST_F(EventAggregatorWorkerTest, ReadFromProtoStoresNoWorker) {
+  ASSERT_EQ(local_aggregate_proto_store_->read_count_, 1);
+  ASSERT_EQ(obs_history_proto_store_->read_count_, 1);
+
+  event_aggregator_->Start();
+  ASSERT_TRUE(in_run_state());
+  EXPECT_EQ(kOther, event_aggregator_->ReadFromProtoStoresNoWorker());
+
+  ShutDownWorkerThread();
+  ASSERT_TRUE(in_shutdown_state());
+  EXPECT_EQ(kOK, event_aggregator_->ReadFromProtoStoresNoWorker());
+  EXPECT_EQ(local_aggregate_proto_store_->read_count_, 2);
+  EXPECT_EQ(obs_history_proto_store_->read_count_, 2);
 }
 
 }  // namespace logger
