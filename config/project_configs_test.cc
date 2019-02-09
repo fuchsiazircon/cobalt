@@ -58,12 +58,29 @@ void SetupCustomer(uint32_t customer_id, size_t num_projects,
   }
 }
 
-std::unique_ptr<CobaltRegistry> NewTestConfig() {
-  auto cobalt_config = std::make_unique<CobaltRegistry>();
-  for (size_t i = 1u; i <= kNumCustomers; i++) {
-    SetupCustomer(i, NumProjectsForCustomer(i), cobalt_config->add_customers());
+std::unique_ptr<CobaltRegistry> NewTestRegistry(
+    size_t num_customers,
+    std::function<size_t(uint32_t)> num_projects_for_customer_fn) {
+  auto cobalt_registry = std::make_unique<CobaltRegistry>();
+  for (size_t i = 1u; i <= num_customers; i++) {
+    SetupCustomer(i, num_projects_for_customer_fn(i),
+                  cobalt_registry->add_customers());
   }
-  return cobalt_config;
+  return cobalt_registry;
+}
+
+std::unique_ptr<CobaltRegistry> NewTestRegistry() {
+  return NewTestRegistry(kNumCustomers, NumProjectsForCustomer);
+}
+
+// Constructs a ProjectConfigs that wraps a CobaltRegistry with the
+// specified number of customers and projects-per-customer.
+std::unique_ptr<ProjectConfigs> NewProjectConfigs(
+    size_t num_customers, size_t num_projects_per_customer) {
+  return std::make_unique<ProjectConfigs>(
+      NewTestRegistry(num_customers, [num_projects_per_customer](uint32_t) {
+        return num_projects_per_customer;
+      }));
 }
 
 }  // namespace
@@ -183,7 +200,7 @@ class ProjectConfigsTest : public ::testing::Test {
 
 // Test GetCustomerConfig by id.
 TEST_F(ProjectConfigsTest, GetCustomerConfigById) {
-  ProjectConfigs project_configs(NewTestConfig());
+  ProjectConfigs project_configs(NewTestRegistry());
   const CustomerConfig* customer;
 
   customer = project_configs.GetCustomerConfig(1);
@@ -201,7 +218,7 @@ TEST_F(ProjectConfigsTest, GetCustomerConfigById) {
 
 // Test GetProjectConfig by id.
 TEST_F(ProjectConfigsTest, GetProjectConfigById) {
-  ProjectConfigs project_configs(NewTestConfig());
+  ProjectConfigs project_configs(NewTestRegistry());
   const ProjectConfig* project;
 
   project = project_configs.GetProjectConfig(1, 1);
@@ -223,7 +240,7 @@ TEST_F(ProjectConfigsTest, GetProjectConfigById) {
 
 // Test GetMetricDefintion.
 TEST_F(ProjectConfigsTest, GetMetricDefinitionById) {
-  ProjectConfigs project_configs(NewTestConfig());
+  ProjectConfigs project_configs(NewTestRegistry());
   const MetricDefinition* metric;
 
   metric = project_configs.GetMetricDefinition(1, 1, 1);
@@ -249,7 +266,7 @@ TEST_F(ProjectConfigsTest, GetMetricDefinitionById) {
 
 // Test GetReportDefinition.
 TEST_F(ProjectConfigsTest, GetReportDefinitionById) {
-  ProjectConfigs project_configs(NewTestConfig());
+  ProjectConfigs project_configs(NewTestRegistry());
   const ReportDefinition* report;
 
   report = project_configs.GetReportDefinition(1, 1, 1, 1);
@@ -280,29 +297,63 @@ TEST_F(ProjectConfigsTest, GetReportDefinitionById) {
 // Tests using a ProjectConfigs constructed directly from a
 // CobaltRegistry
 TEST_F(ProjectConfigsTest, ConstructForCobaltRegistry) {
-  ProjectConfigs project_configs(NewTestConfig());
+  ProjectConfigs project_configs(NewTestRegistry());
   EXPECT_TRUE(CheckProjectConfigs(project_configs));
 }
 
 // Tests using a ProjectConfigs obtained via CreateFromCobaltRegistryBytes().
 TEST_F(ProjectConfigsTest, CreateFromCobaltRegistryBytes) {
-  auto cobalt_config = NewTestConfig();
+  auto cobalt_registry = NewTestRegistry();
   std::string bytes;
-  cobalt_config->SerializeToString(&bytes);
+  cobalt_registry->SerializeToString(&bytes);
   auto project_configs = ProjectConfigs::CreateFromCobaltRegistryBytes(bytes);
   EXPECT_TRUE(CheckProjectConfigs(*project_configs));
 }
 
 // Tests using a ProjectConfigs obtained via CreateFromCobaltRegistryBase64().
 TEST_F(ProjectConfigsTest, CreateFromCobaltRegistryBase64) {
-  auto cobalt_config = NewTestConfig();
+  auto cobalt_registry = NewTestRegistry();
   std::string bytes;
-  cobalt_config->SerializeToString(&bytes);
+  cobalt_registry->SerializeToString(&bytes);
   std::string cobalt_registry_base64;
   crypto::Base64Encode(bytes, &cobalt_registry_base64);
   auto project_configs =
       ProjectConfigs::CreateFromCobaltRegistryBase64(cobalt_registry_base64);
   EXPECT_TRUE(CheckProjectConfigs(*project_configs));
+}
+
+// Tests the logic that determines whether or not a ProjectConfigs is empty
+// or contains a single project.
+TEST_F(ProjectConfigsTest, IsSingleProject) {
+  // An ProjectConfigs constructed from an empty CobaltRegistry is empty but is
+  // not a single project.
+  auto project_configs = NewProjectConfigs(0, 0);
+  EXPECT_FALSE(project_configs->is_single_project());
+  EXPECT_TRUE(project_configs->is_empty());
+
+  // A ProjectConfigs constructed from a CobaltRegistry with 1 customer with no
+  // projects is not empty and is not a single project.
+  project_configs = NewProjectConfigs(1, 0);
+  EXPECT_FALSE(project_configs->is_single_project());
+  EXPECT_FALSE(project_configs->is_empty());
+
+  // A ProjectConfigs constructed from a CobaltRegistry with 1 customer with 1
+  // project is not empty and is a single project.
+  project_configs = NewProjectConfigs(1, 1);
+  EXPECT_TRUE(project_configs->is_single_project());
+  EXPECT_FALSE(project_configs->is_empty());
+
+  // A ProjectConfigs constructed from a CobaltRegistry with 1 customer with 2
+  // projects is not empty and is not a single project.
+  project_configs = NewProjectConfigs(1, 2);
+  EXPECT_FALSE(project_configs->is_single_project());
+  EXPECT_FALSE(project_configs->is_empty());
+
+  // A ProjectConfigs constructed from a CobaltRegistry with 2 customers with 1
+  // project each is not empty and is not a single project.
+  project_configs = NewProjectConfigs(2, 1);
+  EXPECT_FALSE(project_configs->is_single_project());
+  EXPECT_FALSE(project_configs->is_empty());
 }
 
 }  // namespace config
