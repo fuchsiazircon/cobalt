@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43465885_8baf8399",
+        "filename": "algorithms/rappor/rappor_config_helper.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T06:33:03Z",
+      "side": 1,
+      "message": "Hmm. This makes me very nervous. How about\n\nIf metric_dimensions_size \u003d\u003d 0 then return metric_definition.max_event_code() + 1;\nIf metric_dimensions_size \u003d\u003d 1 then return metric_definition.metric_dimensions(0).max_event_code() + 1;\nIf metric_dimensions_size \u003e 1 then log an error and return 0. Then check for\nreturning zero wherever this is invoked.\n\nAlso, assuming you agree with my suggestion, add comments explaining why.",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 3
+      },
+      "revId": "4d44a07be4b9d6459c764d01cfb9c3ebbe9ed535",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
