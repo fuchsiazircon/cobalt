@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a9ffa5b_44a7e90b",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T15:45:15Z",
+      "side": 1,
+      "message": "Is there somewhere we have already ensured that final_day_index \u003e\u003d backfill_days?\nPerhaps add a comment to that effect.",
+      "range": {
+        "startLine": 744,
+        "startChar": 58,
+        "endLine": 744,
+        "endChar": 72
+      },
+      "revId": "f2bcf6c46465f2e04284e8ab4254721080f6abc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e96f1585_f2fdc7ce",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T15:45:15Z",
+      "side": 1,
+      "message": "What should code that invokes this method do if 0 is returned? Anything special? Is the calling code doing that?",
+      "range": {
+        "startLine": 823,
+        "startChar": 11,
+        "endLine": 823,
+        "endChar": 13
+      },
+      "revId": "f2bcf6c46465f2e04284e8ab4254721080f6abc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0532ea3c_26c43ea0",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T15:45:15Z",
+      "side": 1,
+      "message": "Perhaps not in this CL, but consider storing the sorted list in the AggegationConfig and then storing a ReportDefinition in the AggregationConfig that does not have window_sizes.",
+      "range": {
+        "startLine": 887,
+        "startChar": 7,
+        "endLine": 887,
+        "endChar": 12
+      },
+      "revId": "f2bcf6c46465f2e04284e8ab4254721080f6abc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5db89ad_8f226a0c",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T15:45:15Z",
+      "side": 1,
+      "message": "Similar comment as above: How do we know this subtraction yields a non-negative?",
+      "range": {
+        "startLine": 890,
+        "startChar": 41,
+        "endLine": 890,
+        "endChar": 55
+      },
+      "revId": "f2bcf6c46465f2e04284e8ab4254721080f6abc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c9baec2_9bf1ec80",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T15:45:15Z",
+      "side": 1,
+      "message": "I think you probably don\u0027t really need this constant. You can use std::chrono::hours(1) instead of  std::chrono::seconds(kHour). similar std::chrono::hours(24).",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "f2bcf6c46465f2e04284e8ab4254721080f6abc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6137149_9e28d9b6",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T15:45:15Z",
+      "side": 1,
+      "message": "Minor point, but I think that when comments like this start to get too convoluted people will stop reading them. I would suggest editing it a little. Here is my suggestion:\n\n// The EventAggregator manages an in-memory store of aggregated Event values,\n// indexed by report, day_index and event code. Periodically, Observations are generated\n// from this data that represent daily, weekly, monthly etc aggregated values.",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "f2bcf6c46465f2e04284e8ab4254721080f6abc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e5bd61_f5dfd680",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T15:45:15Z",
+      "side": 1,
+      "message": "This is good. I like these kinds of usage instructions.",
+      "range": {
+        "startLine": 48,
+        "startChar": 50,
+        "endLine": 48,
+        "endChar": 70
+      },
+      "revId": "f2bcf6c46465f2e04284e8ab4254721080f6abc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3f19251_d71a220c",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T15:45:15Z",
+      "side": 1,
+      "message": "consider: \"its view of Cobalt\u0027s metric and report registry\" ?",
+      "range": {
+        "startLine": 50,
+        "startChar": 36,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "f2bcf6c46465f2e04284e8ab4254721080f6abc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc7a93bf_ff427396",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T15:45:15Z",
+      "side": 1,
+      "message": "consider \"Cobalt\u0027s metric and report registry\", for one project.",
+      "range": {
+        "startLine": 124,
+        "startChar": 43,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "f2bcf6c46465f2e04284e8ab4254721080f6abc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4606af29_b291f1bd",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T15:45:15Z",
+      "side": 1,
+      "message": "Do we have a Jira issue to revisit this?",
+      "range": {
+        "startLine": 130,
+        "startChar": 56,
+        "endLine": 130,
+        "endChar": 63
+      },
+      "revId": "f2bcf6c46465f2e04284e8ab4254721080f6abc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43f9c0b7_0d661ae9",
+        "filename": "logger/local_aggregation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T15:45:15Z",
+      "side": 1,
+      "message": "Please add comment to AggegagatedObservationHistory and its members so as it is clear what \"this report\" means in this context.",
+      "range": {
+        "startLine": 114,
+        "startChar": 66,
+        "endLine": 114,
+        "endChar": 77
+      },
+      "revId": "f2bcf6c46465f2e04284e8ab4254721080f6abc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
