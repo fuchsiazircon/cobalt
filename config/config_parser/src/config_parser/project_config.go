@@ -86,6 +86,7 @@ func parseProjectConfig(y string, c *ProjectConfig) (err error) {
 			r.Id = IdFromName(r.ReportName)
 		}
 
+		/* DO NOT SUBMIT
 		// TODO(zmbush): Remove once EventCodes are fully deprecated
 		if len(e.EventCodes) > 0 {
 			e.MetricDimensions = []*config.MetricDefinition_MetricDimension{
@@ -100,6 +101,7 @@ func parseProjectConfig(y string, c *ProjectConfig) (err error) {
 			// e.MaxEventCode = 0
 			// e.MetricDimensions[0].AlsoTreatAsLegacy: true,
 		}
+		*/
 	}
 
 	return nil
