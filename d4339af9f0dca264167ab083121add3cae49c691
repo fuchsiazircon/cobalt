@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d3d7bcb_0e7b81cb",
+        "filename": "logger/logger.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-02-11T22:58:51Z",
+      "side": 1,
+      "message": "nit: tag end of namespace\n}  // namespace internal",
+      "revId": "d4339af9f0dca264167ab083121add3cae49c691",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f46d2fc_4d8269f4",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-02-11T22:58:51Z",
+      "side": 1,
+      "message": "nit: should print out to ostream_ that the day couldn\u0027t be parsed.",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 745,
+        "endChar": 11
+      },
+      "revId": "d4339af9f0dca264167ab083121add3cae49c691",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd52ac35_73840fcf",
+        "filename": "tools/test_app2/test_app.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-02-11T22:58:51Z",
+      "side": 1,
+      "message": "any particular reason why this one doesn\u0027t have a default value, but LogEvent does?",
+      "range": {
+        "startLine": 113,
+        "startChar": 36,
+        "endLine": 113,
+        "endChar": 54
+      },
+      "revId": "d4339af9f0dca264167ab083121add3cae49c691",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
