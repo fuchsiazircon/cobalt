@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5952d7b_e29b3b4f",
+        "filename": "logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T06:01:09Z",
+      "side": 1,
+      "message": "The point of may_invalidate is that it allows you to move the data out of event_record rather than copying it. So in this case pass std::move(*count_event.mutable_component())\nand I think you can move the event code vector too.",
+      "range": {
+        "startLine": 756,
+        "startChar": 41,
+        "endLine": 756,
+        "endChar": 55
+      },
+      "revId": "8394c9578083524bf1389f0a5687f8b554fb71b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
