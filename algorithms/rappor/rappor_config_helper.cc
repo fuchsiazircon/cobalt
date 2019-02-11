@@ -137,7 +137,7 @@ size_t RapporConfigHelper::BasicRapporNumCategories(
   } else {
     LOG(ERROR) << "Invalid Cobalt registry: Metric "
                << metric_definition.metric_name()
-               << " has too many metric_dimensions.";
+               << " has too many metric_dimensions, or 0 metric_dimensions";
     return 0;
   }
 }
