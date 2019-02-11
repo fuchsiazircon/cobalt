@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "593d50a1_b3d051b7",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-11T16:53:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3ec7bc2_ab7623b5",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "8394c9578083524bf1389f0a5687f8b554fb71b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a03ad5c2_a2a88ac5",
         "filename": "logger/encoder.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2217ce98_96f68965",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-11T16:53:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a03ad5c2_a2a88ac5",
+      "range": {
+        "startLine": 84,
+        "startChar": 31,
+        "endLine": 84,
+        "endChar": 47
+      },
+      "revId": "8394c9578083524bf1389f0a5687f8b554fb71b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5952d7b_e29b3b4f",
         "filename": "logger/logger.cc",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2019-02-11T06:01:09Z",
       "side": 1,
       "message": "The point of may_invalidate is that it allows you to move the data out of event_record rather than copying it. So in this case pass std::move(*count_event.mutable_component())\nand I think you can move the event code vector too.",
+      "range": {
+        "startLine": 756,
+        "startChar": 41,
+        "endLine": 756,
+        "endChar": 55
+      },
+      "revId": "8394c9578083524bf1389f0a5687f8b554fb71b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "536b0451_587c37ce",
+        "filename": "logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-11T16:53:40Z",
+      "side": 1,
+      "message": "I\u0027ve switched it to consume component if may_invalidate is true. I don\u0027t see why we would need EncodeIntegerEventObservation to consume the event_code vector.",
+      "parentUuid": "c5952d7b_e29b3b4f",
       "range": {
         "startLine": 756,
         "startChar": 41,
