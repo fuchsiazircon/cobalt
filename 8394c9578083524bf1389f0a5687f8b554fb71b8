@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "e3ec7bc2_ab7623b5",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T06:25:51Z",
+      "side": 1,
+      "message": "Please add a comment. Also \"Encode\" is a confusing name in this context since this is the Encoder and we are \"encoding\" obserations. Consider calling this PackEventCodes()",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "8394c9578083524bf1389f0a5687f8b554fb71b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03ad5c2_a2a88ac5",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-11T06:25:51Z",
+      "side": 1,
+      "message": "Why would this ever get used? This seems like a function that should be defined in a test.",
+      "range": {
+        "startLine": 84,
+        "startChar": 31,
+        "endLine": 84,
+        "endChar": 47
+      },
+      "revId": "8394c9578083524bf1389f0a5687f8b554fb71b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5952d7b_e29b3b4f",
         "filename": "logger/logger.cc",
         "patchSetId": 4
