@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc5dcae6_44712e70",
+        "filename": "util/encrypted_message_util.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-12T18:00:28Z",
+      "side": 1,
+      "message": "Unneeded since NONE isn\u0027t allowed",
+      "range": {
+        "startLine": 57,
+        "startChar": 55,
+        "endLine": 58,
+        "endChar": 61
+      },
+      "revId": "d4c02913684ecfdbc69454246f741c22b57d01bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
