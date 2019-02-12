@@ -593,7 +593,7 @@ set(CONFIG_PARSER_BINARY "${CMAKE_BINARY_DIR}/config/config_parser/config_parser
 #
 # std::unique_ptr<ClientConfig> client_config =
 #      ClientConfig::CreateFromCobaltRegistryBase64(cobalt_registry_base64);
-macro(generate_test_config_h INPUT_YAML OUTFILE CUSTOMER_ID PROJECT_ID STRING_VAR_NAME)
+macro(generate_test_config_h INPUT_YAML OUTFILE CUSTOMER_ID PROJECT_ID COBALT_VERSION NAMESPACE STRING_VAR_NAME)
   set_source_files_properties(${OUTFILE} PROPERTIES GENERATED TRUE)
   add_custom_command(OUTPUT ${OUTFILE}
     COMMAND ${CONFIG_PARSER_BINARY}
@@ -601,12 +601,15 @@ macro(generate_test_config_h INPUT_YAML OUTFILE CUSTOMER_ID PROJECT_ID STRING_VA
     ARGS -customer_id=${CUSTOMER_ID}
     ARGS -project_id=${PROJECT_ID}
     ARGS -out_format=cpp
+    ARGS -namespace=${NAMESPACE}
     ARGS -var_name=${STRING_VAR_NAME}
     ARGS -output_file=${OUTFILE}
     ARGS -skip_validation # We want to be able to have invalid configs in tests.
+    ARGS -v1_project=${COBALT_VERSION}
+    
     DEPENDS ${INPUT_YAML}
     DEPENDS ${CONFIG_PARSER_BINARY}
-  )
+    )
 endmacro()
 
 macro(generate_cobalt_registry_h)
