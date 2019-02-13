@@ -140,6 +140,30 @@
       "revId": "8394c9578083524bf1389f0a5687f8b554fb71b8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d54015_dc8060c8",
+        "filename": "logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T18:35:59Z",
+      "side": 1,
+      "message": "\u003e I\u0027ve switched it to consume component if may_invalidate is true. I don\u0027t see why we would need EncodeIntegerEventObservation to consume the event_code vector.\nYou\u0027re right.",
+      "parentUuid": "536b0451_587c37ce",
+      "range": {
+        "startLine": 756,
+        "startChar": 41,
+        "endLine": 756,
+        "endChar": 55
+      },
+      "revId": "8394c9578083524bf1389f0a5687f8b554fb71b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a10d88c_434a4c2b",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T18:35:59Z",
+      "side": 1,
+      "message": "grammar",
+      "range": {
+        "startLine": 73,
+        "startChar": 27,
+        "endLine": 73,
+        "endChar": 31
+      },
+      "revId": "a452002a4f7b8801a0459fdd8b229d95210d5971",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de7336e5_f1f015c7",
+        "filename": "logger/encoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T18:35:59Z",
+      "side": 1,
+      "message": "The many to one mismatch may be confusing to a reader. Could we explain it? Something like: This will be used to populate the bits of the Obseravtion\u0027s |event_code|. (Is there a comment in observation2.proto that explains that |event_code| is a packed bit field?",
+      "range": {
+        "startLine": 154,
+        "startChar": 18,
+        "endLine": 154,
+        "endChar": 36
+      },
+      "revId": "a452002a4f7b8801a0459fdd8b229d95210d5971",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
