@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fb2ea17_96db602a",
+        "filename": "logger/logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T18:19:15Z",
+      "side": 1,
+      "message": "Implementations of ValidateEvent need to check the number of event codes and the the max event codes.",
+      "range": {
+        "startLine": 285,
+        "startChar": 17,
+        "endLine": 285,
+        "endChar": 31
+      },
+      "revId": "1cdcfe825f20b72fd06f24155e2cef1a8aae18e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9285ad6_87362dc7",
+        "filename": "logger/logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T18:19:15Z",
+      "side": 1,
+      "message": "Should we do that in this CL?",
+      "range": {
+        "startLine": 624,
+        "startChar": 17,
+        "endLine": 624,
+        "endChar": 36
+      },
+      "revId": "1cdcfe825f20b72fd06f24155e2cef1a8aae18e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6b430cd_f4753b05",
+        "filename": "logger/logger.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T18:19:15Z",
+      "side": 1,
+      "message": "Huh?",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "1cdcfe825f20b72fd06f24155e2cef1a8aae18e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc8f84e6_7da1c01b",
+        "filename": "logger/logger_interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T18:19:15Z",
+      "side": 1,
+      "message": "\"The event codes for the event that occurred. There must be one for each metric dimension specified in the MetricDefinition. Use the empty vector if no metric dimensions have been defined.\"",
+      "range": {
+        "startLine": 45,
+        "startChar": 19,
+        "endLine": 45,
+        "endChar": 68
+      },
+      "revId": "1cdcfe825f20b72fd06f24155e2cef1a8aae18e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
