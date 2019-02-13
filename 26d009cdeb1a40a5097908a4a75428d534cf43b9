@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "510f2aeb_87e3b0a9",
+        "filename": "third_party/statusor/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-13T22:10:43Z",
+      "side": 0,
+      "message": "Did you intend this change?",
+      "range": {
+        "startLine": 49,
+        "startChar": 114,
+        "endLine": 49,
+        "endChar": 129
+      },
+      "revId": "26d009cdeb1a40a5097908a4a75428d534cf43b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
