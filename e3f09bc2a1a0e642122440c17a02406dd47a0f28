@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c3b9bcd_a610b0a8",
+        "filename": "logger/logger.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T22:05:08Z",
+      "side": 1,
+      "message": "This is a good example of code that needs a comment to describe its *intention*. I think you need a comment that explains that not specifying a max_event_code means that the provided event_code must be one of the enumerated codes but specifying a max_event_code means that the provided event_code does not have to be one of the enumerated codes, it only has to not exceed max_event_code.",
+      "range": {
+        "startLine": 601,
+        "startChar": 8,
+        "endLine": 601,
+        "endChar": 32
+      },
+      "revId": "e3f09bc2a1a0e642122440c17a02406dd47a0f28",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76ff318e_e1dd3167",
+        "filename": "logger/logger.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T22:05:08Z",
+      "side": 1,
+      "message": "break",
+      "range": {
+        "startLine": 614,
+        "startChar": 10,
+        "endLine": 614,
+        "endChar": 23
+      },
+      "revId": "e3f09bc2a1a0e642122440c17a02406dd47a0f28",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "531b011a_2541d4ca",
+        "filename": "logger/logger.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T22:05:08Z",
+      "side": 1,
+      "message": "Can you also say in the error message that setting max_event_code could be done instead.",
+      "range": {
+        "startLine": 621,
+        "startChar": 33,
+        "endLine": 621,
+        "endChar": 46
+      },
+      "revId": "e3f09bc2a1a0e642122440c17a02406dd47a0f28",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1b58ff9_da3f36b2",
+        "filename": "logger/logger.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T22:05:08Z",
+      "side": 1,
+      "message": "How about explicitly saying that an EVENT_OCCURRED metric must only have one metric dimension?",
+      "range": {
+        "startLine": 683,
+        "startChar": 20,
+        "endLine": 683,
+        "endChar": 61
+      },
+      "revId": "e3f09bc2a1a0e642122440c17a02406dd47a0f28",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e0474b_7df17979",
+        "filename": "logger/logger.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T22:05:08Z",
+      "side": 1,
+      "message": "kInvalidConfig",
+      "range": {
+        "startLine": 686,
+        "startChar": 11,
+        "endLine": 686,
+        "endChar": 28
+      },
+      "revId": "e3f09bc2a1a0e642122440c17a02406dd47a0f28",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

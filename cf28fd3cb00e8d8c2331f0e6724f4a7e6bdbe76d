@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "2cc2c750_fe33d0bd",
+        "filename": "logger/logger.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T22:05:08Z",
+      "side": 1,
+      "message": "OK, how about an comment explaining it.",
+      "parentUuid": "ee2d8d9a_fa035dca",
+      "range": {
+        "startLine": 81,
+        "startChar": 25,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "cf28fd3cb00e8d8c2331f0e6724f4a7e6bdbe76d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f4aa205_a64573eb",
         "filename": "logger/logger_interface.h",
         "patchSetId": 7
