@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ecef8bb_58b3a8e9",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T21:39:33Z",
+      "side": 1,
+      "message": "- \"with\" to be parallel to the other comments.\n- Need a comma: \"When set, the\"\n- Perhaps give a little more detail about the threshold being metadata based. Notice that the comments in this file are not exactly user documentation. I think it is fine to assume the reader understands Cobalt. So I don\u0027t mind using precise terms such as Observation.\nSo something like:\n\nThis field can be used with all Report types. When set, the generated report will exclude an Observation if there are not at least |reporting_threshold| number of distinct devices reporting Observations with the same ObservationMetadata.",
+      "range": {
+        "startLine": 426,
+        "startChar": 28,
+        "endLine": 426,
+        "endChar": 30
+      },
+      "revId": "cb37a4f7b62f3e376bf26528d23e2757b59ed17d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b71cfb22_787d456c",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T21:39:33Z",
+      "side": 1,
+      "message": "uint32?",
+      "range": {
+        "startLine": 429,
+        "startChar": 2,
+        "endLine": 429,
+        "endChar": 7
+      },
+      "revId": "cb37a4f7b62f3e376bf26528d23e2757b59ed17d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
