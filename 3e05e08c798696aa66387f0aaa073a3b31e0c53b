@@ -22,6 +22,30 @@
       "revId": "3e05e08c798696aa66387f0aaa073a3b31e0c53b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a26aa94c_063b9849",
+        "filename": "observation2.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-13T21:20:25Z",
+      "side": 1,
+      "message": "No this is a fine time to change the name. I agree it\u0027s easy to confuse with PerDeviceCountObservation. How about ReportParticipationObservation?",
+      "parentUuid": "36f8a903_6568f545",
+      "range": {
+        "startLine": 237,
+        "startChar": 8,
+        "endLine": 237,
+        "endChar": 36
+      },
+      "revId": "3e05e08c798696aa66387f0aaa073a3b31e0c53b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
