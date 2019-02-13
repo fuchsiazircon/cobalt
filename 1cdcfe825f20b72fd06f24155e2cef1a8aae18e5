@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "978b0339_f2834534",
+        "filename": "logger/logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-13T18:36:16Z",
+      "side": 1,
+      "message": "I implemented this logic in: https://fuchsia-review.googlesource.com/c/cobalt/+/245632 where you originally requested it.\n\nI\u0027ve moved it back to this CL.",
+      "parentUuid": "1fb2ea17_96db602a",
+      "range": {
+        "startLine": 285,
+        "startChar": 17,
+        "endLine": 285,
+        "endChar": 31
+      },
+      "revId": "1cdcfe825f20b72fd06f24155e2cef1a8aae18e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9285ad6_87362dc7",
         "filename": "logger/logger.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "1cdcfe825f20b72fd06f24155e2cef1a8aae18e5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f7210c8_665a6093",
+        "filename": "logger/logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-13T18:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9285ad6_87362dc7",
+      "range": {
+        "startLine": 624,
+        "startChar": 17,
+        "endLine": 624,
+        "endChar": 36
+      },
+      "revId": "1cdcfe825f20b72fd06f24155e2cef1a8aae18e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bd5360df_714e3488",
+        "filename": "logger/logger.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-13T18:36:16Z",
+      "side": 1,
+      "message": "This is C++ being stupid. Since the interface has two methods with the name LogEventCount, but we only override one of them, this is required in order for both of the methods to be available in Logger.",
+      "parentUuid": "a6b430cd_f4753b05",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "1cdcfe825f20b72fd06f24155e2cef1a8aae18e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc8f84e6_7da1c01b",
         "filename": "logger/logger_interface.h",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "1cdcfe825f20b72fd06f24155e2cef1a8aae18e5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc763536_1d18829d",
+        "filename": "logger/logger_interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-13T18:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc8f84e6_7da1c01b",
+      "range": {
+        "startLine": 45,
+        "startChar": 19,
+        "endLine": 45,
+        "endChar": 68
+      },
+      "revId": "1cdcfe825f20b72fd06f24155e2cef1a8aae18e5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

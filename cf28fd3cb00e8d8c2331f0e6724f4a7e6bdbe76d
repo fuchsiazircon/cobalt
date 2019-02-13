@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a324ecc_d3d77d34",
+        "filename": "logger/logger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-13T18:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fde4cd1f_a5f33848",
+      "range": {
+        "startLine": 61,
+        "startChar": 17,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "cf28fd3cb00e8d8c2331f0e6724f4a7e6bdbe76d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4554c7e7_be18ba51",
         "filename": "logger/logger.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "cf28fd3cb00e8d8c2331f0e6724f4a7e6bdbe76d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbe2128d_50dad091",
+        "filename": "logger/logger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-13T18:36:16Z",
+      "side": 1,
+      "message": "How? It can be empty, bit I don\u0027t think it can be null.",
+      "parentUuid": "4554c7e7_be18ba51",
+      "range": {
+        "startLine": 302,
+        "startChar": 24,
+        "endLine": 302,
+        "endChar": 36
+      },
+      "revId": "cf28fd3cb00e8d8c2331f0e6724f4a7e6bdbe76d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ee2d8d9a_fa035dca",
+        "filename": "logger/logger.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-13T18:36:16Z",
+      "side": 1,
+      "message": "See my previous comment.",
+      "parentUuid": "64b29dd3_b2834b7f",
+      "range": {
+        "startLine": 81,
+        "startChar": 25,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "cf28fd3cb00e8d8c2331f0e6724f4a7e6bdbe76d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f4aa205_a64573eb",
         "filename": "logger/logger_interface.h",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "cf28fd3cb00e8d8c2331f0e6724f4a7e6bdbe76d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb44a51_bd35545e",
+        "filename": "logger/logger_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-13T18:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f4aa205_a64573eb",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "cf28fd3cb00e8d8c2331f0e6724f4a7e6bdbe76d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
