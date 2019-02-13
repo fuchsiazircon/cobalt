@@ -22,6 +22,30 @@
       "revId": "26d009cdeb1a40a5097908a4a75428d534cf43b9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe64e465_d8238fbb",
+        "filename": "third_party/statusor/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-02-13T22:13:01Z",
+      "side": 0,
+      "message": "Nope. I just got a bit delete happy.\n\nFixed.",
+      "parentUuid": "510f2aeb_87e3b0a9",
+      "range": {
+        "startLine": 49,
+        "startChar": 114,
+        "endLine": 49,
+        "endChar": 129
+      },
+      "revId": "26d009cdeb1a40a5097908a4a75428d534cf43b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
