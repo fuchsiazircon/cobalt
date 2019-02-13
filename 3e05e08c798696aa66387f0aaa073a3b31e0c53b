@@ -46,6 +46,30 @@
       "revId": "3e05e08c798696aa66387f0aaa073a3b31e0c53b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9840d80_86aca34b",
+        "filename": "observation2.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T21:41:17Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "a26aa94c_063b9849",
+      "range": {
+        "startLine": 237,
+        "startChar": 8,
+        "endLine": 237,
+        "endChar": 36
+      },
+      "revId": "3e05e08c798696aa66387f0aaa073a3b31e0c53b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
