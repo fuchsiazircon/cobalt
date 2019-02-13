@@ -191,7 +191,7 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 				}
 				varname := "MetricDimension" + strconv.Itoa(i)
 				if md.Dimension != "" {
-					varname = "MetricDimension" + md.Dimension
+					varname = "MetricDimension " + md.Dimension
 				}
 				so.writeEnum(metric.MetricName, varname, events)
 			}
