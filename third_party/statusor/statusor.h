@@ -68,14 +68,14 @@ limitations under the License.
 // stored value cannot invalidate the argument; in other words, the argument
 // cannot be an alias for the current value, or anything owned by the current
 // value.
-#ifndef TENSORFLOW_COMPILER_XLA_STATUSOR_H_
-#define TENSORFLOW_COMPILER_XLA_STATUSOR_H_
+#ifndef THIRD_PARTY_STATUSOR_STATUSOR_H_
+#define THIRD_PARTY_STATUSOR_STATUSOR_H_
 
 #include <utility>
-#include "third_party/tensorflow_statusor/statusor_internals.h"
+#include "third_party/statusor/statusor_internals.h"
 #include "util/status.h"
 
-namespace tensorflow_statusor {
+namespace statusor {
 
 using cobalt::util::Status;
 
@@ -313,6 +313,6 @@ void StatusOr<T>::IgnoreError() const {
   // no-op
 }
 
-}  // namespace tensorflow_statusor
+}  // namespace statusor
 
-#endif  // TENSORFLOW_COMPILER_XLA_STATUSOR_H_
+#endif  // THIRD_PARTY_STATUSOR_STATUSOR_H_
