@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e80b832a_fa5eca25",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T18:24:35Z",
+      "side": 1,
+      "message": "This is an unnecessary copy. Instead of defining aggregation_config as above define\nAggregationConfig* aggregation_config \u003d report_aggregates-\u003emutable_aggregation_config().",
+      "range": {
+        "startLine": 44,
+        "startChar": 22,
+        "endLine": 44,
+        "endChar": 71
+      },
+      "revId": "7137fb5fb225e5f36946316a50d1ab2a1226b75d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ea9e3d1_903bdec5",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T18:24:35Z",
+      "side": 1,
+      "message": "This constant and the following one can be static constants inside of the EventAggregator class.\n(In which case I would drop \"EventAggregator\" from the name.)",
+      "range": {
+        "startLine": 32,
+        "startChar": 20,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "7137fb5fb225e5f36946316a50d1ab2a1226b75d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94e4d56d_328f0ec8",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T18:24:35Z",
+      "side": 1,
+      "message": "You can replace this with std::chrono::hours(1) and then drop the constant kHour.",
+      "range": {
+        "startLine": 115,
+        "startChar": 10,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "7137fb5fb225e5f36946316a50d1ab2a1226b75d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "238e057d_52d7c9b5",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T18:24:35Z",
+      "side": 1,
+      "message": "You can replace this with std::chrono::hours(24) and then drop the constant kDay.",
+      "range": {
+        "startLine": 116,
+        "startChar": 47,
+        "endLine": 116,
+        "endChar": 73
+      },
+      "revId": "7137fb5fb225e5f36946316a50d1ab2a1226b75d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
