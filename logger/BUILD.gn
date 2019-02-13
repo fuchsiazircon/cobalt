@@ -87,7 +87,7 @@ source_set("encoder") {
     "//garnet/public/lib/fxl",
     "//third_party/abseil-cpp",
     "//third_party/cobalt/config:cobalt_registry_proto",
-    "//third_party/cobalt/encoder",
+    "//third_party/cobalt/encoder:client_secret",
     "//third_party/cobalt/util/crypto_util",
   ]
 }
