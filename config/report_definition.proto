@@ -393,7 +393,7 @@ message ReportDefinition {
   // Must satisfy 2 <= threshold <= 1,000,000
   // This must not be changed after data collection has begun or the data may
   // become corrupted.
-  uint32 threshold = 7;
+  uint32 unused_threshold = 7;
 
   // Explicit list of known string values. Either this or |candidate_file|
   // should be used, not both. Used for the hashed |component_name|
@@ -422,6 +422,11 @@ message ReportDefinition {
   // This field is used only with CUSTOM_RAW_DUMP Report type. Used to
   // specify the path to the location the metrics should be written to.
   string output_location = 12;
+
+  // This field can be used on all Report types. When set the resulting
+  // reports will not include metric values unless at least
+  // resporting_threshold number of devices have reported the metric.
+  int64 reporting_threshold = 13;
 
   ///////////////////  Fields used by all metric types ///////////////////
 
