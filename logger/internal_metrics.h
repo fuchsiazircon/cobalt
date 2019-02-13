@@ -23,6 +23,11 @@ class InternalMetrics {
   // every call to Logger along with which method was called.
   virtual void LoggerCalled(LoggerCallsMadeEventCode event_code) = 0;
 
+  virtual void BytesSent(int64_t bytes) = 0;
+  virtual void BytesStored(int64_t bytes) = 0;
+  virtual void BytesWritten(int64_t bytes) = 0;
+  virtual void BytesRead(int64_t bytes) = 0;
+
   virtual ~InternalMetrics() {}
 };
 
@@ -32,6 +37,10 @@ class InternalMetrics {
 // no LoggerInterface* was provided.
 class NoOpInternalMetrics : public InternalMetrics {
   void LoggerCalled(LoggerCallsMadeEventCode event_code) override {}
+  void BytesSent(int64_t bytes) override {}
+  void BytesStored(int64_t bytes) override {}
+  void BytesWritten(int64_t bytes) override {}
+  void BytesRead(int64_t bytes) override {}
 
   ~NoOpInternalMetrics() override {}
 };
@@ -45,9 +54,16 @@ class InternalMetricsImpl : public InternalMetrics {
 
   void LoggerCalled(LoggerCallsMadeEventCode event_code) override;
 
+  void BytesSent(int64_t bytes) override;
+  void BytesStored(int64_t bytes) override;
+  void BytesWritten(int64_t bytes) override;
+  void BytesRead(int64_t bytes) override;
+
   ~InternalMetricsImpl() override {}
 
  private:
+  void LogBytes(const std::string& method, BytesUsedMetricDimensionType type,
+                const std::string& component, int64_t bytes);
   LoggerInterface* logger_;  // not owned
 };
 
