@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36f8a903_6568f545",
+        "filename": "observation2.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-13T18:05:49Z",
+      "side": 1,
+      "message": "I don\u0027t know if its too late to do this but if it is not too inconvenient I think we should change the name. I see two problems:\n- \"ReportDeviceCountObservation\" sounds too similar to \"PerDeviceCountObservation\" and I frequently get them confused.\n\n- The word \"count\" is not appropriate in the description of a single one of these objects it is only appropriate in the intended use of many of these objects.\n\nI propose: DeviceParticipationObservation.\n\nIf making this change is a big deal let\u0027s forget about it.",
+      "range": {
+        "startLine": 237,
+        "startChar": 8,
+        "endLine": 237,
+        "endChar": 36
+      },
+      "revId": "3e05e08c798696aa66387f0aaa073a3b31e0c53b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
