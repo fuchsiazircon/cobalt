@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f497b8c1_8662dfcc",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-14T20:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a10d88c_434a4c2b",
+      "range": {
+        "startLine": 73,
+        "startChar": 27,
+        "endLine": 73,
+        "endChar": 31
+      },
+      "revId": "a452002a4f7b8801a0459fdd8b229d95210d5971",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de7336e5_f1f015c7",
         "filename": "logger/encoder.h",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "a452002a4f7b8801a0459fdd8b229d95210d5971",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49c60ad7_fa0c2063",
+        "filename": "logger/encoder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-14T20:00:01Z",
+      "side": 1,
+      "message": "Done. yes there is a comment in observation2.proto.",
+      "parentUuid": "de7336e5_f1f015c7",
+      "range": {
+        "startLine": 154,
+        "startChar": 18,
+        "endLine": 154,
+        "endChar": 36
+      },
+      "revId": "a452002a4f7b8801a0459fdd8b229d95210d5971",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

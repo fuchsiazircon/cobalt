@@ -164,6 +164,30 @@
       "revId": "8394c9578083524bf1389f0a5687f8b554fb71b8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a9bb03_5d5539c6",
+        "filename": "logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-14T20:00:01Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "07d54015_dc8060c8",
+      "range": {
+        "startLine": 756,
+        "startChar": 41,
+        "endLine": 756,
+        "endChar": 55
+      },
+      "revId": "8394c9578083524bf1389f0a5687f8b554fb71b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
