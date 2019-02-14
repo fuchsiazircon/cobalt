@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ca6c416e_db82fcd6",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-14T03:16:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e80b832a_fa5eca25",
+      "range": {
+        "startLine": 44,
+        "startChar": 22,
+        "endLine": 44,
+        "endChar": 71
+      },
+      "revId": "7137fb5fb225e5f36946316a50d1ab2a1226b75d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ea9e3d1_903bdec5",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "7137fb5fb225e5f36946316a50d1ab2a1226b75d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a791c16e_e20b277f",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-14T03:16:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ea9e3d1_903bdec5",
+      "range": {
+        "startLine": 32,
+        "startChar": 20,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "7137fb5fb225e5f36946316a50d1ab2a1226b75d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f9a09d85_55c3100e",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-14T03:16:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94e4d56d_328f0ec8",
+      "range": {
+        "startLine": 115,
+        "startChar": 10,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "7137fb5fb225e5f36946316a50d1ab2a1226b75d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "238e057d_52d7c9b5",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 14
@@ -91,6 +163,30 @@
       "revId": "7137fb5fb225e5f36946316a50d1ab2a1226b75d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3755fec_aea35a06",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-14T03:16:54Z",
+      "side": 1,
+      "message": "Done. (I left some constants like this in the tests, for use a different context: setting the time on the mock clock. Let me know if it\u0027s preferable to get rid of those too.)",
+      "parentUuid": "238e057d_52d7c9b5",
+      "range": {
+        "startLine": 116,
+        "startChar": 47,
+        "endLine": 116,
+        "endChar": 73
+      },
+      "revId": "7137fb5fb225e5f36946316a50d1ab2a1226b75d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

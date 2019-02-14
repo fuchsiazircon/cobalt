@@ -22,6 +22,30 @@
       "revId": "06716395ca815c4ddf6a14407092b9757ed10b84",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b2b43cf_733cd9eb",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-14T03:16:54Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "b7477ae0_b1dfcfd8",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "06716395ca815c4ddf6a14407092b9757ed10b84",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
