@@ -14,7 +14,8 @@ add_library(encrypted_message_util
 target_link_libraries(encrypted_message_util
                       cobalt_crypto
                       status
-                      statusor)
+                      statusor
+                      tink_cc)
 add_cobalt_dependencies(encrypted_message_util)
 
 add_library(pem_util
