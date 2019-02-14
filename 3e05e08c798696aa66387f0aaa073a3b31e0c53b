@@ -70,6 +70,30 @@
       "revId": "3e05e08c798696aa66387f0aaa073a3b31e0c53b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0fea9da_090fa45a",
+        "filename": "observation2.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-14T03:26:35Z",
+      "side": 1,
+      "message": "Changed to ReportParticipationObservation.",
+      "parentUuid": "f9840d80_86aca34b",
+      "range": {
+        "startLine": 237,
+        "startChar": 8,
+        "endLine": 237,
+        "endChar": 36
+      },
+      "revId": "3e05e08c798696aa66387f0aaa073a3b31e0c53b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
