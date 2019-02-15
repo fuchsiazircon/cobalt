@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "444598cc_1cbe974b",
+        "filename": "util/encrypted_message_util.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-15T19:03:37Z",
+      "side": 1,
+      "message": "This is probably just an aesthetic thing, but I think Make() and MakeAllowUnencrypted() should have the opposite relationship. Make() is the canonical method and MakeAllowUnencrypted() has more restricted usage, so it makes more sense to me to handle the non-NONE schemes in Make() and then have MakeAllowUnencrypted() call Make() if it gets a non-NONE scheme.",
+      "revId": "c2be4e50528956f5789ea213cc241a88ab4ca475",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
