@@ -46,6 +46,30 @@
       "revId": "b40d71166d2651c5896d654d4206ad285f85f2e1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4da8ac72_7c42b3cf",
+        "filename": "util/encrypted_message_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-19T19:44:11Z",
+      "side": 1,
+      "message": "Thanks Mitch. Can you say which case this falls into though? I thought it\u0027s an accessor which does not correspond to an actual member variable, so can (and by convention, should) be named like a variable.",
+      "parentUuid": "aa6319dd_f09fd80d",
+      "range": {
+        "startLine": 43,
+        "startChar": 45,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "b40d71166d2651c5896d654d4206ad285f85f2e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
