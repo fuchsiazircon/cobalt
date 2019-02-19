@@ -73,6 +73,26 @@ source_set("project_context") {
   ]
 }
 
+source_set("project_context_factory") {
+  sources = [
+    "project_context_factory.cc",
+    "project_context_factory.h",
+  ]
+
+  public_configs = [
+    "//third_party/cobalt:cobalt_config",
+    "//third_party/cobalt/config:proto_config",
+  ]
+
+  public_deps = [
+    ":project_context",
+    "//third_party/cobalt/encoder:legacy_project_context",
+    "//third_party/cobalt/config:cobalt_registry_proto",
+    "//third_party/cobalt/config:project_configs",
+  ]
+}
+
+
 source_set("encoder") {
   sources = [
     "encoder.cc",
