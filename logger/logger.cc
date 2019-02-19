@@ -124,6 +124,8 @@ class CountEventLogger : public EventLogger {
   Encoder::Result MaybeEncodeImmediateObservation(
       const ReportDefinition& report, bool may_invalidate,
       EventRecord* event_record) override;
+  Status MaybeUpdateLocalAggregation(const ReportDefinition& report,
+                                     EventRecord* event_record) override;
 };
 
 // Implementation of EventLogger for all of the numerical performance metric
@@ -690,9 +692,37 @@ Encoder::Result CountEventLogger::MaybeEncodeImmediateObservation(
           count_event.event_code(0), count_event.component(),
           count_event.count());
     }
+    // Report type PER_DEVICE_COUNT_STATS is valid but should not result in
+    // generation of an immediate observation.
+    case ReportDefinition::PER_DEVICE_COUNT_STATS: {
+      Encoder::Result result;
+      result.status = kOK;
+      result.observation = nullptr;
+      result.metadata = nullptr;
+      return result;
+    }
 
     default:
       return BadReportType(metric, report);
+  }
+}
+
+Status CountEventLogger::MaybeUpdateLocalAggregation(
+    const ReportDefinition& report, EventRecord* event_record) {
+  // If the Logger was constructed without an EventAggregator, do nothing and
+  // return kOK.
+  // TODO(pesk): remove this clause when the deprecated Logger constructor is
+  // removed.
+  if (event_aggregator() == nullptr) {
+    return kOK;
+  }
+  switch (report.report_type()) {
+    case ReportDefinition::PER_DEVICE_COUNT_STATS: {
+      return event_aggregator()->LogPerDeviceCountEvent(report.id(),
+                                                        event_record);
+    }
+    default:
+      return kOK;
   }
 }
 
