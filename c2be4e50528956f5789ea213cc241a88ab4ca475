@@ -16,6 +16,24 @@
       "revId": "c2be4e50528956f5789ea213cc241a88ab4ca475",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d0cbecb_d4793d10",
+        "filename": "util/encrypted_message_util.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-02-19T18:24:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "444598cc_1cbe974b",
+      "revId": "c2be4e50528956f5789ea213cc241a88ab4ca475",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
