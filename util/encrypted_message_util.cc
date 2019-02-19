@@ -10,6 +10,11 @@
 #include "./encrypted_message.pb.h"
 #include "./logging.h"
 #include "google/protobuf/message_lite.h"
+#include "third_party/tink/cc/binary_keyset_reader.h"
+#include "third_party/tink/cc/cleartext_keyset_handle.h"
+#include "third_party/tink/cc/hybrid_config.h"
+#include "third_party/tink/cc/hybrid_encrypt_factory.h"
+#include "util/crypto_util/base64.h"
 #include "util/crypto_util/cipher.h"
 #include "util/status.h"
 #include "util/status_codes.h"
@@ -57,6 +62,44 @@ EncryptedMessageMaker::MakeUnencrypted() {
 }
 
 statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
+EncryptedMessageMaker::MakeHybridTink(const std::string& public_keyset_base64) {
+  auto status = ::crypto::tink::HybridConfig::Register();
+  if (!status.ok()) {
+    return Status(StatusCode(status.error_code()), status.error_message());
+  }
+
+  std::string public_keyset;
+  if (!crypto::Base64Decode(public_keyset_base64, &public_keyset)) {
+    return Status(INVALID_ARGUMENT,
+                  "EncryptedMessageMaker: Invalid base64-encoded keyset.");
+  }
+
+  auto reader = ::crypto::tink::BinaryKeysetReader::New(public_keyset);
+  if (!reader.status().ok()) {
+    return Status(StatusCode(reader.status().error_code()),
+                  reader.status().error_message());
+  }
+
+  auto keyset_handle = ::crypto::tink::CleartextKeysetHandle::Read(
+      std::move(reader.ValueOrDie()));
+  if (!keyset_handle.status().ok()) {
+    return Status(StatusCode(keyset_handle.status().error_code()),
+                  keyset_handle.status().error_message());
+  }
+
+  auto encrypter = ::crypto::tink::HybridEncryptFactory::GetPrimitive(
+      *(keyset_handle.ValueOrDie()));
+  if (!encrypter.status().ok()) {
+    return Status(StatusCode(encrypter.status().error_code()),
+                  encrypter.status().error_message());
+  }
+
+  std::unique_ptr<EncryptedMessageMaker> maker(
+      new HybridTinkEncryptedMessageMaker(std::move(encrypter.ValueOrDie())));
+  return maker;
+}
+
+statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
 EncryptedMessageMaker::MakeHybridEcdh(const std::string& public_key_pem) {
   auto cipher = std::make_unique<HybridCipher>();
   if (!cipher->set_public_key_pem(public_key_pem)) {
@@ -66,6 +109,35 @@ EncryptedMessageMaker::MakeHybridEcdh(const std::string& public_key_pem) {
   std::unique_ptr<EncryptedMessageMaker> maker(
       new HybridEcdhEncryptedMessageMaker(std::move(cipher)));
   return maker;
+}
+
+HybridTinkEncryptedMessageMaker::HybridTinkEncryptedMessageMaker(
+    std::unique_ptr<::crypto::tink::HybridEncrypt> encrypter)
+    : encrypter_(std::move(encrypter)) {}
+
+bool HybridTinkEncryptedMessageMaker::Encrypt(
+    const google::protobuf::MessageLite& message,
+    EncryptedMessage* encrypted_message) const {
+  if (!encrypted_message) {
+    return false;
+  }
+
+  std::string serialized_message;
+  message.SerializeToString(&serialized_message);
+
+  VLOG(5) << "EncryptedMessage: encryption_scheme=HYBRID_TINK.";
+
+  auto encrypted_result = encrypter_->Encrypt(serialized_message, "");
+  if (!encrypted_result.ok()) {
+    VLOG(5) << "EncryptedMessage: Tink could not encrypt message: "
+            << encrypted_result.status().error_message();
+    return false;
+  }
+  encrypted_message->set_ciphertext(encrypted_result.ValueOrDie());
+  encrypted_message->set_scheme(EncryptedMessage::HYBRID_TINK);
+  // TODO(azani): Figure out the fingerprint.
+
+  return true;
 }
 
 HybridEcdhEncryptedMessageMaker::HybridEcdhEncryptedMessageMaker(
