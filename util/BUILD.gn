@@ -19,6 +19,7 @@ static_library("encrypted_message_util") {
     ":status",
     "//garnet/public/lib/fxl",
     "//third_party/cobalt:cobalt_proto",
+    "//third_party/tink/cc",
   ]
 }
 
