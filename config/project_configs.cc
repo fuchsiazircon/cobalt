@@ -38,16 +38,12 @@ std::unique_ptr<ProjectConfigs> ProjectConfigs::CreateFromCobaltRegistryProto(
 ProjectConfigs::ProjectConfigs(std::unique_ptr<CobaltRegistry> cobalt_registry)
     : cobalt_registry_(std::move(cobalt_registry)) {
   is_empty_ = cobalt_registry_->customers_size() == 0;
-  is_single_project_ = false;
   if (cobalt_registry_->customers_size() == 1) {
     auto customer = cobalt_registry_->customers(0);
     if (customer.projects_size() == 1) {
-      auto project = customer.projects(0);
-      is_single_project_ = true;
+      single_project_config_ = customer.mutable_projects(0);
       single_customer_id_ = customer.customer_id();
       single_customer_name_ = customer.customer_name();
-      single_project_id_ = project.project_id();
-      single_project_name_ = project.project_name();
     }
   }
   for (const auto& customer : cobalt_registry_->customers()) {
@@ -126,6 +122,17 @@ const ReportDefinition* ProjectConfigs::GetReportDefinition(
     return nullptr;
   }
   return iter->second;
+}
+
+std::unique_ptr<ProjectConfig> ProjectConfigs::TakeSingleProjectConfig() {
+  auto iter = projects_by_id_.find(
+      std::make_tuple(single_customer_id_, single_project_id_));
+  if (iter == projects_by_id_.end()) {
+    return nullptr;
+  }
+  auto project_config = std::make_unique<ProjectConfig>();
+  project_config->Swap(iter->second);
+  return project_config;
 }
 
 }  // namespace config

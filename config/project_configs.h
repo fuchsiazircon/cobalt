@@ -99,7 +99,7 @@ class ProjectConfigs {
 
   // Returns whether or not this instance of ProjectConfigs contains data for
   // exactly one project.
-  bool is_single_project() { return is_single_project_; }
+  bool is_single_project() { return single_project_config_ != nullptr; }
 
   // Returns whether or not this instance of ProjectConfigs contains no
   // project data.
@@ -115,11 +115,25 @@ class ProjectConfigs {
 
   // If is_single_project() is true then this returns the project ID of
   // the single project. Otherwise the return value is undefined.
-  uint32_t single_project_id() { return single_project_id_; }
+  uint32_t single_project_id() {
+    if (single_project_config_) {
+      return single_project_config_->project_id();
+    }
+    return 0;
+  }
 
   // If is_single_project() is true then this returns the project name of
   // the single project. Otherwise the return value is undefined.
-  std::string single_project_name() { return single_project_name_; }
+  std::string single_project_name() {
+    if (single_project_config_) {
+      return single_project_config_->project_name();
+    }
+    return "";
+  }
+
+  // If is_single_project() is true then this returns the ProjectConfig for
+  // the single project. Otherwise the return value is undefined.
+  std::unique_ptr<ProjectConfig> TakeSingleProjectConfig();
 
  private:
   std::unique_ptr<CobaltRegistry> cobalt_registry_;
@@ -141,13 +155,11 @@ class ProjectConfigs {
            const ReportDefinition*>
       reports_by_id_;
 
-  bool is_single_project_;
   bool is_empty_;
   uint32_t single_customer_id_ = 0;
   std::string single_customer_name_;
-  uint32_t single_project_id_ = 0;
-  std::string single_project_name_;
-};
+  ProjectConfig* single_project_config_ = nullptr;
+};  // namespace config
 
 }  // namespace config
 }  // namespace cobalt
