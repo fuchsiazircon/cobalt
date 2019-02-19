@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c27e3849_121f6077",
+        "filename": "util/encrypted_message_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-19T19:28:39Z",
+      "side": 1,
+      "message": "nit (possibly not correct): I think that in our code most methods like this (returning a property of the instance) have lower-case names.",
+      "range": {
+        "startLine": 43,
+        "startChar": 45,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "b40d71166d2651c5896d654d4206ad285f85f2e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
