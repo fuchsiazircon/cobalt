@@ -22,6 +22,30 @@
       "revId": "00db94dca99a0fa19b40683fd93ed483751988d8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e069c13_91ec29d1",
+        "filename": "config/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-02-20T22:02:11Z",
+      "side": 1,
+      "message": "That\u0027s a fair bit more plumbing than I want to do in this CL. Let\u0027s table that for now if you\u0027re ok with it.",
+      "parentUuid": "1364abfb_aaa2fa73",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "00db94dca99a0fa19b40683fd93ed483751988d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
