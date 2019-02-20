@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5df3690_98e2f0d0",
+        "filename": "util/encrypted_message_util.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-20T22:12:20Z",
+      "side": 1,
+      "message": "Maybe change this parameter name to just public_key (also in MakeAllowUnencrypted), since the tink keys use a different encoding?",
+      "range": {
+        "startLine": 58,
+        "startChar": 25,
+        "endLine": 58,
+        "endChar": 39
+      },
+      "revId": "6c2a8dfc55c5772054c0d44cab0ede83c2259b84",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af523351_7e203bd9",
+        "filename": "util/encrypted_message_util.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-20T22:12:20Z",
+      "side": 1,
+      "message": "EncryptionScheme",
+      "range": {
+        "startLine": 102,
+        "startChar": 30,
+        "endLine": 102,
+        "endChar": 45
+      },
+      "revId": "6c2a8dfc55c5772054c0d44cab0ede83c2259b84",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

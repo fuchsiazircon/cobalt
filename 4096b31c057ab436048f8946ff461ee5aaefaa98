@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a02345a0_5eca4ca4",
+        "filename": "util/encrypted_message_util.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-20T22:12:20Z",
+      "side": 1,
+      "message": "If the point of this is to select the correct key from a keyset during decryption, it might not be necessary -- the Tink HybridDecrypt object we\u0027re using on the server should be able to do that using the encrypted message alone, without an additional fingerprint.",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 45
+      },
+      "revId": "4096b31c057ab436048f8946ff461ee5aaefaa98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
