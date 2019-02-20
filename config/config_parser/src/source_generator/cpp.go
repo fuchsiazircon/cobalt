@@ -65,6 +65,6 @@ func (_ CPP) writeStringConstant(so *sourceOutputter, value string, name ...stri
 //
 // varName will be the name of the variable containing the base64-encoded serialized proto.
 // namespace is a list of nested namespaces inside of which the variable will be defined.
-func CppOutputFactory(varName string, namespace []string) OutputFormatter {
-	return newSourceOutputterWithNamespaces(CPP{}, varName, namespace).getOutputFormatter()
+func CppOutputFactory(varName string, namespace []string, reportNamesOnly bool) OutputFormatter {
+	return newSourceOutputterWithNamespaces(CPP{}, varName, namespace, reportNamesOnly).getOutputFormatter()
 }
