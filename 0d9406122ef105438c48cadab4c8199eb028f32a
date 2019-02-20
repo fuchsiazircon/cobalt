@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "862b2b43_0b1f9eae",
+        "filename": "logger/testing_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-02-20T04:57:53Z",
+      "side": 1,
+      "message": "Can you clarify why you decided to go with that approach rather than having individual tests include their generated registry headers?",
+      "revId": "0d9406122ef105438c48cadab4c8199eb028f32a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
