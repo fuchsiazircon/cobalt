@@ -44,5 +44,5 @@ func (_ Rust) writeStringConstant(so *sourceOutputter, value string, name ...str
 }
 
 func RustOutputFactory(varName string, namespace []string) OutputFormatter {
-	return newSourceOutputterWithNamespaces(Rust{}, varName, namespace).getOutputFormatter()
+	return newSourceOutputterWithNamespaces(Rust{}, varName, namespace, false).getOutputFormatter()
 }

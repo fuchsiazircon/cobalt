@@ -32,22 +32,24 @@ type outputLanguage interface {
 type OutputFormatter func(c, filtered *config.CobaltRegistry) (outputBytes []byte, err error)
 
 type sourceOutputter struct {
-	buffer     *bytes.Buffer
-	language   outputLanguage
-	varName    string
-	namespaces []string
+	buffer          *bytes.Buffer
+	language        outputLanguage
+	varName         string
+	namespaces      []string
+	reportNamesOnly bool
 }
 
-func newSourceOutputter(language outputLanguage, varName string) *sourceOutputter {
-	return newSourceOutputterWithNamespaces(language, varName, []string{})
+func newSourceOutputter(language outputLanguage, varName string, reportNamesOnly bool) *sourceOutputter {
+	return newSourceOutputterWithNamespaces(language, varName, []string{}, reportNamesOnly)
 }
 
-func newSourceOutputterWithNamespaces(language outputLanguage, varName string, namespaces []string) *sourceOutputter {
+func newSourceOutputterWithNamespaces(language outputLanguage, varName string, namespaces []string, reportNamesOnly bool) *sourceOutputter {
 	return &sourceOutputter{
-		buffer:     new(bytes.Buffer),
-		language:   language,
-		varName:    varName,
-		namespaces: namespaces,
+		buffer:          new(bytes.Buffer),
+		language:        language,
+		varName:         varName,
+		namespaces:      namespaces,
+		reportNamesOnly: reportNamesOnly,
 	}
 }
 
@@ -175,7 +177,11 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 			metrics[metric.Id] = metric.MetricName
 			for _, report := range metric.Reports {
 				if report.ReportName != "" {
-					reports[report.Id] = fmt.Sprintf("%s_%s", metric.MetricName, report.ReportName)
+					if so.reportNamesOnly {
+						reports[report.Id] = fmt.Sprintf("%s", report.ReportName)
+					} else {
+						reports[report.Id] = fmt.Sprintf("%s_%s", metric.MetricName, report.ReportName)
+					}
 				}
 			}
 		}
