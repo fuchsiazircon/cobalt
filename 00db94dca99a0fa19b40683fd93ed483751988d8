@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1364abfb_aaa2fa73",
+        "filename": "config/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-20T21:57:49Z",
+      "side": 1,
+      "message": "This is a separate issue, but would it be possible to change this comment to use the actual path of the YAML file? The comment as is isn\u0027t accurate for files generated from test registries in the main repo.",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "00db94dca99a0fa19b40683fd93ed483751988d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
