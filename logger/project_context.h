@@ -10,6 +10,7 @@
 #include <string>
 #include <utility>
 
+#include "config/cobalt_registry.pb.h"
 #include "config/metric_definition.pb.h"
 #include "config/project.pb.h"
 #include "config/project_configs.h"
@@ -52,13 +53,75 @@ class MetricRef {
 };
 
 // ProjectContext stores the Cobalt configuration for a single Cobalt project.
+//
+// The underlying data comes from a |ProjectConfig| proto message which in turn
+// comes from a |CobaltRegistry| proto message. An instance of ProjectContext
+// does not copy the data from a |ProjectConfig|, but rather maintains a
+// pointer to an instance of |ProjectConfig|. Additionally an instance of
+// ProjectContext may or may not own the underlying |ProjectConfig|, depending
+// on which constructor is used.
 class ProjectContext {
  public:
+  // Constructs an instance of ProjectContext that does own the
+  // underlying |ProjectConfig|.
+  //
+  // |customer_id| The id of the customer this project is for.
+  //
+  // |customer_name| The name of the customer this project is for.
+  //
+  // |project_config| The |ProjectConfig| containing the project data.
+  //
+  // |release_stage| The declared release stage of the unit of code that will
+  // use this ProjectContext. Used to determine which metrics from the
+  // given |ProjectConfig| are allowed to be used. Optional.
+  ProjectContext(uint32_t customer_id, const std::string& customer_name,
+                 std::unique_ptr<ProjectConfig> project_config,
+                 ReleaseStage release_stage = GA);
+
+  // Constructs an instance of ProjectContext that does not own the
+  // underlying |ProjectConfig|.
+  //
+  // |customer_id| The id of the customer this project is for.
+  //
+  // |customer_name| The name of the customer this project is for.
+  //
+  // |project_config| The |ProjectConfig| containing the project data.
+  //
+  // |release_stage| The declared release stage of the unit of code that will
+  // use this ProjectContext. Used to determine which metrics from the
+  // given |ProjectConfig| are allowed to be used. Optional.
+  ProjectContext(uint32_t customer_id, const std::string& customer_name,
+                 const ProjectConfig* project_config,
+                 ReleaseStage release_stage = GA);
+
+  // This constructor is deprecated.
+  //
+  // Constructs an instance of ProjectContext that does own the
+  // underlying |ProjectConfig|. Rather than providing an instance of
+  // |ProjectConfig| directly, a |MetricDefinitions| object is provided.
+  //
+  // |customer_id| The id of the customer this project is for.
+  //
+  // |project_id| The ID of the project whose ProjectContext is being
+  // constructed.
+  //
+  // |customer_name| The name of the customer this project is for.
+  //
+  // |project_name| The name of the project whose ProjectContext is being
+  // constructed.
+  //
+  // |metric_definitions| The MetricDefinitions for the project.
+  //
+  // |release_stage| The declared release stage of the unit of code that will
+  // use this ProjectContext. Used to determine which metrics from the
+  // given |ProjectConfig| are allowed to be used. Optional.
   ProjectContext(uint32_t customer_id, uint32_t project_id,
                  std::string customer_name, std::string project_name,
                  std::unique_ptr<MetricDefinitions> metric_definitions,
                  ReleaseStage release_stage = GA);
 
+  // This method is deprecated
+  //
   // ConstructWithProjectConfigs tries to extract a project for the specified
   // customer/project name.
   //
@@ -70,7 +133,12 @@ class ProjectContext {
       std::shared_ptr<config::ProjectConfigs> project_configs,
       ReleaseStage release_stage = GA);
 
+  // Returns the MetricDefinition for the metric with the given name, or
+  // nullptr if there is no such metric.
   const MetricDefinition* GetMetric(const std::string& metric_name) const;
+
+  // Returns the MetricDefinition for the metric with the given ID, or
+  // nullptr if there is no such metric.
   const MetricDefinition* GetMetric(const uint32_t metric_id) const;
 
   // Makes a MetricRef that wraps this ProjectContext's Project and the given
@@ -79,10 +147,12 @@ class ProjectContext {
   // MetricRef is being used.
   const MetricRef RefMetric(const MetricDefinition* metric_definition) const;
 
+  // Gives access to the metadata for the project.
   const Project& project() const { return project_; }
 
-  const MetricDefinitions* metric_definitions() const {
-    return metric_definitions_.get();
+  // Gives access to the list of all MetricDefinitions for the project.
+  const google::protobuf::RepeatedPtrField<MetricDefinition>& metrics() const {
+    return project_config_->metrics();
   }
 
   std::string DebugString() const;
@@ -91,20 +161,43 @@ class ProjectContext {
   std::string FullyQualifiedName() const;
 
  private:
-  // This constructor assumes that the specified customer/project is present in
-  // the ProjectConfigs (this should be checked by ConstructWithProjcetConfigs).
-  // If no such project exists, this will CHECK fail.
-  ProjectContext(uint32_t customer_id, uint32_t project_id,
-                 const std::string& customer_name,
-                 const std::string& project_name,
-                 std::shared_ptr<config::ProjectConfigs> project_configs,
-                 ReleaseStage release_stage);
+  // Constructs an instance of ProjectContext that may or may not own the
+  // underlying |ProjectConfig|.
+  //
+  // |customer_id| The id of the customer this project is for.
+  //
+  // |customer_name| The name of the customer this project is for.
+  //
+  // |owned_project_config| Either this parameter must be nullptr, or else
+  // the following parameter, |project_config| must be equal to
+  // owned_project_config.get().
+  //
+  // |project_config| The |ProjectConfig| containing the project data.
+  //
+  // |release_stage| The declared release stage of the unit of code that will
+  // use this ProjectContext. Used to determine which metrics from the
+  // given |ProjectConfig| are allowed to be used. Optional.
+  ProjectContext(uint32_t customer_id, const std::string& customer_name,
+                 const ProjectConfig* project_config,
+                 std::unique_ptr<ProjectConfig> owned_project_config,
+                 ReleaseStage release_stage = GA);
 
   Project project_;
 
-  // Exactly one of metric_definitions_ or project_configs_ will be non-null.
-  const std::unique_ptr<MetricDefinitions> metric_definitions_;
-  const std::shared_ptr<config::ProjectConfigs> project_configs_;
+  // This pointer is always non-null and points either to
+  // maybe_owned_project_config_ or to an instance of ProjectConfig
+  // not owned by this object.
+  const ProjectConfig* project_config_;
+
+  // This field is deprecated and will be removed when
+  // ConstructWithProjectConfigs() is removed.
+  std::shared_ptr<config::ProjectConfigs> deprecated_project_configs_;
+
+  // An instance of ProjectContext may or may not own the underlying
+  // ProjectConfig, so this may or may not be null. Never access this
+  // variable directly except in the constructor. Instead access
+  // |project_config_|.
+  const std::unique_ptr<ProjectConfig> maybe_owned_project_config_;
 
   std::map<const std::string, const MetricDefinition*> metrics_by_name_;
   std::map<const uint32_t, const MetricDefinition*> metrics_by_id_;
