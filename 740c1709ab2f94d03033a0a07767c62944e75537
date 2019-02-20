@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd675ce9_7c78aa68",
+        "filename": "config/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-20T19:29:19Z",
+      "side": 1,
+      "message": "Did you forget to run gofmt? Looks like you have spaces where the rest of the file has tabs.",
+      "revId": "740c1709ab2f94d03033a0a07767c62944e75537",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80e1ec30_8a63c253",
+        "filename": "config/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-20T19:29:19Z",
+      "side": 1,
+      "message": "This can just be a space, to match what we do elsewhere in the file.",
+      "range": {
+        "startLine": 178,
+        "startChar": 46,
+        "endLine": 178,
+        "endChar": 47
+      },
+      "revId": "740c1709ab2f94d03033a0a07767c62944e75537",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
