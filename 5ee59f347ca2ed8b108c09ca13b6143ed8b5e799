@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "520fbc75_535c84bf",
+        "filename": "logger/logger_test_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-20T19:11:03Z",
+      "side": 1,
+      "message": "Yes, but now they\u0027re removed.",
+      "parentUuid": "55269b9f_9fe5738e",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "5ee59f347ca2ed8b108c09ca13b6143ed8b5e799",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7edf148b_1a74ac3b",
         "filename": "logger/testing_constants.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "5ee59f347ca2ed8b108c09ca13b6143ed8b5e799",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad7396f4_267105a9",
+        "filename": "logger/testing_constants.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-20T19:11:03Z",
+      "side": 1,
+      "message": "No, just the metric IDs. It would be cool if it generated constants for report IDs, though.",
+      "parentUuid": "7edf148b_1a74ac3b",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "5ee59f347ca2ed8b108c09ca13b6143ed8b5e799",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

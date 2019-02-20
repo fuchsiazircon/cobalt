@@ -16,6 +16,24 @@
       "revId": "0d9406122ef105438c48cadab4c8199eb028f32a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "932e7b47_3ccafb6e",
+        "filename": "logger/testing_constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-20T19:11:03Z",
+      "side": 1,
+      "message": "Both of the tests that use any of these registries (logger_test and event_aggregator_test) use all or almost all of the registries, and the two tests need the same set of constants related to each registry. So including all the registries here reduces duplication of constant definitions, etc, between the two tests.",
+      "parentUuid": "862b2b43_0b1f9eae",
+      "revId": "0d9406122ef105438c48cadab4c8199eb028f32a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
