@@ -419,6 +419,10 @@ Encoder::Result Encoder::Encode(uint32_t metric_id, const Value& value) {
           result.metadata->mutable_system_profile()->set_product_name(
               profile.product_name());
           break;
+        case SystemProfileField::VERSION:
+          result.metadata->mutable_system_profile()->set_version(
+              profile.version());
+          break;
       }
     }
   }
