@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d98654b6_173bd943",
+        "filename": "logger/project_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-21T19:09:55Z",
+      "side": 1,
+      "message": "Please add a TODO so its clear who owns the deprecation.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "1c6990bafc8a2364e7b9d9ef07d842ee25704e91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
