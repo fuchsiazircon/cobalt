@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e20b2b3c_4587767f",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-21T21:47:41Z",
+      "side": 1,
+      "message": "Thanks for not forgetting about the Cobalt 1.0 ReportMaster. If you deploy a new version of the Cobalt 1.0 ReportMaster you should know that when I deployed a new version last week, I was not able to use the official hermetic build commands. I did a regular build on my machine and deployed that. I never updated the VERSIONS file.",
+      "range": {
+        "startLine": 511,
+        "startChar": 39,
+        "endLine": 511,
+        "endChar": 54
+      },
+      "revId": "6ac45e7608b872c83d80aaaf77cff4eb8d117882",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1f1d9c6_8f129917",
+        "filename": "encoder/system_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-21T21:47:41Z",
+      "side": 1,
+      "message": "The use of this field is system-specific. For example on Fuchsia some possible values for |version| are \"foo\", \"bar\" and \"baz\".",
+      "range": {
+        "startLine": 50,
+        "startChar": 51,
+        "endLine": 51,
+        "endChar": 24
+      },
+      "revId": "6ac45e7608b872c83d80aaaf77cff4eb8d117882",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b5ef317_275ff86e",
+        "filename": "observation_batch.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-21T21:47:41Z",
+      "side": 1,
+      "message": "Don\u0027t forget this.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "6ac45e7608b872c83d80aaaf77cff4eb8d117882",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fd61915_c7428bd1",
+        "filename": "observation_batch.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-21T21:47:41Z",
+      "side": 1,
+      "message": "The use of this field is system-specific. For example on Fuchsia some possible values for |version| are \"foo\", \"bar\" and \"baz\".",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "6ac45e7608b872c83d80aaaf77cff4eb8d117882",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
