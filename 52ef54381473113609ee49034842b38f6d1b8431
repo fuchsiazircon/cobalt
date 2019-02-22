@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9c6e9f7_34e8686c",
+        "filename": "logger/project_context_factory.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-22T22:08:54Z",
+      "side": 1,
+      "message": "This wording was a bit confusing to me. Maybe \"If the CobaltRegistry contains some Cobalt 0.1 data but does not contain any data for the given project, the return value will be an empty (but non-null) ProjectContext\", if that\u0027s accurate?",
+      "range": {
+        "startLine": 101,
+        "startChar": 63,
+        "endLine": 103,
+        "endChar": 57
+      },
+      "revId": "52ef54381473113609ee49034842b38f6d1b8431",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
