@@ -22,6 +22,53 @@
       "revId": "1c6990bafc8a2364e7b9d9ef07d842ee25704e91",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa7bb746_e6204c8e",
+        "filename": "logger/project_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-22T00:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d98654b6_173bd943",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "1c6990bafc8a2364e7b9d9ef07d842ee25704e91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c4cf11_c4affbd9",
+        "filename": "logger/project_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-22T00:34:15Z",
+      "side": 1,
+      "message": "Laura, I cannot yet get rid of the mode in which this object owns the  bytes because of this constructor. But this constructor is deprecated and once I remove it then I can do as you suggest.",
+      "range": {
+        "startLine": 122,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 70
+      },
+      "revId": "1c6990bafc8a2364e7b9d9ef07d842ee25704e91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
