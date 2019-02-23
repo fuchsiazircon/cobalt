@@ -5,6 +5,21 @@
 import("//third_party/cobalt/cobalt_config_header.gni")
 import("//third_party/protobuf/proto_library.gni")
 
+static_library("legacy_project_context") {
+  sources = [
+    "project_context.cc",
+    "project_context.h",
+  ]
+  configs += [ "//third_party/cobalt:cobalt_config" ]
+
+  deps = [
+    ":client_secret",
+    "//garnet/public/lib/fxl",
+    "//third_party/cobalt/config:client_config",
+    "//third_party/protobuf:protobuf_lite",
+  ]
+}
+
 static_library("encoder") {
   sources = [
     "encoder.cc",
@@ -18,8 +33,6 @@ static_library("encoder") {
     "observation_store.cc",
     "observation_store.h",
     "observation_store_update_recipient.h",
-    "project_context.cc",
-    "project_context.h",
     "send_retryer.cc",
     "send_retryer.h",
     "shipping_manager.cc",
@@ -48,8 +61,6 @@ static_library("encoder") {
     ":file_observation_store_internal_proto",
     "//garnet/public/lib/fxl",
     "//third_party/cobalt:cobalt_proto",
-    "//third_party/cobalt/config:client_config",
-    "//third_party/cobalt/config:cobalt_registry_proto",
     "//third_party/cobalt/shuffler:shuffler_service",
     "//third_party/cobalt/third_party/clearcut:clearcut",
     "//third_party/cobalt/util:clock",

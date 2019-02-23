@@ -73,6 +73,29 @@ source_set("project_context") {
   ]
 }
 
+source_set("project_context_factory") {
+  sources = [
+    "project_context_factory.cc",
+    "project_context_factory.h",
+  ]
+
+  public_configs = [
+    "//third_party/cobalt:cobalt_config",
+    "//third_party/cobalt/config:proto_config",
+  ]
+
+  deps = [
+    "//third_party/cobalt/config:cobalt_registry_proto",
+  ]
+
+  public_deps = [
+    ":project_context",
+    "//third_party/cobalt/encoder:legacy_project_context",
+    "//third_party/cobalt/config:project_configs",
+  ]
+}
+
+
 source_set("encoder") {
   sources = [
     "encoder.cc",
@@ -82,7 +105,6 @@ source_set("encoder") {
   public_configs = [ "//third_party/cobalt:cobalt_config" ]
 
   public_deps = [
-    ":project_context",
     ":status",
     "//garnet/public/lib/fxl",
     "//third_party/abseil-cpp",
