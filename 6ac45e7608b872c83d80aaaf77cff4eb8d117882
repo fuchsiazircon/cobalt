@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "343fd036_bcc0702c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-02-23T01:41:56Z",
+      "side": 1,
+      "message": "Not sure how much we care about tying commits to jira issues, but if we do, could add a \"Bug: CB-192\" line to this commit",
+      "revId": "6ac45e7608b872c83d80aaaf77cff4eb8d117882",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e20b2b3c_4587767f",
         "filename": "analyzer/report_master/report_serializer.cc",
         "patchSetId": 4
