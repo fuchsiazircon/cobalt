@@ -63,9 +63,11 @@ std::unique_ptr<ProjectContext> ProjectContextFactory::NewProjectContext(
   if (!project_config) {
     return nullptr;
   }
-  return std::make_unique<ProjectContext>(customer_config->customer_id(),
+  return std::unique_ptr<ProjectContext>(new ProjectContext(customer_config->customer_id(),
                                           customer_name, project_config,
-                                          release_stage);
+                                          nullptr,
+                                          std::shared_ptr<ProjectContextFactory>(this),
+                                          release_stage));
 }
 
 std::unique_ptr<ProjectContext> ProjectContextFactory::NewSingleProjectContext(

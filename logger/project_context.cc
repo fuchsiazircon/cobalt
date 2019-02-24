@@ -79,14 +79,14 @@ ProjectContext::ProjectContext(uint32_t customer_id,
                                std::unique_ptr<ProjectConfig> project_config,
                                ReleaseStage release_stage)
     : ProjectContext(customer_id, customer_name, nullptr,
-                     std::move(project_config), release_stage) {}
+                     std::move(project_config), nullptr, release_stage) {}
 
 ProjectContext::ProjectContext(uint32_t customer_id,
                                const std::string& customer_name,
                                const ProjectConfig* project_config,
                                ReleaseStage release_stage)
     : ProjectContext(customer_id, customer_name, project_config, nullptr,
-                     release_stage) {}
+                     nullptr, release_stage) {}
 
 ProjectContext::ProjectContext(
     uint32_t customer_id, uint32_t project_id, std::string customer_name,
@@ -102,8 +102,10 @@ ProjectContext::ProjectContext(
     uint32_t customer_id, const std::string& customer_name,
     const ProjectConfig* project_config,
     std::unique_ptr<ProjectConfig> owned_project_config,
+    std::shared_ptr<ProjectContextFactory> owning_factory,
     ReleaseStage release_stage)
-    : project_config_(project_config),
+    : owning_factory_(owning_factory),
+      project_config_(project_config),
       maybe_null_project_config_(std::move(owned_project_config)) {
   CHECK(project_config_ || maybe_null_project_config_);
   CHECK(!(project_config_ && maybe_null_project_config_));

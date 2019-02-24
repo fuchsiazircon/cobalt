@@ -20,6 +20,8 @@
 namespace cobalt {
 namespace logger {
 
+class ProjectContextFactory;
+
 // A pair (metric ID, report ID).
 typedef std::pair<uint32_t, uint32_t> MetricReportId;
 
@@ -165,6 +167,8 @@ class ProjectContext {
   std::string FullyQualifiedName() const;
 
  private:
+  friend class ProjectContextFactory;
+
   // Constructs an instance of ProjectContext that may or may not own the
   // underlying |ProjectConfig|.
   //
@@ -184,7 +188,10 @@ class ProjectContext {
   ProjectContext(uint32_t customer_id, const std::string& customer_name,
                  const ProjectConfig* project_config,
                  std::unique_ptr<ProjectConfig> owned_project_config,
+                 std::shared_ptr<ProjectContextFactory> owning_factory,
                  ReleaseStage release_stage = GA);
+
+  std::shared_ptr<ProjectContextFactory> owning_factory_;
 
   Project project_;
 
