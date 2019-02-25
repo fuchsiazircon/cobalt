@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eec6e378_d81282df",
+        "filename": "config/project_configs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-25T16:03:28Z",
+      "side": 1,
+      "message": "It may be nice to encapsulate this logic in its own method. Perhaps \"Clear\".",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "f695a0a1563bf5e2737a9162e28e04addd4ac7e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
