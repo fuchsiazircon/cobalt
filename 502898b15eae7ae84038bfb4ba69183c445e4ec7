@@ -22,6 +22,30 @@
       "revId": "502898b15eae7ae84038bfb4ba69183c445e4ec7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2977e5ab_d8b6a44d",
+        "filename": "logger/logger.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-25T16:26:39Z",
+      "side": 1,
+      "message": "I meant \"Maybe this is an owned project context and maybe it is null\".\nWould you prefer \"maybe_null_project_context\"?",
+      "parentUuid": "7ab513f9_5728f6a6",
+      "range": {
+        "startLine": 185,
+        "startChar": 9,
+        "endLine": 185,
+        "endChar": 68
+      },
+      "revId": "502898b15eae7ae84038bfb4ba69183c445e4ec7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
