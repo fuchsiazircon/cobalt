@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "a8bbf506_a8b5d6c3",
+        "filename": "analyzer/report_master/report_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-26T19:30:15Z",
+      "side": 1,
+      "message": "Good to know, thank you.",
+      "parentUuid": "e20b2b3c_4587767f",
+      "range": {
+        "startLine": 511,
+        "startChar": 39,
+        "endLine": 511,
+        "endChar": 54
+      },
+      "revId": "6ac45e7608b872c83d80aaaf77cff4eb8d117882",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1f1d9c6_8f129917",
         "filename": "encoder/system_data.h",
         "patchSetId": 4
@@ -127,6 +151,30 @@
       "revId": "6ac45e7608b872c83d80aaaf77cff4eb8d117882",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cd099bb_b4fa4716",
+        "filename": "observation_batch.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-26T19:30:15Z",
+      "side": 1,
+      "message": "CL created.",
+      "parentUuid": "1b5ef317_275ff86e",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "6ac45e7608b872c83d80aaaf77cff4eb8d117882",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
