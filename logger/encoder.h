@@ -303,7 +303,7 @@ class Encoder {
   // window_size: The number of days in the window associated with the
   // Observation. This should be one of the window sizes specified in |report|,
   // but it is the caller's responsibility to ensure this.
-  Result EncodePerDeviceCountObservation(
+  Result EncodePerDeviceNumericObservation(
       MetricRef metric, const ReportDefinition* report, uint32_t day_index,
       const std::string component,
       const google::protobuf::RepeatedField<uint32_t>& event_codes,

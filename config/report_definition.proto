@@ -297,18 +297,18 @@ message ReportDefinition {
     // that component, during the window.
     //
     // Supported Input Types:
-    //    - Metric type: EVENT_COUNT
+    //    - Metric type: EVENT_COUNT, ELAPSED_TIME, MEMORY_USAGE
     //    - Encoding: component name is hashed
-    //    - Observation type: PerDeviceCountObservation
+    //    - Observation type: PerDeviceNumericStatsObservation
     //
     // ReportDefinition fields particular to this type:
     //    - candidate_list # All known component names.
     //    - candidate_file # File with all known component names.
     //    - window_size # A list of window sizes in days
     //
-    // Report row type: PerDeviceCountStatsReportRow.
+    // Report row type: PerDeviceNumericStatsReportRow.
     // (See report_row.proto)
-    PER_DEVICE_COUNT_STATS = 9;
+    PER_DEVICE_NUMERIC_STATS = 9;
 
     /////////////////////// Custom Raw Dump Report /////////////////////////////
 
