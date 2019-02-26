@@ -22,6 +22,30 @@
       "revId": "05d991f4a7fc13d8c83c0c74c5646f8a224e75a9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb5bde86_beb8442b",
+        "filename": "cobalt.ensure",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-02-26T21:30:26Z",
+      "side": 1,
+      "message": "I went here: https://chrome-infra-packages.appspot.com/p/infra/gcloud/linux-386/+/ and picked the most recent version.",
+      "parentUuid": "6cb8c961_d46fffe2",
+      "range": {
+        "startLine": 21,
+        "startChar": 33,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "05d991f4a7fc13d8c83c0c74c5646f8a224e75a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
