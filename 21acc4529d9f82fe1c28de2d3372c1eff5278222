@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69fb72bc_028efb7f",
+        "filename": "util/encrypted_message_util.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-26T22:42:08Z",
+      "side": 1,
+      "message": "Just curious, is this list of status codes a standard thing? I see that the tink status codes are a subset of ours so this mapping makes sense, just wondering whether it\u0027s possible that either would change.",
+      "revId": "21acc4529d9f82fe1c28de2d3372c1eff5278222",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34016c1a_c63be338",
+        "filename": "util/encrypted_message_util.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-26T22:42:08Z",
+      "side": 1,
+      "message": "EncryptedMessage",
+      "range": {
+        "startLine": 101,
+        "startChar": 30,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "21acc4529d9f82fe1c28de2d3372c1eff5278222",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
