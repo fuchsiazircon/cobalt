@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dacd47be_f7f345e0",
+        "filename": "config/config_parser/src/source_generator/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-26T01:57:21Z",
+      "side": 1,
+      "message": "Is it C++ or c++?",
+      "revId": "6dfc7e261a71a8997eb3310ee23e6dde2b67999e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d15a2c69_5878d091",
+        "filename": "config/config_parser/src/source_generator/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-26T01:57:21Z",
+      "side": 1,
+      "message": "generates",
+      "range": {
+        "startLine": 2,
+        "startChar": 10,
+        "endLine": 2,
+        "endChar": 29
+      },
+      "revId": "6dfc7e261a71a8997eb3310ee23e6dde2b67999e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca0376eb_d6ba6ee7",
+        "filename": "config/config_parser/src/source_generator/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-26T01:57:21Z",
+      "side": 1,
+      "message": "This code generates source files for C++, Dart and Rust, to facilitate interacting with the Cobalt API in those languages.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 44
+      },
+      "revId": "6dfc7e261a71a8997eb3310ee23e6dde2b67999e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab3ba605_0f82c92b",
+        "filename": "config/config_parser/src/source_generator/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-26T01:57:21Z",
+      "side": 1,
+      "message": "sp",
+      "range": {
+        "startLine": 8,
+        "startChar": 70,
+        "endLine": 8,
+        "endChar": 71
+      },
+      "revId": "6dfc7e261a71a8997eb3310ee23e6dde2b67999e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
