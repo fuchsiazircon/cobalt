@@ -13,9 +13,9 @@
 // Generated from mixed_time_zone_test_registry.yaml
 // Namespace: cobalt::logger::testing::mixed_time_zone
 #include "logger/test_registries/mixed_time_zone_test_registry.h"
-// Generated from per_device_count_test_registry.yaml
-// Namespace: cobalt::logger::testing::per_device_count
-#include "logger/test_registries/per_device_count_test_registry.h"
+// Generated from per_device_numeric_stats_test_registry.yaml
+// Namespace: cobalt::logger::testing::per_device_numeric_stats
+#include "logger/test_registries/per_device_numeric_stats_test_registry.h"
 // Generated from unique_actives_noise_free_test_registry.yaml
 // Namespace: cobalt::logger::testing::unique_actives_noise_free
 #include "logger/test_registries/unique_actives_noise_free_test_registry.h"
@@ -94,8 +94,8 @@ const ExpectedAggregationParams kExpectedAggregationParams = {
 }  // namespace mixed_time_zone
 
 // Constants specific to the registry defined in
-// test_registries/per_device_count_test_registry.yaml
-namespace per_device_count {
+// test_registries/per_device_numeric_stats_test_registry.yaml
+namespace per_device_numeric_stats {
 
 // MetricReportIds of the locally aggregated reports in this registry
 const MetricReportId kSettingsChangedMetricReportId = MetricReportId(
@@ -117,7 +117,7 @@ const ExpectedAggregationParams kExpectedAggregationParams = {
     {{kSettingsChangedMetricReportId, {7, 30}},
      {kConnectionFailuresMetricReportId, {1}}}};
 
-}  // namespace per_device_count
+}  // namespace per_device_numeric_stats
 
 // Constants specific to the registry defined in
 // test_registries/unique_actives_test_registry.yaml

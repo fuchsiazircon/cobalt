@@ -178,7 +178,7 @@ metric_definitions:
   reports:
     # Report ID: 2024497361
     - report_name: "SettingsChanged_PerDeviceCount"
-      report_type: PER_DEVICE_COUNT_STATS
+      report_type: PER_DEVICE_NUMERIC_STATS
       window_size:
         - 7
         - 30
@@ -197,6 +197,6 @@ metric_definitions:
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
     # Report ID: 1059892875
     - report_name: "ConnectionFailures_PerDeviceCount"
-      report_type: PER_DEVICE_COUNT_STATS
+      report_type: PER_DEVICE_NUMERIC_STATS
       window_size:
         - 1
