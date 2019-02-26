@@ -22,6 +22,30 @@
       "revId": "f695a0a1563bf5e2737a9162e28e04addd4ac7e3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec90b0c1_709ba1cd",
+        "filename": "config/project_configs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-26T02:21:51Z",
+      "side": 1,
+      "message": "Based on further discussions there is going to be a follow-up CL in which I refactor this class so that it uses shared_ptrs. So I don\u0027t think I\u0027ll bother with the change you are suggesting for now.",
+      "parentUuid": "eec6e378_d81282df",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "f695a0a1563bf5e2737a9162e28e04addd4ac7e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
