@@ -70,6 +70,30 @@
       "revId": "502898b15eae7ae84038bfb4ba69183c445e4ec7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3d38795_ef93baf0",
+        "filename": "logger/logger.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-26T20:10:57Z",
+      "side": 1,
+      "message": "I agree with maybe_null_project_context. If you make that change, how about also changing project to maybe_null_project?",
+      "parentUuid": "0f15d29a_a30d9a2d",
+      "range": {
+        "startLine": 185,
+        "startChar": 9,
+        "endLine": 185,
+        "endChar": 68
+      },
+      "revId": "502898b15eae7ae84038bfb4ba69183c445e4ec7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
