@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cb8c961_d46fffe2",
+        "filename": "cobalt.ensure",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-26T21:29:07Z",
+      "side": 1,
+      "message": "Thanks for dealing with this Zach. Just out of curiosity, how did you discover what you should upgrade to?",
+      "range": {
+        "startLine": 21,
+        "startChar": 33,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "05d991f4a7fc13d8c83c0c74c5646f8a224e75a9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
