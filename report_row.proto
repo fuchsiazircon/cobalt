@@ -178,11 +178,11 @@ message UniqueActivesReportRow {
   int64 sample_size = 7;
 }
 
-// A row of output for a report of type PER_DEVICE_COUNT_STATS.
+// A row of output for a report of type PER_DEVICE_NUMERIC_STATS.
 //
 // Gives statistics over all devices of the number of occurrences on each
 // device, over a particular time window, of a particular event.
-message PerDeviceCountStatsReportRow {
+message PerDeviceNumericStatsReportRow {
   // The date of the last day of the on-device aggregation window, as measured
   // on the device, using the time zone policy of the report's parent metric.
   // This is a string in yyyy-mm-dd format.
