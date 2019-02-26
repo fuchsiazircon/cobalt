@@ -94,6 +94,30 @@
       "revId": "502898b15eae7ae84038bfb4ba69183c445e4ec7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20a2ec8e_18848465",
+        "filename": "logger/logger.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-26T20:59:30Z",
+      "side": 1,
+      "message": "I missed that this conversation was about the names of parameters in a private constructor. I think that |maybe_null_project_context_| and |project_context_| are the right names for the member variables. Note that |project_context_| cannot be null. (And note that in one of the next CLs I will actually delete the variable called project_context_ and rename maybe_null_project_context_ to project_context_ because at that point it cannot be null.)\n\nAs far as the names of the parameters in this private constructor are concerned: Firstly it doesn\u0027t matter too much because the constructor will go away in one of the next CLs. Secondly it makes more sense to me to give them names that match the names of the corresponding parameters in the public constructors that invoke this and rely on the comments to this constructor regarding proper usage. (For example giving both parameters names that start with \"maybe_null_\" still wouldn\u0027t capture the idea that one of the two of them must not be null.) So I think I will change these parameter names to project_context and project.",
+      "parentUuid": "e3d38795_ef93baf0",
+      "range": {
+        "startLine": 185,
+        "startChar": 9,
+        "endLine": 185,
+        "endChar": 68
+      },
+      "revId": "502898b15eae7ae84038bfb4ba69183c445e4ec7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
