@@ -120,16 +120,23 @@ func CompareProjects(oldCfg, newCfg *config.ProjectConfig) error {
 		}
 	}
 
+	// Validation for all metrics.
+	for _, newMetric := range newMetrics {
+		if newMetric.MetaData.AlsoLogLocally {
+			return fmt.Errorf("also_log_locally may not be merged into master: Metric `%s`", newMetric.MetricName)
+		}
+	}
+
 	return nil
 }
 
 func CompareMetrics(oldMetric, newMetric *config.MetricDefinition) error {
-	// Debug metrics are ignored for the purposes of change validation.
-	if oldMetric.MetaData.MaxReleaseStage <= config.ReleaseStage_DEBUG {
+	// Debug metrics are ignored for the purposes of change validation changes.
+	if newMetric.MetaData.MaxReleaseStage <= config.ReleaseStage_DEBUG {
 		return nil
 	}
 
-	if newMetric.MetaData.MaxReleaseStage <= config.ReleaseStage_DEBUG {
+	if oldMetric.MetaData.MaxReleaseStage <= config.ReleaseStage_DEBUG {
 		return nil
 	}
 
