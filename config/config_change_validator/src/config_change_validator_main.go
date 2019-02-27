@@ -125,11 +125,15 @@ func CompareProjects(oldCfg, newCfg *config.ProjectConfig) error {
 
 func CompareMetrics(oldMetric, newMetric *config.MetricDefinition) error {
 	// Debug metrics are ignored for the purposes of change validation.
-	if oldMetric.MetaData.MaxReleaseStage <= config.ReleaseStage_DEBUG {
+	if newMetric.MetaData.MaxReleaseStage <= config.ReleaseStage_DEBUG {
 		return nil
 	}
 
-	if newMetric.MetaData.MaxReleaseStage <= config.ReleaseStage_DEBUG {
+	if newMetric.MetaData.AlsoLogLocally {
+		return fmt.Errorf("also_log_locally should not be set on non-DEBUG metrics: %s", newMetric.MetricName)
+	}
+
+	if oldMetric.MetaData.MaxReleaseStage <= config.ReleaseStage_DEBUG {
 		return nil
 	}
 
