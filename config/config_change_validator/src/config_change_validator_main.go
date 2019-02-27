@@ -133,6 +133,10 @@ func CompareMetrics(oldMetric, newMetric *config.MetricDefinition) error {
 		return nil
 	}
 
+	if newMetric.MetaData.AlsoLogLocally {
+		return fmt.Errorf("also_log_locally should not be set on non-DEBUG metrics: %s", newMetric.MetricName)
+	}
+
 	oldDimensions := map[int]*config.MetricDefinition_MetricDimension{}
 	newDimensions := map[int]*config.MetricDefinition_MetricDimension{}
 
