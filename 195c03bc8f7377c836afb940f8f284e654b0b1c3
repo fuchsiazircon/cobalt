@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4b3f1fc7_637b352e",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-28T00:52:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c22969c0_a174f9a0",
+      "range": {
+        "startLine": 263,
+        "startChar": 9,
+        "endLine": 263,
+        "endChar": 24
+      },
+      "revId": "195c03bc8f7377c836afb940f8f284e654b0b1c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56571c7e_8ad70457",
         "filename": "logger/test_registries/all_report_types_test_registry.yaml",
         "patchSetId": 6
