@@ -22,6 +22,30 @@
       "revId": "dd37461a17d157609a87007ee9af5053b57ad933",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc14a83_ee36662e",
+        "filename": "logger/observation_writer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-28T19:35:05Z",
+      "side": 1,
+      "message": "If it\u0027s not too much trouble to list the report name in a comment above each ID, that would make it easier to tell what is/isn\u0027t being encrypted without having to look up IDs for every report (or is there another way to do this easily?)",
+      "parentUuid": "d8c5fef8_e5335d69",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 53
+      },
+      "revId": "dd37461a17d157609a87007ee9af5053b57ad933",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
