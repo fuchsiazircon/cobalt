@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55ba9152_139290e7",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-28T00:06:58Z",
+      "side": 1,
+      "message": "and mandatory?",
+      "range": {
+        "startLine": 416,
+        "startChar": 16,
+        "endLine": 416,
+        "endChar": 23
+      },
+      "revId": "195c03bc8f7377c836afb940f8f284e654b0b1c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4de3727_0cdc0c0f",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-28T00:06:58Z",
+      "side": 1,
+      "message": "should this be changed?",
+      "range": {
+        "startLine": 158,
+        "startChar": 34,
+        "endLine": 158,
+        "endChar": 70
+      },
+      "revId": "195c03bc8f7377c836afb940f8f284e654b0b1c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c22969c0_a174f9a0",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-28T00:06:58Z",
+      "side": 1,
+      "message": "worth a comment I think",
+      "range": {
+        "startLine": 263,
+        "startChar": 9,
+        "endLine": 263,
+        "endChar": 24
+      },
+      "revId": "195c03bc8f7377c836afb940f8f284e654b0b1c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56571c7e_8ad70457",
+        "filename": "logger/test_registries/all_report_types_test_registry.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-02-28T00:06:58Z",
+      "side": 1,
+      "message": "extra whitespace?",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 2
+      },
+      "revId": "195c03bc8f7377c836afb940f8f284e654b0b1c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
