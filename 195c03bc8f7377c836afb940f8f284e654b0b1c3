@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "566f01df_929aaa4e",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-28T00:45:08Z",
+      "side": 1,
+      "message": "Yes, updated to say so. (I\u0027ll update the config validator to enforce this today or tomorrow, too.)",
+      "parentUuid": "55ba9152_139290e7",
+      "range": {
+        "startLine": 416,
+        "startChar": 16,
+        "endLine": 416,
+        "endChar": 23
+      },
+      "revId": "195c03bc8f7377c836afb940f8f284e654b0b1c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4de3727_0cdc0c0f",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "195c03bc8f7377c836afb940f8f284e654b0b1c3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b84c9f25_6db1d6ae",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-28T00:45:08Z",
+      "side": 1,
+      "message": "Yes, thanks for catching that. Done.",
+      "parentUuid": "c4de3727_0cdc0c0f",
+      "range": {
+        "startLine": 158,
+        "startChar": 34,
+        "endLine": 158,
+        "endChar": 70
+      },
+      "revId": "195c03bc8f7377c836afb940f8f284e654b0b1c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +139,30 @@
       "revId": "195c03bc8f7377c836afb940f8f284e654b0b1c3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58c722a2_1acda363",
+        "filename": "logger/test_registries/all_report_types_test_registry.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-28T00:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56571c7e_8ad70457",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 2
+      },
+      "revId": "195c03bc8f7377c836afb940f8f284e654b0b1c3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
