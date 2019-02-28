@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ebf6209_a83efbe4",
+        "filename": "config/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-02-28T23:52:44Z",
+      "side": 1,
+      "message": "Can you name these\n\nvalidate\u003cReportTypeName\u003eReportDef? to differentiate them from the ones that validate a particular attribute?",
+      "range": {
+        "startLine": 124,
+        "startChar": 9,
+        "endLine": 124,
+        "endChar": 38
+      },
+      "revId": "c1e1bd746bdd683f5c788865f018e59de88a1971",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1827001f_aceb53fc",
+        "filename": "config/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-02-28T23:52:44Z",
+      "side": 1,
+      "message": "Can you also check that none of the WindowSize values are UNSET?",
+      "range": {
+        "startLine": 137,
+        "startChar": 26,
+        "endLine": 137,
+        "endChar": 27
+      },
+      "revId": "c1e1bd746bdd683f5c788865f018e59de88a1971",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dc3b3f2_53ea41c4",
+        "filename": "config/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-02-28T23:52:44Z",
+      "side": 1,
+      "message": "Can you use NOISE_LEVEL_UNSET instead of the numeric value?",
+      "range": {
+        "startLine": 145,
+        "startChar": 32,
+        "endLine": 145,
+        "endChar": 33
+      },
+      "revId": "c1e1bd746bdd683f5c788865f018e59de88a1971",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c629926_429b65a6",
+        "filename": "config/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-02-28T23:52:44Z",
+      "side": 1,
+      "message": "Can you move these two to the bottom below the validate\u003cReportTypeName\u003e functions and add a comment to separate the functions that validate a particular property vs those that validate a report type?",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 1
+      },
+      "revId": "c1e1bd746bdd683f5c788865f018e59de88a1971",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dda9e502_d268cb80",
+        "filename": "config/config_parser/src/config_validator/report_definitions_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-02-28T23:52:44Z",
+      "side": 1,
+      "message": "Can you also test validateWindowSize and validatePrivacyNoise?",
+      "revId": "c1e1bd746bdd683f5c788865f018e59de88a1971",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
