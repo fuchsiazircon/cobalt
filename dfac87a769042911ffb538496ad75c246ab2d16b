@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25a2fdd0_3a5e0073",
+        "filename": "keys/keys_tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-28T19:18:47Z",
+      "side": 1,
+      "message": "Is it possible to give the test cases more informative names that will make it through to the command-line test output? And printing \"analyzer\" or \"shuffler\" instead of their numeric enum values would be nice, if possible.",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "dfac87a769042911ffb538496ad75c246ab2d16b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62c0a6e8_4d038c24",
+        "filename": "tools/test_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-02-28T19:18:47Z",
+      "side": 1,
+      "message": "Ah, great, I was trying to figure out why the test runner was failing. Makes sense now.",
+      "revId": "dfac87a769042911ffb538496ad75c246ab2d16b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
