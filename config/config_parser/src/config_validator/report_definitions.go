@@ -88,6 +88,10 @@ func validateReportDefinition(r config.ReportDefinition) error {
 		return fmt.Errorf("Report hashes to a zero report id. This is invalid. Please change the report name.")
 	}
 
+	if err := validateReportDefinitionForType(r); err != nil {
+		return fmt.Errorf("Report %s: %v", r.ReportName, err)
+	}
+
 	return nil
 }
 
@@ -104,6 +108,77 @@ func validateReportType(mt config.MetricDefinition_MetricType, rt config.ReportD
 
 	if _, ok = rts[rt]; !ok {
 		return fmt.Errorf("Reports of type %s cannot be used with metrics of type %s", rt, mt)
+	}
+
+	return nil
+}
+
+///////////////////////////////////////////////////////////////
+// Validation for specific report types:
+///////////////////////////////////////////////////////////////
+
+// Validates ReportDefinitions of some types.
+func validateReportDefinitionForType(r config.ReportDefinition) error {
+	switch r.ReportType {
+	case config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT:
+		return validateSimpleOccurrenceCount(r)
+	case config.ReportDefinition_HIGH_FREQUENCY_STRING_COUNTS:
+		return validateHighFrequencyStringCounts(r)
+	case config.ReportDefinition_UNIQUE_N_DAY_ACTIVES:
+		return validateUniqueActives(r)
+	case config.ReportDefinition_PER_DEVICE_NUMERIC_STATS:
+		return validatePerDeviceNumericStats(r)
+	}
+
+	return nil
+}
+
+func validateWindowSize(r config.ReportDefinition) error {
+	if len(r.WindowSize) == 0 {
+		return fmt.Errorf("No window_size specified for report of type %s.", r.ReportType)
+	}
+
+	return nil
+}
+
+func validateLocalPrivacyNoiseLevel(r config.ReportDefinition) error {
+	if r.LocalPrivacyNoiseLevel == 0 {
+		return fmt.Errorf("No local_privacy_noise_level specified for report of type %s.", r.ReportType)
+	}
+
+	return nil
+}
+
+func validateSimpleOccurrenceCount(r config.ReportDefinition) error {
+	if err := validateLocalPrivacyNoiseLevel(r); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func validateHighFrequencyStringCounts(r config.ReportDefinition) error {
+	if err := validateLocalPrivacyNoiseLevel(r); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func validateUniqueActives(r config.ReportDefinition) error {
+	if err := validateWindowSize(r); err != nil {
+		return err
+	}
+	if err := validateLocalPrivacyNoiseLevel(r); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func validatePerDeviceNumericStats(r config.ReportDefinition) error {
+	if err := validateWindowSize(r); err != nil {
+		return err
 	}
 
 	return nil

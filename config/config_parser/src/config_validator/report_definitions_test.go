@@ -32,7 +32,6 @@ func TestValidateMakeValidReport(t *testing.T) {
 	}
 }
 
-// Test
 func TestValidateCorrectReportId(t *testing.T) {
 	r := makeValidReport()
 	r.Id += 1
@@ -61,5 +60,54 @@ func TestValidateZeroReportId(t *testing.T) {
 func TestValidateUnsetReportType(t *testing.T) {
 	if err := validateReportType(config.MetricDefinition_EVENT_OCCURRED, config.ReportDefinition_REPORT_TYPE_UNSET); err == nil {
 		t.Error("Accepted report with no report type set.")
+	}
+}
+
+// Test that local_privacy_noise_level must be set if the report type is SIMPLE_OCCURRENCE_COUNT.
+func TestValidateReportDefinitionForSimpleOccurrenceCount(t *testing.T) {
+	r := makeValidReport()
+	r.ReportType = config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT
+
+	if err := validateReportDefinition(r); err == nil {
+		t.Errorf("Accepted report definition of type SIMPLE_OCCURRENCE_COUNT with local_privacy_noise_level unset.", t)
+	}
+}
+
+// Test that local_privacy_noise_level must be set if the report type is HIGH_FREQUENCY_STRING_COUNTS.
+func TestValidateReportDefinitionForHighFrequencyStringCounts(t *testing.T) {
+	r := makeValidReport()
+	r.ReportType = config.ReportDefinition_HIGH_FREQUENCY_STRING_COUNTS
+
+	if err := validateReportDefinition(r); err == nil {
+		t.Errorf("Accepted report definition of type HIGH_FREQUENCY_STRING_COUNTS with local_privacy_noise_level unset.", t)
+	}
+}
+
+// Test that local_privacy_noise_level and window_size must be set if the report type is UNIQUE_N_DAY_ACTIVES.
+func TestValidateReportDefinitionForUniqueActives(t *testing.T) {
+	r := makeValidReport()
+	r.ReportType = config.ReportDefinition_UNIQUE_N_DAY_ACTIVES
+
+	// Add a valid window_size, but not a local_privacy_noise_level.
+	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY}
+	if err := validateReportDefinition(r); err == nil {
+		t.Errorf("Accepted report definition of type UNIQUE_N_DAY_ACTIVES with local_privacy_noise_level unset.", t)
+	}
+
+	// Remove window_size and add a local_privacy_noise_level.
+	r.WindowSize = []config.WindowSize{}
+	r.LocalPrivacyNoiseLevel = 1
+	if err := validateReportDefinition(r); err == nil {
+		t.Errorf("Accepted report definition of type UNIQUE_N_DAY_ACTIVES with window_size unset.", t)
+	}
+}
+
+// Test that window_size must be set if the report type is PER_DEVICE_NUMERIC_STATS.
+func TestValidateReportDefinitionForPerDeviceNumericStats(t *testing.T) {
+	r := makeValidReport()
+	r.ReportType = config.ReportDefinition_PER_DEVICE_NUMERIC_STATS
+
+	if err := validateReportDefinition(r); err == nil {
+		t.Errorf("Accepted report definition of type PER_DEVICE_NUMERIC_STATS with window_size unset.", t)
 	}
 }
