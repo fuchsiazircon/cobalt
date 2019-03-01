@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5df443bb_0fad279f",
+        "filename": "config/config_change_validator/src/config_change_validator_main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-01T21:56:18Z",
+      "side": 1,
+      "message": "This error message may be hard to understand. How about:\n\nThe parameter also_log_locally is intended only for use on a development machine. This change may not be merged into the master branch. Metric `%s.\n\nor less precise but maybe more understandable\n\nThe parameter also_log_locally is intended only for use on a development machine. This change may not be committed to the central Cobalt metrics registry. Metric `%s.\n\nCan we capture somehow (maybe just in a comment) that the purpose of this tool (the change validator) is to validate changes for the purpose of merging the change into the master branch .",
+      "range": {
+        "startLine": 126,
+        "startChar": 22,
+        "endLine": 126,
+        "endChar": 68
+      },
+      "revId": "1d16e79be6b82717331deb89bc657163048006bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "809be0a3_f2a8811e",
+        "filename": "config/config_change_validator/src/config_change_validator_main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-01T21:56:18Z",
+      "side": 1,
+      "message": "How about an \"or\" instead of two \"if\"s?",
+      "range": {
+        "startLine": 139,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 4
+      },
+      "revId": "1d16e79be6b82717331deb89bc657163048006bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
