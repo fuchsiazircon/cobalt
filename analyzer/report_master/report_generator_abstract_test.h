@@ -268,19 +268,38 @@ class ReportGeneratorAbstractTest : public ::testing::Test {
     EXPECT_EQ(store::kOK,
               data_store_->DeleteAllRows(store::DataStore::kReportRows));
 
-    // Parse the metric config string
+    // Parse the metric config string once for the server.
     auto metric_parse_result = config::FromString<RegisteredMetrics>(
         testing::kMetricConfigText, nullptr);
     EXPECT_EQ(config::kOK, metric_parse_result.second);
     std::shared_ptr<config::MetricRegistry> metric_registry(
         metric_parse_result.first.release());
 
-    // Parse the encoding config string
+    // Parse the metric config string again for the client.
+    metric_parse_result = config::FromString<RegisteredMetrics>(
+        testing::kMetricConfigText, nullptr);
+    EXPECT_EQ(config::kOK, metric_parse_result.second);
+    std::unique_ptr<config::MetricRegistry> client_metric_registry(
+        metric_parse_result.first.release());
+
+    // Parse the encoding config string once for the server.
     auto encoding_parse_result = config::FromString<RegisteredEncodings>(
         testing::kEncodingConfigText, nullptr);
     EXPECT_EQ(config::kOK, encoding_parse_result.second);
     std::shared_ptr<config::EncodingRegistry> encoding_config_registry(
         encoding_parse_result.first.release());
+
+    // Parse the encoding config string again for the client.
+    encoding_parse_result = config::FromString<RegisteredEncodings>(
+        testing::kEncodingConfigText, nullptr);
+    EXPECT_EQ(config::kOK, encoding_parse_result.second);
+    std::unique_ptr<config::EncodingRegistry> client_encoding_config_registry(
+        encoding_parse_result.first.release());
+
+    // Create a ClientConfig out of the metrics and encodings.
+    std::shared_ptr<config::ClientConfig> client_config(
+        new config::ClientConfig(std::move(client_encoding_config_registry),
+                                 std::move(client_metric_registry)));
 
     // Parse the report config string
     auto report_parse_result = config::FromString<RegisteredReports>(
@@ -290,9 +309,8 @@ class ReportGeneratorAbstractTest : public ::testing::Test {
         report_parse_result.first.release());
 
     // Make a ProjectContext
-    project_.reset(
-        new encoder::ProjectContext(testing::kCustomerId, testing::kProjectId,
-                                    metric_registry, encoding_config_registry));
+    project_.reset(new encoder::ProjectContext(
+        testing::kCustomerId, testing::kProjectId, client_config));
 
     std::shared_ptr<config::AnalyzerConfig> analyzer_config(
         new config::AnalyzerConfig(encoding_config_registry, metric_registry,

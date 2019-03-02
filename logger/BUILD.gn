@@ -199,9 +199,6 @@ source_set("logger") {
     ":internal_metrics",
     ":logger_interface",
     ":observation_writer",
-    # TODO(rudominer) Remove :project_context from public_deps after
-    # Fuchsia code switches to ProjectContextFactory.
-    ":project_context",
     ":status",
     "//third_party/cobalt/config:id",
   ]

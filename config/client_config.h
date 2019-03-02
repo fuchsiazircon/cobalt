@@ -41,6 +41,11 @@ namespace config {
 // See the class |ProjectConfigs| for the Cobalt 1.0 analogue of this class.
 class ClientConfig {
  public:
+  // Constructs a ClientConfig that contains the given |metrics| and
+  // |encodings|.
+  ClientConfig(std::unique_ptr<config::EncodingRegistry> encoding_configs,
+               std::unique_ptr<config::MetricRegistry> metrics);
+
   // Constructs and returns an instance of ClientConfig by first parsing
   // a CobaltRegistry proto message from |cobalt_registry_base64|, which should
   // contain the Base64 encoding of the bytes of the binary serialization of
@@ -62,29 +67,10 @@ class ClientConfig {
 
   // Constructs and returns and instance of ClientConfig from
   // |cobalt_registry|.
-  static std::unique_ptr<ClientConfig> CreateFromCobaltRegistryProto(
-      std::unique_ptr<CobaltRegistry> cobalt_registry);
-
-  // DEPRECATED: This method is being removed. Do not use.
-  //
-  // This method first invokes CreateFromCobaltRegistryBytes() and then
-  // checks the resulting ClientConfig to see if it represents a single
-  // project. If so it returns a pair consisting of the ClientConfig
-  // and the single project ID.
-  //
-  // Returns nullptr in the first component to indicate failure.
-  static std::pair<std::unique_ptr<ClientConfig>, uint32_t>
-  CreateFromCobaltProjectRegistryBytes(
-      const std::string& cobalt_registry_bytes);
-
-  // DEPRECATED: Use CreateFromCobaltRegistryProto() instead.
-  //
-  // Constructs and returns an instance of ClientConfig by swapping all of
-  // the Metrics and EncodingConfigs from the given |cobalt_registry|.
   //
   // Returns nullptr to indicate failure.
-  static std::unique_ptr<ClientConfig> CreateFromCobaltRegistry(
-      CobaltRegistry* cobalt_registry);
+  static std::unique_ptr<ClientConfig> CreateFromCobaltRegistryProto(
+      std::unique_ptr<CobaltRegistry> cobalt_registry);
 
   // Returns the EncodingConfig with the given ID triple, or nullptr if there is
   // no such EncodingConfig. The caller does not take ownership of the returned
@@ -120,30 +106,11 @@ class ClientConfig {
   // the single project. Otherwise the return value is undefined.
   uint32_t single_project_id() { return single_project_id_; }
 
-  // DEPRECATED: This method is being removed. Do not use.
-  bool IsLegacy() { return !single_customer_config_; }
-
-  // DEPRECATED: This method is being removed. Do not use.
-  // If is_single_project() is true and IsLegacy() is false then this
-  // method returns the single CustomerConfig form the CobaltRegistry.
-  std::unique_ptr<CustomerConfig> TakeCustomerConfig() {
-    return std::move(single_customer_config_);
-  }
-
  private:
-  // Constructs an ClientConfig that wraps the given registries. (v0.1)
-  ClientConfig(std::unique_ptr<config::EncodingRegistry> encoding_configs,
-               std::unique_ptr<config::MetricRegistry> metrics);
-
   void DetermineIfSingleProject();
 
   std::unique_ptr<config::EncodingRegistry> encoding_configs_;
   std::unique_ptr<config::MetricRegistry> metrics_;
-
-  // DEPRECATED: This field is being removed. Do not use.
-  // If there is only a single project and it is of type Cobalt 1.0
-  // then this holds the single CustomerConfig.
-  std::unique_ptr<CustomerConfig> single_customer_config_;
 
   bool is_single_project_;
   bool is_empty_;

@@ -222,6 +222,11 @@ class ReportExecutorAbstractTest : public ::testing::Test {
     std::shared_ptr<config::EncodingRegistry> encoding_config_registry(
         encoding_parse_result.first.release());
 
+    // Create a ClientConfig out of the metrics and encodings.
+    std::shared_ptr<config::ClientConfig> client_config(
+        new config::ClientConfig(std::move(encoding_config_registry),
+                                 std::move(metric_registry)));
+
     // Parse the report config string
     auto report_parse_result =
         config::FromString<RegisteredReports>(kReportConfigText, nullptr);
@@ -230,8 +235,8 @@ class ReportExecutorAbstractTest : public ::testing::Test {
         report_parse_result.first.release());
 
     // Make a ProjectContext
-    project_.reset(new encoder::ProjectContext(
-        kCustomerId, kProjectId, metric_registry, encoding_config_registry));
+    project_.reset(new encoder::ProjectContext(kCustomerId, kProjectId,
+                                               std::move(client_config)));
 
     std::shared_ptr<config::AnalyzerConfig> analyzer_config(
         new config::AnalyzerConfig(encoding_config_registry, metric_registry,

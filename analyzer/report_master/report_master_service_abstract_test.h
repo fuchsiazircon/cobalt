@@ -432,15 +432,20 @@ class ReportMasterServiceAbstractTest : public ::testing::Test {
     auto metric_parse_result =
         config::FromString<RegisteredMetrics>(kMetricConfigText, nullptr);
     EXPECT_EQ(config::kOK, metric_parse_result.second);
-    std::shared_ptr<config::MetricRegistry> metric_registry(
+    std::unique_ptr<config::MetricRegistry> metric_registry(
         metric_parse_result.first.release());
 
     // Parse the encoding config string
     auto encoding_parse_result =
         config::FromString<RegisteredEncodings>(kEncodingConfigText, nullptr);
     EXPECT_EQ(config::kOK, encoding_parse_result.second);
-    std::shared_ptr<config::EncodingRegistry> encoding_config_registry(
+    std::unique_ptr<config::EncodingRegistry> encoding_config_registry(
         encoding_parse_result.first.release());
+
+    // Create a ClientConfig out of the metrics and encodings.
+    std::shared_ptr<config::ClientConfig> client_config(
+        new config::ClientConfig(std::move(metric_registry),
+                                 std::move(encoding_config_registry)));
 
     // Parse the report config string
     auto report_parse_result =
@@ -451,8 +456,8 @@ class ReportMasterServiceAbstractTest : public ::testing::Test {
     report_config_registry_ = report_config_registry;
 
     // Make a ProjectContext
-    project_.reset(new encoder::ProjectContext(
-        kCustomerId, kProjectId, metric_registry, encoding_config_registry));
+    project_.reset(
+        new encoder::ProjectContext(kCustomerId, kProjectId, client_config));
 
     // Make an AnalyzerConfig
     std::shared_ptr<config::AnalyzerConfig> analyzer_config(
