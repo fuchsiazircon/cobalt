@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c2a9084_5635e295",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-03-05T20:14:03Z",
+      "side": 1,
+      "message": "Just a nitpick, but I think this is a bit cryptic and would prefer analyzer_tink_keyset_file.",
+      "range": {
+        "startLine": 84,
+        "startChar": 28,
+        "endLine": 84,
+        "endChar": 30
+      },
+      "revId": "3437382398170f65cdfcda67d3800e9d1a58eb09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6abba05e_a7f51a3d",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-03-05T20:14:03Z",
+      "side": 1,
+      "message": "This is surprising to me. Why not fail and return nullptr if make_encrypter_result is not ok? (Or change the return type to statusor\u003cstd::unique_ptr\u003cEncryptedMessageMakes\u003e\u003e and return an error status.)",
+      "range": {
+        "startLine": 290,
+        "startChar": 3,
+        "endLine": 290,
+        "endChar": 63
+      },
+      "revId": "3437382398170f65cdfcda67d3800e9d1a58eb09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9df04bd_380f789b",
+        "filename": "util/file_util.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-03-05T20:14:03Z",
+      "side": 1,
+      "message": "I would expect this function to return the empty string (with an OK status) if the file exists but is empty. If you want to fail in that case, how about adding a separate error message for it? (Also, just double checking, will the seekg in line 25 succeed if the file is empty? I think so, but just making sure.)",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 31,
+        "endChar": 38
+      },
+      "revId": "3437382398170f65cdfcda67d3800e9d1a58eb09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1271b200_af75b4ad",
+        "filename": "util/pem_util.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-03-05T20:14:03Z",
+      "side": 1,
+      "message": "It seems like you could get rid of this file altogether. Is your plan to hold onto it until the old encryption scheme is removed? If so that makes sense.",
+      "revId": "3437382398170f65cdfcda67d3800e9d1a58eb09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
