@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6c26d3e_e968afc9",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-03-05T23:37:58Z",
+      "side": 1,
+      "message": "It\u0027s a good nit to pick.",
+      "parentUuid": "9c2a9084_5635e295",
+      "range": {
+        "startLine": 84,
+        "startChar": 28,
+        "endLine": 84,
+        "endChar": 30
+      },
+      "revId": "3437382398170f65cdfcda67d3800e9d1a58eb09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6abba05e_a7f51a3d",
         "filename": "tools/test_app2/test_app.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "3437382398170f65cdfcda67d3800e9d1a58eb09",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "942af68b_f094fd3f",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-03-05T23:37:58Z",
+      "side": 1,
+      "message": "I was trying to maintain the old behavior, but that was silly of me. I\u0027m now returning a statusor and having the caller die on error.",
+      "parentUuid": "6abba05e_a7f51a3d",
+      "range": {
+        "startLine": 290,
+        "startChar": 3,
+        "endLine": 290,
+        "endChar": 63
+      },
+      "revId": "3437382398170f65cdfcda67d3800e9d1a58eb09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f7550faf_fa8dd363",
+        "filename": "util/file_util.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-03-05T23:37:58Z",
+      "side": 1,
+      "message": "Sorry, I was blindly maintaining the old behavior. I\u0027ve split this behavior out in ReadNonEmptyTextFile since that is behavior we will want at least sometimes.",
+      "parentUuid": "a9df04bd_380f789b",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 31,
+        "endChar": 38
+      },
+      "revId": "3437382398170f65cdfcda67d3800e9d1a58eb09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1271b200_af75b4ad",
         "filename": "util/pem_util.cc",
         "patchSetId": 2
@@ -85,6 +157,24 @@
       "revId": "3437382398170f65cdfcda67d3800e9d1a58eb09",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88c17843_ecd77aeb",
+        "filename": "util/pem_util.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-03-05T23:37:58Z",
+      "side": 1,
+      "message": "Yeap. I figured it will go when we delete all of Cobalt 0.1.",
+      "parentUuid": "1271b200_af75b4ad",
+      "revId": "3437382398170f65cdfcda67d3800e9d1a58eb09",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
