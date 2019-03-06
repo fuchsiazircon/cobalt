@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "103bd06b_d1b0665b",
+        "filename": "util/file_util.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-03-06T19:26:47Z",
+      "side": 1,
+      "message": "I agree it\u0027s preferable not to check in files for manual testing, since there\u0027s no special form (other than \"nonexistent\" \"empty\" and \"contains something\") needed for the test files.",
+      "parentUuid": "8cf66cdb_c72528ec",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 3
+      },
+      "revId": "081eeffa30447913323528be976aef96cfd23c28",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c00641e7_e53a655d",
         "filename": "util/file_util.cc",
         "patchSetId": 5
