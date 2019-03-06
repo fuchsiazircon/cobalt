@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "91c1c651_4ae3199a",
+        "filename": "config/config_change_validator/src/config_change_validator_main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-03-06T17:07:32Z",
+      "side": 1,
+      "message": "Addressed in: https://fuchsia-review.googlesource.com/c/cobalt/+/260348",
+      "parentUuid": "5df443bb_0fad279f",
+      "range": {
+        "startLine": 126,
+        "startChar": 22,
+        "endLine": 126,
+        "endChar": 68
+      },
+      "revId": "1d16e79be6b82717331deb89bc657163048006bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "809be0a3_f2a8811e",
         "filename": "config/config_change_validator/src/config_change_validator_main.go",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "1d16e79be6b82717331deb89bc657163048006bd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1873b761_1a4f1888",
+        "filename": "config/config_change_validator/src/config_change_validator_main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-03-06T17:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "809be0a3_f2a8811e",
+      "range": {
+        "startLine": 139,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 4
+      },
+      "revId": "1d16e79be6b82717331deb89bc657163048006bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
