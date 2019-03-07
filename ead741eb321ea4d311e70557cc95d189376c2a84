@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d6cf694_9e756e4c",
+        "filename": "report_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-07T23:20:53Z",
+      "side": 1,
+      "message": "\"statistics of an event\" seems a little hard to understand. How about\n\n\"statistics of a numerical metric, for a particular event code...\"\nor\n\"statistics of a numerical value from events with a particular event code...\nor\n\"statics of the values from numerical events with a particular event code...\"\nor\nsomething similar",
+      "range": {
+        "startLine": 91,
+        "startChar": 47,
+        "endLine": 92,
+        "endChar": 13
+      },
+      "revId": "ead741eb321ea4d311e70557cc95d189376c2a84",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
