@@ -94,6 +94,20 @@ class EncryptedMessageMaker {
   static statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
   MakeHybridTink(const std::string& public_keyset_base64);
 
+  // Make a HybridTinkEncryptedMessageMaker to encrypt to the Analyzer.
+  // Messages will be encrypted using Tink's hybrid encryption scheme based on
+  // the keyset passed in. |public_keyset_base64| is a tink::Keyset protobuf
+  // message serialized and base64 encoded.
+  static statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
+  MakeHybridTinkForAnalyzer(const std::string& public_keyset_base64);
+
+  // Make a HybridTinkEncryptedMessageMaker to encrypt to the Shuffler.
+  // Messages will be encrypted using Tink's hybrid encryption scheme based on
+  // the keyset passed in. |public_keyset_base64| is a tink::Keyset protobuf
+  // message serialized and base64 encoded.
+  static statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
+  MakeHybridTinkForShuffler(const std::string& public_keyset_base64);
+
   virtual ~EncryptedMessageMaker() = default;
 };
 
@@ -101,8 +115,9 @@ class EncryptedMessageMaker {
 // EncryptedMessageMaker. See EncryptedMessage::HYBRID_TINK for details.
 class HybridTinkEncryptedMessageMaker : public EncryptedMessageMaker {
  public:
-  explicit HybridTinkEncryptedMessageMaker(
-      std::unique_ptr<::crypto::tink::HybridEncrypt> encrypter);
+  HybridTinkEncryptedMessageMaker(
+      std::unique_ptr<::crypto::tink::HybridEncrypt> encrypter,
+      const std::string& context_info);
 
   bool Encrypt(const google::protobuf::MessageLite& message,
                EncryptedMessage* encrypted_message) const;
@@ -113,6 +128,7 @@ class HybridTinkEncryptedMessageMaker : public EncryptedMessageMaker {
 
  private:
   std::unique_ptr<::crypto::tink::HybridEncrypt> encrypter_;
+  std::string context_info_;
 };
 
 // HybridEcdhEncryptedMessageMaker is an implementation of

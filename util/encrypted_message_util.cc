@@ -25,9 +25,49 @@ using ::cobalt::crypto::byte;
 using ::cobalt::crypto::HybridCipher;
 
 namespace {
+const char kShufflerContextInfo[] = "cobalt-1.0-shuffler";
+const char kAnalyzerContextInfo[] = "cobalt-1.0-analyzer";
+
 Status StatusFromTinkStatus(::crypto::tink::util::Status tink_status) {
   return Status(StatusCode(tink_status.error_code()),
                 tink_status.error_message());
+}
+
+statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
+MakeHybridTinkEncryptedMessageMaker(const std::string& public_keyset_base64,
+                                    const std::string& context_info) {
+  if (public_keyset_base64.empty()) {
+    return Status(INVALID_ARGUMENT, "EncryptedMessageMaker: Empty key.");
+  }
+
+  auto status = ::crypto::tink::HybridConfig::Register();
+  if (!status.ok()) {
+    return StatusFromTinkStatus(status);
+  }
+
+  std::string public_keyset;
+  if (!crypto::Base64Decode(public_keyset_base64, &public_keyset)) {
+    return Status(INVALID_ARGUMENT,
+                  "EncryptedMessageMaker: Invalid base64-encoded keyset.");
+  }
+
+  auto read_result = ::crypto::tink::KeysetHandle::ReadNoSecret(public_keyset);
+  if (!read_result.ok()) {
+    return StatusFromTinkStatus(read_result.status());
+  }
+  auto keyset_handle = std::move(read_result.ValueOrDie());
+
+  auto primitive_result =
+      keyset_handle->GetPrimitive<::crypto::tink::HybridEncrypt>();
+  if (!primitive_result.ok()) {
+    return StatusFromTinkStatus(primitive_result.status());
+  }
+
+  std::unique_ptr<EncryptedMessageMaker> maker(
+      new HybridTinkEncryptedMessageMaker(
+          std::move(primitive_result.ValueOrDie()), context_info));
+
+  return maker;
 }
 }  // namespace
 
@@ -67,38 +107,21 @@ EncryptedMessageMaker::MakeUnencrypted() {
 
 statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
 EncryptedMessageMaker::MakeHybridTink(const std::string& public_keyset_base64) {
-  if (public_keyset_base64.empty()) {
-    return Status(INVALID_ARGUMENT, "EncryptedMessageMaker: Empty key.");
-  }
+  return MakeHybridTinkEncryptedMessageMaker(public_keyset_base64, "");
+}
 
-  auto status = ::crypto::tink::HybridConfig::Register();
-  if (!status.ok()) {
-    return StatusFromTinkStatus(status);
-  }
+statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
+EncryptedMessageMaker::MakeHybridTinkForShuffler(
+    const std::string& public_keyset_base64) {
+  return MakeHybridTinkEncryptedMessageMaker(public_keyset_base64,
+                                             kShufflerContextInfo);
+}
 
-  std::string public_keyset;
-  if (!crypto::Base64Decode(public_keyset_base64, &public_keyset)) {
-    return Status(INVALID_ARGUMENT,
-                  "EncryptedMessageMaker: Invalid base64-encoded keyset.");
-  }
-
-  auto read_result = ::crypto::tink::KeysetHandle::ReadNoSecret(public_keyset);
-  if (!read_result.ok()) {
-    return StatusFromTinkStatus(read_result.status());
-  }
-  auto keyset_handle = std::move(read_result.ValueOrDie());
-
-  auto primitive_result =
-      keyset_handle->GetPrimitive<::crypto::tink::HybridEncrypt>();
-  if (!primitive_result.ok()) {
-    return StatusFromTinkStatus(primitive_result.status());
-  }
-
-  std::unique_ptr<EncryptedMessageMaker> maker(
-      new HybridTinkEncryptedMessageMaker(
-          std::move(primitive_result.ValueOrDie())));
-
-  return maker;
+statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
+EncryptedMessageMaker::MakeHybridTinkForAnalyzer(
+    const std::string& public_keyset_base64) {
+  return MakeHybridTinkEncryptedMessageMaker(public_keyset_base64,
+                                             kAnalyzerContextInfo);
 }
 
 statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
@@ -114,8 +137,9 @@ EncryptedMessageMaker::MakeHybridEcdh(const std::string& public_key_pem) {
 }
 
 HybridTinkEncryptedMessageMaker::HybridTinkEncryptedMessageMaker(
-    std::unique_ptr<::crypto::tink::HybridEncrypt> encrypter)
-    : encrypter_(std::move(encrypter)) {}
+    std::unique_ptr<::crypto::tink::HybridEncrypt> encrypter,
+    const std::string& context_info)
+    : encrypter_(std::move(encrypter)), context_info_(context_info) {}
 
 bool HybridTinkEncryptedMessageMaker::Encrypt(
     const google::protobuf::MessageLite& message,
@@ -129,7 +153,8 @@ bool HybridTinkEncryptedMessageMaker::Encrypt(
 
   VLOG(5) << "EncryptedMessage: encryption_scheme=HYBRID_TINK.";
 
-  auto encrypted_result = encrypter_->Encrypt(serialized_message, "");
+  auto encrypted_result =
+      encrypter_->Encrypt(serialized_message, context_info_);
   if (!encrypted_result.ok()) {
     VLOG(5) << "EncryptedMessage: Tink could not encrypt message: "
             << encrypted_result.status().error_message();
