@@ -46,6 +46,30 @@
       "revId": "00db94dca99a0fa19b40683fd93ed483751988d8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7bdd916_eb5ad02f",
+        "filename": "config/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-12T22:45:06Z",
+      "side": 1,
+      "message": "You should file an issue so this idea is not lost, assuming the two of you agree that it is a good idea.",
+      "parentUuid": "9e069c13_91ec29d1",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "00db94dca99a0fa19b40683fd93ed483751988d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
