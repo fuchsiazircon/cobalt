@@ -366,6 +366,7 @@ class RealLoggerFactory : public LoggerFactory {
   RealLoggerFactory(
       std::unique_ptr<EncryptedMessageMaker> observation_encrypter,
       std::unique_ptr<EncryptedMessageMaker> envelope_encrypter,
+      std::unique_ptr<ProjectContextFactory> project_context_factory,
       std::unique_ptr<ProjectContext> project_context,
       std::unique_ptr<MemoryObservationStore> observation_store,
       std::unique_ptr<ClearcutV1ShippingManager> shipping_manager,
@@ -386,6 +387,7 @@ class RealLoggerFactory : public LoggerFactory {
  private:
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
   std::unique_ptr<EncryptedMessageMaker> envelope_encrypter_;
+  std::unique_ptr<ProjectContextFactory> project_context_factory_;
   std::unique_ptr<ProjectContext> project_context_;
   std::unique_ptr<MemoryObservationStore> observation_store_;
   std::unique_ptr<ClearcutV1ShippingManager> shipping_manager_;
