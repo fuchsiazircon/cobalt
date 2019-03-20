@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cdad3e2_d60b9777",
+        "filename": "config/metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-20T23:27:02Z",
+      "side": 1,
+      "message": "\"and for i \u003d 1,2,...n, a[i] \u003d floor +...\"\n\nActually I might consider giving i\u003d1,2,3 as specific examples so\n\nThe bucket boundaries are:\na[0] \u003d floor\na[1] \u003d floor + initial_step\na[2] \u003d floor + initial_step * step_multiplier\na[3] \u003d floor + initial_step * step_multiplier^2\nand in general for i \u003d 1,2,...n\na[i] \u003d floor + initial_step * step_multiplier ^ (i-1)",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 7
+      },
+      "revId": "10e6a4c5d7eea0f2e0392b1b49b1565393204e76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad982342_41f21e28",
+        "filename": "config/metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-20T23:27:02Z",
+      "side": 1,
+      "message": "\"Then the buckets are defined as follows: \"",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "10e6a4c5d7eea0f2e0392b1b49b1565393204e76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6006a48_063fbd69",
+        "filename": "config/metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-20T23:27:02Z",
+      "side": 1,
+      "message": "\"Then the buckets are: \"",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "10e6a4c5d7eea0f2e0392b1b49b1565393204e76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
