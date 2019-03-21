@@ -22,6 +22,30 @@
       "revId": "797eaad1f524dba346645190e031ddb5ff89d33c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee9d8311_06e85db3",
+        "filename": "report_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-03-21T01:02:47Z",
+      "side": 1,
+      "message": "How about \"The bucket index, which is useful for sorting the data in visualizations.\"?",
+      "parentUuid": "017ff617_19b23eb2",
+      "range": {
+        "startLine": 192,
+        "startChar": 21,
+        "endLine": 192,
+        "endChar": 23
+      },
+      "revId": "797eaad1f524dba346645190e031ddb5ff89d33c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
