@@ -104,11 +104,9 @@ class LoggerTest : public ::testing::Test {
                      testing::all_report_types::kExpectedAggregationParams);
   }
 
-  // Set up LoggerTest using a base64-encoded registry. The argument
-  // |registry_var_name| should be the name of a variable to which the
-  // base64-encoded registry is assigned.
+  // Set up LoggerTest using a base64-encoded registry.
   void SetUpFromMetrics(
-      const std::string& registry_var_name,
+      const std::string& registry_base64,
       const ExpectedAggregationParams& expected_aggregation_params) {
     expected_aggregation_params_ = expected_aggregation_params;
     observation_store_.reset(new FakeObservationStore);
@@ -126,7 +124,7 @@ class LoggerTest : public ::testing::Test {
     event_aggregator_.reset(new EventAggregator(
         encoder_.get(), observation_writer_.get(),
         local_aggregate_proto_store_.get(), obs_history_proto_store_.get()));
-    logger_.reset(new Logger(GetTestProject(registry_var_name), encoder_.get(),
+    logger_.reset(new Logger(GetTestProject(registry_base64), encoder_.get(),
                              event_aggregator_.get(),
                              observation_writer_.get()));
     // Create a mock clock which does not increment by default when called.
@@ -236,6 +234,29 @@ TEST_F(LoggerTest, LogEventCount) {
   EXPECT_TRUE(CheckNumericEventObservations(
       expected_report_ids, 43u, "component2", 303, observation_store_.get(),
       update_recipient_.get()));
+}
+
+// Tests the version of the method LogEventCount() that accepts a vector of
+// event codes.
+TEST_F(LoggerTest, LogEventCountMultiDimension) {
+  EXPECT_EQ(
+      kInvalidArguments,
+      logger_->LogEventCount(testing::all_report_types::kErrorOccurredMetricId,
+                             std::vector<uint32_t>({43}), "", 0, 303));
+
+  /*
+    EXPECT_EQ(kOK, logger_->LogEventCount(
+                       testing::all_report_types::kReadCacheHitsMetricId,
+                       std::vector<uint32_t>({}), "", 0, 303));
+
+    EXPECT_EQ(kOK, logger_->LogEventCount(
+                       testing::all_report_types::kReadCacheHitsMetricId,
+                       std::vector<uint32_t>({43, 44}), "", 0, 303));
+
+    EXPECT_EQ(kOK, logger_->LogEventCount(
+                       testing::all_report_types::kReadCacheHitsMetricId,
+                       std::vector<uint32_t>({43}), "", 0, 303));
+                       */
 }
 
 // Tests the method LogElapsedTime().
