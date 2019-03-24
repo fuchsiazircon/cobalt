@@ -104,11 +104,9 @@ class LoggerTest : public ::testing::Test {
                      testing::all_report_types::kExpectedAggregationParams);
   }
 
-  // Set up LoggerTest using a base64-encoded registry. The argument
-  // |registry_var_name| should be the name of a variable to which the
-  // base64-encoded registry is assigned.
+  // Set up LoggerTest using a base64-encoded registry.
   void SetUpFromMetrics(
-      const std::string& registry_var_name,
+      const std::string& registry_base64,
       const ExpectedAggregationParams& expected_aggregation_params) {
     expected_aggregation_params_ = expected_aggregation_params;
     observation_store_.reset(new FakeObservationStore);
@@ -126,7 +124,7 @@ class LoggerTest : public ::testing::Test {
     event_aggregator_.reset(new EventAggregator(
         encoder_.get(), observation_writer_.get(),
         local_aggregate_proto_store_.get(), obs_history_proto_store_.get()));
-    logger_.reset(new Logger(GetTestProject(registry_var_name), encoder_.get(),
+    logger_.reset(new Logger(GetTestProject(registry_base64), encoder_.get(),
                              event_aggregator_.get(),
                              observation_writer_.get()));
     // Create a mock clock which does not increment by default when called.
@@ -238,17 +236,104 @@ TEST_F(LoggerTest, LogEventCount) {
       update_recipient_.get()));
 }
 
+// Tests the version of the method LogEventCount() that accepts a vector of
+// event codes.
+TEST_F(LoggerTest, LogEventCountMultiDimension) {
+  // Use a metric ID for the wrong type of metric. Expect kInvalidArguments.
+  EXPECT_EQ(
+      kInvalidArguments,
+      logger_->LogEventCount(testing::all_report_types::kErrorOccurredMetricId,
+                             std::vector<uint32_t>({43}), "", 0, 303));
+
+  // Use no event codes when the metric has one dimension. Expect
+  // kInvalidArguments.
+  EXPECT_EQ(
+      kInvalidArguments,
+      logger_->LogEventCount(testing::all_report_types::kReadCacheHitsMetricId,
+                             std::vector<uint32_t>({}), "", 0, 303));
+
+  // Use two event codes when the metric has one dimension. Expect
+  // kInvalidArguments.
+  EXPECT_EQ(
+      kInvalidArguments,
+      logger_->LogEventCount(testing::all_report_types::kReadCacheHitsMetricId,
+                             std::vector<uint32_t>({43, 44}), "", 0, 303));
+
+  // Use an event code that exceeds the specified max_event_code. Expect
+  // kInvalidArguments.
+  EXPECT_EQ(
+      kInvalidArguments,
+      logger_->LogEventCount(testing::all_report_types::kReadCacheHitsMetricId,
+                             std::vector<uint32_t>({200}), "", 0, 303));
+
+  // All good, expect OK.
+  EXPECT_EQ(kOK, logger_->LogEventCount(
+                     testing::all_report_types::kReadCacheHitsMetricId,
+                     std::vector<uint32_t>({43}), "", 0, 303));
+
+  std::vector<uint32_t> expected_report_ids = {
+      testing::all_report_types::kReadCacheHitCountsReportId,
+      testing::all_report_types::kReadCacheHitHistogramsReportId};
+  EXPECT_TRUE(CheckNumericEventObservations(expected_report_ids, 43u, "", 303,
+                                            observation_store_.get(),
+                                            update_recipient_.get()));
+}
+
 // Tests the method LogElapsedTime().
 TEST_F(LoggerTest, LogElapsedTime) {
   std::vector<uint32_t> expected_report_ids = {
       testing::all_report_types::kModuleLoadTimeAggregatedReportId,
       testing::all_report_types::kModuleLoadTimeHistogramReportId,
       testing::all_report_types::kModuleLoadTimeRawDumpReportId};
+
+  // Use a non-zero event code even though the metric does not have any
+  // metric dimensions defined. Expect kInvalidArgument.
+  ASSERT_EQ(kInvalidArguments,
+            logger_->LogElapsedTime(
+                testing::all_report_types::kModuleLoadTimeMetricId, 44,
+                "component4", 4004));
+
+  // Use a zero event code when the metric does not have any metric dimensions
+  // set.
   ASSERT_EQ(kOK, logger_->LogElapsedTime(
-                     testing::all_report_types::kModuleLoadTimeMetricId, 44,
+                     testing::all_report_types::kModuleLoadTimeMetricId, 0,
                      "component4", 4004));
+
   EXPECT_TRUE(CheckNumericEventObservations(
-      expected_report_ids, 44u, "component4", 4004, observation_store_.get(),
+      expected_report_ids, 0u, "component4", 4004, observation_store_.get(),
+      update_recipient_.get()));
+}
+
+// Tests the version of the method LogElapsedTime() that accepts a vector of
+// event codes.
+TEST_F(LoggerTest, LogElapsedTimeMultiDimension) {
+  std::vector<uint32_t> expected_report_ids = {
+      testing::all_report_types::kModuleLoadTimeAggregatedReportId,
+      testing::all_report_types::kModuleLoadTimeHistogramReportId,
+      testing::all_report_types::kModuleLoadTimeRawDumpReportId};
+
+  // Use a non-zero event code even though the metric does not have any
+  // metric dimensions defined. Expect kInvalidArgument.
+  ASSERT_EQ(kInvalidArguments,
+            logger_->LogElapsedTime(
+                testing::all_report_types::kModuleLoadTimeMetricId,
+                std::vector<uint32_t>({44}), "component4", 4004));
+
+  // Use a vector of length two even though the metric does not have any
+  // metric dimensions defined. Expect kInvalidArgument.
+  ASSERT_EQ(kInvalidArguments,
+            logger_->LogElapsedTime(
+                testing::all_report_types::kModuleLoadTimeMetricId,
+                std::vector<uint32_t>({0, 0}), "component4", 4004));
+
+  // Use an empty vector of event codes when the metric does not have any metric
+  // dimensions set.
+  ASSERT_EQ(kOK, logger_->LogElapsedTime(
+                     testing::all_report_types::kModuleLoadTimeMetricId,
+                     std::vector<uint32_t>({}), "component4", 4004));
+
+  EXPECT_TRUE(CheckNumericEventObservations(
+      expected_report_ids, 0u, "component4", 4004, observation_store_.get(),
       update_recipient_.get()));
 }
 
@@ -258,6 +343,11 @@ TEST_F(LoggerTest, LogFrameRate) {
       testing::all_report_types::kLoginModuleFrameRateAggregatedReportId,
       testing::all_report_types::kLoginModuleFrameRateHistogramReportId,
       testing::all_report_types::kLoginModuleFrameRateRawDumpReportId};
+  // There is no max_event_code set so only the specified code of 45 is allowed.
+  ASSERT_EQ(kInvalidArguments,
+            logger_->LogFrameRate(
+                testing::all_report_types::kLoginModuleFrameRateMetricId, 44,
+                "component5", 5.123));
   ASSERT_EQ(kOK, logger_->LogFrameRate(
                      testing::all_report_types::kLoginModuleFrameRateMetricId,
                      45, "component5", 5.123));

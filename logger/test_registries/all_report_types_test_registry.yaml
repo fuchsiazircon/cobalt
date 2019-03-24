@@ -39,9 +39,6 @@ metric_definitions:
 - id: 3
   metric_name: "ModuleLoadTime"
   metric_type: ELAPSED_TIME
-  metric_dimensions:
-    - event_codes:
-        44: CODE
   reports:
     # Report ID: 643534882
     - report_name: "ModuleLoadTime_Aggregated"
