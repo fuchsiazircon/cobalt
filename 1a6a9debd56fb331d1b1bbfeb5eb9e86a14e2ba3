@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcc5714f_a556f09a",
+        "filename": "config/packed_event_codes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-26T20:50:31Z",
+      "side": 1,
+      "message": "Maybe the leading 4 bits are for a version header and the other 10 are reserved in case we want to support a sixth dimension or something else.",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "1a6a9debd56fb331d1b1bbfeb5eb9e86a14e2ba3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
