@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6db1b7f1_1aada63d",
+        "filename": "config/packed_event_codes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-26T18:33:17Z",
+      "side": 1,
+      "message": "Please write some top comments in this file that form a \"micro design doc\". This can be the location that we point to from other parts of the code to explain the packing scheme. Please include a description of:\n(1) Context: Why are we doing this? How does it fit into Cobalt?\n(2) Bit layout.\n\nAlso, please write a unit test for this stand-alone code. I know you have some testing in encoder_test.cc but I would like to see a dedicated unit test for these functions that test edge cases.",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "0bcdad29a6981488901392e3730ab702fa748ded",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d3735d5_f084c1a0",
+        "filename": "config/packed_event_codes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-26T18:33:17Z",
+      "side": 1,
+      "message": "function comment",
+      "range": {
+        "startLine": 18,
+        "startChar": 22,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "0bcdad29a6981488901392e3730ab702fa748ded",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc3660a0_680ab28a",
+        "filename": "config/packed_event_codes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-26T18:33:17Z",
+      "side": 1,
+      "message": "Function comment. What are the requirements on Iterator?",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "0bcdad29a6981488901392e3730ab702fa748ded",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c77ef6ed_3734605d",
+        "filename": "config/packed_event_codes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-26T18:33:17Z",
+      "side": 1,
+      "message": "Comment about this please and write a test for it please.",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "0bcdad29a6981488901392e3730ab702fa748ded",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
