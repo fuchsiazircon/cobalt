@@ -75,3 +75,36 @@ source_set("id") {
 
   configs += [ "//third_party/cobalt:cobalt_config" ]
 }
+
+source_set("packed_event_codes") {
+  sources = [
+    "packed_event_codes.h",
+    "packed_event_codes.cc",
+  ]
+
+  configs += [ "//third_party/cobalt:cobalt_config" ]
+}
+
+executable("packed_event_codes_test") {
+  testonly = true
+
+  sources = [
+    "packed_event_codes_test.cc",
+  ]
+
+  deps = [
+    ":packed_event_codes",
+    "//third_party/googletest:gtest",
+    "//third_party/googletest:gtest_main",
+  ]
+
+  configs += [ "//third_party/cobalt:cobalt_config" ]
+}
+
+group("tests") {
+  testonly = true
+
+  data_deps = [
+    ":packed_event_codes_test",
+  ]
+}

@@ -29,3 +29,11 @@ proto_library("cobalt_proto") {
     "//third_party/cobalt/third_party/clearcut:clearcut_proto",
   ]
 }
+
+group("tests") {
+  testonly = true
+
+  data_deps = [
+    "config:tests",
+  ]
+}
