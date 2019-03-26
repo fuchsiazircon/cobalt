@@ -74,6 +74,10 @@ add_library(config_ids
             id.cc)
 target_link_libraries(config_ids)
 
+add_library(packed_event_codes
+            packed_event_codes.cc)
+target_link_libraries(packed_event_codes)
+
 # Build the config_gen tool
 add_executable(config_gen config_gen.cc ${CONFIG_PROTO_HDRS})
 add_cobalt_dependencies(config_gen)
