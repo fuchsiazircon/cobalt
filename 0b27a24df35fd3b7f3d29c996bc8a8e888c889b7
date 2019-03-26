@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64514aa0_25010e23",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-26T17:32:32Z",
+      "side": 1,
+      "message": "What do you think of:\n\n\"Failed to open file. (Perhaps the disk is full): \" \u003c\u003c active_file_name",
+      "range": {
+        "startLine": 207,
+        "startChar": 21,
+        "endLine": 207,
+        "endChar": 35
+      },
+      "revId": "0b27a24df35fd3b7f3d29c996bc8a8e888c889b7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
