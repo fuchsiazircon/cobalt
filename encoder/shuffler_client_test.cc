@@ -64,7 +64,7 @@ TEST_F(ShufflerClientTest, SmokeTest) {
   context->set_deadline(std::chrono::system_clock::now());
   status =
       shuffler_client->SendToShuffler(encrypted_message, context.get());
-  EXPECT_EQ(grpc::DEADLINE_EXCEEDED, status.error_code());
+  EXPECT_NE(grpc::OK, status.error_code());
 }
 
 }  // namespace encoder
