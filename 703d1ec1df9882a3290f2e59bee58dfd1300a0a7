@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "620e22b5_f5ac8e6e",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-03-29T21:37:13Z",
+      "side": 1,
+      "message": "*facepalm* good catch, thanks.",
+      "revId": "703d1ec1df9882a3290f2e59bee58dfd1300a0a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
