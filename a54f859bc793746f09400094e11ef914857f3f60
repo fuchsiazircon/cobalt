@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "659ef8ef_b4b2dbba",
+        "filename": "encoder/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-29T00:21:41Z",
+      "side": 1,
+      "message": "Did you mean to make the whitespace changes to this file?",
+      "range": {
+        "startLine": 61,
+        "startChar": 13,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "a54f859bc793746f09400094e11ef914857f3f60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12008f34_e7b36731",
+        "filename": "meta/cobalt_core_tests.cmx",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-03-29T00:21:41Z",
+      "side": 1,
+      "message": "It\u0027s a little weird to have this file here when the one for cobalt_encoder_unittests is here.\nhttps://fuchsia.googlesource.com/fuchsia/+/refs/heads/master/src/cobalt/bin/meta/cobalt_encoder_unittests.cmx",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 10
+      },
+      "revId": "a54f859bc793746f09400094e11ef914857f3f60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
