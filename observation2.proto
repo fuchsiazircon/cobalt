@@ -80,7 +80,7 @@ message Observation2 {
 //     NUMERIC_PERF_RAW_DUMP. In this case the Observation again is
 //     immediate. The |value| field contains round(fps * 1000).
 //
-// (d) A Metric of type MemoryUseMetric and a Report of type
+// (d) A Metric of type MEMORY_USAGE or SIZE and a Report of type
 //     NUMERIC_AGGREGATION , INT_RANGE_HISTOGRAM or
 //     NUMERIC_PERF_RAW_DUMP. In this case the Observation again is
 //     immediate. The |value| field contains the number of bytes.
