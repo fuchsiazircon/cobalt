@@ -75,7 +75,13 @@ message MetricDefinition {
     // - UNIQUE_N_DAY_ACTIVES
     EVENT_OCCURRED = 1;
 
-    // Records that an event occurred a number of times.
+    // Records a count of some value. Examples include
+    // - the count of the number of times someting occurred
+    // - the count of the number of entities observed during a scan
+    // Prefer other more-specific metric types when those are appropriate.
+    // For example:
+    // - Use ELAPSED_TIME to record a number of seconds
+    // - Use SIZE or MEMORY_USAGE to record a number of bytes
     //
     // Event fields:
     // - repeated uint32 event_code # The event codes for the event that
