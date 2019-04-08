@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ccfee20c_3d0c1d71",
+        "filename": "encoder/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-04-08T15:23:17Z",
+      "side": 1,
+      "message": "Yes, I ran gn format.",
+      "parentUuid": "659ef8ef_b4b2dbba",
+      "range": {
+        "startLine": 61,
+        "startChar": 13,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "a54f859bc793746f09400094e11ef914857f3f60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12008f34_e7b36731",
         "filename": "meta/cobalt_core_tests.cmx",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "a54f859bc793746f09400094e11ef914857f3f60",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4fe6b4f_56a9b93f",
+        "filename": "meta/cobalt_core_tests.cmx",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-04-08T15:23:17Z",
+      "side": 1,
+      "message": "I feel like we should keep the cmx file next to the test_package target. I\u0027ve added encoder:unittests to cobalt_core_tests.\n\nhttps://fuchsia-review.googlesource.com/c/fuchsia/+/270076 replaces cobalt_encoder_unittests with this cobalt_core_tests.",
+      "parentUuid": "12008f34_e7b36731",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 10
+      },
+      "revId": "a54f859bc793746f09400094e11ef914857f3f60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
