@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0ab5738_b34859ae",
+        "filename": "logger/logger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-08T04:00:07Z",
+      "side": 1,
+      "message": "zmbush@, incidentally, I think config is the wrong location for packed_event_codes.h. That code is unrelated to the registry parser. Sorry I didn\u0027t notice this before.",
+      "range": {
+        "startLine": 591,
+        "startChar": 22,
+        "endLine": 591,
+        "endChar": 49
+      },
+      "revId": "81d0ec10d0fc4e87dd1cb0d9a27c96d7a4e84577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
