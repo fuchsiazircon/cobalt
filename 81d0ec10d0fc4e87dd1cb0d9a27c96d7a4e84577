@@ -22,6 +22,30 @@
       "revId": "81d0ec10d0fc4e87dd1cb0d9a27c96d7a4e84577",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83adddb3_3b73b8e9",
+        "filename": "logger/logger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-04-10T15:15:38Z",
+      "side": 1,
+      "message": "Where do you think would be a better location. util/?",
+      "parentUuid": "d0ab5738_b34859ae",
+      "range": {
+        "startLine": 591,
+        "startChar": 22,
+        "endLine": 591,
+        "endChar": 49
+      },
+      "revId": "81d0ec10d0fc4e87dd1cb0d9a27c96d7a4e84577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
