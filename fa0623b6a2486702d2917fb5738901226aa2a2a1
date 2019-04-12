@@ -46,6 +46,30 @@
       "revId": "fa0623b6a2486702d2917fb5738901226aa2a2a1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565b1cf1_ce6b6169",
+        "filename": "logger/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-12T16:28:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ccec9a57_9bec4ff8",
+      "range": {
+        "startLine": 156,
+        "startChar": 37,
+        "endLine": 156,
+        "endChar": 58
+      },
+      "revId": "fa0623b6a2486702d2917fb5738901226aa2a2a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
