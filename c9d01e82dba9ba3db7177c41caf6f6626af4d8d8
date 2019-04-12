@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6010bf9_ed7f831d",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-04-12T20:52:17Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 79,
+        "startChar": 42,
+        "endLine": 79,
+        "endChar": 50
+      },
+      "revId": "c9d01e82dba9ba3db7177c41caf6f6626af4d8d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bccff26_c65954b9",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-04-12T20:52:17Z",
+      "side": 1,
+      "message": "nit: Hold this CL until http://fxr/270192 gets submitted?",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "c9d01e82dba9ba3db7177c41caf6f6626af4d8d8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
