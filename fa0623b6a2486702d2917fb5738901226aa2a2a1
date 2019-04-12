@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f47f950_83f7a1e1",
+        "filename": "logger/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-12T01:45:55Z",
+      "side": 1,
+      "message": "Actually this is the same as the previous line. Let\u0027s just delete.",
+      "range": {
+        "startLine": 156,
+        "startChar": 37,
+        "endLine": 156,
+        "endChar": 58
+      },
+      "revId": "fa0623b6a2486702d2917fb5738901226aa2a2a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
