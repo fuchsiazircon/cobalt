@@ -22,6 +22,30 @@
       "revId": "fa0623b6a2486702d2917fb5738901226aa2a2a1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccec9a57_9bec4ff8",
+        "filename": "logger/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2019-04-12T16:05:24Z",
+      "side": 1,
+      "message": "Done.  Doing `gn format` (which sorts deps and sources lists) makes these things easy to notice.  Also in future, we\u0027ll require canonical GN formatting before commit.  So it\u0027s good to get into the habit of doing `gn format` every time you change a GN file (there\u0027s editor integrations available).",
+      "parentUuid": "9f47f950_83f7a1e1",
+      "range": {
+        "startLine": 156,
+        "startChar": 37,
+        "endLine": 156,
+        "endChar": 58
+      },
+      "revId": "fa0623b6a2486702d2917fb5738901226aa2a2a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
