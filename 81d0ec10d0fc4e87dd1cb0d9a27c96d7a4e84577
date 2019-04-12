@@ -46,6 +46,30 @@
       "revId": "81d0ec10d0fc4e87dd1cb0d9a27c96d7a4e84577",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd8d33b_b5cb47a5",
+        "filename": "logger/logger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-12T13:22:14Z",
+      "side": 1,
+      "message": "Yeah util/ or logger/ whichever you prefer.",
+      "parentUuid": "83adddb3_3b73b8e9",
+      "range": {
+        "startLine": 591,
+        "startChar": 22,
+        "endLine": 591,
+        "endChar": 49
+      },
+      "revId": "81d0ec10d0fc4e87dd1cb0d9a27c96d7a4e84577",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
