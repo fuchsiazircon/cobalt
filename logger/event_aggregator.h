@@ -212,6 +212,23 @@ class EventAggregator {
   // Writes a snapshot of |obs_history_|to |obs_history_proto_store_|.
   Status BackUpObservationHistory();
 
+  // Removes from the LocalAggregateStore all daily aggregates which are too
+  // old to contribute to their parent report's largest rolling window on the
+  // day which is |backfill_days| before |day_index_utc| (if the parent
+  // MetricDefinitions' time zone policy is UTC) or which is |backfill_days|
+  // before |day_index_local| (if the parent MetricDefinition's time zone policy
+  // is LOCAL). If |day_index_local| is not specified, then it is assumed that
+  // the local time zone is UTC.
+  //
+  // If |day_index| is the latest day index for which GarbageCollect() has
+  // been applied for a given report, then the LocalAggregateStore contains the
+  // data needed to generate Observations for that report for |day_index + k|
+  // for any k >= 0.
+  //
+  // Does not assume that the caller holds the mutex of
+  // |protected_aggregate_store_|.
+  Status GarbageCollect(uint32_t day_index_utc, uint32_t day_index_local = 0u);
+
   // Generates one or more Observations for all of the registered locally
   // aggregated reports known to this EventAggregator, for rolling windows
   // ending on specified day indices.
@@ -242,23 +259,6 @@ class EventAggregator {
   // |kMaxAllowedAggregationWindowSize|.
   Status GenerateObservations(uint32_t final_day_index_utc,
                               uint32_t final_day_index_local = 0u);
-
-  // Removes from the LocalAggregateStore all daily aggregates which are too
-  // old to contribute to their parent report's largest rolling window on the
-  // day which is |backfill_days| before |day_index_utc| (if the parent
-  // MetricDefinitions' time zone policy is UTC) or which is |backfill_days|
-  // before |day_index_local| (if the parent MetricDefinition's time zone policy
-  // is LOCAL). If |day_index_local| is not specified, then it is assumed that
-  // the local time zone is UTC.
-  //
-  // If |day_index| is the latest day index for which GarbageCollect() has
-  // been applied for a given report, then the LocalAggregateStore contains the
-  // data needed to generate Observations for that report for |day_index + k|
-  // for any k >= 0.
-  //
-  // Does not assume that the caller holds the mutex of
-  // |protected_aggregate_store_|.
-  Status GarbageCollect(uint32_t day_index_utc, uint32_t day_index_local = 0u);
 
   // Logs a numeric value to the LocalAggregateStore by adding |value| to the
   // current daily aggregate in the bucket indexed by |report_key|, |day_index|,
