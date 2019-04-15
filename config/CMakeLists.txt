@@ -28,7 +28,8 @@ cobalt_make_protobuf_cpp_lib(config_proto_lib
                              false
                              encodings metrics metric_definition
                              report_configs report_definition
-                             cobalt_registry window_size annotations project)
+                             cobalt_registry window_size annotations project
+			     aggregation_type)
 
 # Generate Go bindings for the config .proto files.
 cobalt_protobuf_generate_go(generate_config_pb_go_files
@@ -36,7 +37,7 @@ cobalt_protobuf_generate_go(generate_config_pb_go_files
                             false
                             cobalt_registry encodings metrics metric_definition
                             report_configs report_definition window_size
-                            annotations project)
+                            annotations project aggregation_type)
 
 add_library(buckets_config
             buckets_config.cc

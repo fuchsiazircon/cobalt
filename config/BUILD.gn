@@ -20,6 +20,7 @@ proto_library("cobalt_registry_proto") {
     "report_configs.proto",
     "report_definition.proto",
     "window_size.proto",
+    "aggregation_type.proto",
   ]
   import_dirs = [ "//third_party/protobuf/src" ]
   generate_python = false

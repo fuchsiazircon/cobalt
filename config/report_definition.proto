@@ -9,6 +9,7 @@ import "config/metrics.proto";
 import "config/report_configs.proto";
 import "config/window_size.proto";
 import "config/annotations.proto";
+import "config/aggregation_type.proto";
 
 option go_package = "config";
 
@@ -287,6 +288,7 @@ message ReportDefinition {
     //    - candidate_list # All known component names.
     //    - candidate_file # File with all known component names.
     //    - window_size # A list of window sizes in days
+    //    - aggregation_type # How numeric values should be aggregated on-device
     //
     // Report row type: PerDeviceNumericStatsReportRow.
     // (See report_row.proto)
@@ -413,6 +415,15 @@ message ReportDefinition {
   // |reporting_threshold| number of distinct devices reporting Observations
   // with the same ObservationMetadata.
   uint32 reporting_threshold = 13;
+
+  // This field is required for the PER_DEVICE_NUMERIC_STATS report type.
+  // It is not used with any other report type.
+  //
+  // Used to specify how numeric values should be aggregated on-device.
+  // If SUM is chosen, each device will generate an Observation containing
+  // then sum of logged numeric values over an aggregation window, and
+  // likewise for the other options.
+  OnDeviceAggregationType aggregation_type = 14;
 
   ///////////////////  Fields used by all metric types ///////////////////
 
