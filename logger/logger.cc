@@ -279,7 +279,7 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context,
 }
 
 Status Logger::LogEvent(uint32_t metric_id, uint32_t event_code) {
-  VLOG(4) << "Logger::LogEvent(" << metric_id << ", " << event_code
+  VLOG(6) << "Logger::LogEvent(" << metric_id << ", " << event_code
           << ") project=" << project_context_->FullyQualifiedName();
   EventRecord event_record;
   internal_metrics_->LoggerCalled(LoggerCallsMadeEventCode::LogEvent);

@@ -109,7 +109,7 @@ ObservationStore::StoreStatus FileObservationStore::AddEncryptedObservation(
 
   if (!fields->metadata_written ||
       metadata_str != fields->last_written_metadata) {
-    VLOG(5) << name_ << ": Writing observation metadata.";
+    VLOG(6) << name_ << ": Writing observation metadata.";
     ObservationStoreRecord stored_metadata;
     stored_metadata.mutable_meta_data()->Swap(metadata.get());
     if (!google::protobuf::util::SerializeDelimitedToZeroCopyStream(
@@ -302,13 +302,13 @@ void FileObservationStore::ReturnEnvelopeHolder(
 size_t FileObservationStore::Size() const {
   auto fields = protected_fields_.const_lock();
   auto bytes = fields->finalized_bytes;
-  VLOG(4) << name_ << "::Size(): finalized_bytes=" << bytes;
+  VLOG(7) << name_ << "::Size(): finalized_bytes=" << bytes;
   if (fields->active_file) {
     bytes += fields->active_file->ByteCount();
   } else {
-    VLOG(4) << name_ << "::Size(): there is no active file.";
+    VLOG(7) << name_ << "::Size(): there is no active file.";
   }
-  VLOG(4) << name_ << "::Size(): total_bytes=" << bytes;
+  VLOG(7) << name_ << "::Size(): total_bytes=" << bytes;
   return bytes;
 }
 

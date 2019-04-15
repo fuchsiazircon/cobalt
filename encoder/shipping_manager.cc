@@ -345,7 +345,7 @@ ClearcutV1ShippingManager::SendEnvelopeToBackend(
     // Drop on floor.
     return nullptr;
   }
-  VLOG(5) << name() << " worker: Sending Envelope of size "
+  VLOG(3) << name() << " worker: Sending Envelope of size "
           << envelope_to_send->Size() << " bytes to clearcut.";
 
   clearcut::LogRequest request;
@@ -362,16 +362,17 @@ ClearcutV1ShippingManager::SendEnvelopeToBackend(
     auto locked = lock();
     locked->fields->num_send_attempts++;
     if (!status.ok()) {
+      VLOG(3) << name() << " worker: UploadEvents() returned error status " <<
       locked->fields->num_failed_attempts++;
     }
     locked->fields->last_send_status = CobaltStatusToGrpcStatus(status);
   }
   if (status.ok()) {
-    VLOG(4) << name() << "::SendEnvelopeToBackend: OK";
+    VLOG(3) << name() << "::SendEnvelopeToBackend: OK";
     return nullptr;
   }
 
-  VLOG(4) << name() << ": Cobalt send to Shuffler failed: ("
+  VLOG(3) << name() << ": Cobalt send to Clearcut failed: ("
           << status.error_code() << ") " << status.error_message()
           << ". Observations have been re-enqueued for later.";
   return envelope_to_send;

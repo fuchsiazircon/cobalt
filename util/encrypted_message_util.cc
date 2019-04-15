@@ -125,7 +125,7 @@ bool HybridTinkEncryptedMessageMaker::Encrypt(
   std::string serialized_message;
   message.SerializeToString(&serialized_message);
 
-  VLOG(5) << "EncryptedMessage: encryption_scheme=HYBRID_TINK.";
+  VLOG(6) << "EncryptedMessage: encryption_scheme=HYBRID_TINK.";
 
   auto encrypted_result =
       encrypter_->Encrypt(serialized_message, context_info_);
@@ -154,7 +154,7 @@ bool HybridEcdhEncryptedMessageMaker::Encrypt(
   std::string serialized_message;
   message.SerializeToString(&serialized_message);
 
-  VLOG(5) << "EncryptedMessage: encryption_scheme=HYBRID_ECDH_V1.";
+  VLOG(6) << "EncryptedMessage: encryption_scheme=HYBRID_ECDH_V1.";
 
   if (!cipher_) {
     return false;
@@ -187,7 +187,7 @@ bool UnencryptedMessageMaker::Encrypt(
   message.SerializeToString(&serialized_message);
   encrypted_message->set_scheme(EncryptedMessage::NONE);
   encrypted_message->set_ciphertext(serialized_message);
-  VLOG(5) << "EncryptedMessage: encryption_scheme=NONE.";
+  VLOG(6) << "EncryptedMessage: encryption_scheme=NONE.";
   return true;
 }
 

@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <cmath>
 
-#include "glog/logging.h"
+#include "./logging.h"
 #include "third_party/clearcut/clearcut.pb.h"
 #include "third_party/clearcut/uploader.h"
 #include "third_party/statusor/status_macros.h"
@@ -15,6 +15,8 @@ namespace clearcut {
 
 using cobalt::util::Status;
 using cobalt::util::StatusCode;
+using std::chrono::duration_cast;
+using std::chrono::seconds;
 
 ClearcutUploader::ClearcutUploader(const std::string& url,
                                    std::unique_ptr<HTTPClient> client,
@@ -39,8 +41,14 @@ Status ClearcutUploader::UploadEvents(LogRequest* log_request,
   }
   auto backoff = std::chrono::milliseconds(initial_backoff_millis_);
   while (true) {
+    VLOG(3) << "ClearcutUploader::UploadEvents() Invoking TryUploadEvents()";
     Status response = TryUploadEvents(log_request, deadline);
-    if (response.ok() || ++i == max_retries) {
+    if (response.ok()) {
+      return response;
+    }
+    VLOG(3) << "ClearcutUploader: TryUploadEvents() returned failure code: "
+          << response.error_code() << ".";
+    if (++i >= max_retries) {
       return response;
     }
     switch (response.error_code()) {
@@ -58,13 +66,14 @@ Status ClearcutUploader::UploadEvents(LogRequest* log_request,
       return Status(StatusCode::DEADLINE_EXCEEDED, "Deadline exceeded.");
     }
     // Exponential backoff.
-    auto time_until_pause_end =
+    auto pause_duration =
         pause_uploads_until_ - std::chrono::steady_clock::now();
-    if (time_until_pause_end > backoff) {
-      std::this_thread::sleep_for(time_until_pause_end);
-    } else {
-      std::this_thread::sleep_for(backoff);
+    if (pause_duration < backoff) {
+      pause_duration = backoff;
     }
+    VLOG(3) << "ClearcutUploader: Before trying again will sleep for "
+        << duration_cast<seconds>(pause_duration).count() << " seconds";
+    std::this_thread::sleep_for(pause_duration);
     backoff *= 2;
   }
 }
@@ -84,7 +93,8 @@ Status ClearcutUploader::TryUploadEvents(
         StatusCode::INVALID_ARGUMENT,
         "ClearcutUploader: Unable to serialize log_request to binary proto.");
   }
-  VLOG(5) << "ClearcutUploader: Sending POST request to " << url_ << ".";
+  auto deadline_seconds = duration_cast<seconds>( deadline - std::chrono::steady_clock::now()).count();
+  VLOG(3) << "ClearcutUploader: Sending POST request to " << url_ << " with deadline=" << deadline_seconds << " seconds.";
   auto response_future = client_->Post(std::move(request), deadline);
   auto response_or = response_future.get();
   if (!response_or.ok()) {
@@ -93,7 +103,7 @@ Status ClearcutUploader::TryUploadEvents(
 
   auto response = response_or.ConsumeValueOrDie();
 
-  VLOG(5) << "ClearcutUploader: Received POST response: " << response.http_code
+  VLOG(3) << "ClearcutUploader: Received POST response: " << response.http_code
           << ".";
   if (response.http_code != 200) {
     std::string escaped_body = absl::CEscape(request.body);
@@ -133,7 +143,7 @@ Status ClearcutUploader::TryUploadEvents(
   if (log_response.next_request_wait_millis() >= 0) {
     pause_uploads_until_ =
         std::chrono::steady_clock::now() +
-        std::chrono::milliseconds(log_response.next_request_wait_millis());
+        std::chrono::milliseconds(log_response.next_request_wait_millis() + 1000);
   }
 
   return Status::OK;

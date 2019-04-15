@@ -29,7 +29,7 @@ static const int32_t kMaxRetries = 5;
 class ClearcutUploader {
  public:
   ClearcutUploader(const std::string &url, std::unique_ptr<HTTPClient> client,
-                   int64_t upload_timeout = 0,
+                   int64_t upload_timeout_millis = 120000,
                    int64_t initial_backoff_millis = 250);
 
   // Uploads the |log_request|  with retries.
