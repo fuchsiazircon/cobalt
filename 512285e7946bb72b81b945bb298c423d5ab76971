@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34604fb3_95f328fa",
+        "filename": "observation_batch.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-16T18:11:48Z",
+      "side": 1,
+      "message": "If you think you are able to give any sensible, public, examples, please provide one.",
+      "range": {
+        "startLine": 69,
+        "startChar": 44,
+        "endLine": 69,
+        "endChar": 59
+      },
+      "revId": "512285e7946bb72b81b945bb298c423d5ab76971",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
