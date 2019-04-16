@@ -22,6 +22,30 @@
       "revId": "512285e7946bb72b81b945bb298c423d5ab76971",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0172893_1a22dcd4",
+        "filename": "observation_batch.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-04-16T18:14:11Z",
+      "side": 1,
+      "message": "I don\u0027t know of any public examples at the moment.",
+      "parentUuid": "34604fb3_95f328fa",
+      "range": {
+        "startLine": 69,
+        "startChar": 44,
+        "endLine": 69,
+        "endChar": 59
+      },
+      "revId": "512285e7946bb72b81b945bb298c423d5ab76971",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
