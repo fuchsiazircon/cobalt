@@ -462,12 +462,14 @@ bool CheckPerDeviceNumericObservations(
         per_device_numeric_metadata[i].day_index());
     auto report_iter = expected_per_device_numeric_obs.find(obs_key);
     if (report_iter == expected_per_device_numeric_obs.end()) {
+      LOG(ERROR) << "Couldn't find this report.";
       return false;
     }
     auto obs = per_device_numeric_obs.at(i);
     uint32_t obs_window_size = obs.per_device_numeric().window_size();
     auto window_iter = report_iter->second.find(obs_window_size);
     if (window_iter == report_iter->second.end()) {
+      LOG(ERROR) << "Unexpected window size.";
       return false;
     }
     std::string obs_component_hash =
@@ -475,6 +477,7 @@ bool CheckPerDeviceNumericObservations(
     std::string obs_component;
     auto hash_iter = component_hashes.find(obs_component_hash);
     if (hash_iter == component_hashes.end()) {
+      LOG(ERROR) << "Unexpected component.";
       return false;
     } else {
       obs_component = component_hashes[obs_component_hash];
@@ -485,6 +488,10 @@ bool CheckPerDeviceNumericObservations(
         obs.per_device_numeric().integer_event_obs().value());
     auto obs_iter = window_iter->second.find(obs_tuple);
     if (obs_iter == window_iter->second.end()) {
+      LOG(ERROR) << "Unexpected obs tuple for "
+                 << per_device_numeric_metadata[i].report_id() << " with "
+                 << obs.per_device_numeric().integer_event_obs().event_code()
+                 << " " << obs.per_device_numeric().integer_event_obs().value();
       return false;
     }
     expected_per_device_numeric_obs.at(obs_key)
@@ -500,6 +507,7 @@ bool CheckPerDeviceNumericObservations(
     }
   }
   if (!expected_per_device_numeric_obs.empty()) {
+    LOG(ERROR) << "Some expected PerDeviceNumericObservations were not found.";
     return false;
   }
 
@@ -510,11 +518,14 @@ bool CheckPerDeviceNumericObservations(
                        report_participation_metadata[i].report_id()),
         report_participation_metadata[i].day_index());
     if (expected_report_participation_obs.count(obs_key) == 0) {
+      LOG(ERROR) << "Unexpected ReportParticipationObservation.";
       return false;
     }
     expected_report_participation_obs.erase(obs_key);
   }
   if (!expected_report_participation_obs.empty()) {
+    LOG(ERROR)
+        << "Some expected ReportParticipationObservations were not found.";
     return false;
   }
 
