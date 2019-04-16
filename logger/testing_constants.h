@@ -106,25 +106,34 @@ const MetricReportId kSettingsChangedMetricReportId = MetricReportId(
     kSettingsChangedMetricId, kSettingsChangedPerDeviceCountReportId);
 const MetricReportId kConnectionFailuresMetricReportId = MetricReportId(
     kConnectionFailuresMetricId, kConnectionFailuresPerDeviceCountReportId);
-const MetricReportId kStreamingTimeMetricReportId = MetricReportId(
+const MetricReportId kStreamingTimeTotalMetricReportId = MetricReportId(
     kStreamingTimeMetricId, kStreamingTimePerDeviceTotalReportId);
+const MetricReportId kStreamingTimeMinMetricReportId =
+    MetricReportId(kStreamingTimeMetricId, kStreamingTimePerDeviceMinReportId);
+const MetricReportId kStreamingTimeMaxMetricReportId =
+    MetricReportId(kStreamingTimeMetricId, kStreamingTimePerDeviceMaxReportId);
 
 // Expected parameters of the locally aggregated reports in this registry
 const ExpectedAggregationParams kExpectedAggregationParams = {
-    3,
+    5,
 
     {kSettingsChangedMetricReportId, kConnectionFailuresMetricReportId,
-     kStreamingTimeMetricReportId},
+     kStreamingTimeTotalMetricReportId, kStreamingTimeMinMetricReportId,
+     kStreamingTimeMaxMetricReportId},
 
     {{kSettingsChangedMetricReportId, 1},
      {kConnectionFailuresMetricReportId, 1},
-     {kStreamingTimeMetricReportId, 1}},
+     {kStreamingTimeTotalMetricReportId, 1},
+     {kStreamingTimeMinMetricReportId, 1},
+     {kStreamingTimeMaxMetricReportId, 1}},
 
     {},
 
     {{kSettingsChangedMetricReportId, {7, 30}},
      {kConnectionFailuresMetricReportId, {1}},
-     {kStreamingTimeMetricReportId, {1, 7}}}};
+     {kStreamingTimeTotalMetricReportId, {1, 7}},
+     {kStreamingTimeMinMetricReportId, {1, 7}},
+     {kStreamingTimeMaxMetricReportId, {1, 7}}}};
 
 }  // namespace per_device_numeric_stats
 
