@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cab3a19_0c25f7a9",
+        "filename": "config/validation/validate_main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-16T19:39:37Z",
+      "side": 1,
+      "message": "Weird how the style is wrong in this file.\nDon\u0027t bother to fix it in this CL, we\u0027ll clean it up in a later CL.",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "ecbae5a510c2b9a10b9f8450cd925d5cfda73847",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
