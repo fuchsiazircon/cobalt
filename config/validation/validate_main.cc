@@ -8,17 +8,22 @@
 #include "gflags/gflags.h"
 #include "glog/logging.h"
 
+static std::string readInput() {
+  std::string str;
+  char buf[1024];
+  while (std::cin.read(buf, sizeof(buf)))
+    str.append(buf, sizeof(buf));
+  str.append(buf, std::cin.gcount());
+  return str;
+}
+
 // This program reads a serialized CobaltRegistry proto from stdin and checks
 // for validation errors. If there are any, they will be printed to stdout.
 int main(int argc, char *argv[]) {
   google::ParseCommandLineFlags(&argc, &argv, true);
   google::InitGoogleLogging(argv[0]);
 
-  std::cin >> std::noskipws;
-
-  std::istream_iterator<char> it(std::cin);
-  std::istream_iterator<char> end;
-  std::string strProto(it, end);
+  std::string strProto = readInput();
 
   auto cfg = std::make_unique<cobalt::CobaltRegistry>();
   cfg->ParseFromString(strProto);
