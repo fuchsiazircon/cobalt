@@ -37,7 +37,7 @@ TEST(RapporConfigHelperTest, ProbBitFlip) {
 
 TEST(RapporConfigHelperTest, BasicRapporNumCategories) {
   MetricDefinition metric_definition;
-  EXPECT_EQ(1u,
+  EXPECT_EQ(0u,
             RapporConfigHelper::BasicRapporNumCategories(metric_definition));
 
   metric_definition.add_metric_dimensions()->set_max_event_code(0);
