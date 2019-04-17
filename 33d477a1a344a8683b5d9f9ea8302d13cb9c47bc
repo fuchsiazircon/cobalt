@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2a1f2bb_0193f980",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-17T01:45:11Z",
+      "side": 1,
+      "message": "meaning 0?",
+      "range": {
+        "startLine": 220,
+        "startChar": 40,
+        "endLine": 220,
+        "endChar": 53
+      },
+      "revId": "33d477a1a344a8683b5d9f9ea8302d13cb9c47bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22b14781_4161230d",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-17T01:45:11Z",
+      "side": 1,
+      "message": "I don\u0027t understand the epistemological status of this sentence. Firstly what is |day_index|? Is that a code variable or a logical variable in your sentence? Can you make that clear and if it is the latter maybe don\u0027t write it with the vertical bars. Also are you saying that this is something that is true after this function is called? If not how is it related to the function?",
+      "range": {
+        "startLine": 223,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 20
+      },
+      "revId": "33d477a1a344a8683b5d9f9ea8302d13cb9c47bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d1b6aca_32e75df0",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-17T01:45:11Z",
+      "side": 1,
+      "message": "I don\u0027t find all of the comments of this form in this file helpful. None of the methods defined in this file require that. I see that you have one function in the .cc file that requires this. It is passed a LocalAggregateStore* which makes this fact somewhat obvious. I would change the name of that function to MaybeInsertReportConfigLocked(), keep the comment there about requiring the caller to hold the mutex, and get rid of the comment everywhere else. I think it will just confuse readers.",
+      "range": {
+        "startLine": 228,
+        "startChar": 5,
+        "endLine": 228,
+        "endChar": 21
+      },
+      "revId": "33d477a1a344a8683b5d9f9ea8302d13cb9c47bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
