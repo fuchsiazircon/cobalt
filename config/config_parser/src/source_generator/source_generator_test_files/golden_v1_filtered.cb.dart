@@ -11,6 +11,16 @@ const int theOtherMetricNameMetricId = 200;
 // ignore: constant_identifier_names
 const int eventGroupsMetricId = 300;
 
+// Enum for the_other_metric_name (Metric Dimension Events)
+class TheOtherMetricNameMetricDimensionEvents {
+  static const int AnEvent = 0;
+  static const int AnotherEvent = 1;
+  static const int AThirdEvent = 2;
+}
+const int TheOtherMetricNameMetricDimensionEvents_AnEvent = TheOtherMetricNameMetricDimensionEvents::AnEvent;
+const int TheOtherMetricNameMetricDimensionEvents_AnotherEvent = TheOtherMetricNameMetricDimensionEvents::AnotherEvent;
+const int TheOtherMetricNameMetricDimensionEvents_AThirdEvent = TheOtherMetricNameMetricDimensionEvents::AThirdEvent;
+
 // Enum for the_other_metric_name (EventCode)
 class TheOtherMetricNameEventCode {
   static const int AnEvent = 0;
@@ -20,16 +30,6 @@ class TheOtherMetricNameEventCode {
 const int TheOtherMetricNameEventCode_AnEvent = TheOtherMetricNameEventCode::AnEvent;
 const int TheOtherMetricNameEventCode_AnotherEvent = TheOtherMetricNameEventCode::AnotherEvent;
 const int TheOtherMetricNameEventCode_AThirdEvent = TheOtherMetricNameEventCode::AThirdEvent;
-
-// Enum for the_other_metric_name (Metric Dimension 0)
-class TheOtherMetricNameMetricDimension0 {
-  static const int AnEvent = 0;
-  static const int AnotherEvent = 1;
-  static const int AThirdEvent = 2;
-}
-const int TheOtherMetricNameMetricDimension0_AnEvent = TheOtherMetricNameMetricDimension0::AnEvent;
-const int TheOtherMetricNameMetricDimension0_AnotherEvent = TheOtherMetricNameMetricDimension0::AnotherEvent;
-const int TheOtherMetricNameMetricDimension0_AThirdEvent = TheOtherMetricNameMetricDimension0::AThirdEvent;
 
 // Enum for event groups (Metric Dimension The First Group)
 class EventGroupsMetricDimensionTheFirstGroup {
@@ -64,4 +64,4 @@ const int EventGroupsMetricDimension2_HasNo = EventGroupsMetricDimension2::HasNo
 const int EventGroupsMetricDimension2_Name = EventGroupsMetricDimension2::Name;
 
 // The base64 encoding of the bytes of a serialized CobaltRegistry proto message.
-const String config = 'KrkDCghjdXN0b21lchAKGqoDCgdwcm9qZWN0EAUaSgoPdGhlX21ldHJpY19uYW1lEAoYBSBkYhUKCnRoZV9yZXBvcnQQu6WL8QgYj05iGgoQdGhlX290aGVyX3JlcG9ydBDK3M3qARgGGnMKFXRoZV9vdGhlcl9tZXRyaWNfbmFtZRAKGAUgyAEoATjIAVABYhQKCnRoZV9yZXBvcnQQu6WL8QgYB4IBNRILCAASB0FuRXZlbnQSEAgBEgxBbm90aGVyRXZlbnQSEQgCEg1BIHRoaXJkIGV2ZW50GMgBGtsBCgxldmVudCBncm91cHMQChgFIKwCKAFQAWIUCgp0aGVfcmVwb3J0ELuli/EIGAeCAUUKD1RoZSBGaXJzdCBHcm91cBILCAASB0FuRXZlbnQSEAgBEgxBbm90aGVyRXZlbnQSEQgCEg1BIHRoaXJkIGV2ZW50GAKCATkKDkEgc2Vjb25kIGdyb3VwEggIARIEVGhpcxIGCAISAklzEgsIAxIHYW5vdGhlchIICAQSBFRlc3SCASUSDggAEgpUaGlzTWV0cmljEgkIAhIFSGFzTm8SCAgEEgROYW1l';
+const String config = 'KsADCghjdXN0b21lchAKGrEDCgdwcm9qZWN0EAUaSgoPdGhlX21ldHJpY19uYW1lEAoYBSBkYhUKCnRoZV9yZXBvcnQQu6WL8QgYj05iGgoQdGhlX290aGVyX3JlcG9ydBDK3M3qARgGGnoKFXRoZV9vdGhlcl9tZXRyaWNfbmFtZRAKGAUgyAEoAVABYhQKCnRoZV9yZXBvcnQQu6WL8QgYB4IBPwoGRXZlbnRzEgsIABIHQW5FdmVudBIQCAESDEFub3RoZXJFdmVudBIRCAISDUEgdGhpcmQgZXZlbnQYyAEgARrbAQoMZXZlbnQgZ3JvdXBzEAoYBSCsAigBUAFiFAoKdGhlX3JlcG9ydBC7pYvxCBgHggFFCg9UaGUgRmlyc3QgR3JvdXASCwgAEgdBbkV2ZW50EhAIARIMQW5vdGhlckV2ZW50EhEIAhINQSB0aGlyZCBldmVudBgCggE5Cg5BIHNlY29uZCBncm91cBIICAESBFRoaXMSBggCEgJJcxILCAMSB2Fub3RoZXISCAgEEgRUZXN0ggElEg4IABIKVGhpc01ldHJpYxIJCAISBUhhc05vEggIBBIETmFtZQ==';
