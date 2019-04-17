@@ -155,7 +155,9 @@ customers {
       customer_id: 1
       project_id: 1
       id: 7
-      max_event_code: 9
+      metric_dimensions: {
+        max_event_code: 9
+      }
       reports: {
         report_name: "FeaturesActiveUniqueDevices"
         id: 301
