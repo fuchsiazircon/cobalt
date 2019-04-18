@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "199bde24_06a6bad2",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-04-18T20:09:31Z",
+      "side": 1,
+      "message": "Any reason we\u0027re not doing MEAN too?",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 363,
+        "endChar": 8
+      },
+      "revId": "b4a02eb56297719efa17c71c175e80bb00e1d1ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "593252a6_ba963b5d",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-04-18T20:09:31Z",
+      "side": 1,
+      "message": "Let\u0027s also print out the type id.",
+      "range": {
+        "startLine": 378,
+        "startChar": 21,
+        "endLine": 378,
+        "endChar": 49
+      },
+      "revId": "b4a02eb56297719efa17c71c175e80bb00e1d1ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef188aac_17436db8",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-04-18T20:09:31Z",
+      "side": 1,
+      "message": "Print out the invalid type.",
+      "range": {
+        "startLine": 1025,
+        "startChar": 58,
+        "endLine": 1025,
+        "endChar": 59
+      },
+      "revId": "b4a02eb56297719efa17c71c175e80bb00e1d1ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
