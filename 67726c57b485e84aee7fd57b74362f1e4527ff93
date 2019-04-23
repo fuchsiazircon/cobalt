@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0f792a1_5919a2fc",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-23T23:36:49Z",
+      "side": 1,
+      "message": "grammar nit: \"that are\"",
+      "range": {
+        "startLine": 214,
+        "startChar": 63,
+        "endLine": 214,
+        "endChar": 68
+      },
+      "revId": "67726c57b485e84aee7fd57b74362f1e4527ff93",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e6cf5f1_ff02322b",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-23T23:36:49Z",
+      "side": 1,
+      "message": "I don\u0027t understand\n(a) Why you would assume that in the case day_index_local is 0\n(b) Why it is relevant that you assume that. What are the ramifications of assuming that?\n\nOK, now I read the .cc file I know what you are trying to say. How about:\nIf |day_index_local| is 0 then we set |day_index_local| \u003d |day_index_utc|.",
+      "range": {
+        "startLine": 219,
+        "startChar": 43,
+        "endLine": 220,
+        "endChar": 22
+      },
+      "revId": "67726c57b485e84aee7fd57b74362f1e4527ff93",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfde785d_325dabc6",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-23T23:36:49Z",
+      "side": 1,
+      "message": "I thought it was metrics that had time zone policies.",
+      "range": {
+        "startLine": 222,
+        "startChar": 10,
+        "endLine": 222,
+        "endChar": 19
+      },
+      "revId": "67726c57b485e84aee7fd57b74362f1e4527ff93",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
