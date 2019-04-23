@@ -16,6 +16,7 @@
 """The Cobalt build system command-line interface."""
 
 import argparse
+import filecmp
 import fileinput
 import json
 import logging
@@ -132,8 +133,33 @@ def _check_config(args):
     print('%s could not be found. Run \n\n%s setup\n%s build\n\nand try again.'
         % (config_parser_bin, sys.argv[0], sys.argv[0]))
     return
+  if not _check_test_configs(args):
+    return
   subprocess.check_call([config_parser_bin, '-config_dir', args.config_dir,
       '-check_only'])
+
+def _check_test_configs(args):
+  testapp_config_path = os.path.join(args.config_dir, 'fuchsia', 'test_app2',
+                                     'config.yaml')
+  if not os.path.isfile(testapp_config_path):
+    print('Testapp config not found. Expected testapp config at path %s'
+          % testapp_config_path)
+    return False
+  prober_config_dir = os.path.join(args.config_dir, 'fuchsia', 'prober')
+  prober_config_path = os.path.join(prober_config_dir, 'config.yaml')
+  if not os.path.isfile(prober_config_path):
+    print('Prober config not found. Expected prober config at path %s\n'
+          'Run this command and try again:\n  mkdir -p %s && cp %s %s'%
+          (prober_config_path, prober_config_dir,
+           testapp_config_path, prober_config_path))
+    return False
+  if not filecmp.cmp(testapp_config_path, prober_config_path):
+    print ('Testapp config and prober config are not identical.\n'
+           'Run this command to overwrite the prober config with a copy of'
+           'the testapp config:\n  cp %s %s' %
+           (testapp_config_path, prober_config_path))
+    return False
+  return True
 
 def _lint(args):
   status = 0
