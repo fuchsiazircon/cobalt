@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1d028d8c_5ddfa99c",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-04-23T22:59:19Z",
+      "side": 1,
+      "message": "yes, changed.",
+      "parentUuid": "d2a1f2bb_0193f980",
+      "range": {
+        "startLine": 220,
+        "startChar": 40,
+        "endLine": 220,
+        "endChar": 53
+      },
+      "revId": "33d477a1a344a8683b5d9f9ea8302d13cb9c47bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22b14781_4161230d",
         "filename": "logger/event_aggregator.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-17T01:45:11Z",
       "side": 1,
       "message": "I don\u0027t understand the epistemological status of this sentence. Firstly what is |day_index|? Is that a code variable or a logical variable in your sentence? Can you make that clear and if it is the latter maybe don\u0027t write it with the vertical bars. Also are you saying that this is something that is true after this function is called? If not how is it related to the function?",
+      "range": {
+        "startLine": 223,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 20
+      },
+      "revId": "33d477a1a344a8683b5d9f9ea8302d13cb9c47bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "109883bb_72fb8dec",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-04-23T22:59:19Z",
+      "side": 1,
+      "message": "I tried to make this clearer. Yes, I\u0027m describing the state of the EventAggregator after GarbageCollect() is called (specifically, I want to say for which day indices it is OK to call GenerateObservations() after calling GarbageCollect() with a given set of arguments). What do you think of the new version?",
+      "parentUuid": "22b14781_4161230d",
       "range": {
         "startLine": 223,
         "startChar": 5,
@@ -68,6 +116,30 @@
       "revId": "33d477a1a344a8683b5d9f9ea8302d13cb9c47bc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "855394d3_84c925fb",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-04-23T22:59:19Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7d1b6aca_32e75df0",
+      "range": {
+        "startLine": 228,
+        "startChar": 5,
+        "endLine": 228,
+        "endChar": 21
+      },
+      "revId": "33d477a1a344a8683b5d9f9ea8302d13cb9c47bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
