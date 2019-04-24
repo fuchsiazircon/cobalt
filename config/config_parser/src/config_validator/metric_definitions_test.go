@@ -251,6 +251,40 @@ func TestValidateEventCodesMaxEventCodeTooBig(t *testing.T) {
 	}
 }
 
+func TestValidateMetricDimensionsTooManyVariants(t *testing.T) {
+	tenCodes := map[uint32]string{1: "A", 2: "B", 3: "C", 4: "D", 5: "E", 6: "F", 7: "G", 8: "H", 9: "I", 10: "J"}
+	m := makeValidMetric()
+	m.MetricDimensions[0].EventCodes = tenCodes
+	m.MetricDimensions = append(m.MetricDimensions, &config.MetricDefinition_MetricDimension{EventCodes: tenCodes})
+	m.MetricDimensions = append(m.MetricDimensions, &config.MetricDefinition_MetricDimension{EventCodes: tenCodes})
+
+	if err := validateMetricDimensions(m); err != nil {
+		t.Error("Rejected valid metric with 10^3 (1000) event codes")
+	}
+
+	m.MetricDimensions[0].EventCodes[11] = "K"
+	if err := validateMetricDimensions(m); err == nil {
+		t.Error("Accepted invalid metric with 11*10*10 (1100) event codes")
+	}
+}
+
+func TestValidateMetricDimensionsUnnamedDimensions(t *testing.T) {
+	m := makeValidMetric()
+	m.MetricDimensions[0].EventCodes = nil
+	m.MetricDimensions[0].MaxEventCode = 1
+	m.MetricDimensions = append(m.MetricDimensions, &config.MetricDefinition_MetricDimension{MaxEventCode: 1})
+
+	if err := validateMetricDimensions(m); err != nil {
+		t.Error("Rejected valid metric with two unnamed metric dimensions")
+	}
+
+	m.MetricDimensions[0].Dimension = "Dimension 1"
+	m.MetricDimensions[1].Dimension = "Dimension 1"
+	if err := validateMetricDimensions(m); err == nil {
+		t.Error("Accepted invalid metric with two identically named metric dimensions")
+	}
+}
+
 func TestValidateEventCodesIndexLargerThanMax(t *testing.T) {
 	m := makeValidMetric()
 	m.MetricDimensions[0].MaxEventCode = 100
