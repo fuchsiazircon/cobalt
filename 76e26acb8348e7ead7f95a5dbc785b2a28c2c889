@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b22ac200_e1c9da44",
+        "filename": "observation_batch.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-25T01:35:14Z",
+      "side": 1,
+      "message": "Nice comment.",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 14
+      },
+      "revId": "76e26acb8348e7ead7f95a5dbc785b2a28c2c889",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
