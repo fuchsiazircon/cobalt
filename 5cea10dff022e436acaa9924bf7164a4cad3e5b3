@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "713b07f3_3400cbe6",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-25T01:38:38Z",
+      "side": 1,
+      "message": "Is this change naturally a part of this CL or should it be a separate CL? Also, would it work to have metric dimension names be mandatory?",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 7
+      },
+      "revId": "5cea10dff022e436acaa9924bf7164a4cad3e5b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
