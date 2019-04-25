@@ -22,6 +22,30 @@
       "revId": "5cea10dff022e436acaa9924bf7164a4cad3e5b3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0fc763a_0a13b8cb",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-04-25T17:47:04Z",
+      "side": 1,
+      "message": "Hmm. Yeah, I suppose dimension names could be mandatory. I\u0027ll move it into a separate CL as well: https://fuchsia-review.googlesource.com/c/cobalt/+/275690/.",
+      "parentUuid": "713b07f3_3400cbe6",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 7
+      },
+      "revId": "5cea10dff022e436acaa9924bf7164a4cad3e5b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
