@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cff9cd39_5f1dd88b",
+        "filename": "algorithms/rappor/rappor_config_helper.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-25T01:28:16Z",
+      "side": 1,
+      "message": "How do you know it has none instead of 2? Can you say in the error message that it should have exactly one dimension?",
+      "range": {
+        "startLine": 140,
+        "startChar": 24,
+        "endLine": 140,
+        "endChar": 26
+      },
+      "revId": "61cbf5471b1a2ac3e1b31fd79f211216ad599ef6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7e968f3_bdc64cc9",
+        "filename": "algorithms/rappor/rappor_config_helper_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-25T01:28:16Z",
+      "side": 1,
+      "message": "Can you add a test case for a metric definition with two dimensions?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "61cbf5471b1a2ac3e1b31fd79f211216ad599ef6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4c768cc_7f73169f",
+        "filename": "tools/test_app2/test_app_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-04-25T01:28:16Z",
+      "side": 1,
+      "message": "I think a metric dimension should always have a name.",
+      "range": {
+        "startLine": 158,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 23
+      },
+      "revId": "61cbf5471b1a2ac3e1b31fd79f211216ad599ef6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
