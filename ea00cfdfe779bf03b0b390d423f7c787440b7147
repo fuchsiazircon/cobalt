@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c6aa678a_17248611",
+        "filename": "config/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-04-25T18:06:36Z",
+      "side": 1,
+      "message": "Yes, the the metric, project will be prepended higher in the stack.",
+      "parentUuid": "bba5af0d_a77525a0",
+      "range": {
+        "startLine": 134,
+        "startChar": 22,
+        "endLine": 134,
+        "endChar": 31
+      },
+      "revId": "ea00cfdfe779bf03b0b390d423f7c787440b7147",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5f07fc6_9a6c1fc0",
         "filename": "config/config_parser/src/config_validator/metric_definitions_test.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "ea00cfdfe779bf03b0b390d423f7c787440b7147",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f8a5609_ea61365e",
+        "filename": "config/config_parser/src/config_validator/metric_definitions_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-04-25T18:06:36Z",
+      "side": 1,
+      "message": "Check out Patchset 3. I noticed this as well, so I fixed this test.",
+      "parentUuid": "a5f07fc6_9a6c1fc0",
+      "range": {
+        "startLine": 272,
+        "startChar": 5,
+        "endLine": 272,
+        "endChar": 10
+      },
+      "revId": "ea00cfdfe779bf03b0b390d423f7c787440b7147",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
