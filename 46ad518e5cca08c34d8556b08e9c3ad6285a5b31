@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "949b035d_48dc861b",
+        "filename": "cobaltb.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-04-26T00:48:38Z",
+      "side": 1,
+      "message": "s/log source/log type.",
+      "range": {
+        "startLine": 158,
+        "startChar": 47,
+        "endLine": 158,
+        "endChar": 54
+      },
+      "revId": "46ad518e5cca08c34d8556b08e9c3ad6285a5b31",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfca1b4c_5d121de7",
+        "filename": "cobaltb.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-04-26T00:48:38Z",
+      "side": 1,
+      "message": "Either do the same as here: https://fuchsia.googlesource.com/cobalt/+/refs/heads/master/cobaltb.py#583\n\nOr, fail unless a new \"--overwrite\" flag is passed.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 14
+      },
+      "revId": "46ad518e5cca08c34d8556b08e9c3ad6285a5b31",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
