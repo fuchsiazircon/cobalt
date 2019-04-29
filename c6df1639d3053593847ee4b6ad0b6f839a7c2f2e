@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fec002d1_b8ed4f67",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-04-29T19:19:22Z",
+      "side": 0,
+      "message": "Can you add 6 and 7 as reserved indices for this proto?",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 0
+      },
+      "revId": "c6df1639d3053593847ee4b6ad0b6f839a7c2f2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
