@@ -22,6 +22,29 @@
       "revId": "c6df1639d3053593847ee4b6ad0b6f839a7c2f2e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d90a7f1_6124c8a5",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-04-29T19:24:55Z",
+      "side": 0,
+      "message": "Good idea: https://fuchsia-review.googlesource.com/c/cobalt/+/276394.",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 0
+      },
+      "revId": "c6df1639d3053593847ee4b6ad0b6f839a7c2f2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
