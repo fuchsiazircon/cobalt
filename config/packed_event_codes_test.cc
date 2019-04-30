@@ -86,7 +86,7 @@ TEST(BackAndForth, PackUnpackIsStable) {
   std::vector<std::vector<uint32_t>> tests = {
       {0, 0, 0, 0, 0},       {100, 0, 0, 0, 0},       {100, 200, 0, 0, 0},
       {100, 200, 300, 0, 0}, {100, 200, 300, 400, 0}, {100, 200, 300, 400, 500},
-  };
+      {1023, 0, 0, 0, 0},    {1024, 0, 0, 0}};
 
   for (auto test : tests) {
     ASSERT_EQ(UnpackEventCodes(PackEventCodes(test)), test);
