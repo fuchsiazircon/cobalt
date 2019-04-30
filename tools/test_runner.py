@@ -30,21 +30,9 @@ from tools.process_starter import LOCALHOST_TLS_KEY_FILE
 THIS_DIR = os.path.dirname(__file__)
 SRC_ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, os.pardir))
 SYS_ROOT_DIR = os.path.join(SRC_ROOT_DIR, 'sysroot')
-E2E_DIR = os.path.join(SRC_ROOT_DIR, "end_to_end_tests")
-E2E_TEST_ANALYZER_PRIVATE_KEY_PEM = os.path.join(E2E_DIR,
-    "analyzer_private_key.pem.e2e_test")
-E2E_TEST_ANALYZER_PUBLIC_KEY_PEM = os.path.join(E2E_DIR,
-    "analyzer_public_key.pem.e2e_test")
-E2E_TEST_SHUFFLER_PRIVATE_KEY_PEM = os.path.join(E2E_DIR,
-    "shuffler_private_key.pem.e2e_test")
-E2E_TEST_SHUFFLER_PUBLIC_KEY_PEM = os.path.join(E2E_DIR,
-    "shuffler_public_key.pem.e2e_test")
-
 _logger = logging.getLogger()
 
 def run_all_tests(test_dir,
-                  start_bt_emulator=False,
-                  start_cobalt_processes=False,
                   use_tls=False,
                   tls_cert_file=LOCALHOST_TLS_CERT_FILE,
                   tls_key_file=LOCALHOST_TLS_KEY_FILE,
@@ -60,13 +48,6 @@ def run_all_tests(test_dir,
   Args:
       test_dir {string} Name of the directory under the "out" directory
       containing test executables to be run.
-
-      start_bt_emulator{ bool} If True then an instance of the Cloud Bigtable
-      Emulator will be started before each test and killed afterwards.
-
-      start_cobalt_processes {bool} If True then an instance of the Cobalt
-      Shuffler, Analyzer Service and Report Master will be started before each
-      test and killed afterwards.
 
       use_tls {bool} This is ignored unless start_cobalt_process=True. In that
       case this flag will cause the processes (currently only the Shuffler
@@ -112,32 +93,6 @@ def run_all_tests(test_dir,
     analyzer_service_process = None
     report_master_process = None
     try:
-      if start_bt_emulator:
-        bt_emulator_process=process_starter.start_bigtable_emulator(wait=False)
-      if start_cobalt_processes:
-        time.sleep(1)
-        analyzer_service_process=process_starter.start_analyzer_service(
-            bigtable_instance_id=bigtable_instance_id,
-            bigtable_project_name=bigtable_project_name,
-            private_key_pem_file=E2E_TEST_ANALYZER_PRIVATE_KEY_PEM,
-            verbose_count=verbose_count, vmodule=vmodule,
-            wait=False)
-        time.sleep(1)
-        report_master_process=process_starter.start_report_master(
-            use_tls=use_tls,
-            tls_cert_file=tls_cert_file,
-            tls_key_file=tls_key_file,
-            bigtable_instance_id=bigtable_instance_id,
-            bigtable_project_name=bigtable_project_name,
-            verbose_count=verbose_count, vmodule=vmodule,
-            wait=False)
-        time.sleep(1)
-        shuffler_process=process_starter.start_shuffler(
-          use_tls=use_tls,
-          tls_cert_file=tls_cert_file,
-          tls_key_file=tls_key_file,
-          private_key_pem_file=E2E_TEST_SHUFFLER_PRIVATE_KEY_PEM,
-          verbose_count=verbose_count, wait=False)
       path = os.path.abspath(os.path.join(tdir, test_executable))
       if os.path.isdir(path):
         continue

@@ -68,27 +68,11 @@ further.
 The Cobalt build uses CMake.
 
 ## Run the Tests
-  * `./cobaltb.py test` This runs the whole suite of tests finally running the
-  the end-to-end test. The tests should all pass.
+  * `./cobaltb.py test` This runs the whole suite of tests.
+  The tests should all pass.
   * It is possible to run subsets of the tests by passing the `--tests=`
   argument.
   * See `./cobaltb.py test -h` for documentation about the `--tests=` argument.
-
-### The end-to-end test
- `./cobaltb.py test --tests=e2e --verbose --verbose --verbose`
-This stands up a complete Cobalt system running locally:
-* An instance of Bigtable Emulator
-* The Shuffler
-* The Analyzer Service
-* The Report Master Service
-
-It then uses the **test app** to send Observations to the Shuffler, uses the
-**observation querier** to wait until the Observations have arrived at the
-Analyzer, uses the **report client** library to generate a report and
-wait for the report to complete, and finally checks the result of the report.
-
-The code for the end-to-end test is written in Go and is in the
-*end_to_end_tests/src* directory.
 
 ## Contributing
 Cobalt uses the Gerrit code review tool. See the
@@ -162,9 +146,6 @@ decode Observations.
 This directory contains the implementation of Cobalt's config registration
 system. A client that wants to use Cobalt starts by registering configurations
 of their *Metrics*, *Encodings* and *Reports*.
-
-### end_to_end_tests
-Contains our end-to-end test, written in Go.
 
 ### infra
 This directory contains hooks used by Fuchsia's CI (continuous integration)
@@ -278,21 +259,6 @@ need to enable TLS on these servers because they are protected by
 [Google Cloud Endpoints](https://cloud.google.com/endpoints/) and we have
 enabled TLS on our Endpoints servers. But the Shuffler and ReportMaster do
 support enabling TLS directly on them if we ever chose to make use of this.
-When testing locally you may optionally enable TLS by passing the
-flag `--use_tls=true` to various commands. This is supported by
-
- * `./cobaltb.py start shuffler`
- * `./cobaltb.py start report_master`
- * `./cobaltb.py start test_app`
- * `./cobaltb.py start report_client`
- * `./cobaltb.py test --tests=e2e`
-
-These commands use a TLS server private key and a TLS server certificate
-located in the *end_to_end_tests* directory and using the host name *localhost*.
-When running locally the clients connect to the servers using *localhost*
-by default. It is also possible to generate additional self-signed
-certificates for names other than *localhost* or for an IP address. See the
-section *Generating A Self-Signed TLS Certificate for Testing* below.
 
 ## Generating PEM Files
 Cobalt uses a custom public-key encryption scheme in which the Encoder encrypts
@@ -301,11 +267,8 @@ Shuffler. This is a key part of the design of Cobalt and we refer to it
 via the slogan "The Shuffler shuffles sealed envelopes" meaning that the
 Shuffler does not get to see the data that it is shuffling. In order for this
 to work it is necessary for there to be public/private key PEM files that
-can be read by the Encoder and the Analyzer. The end-to-end test uses the
-PEM files located in the *end_to_end_tests* directory named
-*analyzer_private_key.pem.e2e_test* and
-*analyzer_public_key.pem.e2e_test*. But for running Cobalt in any other
-environment we do not want to check in a private key into source control
+can be read by the Encoder and the Analyzer. We do not want to check in a private
+key into source control
 and so we ask each developer to generate their own key pair.
 
 `./cobaltb.py generate_keys`
@@ -322,9 +285,6 @@ layer of encryption in which *Envelopes* are encrypted to the public key of the
 *Shuffler*. The purpose of this layer of encryption is that TLS between the
 Encoder and the Shuffler may be terminated prior to reaching the Shuffler in
 some load-balanced environments. We need a second public/private key pair for
-this encryption. The end-to-end test uses the PEM files located in the
-*end_to_end_tests* directory named *shuffler_private_key.pem.e2e_test* and
-*shuffler_public_key.pem.e2e_test*. But for running Cobalt in any other
-environment follow the instructions above for generating *analyzer_public.pem*
-and *analyzer_private.pem* but this time create two new files named
-*shuffler_public.pem* and *shuffler_private.pem*
+this encryption. Follow the instructions above for generating
+*analyzer_public.pem* and *analyzer_private.pem* but this time create two new
+files named *shuffler_public.pem* and *shuffler_private.pem*

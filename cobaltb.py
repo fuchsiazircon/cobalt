@@ -33,9 +33,6 @@ import tools.process_starter as process_starter
 import tools.test_runner as test_runner
 import tools.production_util as production_util
 
-from tools.test_runner import E2E_TEST_ANALYZER_PUBLIC_KEY_PEM
-from tools.test_runner import E2E_TEST_SHUFFLER_PUBLIC_KEY_PEM
-
 from tools.process_starter import DEFAULT_ANALYZER_PRIVATE_KEY_PEM
 from tools.process_starter import DEFAULT_ANALYZER_PUBLIC_KEY_PEM
 from tools.process_starter import DEFAULT_SHUFFLER_PRIVATE_KEY_PEM
@@ -144,7 +141,7 @@ def _lint(args):
 
 # Specifiers of subsets of tests to run
 TEST_FILTERS =['all', 'gtests', 'nogtests', 'gotests', 'nogotests',
-               'btemulator', 'nobtemulator', 'e2e', 'noe2e', 'cloud_bt', 'perf',
+               'btemulator', 'nobtemulator', 'cloud_bt', 'perf',
                'config_parser']
 
 # Returns 0 if all tests pass, otherwise returns 1. Prints a failure or success
@@ -154,25 +151,13 @@ def _test(args):
   # it represents. Note that 'cloud_bt' and 'perf' tests are special. They are
   # not included in 'all'. They are only run if asked for explicitly.
   FILTER_MAP = {
-    'all': ['gtests', 'go_tests', 'gtests_btemulator', 'e2e_tests',
+    'all': ['gtests', 'go_tests', 'gtests_btemulator',
             'config_parser_tests'],
     'gtests': ['gtests'],
     'gotests' : ['go_tests'],
-    'btemulator': ['gtests_btemulator'],
-    'e2e': ['e2e_tests'],
-    'cloud_bt' : ['gtests_cloud_bt'],
     'perf' : ['perf_tests'],
     'config_parser' : [ 'config_parser_tests' ]
   }
-
-  # A list of test directories for which the contained tests assume the
-  # existence of a running instance of the Bigtable Emulator.
-  NEEDS_BT_EMULATOR=['gtests_btemulator', 'e2e_tests']
-
-  # A list of test directories for which the contained tests assume the
-  # existence of a running instance of the Cobalt processes (Shuffler,
-  # Analyzer Service, Report Master.)
-  NEEDS_COBALT_PROCESSES=['e2e_tests']
 
   # By default try each test just once.
   num_times_to_try = 1
@@ -191,11 +176,6 @@ def _test(args):
   bigtable_project_name = ''
   bigtable_instance_id = ''
   for test_dir in test_dirs:
-    start_bt_emulator = ((test_dir in NEEDS_BT_EMULATOR)
-        and not args.use_cloud_bt and not args.cobalt_on_personal_cluster
-        and not args.production_dir)
-    start_cobalt_processes = ((test_dir in NEEDS_COBALT_PROCESSES)
-        and not args.cobalt_on_personal_cluster and not args.production_dir)
     test_args = None
     if (test_dir == 'gtests_cloud_bt'):
       if not os.path.exists(bt_admin_service_account_credentials_file):
@@ -228,38 +208,7 @@ def _test(args):
       test_args = [
         "--gtest_filter=-*EnableReportScheduling*"
       ]
-    if (test_dir == 'e2e_tests'):
-      # The end-to-end test is naturally flaky. Our strategy is to attempt
-      # it multiple times.
-      num_times_to_try = 3
-      analyzer_pk_pem_file=E2E_TEST_ANALYZER_PUBLIC_KEY_PEM
-      report_master_uri = "localhost:%d" % DEFAULT_REPORT_MASTER_PORT
-      shuffler_pk_pem_file=E2E_TEST_SHUFFLER_PUBLIC_KEY_PEM
-      shuffler_uri = "localhost:%d" % DEFAULT_SHUFFLER_PORT
-      if args.cobalt_on_personal_cluster or args.production_dir:
-        if args.cobalt_on_personal_cluster and args.production_dir:
-          print ("Do not specify both --production_dir and "
-                 "-cobalt_on_personal_cluster.")
-          failure_list.append('e2e_tests')
-          break
-        public_uris = container_util.get_public_uris(args.cluster_name,
-            args.cloud_project_prefix, args.cloud_project_name,
-            args.cluster_zone)
-        report_master_uri = public_uris["report_master"]
-        shuffler_uri = public_uris["shuffler"]
-        if args.use_cloud_bt:
-          # use_cloud_bt means to use local instances of the Cobalt processes
-          # connected to a Cloud Bigtable. cobalt_on_personal_cluster means to
-          # use Cloud instances of the Cobalt processes. These two options
-          # are inconsistent.
-          print ("Do not specify both --use_cloud_bt and "
-                 "-cobalt_on_personal_cluster or --production_dir.")
-          failure_list.append('e2e_tests')
-          break
-      if args.cobalt_on_personal_cluster:
-        analyzer_pk_pem_file=DEFAULT_ANALYZER_PUBLIC_KEY_PEM
-        shuffler_pk_pem_file=DEFAULT_SHUFFLER_PUBLIC_KEY_PEM
-      elif args.production_dir:
+      if args.production_dir:
         pem_directory = os.path.abspath(args.production_dir)
         analyzer_pk_pem_file = os.path.join(pem_directory,
             'analyzer_public.pem')
@@ -286,10 +235,9 @@ def _test(args):
             "-report_master_root_certs=%s" % args.report_master_root_certs,
             "-shuffler_root_certs=%s" % args.shuffler_root_certs
         ]
-        if (not (args.cobalt_on_personal_cluster or args.production_dir)):
+        if (not (args.production_dir)):
             test_args += ["-skip_oauth"]
-      if (args.use_cloud_bt or args.cobalt_on_personal_cluster or
-          args.production_dir):
+      if (args.use_cloud_bt or args.production_dir):
         bigtable_project_name_from_args = _compound_project_name(args)
         test_args = test_args + [
           "-bigtable_tool_path=%s" % BIGTABLE_TOOL_PATH,
@@ -298,7 +246,7 @@ def _test(args):
         ]
         bigtable_project_name = bigtable_project_name_from_args
         bigtable_instance_id = args.bigtable_instance_id
-      if args.production_dir or args.cobalt_on_personal_cluster:
+      if args.production_dir:
         # Currently thresholding in the Shuffler is disabled when we run the Shuffler in either
         # production or devel because in both cases we deploy two Shuffler instances but the
         # Shuffler thresholding logic was not written to support that. When we run the Shuffler
@@ -310,8 +258,7 @@ def _test(args):
     this_failure_list = []
     for attempt in range(num_times_to_try):
       this_failure_list = test_runner.run_all_tests(
-          test_dir, start_bt_emulator=start_bt_emulator,
-          start_cobalt_processes=start_cobalt_processes,
+          test_dir,
           bigtable_project_name=bigtable_project_name,
           bigtable_instance_id=bigtable_instance_id,
           verbose_count=_verbose_count,
@@ -378,90 +325,6 @@ def _start_shuffler(args):
                                  # Because it makes the demo more interesting
                                  # we use verbose_count at least 3.
                                  verbose_count=max(3, _verbose_count))
-
-def _start_analyzer_service(args):
-  bigtable_project_name = ''
-  bigtable_instance_id = ''
-  if args.use_cloud_bt:
-    bigtable_project_name = _compound_project_name(args)
-    bigtable_instance_id = args.bigtable_instance_id
-  process_starter.start_analyzer_service(port=args.port,
-      bigtable_project_name=bigtable_project_name,
-      bigtable_instance_id=bigtable_instance_id,
-      # Because it makes the demo more interesting
-      # we use verbose_count at least 3.
-      verbose_count=max(3, _verbose_count))
-
-def _start_report_master(args):
-  bigtable_project_name = ''
-  bigtable_instance_id = ''
-  if args.use_cloud_bt:
-    bigtable_project_name = _compound_project_name(args)
-    bigtable_instance_id = args.bigtable_instance_id
-  process_starter.start_report_master(port=args.port,
-      bigtable_project_name=bigtable_project_name,
-      bigtable_instance_id=bigtable_instance_id,
-      use_tls=_parse_bool(args.use_tls),
-      tls_cert_file=args.tls_cert_file,
-      tls_key_file=args.tls_key_file,
-      verbose_count=_verbose_count)
-
-def _start_test_app(args):
-  analyzer_uri = "localhost:%d" % DEFAULT_ANALYZER_SERVICE_PORT
-  shuffler_uri = (args.shuffler_preferred_address or
-      "localhost:%d" % DEFAULT_SHUFFLER_PORT)
-  analyzer_public_key_pem = \
-    DEFAULT_ANALYZER_PUBLIC_KEY_PEM
-  shuffler_public_key_pem = \
-    DEFAULT_SHUFFLER_PUBLIC_KEY_PEM
-  use_tls = _parse_bool(args.use_tls)
-  if args.production_dir:
-    pem_directory = os.path.abspath(args.production_dir)
-    analyzer_public_key_pem = os.path.join(pem_directory,
-        'analyzer_public.pem')
-    shuffler_public_key_pem = os.path.join(pem_directory,
-        'shuffler_public.pem')
-  if args.cobalt_on_personal_cluster or args.production_dir:
-    public_uris = container_util.get_public_uris(args.cluster_name,
-        args.cloud_project_prefix, args.cloud_project_name, args.cluster_zone)
-    shuffler_uri = args.shuffler_preferred_address or public_uris["shuffler"]
-  process_starter.start_test_app(shuffler_uri=shuffler_uri,
-      analyzer_uri=analyzer_uri,
-      analyzer_pk_pem_file=analyzer_public_key_pem,
-      use_tls=use_tls,
-      root_certs_pem_file=args.shuffler_root_certs,
-      shuffler_pk_pem_file=shuffler_public_key_pem,
-      project_id=args.project_id,
-      automatic=args.automatic,
-      # Because it makes the demo more interesting
-      # we use verbose_count at least 3.
-      verbose_count=max(3, _verbose_count))
-
-def _start_report_client(args):
-  report_master_uri = (args.report_master_preferred_address or
-      "localhost:%d" % DEFAULT_REPORT_MASTER_PORT)
-  if args.cobalt_on_personal_cluster or args.production_dir:
-    public_uris = container_util.get_public_uris(args.cluster_name,
-        args.cloud_project_prefix, args.cloud_project_name, args.cluster_zone)
-    report_master_uri = (args.report_master_preferred_address
-            or public_uris["report_master"])
-  process_starter.start_report_client(
-      report_master_uri=report_master_uri,
-      use_tls=_parse_bool(args.use_tls),
-      root_certs_pem_file=args.report_master_root_certs,
-      project_id=args.project_id,
-      verbose_count=_verbose_count)
-
-def _start_observation_querier(args):
-  bigtable_project_name = ''
-  bigtable_instance_id = ''
-  if args.use_cloud_bt or args.production_dir:
-    bigtable_project_name = _compound_project_name(args)
-    bigtable_instance_id = args.bigtable_instance_id
-  process_starter.start_observation_querier(
-      bigtable_project_name=bigtable_project_name,
-      bigtable_instance_id=bigtable_instance_id,
-      verbose_count=_verbose_count)
 
 def _generate_keys(args):
   path = os.path.join(OUT_DIR, 'tools', 'key_generator', 'key_generator')
@@ -974,12 +837,10 @@ def main():
     print 'Only linux is supported!'
     return 1
   # We parse the command line flags twice. The first time we are looking
-  # only for two particular flags, namely --production_dir and
-  # --cobalt_on_personal_cluster. This first pass
+  # only for two particular flags, namely --production_dir. This first pass
   # will not print any help and will ignore all other flags.
   parser0 = argparse.ArgumentParser(add_help=False)
   parser0.add_argument('--production_dir', default='')
-  parser0.add_argument('-cobalt_on_personal_cluster', action='store_true')
   args0, ignore = parser0.parse_known_args()
   # If the flag --production_dir is passed then it must be the path to
   # a directory containing a file named cluster.json. The contents of this
@@ -1031,8 +892,7 @@ def main():
     shuffler_private_key_pem = os.path.join(pem_directory,
         'shuffler_private.pem')
 
-  cobalt_is_running_on_gke = (args0.cobalt_on_personal_cluster or
-      args0.production_dir)
+  cobalt_is_running_on_gke = (args0.production_dir)
   default_use_tls = _default_use_tls(cobalt_is_running_on_gke, cluster_settings)
   default_shuffler_preferred_address = _default_shuffler_preferred_address(
       cobalt_is_running_on_gke, cluster_settings)
@@ -1094,13 +954,11 @@ def main():
     default=0, dest='verbose_count', action='count')
   parser.add_argument('--vmodule',
     help='A string to use for the GLog -vmodule flag when running the Cobalt '
-    'processes locally. Currently only used for the end-to-end test. '
-    'Optional.)',
+    'processes locally. Optional.)',
     default='')
   parent_parser.add_argument('--vmodule',
     help='A string to use for the GLog -vmodule flag when running the Cobalt'
-    'processes locally. Currently only used for the end-to-end test. '
-    'Optional.)',
+    'processes locally. Optional.)',
     default='')
 
   subparsers = parser.add_subparsers()
@@ -1159,45 +1017,7 @@ def main():
   sub_parser.add_argument('--tests', choices=TEST_FILTERS,
       help='Specify a subset of tests to run. Default=all',
       default='all')
-  sub_parser.add_argument('-use_cloud_bt',
-      help='Causes the end-to-end tests to run using local instances of the '
-      'Cobalt processes connected to an instance of Cloud Bigtable. Otherwise '
-      'a local instance of the Bigtable Emulator will be used.',
-      action='store_true')
-  sub_parser.add_argument('-cobalt_on_personal_cluster',
-      help='Causes the end-to-end tests to run using the instance of Cobalt '
-      'deployed on your personal GKE cluster. Otherwise local instances of the '
-      'Cobalt processes are used. This option and -use_cloud_bt are mutually '
-      'inconsistent. Do not use both at the same time. Also this option and '
-      '--production_dir or mutually inconsistent because --production_dir '
-      'implies that the end-to-end tests should be run against the specified '
-      'production instance of Cobalt.',
-      action='store_true')
   _add_cloud_access_args(sub_parser, cluster_settings)
-  sub_parser.add_argument('--bigtable_instance_id',
-      help='Specify a Cloud Bigtable instance within the specified Cloud'
-      ' project against which to run some of the tests.'
-      ' Only used for the cloud_bt tests and e2e tests when either '
-      '-use_cloud_bt or -cobalt_on_personal_cluster are specified.'
-      ' default=%s'%cluster_settings['bigtable_instance_id'],
-      default=cluster_settings['bigtable_instance_id'])
-  sub_parser.add_argument('--shuffler_preferred_address',
-      default=default_shuffler_preferred_address,
-      help='Address of the form <host>:<port> to be used by the '
-           'end-to-end test for connecting to the Shuffler. Optional. '
-           'If not specified then the default port will be used and, when '
-           'running locally, "localhost" will be used and when running on GKE '
-           'the IP address of the Shuffler will be automatically discovered.'
-           'default=%s'%default_shuffler_preferred_address)
-  sub_parser.add_argument('--report_master_preferred_address',
-      default=default_report_master_preferred_address,
-      help='Address of the form <host>:<port> to be used by the '
-           'end-to-end for connecting to the ReportMaster. Optional. '
-           'If not specified then the default port will be used and, when '
-           'running locally, "localhost" will be used and when running on GKE '
-           'the IP address of the ReportMaster will be automatically '
-           'discovered. '
-           'default=%s'%default_report_master_preferred_address)
   sub_parser.add_argument('--use_tls',
       default=default_use_tls,
       help='Run end to end tests with tls enabled. '
@@ -1315,7 +1135,6 @@ def main():
       parents=[parent_parser], help='Start the Analyzer ReportMaster Service '
           'running locally and connected to a local instance of the Bigtable'
           'Emulator.')
-  sub_parser.set_defaults(func=_start_report_master)
   sub_parser.add_argument('-use_cloud_bt',
       help='Causes the Report Master to connect to an instance of Cloud '
            'Bigtable. Otherwise a local instance of the Bigtable Emulator will '
@@ -1370,11 +1189,6 @@ def main():
       'interactive mode. It runs forever until killed sending Observations '
       'to the Shuffler.',
       action='store_true')
-  sub_parser.add_argument('-cobalt_on_personal_cluster',
-      help='Causes the test_app to run using an instance of Cobalt '
-      'deployed in Google Container Engine. Otherwise local instances of the '
-      'Cobalt processes are used.',
-      action='store_true')
   default_cobalt_config_dir = _default_cobalt_config_dir(cluster_settings)
   sub_parser.add_argument('--cobalt_config_dir',
       help='Path of directory containing Cobalt configuration files. '
@@ -1406,15 +1220,7 @@ def main():
 
   sub_parser = start_subparsers.add_parser('report_client',
       parents=[parent_parser], help='Start the Cobalt report client.')
-  sub_parser.set_defaults(func=_start_report_client)
   _add_cloud_access_args(sub_parser, cluster_settings)
-  sub_parser.add_argument('-cobalt_on_personal_cluster',
-      help='Causes the report_client to query the instance of ReportMaster '
-      'in your personal cluster rather than one running locally. If '
-      '--production_dir is also specified it takes precedence and causes '
-      'the report_client to query the instance of ReportMaster in the '
-      'specified production cluster.',
-      action='store_true')
   sub_parser.add_argument('--project_id',
     help='Specify the Cobalt project ID from which you wish to query. '
          'Default = 1.',
