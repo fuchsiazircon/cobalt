@@ -83,10 +83,13 @@ TEST(UnpackEventCodes, ReturnsZeroesOnUnknownVersion) {
 }
 
 TEST(BackAndForth, PackUnpackIsStable) {
-  std::vector<std::vector<uint32_t>> tests = {
-      {0, 0, 0, 0, 0},       {100, 0, 0, 0, 0},       {100, 200, 0, 0, 0},
-      {100, 200, 300, 0, 0}, {100, 200, 300, 400, 0}, {100, 200, 300, 400, 500},
-  };
+  std::vector<std::vector<uint32_t>> tests = {{0, 0, 0, 0, 0},
+                                              {100, 0, 0, 0, 0},
+                                              {100, 200, 0, 0, 0},
+                                              {100, 200, 300, 0, 0},
+                                              {100, 200, 300, 400, 0},
+                                              {100, 200, 300, 400, 500},
+                                              {4002}};
 
   for (auto test : tests) {
     ASSERT_EQ(UnpackEventCodes(PackEventCodes(test)), test);
