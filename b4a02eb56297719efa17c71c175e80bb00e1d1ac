@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9e5349b0_42fc1b49",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-04-30T18:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc6c6e2e_637b8654",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 363,
+        "endChar": 8
+      },
+      "revId": "b4a02eb56297719efa17c71c175e80bb00e1d1ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "593252a6_ba963b5d",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 7
