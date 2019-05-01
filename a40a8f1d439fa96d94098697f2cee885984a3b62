@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edf681d1_fd91639b",
+        "filename": "encoder/shuffler_client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-05-01T23:55:05Z",
+      "side": 1,
+      "message": "typo (or is Cobalt v0.1 of the devil?)",
+      "range": {
+        "startLine": 51,
+        "startChar": 20,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "a40a8f1d439fa96d94098697f2cee885984a3b62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
