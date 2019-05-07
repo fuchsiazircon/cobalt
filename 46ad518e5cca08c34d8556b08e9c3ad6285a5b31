@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fff77731_738ab484",
+        "filename": "cobaltb.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-05-07T21:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "949b035d_48dc861b",
+      "range": {
+        "startLine": 158,
+        "startChar": 47,
+        "endLine": 158,
+        "endChar": 54
+      },
+      "revId": "46ad518e5cca08c34d8556b08e9c3ad6285a5b31",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfca1b4c_5d121de7",
         "filename": "cobaltb.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "46ad518e5cca08c34d8556b08e9c3ad6285a5b31",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b20a9817_a1a27b34",
+        "filename": "cobaltb.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-05-07T21:58:52Z",
+      "side": 1,
+      "message": "Done, went with the raw_input option.",
+      "parentUuid": "cfca1b4c_5d121de7",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 14
+      },
+      "revId": "46ad518e5cca08c34d8556b08e9c3ad6285a5b31",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
