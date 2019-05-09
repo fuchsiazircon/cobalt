@@ -22,6 +22,30 @@
       "revId": "481b659d609d0b88389c64e54963e14c0c9ac442",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a38696b_1dcc4d41",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-05-09T21:22:33Z",
+      "side": 1,
+      "message": "top-level event_codes are gone from the config. These comments should be updated.",
+      "parentUuid": "e2d6b7f8_bf485535",
+      "range": {
+        "startLine": 180,
+        "startChar": 9,
+        "endLine": 180,
+        "endChar": 67
+      },
+      "revId": "481b659d609d0b88389c64e54963e14c0c9ac442",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
