@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2d6b7f8_bf485535",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-05-09T21:18:32Z",
+      "side": 1,
+      "message": "With top level event codes (mostly?  fully?) deprecated, do we want to remove this from the definition, to force people to use event codes within a dimension?",
+      "range": {
+        "startLine": 180,
+        "startChar": 9,
+        "endLine": 180,
+        "endChar": 67
+      },
+      "revId": "481b659d609d0b88389c64e54963e14c0c9ac442",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
