@@ -208,7 +208,22 @@ source_set("logger") {
     # Fuchsia code switches to ProjectContextFactory.
     ":project_context",
     ":status",
+    ":channel_matcher",
     "//third_party/cobalt/config:id",
+  ]
+}
+
+source_set("channel_matcher") {
+  sources = [
+    "channel_matcher.cc",
+    "channel_matcher.h",
+  ]
+
+  public_configs = [ "//third_party/cobalt:cobalt_config" ]
+
+  public_deps = [
+    "//third_party/re2",
+    "//third_party/cobalt:cobalt_proto",
   ]
 }
 
