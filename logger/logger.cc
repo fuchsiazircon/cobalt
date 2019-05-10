@@ -16,6 +16,7 @@
 #include "config/metric_definition.pb.h"
 #include "config/report_definition.pb.h"
 #include "logger/event_record.h"
+#include "re2/re2.h"
 #include "util/datetime_util.h"
 
 namespace cobalt {
@@ -263,10 +264,19 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context,
                const Encoder* encoder, EventAggregator* event_aggregator,
                ObservationWriter* observation_writer,
                LoggerInterface* internal_logger)
+    : Logger(std::move(project_context), encoder, event_aggregator,
+             observation_writer, nullptr, internal_logger) {}
+
+Logger::Logger(std::unique_ptr<ProjectContext> project_context,
+               const Encoder* encoder, EventAggregator* event_aggregator,
+               ObservationWriter* observation_writer,
+               encoder::SystemDataInterface* system_data,
+               LoggerInterface* internal_logger)
     : project_context_(std::move(project_context)),
       encoder_(encoder),
       event_aggregator_(event_aggregator),
       observation_writer_(observation_writer),
+      system_data_(system_data),
       clock_(new SystemClock()) {
   CHECK(project_context_);
   CHECK(encoder_);
@@ -568,6 +578,21 @@ Status EventLogger::FinalizeEvent(uint32_t metric_id,
                << project_context()->FullMetricName(*event_record->metric)
                << " is not of type " << expected_type << ".";
     return kInvalidArguments;
+  }
+  if (event_record->metric->meta_data().acceptable_channels_size() > 0) {
+    bool acceptable = false;
+    for (const auto& matcher :
+         event_record->metric->meta_data().acceptable_channels()) {
+      if (RE2::FullMatch(logger_->system_data_->system_profile().channel(),
+                         matcher)) {
+        acceptable = true;
+        break;
+      }
+    }
+    if (!acceptable) {
+      // Silently ignore this metric.
+      return kInvalidArguments;
+    }
   }
 
   // Compute the day_index.

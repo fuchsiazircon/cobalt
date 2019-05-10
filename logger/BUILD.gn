@@ -209,6 +209,7 @@ source_set("logger") {
     ":project_context",
     ":status",
     "//third_party/cobalt/config:id",
+    "//third_party/re2",
   ]
 }
 
