@@ -264,10 +264,20 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context,
                const Encoder* encoder, EventAggregator* event_aggregator,
                ObservationWriter* observation_writer,
                LoggerInterface* internal_logger)
+    : Logger(std::move(project_context), encoder, event_aggregator,
+             observation_writer, nullptr, nullptr, internal_logger) {}
+
+Logger::Logger(std::unique_ptr<ProjectContext> project_context,
+               const Encoder* encoder, EventAggregator* event_aggregator,
+               ObservationWriter* observation_writer,
+               encoder::SystemDataInterface* system_data,
+               ChannelMapper* channel_mapper, LoggerInterface* internal_logger)
     : project_context_(std::move(project_context)),
       encoder_(encoder),
       event_aggregator_(event_aggregator),
       observation_writer_(observation_writer),
+      system_data_(system_data),
+      channel_mapper_(channel_mapper),
       clock_(new SystemClock()) {
   CHECK(project_context_);
   CHECK(encoder_);
@@ -574,6 +584,15 @@ Status EventLogger::FinalizeEvent(uint32_t metric_id,
                << project_context()->FullMetricName(*event_record->metric)
                << " is not of type " << expected_type << ".";
     return kInvalidArguments;
+  }
+
+  if (logger_->system_data_ && logger_->channel_mapper_) {
+    if (logger_->channel_mapper_->MapToReleaseStage(
+            logger_->system_data_->channel()) >
+        event_record->metric->meta_data().max_release_stage()) {
+      // Silently ignore this metric.
+      return kOK;
+    }
   }
 
   // Compute the day_index.
