@@ -323,6 +323,18 @@ message MetricDefinition {
     // If 'also_log_locally' is true, Cobalt will log it when it receives events
     // associated with this metric.
     bool also_log_locally = 5;
+
+    // A list of strings for matching the device's current channel. If the
+    // current channel matches any of the elements in this list, the metric will
+    // be logged, otherwise it will be silently ignored.
+    //
+    // The format of the strings also support limited wildcard matching, if
+    // there is an asterisk at the beginning or the end of the matcher, they
+    // will be treated as a suffix or a prefix matcher (infix if you have both)
+    //
+    // If the list of acceptable_channels is empty, channel filtering will be
+    // disabled and the metric will be logged regardless of channel.
+    repeated string acceptable_channels = 6;
   }
   Metadata meta_data = 11;
 
