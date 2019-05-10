@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6da6359_38ea52ef",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-05-10T20:09:07Z",
+      "side": 1,
+      "message": "Zach, I like the idea of this feature except for two things:\n(1) I think we should use a list of channels, not a list of regex\u0027s. This feature is valuable from a privacy/security perspective if a metric can be locked down to a specific list of channels. Adding regex opens up complicated vulnerabilities.\n(2) This is not an action item for you, but I wish we had a better and more clear definition of what a channel is.\nIf a channel is simply a location from where updates can be fetched, then I think this is not a good feature.\nIf a channel has some semantics around things like \"fishfood\" then I think this is a good feature.",
+      "range": {
+        "startLine": 331,
+        "startChar": 7,
+        "endLine": 331,
+        "endChar": 23
+      },
+      "revId": "f6c6b9aacbc4272c8639ee102b3a357a6d7ddd8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
