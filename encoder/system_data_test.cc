@@ -54,7 +54,7 @@ TEST(SystemDataTest, SetExperimentTest) {
   const int kExperimentId = 1;
   const int kArmId = 123;
 
-  SystemData system_data("test_product", "");
+  SystemData system_data("test_product", "", "");
 
   Experiment experiment;
   experiment.set_experiment_id(kExperimentId);
