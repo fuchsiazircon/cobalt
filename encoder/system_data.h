@@ -27,6 +27,9 @@ class SystemDataInterface {
 
   // Returns a vector with all experiments the system has a notion of.
   virtual const std::vector<Experiment>& experiments() const = 0;
+
+  // Returns the current channel string.
+  virtual const std::string& channel() const = 0;
 };
 
 // The Encoder client creates a singleton instance of SystemData at start-up
@@ -76,6 +79,10 @@ class SystemData : public SystemDataInterface {
 
   // Resets the current channel value.
   void SetChannel(const std::string& channel);
+
+  const std::string& channel() const override {
+    return system_profile_.channel();
+  }
 
   // Overrides the stored SystemProfile. Useful for testing.
   void OverrideSystemProfile(const SystemProfile& profile);
