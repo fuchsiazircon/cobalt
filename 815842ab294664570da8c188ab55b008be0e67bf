@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe71ecb0_0ed8b149",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-05-11T00:40:44Z",
+      "side": 1,
+      "message": "Please copy (or move) this information to the comment on the |percentiles| field itself.",
+      "range": {
+        "startLine": 106,
+        "startChar": 46,
+        "endLine": 106,
+        "endChar": 60
+      },
+      "revId": "815842ab294664570da8c188ab55b008be0e67bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9cd739a_2fa02620",
+        "filename": "report_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-05-11T00:40:44Z",
+      "side": 1,
+      "message": "Will you please state explicitly what the keys and corresponding values are.",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 30
+      },
+      "revId": "815842ab294664570da8c188ab55b008be0e67bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
