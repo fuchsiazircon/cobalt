@@ -196,17 +196,25 @@ def _make_prober_config(testapp_config_path, output_path):
 def _fmt(args):
   gitfmt.fmt(args.committed)
 
-def _lint(args):
+def run_cpplint():
+  return cpplint.main()
+
+def run_golint():
+  return golint.main()
+
+def lint(args):
   status = 0
-  status += cpplint.main()
-  status += golint.main()
+  if args.cpp:
+    status += run_cpplint()
+  if args.go:
+    status += run_golint()
 
   exit(status)
 
 # Specifiers of subsets of tests to run
 TEST_FILTERS =['all', 'gtests', 'nogtests', 'gotests', 'nogotests',
                'btemulator', 'nobtemulator', 'e2e', 'noe2e', 'cloud_bt', 'perf',
-               'config_parser']
+               'config_parser', 'python']
 
 # Returns 0 if all tests pass, otherwise returns 1. Prints a failure or success
 # message.
@@ -216,13 +224,14 @@ def _test(args):
   # not included in 'all'. They are only run if asked for explicitly.
   FILTER_MAP = {
     'all': ['gtests', 'go_tests', 'gtests_btemulator', 'e2e_tests',
-            'config_parser_tests'],
+            'config_parser_tests', 'python'],
     'gtests': ['gtests'],
     'gotests' : ['go_tests'],
     'btemulator': ['gtests_btemulator'],
     'e2e': ['e2e_tests'],
     'cloud_bt' : ['gtests_cloud_bt'],
     'perf' : ['perf_tests'],
+    'python' : ['python'],
     'config_parser' : [ 'config_parser_tests' ]
   }
 
@@ -258,6 +267,8 @@ def _test(args):
     start_cobalt_processes = ((test_dir in NEEDS_COBALT_PROCESSES)
         and not args.cobalt_on_personal_cluster and not args.production_dir)
     test_args = None
+    test_filter = None
+    log_to_std_err = True
     if (test_dir == 'gtests_cloud_bt'):
       if not os.path.exists(bt_admin_service_account_credentials_file):
         print ('You must first create the file %s.' %
@@ -367,6 +378,9 @@ def _test(args):
         test_args = test_args + [
           "-do_shuffler_threshold_test=false",
         ]
+    if (test_dir == 'python'):
+      test_filter = ".*_test\.py"
+      log_to_std_err = False
     print '********************************************************'
     this_failure_list = []
     for attempt in range(num_times_to_try):
@@ -380,6 +394,8 @@ def _test(args):
           use_tls=_parse_bool(args.use_tls),
           tls_cert_file=args.tls_cert_file,
           tls_key_file=args.tls_key_file,
+          test_filter=test_filter,
+          log_to_std_err=log_to_std_err,
           test_args=test_args)
       if  this_failure_list and attempt < num_times_to_try - 1:
         print
@@ -1030,10 +1046,7 @@ def _is_config_up_to_date():
   finally:
     os.chdir(savedDir)
 
-def main():
-  if not sys.platform.startswith('linux'):
-    print 'Only linux is supported!'
-    return 1
+def parse_args(args):
   # We parse the command line flags twice. The first time we are looking
   # only for two particular flags, namely --production_dir and
   # --cobalt_on_personal_cluster. This first pass
@@ -1041,7 +1054,7 @@ def main():
   parser0 = argparse.ArgumentParser(add_help=False)
   parser0.add_argument('--production_dir', default='')
   parser0.add_argument('-cobalt_on_personal_cluster', action='store_true')
-  args0, ignore = parser0.parse_known_args()
+  args0, ignore = parser0.parse_known_args(args)
   # If the flag --production_dir is passed then it must be the path to
   # a directory containing a file named cluster.json. The contents of this
   # json file is used to set default values for many of the other flags. That
@@ -1224,7 +1237,20 @@ def main():
   ########################################################
   sub_parser = subparsers.add_parser('lint', parents=[parent_parser],
     help='Run language linters on all source files.')
-  sub_parser.set_defaults(func=_lint)
+
+  # Create a mutually exclusive group for specifying to check either CPP or Go
+  # files.  In order to allow the flags to exclusively run the linter for the
+  # language specified, but also run both when neither flag is given, set the
+  # defaults to True and destination to be the other language's flag with an
+  # action of store_false.  If more languages are supported, this will have to
+  # be changed to either a custom Action or a post-parsed namespace
+  # modification.
+  group = sub_parser.add_mutually_exclusive_group()
+  group.add_argument('--go', default=True, dest='cpp', action='store_false',
+                     help='Only lint Go code.')
+  group.add_argument('--cpp', default=True, dest='go', action='store_false',
+                     help='Only lint Cpp code.')
+  sub_parser.set_defaults(func=lint)
 
   ########################################################
   # fmt command
@@ -1879,7 +1905,15 @@ def main():
   sub_parser.set_defaults(func=_deploy_kube_ui)
   _add_gke_deployment_args(sub_parser, cluster_settings)
 
-  args = parser.parse_args()
+  return args0, parser.parse_args(args)
+
+
+def main():
+  if not sys.platform.startswith('linux'):
+    print 'Only linux is supported!'
+    return 1
+
+  args0, args = parse_args(sys.argv[1:])
   global _verbose_count
   _verbose_count = args.verbose_count
   _initLogging(_verbose_count)
