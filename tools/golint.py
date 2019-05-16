@@ -39,6 +39,7 @@ def main():
     if len(out) > 0:
       status += 1
       print "Errors found in:\n%s" % out
+      print "Please run `gofmt` to fix them."
 
   return status
 
