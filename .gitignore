@@ -4,6 +4,7 @@
 *.key
 .cipd_client
 .cipd_client_cache/
+.idea/
 .versions/
 # We add the production public keys to source control.
 !production/google-dot-com-fuchsia-cobalt-us-central1-b/analyzer_public.pem
@@ -13,5 +14,6 @@
 personal_cluster.json
 *bt_admin_service_account.json
 personal*
+/cmake-build-debug/
 /out/
 /sysroot/

@@ -32,13 +32,14 @@ GO_DIRS = [
 def main():
   status = 0
   for dir_path in GO_DIRS:
-    print "Linting go files in %s" % dir_path
+    print "Linting Go files in %s" % dir_path
     p = subprocess.Popen(['gofmt', '-l', dir_path], stdout=subprocess.PIPE)
     out = p.communicate()[0]
 
     if len(out) > 0:
       status += 1
       print "Errors found in:\n%s" % out
+      print "Please run `gofmt` to fix them."
 
   return status
 

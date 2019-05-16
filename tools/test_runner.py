@@ -17,6 +17,7 @@
 
 import logging
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -51,7 +52,9 @@ def run_all_tests(test_dir,
                   bigtable_project_name = '',
                   bigtable_instance_id = '',
                   verbose_count=0,
+                  test_filter=None,
                   vmodule=None,
+                  log_to_std_err=True,
                   test_args=None):
   """ Runs the tests in the given directory.
 
@@ -77,6 +80,9 @@ def run_all_tests(test_dir,
       is True then these are the tls cert and key files to use when starting
       the local processes.
 
+      test_filter: If this is a non-empty string, it will be used to filter
+      the directory listing to determine which files are tests.
+
       vmodule: If this is a non-empty string it will be passed as the
       value of the -vmodule= flag to some of the processes. This flag is used
       to enable per-module verbose logging. See the gLog documentation.
@@ -99,13 +105,16 @@ def run_all_tests(test_dir,
 
   if test_args is None:
     test_args = []
-  test_args.append('-logtostderr')
+  if log_to_std_err:
+    test_args.append('-logtostderr')
   if verbose_count > 0:
     test_args.append('-v=%d'%verbose_count)
 
   print "Running all tests in %s " % tdir
   print "Test arguments: '%s'" % test_args
   failure_list = []
+  if test_filter is not None:
+    pattern = re.compile(test_filter)
   for test_executable in os.listdir(tdir):
     bt_emulator_process = None
     shuffler_process = None
@@ -141,6 +150,9 @@ def run_all_tests(test_dir,
       path = os.path.abspath(os.path.join(tdir, test_executable))
       if os.path.isdir(path):
         continue
+      if test_filter is not None:
+        if not pattern.match(path):
+          continue
       print "Running %s..." % test_executable
       command = [path] + test_args
       return_code = subprocess.call(command)
