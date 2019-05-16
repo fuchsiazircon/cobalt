@@ -194,8 +194,10 @@ def _make_prober_config(testapp_config_path, output_path):
 
 def _lint(args):
   status = 0
-  status += cpplint.main()
-  status += golint.main()
+  if not args.go:
+    status += cpplint.main()
+  if not args.cpp:
+    status += golint.main()
 
   exit(status)
 
@@ -1220,6 +1222,10 @@ def main():
   ########################################################
   sub_parser = subparsers.add_parser('lint', parents=[parent_parser],
     help='Run language linters on all source files.')
+  sub_parser.add_argument('--go', default=False, action='store_true',
+                          help='Only lint Go code')
+  sub_parser.add_argument('--cpp', default=False, action='store_true',
+                          help='Only lint Cpp code')
   sub_parser.set_defaults(func=_lint)
 
   ########################################################
