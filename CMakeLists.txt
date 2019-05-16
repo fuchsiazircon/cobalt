@@ -61,6 +61,13 @@ include_directories(${CMAKE_SOURCE_DIR})
 include_directories(${CMAKE_BINARY_DIR})
 include_directories(BEFORE SYSTEM ${DIR_SYSROOT}/include)
 
+# Copy all the python tests and libraries.
+configure_file(cobaltb.py ${CMAKE_BINARY_DIR}/python/cobaltb.py COPYONLY)
+configure_file(cobaltb_test.py ${CMAKE_BINARY_DIR}/python/cobaltb_test.py COPYONLY)
+file(WRITE ${CMAKE_BINARY_DIR}/python/__init__.py "")
+file(COPY third_party/python DESTINATION ${CMAKE_BINARY_DIR}/python/third_party/)
+file(COPY tools DESTINATION ${CMAKE_BINARY_DIR}/python/)
+
 # Build external projects
 set(EXTERNAL_PROJECT_CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-unused-local-typedef -Wno-sign-compare -Wno-deprecated-declarations -Wno-unused-private-field -Wno-ignored-qualifiers -Wno-deprecated-register -Wno-unused-function -Wno-unused-local-typedef -Wno-missing-field-initializers -Wno-enum-compare-switch -Wno-macro-redefined -Wno-implicit-function-declaration -Wno-unused-variable")
 
