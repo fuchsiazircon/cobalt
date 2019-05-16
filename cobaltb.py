@@ -194,8 +194,10 @@ def _make_prober_config(testapp_config_path, output_path):
 
 def _lint(args):
   status = 0
-  status += cpplint.main()
-  status += golint.main()
+  if not args.go:
+    status += cpplint.main()
+  if not args.cpp:
+    status += golint.main()
 
   exit(status)
 
@@ -1026,10 +1028,7 @@ def _is_config_up_to_date():
   finally:
     os.chdir(savedDir)
 
-def main():
-  if not sys.platform.startswith('linux'):
-    print 'Only linux is supported!'
-    return 1
+def parse_args(args):
   # We parse the command line flags twice. The first time we are looking
   # only for two particular flags, namely --production_dir and
   # --cobalt_on_personal_cluster. This first pass
@@ -1047,36 +1046,36 @@ def main():
     production_cluster_json_file = os.path.join(args0.production_dir,
                                                 'cluster.json')
     if not  os.path.exists(production_cluster_json_file):
-       print ('File not found: %s.' % production_cluster_json_file)
-       return
+      print ('File not found: %s.' % production_cluster_json_file)
+      return
 
   # cluster_settings contains the default values for many of the flags.
   cluster_settings = {
-    'analyzer_service_static_ip' : '',
-    'bigtable_instance_id': '',
-    'cloud_project_name': '',
-    'cloud_project_prefix': '',
-    'cluster_name': '',
-    'cluster_zone': '',
-    'cobalt_config_dir': '',
-    'deployed_versions_file': 'versions.json',
-    'report_master_enable_scheduling': '',
-    'report_master_preferred_address': '',
-    'report_master_root_certs': '',
-    'report_master_static_ip' : '',
-    'report_master_update_repo_url': '',
-    'shuffler_config_file': '',
-    'shuffler_preferred_address': '',
-    'shuffler_root_certs': '',
-    'shuffler_static_ip' : '',
-    'shuffler_use_memstore' : '',
-    'use_tls': '',
+      'analyzer_service_static_ip' : '',
+      'bigtable_instance_id': '',
+      'cloud_project_name': '',
+      'cloud_project_prefix': '',
+      'cluster_name': '',
+      'cluster_zone': '',
+      'cobalt_config_dir': '',
+      'deployed_versions_file': 'versions.json',
+      'report_master_enable_scheduling': '',
+      'report_master_preferred_address': '',
+      'report_master_root_certs': '',
+      'report_master_static_ip' : '',
+      'report_master_update_repo_url': '',
+      'shuffler_config_file': '',
+      'shuffler_preferred_address': '',
+      'shuffler_root_certs': '',
+      'shuffler_static_ip' : '',
+      'shuffler_use_memstore' : '',
+      'use_tls': '',
   }
   if production_cluster_json_file:
     _cluster_settings_from_json(cluster_settings, production_cluster_json_file)
   elif os.path.exists(PERSONAL_CLUSTER_JSON_FILE):
     _cluster_settings_from_json(cluster_settings,
-        PERSONAL_CLUSTER_JSON_FILE)
+                                PERSONAL_CLUSTER_JSON_FILE)
 
   # We also use the flag --production_dir to find the PEM files.
   analyzer_private_key_pem = DEFAULT_ANALYZER_PRIVATE_KEY_PEM
@@ -1084,25 +1083,25 @@ def main():
   if args0.production_dir:
     pem_directory = os.path.abspath(args0.production_dir)
     analyzer_private_key_pem = os.path.join(pem_directory,
-        'analyzer_private.pem')
+                                            'analyzer_private.pem')
     shuffler_private_key_pem = os.path.join(pem_directory,
-        'shuffler_private.pem')
+                                            'shuffler_private.pem')
 
   cobalt_is_running_on_gke = (args0.cobalt_on_personal_cluster or
-      args0.production_dir)
+                              args0.production_dir)
   default_use_tls = _default_use_tls(cobalt_is_running_on_gke, cluster_settings)
   default_shuffler_preferred_address = _default_shuffler_preferred_address(
       cobalt_is_running_on_gke, cluster_settings)
   default_report_master_preferred_address = \
-      _default_report_master_preferred_address(cobalt_is_running_on_gke,
-                                               cluster_settings)
+    _default_report_master_preferred_address(cobalt_is_running_on_gke,
+                                             cluster_settings)
   default_shuffler_root_certs = _default_shuffler_root_certs(
       cobalt_is_running_on_gke, cluster_settings)
   default_report_master_root_certs = _default_report_master_root_certs(
       cobalt_is_running_on_gke, cluster_settings)
 
   parser = argparse.ArgumentParser(description='The Cobalt command-line '
-      'interface.')
+                                               'interface.')
 
   # Note(rudominer) A note about the handling of optional arguments here.
   # We create |parent_parser| and make it a parent of all of our sub parsers.
@@ -1129,36 +1128,36 @@ def main():
   # and also so that the call to parser.parse_args() below will not complain
   # about --produciton_dir being unrecognized.
   production_dir_help = ("The path to a "
-    "Cobalt production directory containing a 'cluster.json' file. The use of "
-    "this flag in various commands implies that the command should be applied "
-    "against the production Cobalt cluster associated with the specified "
-    "directory. The contents of cluster.json will be used to set the "
-    "default values for many of the other flags pertaining to production "
-    "deployment. Additionally if there is a file named "
-    "'bt_admin_service_account.json' in that directory then the environment "
-    "variable GOOGLE_APPLICATION_CREDENTIALS will be set to the path to "
-    "this file. Also the public and private key PEM files will be looked for "
-    "in this directory. See README.md for details.")
+                         "Cobalt production directory containing a 'cluster.json' file. The use of "
+                         "this flag in various commands implies that the command should be applied "
+                         "against the production Cobalt cluster associated with the specified "
+                         "directory. The contents of cluster.json will be used to set the "
+                         "default values for many of the other flags pertaining to production "
+                         "deployment. Additionally if there is a file named "
+                         "'bt_admin_service_account.json' in that directory then the environment "
+                         "variable GOOGLE_APPLICATION_CREDENTIALS will be set to the path to "
+                         "this file. Also the public and private key PEM files will be looked for "
+                         "in this directory. See README.md for details.")
   parser.add_argument('--production_dir', default='', help=production_dir_help)
   parent_parser.add_argument('--production_dir', default='',
-      help=production_dir_help)
+                             help=production_dir_help)
 
   parser.add_argument('--verbose',
-    help='Be verbose (multiple times for more)',
-    default=0, dest='verbose_count', action='count')
+                      help='Be verbose (multiple times for more)',
+                      default=0, dest='verbose_count', action='count')
   parent_parser.add_argument('--verbose',
-    help='Be verbose (multiple times for more)',
-    default=0, dest='verbose_count', action='count')
+                             help='Be verbose (multiple times for more)',
+                             default=0, dest='verbose_count', action='count')
   parser.add_argument('--vmodule',
-    help='A string to use for the GLog -vmodule flag when running the Cobalt '
-    'processes locally. Currently only used for the end-to-end test. '
-    'Optional.)',
-    default='')
+                      help='A string to use for the GLog -vmodule flag when running the Cobalt '
+                           'processes locally. Currently only used for the end-to-end test. '
+                           'Optional.)',
+                      default='')
   parent_parser.add_argument('--vmodule',
-    help='A string to use for the GLog -vmodule flag when running the Cobalt'
-    'processes locally. Currently only used for the end-to-end test. '
-    'Optional.)',
-    default='')
+                             help='A string to use for the GLog -vmodule flag when running the Cobalt'
+                                  'processes locally. Currently only used for the end-to-end test. '
+                                  'Optional.)',
+                             default='')
 
   subparsers = parser.add_subparsers()
 
@@ -1166,15 +1165,15 @@ def main():
   # setup command
   ########################################################
   sub_parser = subparsers.add_parser('setup', parents=[parent_parser],
-    help='Sets up the build environment.')
+                                     help='Sets up the build environment.')
   sub_parser.set_defaults(func=_setup)
 
   ########################################################
   # update_config command
   ########################################################
   sub_parser = subparsers.add_parser('update_config',
-    parents=[parent_parser], help="Pulls the current version Cobalt's config "
-                                  "from its remote repo.")
+                                     parents=[parent_parser], help="Pulls the current version Cobalt's config "
+                                                                   "from its remote repo.")
   sub_parser.set_defaults(func=_update_config)
 
   ########################################################
@@ -1183,12 +1182,12 @@ def main():
   sub_parser = subparsers.add_parser('write_prober_config',
                                      parents=[parent_parser],
                                      help="Copies the test_app2 config to the "
-                                     "prober config, replacing the name of the "
-                                     "custom metrics output log source.")
+                                          "prober config, replacing the name of the "
+                                          "custom metrics output log source.")
   sub_parser.add_argument('--config_dir', help="Path to the configuration "
-                          "directory which should contain the prober config. "
-                          "Default: %s"
-                          % CONFIG_SUBMODULE_PATH,
+                                               "directory which should contain the prober config. "
+                                               "Default: %s"
+                                               % CONFIG_SUBMODULE_PATH,
                           default=CONFIG_SUBMODULE_PATH)
   sub_parser.set_defaults(func=_write_prober_config)
 
@@ -1196,19 +1195,19 @@ def main():
   # check_config command
   ########################################################
   sub_parser = subparsers.add_parser('check_config',
-    parents=[parent_parser], help="Check the validity of the cobalt "
-                                  "configuration.")
+                                     parents=[parent_parser], help="Check the validity of the cobalt "
+                                                                   "configuration.")
   sub_parser.add_argument('--config_dir',
-      help='Path to the configuration directory to be checked. Default: %s'
-      % CONFIG_SUBMODULE_PATH,
-      default=CONFIG_SUBMODULE_PATH)
+                          help='Path to the configuration directory to be checked. Default: %s'
+                               % CONFIG_SUBMODULE_PATH,
+                          default=CONFIG_SUBMODULE_PATH)
   sub_parser.set_defaults(func=_check_config)
 
   ########################################################
   # build command
   ########################################################
   sub_parser = subparsers.add_parser('build', parents=[parent_parser],
-    help='Builds Cobalt.')
+                                     help='Builds Cobalt.')
   sub_parser.add_argument('--cmake_path', default='cmake',
                           help='Path to CMake binary')
   sub_parser.add_argument('--ninja_path', default='ninja',
@@ -1219,331 +1218,336 @@ def main():
   # lint command
   ########################################################
   sub_parser = subparsers.add_parser('lint', parents=[parent_parser],
-    help='Run language linters on all source files.')
+                                     help='Run language linters on all source files.')
+  sub_parser.add_argument('--go', default=False, action='store_true',
+                          help='Only lint Go code.')
+  sub_parser.add_argument('--cpp', default=False, action='store_true',
+                          help='Only lint Cpp code.')
   sub_parser.set_defaults(func=_lint)
 
   ########################################################
   # test command
   ########################################################
   sub_parser = subparsers.add_parser('test', parents=[parent_parser],
-    help='Runs Cobalt tests. You must build first.')
+                                     help='Runs Cobalt tests. You must build first.')
   sub_parser.set_defaults(func=_test)
   sub_parser.add_argument('--tests', choices=TEST_FILTERS,
-      help='Specify a subset of tests to run. Default=all',
-      default='all')
+                          help='Specify a subset of tests to run. Default=all',
+                          default='all')
+  sub_parser.add_argument('--gtest_filter', help='Optional gtest filter')
   sub_parser.add_argument('-use_cloud_bt',
-      help='Causes the end-to-end tests to run using local instances of the '
-      'Cobalt processes connected to an instance of Cloud Bigtable. Otherwise '
-      'a local instance of the Bigtable Emulator will be used.',
-      action='store_true')
+                          help='Causes the end-to-end tests to run using local instances of the '
+                               'Cobalt processes connected to an instance of Cloud Bigtable. Otherwise '
+                               'a local instance of the Bigtable Emulator will be used.',
+                          action='store_true')
   sub_parser.add_argument('-cobalt_on_personal_cluster',
-      help='Causes the end-to-end tests to run using the instance of Cobalt '
-      'deployed on your personal GKE cluster. Otherwise local instances of the '
-      'Cobalt processes are used. This option and -use_cloud_bt are mutually '
-      'inconsistent. Do not use both at the same time. Also this option and '
-      '--production_dir or mutually inconsistent because --production_dir '
-      'implies that the end-to-end tests should be run against the specified '
-      'production instance of Cobalt.',
-      action='store_true')
+                          help='Causes the end-to-end tests to run using the instance of Cobalt '
+                               'deployed on your personal GKE cluster. Otherwise local instances of the '
+                               'Cobalt processes are used. This option and -use_cloud_bt are mutually '
+                               'inconsistent. Do not use both at the same time. Also this option and '
+                               '--production_dir or mutually inconsistent because --production_dir '
+                               'implies that the end-to-end tests should be run against the specified '
+                               'production instance of Cobalt.',
+                          action='store_true')
   _add_cloud_access_args(sub_parser, cluster_settings)
   sub_parser.add_argument('--bigtable_instance_id',
-      help='Specify a Cloud Bigtable instance within the specified Cloud'
-      ' project against which to run some of the tests.'
-      ' Only used for the cloud_bt tests and e2e tests when either '
-      '-use_cloud_bt or -cobalt_on_personal_cluster are specified.'
-      ' default=%s'%cluster_settings['bigtable_instance_id'],
-      default=cluster_settings['bigtable_instance_id'])
+                          help='Specify a Cloud Bigtable instance within the specified Cloud'
+                               ' project against which to run some of the tests.'
+                               ' Only used for the cloud_bt tests and e2e tests when either '
+                               '-use_cloud_bt or -cobalt_on_personal_cluster are specified.'
+                               ' default=%s'%cluster_settings['bigtable_instance_id'],
+                          default=cluster_settings['bigtable_instance_id'])
   sub_parser.add_argument('--shuffler_preferred_address',
-      default=default_shuffler_preferred_address,
-      help='Address of the form <host>:<port> to be used by the '
-           'end-to-end test for connecting to the Shuffler. Optional. '
-           'If not specified then the default port will be used and, when '
-           'running locally, "localhost" will be used and when running on GKE '
-           'the IP address of the Shuffler will be automatically discovered.'
-           'default=%s'%default_shuffler_preferred_address)
+                          default=default_shuffler_preferred_address,
+                          help='Address of the form <host>:<port> to be used by the '
+                               'end-to-end test for connecting to the Shuffler. Optional. '
+                               'If not specified then the default port will be used and, when '
+                               'running locally, "localhost" will be used and when running on GKE '
+                               'the IP address of the Shuffler will be automatically discovered.'
+                               'default=%s'%default_shuffler_preferred_address)
   sub_parser.add_argument('--report_master_preferred_address',
-      default=default_report_master_preferred_address,
-      help='Address of the form <host>:<port> to be used by the '
-           'end-to-end for connecting to the ReportMaster. Optional. '
-           'If not specified then the default port will be used and, when '
-           'running locally, "localhost" will be used and when running on GKE '
-           'the IP address of the ReportMaster will be automatically '
-           'discovered. '
-           'default=%s'%default_report_master_preferred_address)
+                          default=default_report_master_preferred_address,
+                          help='Address of the form <host>:<port> to be used by the '
+                               'end-to-end for connecting to the ReportMaster. Optional. '
+                               'If not specified then the default port will be used and, when '
+                               'running locally, "localhost" will be used and when running on GKE '
+                               'the IP address of the ReportMaster will be automatically '
+                               'discovered. '
+                               'default=%s'%default_report_master_preferred_address)
   sub_parser.add_argument('--use_tls',
-      default=default_use_tls,
-      help='Run end to end tests with tls enabled. '
-      'default=%s'%default_use_tls)
+                          default=default_use_tls,
+                          help='Run end to end tests with tls enabled. '
+                               'default=%s'%default_use_tls)
   sub_parser.add_argument('--shuffler_root_certs',
-      default=default_shuffler_root_certs,
-      help='When --use_tls=true then use this as the root certs file '
-      '(a.k.a the CA file) for the tls connection to the Shuffler. If not '
-      'specified then gRPC defaults will be used. '
-      'default=%s'%default_shuffler_root_certs)
+                          default=default_shuffler_root_certs,
+                          help='When --use_tls=true then use this as the root certs file '
+                               '(a.k.a the CA file) for the tls connection to the Shuffler. If not '
+                               'specified then gRPC defaults will be used. '
+                               'default=%s'%default_shuffler_root_certs)
   sub_parser.add_argument('--report_master_root_certs',
-      default=default_report_master_root_certs,
-      help='When --use_tls=true then use this as the root certs file '
-      '(a.k.a the CA file) for the tls connection to the ReportMaster. If not '
-      'specified then gRPC defaults will be used. '
-      'default=%s'%default_report_master_root_certs)
+                          default=default_report_master_root_certs,
+                          help='When --use_tls=true then use this as the root certs file '
+                               '(a.k.a the CA file) for the tls connection to the ReportMaster. If not '
+                               'specified then gRPC defaults will be used. '
+                               'default=%s'%default_report_master_root_certs)
   sub_parser.add_argument('--tls_cert_file',
-      default=LOCALHOST_TLS_CERT_FILE,
-      help='When --use_tls=true and the servers are being run locally, '
-      'then use this as the server cert file. '
-      'default=%s'%LOCALHOST_TLS_CERT_FILE)
+                          default=LOCALHOST_TLS_CERT_FILE,
+                          help='When --use_tls=true and the servers are being run locally, '
+                               'then use this as the server cert file. '
+                               'default=%s'%LOCALHOST_TLS_CERT_FILE)
   sub_parser.add_argument('--tls_key_file',
-      default=LOCALHOST_TLS_KEY_FILE,
-      help='When --use_tls=true and the servers are being run locally, '
-      'then use this as the server private key file. '
-      'default=%s'%LOCALHOST_TLS_KEY_FILE)
+                          default=LOCALHOST_TLS_KEY_FILE,
+                          help='When --use_tls=true and the servers are being run locally, '
+                               'then use this as the server private key file. '
+                               'default=%s'%LOCALHOST_TLS_KEY_FILE)
 
   ########################################################
   # clean command
   ########################################################
   sub_parser = subparsers.add_parser('clean', parents=[parent_parser],
-    help='Deletes some or all of the build products.')
+                                     help='Deletes some or all of the build products.')
   sub_parser.set_defaults(func=_clean)
   sub_parser.add_argument('--full',
-      help='Delete the entire "out" directory.',
-      action='store_true')
+                          help='Delete the entire "out" directory.',
+                          action='store_true')
 
   ########################################################
   # start command
   ########################################################
   start_parser = subparsers.add_parser('start',
-    help='Start one of the Cobalt processes running locally.')
+                                       help='Start one of the Cobalt processes running locally.')
   start_subparsers = start_parser.add_subparsers()
 
   sub_parser = start_subparsers.add_parser('shuffler',
-      parents=[parent_parser], help='Start the Shuffler running locally.')
+                                           parents=[parent_parser], help='Start the Shuffler running locally.')
   sub_parser.set_defaults(func=_start_shuffler)
   sub_parser.add_argument('--port',
-      help='The port on which the Shuffler should listen. '
-           'Default=%s.' % DEFAULT_SHUFFLER_PORT,
-      default=DEFAULT_SHUFFLER_PORT)
+                          help='The port on which the Shuffler should listen. '
+                               'Default=%s.' % DEFAULT_SHUFFLER_PORT,
+                          default=DEFAULT_SHUFFLER_PORT)
   sub_parser.add_argument('--analyzer_uri',
-      help='Default=localhost:%s'%DEFAULT_ANALYZER_SERVICE_PORT,
-      default='localhost:%s'%DEFAULT_ANALYZER_SERVICE_PORT)
+                          help='Default=localhost:%s'%DEFAULT_ANALYZER_SERVICE_PORT,
+                          default='localhost:%s'%DEFAULT_ANALYZER_SERVICE_PORT)
   sub_parser.add_argument('-use_memstore',
-      help='Default: False, use persistent LevelDB Store.',
-      action='store_true')
+                          help='Default: False, use persistent LevelDB Store.',
+                          action='store_true')
   sub_parser.add_argument('-keep_existing_db',
-      help='When using LevelDB should any previously persisted data be kept? '
-      'Default=False, erase the DB before starting the Shuffler.',
-      action='store_true')
+                          help='When using LevelDB should any previously persisted data be kept? '
+                               'Default=False, erase the DB before starting the Shuffler.',
+                          action='store_true')
   sub_parser.add_argument('--config_file',
-      help='Path to the Shuffler configuration file. '
-           'Default=%s' % SHUFFLER_DEMO_CONFIG_FILE,
-      default=SHUFFLER_DEMO_CONFIG_FILE)
+                          help='Path to the Shuffler configuration file. '
+                               'Default=%s' % SHUFFLER_DEMO_CONFIG_FILE,
+                          default=SHUFFLER_DEMO_CONFIG_FILE)
   sub_parser.add_argument('--use_tls',
-      default='false',
-      help='Start the Shuffler with tls enabled. '
-      'default=false')
+                          default='false',
+                          help='Start the Shuffler with tls enabled. '
+                               'default=false')
   sub_parser.add_argument('--tls_cert_file',
-      default=LOCALHOST_TLS_CERT_FILE,
-      help='When --use_tls=true then use this as the cert file. '
-      'default=%s'%LOCALHOST_TLS_CERT_FILE)
+                          default=LOCALHOST_TLS_CERT_FILE,
+                          help='When --use_tls=true then use this as the cert file. '
+                               'default=%s'%LOCALHOST_TLS_CERT_FILE)
   sub_parser.add_argument('--tls_key_file',
-      default=LOCALHOST_TLS_KEY_FILE,
-      help='When --use_tls=true then use this as the server private key file. '
-      'default=%s'%LOCALHOST_TLS_KEY_FILE)
+                          default=LOCALHOST_TLS_KEY_FILE,
+                          help='When --use_tls=true then use this as the server private key file. '
+                               'default=%s'%LOCALHOST_TLS_KEY_FILE)
 
   sub_parser = start_subparsers.add_parser('analyzer_service',
-      parents=[parent_parser], help='Start the Analyzer Service running locally'
-          ' and connected to a local instance of the Bigtable Emulator.')
+                                           parents=[parent_parser], help='Start the Analyzer Service running locally'
+                                                                         ' and connected to a local instance of the Bigtable Emulator.')
   sub_parser.set_defaults(func=_start_analyzer_service)
   sub_parser.add_argument('-use_cloud_bt',
-      help='Causes the Analyzer service to connect to an instance of Cloud '
-           'Bigtable. Otherwise a local instance of the Bigtable Emulator will '
-           'be used.', action='store_true')
+                          help='Causes the Analyzer service to connect to an instance of Cloud '
+                               'Bigtable. Otherwise a local instance of the Bigtable Emulator will '
+                               'be used.', action='store_true')
   sub_parser.add_argument('--cloud_project_prefix',
-      help='The prefix part of the name of the Cloud project containing the '
-           'Bigtable instance to which the Analyzer service will connect. Only '
-           'used if -use_cloud_bt is set. '
-           'This is usually an organization domain name if your Cloud project '
-           'is associated with one. Pass the empty string for no prefix. '
-           'Default=%s.'%cluster_settings['cloud_project_prefix'],
-      default=cluster_settings['cloud_project_prefix'])
+                          help='The prefix part of the name of the Cloud project containing the '
+                               'Bigtable instance to which the Analyzer service will connect. Only '
+                               'used if -use_cloud_bt is set. '
+                               'This is usually an organization domain name if your Cloud project '
+                               'is associated with one. Pass the empty string for no prefix. '
+                               'Default=%s.'%cluster_settings['cloud_project_prefix'],
+                          default=cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
-      help='The main part of the name of the Cloud project containing the '
-           'Bigtable instance to which the Analyzer service will connect. '
-           'Only used if -use_cloud_bt is set. This is the full project '
-           'name if --cloud_project_prefix is empty. Otherwise the full '
-           'project name is <cloud_project_prefix>:<cloud_project_name>. '
-           'default=%s'%cluster_settings['cloud_project_name'],
-      default=cluster_settings['cloud_project_name'])
+                          help='The main part of the name of the Cloud project containing the '
+                               'Bigtable instance to which the Analyzer service will connect. '
+                               'Only used if -use_cloud_bt is set. This is the full project '
+                               'name if --cloud_project_prefix is empty. Otherwise the full '
+                               'project name is <cloud_project_prefix>:<cloud_project_name>. '
+                               'default=%s'%cluster_settings['cloud_project_name'],
+                          default=cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--bigtable_instance_id',
-      help='Specify a Cloud Bigtable instance within the specified Cloud '
-      'project against which to query. Only used if -use_cloud_bt is set. '
-      'default=%s'%cluster_settings['bigtable_instance_id'],
-      default=cluster_settings['bigtable_instance_id'])
+                          help='Specify a Cloud Bigtable instance within the specified Cloud '
+                               'project against which to query. Only used if -use_cloud_bt is set. '
+                               'default=%s'%cluster_settings['bigtable_instance_id'],
+                          default=cluster_settings['bigtable_instance_id'])
   sub_parser.add_argument('--port',
-      help='The port on which the Analyzer service should listen. '
-           'Default=%s.' % DEFAULT_ANALYZER_SERVICE_PORT,
-      default=DEFAULT_ANALYZER_SERVICE_PORT,
-      )
+                          help='The port on which the Analyzer service should listen. '
+                               'Default=%s.' % DEFAULT_ANALYZER_SERVICE_PORT,
+                          default=DEFAULT_ANALYZER_SERVICE_PORT,
+                          )
 
   sub_parser = start_subparsers.add_parser('report_master',
-      parents=[parent_parser], help='Start the Analyzer ReportMaster Service '
-          'running locally and connected to a local instance of the Bigtable'
-          'Emulator.')
+                                           parents=[parent_parser], help='Start the Analyzer ReportMaster Service '
+                                                                         'running locally and connected to a local instance of the Bigtable'
+                                                                         'Emulator.')
   sub_parser.set_defaults(func=_start_report_master)
   sub_parser.add_argument('-use_cloud_bt',
-      help='Causes the Report Master to connect to an instance of Cloud '
-           'Bigtable. Otherwise a local instance of the Bigtable Emulator will '
-           'be used.', action='store_true')
+                          help='Causes the Report Master to connect to an instance of Cloud '
+                               'Bigtable. Otherwise a local instance of the Bigtable Emulator will '
+                               'be used.', action='store_true')
   sub_parser.add_argument('--cloud_project_prefix',
-      help='The prefix part of the name of the Cloud project containing the '
-           'Bigtable instance to which the Report Master will connect. Only '
-           'used if -use_cloud_bt is set. '
-           'This is usually an organization domain name if your Cloud project '
-           'is associated with one. Pass the empty string for no prefix. '
-           'Default=%s.'%cluster_settings['cloud_project_prefix'],
-      default=cluster_settings['cloud_project_prefix'])
+                          help='The prefix part of the name of the Cloud project containing the '
+                               'Bigtable instance to which the Report Master will connect. Only '
+                               'used if -use_cloud_bt is set. '
+                               'This is usually an organization domain name if your Cloud project '
+                               'is associated with one. Pass the empty string for no prefix. '
+                               'Default=%s.'%cluster_settings['cloud_project_prefix'],
+                          default=cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
-      help='The main part of the name of the Cloud project containing the '
-           'Bigtable instance to which the Report Master will connect. '
-           'Only used if -use_cloud_bt is set. This is the full project '
-           'name if --cloud_project_prefix is empty. Otherwise the full '
-           'project name is <cloud_project_prefix>:<cloud_project_name>. '
-           'default=%s'%cluster_settings['cloud_project_name'],
-      default=cluster_settings['cloud_project_name'])
+                          help='The main part of the name of the Cloud project containing the '
+                               'Bigtable instance to which the Report Master will connect. '
+                               'Only used if -use_cloud_bt is set. This is the full project '
+                               'name if --cloud_project_prefix is empty. Otherwise the full '
+                               'project name is <cloud_project_prefix>:<cloud_project_name>. '
+                               'default=%s'%cluster_settings['cloud_project_name'],
+                          default=cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--bigtable_instance_id',
-      help='Specify a Cloud Bigtable instance within the specified Cloud '
-      'project against which to query. Only used if -use_cloud_bt is set. '
-      'default=%s'%cluster_settings['bigtable_instance_id'],
-      default=cluster_settings['bigtable_instance_id'])
+                          help='Specify a Cloud Bigtable instance within the specified Cloud '
+                               'project against which to query. Only used if -use_cloud_bt is set. '
+                               'default=%s'%cluster_settings['bigtable_instance_id'],
+                          default=cluster_settings['bigtable_instance_id'])
   sub_parser.add_argument('--port',
-      help='The port on which the ReportMaster should listen. '
-           'Default=%s.' % DEFAULT_REPORT_MASTER_PORT,
-      default=DEFAULT_REPORT_MASTER_PORT)
+                          help='The port on which the ReportMaster should listen. '
+                               'Default=%s.' % DEFAULT_REPORT_MASTER_PORT,
+                          default=DEFAULT_REPORT_MASTER_PORT)
   sub_parser.add_argument('--cobalt_config_dir',
-      help='Path of directory containing Cobalt configuration files. '
-           'Default=%s' % DEMO_CONFIG_DIR,
-      default=DEMO_CONFIG_DIR)
+                          help='Path of directory containing Cobalt configuration files. '
+                               'Default=%s' % DEMO_CONFIG_DIR,
+                          default=DEMO_CONFIG_DIR)
   sub_parser.add_argument('--use_tls',
-      default='false',
-      help='Start the ReportMaster with tls enabled. '
-      'default=False')
+                          default='false',
+                          help='Start the ReportMaster with tls enabled. '
+                               'default=False')
   sub_parser.add_argument('--tls_cert_file',
-      default=LOCALHOST_TLS_CERT_FILE,
-      help='When --use_tls=true then use this as the cert file. '
-      'default=%s'%LOCALHOST_TLS_CERT_FILE)
+                          default=LOCALHOST_TLS_CERT_FILE,
+                          help='When --use_tls=true then use this as the cert file. '
+                               'default=%s'%LOCALHOST_TLS_CERT_FILE)
   sub_parser.add_argument('--tls_key_file',
-      default=LOCALHOST_TLS_KEY_FILE,
-      help='When --use_tls=true then use this as the server private key file. '
-      'default=%s'%LOCALHOST_TLS_KEY_FILE)
+                          default=LOCALHOST_TLS_KEY_FILE,
+                          help='When --use_tls=true then use this as the server private key file. '
+                               'default=%s'%LOCALHOST_TLS_KEY_FILE)
 
   sub_parser = start_subparsers.add_parser('test_app',
-      parents=[parent_parser], help='Start the Cobalt test client app.')
+                                           parents=[parent_parser], help='Start the Cobalt test client app.')
   sub_parser.set_defaults(func=_start_test_app)
   sub_parser.add_argument('-automatic',
-      help='Causes the test_app to run in automatic mode rather than '
-      'interactive mode. It runs forever until killed sending Observations '
-      'to the Shuffler.',
-      action='store_true')
+                          help='Causes the test_app to run in automatic mode rather than '
+                               'interactive mode. It runs forever until killed sending Observations '
+                               'to the Shuffler.',
+                          action='store_true')
   sub_parser.add_argument('-cobalt_on_personal_cluster',
-      help='Causes the test_app to run using an instance of Cobalt '
-      'deployed in Google Container Engine. Otherwise local instances of the '
-      'Cobalt processes are used.',
-      action='store_true')
+                          help='Causes the test_app to run using an instance of Cobalt '
+                               'deployed in Google Container Engine. Otherwise local instances of the '
+                               'Cobalt processes are used.',
+                          action='store_true')
   default_cobalt_config_dir = _default_cobalt_config_dir(cluster_settings)
   sub_parser.add_argument('--cobalt_config_dir',
-      help='Path of directory containing Cobalt configuration files. '
-           'Default=%s' % default_cobalt_config_dir,
-      default=default_cobalt_config_dir)
+                          help='Path of directory containing Cobalt configuration files. '
+                               'Default=%s' % default_cobalt_config_dir,
+                          default=default_cobalt_config_dir)
   _add_cloud_access_args(sub_parser, cluster_settings)
   sub_parser.add_argument('--project_id',
-    help='Specify the Cobalt project ID with which you wish to work. '
-         'Must be in the range [1, 99]. Default = 1.',
-    default=1)
+                          help='Specify the Cobalt project ID with which you wish to work. '
+                               'Must be in the range [1, 99]. Default = 1.',
+                          default=1)
   sub_parser.add_argument('--shuffler_preferred_address',
-      default=default_shuffler_preferred_address,
-      help='Address of the form <host>:<port> to be used by the '
-           'test_app for connecting to the Shuffler. Optional. '
-           'If not specified then the default port will be used and, when '
-           'running locally, "localhost" will be used and when running on GKE '
-           'the IP address of the Shuffler will be automatically discovered.'
-           'default=%s'%default_shuffler_preferred_address)
+                          default=default_shuffler_preferred_address,
+                          help='Address of the form <host>:<port> to be used by the '
+                               'test_app for connecting to the Shuffler. Optional. '
+                               'If not specified then the default port will be used and, when '
+                               'running locally, "localhost" will be used and when running on GKE '
+                               'the IP address of the Shuffler will be automatically discovered.'
+                               'default=%s'%default_shuffler_preferred_address)
   sub_parser.add_argument('--use_tls',
-      default=default_use_tls,
-      help='The test_app will use TLS to communicate with the Shuffler. '
-      'default=%s'%default_use_tls)
+                          default=default_use_tls,
+                          help='The test_app will use TLS to communicate with the Shuffler. '
+                               'default=%s'%default_use_tls)
   sub_parser.add_argument('--shuffler_root_certs',
-      default=default_shuffler_root_certs,
-      help='When --use_tls=true then use this as the root certs file '
-      '(a.k.a the CA file) for the tls connection to the Shuffler. If not '
-      'specified then gRPC defaults will be used. '
-      'default=%s'%default_shuffler_root_certs)
+                          default=default_shuffler_root_certs,
+                          help='When --use_tls=true then use this as the root certs file '
+                               '(a.k.a the CA file) for the tls connection to the Shuffler. If not '
+                               'specified then gRPC defaults will be used. '
+                               'default=%s'%default_shuffler_root_certs)
 
   sub_parser = start_subparsers.add_parser('report_client',
-      parents=[parent_parser], help='Start the Cobalt report client.')
+                                           parents=[parent_parser], help='Start the Cobalt report client.')
   sub_parser.set_defaults(func=_start_report_client)
   _add_cloud_access_args(sub_parser, cluster_settings)
   sub_parser.add_argument('-cobalt_on_personal_cluster',
-      help='Causes the report_client to query the instance of ReportMaster '
-      'in your personal cluster rather than one running locally. If '
-      '--production_dir is also specified it takes precedence and causes '
-      'the report_client to query the instance of ReportMaster in the '
-      'specified production cluster.',
-      action='store_true')
+                          help='Causes the report_client to query the instance of ReportMaster '
+                               'in your personal cluster rather than one running locally. If '
+                               '--production_dir is also specified it takes precedence and causes '
+                               'the report_client to query the instance of ReportMaster in the '
+                               'specified production cluster.',
+                          action='store_true')
   sub_parser.add_argument('--project_id',
-    help='Specify the Cobalt project ID from which you wish to query. '
-         'Default = 1.',
-    default=1)
+                          help='Specify the Cobalt project ID from which you wish to query. '
+                               'Default = 1.',
+                          default=1)
   sub_parser.add_argument('--report_master_preferred_address',
-      default=default_report_master_preferred_address,
-      help='Address of the form <host>:<port> to be used by the '
-           'report_client for connecting to the ReportMaster. Optional. '
-           'If not specified then the default port will be used and, when '
-           'running locally, "localhost" will be used and when running on GKE '
-           'the IP address of the ReportMaster will be automatically '
-           'discovered. '
-           'default=%s'%default_report_master_preferred_address)
+                          default=default_report_master_preferred_address,
+                          help='Address of the form <host>:<port> to be used by the '
+                               'report_client for connecting to the ReportMaster. Optional. '
+                               'If not specified then the default port will be used and, when '
+                               'running locally, "localhost" will be used and when running on GKE '
+                               'the IP address of the ReportMaster will be automatically '
+                               'discovered. '
+                               'default=%s'%default_report_master_preferred_address)
   sub_parser.add_argument('--use_tls',
-      default=default_use_tls,
-      help='The test_app will use TLS to communicate with the Shuffler. '
-      'default=%s'%default_use_tls)
+                          default=default_use_tls,
+                          help='The test_app will use TLS to communicate with the Shuffler. '
+                               'default=%s'%default_use_tls)
   sub_parser.add_argument('--report_master_root_certs',
-      default=default_report_master_root_certs,
-      help='When --use_tls=true then use this as the root certs file '
-      '(a.k.a the CA file) for the tls connection to the ReportMaster. If not '
-      'specified then gRPC defaults will be used. '
-      'default=%s'%default_report_master_root_certs)
+                          default=default_report_master_root_certs,
+                          help='When --use_tls=true then use this as the root certs file '
+                               '(a.k.a the CA file) for the tls connection to the ReportMaster. If not '
+                               'specified then gRPC defaults will be used. '
+                               'default=%s'%default_report_master_root_certs)
 
   sub_parser = start_subparsers.add_parser('observation_querier',
-      parents=[parent_parser], help='Start the Cobalt ObservationStore '
-                                    'querying tool.')
+                                           parents=[parent_parser], help='Start the Cobalt ObservationStore '
+                                                                         'querying tool.')
   sub_parser.set_defaults(func=_start_observation_querier)
   sub_parser.add_argument('-use_cloud_bt',
-      help='Causes the query to be performed against an instance of Cloud '
-      'Bigtable. Otherwise a local instance of the Bigtable Emulator will be '
-      'used.', action='store_true')
+                          help='Causes the query to be performed against an instance of Cloud '
+                               'Bigtable. Otherwise a local instance of the Bigtable Emulator will be '
+                               'used.', action='store_true')
   sub_parser.add_argument('--cloud_project_prefix',
-      help='The prefix part of the name of the Cloud project containing the '
-           'Bigtable instance against which to '
-           'query. Only used if -use_cloud_bt is set. This is '
-           'usually an organization domain name if your Cloud project is '
-           'associated with one. Pass the empty string for no prefix. '
-           'Default=%s.'%cluster_settings['cloud_project_prefix'],
-      default=cluster_settings['cloud_project_prefix'])
+                          help='The prefix part of the name of the Cloud project containing the '
+                               'Bigtable instance against which to '
+                               'query. Only used if -use_cloud_bt is set. This is '
+                               'usually an organization domain name if your Cloud project is '
+                               'associated with one. Pass the empty string for no prefix. '
+                               'Default=%s.'%cluster_settings['cloud_project_prefix'],
+                          default=cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
-      help='The main part of the name of the Cloud project containing the '
-           'Bigtable instance against which to '
-           'query. Only used if -use_cloud_bt is set. This is the full project '
-           'name if --cloud_project_prefix is empty. Otherwise the full '
-           'project name is <cloud_project_prefix>:<cloud_project_name>. '
-           'default=%s'%cluster_settings['cloud_project_name'],
-      default=cluster_settings['cloud_project_name'])
+                          help='The main part of the name of the Cloud project containing the '
+                               'Bigtable instance against which to '
+                               'query. Only used if -use_cloud_bt is set. This is the full project '
+                               'name if --cloud_project_prefix is empty. Otherwise the full '
+                               'project name is <cloud_project_prefix>:<cloud_project_name>. '
+                               'default=%s'%cluster_settings['cloud_project_name'],
+                          default=cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--bigtable_instance_id',
-      help='Specify a Cloud Bigtable instance within the specified Cloud '
-      'project against which to query. Only used if -use_cloud_bt is set. '
-      'default=%s'%cluster_settings['bigtable_instance_id'],
-      default=cluster_settings['bigtable_instance_id'])
+                          help='Specify a Cloud Bigtable instance within the specified Cloud '
+                               'project against which to query. Only used if -use_cloud_bt is set. '
+                               'default=%s'%cluster_settings['bigtable_instance_id'],
+                          default=cluster_settings['bigtable_instance_id'])
 
   sub_parser = start_subparsers.add_parser('bigtable_emulator',
-    parents=[parent_parser],
-    help='Start the Bigtable Emulator running locally.')
+                                           parents=[parent_parser],
+                                           help='Start the Bigtable Emulator running locally.')
   sub_parser.set_defaults(func=_start_bigtable_emulator)
 
   ########################################################
@@ -1551,7 +1555,7 @@ def main():
   ########################################################
 
   sub_parser = subparsers.add_parser('generate_keys', parents=[parent_parser],
-    help='Generate new public/private key pairs.')
+                                     help='Generate new public/private key pairs.')
   sub_parser.set_defaults(func=_generate_keys)
 
   ########################################################
@@ -1559,314 +1563,322 @@ def main():
   ########################################################
 
   sub_parser = subparsers.add_parser('generate_cert', parents=[parent_parser],
-    help='Generate a self-signed TLS key/cert pair. You must have '
-    'openssl in your path.')
+                                     help='Generate a self-signed TLS key/cert pair. You must have '
+                                          'openssl in your path.')
   sub_parser.set_defaults(func=_generate_cert)
   sub_parser.add_argument('--path-to-key',
-      default='',
-      help='Absolute or relative path to a private key file that should be '
-      'generated. Required.')
+                          default='',
+                          help='Absolute or relative path to a private key file that should be '
+                               'generated. Required.')
   sub_parser.add_argument('--path-to-cert',
-      default='',
-      help='Absolute or relative path to a cert file that should be '
-      'generted. Required.')
+                          default='',
+                          help='Absolute or relative path to a cert file that should be '
+                               'generted. Required.')
   sub_parser.add_argument('--ip-address', default='127.0.0.1',
-    help='Optional IP address. If specified the self-signed certificate will '
-    'include a Subject Alternative Name section containing the given IP '
-    'address. This is necessary in order to use the IP address in gRPC '
-    'requests.')
+                          help='Optional IP address. If specified the self-signed certificate will '
+                               'include a Subject Alternative Name section containing the given IP '
+                               'address. This is necessary in order to use the IP address in gRPC '
+                               'requests.')
   sub_parser.add_argument('--hostname', default='localhost',
-    help='Optional HostName. If specified the self-signed certificate will '
-    'include a Subject Alternative Name section containing the hostname. '
-    'This is necessary in order to use the hostname in gRPC '
-    'requests.')
+                          help='Optional HostName. If specified the self-signed certificate will '
+                               'include a Subject Alternative Name section containing the hostname. '
+                               'This is necessary in order to use the hostname in gRPC '
+                               'requests.')
 
   ########################################################
   # bigtable command
   ########################################################
   bigtable_parser = subparsers.add_parser('bigtable',
-    help='Perform an operation on your personal Cloud Bigtable cluster.')
+                                          help='Perform an operation on your personal Cloud Bigtable cluster.')
   bigtable_subparsers = bigtable_parser.add_subparsers()
 
   sub_parser = bigtable_subparsers.add_parser('provision',
-    parents=[parent_parser],
-    help="Create Cobalt's Cloud BigTables if they don't exit.")
+                                              parents=[parent_parser],
+                                              help="Create Cobalt's Cloud BigTables if they don't exit.")
   sub_parser.set_defaults(func=_provision_bigtable)
   sub_parser.add_argument('--cloud_project_prefix',
-      help='The prefix part of the name of the Cloud project containing the '
-           'Bigtable instance to be provisioned. This is '
-           'usually an organization domain name if your Cloud project is '
-           'associated with one. Pass the empty string for no prefix. '
-           'Default=%s.'%cluster_settings['cloud_project_prefix'],
-      default=cluster_settings['cloud_project_prefix'])
+                          help='The prefix part of the name of the Cloud project containing the '
+                               'Bigtable instance to be provisioned. This is '
+                               'usually an organization domain name if your Cloud project is '
+                               'associated with one. Pass the empty string for no prefix. '
+                               'Default=%s.'%cluster_settings['cloud_project_prefix'],
+                          default=cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
-      help='The main part of the name of the Cloud project containing the '
-           'Bigtable instance to be provisioned. This is the full project '
-           'name if --cloud_project_prefix is empty. Otherwise the full '
-           'project name is <cloud_project_prefix>:<cloud_project_name>. '
-           'default=%s'%cluster_settings['cloud_project_name'],
-      default=cluster_settings['cloud_project_name'])
+                          help='The main part of the name of the Cloud project containing the '
+                               'Bigtable instance to be provisioned. This is the full project '
+                               'name if --cloud_project_prefix is empty. Otherwise the full '
+                               'project name is <cloud_project_prefix>:<cloud_project_name>. '
+                               'default=%s'%cluster_settings['cloud_project_name'],
+                          default=cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--bigtable_instance_id',
-    help='Specify the Cloud Bigtable instance within the specified Cloud'
-    ' project that is to be provisioned. '
-    'default=%s'%cluster_settings['bigtable_instance_id'],
-    default=cluster_settings['bigtable_instance_id'])
+                          help='Specify the Cloud Bigtable instance within the specified Cloud'
+                               ' project that is to be provisioned. '
+                               'default=%s'%cluster_settings['bigtable_instance_id'],
+                          default=cluster_settings['bigtable_instance_id'])
 
   sub_parser = bigtable_subparsers.add_parser('delete_observations',
-    parents=[parent_parser],
-    help='**WARNING: Permanently delete data from Cobalt\'s Observation '
-    'store. **')
+                                              parents=[parent_parser],
+                                              help='**WARNING: Permanently delete data from Cobalt\'s Observation '
+                                                   'store. **')
   sub_parser.set_defaults(func=_delete_observations)
   sub_parser.add_argument('--cloud_project_prefix',
-      help='The prefix part of the name of the Cloud project containing the '
-           'Bigtable instance from which all Observation data will be '
-           'permanently deleted. This is '
-           'usually an organization domain name if your Cloud project is '
-           'associated with one. Pass the empty string for no prefix. '
-           'Default=%s.'%cluster_settings['cloud_project_prefix'],
-      default=cluster_settings['cloud_project_prefix'])
+                          help='The prefix part of the name of the Cloud project containing the '
+                               'Bigtable instance from which all Observation data will be '
+                               'permanently deleted. This is '
+                               'usually an organization domain name if your Cloud project is '
+                               'associated with one. Pass the empty string for no prefix. '
+                               'Default=%s.'%cluster_settings['cloud_project_prefix'],
+                          default=cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
-      help='The main part of the name of the Cloud project containing the '
-           'Bigtable instance from which all Observation data will be '
-           'permanently deleted. This is the full project '
-           'name if --cloud_project_prefix is empty. Otherwise the full '
-           'project name is <cloud_project_prefix>:<cloud_project_name>. '
-           'default=%s'%cluster_settings['cloud_project_name'],
-      default=cluster_settings['cloud_project_name'])
+                          help='The main part of the name of the Cloud project containing the '
+                               'Bigtable instance from which all Observation data will be '
+                               'permanently deleted. This is the full project '
+                               'name if --cloud_project_prefix is empty. Otherwise the full '
+                               'project name is <cloud_project_prefix>:<cloud_project_name>. '
+                               'default=%s'%cluster_settings['cloud_project_name'],
+                          default=cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--bigtable_instance_id',
-    help='Specify the Cloud Bigtable instance within the specified Cloud'
-    ' project from which all Observation data will be permanently deleted. '
-    'default=%s'%cluster_settings['bigtable_instance_id'],
-    default=cluster_settings['bigtable_instance_id'])
+                          help='Specify the Cloud Bigtable instance within the specified Cloud'
+                               ' project from which all Observation data will be permanently deleted. '
+                               'default=%s'%cluster_settings['bigtable_instance_id'],
+                          default=cluster_settings['bigtable_instance_id'])
   sub_parser.add_argument('--customer_id',
-    help='Specify the Cobalt customer ID from which you wish to delete '
-         'observations. Required.',
-    default=0)
+                          help='Specify the Cobalt customer ID from which you wish to delete '
+                               'observations. Required.',
+                          default=0)
   sub_parser.add_argument('--project_id',
-    help='Specify the Cobalt project ID from which you wish to delete '
-         'observations. Required.',
-    default=0)
+                          help='Specify the Cobalt project ID from which you wish to delete '
+                               'observations. Required.',
+                          default=0)
   sub_parser.add_argument('--metric_id',
-    help='Specify the Cobalt metric ID from which you wish to delete '
-         'observations. Required.',
-    default=0)
+                          help='Specify the Cobalt metric ID from which you wish to delete '
+                               'observations. Required.',
+                          default=0)
 
   sub_parser = bigtable_subparsers.add_parser('delete_reports',
-    parents=[parent_parser],
-    help='**WARNING: Permanently delete data from Cobalt\'s Report '
-    'store. **')
+                                              parents=[parent_parser],
+                                              help='**WARNING: Permanently delete data from Cobalt\'s Report '
+                                                   'store. **')
   sub_parser.set_defaults(func=_delete_reports)
   sub_parser.add_argument('--cloud_project_prefix',
-      help='The prefix part of the name of the Cloud project containing the '
-           'Bigtable instance from which all Report data will be '
-           'permanently deleted. This is '
-           'usually an organization domain name if your Cloud project is '
-           'associated with one. Pass the empty string for no prefix. '
-           'Default=%s.'%cluster_settings['cloud_project_prefix'],
-      default=cluster_settings['cloud_project_prefix'])
+                          help='The prefix part of the name of the Cloud project containing the '
+                               'Bigtable instance from which all Report data will be '
+                               'permanently deleted. This is '
+                               'usually an organization domain name if your Cloud project is '
+                               'associated with one. Pass the empty string for no prefix. '
+                               'Default=%s.'%cluster_settings['cloud_project_prefix'],
+                          default=cluster_settings['cloud_project_prefix'])
   sub_parser.add_argument('--cloud_project_name',
-      help='The main part of the name of the Cloud project containing the '
-           'Bigtable instance from which all Report data will be '
-           'permanently deleted. This is the full project '
-           'name if --cloud_project_prefix is empty. Otherwise the full '
-           'project name is <cloud_project_prefix>:<cloud_project_name>. '
-           'default=%s'%cluster_settings['cloud_project_name'],
-      default=cluster_settings['cloud_project_name'])
+                          help='The main part of the name of the Cloud project containing the '
+                               'Bigtable instance from which all Report data will be '
+                               'permanently deleted. This is the full project '
+                               'name if --cloud_project_prefix is empty. Otherwise the full '
+                               'project name is <cloud_project_prefix>:<cloud_project_name>. '
+                               'default=%s'%cluster_settings['cloud_project_name'],
+                          default=cluster_settings['cloud_project_name'])
   sub_parser.add_argument('--bigtable_instance_id',
-    help='Specify the Cloud Bigtable instance within the specified Cloud'
-    ' project from which all Report data will be permanently deleted. '
-    'default=%s'%cluster_settings['bigtable_instance_id'],
-    default=cluster_settings['bigtable_instance_id'])
+                          help='Specify the Cloud Bigtable instance within the specified Cloud'
+                               ' project from which all Report data will be permanently deleted. '
+                               'default=%s'%cluster_settings['bigtable_instance_id'],
+                          default=cluster_settings['bigtable_instance_id'])
   sub_parser.add_argument('--customer_id',
-    help='Specify the Cobalt customer ID from which you wish to delete '
-         'reports. Required.',
-    default=0)
+                          help='Specify the Cobalt customer ID from which you wish to delete '
+                               'reports. Required.',
+                          default=0)
   sub_parser.add_argument('--project_id',
-    help='Specify the Cobalt project ID from which you wish to delete '
-         'reports. Required.',
-    default=0)
+                          help='Specify the Cobalt project ID from which you wish to delete '
+                               'reports. Required.',
+                          default=0)
   sub_parser.add_argument('--report_config_id',
-    help='Specify the Cobalt report config ID for which you wish to delete '
-         'all report data. Required.',
-    default=0)
+                          help='Specify the Cobalt report config ID for which you wish to delete '
+                               'all report data. Required.',
+                          default=0)
   sub_parser.add_argument('-danger_danger_delete_production_reports',
-    help='Overrides the default protection that prevents you from deleting '
-    'reports from production projects.',
-     action='store_true')
+                          help='Overrides the default protection that prevents you from deleting '
+                               'reports from production projects.',
+                          action='store_true')
 
   ########################################################
   # deploy command
   ########################################################
   deploy_parser = subparsers.add_parser('deploy',
-    parents=[parent_parser],
-    help='Build Docker containers. Push to Container Regitry. Deploy to GKE.')
+                                        parents=[parent_parser],
+                                        help='Build Docker containers. Push to Container Regitry. Deploy to GKE.')
   deploy_subparsers = deploy_parser.add_subparsers()
 
   sub_parser = deploy_subparsers.add_parser('show',
-      parents=[parent_parser], help='Display information about currently '
-      'deployed jobs on GKE, including their public URIs.')
+                                            parents=[parent_parser], help='Display information about currently '
+                                                                          'deployed jobs on GKE, including their public URIs.')
   sub_parser.set_defaults(func=_deploy_show)
   _add_gke_deployment_args(sub_parser, cluster_settings)
 
   sub_parser = deploy_subparsers.add_parser('login', parents=[parent_parser],
-      help='Login to gcloud. Invoke if any command fails and asks you to login '
-      'to gcloud.')
+                                            help='Login to gcloud. Invoke if any command fails and asks you to login '
+                                                 'to gcloud.')
   sub_parser.set_defaults(func=_deploy_login)
   _add_gke_deployment_args(sub_parser, cluster_settings)
 
   sub_parser = deploy_subparsers.add_parser('authenticate',
-      parents=[parent_parser], help='Refresh your authentication token if '
-      'necessary. Also associates your local computer with a particular '
-      'GKE cluster to which you will be deploying.')
+                                            parents=[parent_parser], help='Refresh your authentication token if '
+                                                                          'necessary. Also associates your local computer with a particular '
+                                                                          'GKE cluster to which you will be deploying.')
   sub_parser.set_defaults(func=_deploy_authenticate)
   _add_cloud_access_args(sub_parser, cluster_settings)
 
   sub_parser = deploy_subparsers.add_parser('build',
-      parents=[parent_parser], help='Rebuild all Docker images. '
-          'You must have the Docker daemon running.')
+                                            parents=[parent_parser], help='Rebuild all Docker images. '
+                                                                          'You must have the Docker daemon running.')
   sub_parser.set_defaults(func=_deploy_build)
   _add_cloud_access_args(sub_parser, cluster_settings)
   default_shuffler_config_file = _default_shuffler_config_file(
       cluster_settings)
   sub_parser.add_argument('--shuffler_config_file',
-      help='Path to the Shuffler configuration file. '
-           'Default=%s' % default_shuffler_config_file,
-      default=default_shuffler_config_file)
+                          help='Path to the Shuffler configuration file. '
+                               'Default=%s' % default_shuffler_config_file,
+                          default=default_shuffler_config_file)
   default_cobalt_config_dir = _default_cobalt_config_dir(cluster_settings)
   sub_parser.add_argument('--cobalt_config_dir',
-      help='Path of directory containing Cobalt configuration files. '
-           'Default=%s' % default_cobalt_config_dir,
-      default=default_cobalt_config_dir)
+                          help='Path of directory containing Cobalt configuration files. '
+                               'Default=%s' % default_cobalt_config_dir,
+                          default=default_cobalt_config_dir)
 
   sub_parser = deploy_subparsers.add_parser('production_build',
-      parents=[parent_parser], help='Clean rebuild of binaries followed by '
-           'a build and push of all Docker images.')
+                                            parents=[parent_parser], help='Clean rebuild of binaries followed by '
+                                                                          'a build and push of all Docker images.')
   sub_parser.set_defaults(func=_deploy_production_build)
   _add_cloud_access_args(sub_parser, cluster_settings)
   sub_parser.add_argument('--shuffler_config_file',
-      help='Path to the Shuffler configuration file. '
-           'Default=%s' % default_shuffler_config_file,
-      default=default_shuffler_config_file)
+                          help='Path to the Shuffler configuration file. '
+                               'Default=%s' % default_shuffler_config_file,
+                          default=default_shuffler_config_file)
   sub_parser.add_argument('--cobalt_config_dir',
-      help='Path of directory containing Cobalt configuration files. '
-           'Default=%s' % default_cobalt_config_dir,
-      default=default_cobalt_config_dir)
+                          help='Path of directory containing Cobalt configuration files. '
+                               'Default=%s' % default_cobalt_config_dir,
+                          default=default_cobalt_config_dir)
   sub_parser.add_argument('--git_revision',
-      help='A git revision to build the binaries off of. If this is not '
-      'provided, you will be prompted to select one from a list',
-      default='')
+                          help='A git revision to build the binaries off of. If this is not '
+                               'provided, you will be prompted to select one from a list',
+                          default='')
 
   sub_parser = deploy_subparsers.add_parser('push',
-      parents=[parent_parser], help='Push a Docker image to the Google'
-          'Container Registry.')
+                                            parents=[parent_parser], help='Push a Docker image to the Google'
+                                                                          'Container Registry.')
   sub_parser.set_defaults(func=_deploy_push)
   sub_parser.add_argument('--job',
-      help='The job you wish to push. Valid choices are "shuffler", '
-           '"analyzer-service", "report-master". Required.')
+                          help='The job you wish to push. Valid choices are "shuffler", '
+                               '"analyzer-service", "report-master". Required.')
   _add_gke_deployment_args(sub_parser, cluster_settings)
 
   sub_parser = deploy_subparsers.add_parser('start',
-      parents=[parent_parser], help='Start one of the jobs on GKE.')
+                                            parents=[parent_parser], help='Start one of the jobs on GKE.')
   sub_parser.set_defaults(func=_deploy_start)
   _add_gke_deployment_args(sub_parser, cluster_settings)
   _add_deploy_start_stop_args(sub_parser, cluster_settings, 'start')
   _add_deploy_start_args(sub_parser, cluster_settings)
 
   sub_parser = deploy_subparsers.add_parser('stop',
-      parents=[parent_parser], help='Stop one of the jobs on GKE.')
+                                            parents=[parent_parser], help='Stop one of the jobs on GKE.')
   sub_parser.set_defaults(func=_deploy_stop)
   _add_gke_deployment_args(sub_parser, cluster_settings)
   _add_deploy_start_stop_args(sub_parser, cluster_settings, 'stop')
 
   sub_parser = deploy_subparsers.add_parser('stopstart',
-      parents=[parent_parser], help='Stop and start a job on GKE.')
+                                            parents=[parent_parser], help='Stop and start a job on GKE.')
   sub_parser.set_defaults(func=_deploy_stopstart)
   _add_gke_deployment_args(sub_parser, cluster_settings)
   _add_deploy_start_stop_args(sub_parser, cluster_settings, 'stopstart')
   _add_deploy_start_args(sub_parser, cluster_settings)
 
   sub_parser = deploy_subparsers.add_parser('upload_secret_keys',
-      parents=[parent_parser], help='Creates |secret| objects in the '
-      'cluster to store the private keys for the Analyzer and the Shuffler. '
-      'The private keys must first be generated using the "generate_keys" '
-      'command (once for the Analyzer and once for the Shuffler). This must be '
-      'done at least once before starting the Analyzer Service or the '
-      'Shuffler. To replace the keys first delete the old ones using the '
-      '"deploy delete_secret_keys" command.')
+                                            parents=[parent_parser], help='Creates |secret| objects in the '
+                                                                          'cluster to store the private keys for the Analyzer and the Shuffler. '
+                                                                          'The private keys must first be generated using the "generate_keys" '
+                                                                          'command (once for the Analyzer and once for the Shuffler). This must be '
+                                                                          'done at least once before starting the Analyzer Service or the '
+                                                                          'Shuffler. To replace the keys first delete the old ones using the '
+                                                                          '"deploy delete_secret_keys" command.')
   sub_parser.set_defaults(func=_deploy_upload_secret_keys)
   _add_gke_deployment_args(sub_parser, cluster_settings)
   sub_parser.add_argument('--analyzer_private_key_pem',
-      default=analyzer_private_key_pem)
+                          default=analyzer_private_key_pem)
   sub_parser.add_argument('--shuffler_private_key_pem',
-      default=shuffler_private_key_pem)
+                          default=shuffler_private_key_pem)
 
   sub_parser = deploy_subparsers.add_parser('delete_secret_keys',
-      parents=[parent_parser], help='Deletes the |secret| objects in the '
-      'cluster that were created using the "deploy upload_secret_keys" '
-      'command.')
+                                            parents=[parent_parser], help='Deletes the |secret| objects in the '
+                                                                          'cluster that were created using the "deploy upload_secret_keys" '
+                                                                          'command.')
   sub_parser.set_defaults(func=_deploy_delete_secret_keys)
   _add_gke_deployment_args(sub_parser, cluster_settings)
 
   sub_parser = deploy_subparsers.add_parser('endpoint', parents=[parent_parser],
-      help='Create or configure the Cloud Endpoint for one of Cobalt\'s job.')
+                                            help='Create or configure the Cloud Endpoint for one of Cobalt\'s job.')
   sub_parser.set_defaults(func=_deploy_endpoint)
   _add_cloud_project_args(sub_parser, cluster_settings)
   _add_static_ip_args(sub_parser, cluster_settings)
   sub_parser.add_argument('--job',
-      help='The job whose Cloud Endpoint you wish to configure. Valid choices: '
-           '"report-master", "shuffler". Required.')
+                          help='The job whose Cloud Endpoint you wish to configure. Valid choices: '
+                               '"report-master", "shuffler". Required.')
 
   sub_parser = deploy_subparsers.add_parser('addresses',
-      parents=[parent_parser],
-      help='Reserves static ip addresses for all the Cobalt jobs.')
+                                            parents=[parent_parser],
+                                            help='Reserves static ip addresses for all the Cobalt jobs.')
   _add_cloud_access_args(sub_parser, cluster_settings)
   sub_parser.set_defaults(func=_deploy_addresses)
 
   sub_parser = deploy_subparsers.add_parser('upload_certificate',
-      parents=[parent_parser],
-      help='Deploy certificates and associated private keys')
+                                            parents=[parent_parser],
+                                            help='Deploy certificates and associated private keys')
   _add_gke_deployment_args(sub_parser, cluster_settings)
   sub_parser.add_argument('--job',
-      help='The job whose certificate you wish to deploy. Valid choices: '
-           '"report-master", "shuffler". Required.')
+                          help='The job whose certificate you wish to deploy. Valid choices: '
+                               '"report-master", "shuffler". Required.')
   sub_parser.add_argument('--path-to-cert',
-      help='Path to the certificate to be deployed.')
+                          help='Path to the certificate to be deployed.')
   sub_parser.add_argument('--path-to-key',
-      help='Path to the private key to be deployed.')
+                          help='Path to the private key to be deployed.')
   sub_parser.set_defaults(func=_deploy_upload_certificate)
 
   sub_parser = deploy_subparsers.add_parser('delete_certificate',
-      parents=[parent_parser],
-      help='Delete certificates and associated private keys')
+                                            parents=[parent_parser],
+                                            help='Delete certificates and associated private keys')
   _add_gke_deployment_args(sub_parser, cluster_settings)
   sub_parser.add_argument('--job',
-      help='The job whose certificate you wish to delete. Valid choices: '
-           '"report-master", "shuffler". Required.')
+                          help='The job whose certificate you wish to delete. Valid choices: '
+                               '"report-master", "shuffler". Required.')
   sub_parser.set_defaults(func=_deploy_delete_certificate)
 
   sub_parser = deploy_subparsers.add_parser('upload_service_account_key',
-      parents=[parent_parser], help='Creates a |secret| object in the '
-      'cluster to store the private key for the ReportMaster\'s '
-      'service account. This is the credential that allows the ReportMaster '
-      'to export reports to Google Cloud Storage. The service account and '
-      'private key must first be created manually through the Google Cloud '
-      'console for the relevant project. The service account must separately '
-      'be granted write permission to any Google Cloud Storage bucket to '
-      'which Cobalt will export reports. Then the private key json file '
-      'should be temporarily downloaded to your machine. This command is used '
-      'to upload it as a Kubernetes secret. After it is uploaded the json '
-      'file should be deleted from your local machine.')
+                                            parents=[parent_parser], help='Creates a |secret| object in the '
+                                                                          'cluster to store the private key for the ReportMaster\'s '
+                                                                          'service account. This is the credential that allows the ReportMaster '
+                                                                          'to export reports to Google Cloud Storage. The service account and '
+                                                                          'private key must first be created manually through the Google Cloud '
+                                                                          'console for the relevant project. The service account must separately '
+                                                                          'be granted write permission to any Google Cloud Storage bucket to '
+                                                                          'which Cobalt will export reports. Then the private key json file '
+                                                                          'should be temporarily downloaded to your machine. This command is used '
+                                                                          'to upload it as a Kubernetes secret. After it is uploaded the json '
+                                                                          'file should be deleted from your local machine.')
   sub_parser.set_defaults(func=_deploy_upload_service_account_key)
   _add_gke_deployment_args(sub_parser, cluster_settings)
   sub_parser.add_argument('--service_account_key_json',
-      help='Path to the private key json file to upload. Required.')
+                          help='Path to the private key json file to upload. Required.')
 
   sub_parser = deploy_subparsers.add_parser('kube_ui',
-      parents=[parent_parser], help='Launches the kubernetes ui.')
+                                            parents=[parent_parser], help='Launches the kubernetes ui.')
   sub_parser.set_defaults(func=_deploy_kube_ui)
   _add_gke_deployment_args(sub_parser, cluster_settings)
 
-  args = parser.parse_args()
+  return args0, parser.parse_args(args)
+
+
+def main():
+  if not sys.platform.startswith('linux'):
+    print 'Only linux is supported!'
+    return 1
+
+  args0, args = parse_args(sys.argv[1:])
   global _verbose_count
   _verbose_count = args.verbose_count
   _initLogging(_verbose_count)
