@@ -1,16 +1,6 @@
-// Copyright 2017 The Fuchsia Authors
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//    http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+// Copyright 2017 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 
 #include "util/encrypted_message_util.h"
 
@@ -18,6 +8,7 @@
 #include <utility>
 
 #include "./encrypted_message.pb.h"
+#include "./key.pb.h"
 #include "./observation.pb.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
 #include "third_party/tink/cc/cleartext_keyset_handle.h"
@@ -33,6 +24,9 @@
 namespace cobalt {
 namespace util {
 
+const char kShufflerContextInfo[] = "cobalt-1.0-shuffler";
+const char kAnalyzerContextInfo[] = "cobalt-1.0-analyzer";
+
 using crypto::HybridCipher;
 
 Observation MakeDummyObservation(std::string part_name) {
@@ -40,6 +34,66 @@ Observation MakeDummyObservation(std::string part_name) {
   (*observation.mutable_parts())[part_name] = ObservationPart();
   return observation;
 }
+
+std::string MakeCobaltEncryptionKeyBytes(
+    const std::string& key_bytes, uint32_t key_index,
+    cobalt::CobaltEncryptionKey::KeyPurpose purpose) {
+  cobalt::CobaltEncryptionKey key;
+  key.set_serialized_key(key_bytes);
+  key.set_key_index(key_index);
+  key.set_purpose(purpose);
+  std::string cobalt_key_bytes;
+  EXPECT_TRUE(key.SerializeToString(&cobalt_key_bytes));
+  return cobalt_key_bytes;
+}
+
+class EncryptedMessageMakerTest : public ::testing::Test {
+ public:
+  std::string GetPublicKeysetBytes() const {
+    // Get the keyset protobuf message itself.
+    const google::crypto::tink::Keyset public_keyset =
+        ::crypto::tink::CleartextKeysetHandle::GetKeyset(
+            *GetPublicKeysetHandle());
+    EXPECT_EQ(1, public_keyset.key_size());
+
+    // Serialize and encode the public keyset.
+    std::string public_keyset_bytes;
+    EXPECT_TRUE(public_keyset.SerializeToString(&public_keyset_bytes));
+    return public_keyset_bytes;
+  }
+
+  std::string Decrypt(const std::string& ciphertext,
+                      const std::string& context_info) {
+    // Obtain a decrypter to be able to check the encrypted dummy observation.
+    auto decrypter_result =
+        keyset_handle_->GetPrimitive<::crypto::tink::HybridDecrypt>();
+    EXPECT_TRUE(decrypter_result.ok());
+    auto decrypter = std::move(decrypter_result.ValueOrDie());
+    auto decrypted_result = decrypter->Decrypt(ciphertext, context_info);
+    EXPECT_TRUE(decrypted_result.ok());
+    return decrypted_result.ValueOrDie();
+  }
+
+ protected:
+  void SetUp() {
+    auto status = ::crypto::tink::HybridConfig::Register();
+    EXPECT_TRUE(status.ok());
+
+    auto keyset_handle_result = ::crypto::tink::KeysetHandle::GenerateNew(
+        ::crypto::tink::HybridKeyTemplates::EciesP256HkdfHmacSha256Aes128Gcm());
+    EXPECT_TRUE(keyset_handle_result.ok());
+    keyset_handle_ = std::move(keyset_handle_result.ValueOrDie());
+  }
+
+ private:
+  std::unique_ptr<::crypto::tink::KeysetHandle> GetPublicKeysetHandle() const {
+    auto public_keyset_handle_result = keyset_handle_->GetPublicKeysetHandle();
+    EXPECT_TRUE(public_keyset_handle_result.ok());
+    return std::move(public_keyset_handle_result.ValueOrDie());
+  }
+
+  std::unique_ptr<::crypto::tink::KeysetHandle> keyset_handle_;
+};
 
 // Tests the use of the no-encryption option.
 TEST(EncryptedMessageUtilTest, NoEncryption) {
@@ -216,6 +270,35 @@ TEST(HybridTinkEncryptedMessageMaker, Encrypt) {
   EXPECT_TRUE(observation.ParseFromString(decrypted_result.ValueOrDie()));
 
   EXPECT_EQ(1u, observation.parts().count(expected));
+}
+
+TEST_F(EncryptedMessageMakerTest, EncryptObservation) {
+  uint32_t key_index = 1;
+  auto key_bytes = MakeCobaltEncryptionKeyBytes(
+      GetPublicKeysetBytes(), key_index, cobalt::CobaltEncryptionKey::ANALYZER);
+  auto encrypted_message_maker_or_status =
+      EncryptedMessageMaker::MakeEncryptedMessageMakerForObservations(
+          key_bytes);
+  EXPECT_TRUE(encrypted_message_maker_or_status.ok());
+
+  auto maker = std::move(encrypted_message_maker_or_status.ValueOrDie());
+  std::string part_name = "part_name";
+  auto observation = MakeDummyObservation(part_name);
+
+  EncryptedMessage encrypted_message;
+  EXPECT_TRUE(maker->Encrypt(observation, &encrypted_message));
+
+  EXPECT_TRUE(encrypted_message.public_key_fingerprint().empty());
+  EXPECT_EQ(EncryptedMessage::NONE, encrypted_message.scheme());
+  EXPECT_EQ(key_index, encrypted_message.key_index());
+
+  std::string decrypted =
+      Decrypt(encrypted_message.ciphertext(), kAnalyzerContextInfo);
+  observation.Clear();
+
+  EXPECT_EQ(0u, observation.parts().count(part_name));
+  EXPECT_TRUE(observation.ParseFromString(decrypted));
+  EXPECT_EQ(1u, observation.parts().count(part_name));
 }
 
 }  // namespace util
