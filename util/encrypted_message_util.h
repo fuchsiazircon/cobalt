@@ -76,6 +76,9 @@ class EncryptedMessageMaker {
   static statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
   MakeHybridTinkForEnvelopes(const std::string& public_keyset_base64);
 
+  static statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
+  MakeEncryptedMessageMaker(const std::string& cobalt_encryption_key_base64);
+
   virtual ~EncryptedMessageMaker() = default;
 };
 
@@ -85,7 +88,7 @@ class HybridTinkEncryptedMessageMaker : public EncryptedMessageMaker {
  public:
   HybridTinkEncryptedMessageMaker(
       std::unique_ptr<::crypto::tink::HybridEncrypt> encrypter,
-      const std::string& context_info);
+      const std::string& context_info, uint32_t key_index);
 
   bool Encrypt(const google::protobuf::MessageLite& message,
                EncryptedMessage* encrypted_message) const;
@@ -97,6 +100,7 @@ class HybridTinkEncryptedMessageMaker : public EncryptedMessageMaker {
  private:
   std::unique_ptr<::crypto::tink::HybridEncrypt> encrypter_;
   std::string context_info_;
+  uint32_t key_index_;
 };
 
 // HybridEcdhEncryptedMessageMaker is an implementation of

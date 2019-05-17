@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "./encrypted_message.pb.h"
+#include "./key.pb.h"
 #include "./logging.h"
 #include "google/protobuf/message_lite.h"
 #include "third_party/tink/cc/hybrid/hybrid_config.h"
@@ -35,7 +36,8 @@ Status StatusFromTinkStatus(::crypto::tink::util::Status tink_status) {
 
 statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
 MakeHybridTinkEncryptedMessageMaker(const std::string& public_keyset_base64,
-                                    const std::string& context_info) {
+                                    const std::string& context_info,
+                                    uint32_t key_index = 0) {
   if (public_keyset_base64.empty()) {
     return Status(INVALID_ARGUMENT, "EncryptedMessageMaker: Empty key.");
   }
@@ -65,7 +67,7 @@ MakeHybridTinkEncryptedMessageMaker(const std::string& public_keyset_base64,
 
   std::unique_ptr<EncryptedMessageMaker> maker(
       new HybridTinkEncryptedMessageMaker(
-          std::move(primitive_result.ValueOrDie()), context_info));
+          std::move(primitive_result.ValueOrDie()), context_info, key_index));
 
   return maker;
 }
@@ -76,6 +78,42 @@ EncryptedMessageMaker::MakeUnencrypted() {
   VLOG(5) << "WARNING: encryption_scheme is NONE. Cobalt data will not be "
              "encrypted!";
   return std::make_unique<UnencryptedMessageMaker>();
+}
+
+statusor::StatusOr<std::unique_ptr<EncryptedMessageMaker>>
+EncryptedMessageMaker::MakeEncryptedMessageMaker(
+    const std::string& cobalt_encryption_key_base64) {
+  std::string cobalt_encryption_key_bytes;
+  if (!crypto::Base64Decode(cobalt_encryption_key_base64,
+                            &cobalt_encryption_key_bytes)) {
+    return Status(INVALID_ARGUMENT,
+                  "EncryptedMessageMaker: Invalid base64-encoded key.");
+  }
+
+  cobalt::CobaltEncryptionKey cobalt_encryption_key;
+  if (!cobalt_encryption_key.ParseFromString(cobalt_encryption_key_bytes)) {
+    return Status(INVALID_ARGUMENT,
+                  "EncryptedMessageMaker: Invalid Cobalt encryption key.");
+  }
+
+  if (cobalt_encryption_key.key_index() == 0) {
+    return Status(INVALID_ARGUMENT, "EncryptedMessageMaker: Invalid Cobalt key_index in key: 0.");
+  }
+
+  std::string context_info;
+  switch (cobalt_encryption_key.purpose()) {
+    case cobalt::CobaltEncryptionKey::SHUFFLER:
+      context_info = kShufflerContextInfo;
+      break;
+    case cobalt::CobaltEncryptionKey::ANALYZER:
+      context_info = kAnalyzerContextInfo;
+      break;
+    default:
+      return Status(INVALID_ARGUMENT,
+          "EncryptedMessageMaker: Invalid Cobalt key purpose.");
+  }
+
+  return MakeHybridTinkEncryptedMessageMaker(cobalt_encryption_key.serialized_key(), context_info, cobalt_encryption_key.key_index());
 }
 
 // TODO(azani): Delete when we stop using it.
@@ -112,8 +150,10 @@ EncryptedMessageMaker::MakeHybridEcdh(const std::string& public_key_pem) {
 
 HybridTinkEncryptedMessageMaker::HybridTinkEncryptedMessageMaker(
     std::unique_ptr<::crypto::tink::HybridEncrypt> encrypter,
-    const std::string& context_info)
-    : encrypter_(std::move(encrypter)), context_info_(context_info) {}
+    const std::string& context_info, uint32_t key_index)
+    : encrypter_(std::move(encrypter)),
+      context_info_(context_info),
+      key_index_(key_index) {}
 
 bool HybridTinkEncryptedMessageMaker::Encrypt(
     const google::protobuf::MessageLite& message,
@@ -135,7 +175,11 @@ bool HybridTinkEncryptedMessageMaker::Encrypt(
     return false;
   }
   encrypted_message->set_ciphertext(encrypted_result.ValueOrDie());
-  encrypted_message->set_scheme(EncryptedMessage::HYBRID_TINK);
+  if (key_index_ == 0) {
+    encrypted_message->set_scheme(EncryptedMessage::HYBRID_TINK);
+  } else {
+    encrypted_message->set_key_index(key_index_);
+  }
 
   return true;
 }
