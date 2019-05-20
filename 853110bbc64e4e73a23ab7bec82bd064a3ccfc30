@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4084ac3e_7f3d86d7",
+        "filename": "config/config_parser/src/config_parser/config_parser.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-05-20T18:29:47Z",
+      "side": 1,
+      "message": "Should we take this opportunity to rename this package to registry_parser?",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "853110bbc64e4e73a23ab7bec82bd064a3ccfc30",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a18b0cd4_fd32c602",
+        "filename": "config/config_parser/src/source_generator/dep.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-05-20T18:29:47Z",
+      "side": 1,
+      "message": "It feels weird to me that this ended up in the source_generator package. Not 100% sure where a better location would be, so feel free to leave it as is.",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 24
+      },
+      "revId": "853110bbc64e4e73a23ab7bec82bd064a3ccfc30",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
