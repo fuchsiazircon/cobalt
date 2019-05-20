@@ -22,6 +22,30 @@
       "revId": "f6c6b9aacbc4272c8639ee102b3a357a6d7ddd8b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c658cf49_934b2b62",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-05-20T16:10:20Z",
+      "side": 1,
+      "message": "From my understanding I don\u0027t think there are any plans to make changes \"semantic\" other than by convention. I\u0027ve spoken in the past with people about adding the concept of a privacy level to a channel\u0027s metadata, but without this, this is as close as we can reasonably get. for context, this was started in response to CB-308.",
+      "parentUuid": "d6da6359_38ea52ef",
+      "range": {
+        "startLine": 331,
+        "startChar": 7,
+        "endLine": 331,
+        "endChar": 23
+      },
+      "revId": "f6c6b9aacbc4272c8639ee102b3a357a6d7ddd8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
