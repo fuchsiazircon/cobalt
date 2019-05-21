@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "./logging.h"
+#include "./tracing.h"
 
 namespace cobalt {
 namespace logger {
@@ -17,12 +18,14 @@ using ::cobalt::encoder::ObservationStoreWriterInterface;
 Status ObservationWriter::WriteObservation(
     const Observation2 &observation,
     std::unique_ptr<ObservationMetadata> metadata) const {
+  TRACE_DURATION("cobalt_core", "ObservationWriter::WriteObservation");
   auto encrypted_observation = std::make_unique<EncryptedMessage>();
   if (!observation_encrypter_->Encrypt(observation,
                                        encrypted_observation.get())) {
     LOG(ERROR) << "Encryption of an Observation failed.";
     return kOther;
   }
+
   auto store_status = observation_store_->AddEncryptedObservation(
       std::move(encrypted_observation), std::move(metadata));
   if (store_status != ObservationStoreWriterInterface::kOk) {
