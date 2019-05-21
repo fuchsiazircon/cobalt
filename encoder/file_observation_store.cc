@@ -2,12 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "encoder/file_observation_store.h"
+
 #include <ctime>
 #include <regex>
 #include <utility>
 
 #include "./logging.h"
-#include "encoder/file_observation_store.h"
+#include "./tracing.h"
 #include "encoder/file_observation_store_internal.pb.h"
 #include "third_party/protobuf/src/google/protobuf/util/delimited_message_util.h"
 
@@ -75,7 +77,12 @@ FileObservationStore::FileObservationStore(size_t max_bytes_per_observation,
 ObservationStore::StoreStatus FileObservationStore::AddEncryptedObservation(
     std::unique_ptr<EncryptedMessage> message,
     std::unique_ptr<ObservationMetadata> metadata) {
+  TRACE_DURATION("cobalt_core",
+                 "FileObservationStore::AddEncryptedObservation");
   auto fields = protected_fields_.lock();
+
+  TRACE_DURATION("cobalt_core",
+                 "FileObservationStore::AddEncryptedObservation (locked)");
 
   auto active_file = GetActiveFile(&fields);
   if (active_file == nullptr) {
@@ -109,6 +116,7 @@ ObservationStore::StoreStatus FileObservationStore::AddEncryptedObservation(
 
   if (!fields->metadata_written ||
       metadata_str != fields->last_written_metadata) {
+    TRACE_DURATION("cobalt_core", "Write metadata to store");
     VLOG(5) << name_ << ": Writing observation metadata.";
     ObservationStoreRecord stored_metadata;
     stored_metadata.mutable_meta_data()->Swap(metadata.get());
@@ -122,13 +130,16 @@ ObservationStore::StoreStatus FileObservationStore::AddEncryptedObservation(
     fields->last_written_metadata = metadata_str;
   }
 
-  ObservationStoreRecord stored_message;
-  stored_message.mutable_encrypted_observation()->Swap(message.get());
-  if (!google::protobuf::util::SerializeDelimitedToZeroCopyStream(
-          stored_message, active_file)) {
-    LOG(WARNING) << "Unable to write encrypted_observation to `"
-                 << active_file_name_ << "`";
-    return kWriteFailed;
+  {
+    TRACE_DURATION("cobalt_core", "Write encrypted observation to store");
+    ObservationStoreRecord stored_message;
+    stored_message.mutable_encrypted_observation()->Swap(message.get());
+    if (!google::protobuf::util::SerializeDelimitedToZeroCopyStream(
+            stored_message, active_file)) {
+      LOG(WARNING) << "Unable to write encrypted_observation to `"
+                   << active_file_name_ << "`";
+      return kWriteFailed;
+    }
   }
 
   if (active_file->ByteCount() >= (int64_t)max_bytes_per_envelope_) {
