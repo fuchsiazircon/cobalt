@@ -117,6 +117,10 @@ class Logger : public LoggerInterface {
   Status LogCustomEvent(uint32_t metric_id,
                         EventValuesPtr event_values) override;
 
+  void LoggerCalledLogCobaltEvents();
+  void PauseInternalLogging();
+  void ResumeInternalLogging();
+
  private:
   friend class EventLogger;
   friend class LoggerTest;
