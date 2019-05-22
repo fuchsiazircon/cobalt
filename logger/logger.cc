@@ -385,6 +385,9 @@ Status Logger::LogCustomEvent(uint32_t metric_id, EventValuesPtr event_values) {
   return event_logger->Log(metric_id, MetricDefinition::CUSTOM, &event_record);
 }
 
+void Logger::StartBatchLog() { internal_metrics_->PauseLogging(); }
+void Logger::EndBatchLog() { internal_metrics_->ResumeLogging(); }
+
 //////////////////// EventLogger method implementations ////////////////////////
 
 std::string EventLogger::TraceEvent(Event* event) {
