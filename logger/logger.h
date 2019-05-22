@@ -117,6 +117,9 @@ class Logger : public LoggerInterface {
   Status LogCustomEvent(uint32_t metric_id,
                         EventValuesPtr event_values) override;
 
+  void StartBatchLog();
+  void EndBatchLog();
+
  private:
   friend class EventLogger;
   friend class LoggerTest;
