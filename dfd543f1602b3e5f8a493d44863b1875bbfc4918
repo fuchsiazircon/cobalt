@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb9d8a84_3d73ea41",
+        "filename": "logger/internal_metrics_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-05-22T21:58:34Z",
+      "side": 1,
+      "message": "FakeLogger is the usual name for this.",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "dfd543f1602b3e5f8a493d44863b1875bbfc4918",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82305870_777c29fc",
+        "filename": "logger/internal_metrics_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-05-22T21:58:34Z",
+      "side": 1,
+      "message": "How hard would it be to also test this in logger_test? Is it worth it?",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 10
+      },
+      "revId": "dfd543f1602b3e5f8a493d44863b1875bbfc4918",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "800fc6a3_7d881c75",
+        "filename": "logger/logger.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-05-22T21:58:34Z",
+      "side": 1,
+      "message": "I think Pause/ResumeInternalLogging() would be better.\nAlso add comments please.\n\nQuestion: Is there a mechanism to allow a single internal event to be logged so we can count the number of times that LogCobaltEvents() is invoked if we wish to?",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 20
+      },
+      "revId": "dfd543f1602b3e5f8a493d44863b1875bbfc4918",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
