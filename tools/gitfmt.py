@@ -87,6 +87,7 @@ class FormattingSession(object):
         Formatter([".h", ".cc"], ["clang-format", "-i", "-style=google"]),
         Formatter([".go"], ["gofmt", "-w"]),
         Formatter([".gn"], ["gn", "format", "--in-place"]),
+        Formatter([".proto"], ["clang-format", "-i", "-style=google"]),
         Formatter([".py"], ["pyformat", "-i"]),
     ]
     # _formatted is number of files that were succesfully formatted.
