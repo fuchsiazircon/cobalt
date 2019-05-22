@@ -117,6 +117,17 @@ class Logger : public LoggerInterface {
   Status LogCustomEvent(uint32_t metric_id,
                         EventValuesPtr event_values) override;
 
+  // Logs to the Cobalt's internal metrics that a call to LogCobaltEvents was
+  // made.
+  void LoggerCalledLogCobaltEvents();
+
+  // Pauses Cobalt's internal metrics collection, to avoid additional latency
+  // when logging many metrics in a row.
+  void PauseInternalLogging();
+
+  // Resumes Cobalt's internal metrics collection.
+  void ResumeInternalLogging();
+
  private:
   friend class EventLogger;
   friend class LoggerTest;
