@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05bd0efb_0921bbdb",
+        "filename": "logger/internal_metrics.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-05-23T22:56:23Z",
+      "side": 1,
+      "message": "Why \"should\" instead of \"will\"?",
+      "range": {
+        "startLine": 26,
+        "startChar": 69,
+        "endLine": 26,
+        "endChar": 76
+      },
+      "revId": "dbdaebd2ebebf4df49dbd8a7f02861cbd2734d4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "086b8769_e173fbbf",
+        "filename": "logger/logger.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-05-23T22:56:23Z",
+      "side": 1,
+      "message": "Would it be possible to remove this method and have the party that would have invoked this method instead invoke\ninternal_metrics_-\u003eLoggerCalled(LoggerMethod::LogCobaltEvents)? I think that would be better if it is possible.\nThe reason I think it would be better is that this method and its purpose are a little obscure, convoluted and special-casey from the point-of-view of this interface.",
+      "range": {
+        "startLine": 122,
+        "startChar": 7,
+        "endLine": 122,
+        "endChar": 37
+      },
+      "revId": "dbdaebd2ebebf4df49dbd8a7f02861cbd2734d4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d15bf4c_871ac4d7",
+        "filename": "logger/logger.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-05-23T22:56:23Z",
+      "side": 1,
+      "message": "I think it would be better to drop this clause. That is your current reason for implementing this.",
+      "range": {
+        "startLine": 124,
+        "startChar": 48,
+        "endLine": 125,
+        "endChar": 40
+      },
+      "revId": "dbdaebd2ebebf4df49dbd8a7f02861cbd2734d4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
