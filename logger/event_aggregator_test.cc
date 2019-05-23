@@ -154,9 +154,11 @@ class EventAggregatorTest : public ::testing::Test {
   }
 
   Status GenerateObservations(uint32_t final_day_index_utc,
-                              uint32_t final_day_index_local = 0u) {
+                              uint32_t final_day_index_local = 0u,
+                              uint32_t customer_id = 0u,
+                              uint32_t project_id = 0u) {
     return event_aggregator_->GenerateObservationsNoWorker(
-        final_day_index_utc, final_day_index_local);
+        final_day_index_utc, final_day_index_local, customer_id, project_id);
   }
 
   Status GarbageCollect(uint32_t day_index_utc, uint32_t day_index_local = 0u) {
@@ -1095,10 +1097,46 @@ TEST_F(EventAggregatorTest, GenerateObservationsTwice) {
       &observations, testing::all_report_types::kExpectedAggregationParams,
       observation_store_.get(), update_recipient_.get()));
   // Check that no Observations are generated when GenerateObservations is
-  // called for the currentday index for the second time.
+  // called for the current day index for the second time.
   ResetObservationStore();
   EXPECT_EQ(kOK, GenerateObservations(current_day_index));
   EXPECT_EQ(0u, observation_store_->messages_received.size());
+}
+
+TEST_F(EventAggregatorTest, GenerateObservationsForCustomerAndProject) {
+  // Provide the all_report_types test registry to the EventAggregator.
+  auto project_context =
+      GetTestProject(testing::all_report_types::kCobaltRegistryBase64);
+  EXPECT_EQ(kOK, event_aggregator_->UpdateAggregationConfigs(*project_context));
+  auto current_day_index = CurrentDayIndex();
+  // Generate locally aggregated Observations for the current day index, for a
+  // non-existant customer ID. This should return a success status but not
+  // generate any observations.
+  EXPECT_EQ(kOK,
+            GenerateObservations(current_day_index, current_day_index,
+                                 testing::all_report_types::kCustomerId + 1,
+                                 testing::all_report_types::kProjectId));
+  EXPECT_EQ(0u, observation_store_->messages_received.size());
+  // Generate locally aggregated Observations for the current day index, for a
+  // non-existant project ID. This should return a success status but not
+  // generate any observations.
+  ResetObservationStore();
+  EXPECT_EQ(kOK,
+            GenerateObservations(current_day_index, current_day_index,
+                                 testing::all_report_types::kCustomerId,
+                                 testing::all_report_types::kProjectId + 1));
+
+  EXPECT_EQ(0u, observation_store_->messages_received.size());
+  // Generate locally aggregated Observations for the current day index, for the
+  // customer and project ID of the all_report_types test project. This should
+  // produce the same result as GenerateObservationsNoEvents.
+  EXPECT_EQ(kOK, GenerateObservations(current_day_index, current_day_index,
+                                      testing::all_report_types::kCustomerId,
+                                      testing::all_report_types::kProjectId));
+  std::vector<Observation2> observations(0);
+  EXPECT_TRUE(FetchAggregatedObservations(
+      &observations, testing::all_report_types::kExpectedAggregationParams,
+      observation_store_.get(), update_recipient_.get()));
 }
 
 // Tests that the LocalAggregateStore is updated as expected when

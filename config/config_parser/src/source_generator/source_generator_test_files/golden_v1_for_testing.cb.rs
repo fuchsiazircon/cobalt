@@ -2,6 +2,10 @@
 // YAML in the cobalt_config repository. Edit the YAML there to make changes.
 pub const CUSTOMER_NAME: &str = "customer";
 pub const PROJECT_NAME: &str = "project";
+
+pub const CUSTOMER_ID: u32 = 10;
+pub const PROJECT_ID: u32 = 5;
+
 // Metric ID Constants
 // the_metric_name
 pub const THE_METRIC_NAME_METRIC_ID: u32 = 100;

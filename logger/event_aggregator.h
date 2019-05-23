@@ -180,7 +180,9 @@ class EventAggregator {
   // This method is intended for use in tests which require a single thread to
   // both log events to and generate Observations from an EventAggregator.
   Status GenerateObservationsNoWorker(uint32_t final_day_index_utc,
-                                      uint32_t final_day_index_local = 0u);
+                                      uint32_t final_day_index_local = 0u,
+                                      uint32_t customer_id = 0u,
+                                      uint32_t project_id = 0u);
 
  private:
   friend class LoggerTest;
@@ -232,7 +234,10 @@ class EventAggregator {
 
   // Generates one or more Observations for all of the registered locally
   // aggregated reports known to this EventAggregator, for rolling windows
-  // ending on specified day indices.
+  // ending on specified day indices. If a nonzero customer and/or project ID is
+  // passed, then Observations will be generated only for reports belonging to
+  // that customer and/or project. Nonzero values for these arguments should
+  // only be passed by tests.
   //
   // Each MetricDefinition specifies a time zone policy, which determines the
   // day index for which an Event associated with that MetricDefinition is
@@ -258,7 +263,9 @@ class EventAggregator {
   // Observations are not generated for aggregation windows larger than
   // |kMaxAllowedAggregationWindowSize|.
   Status GenerateObservations(uint32_t final_day_index_utc,
-                              uint32_t final_day_index_local = 0u);
+                              uint32_t final_day_index_local = 0u,
+                              uint32_t customer_id = 0u,
+                              uint32_t project_id = 0u);
 
   // Logs a numeric value to the LocalAggregateStore by adding |value| to the
   // current daily aggregate in the bucket indexed by |report_key|, |day_index|,

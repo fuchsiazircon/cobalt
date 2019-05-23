@@ -4,6 +4,10 @@
 
 const char kCustomerName[] = "customer";
 const char kProjectName[] = "project";
+
+const uint32_t kCustomerId = 10;
+const uint32_t kProjectId = 5;
+
 // Metric ID Constants
 // the_metric_name
 const uint32_t kTheMetricNameMetricId = 100;

@@ -427,13 +427,15 @@ Status EventAggregator::LogNumericEvent(const std::string& report_key,
 }
 
 Status EventAggregator::GenerateObservationsNoWorker(
-    uint32_t final_day_index_utc, uint32_t final_day_index_local) {
+    uint32_t final_day_index_utc, uint32_t final_day_index_local,
+    uint32_t customer_id, uint32_t project_id) {
   if (worker_thread_.joinable()) {
     LOG(ERROR) << "GenerateObservationsNoWorker() was called while "
                   "worker thread was running.";
     return kOther;
   }
-  return GenerateObservations(final_day_index_utc, final_day_index_local);
+  return GenerateObservations(final_day_index_utc, final_day_index_local,
+                              customer_id, project_id);
 }
 
 Status EventAggregator::BackUpLocalAggregateStore() {
@@ -658,7 +660,9 @@ Status EventAggregator::GarbageCollect(uint32_t day_index_utc,
 }
 
 Status EventAggregator::GenerateObservations(uint32_t final_day_index_utc,
-                                             uint32_t final_day_index_local) {
+                                             uint32_t final_day_index_local,
+                                             uint32_t customer_id,
+                                             uint32_t project_id) {
   if (final_day_index_local == 0u) {
     final_day_index_local = final_day_index_utc;
   }
@@ -673,6 +677,12 @@ Status EventAggregator::GenerateObservations(uint32_t final_day_index_utc,
   auto local_aggregate_store = CopyLocalAggregateStore();
   for (auto pair : local_aggregate_store.by_report_key()) {
     const auto& config = pair.second.aggregation_config();
+    if (customer_id != 0 && customer_id != config.project().customer_id()) {
+      continue;
+    }
+    if (project_id != 0 && project_id != config.project().project_id()) {
+      continue;
+    }
 
     const auto& metric = config.metric();
     auto metric_ref = MetricRef(&config.project(), &metric);

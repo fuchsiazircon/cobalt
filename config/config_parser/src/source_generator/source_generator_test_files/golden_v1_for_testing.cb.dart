@@ -2,6 +2,12 @@
 // YAML in the cobalt_config repository. Edit the YAML there to make changes.
 const String customerName = 'customer';
 const String projectName = 'project';
+
+// ignore: constant_identifier_names
+const int customerId = 10;
+// ignore: constant_identifier_names
+const int projectId = 5;
+
 // Metric ID Constants
 // the_metric_name
 // ignore: constant_identifier_names

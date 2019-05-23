@@ -82,7 +82,7 @@ YAML in the cobalt_config repository. Edit the YAML there to make changes.`)
 //
 // For a metric named "SingleString" the constant would be kSingleStringMetricId
 // For a report named "Test" the constant would be kTestReportId
-// For an encoding named "Forculus" the canstant would be kForculusEncodingId
+// For an encoding named "Forculus" the constant would be kForculusEncodingId
 func (so *sourceOutputter) writeIdConstants(constType string, entries map[uint32]string) {
 	if len(entries) == 0 {
 		return
@@ -172,7 +172,7 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 	if len(c.Customers) > 1 || len(c.Customers[0].Projects) > 1 {
 		return fmt.Errorf("Cobalt v1.0 output can only be used with a single project config.")
 	}
-	so.writeNames(c)
+	so.writeCustomerAndProjectConstants(c)
 	for _, metric := range c.Customers[0].Projects[0].Metrics {
 		if metric.MetricName != "" {
 			metrics[metric.Id] = metric.MetricName
@@ -207,9 +207,16 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 	return nil
 }
 
-func (so *sourceOutputter) writeNames(c *config.CobaltRegistry) {
+func (so *sourceOutputter) writeCustomerAndProjectConstants(c *config.CobaltRegistry) {
 	so.language.writeStringConstant(so, c.Customers[0].CustomerName, "Customer Name")
 	so.language.writeStringConstant(so, c.Customers[0].Projects[0].ProjectName, "Project Name")
+	if so.forTesting {
+		so.writeLine("")
+		so.language.writeConstInt(so, c.Customers[0].CustomerId, "Customer Id")
+
+		so.language.writeConstInt(so, c.Customers[0].Projects[0].ProjectId, "Project ID")
+		so.writeLine("")
+	}
 }
 
 func (so *sourceOutputter) writeFile(c, filtered *config.CobaltRegistry) error {
