@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be6f34a0_58d6cdc4",
+        "filename": "config/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-05-23T22:17:32Z",
+      "side": 1,
+      "message": "nit: Id",
+      "range": {
+        "startLine": 217,
+        "startChar": 79,
+        "endLine": 217,
+        "endChar": 81
+      },
+      "revId": "4eab12c4f3a675149c89ef21baa7f53a97f609c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "303796b5_43bfdb56",
+        "filename": "logger/event_aggregator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-05-23T22:17:32Z",
+      "side": 1,
+      "message": "Maybe let\u0027s split this between GenerateObservations and GenerateObservationsForProject where the latter generates observations for only one project.",
+      "range": {
+        "startLine": 265,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 56
+      },
+      "revId": "4eab12c4f3a675149c89ef21baa7f53a97f609c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
