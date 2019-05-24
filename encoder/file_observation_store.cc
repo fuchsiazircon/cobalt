@@ -5,6 +5,7 @@
 #include "encoder/file_observation_store.h"
 
 #include <ctime>
+#include <iomanip>
 #include <regex>
 #include <utility>
 
@@ -188,7 +189,8 @@ std::string FileObservationStore::GenerateFinalizedName() const {
                  std::chrono::system_clock::now().time_since_epoch())
                  .count();
   std::stringstream ss;
-  ss << now << "-" << random_int_(random_dev_) << ".data";
+  ss << std::setfill('0') << std::setw(13) << now << "-"
+     << random_int_(random_dev_) << ".data";
   return ss.str();
 }
 
