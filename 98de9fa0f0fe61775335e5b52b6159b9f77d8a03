@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fde0ff10_8dd40899",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-05-24T17:35:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abcea7bc_8e1b39fd",
+      "range": {
+        "startLine": 30,
+        "startChar": 38,
+        "endLine": 30,
+        "endChar": 46
+      },
+      "revId": "98de9fa0f0fe61775335e5b52b6159b9f77d8a03",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51099b70_a870f353",
         "filename": "encoder/file_observation_store.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "98de9fa0f0fe61775335e5b52b6159b9f77d8a03",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead4f07f_fd5d153c",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-05-24T17:35:21Z",
+      "side": 1,
+      "message": "I\u0027ve added logic to truncate the timestamp if its longer than 13 digits.",
+      "parentUuid": "51099b70_a870f353",
+      "range": {
+        "startLine": 188,
+        "startChar": 7,
+        "endLine": 188,
+        "endChar": 10
+      },
+      "revId": "98de9fa0f0fe61775335e5b52b6159b9f77d8a03",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
