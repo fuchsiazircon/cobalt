@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5174f8bf_63a93273",
+        "filename": "logger/logger.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-05-24T15:34:15Z",
+      "side": 1,
+      "message": "Oh, this is fine if you want to do this. But that\u0027s not what I meant. What I meant is that the code in the Fuchsia FIDL service would already have a pointer to the InternalMetrics because the InternalMetrics was constructed in the Fuchsia FIDL service and is owned by it.",
+      "range": {
+        "startLine": 120,
+        "startChar": 19,
+        "endLine": 120,
+        "endChar": 37
+      },
+      "revId": "f8f81a941de418e445b383e095de55fbce84920f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
