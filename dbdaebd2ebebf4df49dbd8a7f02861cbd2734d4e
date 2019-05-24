@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f85833ba_b7eb0c58",
+        "filename": "logger/internal_metrics.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-05-24T15:29:56Z",
+      "side": 1,
+      "message": "Originally I used should because these are virtual methods. That\u0027s not a great reason, so I\u0027ve changed it to will.",
+      "parentUuid": "05bd0efb_0921bbdb",
+      "range": {
+        "startLine": 26,
+        "startChar": 69,
+        "endLine": 26,
+        "endChar": 76
+      },
+      "revId": "dbdaebd2ebebf4df49dbd8a7f02861cbd2734d4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "086b8769_e173fbbf",
         "filename": "logger/logger.h",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c2988ef1_bb284cdf",
+        "filename": "logger/logger.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-05-24T15:29:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "086b8769_e173fbbf",
+      "range": {
+        "startLine": 122,
+        "startChar": 7,
+        "endLine": 122,
+        "endChar": 37
+      },
+      "revId": "dbdaebd2ebebf4df49dbd8a7f02861cbd2734d4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d15bf4c_871ac4d7",
         "filename": "logger/logger.h",
         "patchSetId": 11
@@ -68,6 +116,30 @@
       "revId": "dbdaebd2ebebf4df49dbd8a7f02861cbd2734d4e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1afd8d7a_d7149f3f",
+        "filename": "logger/logger.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-05-24T15:29:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d15bf4c_871ac4d7",
+      "range": {
+        "startLine": 124,
+        "startChar": 48,
+        "endLine": 125,
+        "endChar": 40
+      },
+      "revId": "dbdaebd2ebebf4df49dbd8a7f02861cbd2734d4e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
