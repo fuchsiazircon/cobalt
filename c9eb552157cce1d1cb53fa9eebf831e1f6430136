@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a85911e_0f642412",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-05-24T16:56:25Z",
+      "side": 0,
+      "message": "grammar",
+      "range": {
+        "startLine": 70,
+        "startChar": 41,
+        "endLine": 70,
+        "endChar": 66
+      },
+      "revId": "c9eb552157cce1d1cb53fa9eebf831e1f6430136",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

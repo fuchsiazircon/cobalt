@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abcea7bc_8e1b39fd",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-05-24T16:56:25Z",
+      "side": 1,
+      "message": "Let\u0027s use 10 digits. There is no reason to be stingy here. A quick check with a birthday paradox calculator indicates that 10 digits is more than enough to avoid collision even if there are 1000 finalized files on the same date.",
+      "range": {
+        "startLine": 30,
+        "startChar": 38,
+        "endLine": 30,
+        "endChar": 46
+      },
+      "revId": "98de9fa0f0fe61775335e5b52b6159b9f77d8a03",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51099b70_a870f353",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-05-24T16:56:25Z",
+      "side": 1,
+      "message": "What happens if now is in the far future due to system clock misbehaving?",
+      "range": {
+        "startLine": 188,
+        "startChar": 7,
+        "endLine": 188,
+        "endChar": 10
+      },
+      "revId": "98de9fa0f0fe61775335e5b52b6159b9f77d8a03",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
