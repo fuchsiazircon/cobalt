@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cc20600_710c7162",
+        "filename": "encrypted_message.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-05-29T14:43:09Z",
+      "side": 1,
+      "message": "Can you make the comment the same as the copy in Google 3 please?",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 60
+      },
+      "revId": "ad24bca32538226b43e6ae3e08477a2186606168",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
