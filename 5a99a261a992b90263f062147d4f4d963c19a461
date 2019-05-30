@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "271ac8b3_dcd1a5f9",
+        "filename": "cobaltb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-05-30T21:42:26Z",
+      "side": 1,
+      "message": "dir_path{string}:\n\nThe colon give the formatter the right hints for this.",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 105,
+        "endChar": 24
+      },
+      "revId": "5a99a261a992b90263f062147d4f4d963c19a461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2c6cd5a_7767ee26",
+        "filename": "cobaltb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-05-30T21:42:26Z",
+      "side": 1,
+      "message": "Can you make the quotes consistent here? Switch to double-quotes inside.",
+      "range": {
+        "startLine": 1272,
+        "startChar": 6,
+        "endLine": 1272,
+        "endChar": 79
+      },
+      "revId": "5a99a261a992b90263f062147d4f4d963c19a461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b647a2e9_9c007f13",
+        "filename": "tools/container_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-05-30T21:42:26Z",
+      "side": 1,
+      "message": "colon after arg name.",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 16
+      },
+      "revId": "5a99a261a992b90263f062147d4f4d963c19a461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d91aa8_15f77a3b",
+        "filename": "tools/process_starter.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-05-30T21:42:26Z",
+      "side": 1,
+      "message": "colon after arg name.",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 12
+      },
+      "revId": "5a99a261a992b90263f062147d4f4d963c19a461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab784d95_7fc2ac16",
+        "filename": "tools/test_runner.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-05-30T21:42:26Z",
+      "side": 1,
+      "message": "colons after arg names.",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 73
+      },
+      "revId": "5a99a261a992b90263f062147d4f4d963c19a461",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
