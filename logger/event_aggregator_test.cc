@@ -1063,6 +1063,23 @@ TEST_F(EventAggregatorTest, LogBadEvents) {
                 &bad_event_record));
 }
 
+TEST_F(EventAggregatorTest, RejectMaxUintDayIndex) {
+  // Provide the all_report_types test registry to the EventAggregator.
+  auto project_context =
+      GetTestProject(testing::all_report_types::kCobaltRegistryBase64);
+  EXPECT_EQ(kOK, event_aggregator_->UpdateAggregationConfigs(*project_context));
+  // Check that GenerateObservations returns kInvalidArguments when UINT32_MAX
+  // is passed.
+  EXPECT_EQ(kInvalidArguments, GenerateObservations(UINT32_MAX));
+  EXPECT_EQ(kInvalidArguments, GenerateObservations(0, UINT32_MAX));
+  EXPECT_EQ(kInvalidArguments, GenerateObservations(UINT32_MAX, UINT32_MAX));
+  // Check that GarbageCollect returns kInvalidArguments when UINT32_MAX
+  // is passed.
+  EXPECT_EQ(kInvalidArguments, GarbageCollect(UINT32_MAX));
+  EXPECT_EQ(kInvalidArguments, GarbageCollect(0, UINT32_MAX));
+  EXPECT_EQ(kInvalidArguments, GarbageCollect(UINT32_MAX, UINT32_MAX));
+}
+
 // Tests that EventAggregator::GenerateObservations() returns a positive
 // status and that the expected number of Observations is generated when no
 // Events have been logged to the EventAggregator.

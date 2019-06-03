@@ -605,6 +605,10 @@ Status EventAggregator::GarbageCollect(uint32_t day_index_utc,
   if (day_index_local == 0u) {
     day_index_local = day_index_utc;
   }
+  if (day_index_utc == UINT32_MAX || day_index_local == UINT32_MAX) {
+    LOG(ERROR) << "GarbageCollect: Day index cannot be UINT32_MAX.";
+    return kInvalidArguments;
+  }
   if (std::min(day_index_utc, day_index_local) <
       backfill_days_ + kMaxAllowedAggregationWindowSize) {
     LOG(ERROR) << "GarbageCollect: Day index must be >= backfill_days_ + "
@@ -661,6 +665,11 @@ Status EventAggregator::GenerateObservations(uint32_t final_day_index_utc,
                                              uint32_t final_day_index_local) {
   if (final_day_index_local == 0u) {
     final_day_index_local = final_day_index_utc;
+  }
+  if (final_day_index_utc == UINT32_MAX ||
+      final_day_index_local == UINT32_MAX) {
+    LOG(ERROR) << "GenerateObservations: Day index cannot be UINT32_MAX.";
+    return kInvalidArguments;
   }
   if (std::min(final_day_index_utc, final_day_index_local) <
       backfill_days_ + kMaxAllowedAggregationWindowSize) {
