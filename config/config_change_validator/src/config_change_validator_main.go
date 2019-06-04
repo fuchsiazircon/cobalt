@@ -15,6 +15,7 @@ import (
 	"fmt"
 	"io/ioutil"
 	"regexp"
+	"validator"
 
 	"github.com/golang/glog"
 	"github.com/golang/protobuf/proto"
@@ -56,89 +57,7 @@ func main() {
 	check(err)
 	proto.Unmarshal(data, &n)
 
-	check(CompareConfigs(&old, &n, ignoreCompatChecks))
-}
-
-func CompareConfigs(oldCfg, newCfg *config.CobaltRegistry, ignoreCompatChecks bool) error {
-	oldCustomers := map[string]*config.CustomerConfig{}
-	newCustomers := map[string]*config.CustomerConfig{}
-
-	for _, cust := range oldCfg.Customers {
-		oldCustomers[cust.CustomerName] = cust
-	}
-
-	for _, cust := range newCfg.Customers {
-		newCustomers[cust.CustomerName] = cust
-	}
-
-	for name, oldCust := range oldCustomers {
-		newCust, ok := newCustomers[name]
-		if ok {
-			err := CompareCustomers(oldCust, newCust, ignoreCompatChecks)
-			if err != nil {
-				return fmt.Errorf("for customer named '%s': %v", name, err)
-			}
-		}
-	}
-
-	return nil
-}
-
-func CompareCustomers(oldCfg, newCfg *config.CustomerConfig, ignoreCompatChecks bool) error {
-	oldProjects := map[string]*config.ProjectConfig{}
-	newProjects := map[string]*config.ProjectConfig{}
-
-	for _, proj := range oldCfg.Projects {
-		oldProjects[proj.ProjectName] = proj
-	}
-
-	for _, proj := range newCfg.Projects {
-		newProjects[proj.ProjectName] = proj
-	}
-
-	for name, oldProj := range oldProjects {
-		newProj, ok := newProjects[name]
-		if ok {
-			err := CompareProjects(oldProj, newProj, ignoreCompatChecks)
-			if err != nil {
-				return fmt.Errorf("for project named '%s': %v", name, err)
-			}
-		}
-	}
-
-	return nil
-}
-
-func CompareProjects(oldCfg, newCfg *config.ProjectConfig, ignoreCompatChecks bool) error {
-	oldMetrics := map[string]*config.MetricDefinition{}
-	newMetrics := map[string]*config.MetricDefinition{}
-
-	for _, metric := range oldCfg.Metrics {
-		oldMetrics[metric.MetricName] = metric
-	}
-
-	for _, metric := range newCfg.Metrics {
-		newMetrics[metric.MetricName] = metric
-	}
-
-	for name, oldMetric := range oldMetrics {
-		newMetric, ok := newMetrics[name]
-		if ok {
-			err := CompareMetrics(oldMetric, newMetric, ignoreCompatChecks)
-			if err != nil {
-				return fmt.Errorf("for metric named '%s': %v", name, err)
-			}
-		}
-	}
-
-	// Validation for all metrics.
-	for _, newMetric := range newMetrics {
-		if newMetric.MetaData.AlsoLogLocally {
-			return fmt.Errorf("The parameter also_log_locally is intended only for use on a development machine. This change may not be committed to the central Cobalt metrics registry. Metric `%s.", newMetric.MetricName)
-		}
-	}
-
-	return nil
+	check(validator.CompareConfigs(&old, &n, ignoreCompatChecks))
 }
 
 func CompareMetrics(oldMetric, newMetric *config.MetricDefinition, ignoreCompatChecks bool) error {

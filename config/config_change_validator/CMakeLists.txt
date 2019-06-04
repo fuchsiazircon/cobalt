@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+set(VALIDATOR_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/validator/configs.go)
+
 add_custom_command(OUTPUT ${CONFIG_CHANGE_VALIDATOR_BINARY}
   # Compiles config_change_validator_main and all its dependencies.
   COMMAND ${GO_BIN} build -o ${CONFIG_CHANGE_VALIDATOR_BINARY} config_change_validator_main.go
