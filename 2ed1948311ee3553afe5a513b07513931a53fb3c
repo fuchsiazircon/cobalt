@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0777f5e6_d0334ad0",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-04T05:02:24Z",
+      "side": 1,
+      "message": "Please check if current_day_index_utc \u003d\u003d 0 or current_day_index_local \u003d\u003d 0.",
+      "range": {
+        "startLine": 523,
+        "startChar": 43,
+        "endLine": 523,
+        "endChar": 64
+      },
+      "revId": "2ed1948311ee3553afe5a513b07513931a53fb3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ef1daf6_cb3f3ffe",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-04T05:02:24Z",
+      "side": 1,
+      "message": "GarbageCollect() is a private function. I think it would be better to CHECK fail here:\nCHECK(day_index_utc \u003c UINT32_MAX)\nCHECK(day_index_local \u003c UINT32_MAX)\n\nand then ensure that this method is never invoked with day_index_utc \u003d UINT32_MAX in the public functions that invoke this.\n\nAlso If you LOG(ERROR) and return an error status here won\u0027t that result in log spam on a device where the clock is bad? Won\u0027t we keep trying to perform the operation and it will fail every time and produce many error messages in the logs?",
+      "range": {
+        "startLine": 609,
+        "startChar": 3,
+        "endLine": 609,
+        "endChar": 68
+      },
+      "revId": "2ed1948311ee3553afe5a513b07513931a53fb3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "675f7870_19e1703e",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-04T05:02:24Z",
+      "side": 1,
+      "message": "I think we should replace all comments of this form that occur before a subtraction that involves unsigned ints\nwith CHECKs. So here instead of this comment I would put\nCHECK(final_day_index \u003e\u003d backfill_days_) or CHECK(final_day_index \u003e backfill_days_) whichever is appropriate.",
+      "range": {
+        "startLine": 1010,
+        "startChar": 4,
+        "endLine": 1010,
+        "endChar": 63
+      },
+      "revId": "2ed1948311ee3553afe5a513b07513931a53fb3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
