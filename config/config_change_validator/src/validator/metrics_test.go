@@ -1,0 +1,94 @@
+// Copyright 2019 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package validator
+
+import (
+	"config"
+	"testing"
+)
+
+var metricstests = []struct {
+	name    string
+	o       *config.MetricDefinition
+	n       *config.MetricDefinition
+	isValid bool
+}{
+	{
+		"CompatibleChange", &config.MetricDefinition{}, &config.MetricDefinition{}, true,
+	},
+	{
+		"IncompatibleChange",
+		&config.MetricDefinition{
+			MetricDimensions: []*config.MetricDefinition_MetricDimension{{
+				EventCodes: map[uint32]string{
+					100: "A code",
+				},
+			}},
+		},
+		&config.MetricDefinition{
+			MetricDimensions: []*config.MetricDefinition_MetricDimension{{
+				EventCodes: map[uint32]string{
+					101: "A different code",
+				},
+			}},
+		},
+		false,
+	},
+	{
+		"AnotherIncompatibleChange",
+		&config.MetricDefinition{
+			MetricDimensions: []*config.MetricDefinition_MetricDimension{{
+				EventCodes: map[uint32]string{
+					100: "A code",
+					101: "A second code",
+					102: "A third code",
+					103: "A fourth code",
+				},
+			}},
+		},
+		&config.MetricDefinition{
+			MetricDimensions: []*config.MetricDefinition_MetricDimension{{
+				EventCodes: map[uint32]string{
+					100: "A code",
+					101: "A second code",
+					103: "A fourth code",
+				},
+			}},
+		},
+		false,
+	},
+}
+
+func TestCompareMetrics(t *testing.T) {
+	for _, tt := range metricstests {
+		t.Run(tt.name, func(t *testing.T) {
+			err := CompareMetrics(tt.o, tt.n, false)
+			if err != nil && tt.isValid {
+				t.Errorf("expected valid change, got %v", err)
+			}
+			if err == nil && !tt.isValid {
+				t.Errorf("expected invalid change, but was accepted")
+			}
+
+			if err = CompareMetrics(tt.o, tt.n, true); err != nil {
+				t.Errorf("rejected change when ignoreCompatChecks=true, got %v", err)
+			}
+
+			origMeta := tt.o.MetaData
+			tt.o.MetaData = &config.MetricDefinition_Metadata{}
+			if err = CompareMetrics(tt.o, tt.n, false); err != nil {
+				t.Errorf("rejected change when old.MetaData.MaxReleaseStage=DEBUG, got %v", err)
+			}
+			tt.o.MetaData = origMeta
+
+			origMeta = tt.n.MetaData
+			tt.n.MetaData = &config.MetricDefinition_Metadata{}
+			if err = CompareMetrics(tt.n, tt.n, false); err != nil {
+				t.Errorf("rejected change when new.MetaData.MaxReleaseStage=DEBUG, got %v", err)
+			}
+			tt.n.MetaData = origMeta
+		})
+	}
+}
