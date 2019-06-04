@@ -46,6 +46,30 @@
       "revId": "361fa72dcc9469ccb9887d52da63c2ccfca0c1fc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee9188e2_ef1ebabd",
+        "filename": "config/config_change_validator/src/validator/configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-04T19:05:13Z",
+      "side": 1,
+      "message": "OK, I\u0027ll leave it to you.",
+      "parentUuid": "144b1d60_d6aeef6f",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "361fa72dcc9469ccb9887d52da63c2ccfca0c1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
