@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "5969346c_e2fb2ab7",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-06-04T18:09:32Z",
+      "side": 1,
+      "message": "Ah, good catch, thanks! I agree this is probably why UINT32_MAX is getting into GenerateObservations, sorry I missed it.\n\nQuestion for either of you: what\u0027s an appropriate rate for logging errors when the day index is bad? Is once per hour too often?",
+      "parentUuid": "0777f5e6_d0334ad0",
+      "range": {
+        "startLine": 523,
+        "startChar": 43,
+        "endLine": 523,
+        "endChar": 64
+      },
+      "revId": "2ed1948311ee3553afe5a513b07513931a53fb3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ef1daf6_cb3f3ffe",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 1
