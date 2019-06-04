@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b1e05030_fafd9e9b",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-06-04T19:55:36Z",
+      "side": 1,
+      "message": "Makes sense. A day index of 0 is the only one that should result in an infinite loop, but small nonzero day indices would cause GenerateObservations to return errors, so they\u0027re now also disallowed.",
+      "parentUuid": "c128f4cc_186a0d4c",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 75
+      },
+      "revId": "2ed1948311ee3553afe5a513b07513931a53fb3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0777f5e6_d0334ad0",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "2ed1948311ee3553afe5a513b07513931a53fb3c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc5cef3e_3f54e0da",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-06-04T19:55:36Z",
+      "side": 1,
+      "message": "This version tests whether the current_day_index_utc and current_day_index_local are above a certain threshold (that used to be checked within GenerateObservations and GarbageCollect).\n\nIt\u0027ll try to generate observations once per hour (assuming the clock is increasing at a reasonable rate) and to garbage collect once per day. Errors are logged at the first 10 failures in each case.",
+      "parentUuid": "5969346c_e2fb2ab7",
+      "range": {
+        "startLine": 523,
+        "startChar": 43,
+        "endLine": 523,
+        "endChar": 64
+      },
+      "revId": "2ed1948311ee3553afe5a513b07513931a53fb3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "df6df7bf_2264b6ae",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-06-04T19:55:36Z",
+      "side": 1,
+      "message": "Now CHECKed. Log spam addressed in another comment.\n\nI\u0027m realizing that the way I\u0027m using the default argument of 0 for day_index_local (here and in GenerateObservations) doesn\u0027t make sense in the case where the clock could report a day index of 1, but the higher threshold checked by DoScheduledTasks means that in real usage this function will never receive day_index_local \u003d 0. I\u0027m using the default argument of 0 when calling this function directly in a lot of tests, so I\u0027d like to leave it for now, but I could plan to remove the default value in the future.",
+      "parentUuid": "40ba93cd_162bfbc2",
+      "range": {
+        "startLine": 609,
+        "startChar": 3,
+        "endLine": 609,
+        "endChar": 68
+      },
+      "revId": "2ed1948311ee3553afe5a513b07513931a53fb3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "675f7870_19e1703e",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 1
@@ -139,6 +211,30 @@
       "revId": "2ed1948311ee3553afe5a513b07513931a53fb3c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "601ae51c_1fc6b170",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-06-04T19:55:36Z",
+      "side": 1,
+      "message": "Done. (I left one comment of this form in at line 713, but it\u0027s just informational and I\u0027m not returning an error related to it.)",
+      "parentUuid": "675f7870_19e1703e",
+      "range": {
+        "startLine": 1010,
+        "startChar": 4,
+        "endLine": 1010,
+        "endChar": 63
+      },
+      "revId": "2ed1948311ee3553afe5a513b07513931a53fb3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
