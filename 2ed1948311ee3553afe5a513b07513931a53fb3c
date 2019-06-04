@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c128f4cc_186a0d4c",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-04T17:47:27Z",
+      "side": 1,
+      "message": "This feels like a similar root cause to the issue we were seeing with the FileObservationStore. At boot, current_time may be very small, and as such generate a current_day_index of 0.",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 75
+      },
+      "revId": "2ed1948311ee3553afe5a513b07513931a53fb3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0777f5e6_d0334ad0",
         "filename": "logger/event_aggregator.cc",
         "patchSetId": 1
@@ -36,6 +59,30 @@
       "writtenOn": "2019-06-04T05:02:24Z",
       "side": 1,
       "message": "GarbageCollect() is a private function. I think it would be better to CHECK fail here:\nCHECK(day_index_utc \u003c UINT32_MAX)\nCHECK(day_index_local \u003c UINT32_MAX)\n\nand then ensure that this method is never invoked with day_index_utc \u003d UINT32_MAX in the public functions that invoke this.\n\nAlso If you LOG(ERROR) and return an error status here won\u0027t that result in log spam on a device where the clock is bad? Won\u0027t we keep trying to perform the operation and it will fail every time and produce many error messages in the logs?",
+      "range": {
+        "startLine": 609,
+        "startChar": 3,
+        "endLine": 609,
+        "endChar": 68
+      },
+      "revId": "2ed1948311ee3553afe5a513b07513931a53fb3c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ba93cd_162bfbc2",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-04T17:47:27Z",
+      "side": 1,
+      "message": "I agree, this feels like we\u0027re treating the symptom rather than the cause. Since we\u0027re getting UINT32_MAX as an argument to GarbageCollect because we are getting a day index of 0 in DoScheduledTasks.",
+      "parentUuid": "8ef1daf6_cb3f3ffe",
       "range": {
         "startLine": 609,
         "startChar": 3,
