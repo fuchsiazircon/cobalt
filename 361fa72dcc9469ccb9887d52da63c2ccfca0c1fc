@@ -70,6 +70,30 @@
       "revId": "361fa72dcc9469ccb9887d52da63c2ccfca0c1fc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0427d9fc_653fe6c0",
+        "filename": "config/config_change_validator/src/validator/configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-04T20:51:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee9188e2_ef1ebabd",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "361fa72dcc9469ccb9887d52da63c2ccfca0c1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
