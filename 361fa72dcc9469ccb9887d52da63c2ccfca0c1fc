@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3990d4d4_4838792b",
+        "filename": "config/config_change_validator/src/validator/configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-04T18:55:58Z",
+      "side": 1,
+      "message": "Is it not convenient to have a test for this file?\nAlso, do you want to take the opportunity to replace some instances of \"config\" with \"registry\"?",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "361fa72dcc9469ccb9887d52da63c2ccfca0c1fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
