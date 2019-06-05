@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a956a892_172ce4c2",
+        "filename": "logger/channel_mapper.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-05T21:52:05Z",
+      "side": 1,
+      "message": "Class-level comments please.",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "7531565c979cd07168c56bcc3fd1c692a474f48d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a08c23_bd6a694a",
+        "filename": "logger/channel_mapper.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-05T21:52:05Z",
+      "side": 1,
+      "message": "This constructor requires a comment I think. Something along the lines of:\nConstructs an instance of ChannelMapper in which any of the given channels map to ReleaseStage::DEBUG\nand all other channels map to ReleaseStage::GA.",
+      "range": {
+        "startLine": 20,
+        "startChar": 21,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "7531565c979cd07168c56bcc3fd1c692a474f48d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "463a1bb7_497487eb",
+        "filename": "logger/channel_mapper.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-05T21:52:05Z",
+      "side": 1,
+      "message": "Consider the names ReleaseStage() or ToReleaseStage().",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "7531565c979cd07168c56bcc3fd1c692a474f48d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5eebb1c_7dfe5ce1",
+        "filename": "logger/channel_mapper.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-05T21:52:05Z",
+      "side": 1,
+      "message": "How about if internally we store a map from string to release stage? Perhaps today we have only implemented the one constructor that takes the list of debug_channels but maybe in the future we also implement a more general constructor.",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "7531565c979cd07168c56bcc3fd1c692a474f48d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
