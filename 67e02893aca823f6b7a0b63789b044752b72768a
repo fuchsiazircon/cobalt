@@ -22,6 +22,30 @@
       "revId": "67e02893aca823f6b7a0b63789b044752b72768a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62155172_0d67bf19",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-06-05T01:32:53Z",
+      "side": 1,
+      "message": "Yes, that makes sense. Also added a CHECK that the max window size is positive.",
+      "parentUuid": "f2c90273_2670432c",
+      "range": {
+        "startLine": 717,
+        "startChar": 46,
+        "endLine": 717,
+        "endChar": 71
+      },
+      "revId": "67e02893aca823f6b7a0b63789b044752b72768a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
