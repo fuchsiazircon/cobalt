@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8020eba4_8ef1a6ad",
+        "filename": "logger/channel_mapper.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-06T22:03:09Z",
+      "side": 1,
+      "message": "It seems like you are trying to make it possible to invoke ToReleaseStage() frequently. But I think it should not be necessary to invoke ToReleaseStage() frequently. Instead of this strategy, what if SystemData had a variable: \"ReleaseStage current_stage;\" and a getter current_release_stage(). current_stage would be update within SetChannel() (and also within the constructor that reads from the persistent cache) to set the current_stage to the stage that corresponds to the channel being set.",
+      "range": {
+        "startLine": 48,
+        "startChar": 17,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "542f498bad766b05fbacc7b5f1fc143602a68f4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bd0c2c0_f9f8f101",
+        "filename": "logger/channel_mapper.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-06T22:03:09Z",
+      "side": 1,
+      "message": "I\u0027m confused as to why you want to store the data this way. Why not just store a map from channel name to ReleaseStage? Then just have ToReleaseStage() look-up in that map. Use a hash map so the lookup is constant time.",
+      "range": {
+        "startLine": 52,
+        "startChar": 36,
+        "endLine": 52,
+        "endChar": 42
+      },
+      "revId": "542f498bad766b05fbacc7b5f1fc143602a68f4b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
