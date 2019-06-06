@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cbcc085_b0fa6455",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-06T23:17:54Z",
+      "side": 1,
+      "message": "You probably always want to put these at the top of the function, no?",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "8a83f357ab31ad8b4311d9c44c56939106f9132f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "315e318e_6b3b9134",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-06T23:17:54Z",
+      "side": 1,
+      "message": "Perhaps this is for a later CL, but, elsewhere in Cobalt 1.0 we have made the decision to not support p and q independently but only to support p \u003d 1 - q. Therefore we could change this API to only accept q and not p, not build p_mask at all, and instead use ~q_mask.",
+      "range": {
+        "startLine": 76,
+        "startChar": 19,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "8a83f357ab31ad8b4311d9c44c56939106f9132f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbdf599d_ecc31e69",
+        "filename": "util/crypto_util/random.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-06T23:17:54Z",
+      "side": 1,
+      "message": "A user of this library reading this comment will have no choice but to read the .cc file to see what \"excessive\" means in order to make sure they are using the library correctly. So I would change the comment to:\n\n// |size| must be less than or equal to 256.\n//\n// Returns false to indicate failure.\n\nBut to tell you the truth I think demanding that size not exceed 256 is not really necessary at this layer. If it were me I would skip that check and have this function return void since there are no other modes of failure. But I will leave this to you. If you really want the check that is fine with me.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "8a83f357ab31ad8b4311d9c44c56939106f9132f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed7a4661_b81709d9",
+        "filename": "util/crypto_util/random.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-06T23:17:54Z",
+      "side": 1,
+      "message": "The practice in the libraries in util/crypto, I believe, is to not allocate memory on the heap as a return value but rather to ask the user to pass in a pointer to memory to be filled in. This is in general more flexible and allows the user to decide if they want to use heap or stack allocated memory. So I would change this to\n\nbool RandomBits(float p, byte* buf, std::size_t num_bytes);",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "8a83f357ab31ad8b4311d9c44c56939106f9132f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
