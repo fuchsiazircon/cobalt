@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "./logging.h"
+#include "./tracing.h"
 #include "util/crypto_util/hash.h"
 #include "util/crypto_util/mac.h"
 #include "util/crypto_util/random.h"
@@ -62,10 +63,15 @@ void FlipBits(double p, double q, crypto::Random* random, std::string* data) {
   if (p <= 0.0 && q >= 1.0) {
     return;
   }
+
+  TRACE_DURATION("cobalt_core", "FlipBits", "p", p, "q", q, "sz", data->size());
+  std::unique_ptr<byte[]> p_mask(new byte[data->size()]);
+  std::unique_ptr<byte[]> q_mask(new byte[data->size()]);
+  random->ManyRandomBits(p, p_mask.get(), data->size());
+  random->ManyRandomBits(q, q_mask.get(), data->size());
+
   for (size_t i = 0; i < data->size(); i++) {
-    byte p_mask = random->RandomBits(p);
-    byte q_mask = random->RandomBits(q);
-    data->at(i) = (p_mask & ~data->at(i)) | (q_mask & data->at(i));
+    data->at(i) = (p_mask[i] & ~data->at(i)) | (q_mask[i] & data->at(i));
   }
 }
 
@@ -225,6 +231,7 @@ BasicRapporEncoder::~BasicRapporEncoder() {}
 
 Status BasicRapporEncoder::Encode(const ValuePart& value,
                                   BasicRapporObservation* observation_out) {
+  TRACE_DURATION("cobalt_core", "BasicRapporEncoder::Encode");
   std::string data;
   auto status = InitializeObservationData(&data);
   if (status != kOK) {
