@@ -57,6 +57,29 @@ byte Random::RandomBits(float p) {
   return ret_val;
 }
 
+void Random::ManyRandomBits(float p, byte* buf, std::size_t size) {
+  if (p <= 0.0 || p > 1.0) {
+    return;
+  }
+
+  // threshold is the integer n in the range [0, 2^32] such that
+  // n/2^32 best approximates p.
+  uint64_t threshold =
+      round(static_cast<double>(p) * (static_cast<double>(UINT32_MAX) + 1));
+
+  // For every bit in the output, we need a 32 bit number.
+  std::unique_ptr<uint32_t[]> random_bytes(new uint32_t[8 * size]());
+  RandomBytes(reinterpret_cast<byte*>(random_bytes.get()),
+              8 * size * sizeof(uint32_t));
+  for (std::size_t byte_index = 0; byte_index < size; byte_index++) {
+    buf[byte_index] = 0;
+    for (int i = 0; i < 8; i++) {
+      uint8_t random_bit = (random_bytes[byte_index + i] < threshold);
+      buf[byte_index] |= random_bit << i;
+    }
+  }
+}
+
 }  // namespace crypto
 
 }  // namespace cobalt
