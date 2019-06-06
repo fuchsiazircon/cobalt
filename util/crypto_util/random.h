@@ -32,7 +32,7 @@ class Random {
 
   // Writes |num| bytes of random data from a uniform distribution to buf.
   // The caller must ensure that |buf| has enough space.
-  virtual void RandomBytes(byte *buf, std::size_t num);
+  virtual void RandomBytes(byte* buf, std::size_t num);
 
   // Writes |buf->size()| bytes of random data from a uniform distribution
   // into buf.
@@ -49,6 +49,12 @@ class Random {
   // result is undefined. p will be rounded to the nearest value of the form
   // n/(2^32) where n is an integer in the range [0, 2^32].
   byte RandomBits(float p);
+
+  // Writes 8 * |size| independent random bits to buf. For each bit the
+  // probability of being equal to one is the given p. p must be in the range
+  // [0.0, 1.0] or the result is undefined. p will be rounded to the nearest
+  // value of the form n/(2^32) where n is an integer in the range [0, 2^32].
+  void ManyRandomBits(float p, byte* buf, std::size_t size);
 };
 
 }  // namespace crypto
