@@ -2,17 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//third_party/cobalt_config/metrics_registry.gni")
 import("//third_party/protobuf/proto_library.gni")
-
-metrics_registry("internal_metrics_config") {
-  customer_id = 2147483647
-  project_name = "metrics"
-  namespace = "cobalt.logger"
-
-  generate_binarypb = false
-  generate_cc = true
-}
 
 proto_library("cobalt_local_aggregation_proto") {
   proto_in_dir = "//third_party/cobalt"
@@ -88,7 +78,6 @@ source_set("project_context_factory") {
     "//third_party/cobalt/config:cobalt_registry_proto",
 
     # This is for base64 decoding.
-    "//third_party/cobalt/util/crypto_util",
   ]
 
   public_deps = [
@@ -174,21 +163,6 @@ source_set("logger_interface") {
   ]
 }
 
-source_set("internal_metrics") {
-  sources = [
-    "internal_metrics.cc",
-    "internal_metrics.h",
-  ]
-
-  public_configs = [ "//third_party/cobalt:cobalt_config" ]
-
-  public_deps = [
-    ":internal_metrics_config_cc",
-    ":logger_interface",
-    "//src/lib/fxl",
-  ]
-}
-
 source_set("logger") {
   sources = [
     "logger.cc",
@@ -201,7 +175,6 @@ source_set("logger") {
     ":encoder",
     ":event_aggregator",
     ":event_record",
-    ":internal_metrics",
     ":logger_interface",
     ":observation_writer",
 
@@ -210,6 +183,7 @@ source_set("logger") {
     ":project_context",
     ":status",
     "//third_party/cobalt/config:id",
+    "//third_party/cobalt/util/internal_metrics",
     "//zircon/public/lib/trace",
   ]
 }
@@ -264,26 +238,10 @@ source_set("logger_test") {
   ]
 }
 
-source_set("internal_metrics_test") {
-  testonly = true
-
-  sources = [
-    "internal_metrics_test.cc",
-  ]
-
-  public_deps = [
-    ":cobalt_local_aggregation_proto",
-    ":internal_metrics",
-    ":logger_test_utils",
-    "//third_party/googletest:gtest",
-  ]
-}
-
 group("tests") {
   testonly = true
 
   deps = [
-    ":internal_metrics_test",
     ":logger_test",
   ]
 }

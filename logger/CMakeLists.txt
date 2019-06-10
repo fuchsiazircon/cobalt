@@ -2,14 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-set(INTERNAL_METRICS_CONFIG_H "${CMAKE_CURRENT_BINARY_DIR}/internal_metrics_config.cb.h")
-generate_cobalt_registry_h(
-  CUSTOMER_ID 2147483647
-  PROJECT_NAME metrics
-  NAMESPACE cobalt.logger
-  OUTPUT_FILE "${INTERNAL_METRICS_CONFIG_H}"
-)
-
 add_subdirectory(test_registries)
 
 cobalt_make_protobuf_cpp_lib(local_aggregation_proto_lib
@@ -31,11 +23,6 @@ add_cobalt_dependencies(project_context)
 add_library(observation_writer
             observation_writer.cc)
 add_cobalt_dependencies(observation_writer)
-
-add_library(internal_metrics
-            internal_metrics.cc
-            "${INTERNAL_METRICS_CONFIG_H}")
-add_cobalt_dependencies(internal_metrics)
 
 add_library(event_aggregator
             event_aggregator.cc)
