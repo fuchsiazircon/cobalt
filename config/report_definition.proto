@@ -37,7 +37,7 @@ option go_package = "config";
 // An instance of ReportDefinition is always associated with an instance of
 // MetricDefinition called the owning MetricDefinition.
 message ReportDefinition {
-  // Next id: 16
+  // Next id: 17
 
   // Unique name for this Report within its owning MetricDefinition.
   // The name must obey the syntax of a C variable name and must have length
@@ -446,6 +446,14 @@ message ReportDefinition {
   // Used to specify which additional percentiles to include in the report
   // output.  Each value should be between 0 and 100.
   repeated uint32 percentiles = 15;
+
+  // This field is optional and can be used with any report that supports
+  // multiple dimensions.
+  //
+  // Used to specify which subset of dimensions to aggregate over in a given
+  // report.  Each value should be an existing dimension defined in the
+  // corresponding metric definition.
+  repeated string dimensions = 16;
 
   ///////////////////  Fields used by all metric types ///////////////////
 

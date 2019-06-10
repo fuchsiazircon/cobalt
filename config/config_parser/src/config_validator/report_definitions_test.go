@@ -180,3 +180,26 @@ func TestValidateReportDefinitionForNumericAggregation(t *testing.T) {
 		t.Error("Accepted report definition of type NUMERIC_AGGREGATION with invalid percentiles.")
 	}
 }
+
+// Test dimension filters properly for existing dimesions.
+func TestValidateReportDimensionFilters(t *testing.T) {
+	m := makeValidMetricWithDimension(2)
+	r := makeValidReport()
+
+	// Check that no dimension filters doesn't get rejected.
+	if err := validateDimensionFilters(m, r); err != nil {
+		t.Error("Rejected report with no dimension filter.")
+	}
+
+	// Check that a valid dimension filter doesn't get rejected.
+	r.Dimensions = append(r.Dimensions, "Dimension 1")
+	if err := validateDimensionFilters(m, r); err != nil {
+		t.Errorf("Rejected report with valid dimension filter: \n\tm: %v \n\tr: %v", m.MetricDimensions, r.Dimensions)
+	}
+
+	// Check that an invalid dimension filter does get rejected.
+	r.Dimensions = append(r.Dimensions, "Unknown Dimension")
+	if err := validateDimensionFilters(m, r); err == nil {
+		t.Errorf("Accepted report with invalid dimension filter: \n\tm: %v \n\tr: %v", m.MetricDimensions, r.Dimensions)
+	}
+}

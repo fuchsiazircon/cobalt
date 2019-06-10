@@ -74,6 +74,10 @@ func validateReportDefinitionForMetric(m config.MetricDefinition, r config.Repor
 		return err
 	}
 
+	if err := validateDimensionFilters(m, r); err != nil {
+		return err
+	}
+
 	return nil
 }
 
@@ -219,6 +223,22 @@ func validatePercentiles(r config.ReportDefinition) error {
 			return fmt.Errorf(
 				"Percentiles must be in the range 0-100.  Received value %d for report of type %s.",
 				percentage, r.ReportType)
+		}
+	}
+
+	return nil
+}
+
+// Check that the filtered dimensions exist.
+func validateDimensionFilters(m config.MetricDefinition, r config.ReportDefinition) error {
+	defined_dimensions := make(map[string]bool)
+	for _, dimension := range m.MetricDimensions {
+		defined_dimensions[dimension.Dimension] = true
+	}
+
+	for _, dimension := range r.Dimensions {
+		if !defined_dimensions[dimension] {
+			return fmt.Errorf("Filtering on unknown dimension %s.", dimension)
 		}
 	}
 
