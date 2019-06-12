@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74baf629_e96fe476",
+        "filename": "logger/logger.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-12T05:16:28Z",
+      "side": 1,
+      "message": "Can we please make this\nconst ProjectContext*.\n\nThat should work. If we missed \"const\" somewhere else you may have to add it there.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 16
+      },
+      "revId": "5bc95d1c19bff4f165e1ce2950fd7ab621749209",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
