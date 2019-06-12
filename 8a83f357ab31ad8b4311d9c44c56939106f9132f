@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ff3aed03_99b9289c",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-06-12T01:08:38Z",
+      "side": 1,
+      "message": "I don\u0027t want stats on this function\u0027s execution time to take the fast path into account.",
+      "parentUuid": "6cbcc085_b0fa6455",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "8a83f357ab31ad8b4311d9c44c56939106f9132f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "315e318e_6b3b9134",
         "filename": "algorithms/rappor/rappor_encoder.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "8a83f357ab31ad8b4311d9c44c56939106f9132f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8b6f827_e4dc16fd",
+        "filename": "algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-06-12T01:08:38Z",
+      "side": 1,
+      "message": "Let\u0027s save that for another CL. That would be a saving of ~20us which does not seem like a priority.",
+      "parentUuid": "315e318e_6b3b9134",
+      "range": {
+        "startLine": 76,
+        "startChar": 19,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "8a83f357ab31ad8b4311d9c44c56939106f9132f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "795b83c1_f05affb3",
+        "filename": "util/crypto_util/random.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-06-12T01:08:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbdf599d_ecc31e69",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "8a83f357ab31ad8b4311d9c44c56939106f9132f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed7a4661_b81709d9",
         "filename": "util/crypto_util/random.h",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "8a83f357ab31ad8b4311d9c44c56939106f9132f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6a88909_0ba5602b",
+        "filename": "util/crypto_util/random.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-06-12T01:08:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed7a4661_b81709d9",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "8a83f357ab31ad8b4311d9c44c56939106f9132f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
