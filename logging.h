@@ -8,21 +8,21 @@
 #ifdef HAVE_GLOG
 #include <glog/logging.h>
 
-#define INIT_LOGGING(val) \
-{ \
-  google::InitGoogleLogging(val); \
-  google::InstallFailureSignalHandler(); \
-}
+#define INIT_LOGGING(val)                  \
+  {                                        \
+    google::InitGoogleLogging(val);        \
+    google::InstallFailureSignalHandler(); \
+  }
 
 #elif defined(__Fuchsia__)
-#include "src/lib/fxl/logging.h"
 #include "lib/syslog/cpp/logger.h"
+#include "src/lib/fxl/logging.h"
 
 #define INIT_LOGGING(val)
 
 #define VLOG(verboselevel) FXL_VLOG(verboselevel)
-#define LOG(level) FX_LOGS(level)
-#define LOG_FIRST_N(verboselevel, n) FX_LOGS_FIRST_N(verboselevel, n)
+#define LOG(level) FX_LOGST(level, "core")
+#define LOG_FIRST_N(verboselevel, n) FX_LOGST_FIRST_N(verboselevel, n, "core")
 
 #define CHECK(condition) FXL_CHECK(condition)
 #define CHECK_EQ(val1, val2) FXL_CHECK((val1 == val2))
