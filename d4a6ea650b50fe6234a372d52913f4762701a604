@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3939755c_dede235c",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-13T14:59:05Z",
+      "side": 1,
+      "message": "Will you please add a short step-by-step here. Partly as a tiny user guide but more so because it will help explain what this field is for.",
+      "range": {
+        "startLine": 276,
+        "startChar": 7,
+        "endLine": 276,
+        "endChar": 24
+      },
+      "revId": "d4a6ea650b50fe6234a372d52913f4762701a604",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
