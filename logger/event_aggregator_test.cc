@@ -104,6 +104,15 @@ class EventAggregatorTest : public ::testing::Test {
         new MockConsistentProtoStore(kAggregateStoreFilename));
     obs_history_proto_store_.reset(
         new MockConsistentProtoStore(kObsHistoryFilename));
+    ResetEventAggregator();
+  }
+
+  // Destruct the EventAggregator (thus calling EventAggregator::ShutDown())
+  // before destructing the objects which the EventAggregator points to but does
+  // not own.
+  void TearDown() { event_aggregator_.reset(); }
+
+  void ResetEventAggregator() {
     event_aggregator_.reset(new EventAggregator(
         encoder_.get(), observation_writer_.get(),
         local_aggregate_proto_store_.get(), obs_history_proto_store_.get()));
@@ -115,11 +124,6 @@ class EventAggregatorTest : public ::testing::Test {
     event_aggregator_->SetClock(mock_clock_);
     day_store_created_ = CurrentDayIndex();
   }
-
-  // Destruct the EventAggregator (thus calling EventAggregator::ShutDown())
-  // before destructing the objects which the EventAggregator points to but does
-  // not own.
-  void TearDown() { event_aggregator_.reset(); }
 
   // Advances |mock_clock_| by |num_seconds| seconds.
   void AdvanceClock(int num_seconds) {
@@ -1099,6 +1103,27 @@ TEST_F(EventAggregatorTest, GenerateObservationsTwice) {
   ResetObservationStore();
   EXPECT_EQ(kOK, GenerateObservations(current_day_index));
   EXPECT_EQ(0u, observation_store_->messages_received.size());
+}
+
+// Tests that EventAggregator::GenerateObservations() returns a positive
+// status and that the expected number of Observations is generated when no
+// Events have been logged to the EventAggregator.
+TEST_F(EventAggregatorTest, GenerateObservationsReadBadStore) {
+  auto proto_to_be_read = std::make_unique<LocalAggregateStore>();
+  (*proto_to_be_read->mutable_by_report_key())["some key"] = ReportAggregates();
+  local_aggregate_proto_store_->set_proto_to_be_read(
+      std::move(proto_to_be_read));
+  ResetEventAggregator();
+  // Provide the all_report_types test registry to the EventAggregator.
+  auto project_context =
+      GetTestProject(testing::all_report_types::kCobaltRegistryBase64);
+  EXPECT_EQ(kOK, event_aggregator_->UpdateAggregationConfigs(*project_context));
+  // Generate locally aggregated Observations for the current day index.
+  EXPECT_EQ(kOK, GenerateObservations(CurrentDayIndex()));
+  std::vector<Observation2> observations(0);
+  EXPECT_TRUE(FetchAggregatedObservations(
+      &observations, testing::all_report_types::kExpectedAggregationParams,
+      observation_store_.get(), update_recipient_.get()));
 }
 
 // Tests that the LocalAggregateStore is updated as expected when

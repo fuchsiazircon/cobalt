@@ -139,6 +139,10 @@ class MockConsistentProtoStore : public ::cobalt::util::ConsistentProtoStore {
   }
 
   ::cobalt::util::Status Read(google::protobuf::MessageLite* proto) override {
+    if (proto_to_be_read_) {
+      proto->Clear();
+      proto->CheckTypeAndMergeFrom(*proto_to_be_read_);
+    }
     read_count_++;
     return ::cobalt::util::Status::OK;
   }
@@ -150,6 +154,13 @@ class MockConsistentProtoStore : public ::cobalt::util::ConsistentProtoStore {
 
   int read_count_;
   int write_count_;
+
+  void set_proto_to_be_read(std::unique_ptr<google::protobuf::MessageLite> p) {
+    proto_to_be_read_ = std::move(p);
+  }
+
+ private:
+  std::unique_ptr<google::protobuf::MessageLite> proto_to_be_read_;
 };
 
 // Creates and returns a ProjectContext from a serialized, base64-encoded Cobalt

@@ -16,17 +16,17 @@ TEST(InternalMetricsImpl, PauseWorks) {
   Project project;
   testing::FakeLogger logger;
   InternalMetricsImpl metrics(&logger);
-  ASSERT_EQ(logger.call_count(), 0);
+  ASSERT_EQ(logger.call_count(), 0u);
   metrics.LoggerCalled(
       LoggerCallsMadeMetricDimensionLoggerMethod::LogMemoryUsage, project);
-  ASSERT_EQ(logger.call_count(), 2);
+  ASSERT_EQ(logger.call_count(), 2u);
   metrics.PauseLogging();
   for (int i = 0; i < 100; i++) {
     metrics.LoggerCalled(
         LoggerCallsMadeMetricDimensionLoggerMethod::LogMemoryUsage, project);
   }
   metrics.ResumeLogging();
-  ASSERT_EQ(logger.call_count(), 2);
+  ASSERT_EQ(logger.call_count(), 2u);
 }
 
 }  // namespace logger

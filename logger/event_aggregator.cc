@@ -167,6 +167,7 @@ EventAggregator::EventAggregator(
       VLOG(4) << "No file found for local_aggregate_proto_store. Proceeding "
                  "with empty LocalAggregateStore. File will be created on "
                  "first snapshot of the LocalAggregateStore.";
+      locked->local_aggregate_store.Clear();
       break;
     }
     default: {
@@ -176,7 +177,7 @@ EventAggregator::EventAggregator(
           << "\nError message: " << restore_aggregates_status.error_message()
           << "\nError details: " << restore_aggregates_status.error_details()
           << "\nProceeding with empty LocalAggregateStore.";
-      locked->local_aggregate_store = LocalAggregateStore();
+      locked->local_aggregate_store.Clear();
     }
   }
   auto restore_history_status = obs_history_proto_store_->Read(&obs_history_);
@@ -689,7 +690,7 @@ Status EventAggregator::GenerateObservations(uint32_t final_day_index_utc,
   // Lock, copy the LocalAggregateStore, and release the lock. Use the copy to
   // generate observations.
   auto local_aggregate_store = CopyLocalAggregateStore();
-  for (auto pair : local_aggregate_store.by_report_key()) {
+  for (auto& pair : local_aggregate_store.by_report_key()) {
     const auto& config = pair.second.aggregation_config();
 
     const auto& metric = config.metric();
@@ -714,7 +715,7 @@ Status EventAggregator::GenerateObservations(uint32_t final_day_index_utc,
     // size and that all window sizes are positive and <=
     // kMaxAllowedAggregationWindowSize, and has sorted the elements of
     // config.window_size() in increasing order.
-    CHECK_GT(config.window_size_size(), 0);
+    //CHECK_GT(config.window_size_size(), 0);
     auto max_window_size = config.window_size(config.window_size_size() - 1);
     CHECK_GT(max_window_size, 0);
     CHECK_GE(final_day_index, max_window_size);
