@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc772cfd_72ebda44",
+        "filename": "report_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-13T17:54:57Z",
+      "side": 1,
+      "message": "Please fix comment. You can look at other instances in this file.",
+      "range": {
+        "startLine": 274,
+        "startChar": 5,
+        "endLine": 274,
+        "endChar": 14
+      },
+      "revId": "f901b94c7b33d1141e389e50885e2ada56f62120",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
