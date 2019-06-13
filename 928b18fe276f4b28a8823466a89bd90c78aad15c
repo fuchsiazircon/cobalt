@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "8bd1ef4c_745954d0",
+        "filename": "logger/channel_mapper.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-13T18:01:50Z",
+      "side": 1,
+      "message": "But isn\u0027t the plan for the data to come from outside of the process? So if you CHECK fail here then you would have to validate the data prior to calling this method. If that is your plan, then it is fine with me if you want to leave the CHECK here, but then please clearly label the constructor as having this property. But what if we already lived in the world where the data came from outside of the process? Would you still want to put a CHECK here?",
+      "parentUuid": "7cca9923_23769304",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78568775_3f1bcf46",
         "filename": "logger/channel_mapper.cc",
         "patchSetId": 47
