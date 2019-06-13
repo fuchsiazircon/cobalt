@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6d0af85_75d476eb",
+        "filename": "config/metric_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-13T21:53:46Z",
+      "side": 1,
+      "message": "BadName?",
+      "range": {
+        "startLine": 292,
+        "startChar": 39,
+        "endLine": 292,
+        "endChar": 46
+      },
+      "revId": "b134516d06cbcc93c64af6261432d448b29909c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
