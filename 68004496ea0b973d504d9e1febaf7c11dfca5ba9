@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ece23563_e30cc4ea",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-06-13T21:32:02Z",
+      "side": 1,
+      "message": "This break statement breaks out of the switch. Do you mean to use \"continue\" here?\nHow hard would it be to add a test case for this?",
+      "range": {
+        "startLine": 722,
+        "startChar": 8,
+        "endLine": 722,
+        "endChar": 14
+      },
+      "revId": "68004496ea0b973d504d9e1febaf7c11dfca5ba9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
