@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cc386fba_25f8b032",
+        "filename": "encoder/system_data.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-13T16:26:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db3ffb6a_41280d2c",
+      "range": {
+        "startLine": 33,
+        "startChar": 33,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6fdaf36_bd65e6f1",
         "filename": "encoder/system_data.h",
         "patchSetId": 47
@@ -45,6 +69,30 @@
       "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "293366a7_6c8ac1e1",
+        "filename": "encoder/system_data.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-13T16:26:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6fdaf36_bd65e6f1",
+      "range": {
+        "startLine": 36,
+        "startChar": 25,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "de26ff1a_7afdf069",
+        "filename": "encoder/system_data_test.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-13T16:26:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4432917_3a8b65be",
+      "range": {
+        "startLine": 70,
+        "startChar": 21,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87e7b7df_1210036b",
         "filename": "logger/channel_mapper.cc",
         "patchSetId": 47
@@ -82,6 +154,30 @@
       "writtenOn": "2019-06-13T15:37:38Z",
       "side": 1,
       "message": "I think we better not CHECK fail for this. How about ignore the second one and log an error? Either way, please document what will happen in the comments in the .h file.",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cca9923_23769304",
+        "filename": "logger/channel_mapper.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-13T16:26:37Z",
+      "side": 1,
+      "message": "Why not? The ChannelMapper will most likely only be constructed once at startup, and at the moment does not take user input. If there are duplicate channels, I think we should CHECK fail. WDYT?",
+      "parentUuid": "87e7b7df_1210036b",
       "range": {
         "startLine": 22,
         "startChar": 6,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9a84ef19_febcb0b5",
+        "filename": "logger/channel_mapper.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-13T16:26:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78568775_3f1bcf46",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4897c5e1_452d2eb1",
         "filename": "logger/channel_mapper.h",
         "patchSetId": 47
@@ -137,6 +257,30 @@
       "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba7f6241_595c3a04",
+        "filename": "logger/channel_mapper.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-13T16:26:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4897c5e1_452d2eb1",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "cd6f7247_225426a3",
+        "filename": "logger/channel_mapper.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-13T16:26:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "185250ab_9eea7205",
+      "range": {
+        "startLine": 28,
+        "startChar": 45,
+        "endLine": 29,
+        "endChar": 38
+      },
+      "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c7f99a7_58470284",
         "filename": "logger/logger.cc",
         "patchSetId": 47
@@ -183,6 +351,30 @@
       "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e59aedbc_9e1a3726",
+        "filename": "logger/logger.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-13T16:26:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6c7f99a7_58470284",
+      "range": {
+        "startLine": 528,
+        "startChar": 2,
+        "endLine": 528,
+        "endChar": 21
+      },
+      "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "04a740c3_62d413e3",
+        "filename": "logger/logger.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-13T16:26:37Z",
+      "side": 1,
+      "message": "I\u0027ve moved them to a separate CL: https://fuchsia-review.googlesource.com/c/cobalt/+/292410",
+      "parentUuid": "8298684b_df6acb16",
+      "range": {
+        "startLine": 592,
+        "startChar": 6,
+        "endLine": 592,
+        "endChar": 17
+      },
+      "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45456228_f99d22a6",
         "filename": "logger/logger.h",
         "patchSetId": 47
@@ -229,6 +445,30 @@
       "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cca7ca2b_b8ad4ea6",
+        "filename": "logger/logger.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-13T16:26:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45456228_f99d22a6",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
