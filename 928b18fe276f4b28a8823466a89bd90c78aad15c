@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "1c185b6c_368a9dbb",
+        "filename": "logger/channel_mapper.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-13T18:15:45Z",
+      "side": 1,
+      "message": "I guess I see your point. I\u0027ll remove this CHECK and add a comment in the .h to explain that duplicate channels will be ignored.",
+      "parentUuid": "8bd1ef4c_745954d0",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "928b18fe276f4b28a8823466a89bd90c78aad15c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78568775_3f1bcf46",
         "filename": "logger/channel_mapper.cc",
         "patchSetId": 47
