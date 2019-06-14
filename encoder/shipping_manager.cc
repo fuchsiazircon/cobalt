@@ -8,12 +8,16 @@
 #include "./clearcut_extensions.pb.h"
 #include "./logging.h"
 #include "encoder/shipping_manager.h"
+#include "logger/logger_interface.h"
 
 namespace cobalt {
 namespace encoder {
 
 typedef ObservationStore::EnvelopeHolder EnvelopeHolder;
 using cobalt::clearcut_extensions::LogEventExtension;
+using logger::InternalMetricsImpl;
+using logger::LoggerInterface;
+using logger::NoOpInternalMetrics;
 
 namespace {
 
@@ -330,9 +334,17 @@ ClearcutV1ShippingManager::ClearcutV1ShippingManager(
     const UploadScheduler& upload_scheduler,
     ObservationStore* observation_store,
     util::EncryptedMessageMaker* encrypt_to_shuffler,
-    std::unique_ptr<clearcut::ClearcutUploader> clearcut)
+    std::unique_ptr<clearcut::ClearcutUploader> clearcut,
+    LoggerInterface* internal_logger)
     : ShippingManager(upload_scheduler, observation_store, encrypt_to_shuffler),
-      clearcut_(std::move(clearcut)) {}
+      clearcut_(std::move(clearcut)) {
+  if (internal_logger) {
+    internal_metrics_.reset(new InternalMetricsImpl(internal_logger));
+  } else {
+    // We were not provided with a metrics logger. We must create one.
+    internal_metrics_.reset(new NoOpInternalMetrics());
+  }
+}
 
 std::unique_ptr<EnvelopeHolder>
 ClearcutV1ShippingManager::SendEnvelopeToBackend(
