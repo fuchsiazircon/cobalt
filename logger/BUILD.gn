@@ -169,8 +169,9 @@ source_set("logger_interface") {
   public_configs = [ "//third_party/cobalt:cobalt_config" ]
 
   public_deps = [
-    ":encoder",
     ":status",
+    "//third_party/cobalt/config:cobalt_registry_proto",
+    "//third_party/cobalt/config:packed_event_codes",
   ]
 }
 
