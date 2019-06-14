@@ -12,11 +12,15 @@
 #include "./logging.h"
 #include "./tracing.h"
 #include "encoder/file_observation_store_internal.pb.h"
+#include "logger/logger_interface.h"
 #include "third_party/protobuf/src/google/protobuf/util/delimited_message_util.h"
 
 namespace cobalt {
 namespace encoder {
 
+using logger::InternalMetricsImpl;
+using logger::LoggerInterface;
+using logger::NoOpInternalMetrics;
 using statusor::StatusOr;
 using util::FileSystem;
 using util::Status;
@@ -31,12 +35,11 @@ const char kActiveFileName[] = "in_progress.data";
 // range 1000000000-9999999999.
 const std::regex kFinalizedFileRegex(R"(\d{13}-\d{10}.data)");
 
-FileObservationStore::FileObservationStore(size_t max_bytes_per_observation,
-                                           size_t max_bytes_per_envelope,
-                                           size_t max_bytes_total,
-                                           std::unique_ptr<FileSystem> fs,
-                                           std::string root_directory,
-                                           std::string name)
+FileObservationStore::FileObservationStore(
+    size_t max_bytes_per_observation, size_t max_bytes_per_envelope,
+    size_t max_bytes_total, std::unique_ptr<FileSystem> fs,
+    std::string root_directory, std::string name,
+    logger::LoggerInterface *internal_logger)
     : ObservationStore(max_bytes_per_observation, max_bytes_per_envelope,
                        max_bytes_total),
       fs_(std::move(fs)),
@@ -72,6 +75,13 @@ FileObservationStore::FileObservationStore(size_t max_bytes_per_observation,
     // active file. Otherwise, there probably was no active file in the first
     // place.
     FinalizeActiveFile(&fields);
+  }
+
+  if (internal_logger) {
+    internal_metrics_.reset(new InternalMetricsImpl(internal_logger));
+  } else {
+    // We were not provided with a metrics logger. We must create one.
+    internal_metrics_.reset(new NoOpInternalMetrics());
   }
 }
 
