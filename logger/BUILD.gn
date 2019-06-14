@@ -169,8 +169,11 @@ source_set("logger_interface") {
   public_configs = [ "//third_party/cobalt:cobalt_config" ]
 
   public_deps = [
-    ":encoder",
     ":status",
+    "//src/lib/fxl",
+    "//third_party/abseil-cpp",
+    "//third_party/cobalt/config:cobalt_registry_proto",
+    "//third_party/cobalt/config:packed_event_codes",
   ]
 }
 
@@ -185,7 +188,11 @@ source_set("internal_metrics") {
   public_deps = [
     ":internal_metrics_config_cc",
     ":logger_interface",
+    ":status",
     "//src/lib/fxl",
+    "//third_party/cobalt/config:client_config"
+    "//third_party/cobalt/config:cobalt_registry_proto",
+    "//third_party/cobalt/config:packed_event_codes",
   ]
 }
 
