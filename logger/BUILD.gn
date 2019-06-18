@@ -253,6 +253,8 @@ source_set("testing_constants") {
 source_set("logger_test_utils") {
   testonly = true
   sources = [
+    "fake_logger.cc",
+    "fake_logger.h",
     "logger_test_utils.cc",
     "logger_test_utils.h",
   ]
