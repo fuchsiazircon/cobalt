@@ -45,6 +45,11 @@ class ObservationStoreWriterInterface {
   // ObservationStore.
   virtual size_t num_observations_added() = 0;
 
+  // Returns a vector containing the number of Observations that have been added
+  // to the ObservationStore for each specified report ID.
+  virtual std::vector<size_t> num_observations_added_for_reports(
+      std::vector<uint32_t> report_ids) = 0;
+
   // Resets the count of Observations that have been added to the
   // ObservationStore.
   virtual void ResetObservationCounter() = 0;
