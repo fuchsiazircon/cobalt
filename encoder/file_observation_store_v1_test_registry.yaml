@@ -1,0 +1,30 @@
+# Copyright 2018 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+################################################################################
+# This file contains the Metrics and EncodingConfigs used in
+# file_observation_store_test.cc
+#
+# It is compiled into file_observation_store_test_config.h which is included into the
+# test.
+################################################################################
+
+metric_definitions:
+
+- id: 1
+  metric_name: "Default"
+  metric_type: EVENT_OCCURRED
+  metric_dimensions:
+    - dimension: FirstDimension
+      max_event_code: 100
+  reports:
+    - report_name: "DefaultA"
+      report_type: SIMPLE_OCCURRENCE_COUNT
+      local_privacy_noise_level: SMALL
+    - report_name: "DefaultB"
+      report_type: UNIQUE_N_DAY_ACTIVES
+      local_privacy_noise_level: SMALL
+      window_size:
+        - 1
+        - 7

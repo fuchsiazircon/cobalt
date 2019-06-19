@@ -43,7 +43,6 @@ FileObservationStore::FileObservationStore(
       root_directory_(std::move(root_directory)),
       active_file_name_(FullPath(kActiveFileName)),
       name_(std::move(name)),
-      num_observations_added_(0),
       internal_metrics_(
           logger::InternalMetrics::NewWithLogger(internal_logger)) {
   CHECK(fs_);
@@ -149,7 +148,7 @@ ObservationStore::StoreStatus FileObservationStore::AddEncryptedObservation(
     }
   }
 
-  num_observations_added_++;
+  num_obs_per_report_[metadata->report_id()]++;
   return kOk;
 }
 
@@ -332,14 +331,6 @@ size_t FileObservationStore::Size() const {
 }
 
 bool FileObservationStore::Empty() const { return Size() == 0; }
-
-size_t FileObservationStore::num_observations_added() {
-  return num_observations_added_;
-}
-
-void FileObservationStore::ResetObservationCounter() {
-  num_observations_added_ = 0;
-}
 
 void FileObservationStore::Delete() {
   auto files = fs_->ListFiles(root_directory_).ConsumeValueOr({});
