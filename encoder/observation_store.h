@@ -45,6 +45,10 @@ class ObservationStoreWriterInterface {
   // ObservationStore.
   virtual size_t num_observations_added() = 0;
 
+  // Returns the number of Observations that have been added to the
+  // ObservationStore for the specified report ID.
+  virtual size_t num_observations_added_for_report(uint32_t report_id) = 0;
+
   // Resets the count of Observations that have been added to the
   // ObservationStore.
   virtual void ResetObservationCounter() = 0;

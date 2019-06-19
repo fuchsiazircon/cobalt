@@ -94,21 +94,35 @@ class FakeObservationStore
   StoreStatus AddEncryptedObservation(
       std::unique_ptr<EncryptedMessage> message,
       std::unique_ptr<ObservationMetadata> metadata) override {
+    num_observations_added_[metadata->report_id()]++;
     messages_received.emplace_back(std::move(message));
     metadata_received.emplace_back(std::move(metadata));
-    num_observations_added_++;
     return kOk;
   }
 
   std::vector<std::unique_ptr<EncryptedMessage>> messages_received;
   std::vector<std::unique_ptr<ObservationMetadata>> metadata_received;
 
-  size_t num_observations_added() override { return num_observations_added_; }
+  size_t num_observations_added() override {
+    size_t num_obs = 0;
+    for (const auto& count : num_observations_added_) {
+      num_obs += count.second;
+    }
+    return num_obs;
+  };
 
-  void ResetObservationCounter() override { num_observations_added_ = 0; }
+  size_t num_observations_added_for_report(uint32_t report_id) override {
+    const auto& count = num_observations_added_.find(report_id);
+    if (count != num_observations_added_.end()) {
+      return count->second;
+    }
+    return 0;
+  }
+
+  void ResetObservationCounter() override { num_observations_added_.clear(); }
 
  private:
-  size_t num_observations_added_ = 0;
+  std::map<uint32_t, size_t> num_observations_added_;
 };
 
 // A mock ObservationStoreUpdateRecipient.
@@ -133,7 +147,8 @@ class MockConsistentProtoStore : public ::cobalt::util::ConsistentProtoStore {
 
   ~MockConsistentProtoStore() {}
 
-  // To set the stored proto in a test, use |set_stored_proto| instead of Write.
+  // To set the stored proto in a test, use |set_stored_proto| instead of
+  // Write.
   ::cobalt::util::Status Write(
       const google::protobuf::MessageLite& proto) override {
     write_count_++;
@@ -165,8 +180,8 @@ class MockConsistentProtoStore : public ::cobalt::util::ConsistentProtoStore {
   std::unique_ptr<google::protobuf::MessageLite> stored_proto_;
 };
 
-// Creates and returns a ProjectContext from a serialized, base64-encoded Cobalt
-// registry.
+// Creates and returns a ProjectContext from a serialized, base64-encoded
+// Cobalt registry.
 std::unique_ptr<ProjectContext> GetTestProject(
     const std::string& registry_base64);
 
@@ -175,8 +190,8 @@ std::unique_ptr<ProjectContext> GetTestProject(
 ReportAggregationKey MakeAggregationKey(const ProjectContext& project_context,
                                         const MetricReportId& metric_report_id);
 
-// Returns the AggregationConfig associated to a report, given a ProjectContext
-// containing the report and the report's MetricReportId.
+// Returns the AggregationConfig associated to a report, given a
+// ProjectContext containing the report and the report's MetricReportId.
 AggregationConfig MakeAggregationConfig(const ProjectContext& project_context,
                                         const MetricReportId& metric_report_id);
 
@@ -195,8 +210,8 @@ ExpectedUniqueActivesObservations MakeNullExpectedUniqueActivesObservations(
 
 // Given an ExpectedAggregationParams struct |expected_params|, return an
 // ExpectedReportParticipationObservations containing a pair
-// (|metric_report_id|, |day_index|) for each MetricReportId |metric_report_id|
-// in |expected_params|.
+// (|metric_report_id|, |day_index|) for each MetricReportId
+// |metric_report_id| in |expected_params|.
 ExpectedReportParticipationObservations
 MakeExpectedReportParticipationObservations(
     const ExpectedAggregationParams& expected_params, uint32_t day_index);
@@ -205,8 +220,8 @@ MakeExpectedReportParticipationObservations(
 // |observations| should be a vector whose size is equal to the number
 // of expected observations. Checks the the ObservationStore contains
 // the expected number of Observations and that the report_ids of the
-// Observations are equal to |expected_report_ids|. Returns true iff all checks
-// pass.
+// Observations are equal to |expected_report_ids|. Returns true iff all
+// checks pass.
 bool FetchObservations(std::vector<Observation2>* observations,
                        const std::vector<uint32_t>& expected_report_ids,
                        FakeObservationStore* observation_store,
@@ -225,8 +240,8 @@ bool FetchSingleObservation(Observation2* observation,
 // with the contents of a FakeObservationStore and checks that the vector
 // contains exactly the number of Observations that the EventAggregator should
 // generate for a single day index, for each locally aggregated report in that
-// config. Does not assume that the contents of the FakeObservationStore have a
-// particular order. The size of |observations| is ignored, and can be 0.
+// config. Does not assume that the contents of the FakeObservationStore have
+// a particular order. The size of |observations| is ignored, and can be 0.
 bool FetchAggregatedObservations(
     std::vector<Observation2>* observations,
     const ExpectedAggregationParams& expected_params,
@@ -242,22 +257,24 @@ bool CheckNumericEventObservations(
     int64_t expected_int_value, FakeObservationStore* observation_store,
     TestUpdateRecipient* update_recipient);
 
-// Checks that the Observations contained in a FakeObservationStore are exactly
-// the UniqueActivesObservations that should be generated for a single day index
-// given a representation of the expected activity indicators for that day, for
-// each UniqueActives report, for each window size and event code, for a config
-// whose locally aggregated reports are all of type UNIQUE_N_DAY_ACTIVES.
+// Checks that the Observations contained in a FakeObservationStore are
+// exactly the UniqueActivesObservations that should be generated for a single
+// day index given a representation of the expected activity indicators for
+// that day, for each UniqueActives report, for each window size and event
+// code, for a config whose locally aggregated reports are all of type
+// UNIQUE_N_DAY_ACTIVES.
 bool CheckUniqueActivesObservations(
     const ExpectedUniqueActivesObservations& expected_obs,
     FakeObservationStore* observation_store,
     TestUpdateRecipient* update_recipient);
 
-// Checks that the Observations contained in a FakeObservationStore are exactly
-// the PerDeviceNumericObservations and ReportParticipationObservations that
-// should be generated for a single day index given a representation of the
-// expected activity indicators for that day, for each PER_DEVICE_NUMERIC_STATS
-// report, for each window size and event code, for a config whose locally
-// aggregated reports are all of type PER_DEVICE_NUMERIC_STATS.
+// Checks that the Observations contained in a FakeObservationStore are
+// exactly the PerDeviceNumericObservations and
+// ReportParticipationObservations that should be generated for a single day
+// index given a representation of the expected activity indicators for that
+// day, for each PER_DEVICE_NUMERIC_STATS report, for each window size and
+// event code, for a config whose locally aggregated reports are all of type
+// PER_DEVICE_NUMERIC_STATS.
 bool CheckPerDeviceNumericObservations(
     ExpectedPerDeviceNumericObservations expected_per_device_numeric_obs,
     ExpectedReportParticipationObservations expected_report_participation_obs,
