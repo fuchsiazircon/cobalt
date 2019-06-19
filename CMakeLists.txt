@@ -44,7 +44,6 @@ set(DIR_MANUAL_TESTS "${CMAKE_BINARY_DIR}/manual_tests")
 
 # Go related defines
 set(GO_PATH env GOPATH="${CMAKE_SOURCE_DIR}/third_party/go:${CMAKE_BINARY_DIR}/go-proto-gen")
-set(GO_PATH env "${GO_PATH}:${CMAKE_SOURCE_DIR}/shuffler")
 set(GO_PATH env "${GO_PATH}:${CMAKE_SOURCE_DIR}/config/config_parser")
 set(GO_PATH env "${GO_PATH}:${CMAKE_SOURCE_DIR}/config/config_change_validator")
 set(GO_PATH env "${GO_PATH}:${CMAKE_SOURCE_DIR}/tools/go")
@@ -733,7 +732,6 @@ add_subdirectory(config)
 add_subdirectory(encoder)
 add_subdirectory(keys)
 add_subdirectory(logger)
-add_subdirectory(shuffler)
 add_subdirectory(tools)
 add_subdirectory(util)
 
