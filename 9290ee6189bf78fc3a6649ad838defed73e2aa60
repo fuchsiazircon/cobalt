@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bcca6d13_ac901257",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-06-19T21:16:13Z",
+      "side": 1,
+      "message": "No reason really. I rebased this on top of the other CL, so now they are sequential.",
+      "parentUuid": "a65cffc0_29c5d6c8",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 124
+      },
+      "revId": "9290ee6189bf78fc3a6649ad838defed73e2aa60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6198ed0a_a0477024",
         "filename": "logger/logger_interface.h",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-19T14:52:05Z",
       "side": 1,
       "message": "Are these used anywhere? I don\u0027t see them used in this CL.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "9290ee6189bf78fc3a6649ad838defed73e2aa60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea11f608_2dd0c989",
+        "filename": "logger/logger_interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-06-19T21:16:13Z",
+      "side": 1,
+      "message": "Yes, they are used by the class but were previously included from encoder.h, so this is part of the dependency refactor",
+      "parentUuid": "6198ed0a_a0477024",
       "range": {
         "startLine": 18,
         "startChar": 0,
