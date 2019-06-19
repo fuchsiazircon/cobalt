@@ -22,6 +22,30 @@
       "revId": "9735f87f3412304e8a5139b96513792e341f061a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2eec6ef_255e4b44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-06-19T21:14:06Z",
+      "side": 1,
+      "message": "no reason really. I have also kept the two BUILD files up to date so there should not be a conflict. I will make this one first and the Observation Store one second to remove any confusion.",
+      "parentUuid": "27462934_48d2bf9a",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 124
+      },
+      "revId": "9735f87f3412304e8a5139b96513792e341f061a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
