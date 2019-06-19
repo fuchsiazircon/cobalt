@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27462934_48d2bf9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-19T14:52:17Z",
+      "side": 1,
+      "message": "Why make this change in 2 separate CLs rather than doing a sequence of commits?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 124
+      },
+      "revId": "9735f87f3412304e8a5139b96513792e341f061a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
