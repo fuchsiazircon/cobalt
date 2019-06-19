@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a65cffc0_29c5d6c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-19T14:52:05Z",
+      "side": 1,
+      "message": "Why make this change in 2 separate CLs rather than doing a sequence of commits?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 124
+      },
+      "revId": "9290ee6189bf78fc3a6649ad838defed73e2aa60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6198ed0a_a0477024",
+        "filename": "logger/logger_interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-19T14:52:05Z",
+      "side": 1,
+      "message": "Are these used anywhere? I don\u0027t see them used in this CL.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "9290ee6189bf78fc3a6649ad838defed73e2aa60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
