@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_ENCODER_OBSERVATION_STORE_H_
-#define COBALT_ENCODER_OBSERVATION_STORE_H_
+#ifndef THIRD_PARTY_COBALT_ENCODER_OBSERVATION_STORE_H_
+#define THIRD_PARTY_COBALT_ENCODER_OBSERVATION_STORE_H_
 
 #include <deque>
 #include <memory>
@@ -38,17 +38,8 @@ class ObservationStoreWriterInterface {
     kWriteFailed,
   };
 
-  virtual StoreStatus AddEncryptedObservation(
-      std::unique_ptr<EncryptedMessage> message,
-      std::unique_ptr<ObservationMetadata> metadata) = 0;
-
-  // Returns the number of Observations that have been added to the
-  // ObservationStore.
-  virtual size_t num_observations_added() = 0;
-
-  // Resets the count of Observations that have been added to the
-  // ObservationStore.
-  virtual void ResetObservationCounter() = 0;
+  virtual StoreStatus AddEncryptedObservation(std::unique_ptr<EncryptedMessage> message,
+                                              std::unique_ptr<ObservationMetadata> metadata) = 0;
 };
 
 // ObservationStore is an abstract interface to an underlying store of encrypted
@@ -117,8 +108,7 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // REQUIRED:
   // 0 <= max_bytes_per_observation <= max_bytes_per_envelope <= max_bytes_total
   // 0 <= max_bytes_per_envelope
-  explicit ObservationStore(size_t max_bytes_per_observation,
-                            size_t max_bytes_per_envelope,
+  explicit ObservationStore(size_t max_bytes_per_observation, size_t max_bytes_per_envelope,
                             size_t max_bytes_total);
 
   virtual ~ObservationStore() {}
@@ -130,9 +120,8 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // this causes the pool of observations to exceed max_bytes_per_envelope, then
   // the ObservationStore will construct an EnvelopeHolder to be returned from
   // TakeNextEnvelopeHolder().
-  virtual StoreStatus AddEncryptedObservation(
-      std::unique_ptr<EncryptedMessage> message,
-      std::unique_ptr<ObservationMetadata> metadata) = 0;
+  virtual StoreStatus AddEncryptedObservation(std::unique_ptr<EncryptedMessage> message,
+                                              std::unique_ptr<ObservationMetadata> metadata) = 0;
 
   // Returns the next EnvelopeHolder from the list of EnvelopeHolders in the
   // store. If there are no more EnvelopeHolders available, this will return
@@ -144,12 +133,10 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // so that it may be returned by a later call to TakeNextEnvelopeHolder(). Use
   // this when an envelope failed to upload, so the underlying data should not
   // be deleted.
-  virtual void ReturnEnvelopeHolder(
-      std::unique_ptr<EnvelopeHolder> envelope) = 0;
+  virtual void ReturnEnvelopeHolder(std::unique_ptr<EnvelopeHolder> envelope) = 0;
 
   // Resets the internal metrics to use the provided logger.
-  virtual void ResetInternalMetrics(
-      logger::LoggerInterface* internal_logger = nullptr) = 0;
+  virtual void ResetInternalMetrics(logger::LoggerInterface* internal_logger = nullptr) = 0;
 
   // Returns true when the size of the data in the ObservationStore exceeds 60%
   // of max_bytes_total.
@@ -161,14 +148,27 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // Returns wether or not the store is entirely empty.
   virtual bool Empty() const = 0;
 
+  // Returns the number of Observations that have been added to the
+  // ObservationStore.
+  uint64_t num_observations_added() const;
+
+  // Returns a vector containing the number of Observations that have been added
+  // to the ObservationStore for each specified report ID.
+  std::vector<uint64_t> num_observations_added_for_reports(std::vector<uint32_t> report_ids) const;
+
+  // Resets the count of Observations that have been added to the
+  // ObservationStore.
+  void ResetObservationCounter();
+
  protected:
   const size_t max_bytes_per_observation_;
   const size_t max_bytes_per_envelope_;
   const size_t max_bytes_total_;
   const size_t almost_full_threshold_;
+  std::map<uint32_t, uint64_t> num_obs_per_report_;
 };
 
 }  // namespace encoder
 }  // namespace cobalt
 
-#endif  // COBALT_ENCODER_OBSERVATION_STORE_H_
+#endif  // THIRD_PARTY_COBALT_ENCODER_OBSERVATION_STORE_H_

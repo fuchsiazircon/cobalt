@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_ENCODER_MEMORY_OBSERVATION_STORE_H_
-#define COBALT_ENCODER_MEMORY_OBSERVATION_STORE_H_
+#ifndef THIRD_PARTY_COBALT_ENCODER_MEMORY_OBSERVATION_STORE_H_
+#define THIRD_PARTY_COBALT_ENCODER_MEMORY_OBSERVATION_STORE_H_
 
 #include <deque>
 #include <memory>
@@ -18,24 +18,19 @@ namespace encoder {
 // MemoryObservationStore is an ObservationStore that stores its data in memory.
 class MemoryObservationStore : public ObservationStore {
  public:
-  MemoryObservationStore(size_t max_bytes_per_observation,
-                         size_t max_bytes_per_envelope, size_t max_bytes_total,
+  MemoryObservationStore(size_t max_bytes_per_observation, size_t max_bytes_per_envelope,
+                         size_t max_bytes_total,
                          logger::LoggerInterface* internal_logger = nullptr);
 
-  StoreStatus AddEncryptedObservation(
-      std::unique_ptr<EncryptedMessage> message,
-      std::unique_ptr<ObservationMetadata> metadata) override;
+  StoreStatus AddEncryptedObservation(std::unique_ptr<EncryptedMessage> message,
+                                      std::unique_ptr<ObservationMetadata> metadata) override;
   std::unique_ptr<EnvelopeHolder> TakeNextEnvelopeHolder() override;
   void ReturnEnvelopeHolder(std::unique_ptr<EnvelopeHolder> envelopes) override;
 
   size_t Size() const override;
   bool Empty() const override;
-  size_t num_observations_added() override;
 
-  void ResetObservationCounter() override;
-
-  void ResetInternalMetrics(
-      logger::LoggerInterface* internal_logger = nullptr) override {
+  void ResetInternalMetrics(logger::LoggerInterface* internal_logger = nullptr) override {
     internal_metrics_ = logger::InternalMetrics::NewWithLogger(internal_logger);
   }
 
@@ -45,8 +40,7 @@ class MemoryObservationStore : public ObservationStore {
   void ReturnEnvelopeHolderLocked(std::unique_ptr<EnvelopeHolder> envelope);
 
   std::unique_ptr<EnvelopeHolder> TakeOldestEnvelopeHolderLocked();
-  void AddEnvelopeToSend(std::unique_ptr<EnvelopeHolder> holder,
-                         bool back = true);
+  void AddEnvelopeToSend(std::unique_ptr<EnvelopeHolder> holder, bool back = true);
 
   const size_t envelope_send_threshold_size_;
 
@@ -54,7 +48,6 @@ class MemoryObservationStore : public ObservationStore {
   std::unique_ptr<EnvelopeMaker> current_envelope_;
   std::deque<std::unique_ptr<EnvelopeHolder>> finalized_envelopes_;
   size_t finalized_envelopes_size_;
-  size_t num_observations_added_;
 
   std::unique_ptr<logger::InternalMetrics> internal_metrics_;
 };
@@ -62,4 +55,4 @@ class MemoryObservationStore : public ObservationStore {
 }  // namespace encoder
 }  // namespace cobalt
 
-#endif  // COBALT_ENCODER_MEMORY_OBSERVATION_STORE_H_
+#endif  // THIRD_PARTY_COBALT_ENCODER_MEMORY_OBSERVATION_STORE_H_
