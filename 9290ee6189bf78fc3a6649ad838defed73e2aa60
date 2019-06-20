@@ -93,6 +93,30 @@
       "revId": "9290ee6189bf78fc3a6649ad838defed73e2aa60",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7f29e46_4726ba9d",
+        "filename": "logger/logger_interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-20T17:42:00Z",
+      "side": 1,
+      "message": "In that case, should we move these typedefs to their own file that both encoder and logger_interface depend on? Seems silly to have them duplicated.",
+      "parentUuid": "ea11f608_2dd0c989",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "9290ee6189bf78fc3a6649ad838defed73e2aa60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
