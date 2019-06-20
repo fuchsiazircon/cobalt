@@ -59,8 +59,15 @@ ObservationStore::StoreStatus EnvelopeMaker::AddEncryptedObservation(
   }
 
   // "+1" below is for the |scheme| field of EncryptedMessage.
-  num_bytes_ += message->ciphertext().size() +
-                message->public_key_fingerprint().size() + 1;
+  size_t obs_size = message->ciphertext().size() +
+                    message->public_key_fingerprint().size() + 1;
+
+  VLOG(6) << "EnvelopeMaker::AddEncryptedObservation() metric=("
+          << metadata->customer_id() << "," << metadata->project_id() << ","
+          << metadata->metric_id() << "), size=" << obs_size << ".";
+
+  num_bytes_ += obs_size;
+
   // Put the encrypted observation into the appropriate ObservationBatch.
   GetBatch(std::move(metadata))
       ->add_encrypted_observation()

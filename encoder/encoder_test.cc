@@ -808,6 +808,8 @@ TEST(EncoderTest, AdvancedApiWithErrors) {
 int main(int argc, char** argv) {
   ::testing::InitGoogleTest(&argc, argv);
   google::ParseCommandLineFlags(&argc, &argv, true);
+  FLAGS_logtostderr = 1;
+  FLAGS_v = 10;
   INIT_LOGGING(argv[0]);
   return RUN_ALL_TESTS();
 }

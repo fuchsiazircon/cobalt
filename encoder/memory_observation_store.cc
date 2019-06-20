@@ -111,7 +111,12 @@ void MemoryObservationStore::ReturnEnvelopeHolder(
 }
 
 size_t MemoryObservationStore::SizeLocked() const {
-  return current_envelope_->Size() + finalized_envelopes_size_;
+  size_t total_size = current_envelope_->Size() + finalized_envelopes_size_;
+  VLOG(6) << "MemoryObservationStore:Size(): current_envelope_->Size()="
+          << current_envelope_->Size()
+          << " finalized_envelopes_size_=" << finalized_envelopes_size_
+          << " total_size = " << total_size;
+  return total_size;
 }
 
 size_t MemoryObservationStore::Size() const {

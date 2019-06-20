@@ -128,7 +128,6 @@ bool ShippingManager::shut_down() { return lock()->fields->shut_down; }
 void ShippingManager::ShutDown() {
   {
     auto locked = lock();
-    cancel_handle_.TryCancel();
     locked->fields->shut_down = true;
     locked->fields->shutdown_notifier.notify_all();
     locked->fields->add_observation_notifier.notify_all();
@@ -278,52 +277,6 @@ void ShippingManager::InvokeSendCallbacksLockHeld(MutexProtectedFields* fields,
     VLOG(5) << name() << ": Invoking send callback(" << success << ") now.";
     callback(success);
   }
-}
-
-LegacyShippingManager::LegacyShippingManager(
-    const UploadScheduler& upload_scheduler,
-    ObservationStore* observation_store,
-    util::EncryptedMessageMaker* encrypt_to_shuffler,
-    const SendRetryerParams send_retryer_params,
-    SendRetryerInterface* send_retryer)
-    : ShippingManager(upload_scheduler, observation_store, encrypt_to_shuffler),
-      send_retryer_params_(send_retryer_params),
-      send_retryer_(send_retryer) {
-  CHECK(send_retryer_);
-}
-
-std::unique_ptr<EnvelopeHolder> LegacyShippingManager::SendEnvelopeToBackend(
-    std::unique_ptr<EnvelopeHolder> envelope_to_send) {
-  EncryptedMessage encrypted_envelope;
-  if (!encrypt_to_shuffler_->Encrypt(envelope_to_send->GetEnvelope(),
-                                     &encrypted_envelope)) {
-    // TODO(rudominer) log
-    // Drop on floor.
-    return nullptr;
-  }
-  VLOG(5) << name() << " worker: Sending Envelope of size "
-          << envelope_to_send->Size() << " bytes to legacy backend.";
-  auto status = send_retryer_->SendToShuffler(
-      send_retryer_params_.initial_rpc_deadline_,
-      send_retryer_params_.deadline_per_send_attempt_, &cancel_handle_,
-      encrypted_envelope);
-  {
-    auto locked = lock();
-    locked->fields->num_send_attempts++;
-    if (!status.ok()) {
-      locked->fields->num_failed_attempts++;
-    }
-    locked->fields->last_send_status = status;
-  }
-  if (status.ok()) {
-    VLOG(4) << name() << "::SendOneEnvelope: OK";
-    return nullptr;
-  }
-
-  VLOG(4) << name() << ": Cobalt send to Shuffler failed: ("
-          << status.error_code() << ") " << status.error_message()
-          << ". Observations have been re-enqueued for later.";
-  return envelope_to_send;
 }
 
 ClearcutV1ShippingManager::ClearcutV1ShippingManager(

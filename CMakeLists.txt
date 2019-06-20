@@ -701,7 +701,7 @@ endmacro()
 
 macro(add_cobalt_test_dependencies target_name test_dir)
   target_link_libraries(${target_name}
-    gtest gtest_main
+    gtest gtest_main glog
   )
   add_cobalt_dependencies(${target_name})
   set_target_properties(${target_name}
