@@ -14,13 +14,10 @@
 #include "./clearcut_extensions.pb.h"
 #include "./gtest.h"
 #include "./logging.h"
-#include "config/client_config.h"
-#include "encoder/client_secret.h"
 #include "encoder/encoder.h"
 #include "encoder/fake_system_data.h"
 #include "encoder/memory_observation_store.h"
 #include "encoder/observation_store.h"
-#include "encoder/project_context.h"
 // Generated from shipping_manager_test_config.yaml
 #include "encoder/shipping_manager_test_config.h"
 #include "third_party/clearcut/clearcut.pb.h"
@@ -31,20 +28,15 @@ namespace encoder {
 
 using cobalt::clearcut_extensions::LogEventExtension;
 using config::ClientConfig;
-using send_retryer::CancelHandle;
-using send_retryer::SendRetryer;
 using statusor::StatusOr;
 using util::EncryptedMessageMaker;
 
 namespace {
 
-// These values must match the values specified in the invocation of
-// generate_test_config_h() in CMakeLists.txt. and in the invocation of
-// cobalt_config_header("generate_shipping_manager_test_config") in BUILD.gn.
-const uint32_t kCustomerId = 1;
-const uint32_t kProjectId = 1;
+const uint32_t kCustomerId = 11;
+const uint32_t kProjectId = 12;
+const uint32_t kMetricId = 13;
 
-const size_t kNoOpEncodingByteOverhead = 30;
 const size_t kMaxBytesPerObservation = 50;
 const size_t kMaxBytesPerEnvelope = 200;
 const size_t kMaxBytesTotal = 1000;
@@ -52,70 +44,6 @@ const size_t kMaxBytesTotal = 1000;
 const std::chrono::seconds kInitialRpcDeadline(10);
 const std::chrono::seconds kDeadlinePerSendAttempt(60);
 const std::chrono::seconds kMaxSeconds = UploadScheduler::kMaxSeconds;
-
-// Returns a ProjectContext obtained by parsing the configuration specified
-// in shipping_manager_test_config.yaml
-std::shared_ptr<ProjectContext> GetTestProject() {
-  // Parse the base64-encoded, serialized CobaltRegistry in
-  // shipping_manager_test_config.h. This is generated from
-  // shipping_manager_test_config.yaml. Edit that yaml file to make changes. The
-  // variable name below, |kCobaltRegistryBase64|, must match what is
-  // specified in the build files.
-  std::unique_ptr<ClientConfig> client_config =
-      ClientConfig::CreateFromCobaltRegistryBase64(kCobaltRegistryBase64);
-  EXPECT_NE(nullptr, client_config);
-
-  return std::shared_ptr<ProjectContext>(new ProjectContext(
-      kCustomerId, kProjectId,
-      std::shared_ptr<ClientConfig>(client_config.release())));
-}
-
-struct FakeSendRetryer : public SendRetryerInterface {
-  explicit FakeSendRetryer(uint32_t metric_id = kDefaultMetricId)
-      : SendRetryerInterface(), metric_id(metric_id) {}
-
-  grpc::Status SendToShuffler(
-      std::chrono::seconds initial_rpc_deadline,
-      std::chrono::seconds overerall_deadline,
-      send_retryer::CancelHandle* cancel_handle,
-      const EncryptedMessage& encrypted_message) override {
-    // Decrypt encrypted_message. (No actual decryption is involved since
-    // we used the NONE encryption scheme.)
-    util::MessageDecrypter decrypter("");
-    Envelope recovered_envelope;
-    EXPECT_TRUE(
-        decrypter.DecryptMessage(encrypted_message, &recovered_envelope));
-    EXPECT_EQ(1, recovered_envelope.batch_size());
-    EXPECT_EQ(metric_id, recovered_envelope.batch(0).meta_data().metric_id());
-
-    std::unique_lock<std::mutex> lock(mutex);
-    send_call_count++;
-    observation_count +=
-        recovered_envelope.batch(0).encrypted_observation_size();
-    // We grab the return value before we block. This allows the test
-    // thread to wait for us to block, then change the value of
-    // status_to_return for the *next* send without changing it for
-    // the currently blocking send.
-    grpc::Status status = status_to_return;
-    if (should_block) {
-      is_blocking = true;
-      send_is_blocking_notifier.notify_all();
-      send_can_exit_notifier.wait(lock, [this] { return !should_block; });
-      is_blocking = false;
-    }
-    return status;
-  }
-
-  std::mutex mutex;
-  bool should_block = false;
-  std::condition_variable send_can_exit_notifier;
-  bool is_blocking = false;
-  std::condition_variable send_is_blocking_notifier;
-  grpc::Status status_to_return = grpc::Status::OK;
-  int send_call_count = 0;
-  int observation_count = 0;
-  uint32_t metric_id;
-};
 
 class FakeHTTPClient : public clearcut::HTTPClient {
  public:
@@ -161,72 +89,48 @@ class ShippingManagerTest : public ::testing::Test {
  public:
   ShippingManagerTest()
       : encrypt_to_shuffler_(EncryptedMessageMaker::MakeUnencrypted()),
-        encrypt_to_analyzer_(EncryptedMessageMaker::MakeUnencrypted()),
         observation_store_(kMaxBytesPerObservation, kMaxBytesPerEnvelope,
-                           kMaxBytesTotal),
-        project_(GetTestProject()),
-        encoder_(project_, ClientSecret::GenerateNewSecret(), &system_data_) {}
+                           kMaxBytesTotal) {}
 
  protected:
   void Init(std::chrono::seconds schedule_interval,
-            std::chrono::seconds min_interval,
-            uint32_t metric_id = kDefaultMetricId) {
-    send_retryer_.reset(new FakeSendRetryer(metric_id));
+            std::chrono::seconds min_interval) {
     UploadScheduler upload_scheduler(schedule_interval, min_interval);
-    LegacyShippingManager::SendRetryerParams send_retryer_params(
-        kInitialRpcDeadline, kDeadlinePerSendAttempt);
-    if (metric_id == kDefaultMetricId) {
-      shipping_manager_.reset(new LegacyShippingManager(
-          upload_scheduler, &observation_store_, encrypt_to_shuffler_.get(),
-          send_retryer_params, send_retryer_.get()));
-    } else {
-      auto http_client = std::make_unique<FakeHTTPClient>();
-      http_client_ = http_client.get();
-      shipping_manager_.reset(new ClearcutV1ShippingManager(
-          upload_scheduler, &observation_store_, encrypt_to_shuffler_.get(),
-          std::make_unique<clearcut::ClearcutUploader>(
-              "https://test.com", std::move(http_client))));
-    }
+    auto http_client = std::make_unique<FakeHTTPClient>();
+    http_client_ = http_client.get();
+    shipping_manager_.reset(new ClearcutV1ShippingManager(
+        upload_scheduler, &observation_store_, encrypt_to_shuffler_.get(),
+        std::make_unique<clearcut::ClearcutUploader>("https://test.com",
+                                                     std::move(http_client))));
     shipping_manager_->Start();
   }
 
-  ObservationStore::StoreStatus AddObservation(
-      size_t num_bytes, uint32_t metric_id = kDefaultMetricId) {
-    CHECK(num_bytes > kNoOpEncodingByteOverhead) << " num_bytes=" << num_bytes;
-    Encoder::Result result = encoder_.EncodeString(
-        metric_id, kNoOpEncodingId,
-        std::string(num_bytes - kNoOpEncodingByteOverhead, 'x'));
+  ObservationStore::StoreStatus AddObservation(size_t num_bytes) {
     auto message = std::make_unique<EncryptedMessage>();
-    EXPECT_TRUE(
-        encrypt_to_analyzer_->Encrypt(*result.observation, message.get()));
+    message->set_ciphertext(std::string(num_bytes, 'x'));
+    auto metadata = std::make_unique<ObservationMetadata>();
+    metadata->set_customer_id(kCustomerId);
+    metadata->set_project_id(kProjectId);
+    metadata->set_metric_id(kMetricId);
+
     auto retval = observation_store_.AddEncryptedObservation(
-        std::move(message), std::move(result.metadata));
+        std::move(message), std::move(metadata));
     shipping_manager_->NotifyObservationsAdded();
     return retval;
   }
 
   void CheckCallCount(int expected_call_count, int expected_observation_count) {
-    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    EXPECT_EQ(expected_call_count, send_retryer_->send_call_count);
-    EXPECT_EQ(expected_observation_count, send_retryer_->observation_count);
-  }
-
-  void CheckHTTPCallCount(int expected_call_count,
-                          int expected_observation_count) {
     ASSERT_NE(nullptr, http_client_);
     EXPECT_EQ(expected_call_count, http_client_->send_call_count);
     EXPECT_EQ(expected_observation_count, http_client_->observation_count);
   }
 
   std::unique_ptr<EncryptedMessageMaker> encrypt_to_shuffler_;
-  std::unique_ptr<EncryptedMessageMaker> encrypt_to_analyzer_;
   MemoryObservationStore observation_store_;
   FakeSystemData system_data_;
-  std::unique_ptr<FakeSendRetryer> send_retryer_;
   std::unique_ptr<ShippingManager> shipping_manager_;
   std::shared_ptr<ProjectContext> project_;
   FakeHTTPClient* http_client_ = nullptr;
-  Encoder encoder_;
 };
 
 // We construct a ShippingManager and destruct it without calling any methods.
