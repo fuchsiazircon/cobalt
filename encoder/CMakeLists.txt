@@ -24,10 +24,6 @@ set(ENVELOPE_MAKER_TEST_CONFIG_H "${CMAKE_CURRENT_BINARY_DIR}/envelope_maker_tes
 generate_test_config_h(${CMAKE_CURRENT_SOURCE_DIR}/envelope_maker_test_config.yaml
       ${ENVELOPE_MAKER_TEST_CONFIG_H} 1 1 0 "" "cobalt_registry_base64")
 
-set(SHIPPING_MANAGER_TEST_CONFIG_H "${CMAKE_CURRENT_BINARY_DIR}/shipping_manager_test_config.h")
-generate_test_config_h(${CMAKE_CURRENT_SOURCE_DIR}/shipping_manager_test_config.yaml
-      ${SHIPPING_MANAGER_TEST_CONFIG_H} 1 1 0 "" "cobalt_registry_base64")
-
 set(FILE_OBSERVATION_STORE_TEST_CONFIG_H "${CMAKE_CURRENT_BINARY_DIR}/file_observation_store_test_config.h")
 generate_test_config_h(${CMAKE_CURRENT_SOURCE_DIR}/file_observation_store_test_config.yaml
       ${FILE_OBSERVATION_STORE_TEST_CONFIG_H} 1 1 0 "" "cobalt_registry_base64")
@@ -57,9 +53,7 @@ target_link_libraries(legacy_project_context
 add_library(encoder
             encoder.cc
             envelope_maker.cc
-            send_retryer.cc
             shipping_manager.cc
-            shuffler_client.cc
             system_data.cc
             observation_store.cc
             memory_observation_store.cc
@@ -88,10 +82,8 @@ add_executable(encoder_tests
                ${ENCODER_TEST_CONFIG_H}
                envelope_maker_test.cc
                ${ENVELOPE_MAKER_TEST_CONFIG_H}
-               send_retryer_test.cc
                shipping_manager_test.cc
                ${SHIPPING_MANAGER_TEST_CONFIG_H}
-               shuffler_client_test.cc
                system_data_test.cc
                ${FILE_OBSERVATION_STORE_TEST_CONFIG_H}
                file_observation_store_test.cc
