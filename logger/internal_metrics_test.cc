@@ -38,14 +38,13 @@ TEST(InternalMetricsImpl, PauseWorksBytesUploaded) {
 
   ASSERT_EQ(logger.call_count(), 0);
   metrics.BytesUploaded(PerDeviceBytesUploadedMetricDimensionStatus::Attempted,
-                        123, customer_id, project_id);
+                        123);
   ASSERT_EQ(logger.call_count(), 1);
 
   metrics.PauseLogging();
   for (int i = 0; i < 100; i++) {
     metrics.BytesUploaded(
-        PerDeviceBytesUploadedMetricDimensionStatus::Attempted, 123,
-        customer_id, project_id);
+        PerDeviceBytesUploadedMetricDimensionStatus::Attempted, 123);
   }
   metrics.ResumeLogging();
   ASSERT_EQ(logger.call_count(), 1);

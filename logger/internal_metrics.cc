@@ -54,17 +54,13 @@ void InternalMetricsImpl::LoggerCalled(
 
 void InternalMetricsImpl::BytesUploaded(
     PerDeviceBytesUploadedMetricDimensionStatus upload_status,
-    int64_t byte_count, uint32_t customer_id, uint32_t project_id) {
+    int64_t byte_count) {
   if (paused_) {
     return;
   }
 
-  std::ostringstream component;
-  component << customer_id << '/' << project_id;
-
-  auto status =
-      logger_->LogEventCount(kPerDeviceBytesUploadedMetricId, upload_status,
-                             component.str(), 0, byte_count);
+  auto status = logger_->LogEventCount(kPerDeviceBytesUploadedMetricId,
+                                       upload_status, "", 0, byte_count);
 
   if (status != kOK) {
     VLOG(1) << "InternalMetricsImpl::BytesUploaded: LogEventCount() returned "
