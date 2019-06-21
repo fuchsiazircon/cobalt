@@ -117,6 +117,30 @@
       "revId": "9290ee6189bf78fc3a6649ad838defed73e2aa60",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bb5274d_c181ef96",
+        "filename": "logger/logger_interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-06-21T18:47:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7f29e46_4726ba9d",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "9290ee6189bf78fc3a6649ad838defed73e2aa60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
