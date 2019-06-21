@@ -342,15 +342,23 @@ std::unique_ptr<EnvelopeHolder>
 ClearcutV1ShippingManager::SendEnvelopeToBackend(
     std::unique_ptr<EnvelopeHolder> envelope_to_send) {
   auto log_extension = std::make_unique<LogEventExtension>();
+  const auto& envelope = envelope_to_send->GetEnvelope();
+
   if (!encrypt_to_shuffler_->Encrypt(
-          envelope_to_send->GetEnvelope(),
-          log_extension->mutable_cobalt_encrypted_envelope())) {
+          envelope, log_extension->mutable_cobalt_encrypted_envelope())) {
     // TODO(rudominer) log
     // Drop on floor.
     return nullptr;
   }
   VLOG(5) << name() << " worker: Sending Envelope of size "
           << envelope_to_send->Size() << " bytes to clearcut.";
+
+  for (const auto& obs_batch : envelope.batch()) {
+    const auto& meta_data = obs_batch.meta_data();
+    internal_metrics_->BytesUploaded(
+        logger::PerDeviceBytesUploadedMetricDimensionStatus::Attempted,
+        obs_batch.size(), meta_data.customer_id(), meta_data.project_id());
+  }
 
   clearcut::LogRequest request;
   request.set_log_source(clearcut::kFuchsiaCobaltShufflerInputDevel);
@@ -372,6 +380,14 @@ ClearcutV1ShippingManager::SendEnvelopeToBackend(
   }
   if (status.ok()) {
     VLOG(4) << name() << "::SendEnvelopeToBackend: OK";
+
+    for (const auto& obs_batch : envelope.batch()) {
+      const auto& meta_data = obs_batch.meta_data();
+      internal_metrics_->BytesUploaded(
+          logger::PerDeviceBytesUploadedMetricDimensionStatus::Succeeded,
+          obs_batch.size(), meta_data.customer_id(), meta_data.project_id());
+    }
+
     return nullptr;
   }
 
