@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "872538ef_1caacc43",
+        "filename": "logger/internal_metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-24T18:10:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure if the static cast is necessary here. We don\u0027t use enum classes, so I think implicit casting should work.",
+      "range": {
+        "startLine": 59,
+        "startChar": 34,
+        "endLine": 59,
+        "endChar": 70
+      },
+      "revId": "0cf8b83de6d74adb66353e52746e6ab46a00b8a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81031f7c_aa4eeeb3",
+        "filename": "logger/internal_metrics_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-24T18:10:41Z",
+      "side": 1,
+      "message": "I wonder if we might want to have one test that is the \"InternalMetricsImpl.PauseWorks\" test that ensures that \u0027PauseLogging\u0027 works, and then other testing for the various methods that the event logged is of the correct shape. WDYT?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "0cf8b83de6d74adb66353e52746e6ab46a00b8a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
