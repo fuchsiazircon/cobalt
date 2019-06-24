@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "015f5311_8f1ef6ab",
+        "filename": "logger/internal_metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-06-24T22:20:51Z",
+      "side": 1,
+      "message": "I was trying to be consistent with the static cast on the other methods. Is there a reason we would need it for LoggerCalled then? I removed all of the casts.",
+      "parentUuid": "872538ef_1caacc43",
+      "range": {
+        "startLine": 59,
+        "startChar": 34,
+        "endLine": 59,
+        "endChar": 70
+      },
+      "revId": "0cf8b83de6d74adb66353e52746e6ab46a00b8a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81031f7c_aa4eeeb3",
         "filename": "logger/internal_metrics_test.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-24T18:10:41Z",
       "side": 1,
       "message": "I wonder if we might want to have one test that is the \"InternalMetricsImpl.PauseWorks\" test that ensures that \u0027PauseLogging\u0027 works, and then other testing for the various methods that the event logged is of the correct shape. WDYT?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "0cf8b83de6d74adb66353e52746e6ab46a00b8a7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f27dfcde_fc87f7ff",
+        "filename": "logger/internal_metrics_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-06-24T22:20:51Z",
+      "side": 1,
+      "message": "I wanted to have tests for \"PauseWorks\" for all the methods (which is what I did). I renamed the tests to match that intention. \n\nAs for having the correct shape that would be great but it would require changing the way FakeLogger works. I would much rather wait to see if we end up adding mocks to Fuchsia and maybe test it using them. Thoughts?",
+      "parentUuid": "81031f7c_aa4eeeb3",
       "range": {
         "startLine": 32,
         "startChar": 0,
