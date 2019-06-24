@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7944aa3e_9529e995",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-24T18:21:54Z",
+      "side": 1,
+      "message": "You refer to LoggerInterface by its fully qualified name later in the file, either remove this using line or fix the type later in the file.",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "c43fab05863957ae1535a5e89d62f908a4b2af39",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "189f9cb1_a154c5a7",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-24T18:21:54Z",
+      "side": 1,
+      "message": "Generally, when I\u0027m only using a type once, I prefer not to have the using statement, and just use the fully qualified name in its one use place. But feel free to leave it as is.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "c43fab05863957ae1535a5e89d62f908a4b2af39",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7db0938d_ac73a79c",
+        "filename": "encoder/file_observation_store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-24T18:21:54Z",
+      "side": 1,
+      "message": "I\u0027m starting to think we should define a static method on the logger::InternalMetrics type that will do this and just return a std::unique_ptr\u003clogger::InternalMetrics\u003e.\n\nThat way we wouldn\u0027t have to copy this stanza all over the place.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 3
+      },
+      "revId": "c43fab05863957ae1535a5e89d62f908a4b2af39",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1597e01b_caf563b8",
+        "filename": "encoder/memory_observation_store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-24T18:21:54Z",
+      "side": 1,
+      "message": "Same comment as above, either remove the using statement, or use just LoggerInterface down below.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "c43fab05863957ae1535a5e89d62f908a4b2af39",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
