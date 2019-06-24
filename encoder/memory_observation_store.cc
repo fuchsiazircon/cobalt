@@ -33,6 +33,10 @@ ObservationStore::StoreStatus MemoryObservationStore::AddEncryptedObservation(
     std::unique_ptr<ObservationMetadata> metadata) {
   std::unique_lock<std::mutex> lock(envelope_mutex_);
 
+  internal_metrics_->BytesStored(
+      logger::PerProjectBytesStoredMetricDimensionStatus::Attempted,
+      SizeLocked(), metadata->customer_id(), metadata->project_id());
+
   if (SizeLocked() > max_bytes_total_) {
     VLOG(4) << "MemoryObservationStore::AddEncryptedObservation(): Rejecting "
                "observation because the store is full. ("
@@ -50,10 +54,17 @@ ObservationStore::StoreStatus MemoryObservationStore::AddEncryptedObservation(
     current_envelope_ = NewEnvelopeMaker();
   }
 
+  // Needed for logging to internal metrics.
+  uint32_t customer_id = metadata->customer_id();
+  uint32_t project_id = metadata->project_id();
+
   auto status = current_envelope_->AddEncryptedObservation(std::move(message),
                                                            std::move(metadata));
   if (status == kOk) {
     num_observations_added_++;
+    internal_metrics_->BytesStored(
+        logger::PerProjectBytesStoredMetricDimensionStatus::Succeeded,
+        SizeLocked(), customer_id, project_id);
   }
   return status;
 }
