@@ -132,6 +132,7 @@ type configReader interface {
 	// Returns the yaml representation of the configuration for a particular project.
 	// See project_config.go
 	Project(customerName string, projectName string) (string, error)
+	customersFilePath() (string)
 }
 
 // configDirReader is an implementation of configReader where the configuration
@@ -218,6 +219,10 @@ func (r *configFileReader) Customers() (string, error) {
 	return "", fmt.Errorf("configFileReader does not have a customers list.")
 }
 
+func (r *configFileReader) customersFilePath() string {
+	return ""
+}
+
 func (r *configFileReader) Project(_ string, _ string) (string, error) {
 	projectConfig, err := ioutil.ReadFile(r.configFile)
 	if err != nil {
@@ -235,7 +240,7 @@ func readProjectsList(r configReader, l *[]ProjectConfig) (err error) {
 	}
 
 	if err = parseCustomerList(customerListYaml, l); err != nil {
-		return err
+		return fmt.Errorf("Error parsing customer list YAML file %v: %v", r.customersFilePath(), err)
 	}
 
 	return nil
