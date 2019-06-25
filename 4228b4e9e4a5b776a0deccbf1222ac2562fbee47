@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fad2af24_254ff3a2",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-06-25T21:29:41Z",
+      "side": 1,
+      "message": "Let\u0027s also mark this as const.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 46
+      },
+      "revId": "4228b4e9e4a5b776a0deccbf1222ac2562fbee47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66212a25_015100a4",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-06-25T21:29:41Z",
+      "side": 1,
+      "message": "Any reason we\u0027re keeping this virtual? We could avoid duplicating the code by adding a protected std::map to this class and implementing num_observations_add_for_report and num_observations_added directly in this class.",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "4228b4e9e4a5b776a0deccbf1222ac2562fbee47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46413683_675fd134",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-06-25T21:29:41Z",
+      "side": 1,
+      "message": "Let\u0027s mark this as const.",
+      "revId": "4228b4e9e4a5b776a0deccbf1222ac2562fbee47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
