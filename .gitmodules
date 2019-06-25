@@ -6,16 +6,16 @@
 	url = https://fuchsia.googlesource.com/third_party/googletest/
 	branch = cobalt
 [submodule "third_party/go/src/github.com/golang/protobuf"]
-	path = third_party/go/src/github.com/golang/protobuf
+	path = third_party/golibs/github.com/golang/protobuf
 	url = https://fuchsia.googlesource.com/third_party/github.com/golang/protobuf/
 [submodule "third_party/go/src/golang.org/x/net"]
-	path = third_party/go/src/golang.org/x/net
+	path = third_party/golibs/golang.org/x/net
 	url = https://fuchsia.googlesource.com/third_party/golang/net
 [submodule "third_party/go/src/google.golang.org/grpc"]
-	path = third_party/go/src/google.golang.org/grpc
+	path = third_party/golibs/google.golang.org/grpc
 	url = https://fuchsia.googlesource.com/third_party/grpc/grpc-go
 [submodule "third_party/go/src/github.com/golang/glog"]
-	path = third_party/go/src/github.com/golang/glog
+	path = third_party/golibs/github.com/golang/glog
 	url = https://fuchsia.googlesource.com/third_party/golang/glog
 [submodule "third_party/gflags"]
 	path = third_party/gflags
@@ -26,13 +26,13 @@
 	url = https://fuchsia.googlesource.com/third_party/glog
 	branch = cobalt
 [submodule "third_party/go/src/github.com/syndtr/goleveldb"]
-	path = third_party/go/src/github.com/syndtr/goleveldb
+	path = third_party/golibs/github.com/syndtr/goleveldb
 	url = https://fuchsia.googlesource.com/third_party/goleveldb/
 [submodule "third_party/go/src/github.com/golang/snappy"]
-	path = third_party/go/src/github.com/golang/snappy
+	path = third_party/golibs/github.com/golang/snappy
 	url = https://fuchsia.googlesource.com/third_party/golang/snappy
 [submodule "third_party/go/src/golang.org/x/crypto"]
-	path = third_party/go/src/golang.org/x/crypto
+	path = third_party/golibs/golang.org/x/crypto
 	url = https://fuchsia.googlesource.com/third_party/golang/crypto
 [submodule "third_party/protobuf"]
 	path = third_party/protobuf
@@ -65,7 +65,7 @@
 	path = third_party/lossmin
 	url = https://fuchsia.googlesource.com/lossmin
 [submodule "third_party/go/src/github.com/go-yaml/yaml"]
-	path = third_party/go/src/github.com/go-yaml/yaml
+	path = third_party/golibs/github.com/go-yaml/yaml
 	url = https://fuchsia.googlesource.com/third_party/github.com/go-yaml/yaml
 	branch = v2
 [submodule "third_party/rapidjson"]
@@ -81,13 +81,13 @@
 	path = third_party/google-api-cpp-client
 	url = https://cobalt-analytics.googlesource.com/third_party/google-api-cpp-client
 [submodule "third_party/cobalt_config"]
-	path = third_party/config
+	path = third_party/cobalt_config
 	url = https://cobalt-analytics.googlesource.com/config
 [submodule "third_party/go/src/golang.org/x/oauth2"]
-	path = third_party/go/src/golang.org/x/oauth2
+	path = third_party/golibs/golang.org/x/oauth2
 	url = https://fuchsia.googlesource.com/third_party/golang.org/x/oauth2
 [submodule "third_party/go/src/cloud.google.com/go"]
-	path = third_party/go/src/cloud.google.com/go
+	path = third_party/golibs/cloud.google.com/go
 	url = https://code.googlesource.com/gocloud
 [submodule "third_party/abseil-cpp"]
 	path = third_party/abseil-cpp
@@ -96,7 +96,7 @@
 	path = third_party/tink
 	url =  https://fuchsia.googlesource.com/third_party/tink
 [submodule "third_party/go/src/github.com/google/go-cmp"]
-	path = third_party/go/src/github.com/google/go-cmp
+	path = third_party/golibs/github.com/google/go-cmp
 	url = https://fuchsia.googlesource.com/third_party/github.com/google/go-cmp
 [submodule "third_party/python/mock"]
 	path = third_party/python/mock
