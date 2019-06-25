@@ -46,11 +46,7 @@ ${SCRIPT_DIR}/cipd ensure -ensure-file cobalt.ensure -root sysroot
 
 # Build and install protoc-gen-go binary
 export GOROOT="${PREFIX}/golang"
-export GOPATH="${SCRIPT_DIR}/third_party/go"
-# XXX Don't know how to check the version so always build it.  The build is
-# quick.
-echo Building protoc-gen-go
-${GOROOT}/bin/go build -o ${PREFIX}/bin/protoc-gen-go github.com/golang/protobuf/protoc-gen-go
+export GOPATH="${SCRIPT_DIR}/third_party/golibs"
 
 echo Installing additional gcloud components
 ${GCLOUD_DIR}/google-cloud-sdk/bin/gcloud --quiet components install bigtable kubectl

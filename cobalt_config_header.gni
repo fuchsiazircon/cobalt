@@ -38,6 +38,8 @@
 # std::unique_ptr<ClientConfig> client_config =
 #      ClientConfig::CreateFromCobaltRegistryBase64(cobalt_registry_base64);
 
+import("//build/config/clang/clang.gni")
+
 template("cobalt_config_header") {
   assert(defined(invoker.input_yaml), "input_yaml must be defined")
   assert(defined(invoker.output_file), "output_file must be defined")
@@ -57,15 +59,23 @@ template("cobalt_config_header") {
     string_var_name = "cobalt_registry_base64"
   }
   action(target_name) {
-    sources = [ invoker.input_yaml ]
+    sources = [
+      invoker.input_yaml,
+    ]
     output_file = "$target_gen_dir/" + invoker.output_file
-    outputs = [ output_file ]
+    outputs = [
+      output_file,
+    ]
 
-    config_parser_target = "//third_party/cobalt/config/config_parser/src:bin($host_toolchain)"
-    config_parser_bin = get_label_info(config_parser_target, "root_out_dir") + "/config_parser"
+    config_parser_target =
+        "$cobalt_root/config/config_parser/src:bin($host_toolchain)"
+    config_parser_bin =
+        get_label_info(config_parser_target, "root_out_dir") + "/config_parser"
 
-    script = config_parser_bin
+    script = "//build/gn_run_binary.sh"
     args = [
+      clang_prefix,
+      rebase_path(config_parser_bin, root_build_dir),
       "-output_file",
       rebase_path(output_file),
       "-config_file",
@@ -81,8 +91,8 @@ template("cobalt_config_header") {
     ]
 
     deps = [
+      "$cobalt_root:cobalt_proto",
       config_parser_target,
-      "//third_party/cobalt:cobalt_proto"
     ]
   }
 }
