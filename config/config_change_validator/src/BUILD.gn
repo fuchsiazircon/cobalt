@@ -35,8 +35,8 @@ go_binary("bin") {
   deps = [
     ":config",
     ":main",
-    "//garnet/public/go/third_party:github.com/golang/protobuf",
     "//garnet/public/go/third_party:github.com/golang/glog",
+    "//garnet/public/go/third_party:github.com/golang/protobuf",
   ]
   foreach(pkg, _source_packages) {
     deps += [ ":$pkg" ]

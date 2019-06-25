@@ -2,13 +2,12 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//build/test/test_package.gni")
 import("//third_party/protobuf/proto_library.gni")
 
 config("cobalt_config") {
   include_dirs = [
     "//garnet/public/lib/syslog/cpp",
-    "//third_party/cobalt",
+    "//${cobalt_root}",
     "$root_gen_dir/third_party/cobalt",
     "//zircon/system/ulib/syslog/include",
   ]
@@ -29,8 +28,8 @@ proto_library("cobalt_proto") {
   generate_python = false
   cc_generator_options = "lite"
   deps = [
+    "${cobalt_root}/third_party/clearcut:clearcut_proto",
     "//third_party/boringssl",
-    "//third_party/cobalt/third_party/clearcut:clearcut_proto",
   ]
 }
 
@@ -44,17 +43,29 @@ executable("cobalt_core_unittests") {
     "encoder:unittests",
     "logger:tests",
     "//third_party/googletest:gtest_main",
+    "//third_party/boringssl:crypto",
   ]
 }
 
-test_package("cobalt_core_tests") {
-  deps = [
-    ":cobalt_core_unittests",
-  ]
+if (target_os == "fuchsia") {
+  import("//build/test/test_package.gni")
 
-  tests = [
-    {
-      name = "cobalt_core_tests"
-    },
+  test_package("cobalt_core_tests") {
+    deps = [
+      ":cobalt_core_unittests",
+    ]
+
+    tests = [
+      {
+        name = "cobalt_core_tests"
+      },
+    ]
+  }
+}
+
+testonly=true
+group("default") {
+  deps = [
+    ":cobalt_core_unittests"
   ]
 }
