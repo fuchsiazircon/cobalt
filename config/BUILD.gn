@@ -46,8 +46,14 @@ static_library("client_config") {
   deps = [
     ":cobalt_registry_proto",
     "$cobalt_root:cobalt_proto",
-    "//src/lib/fxl",
   ]
+
+  if (is_fuchsia) {
+    deps += [ "//src/lib/fxl" ]
+  }
+  if (is_linux) {
+    deps += [ "//third_party/glog" ]
+  }
 }
 
 source_set("client_config_test") {
@@ -58,10 +64,15 @@ source_set("client_config_test") {
   deps = [
     ":client_config",
     ":cobalt_registry_proto",
-    "//garnet/public/lib/fxl",
     "//third_party/googletest:gtest",
   ]
   configs += [ "$cobalt_root:cobalt_config" ]
+  if (is_fuchsia) {
+    deps += [ "//garnet/public/lib/fxl" ]
+  }
+  if (is_linux) {
+    deps += [ "//third_party/glog" ]
+  }
 }
 
 source_set("project_configs") {
@@ -77,8 +88,14 @@ source_set("project_configs") {
 
   public_deps = [
     "$cobalt_root/config:cobalt_registry_proto",
-    "//src/lib/fxl",
   ]
+
+  if (is_fuchsia) {
+    public_deps += [ "//src/lib/fxl" ]
+  }
+  if (is_linux) {
+    public_deps += [ "//third_party/glog" ]
+  }
 }
 
 source_set("project_configs_test") {
