@@ -43,7 +43,7 @@ set(DIR_PERF_TESTS "${CMAKE_BINARY_DIR}/perf_tests")
 set(DIR_MANUAL_TESTS "${CMAKE_BINARY_DIR}/manual_tests")
 
 # Go related defines
-set(GO_PATH env GOPATH="${CMAKE_SOURCE_DIR}/third_party/go:${CMAKE_BINARY_DIR}/go-proto-gen")
+set(GO_PATH env GOPATH="${CMAKE_SOURCE_DIR}/third_party/golibs:${CMAKE_BINARY_DIR}/go-proto-gen")
 set(GO_PATH env "${GO_PATH}:${CMAKE_SOURCE_DIR}/shuffler")
 set(GO_PATH env "${GO_PATH}:${CMAKE_SOURCE_DIR}/config/config_parser")
 set(GO_PATH env "${GO_PATH}:${CMAKE_SOURCE_DIR}/config/config_change_validator")
@@ -113,7 +113,7 @@ ExternalProject_Add(glog_external_project
                                 -DCMAKE_CXX_FLAGS=${EXTERNAL_PROJECT_CMAKE_CXX_FLAGS}
                                 -Dcobalt_gflags_DIR=${GFLAGS_INSTALL_DIR}
                                 -DCMAKE_INSTALL_PREFIX:PATH=${GLOG_INSTALL_DIR}
-                    DEPENDS     gflags_external_project
+                    ysteEPENDS     gflags_external_project
                    )
 include_directories(BEFORE SYSTEM ${GLOG_INCLUDE_DIR})
 link_directories(${GLOG_LIB_DIR})
@@ -553,7 +553,7 @@ macro(cobalt_protobuf_generate_go TARGET_NAME SRCS_OUT USE_GRPC)
     COMMAND ${PROTOC} ${_protofiles}
             -I ${CMAKE_SOURCE_DIR}
             -I ${PROTOBUF_INCLUDE_DIR}
-            -I ${CMAKE_SOURCE_DIR}/third_party/go/src
+            -I ${CMAKE_SOURCE_DIR}/third_party/golibs
             --go_out=plugins=${_plugin_prefix}Mobservation.proto=cobalt,Mobservation_batch.proto=cobalt,Menvelope.proto=cobalt,Mencrypted_message.proto=cobalt,Mkey.proto=cobalt:${_gen_root_dir}
     DEPENDS ${_protofiles}
     DEPENDS build_external_projects
