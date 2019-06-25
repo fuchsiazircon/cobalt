@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8761950a_f9766cb5",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-06-25T22:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fad2af24_254ff3a2",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 46
+      },
+      "revId": "4228b4e9e4a5b776a0deccbf1222ac2562fbee47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66212a25_015100a4",
         "filename": "encoder/observation_store.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-25T21:29:41Z",
       "side": 1,
       "message": "Any reason we\u0027re keeping this virtual? We could avoid duplicating the code by adding a protected std::map to this class and implementing num_observations_add_for_report and num_observations_added directly in this class.",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "4228b4e9e4a5b776a0deccbf1222ac2562fbee47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ea2725_006f316c",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-06-25T22:49:29Z",
+      "side": 1,
+      "message": "I made it virtual since this class is (and is named as) an interface.",
+      "parentUuid": "66212a25_015100a4",
       "range": {
         "startLine": 50,
         "startChar": 2,
@@ -62,6 +110,24 @@
       "revId": "4228b4e9e4a5b776a0deccbf1222ac2562fbee47",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fded9cd_ebbd2131",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-06-25T22:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46413683_675fd134",
+      "revId": "4228b4e9e4a5b776a0deccbf1222ac2562fbee47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
