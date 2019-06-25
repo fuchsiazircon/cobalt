@@ -39,7 +39,7 @@ class InternalMetrics {
   // device.
   virtual void BytesUploaded(
       PerDeviceBytesUploadedMetricDimensionStatus upload_status,
-      int64_t byte_count, uint32_t customer_id, uint32_t project_id) = 0;
+      int64_t byte_count) = 0;
 
   // cobalt_internal::metrics::per_project_bytes_stored is logged when the
   // Observation Store attempts or succeeds to store observations on the device.
@@ -68,8 +68,7 @@ class NoOpInternalMetrics : public InternalMetrics {
                     const Project& project) override {}
 
   void BytesUploaded(PerDeviceBytesUploadedMetricDimensionStatus upload_status,
-                     int64_t byte_count, uint32_t customer_id,
-                     uint32_t project_id) override {}
+                     int64_t byte_count) override {}
 
   void BytesStored(PerProjectBytesStoredMetricDimensionStatus upload_status,
                    int64_t byte_count, uint32_t customer_id,
@@ -92,8 +91,7 @@ class InternalMetricsImpl : public InternalMetrics {
                     const Project& project) override;
 
   void BytesUploaded(PerDeviceBytesUploadedMetricDimensionStatus upload_status,
-                     int64_t byte_count, uint32_t customer_id,
-                     uint32_t project_id) override;
+                     int64_t byte_count) override;
 
   void BytesStored(PerProjectBytesStoredMetricDimensionStatus upload_status,
                    int64_t byte_count, uint32_t customer_id,
