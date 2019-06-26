@@ -1,0 +1,7 @@
+group("tests") {
+  testonly = true
+
+  deps = [
+    "src:tests",
+  ]
+}
