@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6767dfaf_924c4d56",
+        "filename": "logger/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-26T15:54:29Z",
+      "side": 1,
+      "message": "Why not put this in logger_test_utils like you did in the BUILD.gn file? Or why not make the BUILD.gn file have it as a separate library?",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 95,
+        "endChar": 0
+      },
+      "revId": "086647a51f49e56fa63c5415b204003eb98939e1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
