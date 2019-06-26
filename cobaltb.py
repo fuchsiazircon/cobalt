@@ -99,12 +99,8 @@ def _update_config(args):
 
 
 def _build(args):
-  ensureDir(OUT_DIR)
-  savedir = os.getcwd()
-  os.chdir(OUT_DIR)
-  subprocess.check_call([args.cmake_path, '-G', 'Ninja', '..'])
-  subprocess.check_call([args.ninja_path])
-  os.chdir(savedir)
+  subprocess.check_call([args.gn_path, 'gen', args.out_dir])
+  subprocess.check_call([args.ninja_path , '-C', args.out_dir])
 
 
 def _check_config(args):
@@ -196,7 +192,7 @@ def _lint(args):
 
 # Specifiers of subsets of tests to run
 TEST_FILTERS = [
-    'all', 'gtests', 'nogtests', 'gotests', 'nogotests', 'perf', 'config_parser'
+    'all', 'cpp', 'nocpp', 'go', 'nogo', 'perf', 'perf', 'other'
 ]
 
 
@@ -207,11 +203,11 @@ def _test(args):
   # it represents. Note that 'cloud_bt' and 'perf' tests are special. They are
   # not included in 'all'. They are only run if asked for explicitly.
   FILTER_MAP = {
-      'all': ['gtests', 'go_tests', 'config_parser_tests'],
-      'gtests': ['gtests'],
-      'gotests': ['go_tests'],
-      'perf': ['perf_tests'],
-      'config_parser': ['config_parser_tests']
+      'all': ['cpp', 'go', 'other'],
+      'cpp': ['cpp'],
+      'go': ['go'],
+      'perf': ['perf'],
+      'other': ['other'],
   }
 
   # By default try each test just once.
@@ -238,7 +234,7 @@ def _test(args):
     this_failure_list = []
     for attempt in range(num_times_to_try):
       this_failure_list = test_runner.run_all_tests(
-          test_dir,
+          "tests/" + test_dir,
           verbose_count=_verbose_count,
           vmodule=_vmodule,
           test_args=test_args)
@@ -656,9 +652,11 @@ def main():
   sub_parser = subparsers.add_parser(
       'build', parents=[parent_parser], help='Builds Cobalt.')
   sub_parser.add_argument(
-      '--cmake_path', default='cmake', help='Path to CMake binary')
+      '--gn_path', default='gn', help='Path to GN binary')
   sub_parser.add_argument(
       '--ninja_path', default='ninja', help='Path to Ninja binary')
+  sub_parser.add_argument(
+      '--out_dir', default='out', help='Output directory')
   sub_parser.set_defaults(func=_build)
 
   ########################################################
