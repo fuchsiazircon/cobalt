@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "67fd6cd3_bb8703f9",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-06-26T02:23:55Z",
+      "side": 1,
+      "message": "How about adding a an class which implements only the bookkeeping methods and have the things that currently inherit from ObservationStoreWriterInterface inherit from that new class?\n\nI\u0027d like to avoid duplicating the bookkeeping code.",
+      "parentUuid": "14ea2725_006f316c",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "4228b4e9e4a5b776a0deccbf1222ac2562fbee47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46413683_675fd134",
         "filename": "encoder/observation_store.h",
         "patchSetId": 5
