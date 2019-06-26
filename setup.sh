@@ -42,6 +42,14 @@ while getopts "eh" o; do
     esac
 done
 
+src_sym=${SCRIPT_DIR}/third_party/boringssl/src
+if [ -h $src_sym ]; then
+  rm $src_sym
+fi
+echo Linking $src_sym to ../boringssl-src
+ln -s ../boringssl-src $src_sym
+
+echo Ensuring cipd
 ${SCRIPT_DIR}/cipd ensure -ensure-file cobalt.ensure -root sysroot
 
 # Build and install protoc-gen-go binary

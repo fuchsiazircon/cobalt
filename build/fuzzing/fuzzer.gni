@@ -1,0 +1,12 @@
+template("fuzz_target") {
+  not_needed(["target_name"])
+  not_needed(invoker, "*")
+  }
+
+template("fuzz_package") {
+  not_needed(["target_name"])
+  not_needed(invoker, "*")
+  }
+
+  set_defaults("fuzz_target"){
+  configs = []}
