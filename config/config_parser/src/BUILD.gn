@@ -30,7 +30,7 @@ proto_library("yamlpb_test_proto") {
 go_library("yamlpb_test_lib") {
   name = "config/config_parser/src/yamlpb"
   source_dir = "$root_gen_dir/go-proto-gen/src/$cobalt_root/config/config_parser/src/yamlpb"
-  non_go_deps = [":yamlpb_test_proto"]
+  non_go_deps = [ ":yamlpb_test_proto" ]
 }
 
 _source_packages = [
@@ -77,8 +77,8 @@ foreach(pkg, _source_packages) {
 
     deps = [
       ":$pkg",
-      ":yamlpb",
       ":config_parser",
+      ":yamlpb",
       "//garnet/public/go/third_party:github.com/go-yaml/yaml",
       "//garnet/public/go/third_party:github.com/golang/glog",
       "//garnet/public/go/third_party:github.com/golang/protobuf",
@@ -86,9 +86,9 @@ foreach(pkg, _source_packages) {
     ]
 
     if (pkg == "yamlpb") {
-      deps += [":yamlpb_test_lib",]
+      deps += [ ":yamlpb_test_lib" ]
     } else {
-      deps += [":config"]
+      deps += [ ":config" ]
     }
   }
 }
