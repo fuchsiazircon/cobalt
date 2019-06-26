@@ -4,6 +4,7 @@
 
 import("//build/test.gni")
 import("//third_party/protobuf/proto_library.gni")
+import("//third_party/cobalt_config/metrics_registry.gni")
 
 config("cobalt_config") {
   include_dirs = [
@@ -32,6 +33,10 @@ proto_library("cobalt_proto") {
     "$cobalt_root/third_party/clearcut:clearcut_proto",
     "//third_party/boringssl",
   ]
+}
+
+metrics_registry("registry") {
+  global=true
 }
 
 group("logging") {
@@ -98,5 +103,6 @@ testonly = true
 group("default") {
   deps = [
     ":cobalt_core_unittests",
+    "//tools/test_app2"
   ]
 }
