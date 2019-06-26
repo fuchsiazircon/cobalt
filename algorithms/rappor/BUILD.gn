@@ -18,7 +18,14 @@ static_library("rappor_encoder") {
     "$cobalt_root/config:cobalt_registry_proto",
     "$cobalt_root/encoder:client_secret",
     "$cobalt_root/util/crypto_util",
-    "//src/lib/fxl",
-    "//zircon/public/lib/trace",
   ]
+
+  if (is_fuchsia) {
+    public_deps += [ "//src/lib/fxl" ,
+    "//zircon/public/lib/trace",
+    ]
+  }
+  if (is_linux) {
+    public_deps += [ "//third_party/glog" ]
+  }
 }
