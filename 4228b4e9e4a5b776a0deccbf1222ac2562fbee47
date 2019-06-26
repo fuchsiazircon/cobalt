@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "98d2f37e_510317a1",
+        "filename": "encoder/observation_store.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-06-26T18:26:43Z",
+      "side": 1,
+      "message": "ObservationStore already is that class, more or less -- it\u0027s also described as an abstract interface but already had non-virtual methods, and it seems like the best place to implement the bookkeeping. FakeObservationStore in logger/logger_test_utils.h inherits only from ObservationStoreWriterInterface, but I don\u0027t need the report-level counter in that class, so I just left the old implementation of the single counter.",
+      "parentUuid": "67fd6cd3_bb8703f9",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "4228b4e9e4a5b776a0deccbf1222ac2562fbee47",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46413683_675fd134",
         "filename": "encoder/observation_store.h",
         "patchSetId": 5
