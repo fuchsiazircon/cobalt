@@ -54,11 +54,11 @@ using encoder::LegacyShippingManager;
 using encoder::MemoryObservationStore;
 using encoder::ObservationStore;
 using encoder::ProjectContext;
-using encoder::send_retryer::SendRetryer;
 using encoder::ShippingManager;
 using encoder::ShufflerClient;
 using encoder::ShufflerClientInterface;
 using encoder::SystemData;
+using encoder::send_retryer::SendRetryer;
 using google::protobuf::Empty;
 using grpc::Channel;
 using grpc::ClientContext;
@@ -200,7 +200,8 @@ std::string FindCobaltRegistryProto(char* argv[]) {
   char* dir = dirname(path);
   // Set the relative path to the registry.
   snprintf(path2, sizeof(path2),
-           "%s/../../config/third_party/config/cobalt_config.binproto", dir);
+           "%s/../../config/third_party/cobalt_config/cobalt_config.binproto",
+           dir);
 
   // Get the absolute path to the registry.
   if (!realpath(path2, path)) {
