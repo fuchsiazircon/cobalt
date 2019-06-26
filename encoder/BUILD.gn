@@ -15,9 +15,15 @@ static_library("legacy_project_context") {
   deps = [
     ":client_secret",
     "$cobalt_root/config:client_config",
-    "//src/lib/fxl",
     "//third_party/protobuf:protobuf_lite",
   ]
+
+  if (is_fuchsia) {
+    deps += [ "//src/lib/fxl" ]
+  }
+  if (is_linux) {
+    deps += [ "//third_party/glog" ]
+  }
 }
 
 static_library("encoder") {
@@ -73,10 +79,18 @@ static_library("encoder") {
     "$cobalt_root/third_party/clearcut:clearcut",
     "$cobalt_root/util:clock",
     "$cobalt_root/util:encrypted_message_util",
-    "//src/lib/fxl",
     "//third_party/grpc:grpc++",
-    "//zircon/public/lib/trace",
   ]
+
+  if (is_fuchsia) {
+    public_deps += [
+      "//src/lib/fxl",
+      "//zircon/public/lib/trace",
+    ]
+  }
+  if (is_linux) {
+    public_deps += [ "//third_party/glog" ]
+  }
 }
 
 proto_library("file_observation_store_internal_proto") {
@@ -157,7 +171,6 @@ source_set("unittests") {
     ":generate_file_observation_store_test_config",
     ":generate_shipping_manager_test_config",
     ":legacy_project_context",
-    "//garnet/public/lib/syslog/cpp",
     "//third_party/abseil-cpp",
     "//third_party/gflags",
     "//third_party/googletest:gmock",
@@ -165,4 +178,11 @@ source_set("unittests") {
   ]
 
   configs += [ "$cobalt_root:cobalt_config" ]
+
+  if (is_fuchsia) {
+    deps += [ "//garnet/public/lib/syslog/cpp" ]
+  }
+  if (is_linux) {
+    deps += [ "//third_party/glog" ]
+  }
 }
