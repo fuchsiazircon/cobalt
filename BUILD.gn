@@ -69,3 +69,10 @@ group("default") {
     ":cobalt_core_unittests",
   ]
 }
+
+testonly = true
+group("default") {
+  deps = [
+    ":cobalt_core_unittests",
+  ]
+}
