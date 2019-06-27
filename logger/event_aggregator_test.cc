@@ -4,9 +4,6 @@
 
 #include "logger/event_aggregator.h"
 
-#include <google/protobuf/text_format.h>
-#include <google/protobuf/util/message_differencer.h>
-
 #include <map>
 #include <memory>
 #include <set>
@@ -22,8 +19,6 @@
 #include "util/clock.h"
 #include "util/datetime_util.h"
 #include "util/proto_util.h"
-
-using ::google::protobuf::util::MessageDifferencer;
 
 namespace cobalt {
 
@@ -951,8 +946,9 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigs) {
     LocalAggregateStore local_aggregate_store = CopyLocalAggregateStore();
     auto report_aggregates = local_aggregate_store.by_report_key().find(key);
     EXPECT_NE(local_aggregate_store.by_report_key().end(), report_aggregates);
-    EXPECT_TRUE(MessageDifferencer::Equals(
-        config, report_aggregates->second.aggregation_config()));
+    EXPECT_EQ(
+        config.SerializeAsString(),
+        report_aggregates->second.aggregation_config().SerializeAsString());
   }
 }
 
@@ -1010,13 +1006,13 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigsWithSameKey) {
       testing::unique_actives::kFeaturesActiveMetricReportId);
   auto report_aggregates = local_aggregate_store.by_report_key().find(key);
   EXPECT_NE(local_aggregate_store.by_report_key().end(), report_aggregates);
-  EXPECT_TRUE(MessageDifferencer::Equals(
-      unique_actives_config, report_aggregates->second.aggregation_config()));
+  EXPECT_EQ(unique_actives_config.SerializeAsString(),
+            report_aggregates->second.aggregation_config().SerializeAsString());
   auto noise_free_config = MakeAggregationConfig(
       *unique_actives_noise_free_project_context,
       testing::unique_actives_noise_free::kFeaturesActiveMetricReportId);
-  EXPECT_FALSE(MessageDifferencer::Equals(
-      noise_free_config, report_aggregates->second.aggregation_config()));
+  EXPECT_NE(noise_free_config.SerializeAsString(),
+            report_aggregates->second.aggregation_config().SerializeAsString());
 }
 
 // Tests that EventAggregator::Log*Event returns |kInvalidArguments| when
