@@ -1,5 +1,6 @@
 #!/usr/bin/env python
-# Copyright 2017 The Fuchsia Authors. All rights reserved.
+
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
@@ -118,6 +119,7 @@ def main():
 
     gopath = os.path.abspath(project_path)
     build_goroot = os.path.abspath(args.go_root)
+
 
     env = {}
     env['GOARCH'] = goarch
