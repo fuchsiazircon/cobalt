@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "540a47ac_789ebc01",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-06-27T05:55:22Z",
+      "side": 1,
+      "message": "Why are we setting testonly here?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "72e8ec0cd9ee1d8a44b274f0f5d292ce89090df1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3d7f215_44f91dc7",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-06-27T05:55:22Z",
+      "side": 1,
+      "message": "Should this be in the \"if\" branch? Otherwise, the deps it refers to does not exist.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "72e8ec0cd9ee1d8a44b274f0f5d292ce89090df1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47135346_57d4c9c5",
+        "filename": "config/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-06-27T05:55:22Z",
+      "side": 1,
+      "message": "Is there any way we could have a macro or something? We\u0027re probably not going to remember these every time.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "72e8ec0cd9ee1d8a44b274f0f5d292ce89090df1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17fb2722_ac7482e9",
+        "filename": "config/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-06-27T05:55:22Z",
+      "side": 1,
+      "message": "Any particular reason this is different from the ones above and below?",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 38
+      },
+      "revId": "72e8ec0cd9ee1d8a44b274f0f5d292ce89090df1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87cf8b8c_c3a02c0e",
+        "filename": "util/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-06-27T05:55:22Z",
+      "side": 1,
+      "message": "Should there be an equivalent cobalt rule containing our trace header?",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "72e8ec0cd9ee1d8a44b274f0f5d292ce89090df1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
