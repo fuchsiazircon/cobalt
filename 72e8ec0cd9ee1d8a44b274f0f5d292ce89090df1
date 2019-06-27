@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d20df5a2_4de8cb1b",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-27T15:14:28Z",
+      "side": 1,
+      "message": "So that the \u0027default\u0027 group can refer to testonly deps without error. TBF this section should be in a separate CL.",
+      "parentUuid": "540a47ac_789ebc01",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "72e8ec0cd9ee1d8a44b274f0f5d292ce89090df1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3d7f215_44f91dc7",
         "filename": "BUILD.gn",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "72e8ec0cd9ee1d8a44b274f0f5d292ce89090df1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c9f34a9_1c316283",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-27T15:14:28Z",
+      "side": 1,
+      "message": "Yes it does. The dep that only exists on fuchsia is \u0027cobalt_core_tests\u0027 not \u0027cobalt_core_unittests\u0027",
+      "parentUuid": "e3d7f215_44f91dc7",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "72e8ec0cd9ee1d8a44b274f0f5d292ce89090df1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "55993a66_519ccab7",
+        "filename": "config/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-27T15:14:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47135346_57d4c9c5",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "72e8ec0cd9ee1d8a44b274f0f5d292ce89090df1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17fb2722_ac7482e9",
         "filename": "config/BUILD.gn",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f410ae57_64edd8b2",
+        "filename": "config/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-27T15:14:28Z",
+      "side": 1,
+      "message": "Probably a package rename at some point.",
+      "parentUuid": "17fb2722_ac7482e9",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 38
+      },
+      "revId": "72e8ec0cd9ee1d8a44b274f0f5d292ce89090df1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87cf8b8c_c3a02c0e",
         "filename": "util/BUILD.gn",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "72e8ec0cd9ee1d8a44b274f0f5d292ce89090df1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dadb918_05d54043",
+        "filename": "util/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-06-27T15:14:28Z",
+      "side": 1,
+      "message": "yes. done.",
+      "parentUuid": "87cf8b8c_c3a02c0e",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "72e8ec0cd9ee1d8a44b274f0f5d292ce89090df1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
