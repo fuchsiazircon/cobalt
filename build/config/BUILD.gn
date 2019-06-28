@@ -22,8 +22,8 @@ config("symbol_visibility_hidden") {
 
 config("shared_library_config") {
   cflags = []
-  if (current_os =="linux") {
-    cflags += ["-fPIC"]
+  if (current_os == "linux") {
+    cflags += [ "-fPIC" ]
   }
 }
 

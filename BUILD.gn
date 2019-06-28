@@ -3,8 +3,8 @@
 # found in the LICENSE file.
 
 import("//build/test.gni")
-import("//third_party/protobuf/proto_library.gni")
 import("//third_party/cobalt_config/metrics_registry.gni")
+import("//third_party/protobuf/proto_library.gni")
 
 config("cobalt_config") {
   include_dirs = [
@@ -36,7 +36,7 @@ proto_library("cobalt_proto") {
 }
 
 metrics_registry("registry") {
-  global=true
+  global = true
 }
 
 group("logging") {
@@ -103,6 +103,6 @@ testonly = true
 group("default") {
   deps = [
     ":cobalt_core_unittests",
-    "//tools/test_app2"
+    "//tools/test_app2",
   ]
 }

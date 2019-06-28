@@ -13,7 +13,7 @@ metrics_registry("a") {
   namespace = "cobalt.logger.a"
   var_name = "cobalt_registry_base64"
 
-v1_project=false
+  v1_project = false
   generate_binarypb = false
   generate_cc = true
 }

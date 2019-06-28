@@ -308,9 +308,9 @@ source_set("encoder_test") {
   ]
   public_deps = [
     ":encoder",
-    "//third_party/protobuf:protobuf_lite",
     "test_registries:encoder_test_registry",
     "//third_party/googletest:gtest",
+    "//third_party/protobuf:protobuf_lite",
   ]
 }
 
@@ -332,8 +332,8 @@ source_set("project_context_test") {
   ]
   public_deps = [
     ":project_context",
+    "test_registries:project_context_test_registry",
     "//third_party/googletest:gtest",
-    "test_registries:project_context_test_registry"
   ]
 }
 
