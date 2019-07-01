@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a00bb823_132f401d",
+        "filename": "algorithms/rappor/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-07-01T18:46:47Z",
+      "side": 1,
+      "message": "Can you document what this flag is for?",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 20
+      },
+      "revId": "a00ce7ae738fcbd8016ec550a204b6346df343ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
