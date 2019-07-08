@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b4786e5_a1c0cb1c",
+        "filename": ".gitmodules",
+        "patchSetId": 46
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-08T16:29:20Z",
+      "side": 1,
+      "message": "Why do we want two submodules that both contain boringssl?",
+      "range": {
+        "startLine": 106,
+        "startChar": 52,
+        "endLine": 106,
+        "endChar": 61
+      },
+      "revId": "d77a30e9abd5c6efd53e4a7a7341f9db42ba86ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f00ae050_21032ad5",
+        "filename": "BUILD.gn",
+        "patchSetId": 46
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-08T16:29:20Z",
+      "side": 1,
+      "message": "Where will this come from in the stand-alone Cobalt Core build? Will we have to maintain our own copy of this?",
+      "range": {
+        "startLine": 5,
+        "startChar": 16,
+        "endLine": 5,
+        "endChar": 24
+      },
+      "revId": "d77a30e9abd5c6efd53e4a7a7341f9db42ba86ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ee5fa5_3bf5246f",
+        "filename": "BUILD.gn",
+        "patchSetId": 46
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-08T16:29:20Z",
+      "side": 1,
+      "message": "How will this work in the stand-alone Cobalt Core build?",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "d77a30e9abd5c6efd53e4a7a7341f9db42ba86ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
