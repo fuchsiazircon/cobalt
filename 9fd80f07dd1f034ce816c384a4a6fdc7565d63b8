@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa448e67_7be5f5c3",
+        "filename": "logger/internal_metrics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-08T03:14:10Z",
+      "side": 1,
+      "message": "Please do not LOG(ERROR) here. If we get into the state where this would be logged, then it will be logged many times\nand spam the Fuchsia syslog.",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 14
+      },
+      "revId": "9fd80f07dd1f034ce816c384a4a6fdc7565d63b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
