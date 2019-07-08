@@ -22,6 +22,30 @@
       "revId": "8f4b917be28df3b0d9d2ae983d2f03f26a172265",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b492ea2c_63d35330",
+        "filename": "config/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-07-08T21:10:48Z",
+      "side": 1,
+      "message": "Covered offline. is_linux is not quite correct. New macro will be created.",
+      "parentUuid": "603161ae_f2721b02",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 25
+      },
+      "revId": "8f4b917be28df3b0d9d2ae983d2f03f26a172265",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
