@@ -59,11 +59,14 @@ group("tests") {
   testonly = true
   deps = [
     "algorithms:tests",
-    "config:tests",
     "encoder:unittests",
     "keys:tests",
     "logger:tests",
   ]
+
+  if (cobalt_root == "//") {
+    deps += [ "config:tests" ]
+  }
 }
 
 executable("cobalt_core_unittests") {
