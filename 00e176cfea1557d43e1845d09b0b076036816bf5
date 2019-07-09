@@ -22,6 +22,30 @@
       "revId": "00e176cfea1557d43e1845d09b0b076036816bf5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c177edef_c0ffcf4f",
+        "filename": "logger/event_aggregator_test.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-07-09T21:42:53Z",
+      "side": 0,
+      "message": "MessageDifferencer doesn\u0027t work with proto lite. I\u0027ll look into setting the deterministic serialization.",
+      "parentUuid": "fca4fad0_9d122df0",
+      "range": {
+        "startLine": 954,
+        "startChar": 4,
+        "endLine": 955,
+        "endChar": 65
+      },
+      "revId": "00e176cfea1557d43e1845d09b0b076036816bf5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }

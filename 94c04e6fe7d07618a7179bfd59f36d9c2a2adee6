@@ -22,6 +22,30 @@
       "revId": "94c04e6fe7d07618a7179bfd59f36d9c2a2adee6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f49becc_0c6b5f34",
+        "filename": "encoder/encoder_test.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-07-09T21:42:53Z",
+      "side": 1,
+      "message": "In GN, we package most of our c++ tests into a single binary, and gtest disallows both TEST and TEST_F instances with the same name, so one of them had to change.",
+      "parentUuid": "296ecb78_8648c761",
+      "range": {
+        "startLine": 359,
+        "startChar": 5,
+        "endLine": 359,
+        "endChar": 23
+      },
+      "revId": "94c04e6fe7d07618a7179bfd59f36d9c2a2adee6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
