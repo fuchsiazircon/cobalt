@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10330169_a737f0e1",
+        "filename": "logger/logger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-09T18:17:55Z",
+      "side": 1,
+      "message": "Could you please now add function and parameter comments for all of these? There are enough parameters that it is not obvious to me what they all mean.",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 24
+      },
+      "revId": "3c635980c0032ac95849470760ab9263c61a564f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ea5219a_babad7c8",
+        "filename": "logger/logger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-09T18:17:55Z",
+      "side": 1,
+      "message": "Please add comment about capturing trace string early",
+      "range": {
+        "startLine": 571,
+        "startChar": 14,
+        "endLine": 571,
+        "endChar": 40
+      },
+      "revId": "3c635980c0032ac95849470760ab9263c61a564f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
