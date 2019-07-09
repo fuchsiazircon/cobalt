@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fca4fad0_9d122df0",
+        "filename": "logger/event_aggregator_test.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-07-09T20:36:50Z",
+      "side": 0,
+      "message": "What\u0027s the reason for moving away from MessageDifferencer?\n\nAt least, we should make sure we\u0027re enabling deterministic serialization in tests.",
+      "range": {
+        "startLine": 954,
+        "startChar": 4,
+        "endLine": 955,
+        "endChar": 65
+      },
+      "revId": "00e176cfea1557d43e1845d09b0b076036816bf5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

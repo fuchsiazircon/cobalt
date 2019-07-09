@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "296ecb78_8648c761",
+        "filename": "encoder/encoder_test.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-07-09T20:36:50Z",
+      "side": 1,
+      "message": "Why the rename?",
+      "range": {
+        "startLine": 359,
+        "startChar": 5,
+        "endLine": 359,
+        "endChar": 23
+      },
+      "revId": "94c04e6fe7d07618a7179bfd59f36d9c2a2adee6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
