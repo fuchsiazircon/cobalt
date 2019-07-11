@@ -16,6 +16,24 @@
       "revId": "150bcceda0d3bff421b1ed32c677873b633dfcd4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cb3a14e_cf903ffb",
+        "filename": "build/toolchain/concurrent_jobs.gni",
+        "patchSetId": 33
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-07-11T14:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa8c877_c1666aac",
+      "revId": "150bcceda0d3bff421b1ed32c677873b633dfcd4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
