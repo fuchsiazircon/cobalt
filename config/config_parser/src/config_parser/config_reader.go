@@ -176,15 +176,25 @@ func (r *configDirReader) Customers() (string, error) {
 	return string(customerList), nil
 }
 
-func (r *configDirReader) projectFilePath(customerName string, projectName string) string {
+func (r *configDirReader) legacyProjectFilePath(customerName string, projectName string) string {
 	// A project's config is at <rootDir>/<customerName>/<projectName>/config.yaml
 	return filepath.Join(r.configDir, customerName, projectName, "config.yaml")
+}
+
+func (r *configDirReader) projectFilePath(customerName string, projectName string) string {
+	// A project's metrics is at <rootDir>/<customerName>/<projectName>/metrics.yaml
+	return filepath.Join(r.configDir, customerName, projectName, "metrics.yaml")
 }
 
 func (r *configDirReader) Project(customerName string, projectName string) (string, error) {
 	projectConfig, err := ioutil.ReadFile(r.projectFilePath(customerName, projectName))
 	if err != nil {
-		return "", err
+		// fall back to legacy path
+		// TODO(zmbush): Remove once all registry files are named metrics.yaml
+		projectConfig, err = ioutil.ReadFile(r.legacyProjectFilePath(customerName, projectName))
+		if err != nil {
+			return "", err
+		}
 	}
 	return string(projectConfig), nil
 }
