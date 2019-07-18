@@ -45,6 +45,7 @@ SKIP_LINT_DIRS = [
 
 CLANG_TIDY_WHITELIST = [
     os.path.join(SRC_ROOT_DIR, 'algorithms', 'rappor'),
+    os.path.join(SRC_ROOT_DIR, 'config'),
     os.path.join(SRC_ROOT_DIR, 'tools'),
     os.path.join(SRC_ROOT_DIR, 'keys'),
 ]
@@ -63,13 +64,11 @@ def main():
   clang_tidy_files = []
 
   for root, dirs, files in os.walk(SRC_ROOT_DIR):
-    print('Linting c++ files in %s' % root)
     for f in files:
       if f.endswith('.h') or f.endswith('.cc'):
         full_path = os.path.join(root, f)
 
         if use_clang_tidy(full_path):
-          print('Found clang tidy:', f)
           clang_tidy_files.append(full_path)
           continue
 
