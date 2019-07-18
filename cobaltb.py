@@ -156,20 +156,20 @@ def _check_config(args):
         '%s could not be found. Run \n\n%s setup\n%s build\n\nand try again.' %
         (config_parser_bin, sys.argv[0], sys.argv[0]))
     return
-#  if not _check_test_configs(args):
-#    return
+  if not _check_test_configs(args):
+    return
   subprocess.check_call(
       [config_parser_bin, '-config_dir', args.config_dir, '-check_only'])
 
 
 def _check_test_configs(args):
   testapp_config_path = os.path.join(args.config_dir, 'fuchsia', 'test_app2',
-                                     'config.yaml')
+                                     'metrics.yaml')
   if not _check_config_exists(testapp_config_path):
     return False
 
   prober_config_path = os.path.join(args.config_dir, 'fuchsia', 'prober',
-                                    'config.yaml')
+                                    'metrics.yaml')
   if not _check_config_exists(prober_config_path):
     print('Run this command and try again: ./cobaltb.py write_prober_config')
     return False
@@ -180,18 +180,18 @@ def _check_test_configs(args):
   os.remove(tmp_path)
   if not is_same_file:
     print('Testapp config and prober config should be identical except for '
-          'names of custom metrics output log types.\n'
+          'names of custom metrics output log types and candidate file paths.\n'
           'Run this command and try again: ./cobaltb.py write_prober_config')
   return is_same_file
 
 
 def _write_prober_config(args):
   testapp_config_path = os.path.join(args.config_dir, 'fuchsia', 'test_app2',
-                                     'config.yaml')
+                                     'metrics.yaml')
   if not _check_config_exists(testapp_config_path):
     return False
   prober_config_path = os.path.join(args.config_dir, 'fuchsia', 'prober',
-                                    'config.yaml')
+                                    'metrics.yaml')
   if os.path.isfile(prober_config_path):
     print('This action will overwrite the file %s.' % prober_config_path)
     answer = input('Continue anyway? (y/N) ')
@@ -219,8 +219,11 @@ def _make_prober_config(testapp_config_path, output_path):
 
   with open(output_path, 'w') as f:
     f.write(
-        testapp_config.replace(testapp_custom_log_source,
-                               prober_custom_log_source))
+        testapp_config
+        .replace(testapp_custom_log_source,
+                 prober_custom_log_source)
+        .replace(os.path.dirname(testapp_config_path),
+                 os.path.dirname(output_path)))
 
 
 def _fmt(args):
