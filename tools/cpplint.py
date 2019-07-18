@@ -26,7 +26,7 @@ SRC_ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, os.pardir))
 OUT_DIR = os.path.abspath(os.path.join(THIS_DIR, os.pardir, 'out'))
 CPP_LINT = os.path.join(SRC_ROOT_DIR, 'third_party', 'cpplint', 'cpplint.py')
 CLANG_TIDY = os.path.join(SRC_ROOT_DIR, 'sysroot', 'share', 'clang',
-    'run-clang-tidy.py')
+                          'run-clang-tidy.py')
 
 # A list of directories which should be skipped while walking the directory
 # tree looking for C++ files to be linted. We also skip directories starting
@@ -39,22 +39,23 @@ SKIP_LINT_DIRS = [
     os.path.join(SRC_ROOT_DIR, 'shuffler'),
     os.path.join(SRC_ROOT_DIR, 'sysroot'),
     os.path.join(SRC_ROOT_DIR, 'third_party'),
-    os.path.join(
-        SRC_ROOT_DIR,
-        'config/config_parser/src/source_generator/source_generator_test_files'
-    ),
+    os.path.join(SRC_ROOT_DIR, 'config', 'config_parser', 'src',
+                 'source_generator', 'source_generator_test_files'),
 ]
 
 CLANG_TIDY_WHITELIST = [
+    os.path.join(SRC_ROOT_DIR, 'algorithms', 'rappor'),
     os.path.join(SRC_ROOT_DIR, 'tools'),
     os.path.join(SRC_ROOT_DIR, 'keys'),
 ]
+
 
 def use_clang_tidy(path):
   for whitelist in CLANG_TIDY_WHITELIST:
     if path.startswith(whitelist):
       return True
   return False
+
 
 def main():
   status = 0
@@ -68,7 +69,7 @@ def main():
         full_path = os.path.join(root, f)
 
         if use_clang_tidy(full_path):
-          print("Found clang tidy:", f)
+          print('Found clang tidy:', f)
           clang_tidy_files.append(full_path)
           continue
 
@@ -90,10 +91,11 @@ def main():
       dirs.remove(d)
 
   try:
-    subprocess.check_call([CLANG_TIDY, '-p', OUT_DIR] + clang_tidy_files)
+    subprocess.check_call([CLANG_TIDY, '-quiet', '-p', OUT_DIR] + clang_tidy_files)
     return status
   except:
     return status + 1
+
 
 if __name__ == '__main__':
   exit(main())
