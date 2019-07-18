@@ -146,7 +146,24 @@ def _build(args):
       out_dir(args),
       '--args=%s' % ' '.join(gn_args),
   ])
-  subprocess.check_call([args.ninja_path, '-C', out_dir(args)])
+
+  contents = subprocess.check_output([
+    args.ninja_path,
+    '-C',
+    out_dir(args),
+    '-t',
+    'compdb',
+    'cc',
+    'cxx',
+    'objc',
+    'objcxx',
+    'asm'
+  ])
+  compile_commands = open('%s/compile_commands.json' % out_dir(args), 'w+')
+  compile_commands.write(contents)
+  compile_commands.close()
+
+  subprocess.check_call([args.ninja_path , '-C', out_dir(args)])
 
 
 def _check_config(args):
