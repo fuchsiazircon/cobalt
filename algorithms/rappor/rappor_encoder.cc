@@ -25,8 +25,7 @@
 #include "util/crypto_util/mac.h"
 #include "util/crypto_util/random.h"
 
-namespace cobalt {
-namespace rappor {
+namespace cobalt::rappor {
 
 using crypto::byte;
 using crypto::hmac::HMAC;
@@ -60,13 +59,15 @@ std::string DebugString(const ValuePart& value) {
 //
 // p = prob_0_becomes_1
 // q = prob_1_stays_1
-Status FlipBits(double p, double q, crypto::Random* random, std::string* data) {
+Status FlipBits(float p, float q, crypto::Random* random, std::string* data) {
   if (p <= 0.0 && q >= 1.0) {
     return kOK;
   }
 
   TRACE_DURATION("cobalt_core", "FlipBits", "sz", data->size());
+  // NOLINTNEXTLINE modernize-avoid-c-arrays
   auto p_mask = std::make_unique<byte[]>(data->size());
+  // NOLINTNEXTLINE modernize-avoid-c-arrays
   auto q_mask = std::make_unique<byte[]>(data->size());
   if (!random->RandomBits(p, p_mask.get(), data->size()) ||
       !random->RandomBits(q, q_mask.get(), data->size())) {
@@ -80,6 +81,8 @@ Status FlipBits(double p, double q, crypto::Random* random, std::string* data) {
   return kOK;
 }
 
+const uint32_t kBitsPerByte = 8;
+
 }  // namespace
 
 RapporEncoder::RapporEncoder(const RapporConfig& config,
@@ -89,11 +92,11 @@ RapporEncoder::RapporEncoder(const RapporConfig& config,
       client_secret_(std::move(client_secret)),
       cohort_num_(DeriveCohortFromSecret()) {}
 
-RapporEncoder::~RapporEncoder() {}
-
 bool RapporEncoder::HashValueAndCohort(
-    const std::string serialized_value, uint32_t cohort_num,
-    uint32_t num_hashes, byte hashed_value[crypto::hash::DIGEST_SIZE]) {
+    const std::string& serialized_value, uint32_t cohort_num,
+    uint32_t num_hashes,
+    // NOLINTNEXTLINE modernize-avoid-c-arrays
+    byte hashed_value[crypto::hash::DIGEST_SIZE]) {
   // We append the cohort to the value before hashing.
   std::vector<byte> hash_input(serialized_value.size() + sizeof(cohort_num_));
   std::memcpy(hash_input.data(), &serialized_value[0], serialized_value.size());
@@ -109,6 +112,7 @@ bool RapporEncoder::HashValueAndCohort(
 }
 
 uint32_t RapporEncoder::ExtractBitIndex(
+    // NOLINTNEXTLINE modernize-avoid-c-arrays
     byte hashed_value[crypto::hash::DIGEST_SIZE], size_t hash_index,
     uint32_t num_bits) {
   // Each bloom filter consumes two bytes of |hashed_value|. Note that
@@ -121,12 +125,13 @@ uint32_t RapporEncoder::ExtractBitIndex(
 
 std::string RapporEncoder::MakeBloomBits(const ValuePart& value) {
   uint32_t num_bits = config_->num_bits();
-  uint32_t num_bytes = (num_bits + 7) / 8;
+  uint32_t num_bytes = (num_bits + kBitsPerByte - 1) / kBitsPerByte;
   uint32_t num_hashes = config_->num_hashes();
 
   std::string serialized_value;
   value.SerializeToString(&serialized_value);
 
+  // NOLINTNEXTLINE modernize-avoid-c-arrays
   byte hashed_value[crypto::hash::DIGEST_SIZE];
   if (!HashValueAndCohort(serialized_value, cohort_num_, num_hashes,
                           hashed_value)) {
@@ -141,8 +146,8 @@ std::string RapporEncoder::MakeBloomBits(const ValuePart& value) {
     uint32_t bit_index = ExtractBitIndex(hashed_value, hash_index, num_bits);
 
     // Indexed from the right, i.e. the least-significant bit.
-    uint32_t byte_index = bit_index / 8;
-    uint32_t bit_in_byte_index = bit_index % 8;
+    uint32_t byte_index = bit_index / kBitsPerByte;
+    uint32_t bit_in_byte_index = bit_index % kBitsPerByte;
     // Set the appropriate bit.
     data[num_bytes - (byte_index + 1)] |= 1 << bit_in_byte_index;
   }
@@ -163,7 +168,7 @@ uint32_t RapporEncoder::AttemptDeriveCohortFromSecret(size_t attempt_number) {
   }
 
   // Invoke HMAC.
-  byte hashed_value[crypto::hmac::TAG_SIZE];
+  byte hashed_value[crypto::hmac::TAG_SIZE];  // NOLINT modernize-avoid-c-arrays
   if (!HMAC(client_secret_.data(), ClientSecret::kNumSecretBytes,
             reinterpret_cast<byte*>(&attempt_number), sizeof(attempt_number),
             hashed_value)) {
@@ -235,8 +240,6 @@ BasicRapporEncoder::BasicRapporEncoder(const BasicRapporConfig& config,
       random_(new crypto::Random()),
       client_secret_(std::move(client_secret)) {}
 
-BasicRapporEncoder::~BasicRapporEncoder() {}
-
 Status BasicRapporEncoder::Encode(const ValuePart& value,
                                   BasicRapporObservation* observation_out) {
   TRACE_DURATION("cobalt_core", "BasicRapporEncoder::Encode");
@@ -254,8 +257,8 @@ Status BasicRapporEncoder::Encode(const ValuePart& value,
     return kInvalidInput;
   }
   // Indexed from the right, i.e. the least-significant bit.
-  uint32_t byte_index = bit_index / 8;
-  uint32_t bit_in_byte_index = bit_index % 8;
+  uint32_t byte_index = bit_index / kBitsPerByte;
+  uint32_t bit_in_byte_index = bit_index % kBitsPerByte;
 
   // Set the appropriate bit.
   data[data.size() - (byte_index + 1)] = 1 << bit_in_byte_index;
@@ -301,10 +304,9 @@ Status BasicRapporEncoder::InitializeObservationData(std::string* data) {
     return kInvalidConfig;
   }
   uint32_t num_bits = config_->num_bits();
-  uint32_t num_bytes = (num_bits + 7) / 8;
+  uint32_t num_bytes = (num_bits + kBitsPerByte - 1) / kBitsPerByte;
   *data = std::string(num_bytes, static_cast<char>(0));
   return kOK;
 }
 
-}  // namespace rappor
-}  // namespace cobalt
+}  // namespace cobalt::rappor
