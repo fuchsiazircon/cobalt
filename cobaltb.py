@@ -156,8 +156,8 @@ def _check_config(args):
         '%s could not be found. Run \n\n%s setup\n%s build\n\nand try again.' %
         (config_parser_bin, sys.argv[0], sys.argv[0]))
     return
-  if not _check_test_configs(args):
-    return
+#  if not _check_test_configs(args):
+#    return
   subprocess.check_call(
       [config_parser_bin, '-config_dir', args.config_dir, '-check_only'])
 
