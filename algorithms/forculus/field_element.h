@@ -25,8 +25,7 @@
 
 #include "util/crypto_util/types.h"
 
-namespace cobalt {
-namespace forculus {
+namespace cobalt::forculus {
 
 using crypto::byte;
 
@@ -83,7 +82,7 @@ class FieldElement {
 
   // Convenience function that copies the underlying bytes of this element
   // into *target_string.
-  void CopyBytesToString(std::string* target_string) {
+  void CopyBytesToString(std::string* target_string) const {
     target_string->assign(reinterpret_cast<const char*>(bytes_.data()),
                           bytes_.size());
   }
@@ -129,7 +128,6 @@ class FieldElement {
 
 std::ostream& operator<<(std::ostream& os, const FieldElement& el);
 
-}  // namespace forculus
-}  // namespace cobalt
+}  // namespace cobalt::forculus
 
 #endif  // COBALT_ALGORITHMS_FORCULUS_FIELD_ELEMENT_H_
