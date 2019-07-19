@@ -107,6 +107,9 @@ class ShippingManagerTest : public ::testing::Test {
   ObservationStore::StoreStatus AddObservation(size_t num_bytes) {
     CHECK(num_bytes > 1);
     auto message = std::make_unique<EncryptedMessage>();
+    // Because the MemoryObservationStore counts the size of an Observation
+    // to be the ciphertext size + 1, we set the ciphertext size to be
+    // num_bytes - 1.
     message->set_ciphertext(std::string(num_bytes - 1, 'x'));
     auto metadata = std::make_unique<ObservationMetadata>();
     metadata->set_customer_id(kCustomerId);
@@ -245,9 +248,6 @@ TEST_F(ShippingManagerTest, ScheduledSend) {
 // 40 * 25 = 1000. The MemoryObservationStore will allow the 26th Observation
 // to be added and then reject the 27th Observation.
 TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
-  // FLAGS_logtostderr = 1;
-  // FLAGS_v = 10;
-
   // Init with a very long time for the regular schedule interval but
   // zero for the minimum interval so the test doesn't have to wait.
   Init(kMaxSeconds, std::chrono::seconds::zero());
