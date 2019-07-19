@@ -20,8 +20,7 @@
 #include "algorithms/forculus/polynomial_computations.h"
 #include "util/crypto_util/cipher.h"
 
-namespace cobalt {
-namespace forculus {
+namespace cobalt::forculus {
 
 using crypto::SymmetricCipher;
 
@@ -79,6 +78,7 @@ ForculusDecrypter::Status ForculusDecrypter::Decrypt(
   std::vector<byte> recoverd_text;
   // Our encryption scheme uses a zero nonce. (Note that C++11 initializes
   // the entire array to 0 with this syntax.)
+  // NOLINTNEXTLINE modernize-avoid-c-arrays
   static const byte kZeroNonce[SymmetricCipher::NONCE_SIZE] = {0};
   if (!cipher.Decrypt(kZeroNonce,
                       reinterpret_cast<const byte*>(ciphertext_.data()),
@@ -96,5 +96,4 @@ ForculusDecrypter::Status ForculusDecrypter::Decrypt(
   return kOK;
 }
 
-}  // namespace forculus
-}  // namespace cobalt
+}  // namespace cobalt::forculus
