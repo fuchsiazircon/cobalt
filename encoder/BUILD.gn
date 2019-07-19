@@ -33,12 +33,8 @@ static_library("encoder") {
     "observation_store.cc",
     "observation_store.h",
     "observation_store_update_recipient.h",
-    "send_retryer.cc",
-    "send_retryer.h",
     "shipping_manager.cc",
     "shipping_manager.h",
-    "shuffler_client.cc",
-    "shuffler_client.h",
     "system_data.cc",
     "system_data.h",
     "upload_scheduler.cc",
@@ -143,10 +139,8 @@ source_set("unittests") {
     "envelope_maker_test.cc",
     "envelope_maker_test_config.h",
     "file_observation_store_test.cc",
-    "send_retryer_test.cc",
     "shipping_manager_test.cc",
     "shipping_manager_test_config.h",
-    "shuffler_client_test.cc",
     "system_data_test.cc",
   ]
 
