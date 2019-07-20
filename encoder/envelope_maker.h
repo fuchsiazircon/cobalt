@@ -28,28 +28,13 @@
 namespace cobalt {
 namespace encoder {
 
-// An Encoder client uses an EnvelopeMaker in conjunction with an Encoder in
-// order to build the encrypted Envelopes that are sent to the shuffler.  An
-// EnvelopeMaker collects the EncryptedMessage produced by encrypting the
-// Observations produced by the Encoder Encode*() methods into an Envelope.
+// EnvelopeMaker is an implementation of ObservationStore::EnvelopeHolder that
+// holds its Envelope in memory. This implementation is used by
+// MemoryObservationStore.
 //
-// Usage:
-//
-// - Construct a new EnvelopeMaker passing in the max_bytes_each_observation and
-// max_num_bytes.
-//
-// - Invoke AddEncryptedObservation() multiple times passing in encrypted
-// observations and their corresponding ObservationMetadata.
-//
-// - When enough Observations have been added, the EnvelopeMaker will return
-// ObservationStore::kStoreFull to specify that no more observations can be
-// added.
-//
-// - In order to access the underlying Envelope, a user should call
-// GetEnvelope().
-//
-// - In order to merge two EnvelopeMakers together, a user should use
-// MergeWith().
+// In addition to the interface for EnvelopeHolder, EnvelopeMaker also
+// includes methods for building up an in-memory Envelope by incrementally
+// adding additional EncryptedMessages to it.
 class EnvelopeMaker : public ObservationStore::EnvelopeHolder {
  public:
   // Constructor
