@@ -5,7 +5,7 @@
 import("//third_party/protobuf/proto_library.gni")
 import("$cobalt_root/cobalt_config_header.gni")
 
-static_library("legacy_project_context") {
+source_set("legacy_project_context") {
   sources = [
     "project_context.cc",
     "project_context.h",
@@ -20,57 +20,37 @@ static_library("legacy_project_context") {
   ]
 }
 
-static_library("encoder") {
+source_set("envelope_maker") {
   sources = [
-    "encoder.cc",
-    "encoder.h",
     "envelope_maker.cc",
     "envelope_maker.h",
-    "file_observation_store.cc",
-    "file_observation_store.h",
-    "memory_observation_store.cc",
-    "memory_observation_store.h",
-    "observation_store.cc",
-    "observation_store.h",
-    "observation_store_update_recipient.h",
-    "shipping_manager.cc",
-    "shipping_manager.h",
-    "system_data.cc",
-    "system_data.h",
-    "upload_scheduler.cc",
-    "upload_scheduler.h",
-
-    # Includes from protobuf that are not included in protobuf lite
-    "//third_party/protobuf/src/google/protobuf/io/zero_copy_stream_impl.cc",
-    "//third_party/protobuf/src/google/protobuf/util/delimited_message_util.cc",
-  ]
-  public_configs = [ "$cobalt_root:cobalt_config" ]
-
-  deps = [
-    "$cobalt_root/algorithms/forculus:forculus_encrypter",
-    "$cobalt_root/algorithms/rappor:rappor_encoder",
   ]
 
   public_deps = [
-    ":client_secret",
-    ":file_observation_store_internal_proto",
-
-    # TODO(rudominer) Remove legacy_project_context, client_config, and
-    # cobalt_registry_proto from public_deps after Fuchsia code switches
-    # to ProjectContextFactory
-    ":legacy_project_context",
     "$cobalt_root:cobalt_proto",
     "$cobalt_root:logging",
     "$cobalt_root:tracing",
-    "$cobalt_root/config:client_config",
-    "$cobalt_root/config:cobalt_registry_proto",
-    "$cobalt_root/logger:channel_mapper",
-    "$cobalt_root/logger:internal_metrics",
-    "$cobalt_root/third_party/clearcut:clearcut",
-    "$cobalt_root/util:clock",
     "$cobalt_root/util:encrypted_message_util",
-    "//third_party/abseil-cpp/absl/synchronization:synchronization",
-    "//third_party/grpc:grpc++",
+  ]
+}
+
+source_set("system_data") {
+  sources = [
+    "system_data.cc",
+    "system_data.h",
+  ]
+  deps = [
+    "$cobalt_root:logging",
+    "//third_party/abseil-cpp",
+  ]
+  public_deps = [
+    "$cobalt_root:cobalt_proto",
+  ]
+}
+
+source_set("observation_store_update_recipient") {
+  sources = [
+    "observation_store_update_recipient.h",
   ]
 }
 
@@ -90,7 +70,44 @@ proto_library("file_observation_store_internal_proto") {
   ]
 }
 
-static_library("client_secret") {
+source_set("observation_store") {
+  sources = [
+    "file_observation_store.cc",
+    "file_observation_store.h",
+    "memory_observation_store.cc",
+    "memory_observation_store.h",
+    "observation_store.cc",
+    "observation_store.h",
+  ]
+  deps = [
+    ":envelope_maker",
+    ":file_observation_store_internal_proto",
+    ":observation_store_update_recipient",
+  ]
+  public_deps = [
+    "$cobalt_root:cobalt_proto",
+  ]
+}
+
+source_set("shipping_manager") {
+  sources = [
+    "shipping_manager.cc",
+    "shipping_manager.h",
+    "system_data.cc",
+    "system_data.h",
+    "upload_scheduler.cc",
+    "upload_scheduler.h",
+  ]
+  public_deps = [
+    ":envelope_maker",
+    ":observation_store_update_recipient",
+    "$cobalt_root/logger:logger_interface",
+    "$cobalt_root/third_party/clearcut:clearcut",
+    "//third_party/grpc:grpc++",
+  ]
+}
+
+source_set("client_secret") {
   sources = [
     "client_secret.cc",
     "client_secret.h",
@@ -102,32 +119,11 @@ static_library("client_secret") {
   ]
 }
 
-# Generate encoder_test_config.h from encoder_test_config.yaml.
-cobalt_config_header("generate_encoder_test_config") {
-  input_yaml = "encoder_test_config.yaml"
-  output_file = "encoder_test_config.h"
-}
-
-# Generate envelope_maker_test_config.h from envelope_maker_test_config.yaml.
-cobalt_config_header("generate_envelope_maker_test_config") {
-  input_yaml = "envelope_maker_test_config.yaml"
-  output_file = "envelope_maker_test_config.h"
-}
-
-# Generate file_observation_store_test_config.h from
-# file_observation_store_test_config.yaml.
-cobalt_config_header("generate_file_observation_store_test_config") {
-  input_yaml = "file_observation_store_test_config.yaml"
-  output_file = "file_observation_store_test_config.h"
-}
-
 source_set("unittests") {
   testonly = true
 
   sources = [
     "client_secret_test.cc",
-    "encoder_test.cc",
-    "encoder_test_config.h",
     "envelope_maker_test.cc",
     "envelope_maker_test_config.h",
     "file_observation_store_test.cc",
@@ -136,11 +132,9 @@ source_set("unittests") {
   ]
 
   deps = [
-    ":encoder",
-    ":generate_encoder_test_config",
-    ":generate_envelope_maker_test_config",
-    ":generate_file_observation_store_test_config",
+    ":envelope_maker",
     ":legacy_project_context",
+    ":shipping_manager",
     "$cobalt_root:logging",
     "//third_party/abseil-cpp",
     "//third_party/gflags",
