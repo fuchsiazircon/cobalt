@@ -10,14 +10,14 @@
 #include <algorithm>
 #include <utility>
 
+#include "./logging.h"
 #include "./observation.pb.h"
 #include "./observation2.pb.h"
+#include "./tracing.h"
 #include "algorithms/rappor/rappor_config_helper.h"
 #include "algorithms/rappor/rappor_encoder.h"
 #include "config/encodings.pb.h"
 #include "encoder/client_secret.h"
-#include "encoder/encoder.h"
-#include "encoder/shipping_manager.h"
 #include "logger/encoder.h"
 #include "logger/project_context_factory.h"
 #include "util/encrypted_message_util.h"

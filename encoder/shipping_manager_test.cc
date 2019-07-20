@@ -14,7 +14,6 @@
 #include "./clearcut_extensions.pb.h"
 #include "./gtest.h"
 #include "./logging.h"
-#include "encoder/encoder.h"
 #include "encoder/fake_system_data.h"
 #include "encoder/memory_observation_store.h"
 #include "encoder/observation_store.h"
@@ -25,7 +24,6 @@ namespace cobalt {
 namespace encoder {
 
 using cobalt::clearcut_extensions::LogEventExtension;
-using config::ClientConfig;
 using statusor::StatusOr;
 using util::EncryptedMessageMaker;
 
@@ -133,7 +131,6 @@ class ShippingManagerTest : public ::testing::Test {
   MemoryObservationStore observation_store_;
   FakeSystemData system_data_;
   std::unique_ptr<ShippingManager> shipping_manager_;
-  std::shared_ptr<ProjectContext> project_;
   FakeHTTPClient* http_client_ = nullptr;
 };
 
