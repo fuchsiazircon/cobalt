@@ -8,22 +8,11 @@
 
 #include "./gtest.h"
 #include "./logging.h"
-#include "config/client_config.h"
-#include "encoder/client_secret.h"
-#include "encoder/encoder.h"
-#include "encoder/fake_system_data.h"
-#include "encoder/project_context.h"
-#include "encoder/system_data.h"
-// Generated from envelope_maker_test_config.yaml
 #include "encoder/envelope_maker_test_config.h"
 #include "third_party/gflags/include/gflags/gflags.h"
-#include "util/encrypted_message_util.h"
 
 namespace cobalt {
 namespace encoder {
-
-using config::ClientConfig;
-using util::EncryptedMessageMaker;
 
 namespace {
 
@@ -38,39 +27,11 @@ static const uint32_t kProjectId = 1;
 const time_t kSomeTimestamp = 1480647356;
 // This is the day index for Friday Dec 2, 2016
 const uint32_t kUtcDayIndex = 17137;
-const size_t kNoOpEncodingByteOverhead = 30;
-
-// Returns a ProjectContext obtained by parsing the configuration specified
-// in envelope_maker_test_config.yaml
-std::shared_ptr<ProjectContext> GetTestProject() {
-  // Parse the base64-encoded, serialized CobaltRegistry in
-  // envelope_maker_test_config.h. This is generated from
-  // envelope_maker_test_config.yaml. Edit that yaml file to make changes. The
-  // variable name below, |kCobaltRegistryBase64|, must match what is
-  // specified in the build files.
-  std::unique_ptr<ClientConfig> client_config =
-      ClientConfig::CreateFromCobaltRegistryBase64(kCobaltRegistryBase64);
-  EXPECT_NE(nullptr, client_config);
-
-  return std::shared_ptr<ProjectContext>(new ProjectContext(
-      kCustomerId, kProjectId,
-      std::shared_ptr<ClientConfig>(client_config.release())));
-}
-
 }  // namespace
 
 class EnvelopeMakerTest : public ::testing::Test {
  public:
-  EnvelopeMakerTest()
-      : encrypt_to_shuffler_(EncryptedMessageMaker::MakeUnencrypted()),
-        encrypt_to_analyzer_(EncryptedMessageMaker::MakeUnencrypted()),
-        envelope_maker_(new EnvelopeMaker()),
-        project_(GetTestProject()),
-        encoder_(project_, ClientSecret::GenerateNewSecret(),
-                 &fake_system_data_) {
-    // Set a static current time so we can test the day_index computation.
-    encoder_.set_current_time(kSomeTimestamp);
-  }
+  EnvelopeMakerTest() : envelope_maker_(new EnvelopeMaker()) {}
 
   // Returns the current value of envelope_maker_ and resets envelope_maker_
   // to a new EnvelopeMaker constructed using the given optional arguments.
@@ -83,35 +44,28 @@ class EnvelopeMakerTest : public ::testing::Test {
     return return_val;
   }
 
-  // The metric is expected to have a single string part named "Part1" and
-  // to use the UTC timezone.
-  // expected_size_change: What is the expected change in the size of the
-  // envelope in bytes due to the AddObservation()?
-  void AddStringObservation(std::string value, uint32_t metric_id,
-                            uint32_t encoding_config_id,
-                            int expected_num_batches,
-                            size_t expected_this_batch_index,
-                            int expected_this_batch_size,
-                            size_t expected_size_change,
-                            ObservationStore::StoreStatus expected_status) {
-    // Encode an Observation
-    Encoder::Result result =
-        encoder_.EncodeString(metric_id, encoding_config_id, value);
-    ASSERT_EQ(Encoder::kOK, result.status);
-    ASSERT_NE(nullptr, result.observation);
-    ASSERT_NE(nullptr, result.metadata);
+  // Adds an EncryptedMessage of size |num_bytes|, with the specified metadata,
+  // to the EnvelopeMaker.
+  void AddObservation(size_t num_bytes, uint32_t metric_id,
+                      uint32_t encoding_config_id, int expected_num_batches,
+                      size_t expected_this_batch_index,
+                      int expected_this_batch_size,
+                      ObservationStore::StoreStatus expected_status) {
+    // Create an EncryptedMessage and an ObservationMetadata
+    auto message = std::make_unique<EncryptedMessage>();
+    message->set_ciphertext(std::string(num_bytes, 'x'));
+    auto metadata = std::make_unique<ObservationMetadata>();
+    metadata->set_customer_id(kCustomerId);
+    metadata->set_project_id(kProjectId);
+    metadata->set_metric_id(metric_id);
 
     ASSERT_NE(nullptr, envelope_maker_);
     // Add the Observation to the EnvelopeMaker
     size_t size_before_add = envelope_maker_->Size();
-    auto encrypted_message = std::make_unique<EncryptedMessage>();
-    ASSERT_TRUE(encrypt_to_analyzer_->Encrypt(*result.observation,
-                                             encrypted_message.get()));
-    ASSERT_EQ(expected_status,
-              envelope_maker_->AddEncryptedObservation(
-                  std::move(encrypted_message), std::move(result.metadata)));
+    ASSERT_EQ(expected_status, envelope_maker_->AddEncryptedObservation(
+                                   std::move(message), std::move(metadata)));
     size_t size_after_add = envelope_maker_->Size();
-    EXPECT_EQ(expected_size_change, size_after_add - size_before_add) << value;
+    EXPECT_EQ(num_bytes, size_after_add - size_before_add);
 
     // Check the number of batches currently in the envelope.
     ASSERT_EQ(expected_num_batches,
@@ -124,11 +78,10 @@ class EnvelopeMakerTest : public ::testing::Test {
     // Check the ObservationMetadata of the expected batch.
     const auto& batch =
         envelope_maker_->GetEnvelope().batch(expected_this_batch_index);
-    const auto& metadata = batch.meta_data();
-    EXPECT_EQ(kCustomerId, metadata.customer_id());
-    EXPECT_EQ(kProjectId, metadata.project_id());
-    EXPECT_EQ(metric_id, metadata.metric_id());
-    EXPECT_EQ(kUtcDayIndex, metadata.day_index());
+    EXPECT_EQ(kCustomerId, batch.metadata.customer_id());
+    EXPECT_EQ(kProjectId, batch.metadata.project_id());
+    EXPECT_EQ(metric_id, batch.metadata.metric_id());
+    EXPECT_EQ(kUtcDayIndex, batch.metadata.day_index());
 
     // Check the size of the expected batch.
     ASSERT_EQ(expected_this_batch_size, batch.encrypted_observation_size())
@@ -253,7 +206,7 @@ class EnvelopeMakerTest : public ::testing::Test {
     // Make the encrypted Envelope.
     EncryptedMessage encrypted_message;
     EXPECT_TRUE(encrypt_to_shuffler_->Encrypt(envelope_maker_->GetEnvelope(),
-                                             &encrypted_message));
+                                              &encrypted_message));
 
     // Decrypt encrypted_message. (No actual decryption is involved since
     // we used the NONE encryption scheme.)
@@ -271,12 +224,7 @@ class EnvelopeMakerTest : public ::testing::Test {
   }
 
  protected:
-  std::unique_ptr<EncryptedMessageMaker> encrypt_to_shuffler_;
-  std::unique_ptr<EncryptedMessageMaker> encrypt_to_analyzer_;
-  FakeSystemData fake_system_data_;
   std::unique_ptr<EnvelopeMaker> envelope_maker_;
-  std::shared_ptr<ProjectContext> project_;
-  Encoder encoder_;
 };
 
 // We perform DoTest() three times with a Clear() between each turn.

@@ -14,7 +14,6 @@
 #include "./clearcut_extensions.pb.h"
 #include "./gtest.h"
 #include "./logging.h"
-#include "encoder/encoder.h"
 #include "encoder/fake_system_data.h"
 #include "encoder/memory_observation_store.h"
 #include "encoder/observation_store.h"

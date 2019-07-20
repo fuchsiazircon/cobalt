@@ -10,12 +10,9 @@
 #include "./gtest.h"
 #include "./logging.h"
 #include "encoder/client_secret.h"
-#include "encoder/encoder.h"
 #include "encoder/fake_system_data.h"
 #include "third_party/googletest/googlemock/include/gmock/gmock.h"
 #include "util/posix_file_system.h"
-// Generated from file_observation_store_test_config.yaml
-#include "encoder/file_observation_store_test_config.h"
 
 namespace cobalt {
 namespace encoder {
@@ -27,13 +24,10 @@ using util::PosixFileSystem;
 
 namespace {
 
-// These values must match the values specified in the invocation of
-// generate_test_config_h() in CMakeLists.txt. and in the invocation of
-// cobalt_config_header("generate_shipping_manager_test_config") in BUILD.gn.
-const uint32_t kCustomerId = 1;
-const uint32_t kProjectId = 1;
+const uint32_t kCustomerId = 11;
+const uint32_t kProjectId = 12;
+const uint32_t kMetricId = 13;
 
-const size_t kNoOpEncodingByteOverhead = 34;
 const size_t kMaxBytesPerObservation = 100;
 const size_t kMaxBytesPerEnvelope = 400;
 const size_t kMaxBytesTotal = 10000;
@@ -49,28 +43,10 @@ std::string GetTestDirName(const std::string &base) {
   return fname.str();
 }
 
-// Returns a ProjectContext obtained by parsing the configuration specified
-// in shipping_manager_test_config.yaml
-std::shared_ptr<ProjectContext> GetTestProject() {
-  // Parse the base64-encoded, serialized CobaltRegistry in
-  // shipping_manager_test_config.h. This is generated from
-  // shipping_manager_test_config.yaml. Edit that yaml file to make changes. The
-  // variable name below, |kCobaltRegistryBase64|, must match what is
-  // specified in the build files.
-  std::unique_ptr<ClientConfig> client_config =
-      ClientConfig::CreateFromCobaltRegistryBase64(kCobaltRegistryBase64);
-  EXPECT_NE(nullptr, client_config);
-
-  return std::shared_ptr<ProjectContext>(new ProjectContext(
-      kCustomerId, kProjectId,
-      std::shared_ptr<ClientConfig>(client_config.release())));
-}
-
 class FileObservationStoreTest : public ::testing::Test {
  public:
   FileObservationStoreTest()
-      : encrypt_to_analyzer_(EncryptedMessageMaker::MakeUnencrypted()),
-        test_dir_name_(GetTestDirName(test_dir_base)),
+      : test_dir_name_(GetTestDirName(test_dir_base)),
         project_(GetTestProject()),
         encoder_(project_, ClientSecret::GenerateNewSecret(), &system_data_) {
     MakeStore();
@@ -86,24 +62,20 @@ class FileObservationStoreTest : public ::testing::Test {
 
   ObservationStore::StoreStatus AddObservation(
       size_t num_bytes, uint32_t metric_id = kDefaultMetricId) {
-    CHECK(num_bytes > kNoOpEncodingByteOverhead) << " num_bytes=" << num_bytes;
-    Encoder::Result result = encoder_.EncodeString(
-        metric_id, kNoOpEncodingId,
-        std::string(num_bytes - kNoOpEncodingByteOverhead, 'x'));
     auto message = std::make_unique<EncryptedMessage>();
-    encrypt_to_analyzer_->Encrypt(*result.observation, message.get());
+    message->set_ciphertext(std::string(num_bytes, 'x'));
+    auto metadata = std::make_unique<ObservationMetadata>();
+    metadata->set_customer_id(kCustomerId);
+    metadata->set_project_id(kProjectId);
+    metadata->set_metric_id(metric_d);
     return store_->AddEncryptedObservation(std::move(message),
-                                           std::move(result.metadata));
+                                           std::move(metadata));
   }
-
- private:
-  std::unique_ptr<EncryptedMessageMaker> encrypt_to_analyzer_;
 
  protected:
   std::string test_dir_name_;
   std::unique_ptr<FileObservationStore> store_;
   FakeSystemData system_data_;
-  std::shared_ptr<ProjectContext> project_;
   Encoder encoder_;
 };
 
@@ -120,9 +92,8 @@ TEST_F(FileObservationStoreTest, UpdateObservationCount) {
   EXPECT_EQ(store_->num_observations_added(), 2u);
   store_->ResetObservationCounter();
   EXPECT_EQ(store_->num_observations_added(), 0u);
-  EXPECT_EQ(
-      ObservationStore::kObservationTooBig,
-      AddObservation(kMaxBytesPerObservation + kNoOpEncodingByteOverhead));
+  EXPECT_EQ(ObservationStore::kObservationTooBig,
+            AddObservation(kMaxBytesPerObservation + 1));
   EXPECT_EQ(store_->num_observations_added(), 0u);
 }
 
@@ -130,9 +101,8 @@ TEST_F(FileObservationStoreTest, UpdateObservationCount) {
 // returned and that the count of received Observations is not incremented.
 TEST_F(FileObservationStoreTest, UpdateObservationCountTooBig) {
   ASSERT_EQ(store_->num_observations_added(), 0u);
-  EXPECT_EQ(
-      ObservationStore::kObservationTooBig,
-      AddObservation(kMaxBytesPerObservation + kNoOpEncodingByteOverhead));
+  EXPECT_EQ(ObservationStore::kObservationTooBig,
+            AddObservation(kMaxBytesPerObservation + 1));
   EXPECT_EQ(store_->num_observations_added(), 0u);
 }
 
