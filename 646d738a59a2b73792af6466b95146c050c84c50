@@ -22,6 +22,30 @@
       "revId": "646d738a59a2b73792af6466b95146c050c84c50",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc4dc7b5_196c66ce",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-22T17:36:39Z",
+      "side": 1,
+      "message": "I\u0027m just in playing-around trying-to-get-the-build-to-work mode with this CL. I\u0027m open to suggestions. Why do you believe that specifying include_dirs in our BUILD.gn files shouldn\u0027t be necessary? What should we do instead?",
+      "parentUuid": "02b77feb_0d51201a",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "646d738a59a2b73792af6466b95146c050c84c50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
