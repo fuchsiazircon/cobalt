@@ -18,7 +18,7 @@ Checks: >
   -readability-implicit-bool-conversion,
   -readability-isolate-declaration,
   -readability-uppercase-literal-suffix,
-WarningsAsErrors: false
+WarningsAsErrors: '*'
 AnalyzeTemporaryDtors: false
 FormatStyle:     file
 CheckOptions:

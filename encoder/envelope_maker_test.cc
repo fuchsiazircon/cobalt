@@ -19,8 +19,7 @@
 #include "third_party/gflags/include/gflags/gflags.h"
 #include "util/encrypted_message_util.h"
 
-namespace cobalt {
-namespace encoder {
+namespace cobalt::encoder {
 
 using config::ClientConfig;
 using util::EncryptedMessageMaker;
@@ -30,8 +29,8 @@ namespace {
 // These values must match the values specified in the invocation of
 // generate_test_config_h() in CMakeLists.txt. and in the invocation of
 // cobalt_config_header("generate_envelope_maker_test_config") in BUILD.gn.
-static const uint32_t kCustomerId = 1;
-static const uint32_t kProjectId = 1;
+const uint32_t kCustomerId = 1;
+const uint32_t kProjectId = 1;
 
 // This unix timestamp corresponds to Friday Dec 2, 2016 in UTC
 // and Thursday Dec 1, 2016 in Pacific time.
@@ -78,8 +77,8 @@ class EnvelopeMakerTest : public ::testing::Test {
       size_t max_bytes_each_observation = SIZE_MAX,
       size_t max_num_bytes = SIZE_MAX) {
     std::unique_ptr<EnvelopeMaker> return_val = std::move(envelope_maker_);
-    envelope_maker_.reset(
-        new EnvelopeMaker(max_bytes_each_observation, max_num_bytes));
+    envelope_maker_ = std::make_unique<EnvelopeMaker>(
+        max_bytes_each_observation, max_num_bytes);
     return return_val;
   }
 
@@ -87,7 +86,7 @@ class EnvelopeMakerTest : public ::testing::Test {
   // to use the UTC timezone.
   // expected_size_change: What is the expected change in the size of the
   // envelope in bytes due to the AddObservation()?
-  void AddStringObservation(std::string value, uint32_t metric_id,
+  void AddStringObservation(const std::string& value, uint32_t metric_id,
                             uint32_t encoding_config_id,
                             int expected_num_batches,
                             size_t expected_this_batch_index,
@@ -106,7 +105,7 @@ class EnvelopeMakerTest : public ::testing::Test {
     size_t size_before_add = envelope_maker_->Size();
     auto encrypted_message = std::make_unique<EncryptedMessage>();
     ASSERT_TRUE(encrypt_to_analyzer_->Encrypt(*result.observation,
-                                             encrypted_message.get()));
+                                              encrypted_message.get()));
     ASSERT_EQ(expected_status,
               envelope_maker_->AddEncryptedObservation(
                   std::move(encrypted_message), std::move(result.metadata)));
@@ -169,7 +168,7 @@ class EnvelopeMakerTest : public ::testing::Test {
       std::ostringstream stream;
       stream << "value " << i;
       size_t expected_observation_num_bytes =
-          kNoOpEncodingByteOverhead + (i >= 10 ? 8 : 7);
+          kNoOpEncodingByteOverhead + (i >= 10 ? 8 : 7);  // NOLINT
       expected_this_batch_size++;
       AddStringObservation(
           stream.str(), metric_id, kNoOpEncodingId, expected_num_batches,
@@ -192,13 +191,13 @@ class EnvelopeMakerTest : public ::testing::Test {
     // regression in the size() functionality. Also just eybealling the numbers
     // serves as a sanity test. Notice that the Forculus Observations are
     // rather large compared to the Basic RAPPOR observations with 3 categories.
-    size_t expected_observation_num_bytes = 121;
+    size_t expected_observation_num_bytes = 121;  // NOLINT
     AddStringObservation("a value", kFirstMetricId, kForculusEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
                          expected_observation_num_bytes, ObservationStore::kOk);
     expected_this_batch_size = 2;
-    expected_observation_num_bytes = 29;
+    expected_observation_num_bytes = 29;  // NOLINT
     AddStringObservation("Apple", kFirstMetricId, kBasicRapporEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
@@ -208,13 +207,13 @@ class EnvelopeMakerTest : public ::testing::Test {
     expected_num_batches = 2;
     expected_this_batch_index = 1;
     expected_this_batch_size = 1;
-    expected_observation_num_bytes = 122;
+    expected_observation_num_bytes = 122;  // NOLINT
     AddStringObservation("a value2", kSecondMetricId, kForculusEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
                          expected_observation_num_bytes, ObservationStore::kOk);
     expected_this_batch_size = 2;
-    expected_observation_num_bytes = 29;
+    expected_observation_num_bytes = 29;  // NOLINT
     AddStringObservation("Banana", kSecondMetricId, kBasicRapporEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
@@ -223,13 +222,13 @@ class EnvelopeMakerTest : public ::testing::Test {
     // Add two more observations for metric 1
     expected_this_batch_index = 0;
     expected_this_batch_size = 3;
-    expected_observation_num_bytes = 122;
+    expected_observation_num_bytes = 122;  // NOLINT
     AddStringObservation("a value3", kFirstMetricId, kForculusEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
                          expected_observation_num_bytes, ObservationStore::kOk);
     expected_this_batch_size = 4;
-    expected_observation_num_bytes = 29;
+    expected_observation_num_bytes = 29;  // NOLINT
     AddStringObservation("Banana", kFirstMetricId, kBasicRapporEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
@@ -238,13 +237,13 @@ class EnvelopeMakerTest : public ::testing::Test {
     // Add two more observations for metric 2
     expected_this_batch_index = 1;
     expected_this_batch_size = 3;
-    expected_observation_num_bytes = 123;
+    expected_observation_num_bytes = 123;  // NOLINT
     AddStringObservation("a value40", kSecondMetricId, kForculusEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
                          expected_observation_num_bytes, ObservationStore::kOk);
     expected_this_batch_size = 4;
-    expected_observation_num_bytes = 29;
+    expected_observation_num_bytes = 29;  // NOLINT
     AddStringObservation("Cantaloupe", kSecondMetricId, kBasicRapporEncodingId,
                          expected_num_batches, expected_this_batch_index,
                          expected_this_batch_size,
@@ -253,7 +252,7 @@ class EnvelopeMakerTest : public ::testing::Test {
     // Make the encrypted Envelope.
     EncryptedMessage encrypted_message;
     EXPECT_TRUE(encrypt_to_shuffler_->Encrypt(envelope_maker_->GetEnvelope(),
-                                             &encrypted_message));
+                                              &encrypted_message));
 
     // Decrypt encrypted_message. (No actual decryption is involved since
     // we used the NONE encryption scheme.)
@@ -271,12 +270,12 @@ class EnvelopeMakerTest : public ::testing::Test {
   }
 
  protected:
-  std::unique_ptr<EncryptedMessageMaker> encrypt_to_shuffler_;
-  std::unique_ptr<EncryptedMessageMaker> encrypt_to_analyzer_;
-  FakeSystemData fake_system_data_;
-  std::unique_ptr<EnvelopeMaker> envelope_maker_;
-  std::shared_ptr<ProjectContext> project_;
-  Encoder encoder_;
+  std::unique_ptr<EncryptedMessageMaker> encrypt_to_shuffler_;  // NOLINT
+  std::unique_ptr<EncryptedMessageMaker> encrypt_to_analyzer_;  // NOLINT
+  FakeSystemData fake_system_data_;                             // NOLINT
+  std::unique_ptr<EnvelopeMaker> envelope_maker_;               // NOLINT
+  std::shared_ptr<ProjectContext> project_;                     // NOLINT
+  Encoder encoder_;                                             // NOLINT
 };
 
 // We perform DoTest() three times with a Clear() between each turn.
@@ -481,5 +480,4 @@ TEST_F(EnvelopeMakerTest, EnvelopeFull) {
       expected_observation_num_bytes, ObservationStore::kStoreFull);
 }
 
-}  // namespace encoder
-}  // namespace cobalt
+}  // namespace cobalt::encoder
