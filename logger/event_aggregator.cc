@@ -203,7 +203,7 @@ EventAggregator::EventAggregator(
       obs_history_ = AggregatedObservationHistoryStore();
     }
   }
-  clock_.reset(new SystemClock());
+  clock_ = std::make_unique<SystemClock>();
 }
 
 void EventAggregator::Start() {
@@ -630,7 +630,7 @@ Status EventAggregator::GarbageCollect(uint32_t day_index_utc,
   CHECK_GE(day_index_local, kMaxAllowedAggregationWindowSize + backfill_days_);
 
   auto locked = protected_aggregate_store_.lock();
-  for (auto pair : locked->local_aggregate_store.by_report_key()) {
+  for (const auto& pair : locked->local_aggregate_store.by_report_key()) {
     uint32_t day_index;
     switch (pair.second.aggregation_config().metric().time_zone_policy()) {
       case MetricDefinition::UTC: {
@@ -798,8 +798,7 @@ uint32_t FirstActiveDayIndexInWindow(const DailyAggregates& daily_aggregates,
        day_index <= obs_day_index; day_index++) {
     auto day_aggregate = daily_aggregates.by_day_index().find(day_index);
     if (day_aggregate != daily_aggregates.by_day_index().end() &&
-        day_aggregate->second.activity_daily_aggregate().activity_indicator() ==
-            true) {
+        day_aggregate->second.activity_daily_aggregate().activity_indicator()) {
       return day_index;
     }
   }
@@ -988,10 +987,10 @@ uint32_t EventAggregator::ReportParticipationLastGeneratedDayIndex(
 Status EventAggregator::GenerateSinglePerDeviceNumericObservation(
     const MetricRef metric_ref, const ReportDefinition* report,
     uint32_t obs_day_index, const std::string& component, uint32_t event_code,
-    uint32_t window_size, int64_t value) const {
+    uint32_t window_size, int64_t sum) const {
   auto encoder_result = encoder_->EncodePerDeviceNumericObservation(
       metric_ref, report, obs_day_index, component,
-      UnpackEventCodesProto(event_code), value, window_size);
+      UnpackEventCodesProto(event_code), sum, window_size);
   if (encoder_result.status != kOK) {
     return encoder_result.status;
   }
