@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02b77feb_0d51201a",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-07-22T17:28:44Z",
+      "side": 1,
+      "message": "Why is this needed? I\u0027m trying to remove the include_dirs in our BUILD.gn files, since I think they shouldn\u0027t be necessary.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "646d738a59a2b73792af6466b95146c050c84c50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
