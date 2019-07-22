@@ -12,15 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "encoder/shuffler_client.h"
+
 #include <chrono>
 #include <memory>
 #include <string>
 #include <utility>
 
-#include "encoder/shuffler_client.h"
-
-namespace cobalt {
-namespace encoder {
+namespace cobalt::encoder {
 
 using shuffler::Shuffler;
 
@@ -34,9 +33,9 @@ std::shared_ptr<grpc::ChannelCredentials> CreateChannelCredentials(
       opts.pem_root_certs = pem_root_certs;
     }
     return grpc::SslCredentials(opts);
-  } else {
-    return grpc::InsecureChannelCredentials();
   }
+
+  return grpc::InsecureChannelCredentials();
 }
 
 }  // namespace
@@ -47,10 +46,10 @@ ShufflerClient::ShufflerClient(const std::string& uri, bool use_tls,
           uri, CreateChannelCredentials(use_tls, pem_root_certs)))) {}
 
 grpc::Status ShufflerClient::SendToShuffler(
-    const EncryptedMessage& encrypted_message, grpc::ClientContext* context) {
+    const EncryptedMessage& /*encrypted_message*/,
+    grpc::ClientContext* /*context*/) {
   // Cobalt v0.1 is diabled.
   return grpc::Status::OK;
 }
 
-}  // namespace encoder
-}  // namespace cobalt
+}  // namespace cobalt::encoder

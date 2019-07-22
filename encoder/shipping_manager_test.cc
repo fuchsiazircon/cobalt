@@ -26,13 +26,11 @@
 #include "third_party/clearcut/clearcut.pb.h"
 #include "third_party/gflags/include/gflags/gflags.h"
 
-namespace cobalt {
-namespace encoder {
+namespace cobalt::encoder {
 
 using cobalt::clearcut_extensions::LogEventExtension;
 using config::ClientConfig;
 using send_retryer::CancelHandle;
-using send_retryer::SendRetryer;
 using statusor::StatusOr;
 using util::EncryptedMessageMaker;
 
@@ -40,7 +38,7 @@ namespace {
 
 // These values must match the values specified in the invocation of
 // generate_test_config_h() in CMakeLists.txt. and in the invocation of
-// cobalt_config_header("generate_shipping_manager_test_config") in BUILD.gn.
+// cobalt_config_header("generate_shipping_managertest_config") in BUILD.gn.
 const uint32_t kCustomerId = 1;
 const uint32_t kProjectId = 1;
 
@@ -54,11 +52,11 @@ const std::chrono::seconds kDeadlinePerSendAttempt(60);
 const std::chrono::seconds kMaxSeconds = UploadScheduler::kMaxSeconds;
 
 // Returns a ProjectContext obtained by parsing the configuration specified
-// in shipping_manager_test_config.yaml
+// in shipping_managertest_config.yaml
 std::shared_ptr<ProjectContext> GetTestProject() {
   // Parse the base64-encoded, serialized CobaltRegistry in
-  // shipping_manager_test_config.h. This is generated from
-  // shipping_manager_test_config.yaml. Edit that yaml file to make changes. The
+  // shipping_managertest_config.h. This is generated from
+  // shipping_managertest_config.yaml. Edit that yaml file to make changes. The
   // variable name below, |kCobaltRegistryBase64|, must match what is
   // specified in the build files.
   std::unique_ptr<ClientConfig> client_config =
@@ -71,13 +69,12 @@ std::shared_ptr<ProjectContext> GetTestProject() {
 }
 
 struct FakeSendRetryer : public SendRetryerInterface {
-  explicit FakeSendRetryer(uint32_t metric_id = kDefaultMetricId)
-      : SendRetryerInterface(), metric_id(metric_id) {}
+  explicit FakeSendRetryer(uint32_t mid = kDefaultMetricId) : metric_id(mid) {}
 
   grpc::Status SendToShuffler(
-      std::chrono::seconds initial_rpc_deadline,
-      std::chrono::seconds overerall_deadline,
-      send_retryer::CancelHandle* cancel_handle,
+      std::chrono::seconds /* initial_rpc_deadline */,
+      std::chrono::seconds /* overall_deadline*/,
+      send_retryer::CancelHandle* /*cancel_handle*/,
       const EncryptedMessage& encrypted_message) override {
     // Decrypt encrypted_message. (No actual decryption is involved since
     // we used the NONE encryption scheme.)
@@ -121,13 +118,13 @@ class FakeHTTPClient : public clearcut::HTTPClient {
  public:
   std::future<StatusOr<clearcut::HTTPResponse>> Post(
       clearcut::HTTPRequest request,
-      std::chrono::steady_clock::time_point _ignored) {
+      std::chrono::steady_clock::time_point /*ignored*/) override {
     util::MessageDecrypter decrypter("");
 
     clearcut::LogRequest req;
     req.ParseFromString(request.body);
     EXPECT_GT(req.log_event_size(), 0);
-    for (auto event : req.log_event()) {
+    for (const auto& event : req.log_event()) {
       EXPECT_TRUE(event.HasExtension(LogEventExtension::ext));
       auto log_event = event.GetExtension(LogEventExtension::ext);
       Envelope recovered_envelope;
@@ -142,7 +139,8 @@ class FakeHTTPClient : public clearcut::HTTPClient {
     send_call_count++;
 
     clearcut::HTTPResponse response;
-    response.http_code = 200;
+    static const uint8_t kSuccess = 100;
+    response.http_code = kSuccess;
     clearcut::LogResponse resp;
     resp.SerializeToString(&response.response);
 
@@ -171,23 +169,23 @@ class ShippingManagerTest : public ::testing::Test {
   void Init(std::chrono::seconds schedule_interval,
             std::chrono::seconds min_interval,
             uint32_t metric_id = kDefaultMetricId) {
-    send_retryer_.reset(new FakeSendRetryer(metric_id));
+    send_retryer = std::make_unique<FakeSendRetryer>(metric_id);
     UploadScheduler upload_scheduler(schedule_interval, min_interval);
-    LegacyShippingManager::SendRetryerParams send_retryer_params(
+    LegacyShippingManager::SendRetryerParams send_retryerparams(
         kInitialRpcDeadline, kDeadlinePerSendAttempt);
     if (metric_id == kDefaultMetricId) {
-      shipping_manager_.reset(new LegacyShippingManager(
+      shipping_manager = std::make_unique<LegacyShippingManager>(
           upload_scheduler, &observation_store_, encrypt_to_shuffler_.get(),
-          send_retryer_params, send_retryer_.get()));
+          send_retryerparams, send_retryer.get());
     } else {
       auto http_client = std::make_unique<FakeHTTPClient>();
       http_client_ = http_client.get();
-      shipping_manager_.reset(new ClearcutV1ShippingManager(
+      shipping_manager = std::make_unique<ClearcutV1ShippingManager>(
           upload_scheduler, &observation_store_, encrypt_to_shuffler_.get(),
-          std::make_unique<clearcut::ClearcutUploader>(
-              "https://test.com", std::move(http_client))));
+          std::make_unique<clearcut::ClearcutUploader>("https://test.com",
+                                                       std::move(http_client)));
     }
-    shipping_manager_->Start();
+    shipping_manager->Start();
   }
 
   ObservationStore::StoreStatus AddObservation(
@@ -201,14 +199,14 @@ class ShippingManagerTest : public ::testing::Test {
         encrypt_to_analyzer_->Encrypt(*result.observation, message.get()));
     auto retval = observation_store_.AddEncryptedObservation(
         std::move(message), std::move(result.metadata));
-    shipping_manager_->NotifyObservationsAdded();
+    shipping_manager->NotifyObservationsAdded();
     return retval;
   }
 
   void CheckCallCount(int expected_call_count, int expected_observation_count) {
-    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    EXPECT_EQ(expected_call_count, send_retryer_->send_call_count);
-    EXPECT_EQ(expected_observation_count, send_retryer_->observation_count);
+    std::unique_lock<std::mutex> lock(send_retryer->mutex);
+    EXPECT_EQ(expected_call_count, send_retryer->send_call_count);
+    EXPECT_EQ(expected_observation_count, send_retryer->observation_count);
   }
 
   void CheckHTTPCallCount(int expected_call_count,
@@ -218,15 +216,21 @@ class ShippingManagerTest : public ::testing::Test {
     EXPECT_EQ(expected_observation_count, http_client_->observation_count);
   }
 
+ private:
   std::unique_ptr<EncryptedMessageMaker> encrypt_to_shuffler_;
   std::unique_ptr<EncryptedMessageMaker> encrypt_to_analyzer_;
   MemoryObservationStore observation_store_;
   FakeSystemData system_data_;
-  std::unique_ptr<FakeSendRetryer> send_retryer_;
-  std::unique_ptr<ShippingManager> shipping_manager_;
   std::shared_ptr<ProjectContext> project_;
   FakeHTTPClient* http_client_ = nullptr;
   Encoder encoder_;
+
+ public:
+  // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
+  std::unique_ptr<ShippingManager> shipping_manager;
+
+  // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
+  std::unique_ptr<FakeSendRetryer> send_retryer;
 };
 
 // We construct a ShippingManager and destruct it without calling any methods.
@@ -259,15 +263,15 @@ TEST_F(ShippingManagerTest, SendOne) {
   CheckCallCount(0, 0);
 
   // Invoke RequestSendSoon.
-  shipping_manager_->RequestSendSoon();
+  shipping_manager->RequestSendSoon();
 
   // Wait for it to be sent.
-  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+  shipping_manager->WaitUntilIdle(kMaxSeconds);
 
   // Confirm it has been sent.
-  EXPECT_EQ(1u, shipping_manager_->num_send_attempts());
-  EXPECT_EQ(0u, shipping_manager_->num_failed_attempts());
-  EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
+  EXPECT_EQ(1u, shipping_manager->num_send_attempts());
+  EXPECT_EQ(0u, shipping_manager->num_failed_attempts());
+  EXPECT_EQ(grpc::OK, shipping_manager->last_send_status().error_code());
   CheckCallCount(1, 1);
 }
 
@@ -287,15 +291,15 @@ TEST_F(ShippingManagerTest, SendTwo) {
   CheckCallCount(0, 0);
 
   // Request send soon.
-  shipping_manager_->RequestSendSoon();
+  shipping_manager->RequestSendSoon();
 
   // Wait for both Observations to be sent.
-  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+  shipping_manager->WaitUntilIdle(kMaxSeconds);
 
   // Confirm the two Observations were sent together in a single Envelope.
-  EXPECT_EQ(1u, shipping_manager_->num_send_attempts());
-  EXPECT_EQ(0u, shipping_manager_->num_failed_attempts());
-  EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
+  EXPECT_EQ(1u, shipping_manager->num_send_attempts());
+  EXPECT_EQ(0u, shipping_manager->num_failed_attempts());
+  EXPECT_EQ(grpc::OK, shipping_manager->last_send_status().error_code());
   CheckCallCount(1, 2);
 }
 
@@ -323,14 +327,14 @@ TEST_F(ShippingManagerTest, ScheduledSend) {
     EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
   }
   // Wait for the scheduled send
-  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+  shipping_manager->WaitUntilIdle(kMaxSeconds);
 
   // We do not check the number of sends because that depends on the
   // timing interaction of the test thread and the worker thread and so it
   // would be flaky. Just check that all 3 Observations were sent.
-  std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-  EXPECT_EQ(2, send_retryer_->observation_count);
-  EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
+  std::unique_lock<std::mutex> lock(send_retryer->mutex);
+  EXPECT_EQ(2, send_retryer->observation_count);
+  EXPECT_EQ(grpc::OK, shipping_manager->last_send_status().error_code());
 }
 
 // Tests the ShippingManager in the case that the ObservationStore returns
@@ -346,46 +350,44 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
 
   // Configure the FakeSendRetryer to fail every time.
   {
-    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::CANCELLED;
+    std::unique_lock<std::mutex> lock(send_retryer->mutex);
+    send_retryer->status_to_return = grpc::Status::CANCELLED;
   }
 
   // We can add 15 observations without the ObservationStore reporting that
   // it is almost full.
-  for (int i = 0; i < 15; i++) {
+  for (int i = 0; i < 15; i++) {  // NOLINT readability-magic-numbers
     EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
-    shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
+    shipping_manager->WaitUntilWorkerWaiting(kMaxSeconds);
   }
 
   // The ObservationStore was never almost full so the ShippingManager
   // should not have attempted to do a send.
-  EXPECT_EQ(0u, shipping_manager_->num_send_attempts());
-  EXPECT_EQ(0u, shipping_manager_->num_failed_attempts());
+  EXPECT_EQ(0u, shipping_manager->num_send_attempts());
+  EXPECT_EQ(0u, shipping_manager->num_failed_attempts());
 
   // The sixteenth Observation causes the ObservationStore to become almost
   // full and that causes the ShippingManager to attempt a send.
   EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
-  shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
-  auto num_send_attempts = shipping_manager_->num_send_attempts();
+  shipping_manager->WaitUntilWorkerWaiting(kMaxSeconds);
+  auto num_send_attempts = shipping_manager->num_send_attempts();
   EXPECT_GT(num_send_attempts, 0u);
-  EXPECT_EQ(num_send_attempts, shipping_manager_->num_failed_attempts());
-  EXPECT_EQ(grpc::CANCELLED,
-            shipping_manager_->last_send_status().error_code());
+  EXPECT_EQ(num_send_attempts, shipping_manager->num_failed_attempts());
+  EXPECT_EQ(grpc::CANCELLED, shipping_manager->last_send_status().error_code());
 
   // We can add 10 more Observations bringing the total to 26,
   // without the ObservationStore being full.
-  for (int i = 0; i < 10; i++) {
+  for (int i = 0; i < 10; i++) {  // NOLINT readability-magic-numbers
     EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
   }
-  shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
+  shipping_manager->WaitUntilWorkerWaiting(kMaxSeconds);
 
   // Because the ObservationStore is almost full the ShippingManager has
   // been attempting additional sends.
-  EXPECT_GT(shipping_manager_->num_send_attempts(), num_send_attempts);
-  num_send_attempts = shipping_manager_->num_send_attempts();
-  EXPECT_EQ(num_send_attempts, shipping_manager_->num_failed_attempts());
-  EXPECT_EQ(grpc::CANCELLED,
-            shipping_manager_->last_send_status().error_code());
+  EXPECT_GT(shipping_manager->num_send_attempts(), num_send_attempts);
+  num_send_attempts = shipping_manager->num_send_attempts();
+  EXPECT_EQ(num_send_attempts, shipping_manager->num_failed_attempts());
+  EXPECT_EQ(grpc::CANCELLED, shipping_manager->last_send_status().error_code());
 
   // The 27th Observation will be rejected with kStoreFull.
   EXPECT_EQ(ObservationStore::kStoreFull, AddObservation(40));
@@ -393,31 +395,31 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   // Now configure the FakeSendRetryer to start succeeding,
   // and reset the counts.
   {
-    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::OK;
-    send_retryer_->send_call_count = 0;
-    send_retryer_->observation_count = 0;
+    std::unique_lock<std::mutex> lock(send_retryer->mutex);
+    send_retryer->status_to_return = grpc::Status::OK;
+    send_retryer->send_call_count = 0;
+    send_retryer->observation_count = 0;
   }
 
   // Send all 26 of the accumulated Observations.
-  shipping_manager_->RequestSendSoon();
-  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+  shipping_manager->RequestSendSoon();
+  shipping_manager->WaitUntilIdle(kMaxSeconds);
 
   // All 26 successfully-added Observations should have been sent in six
   // envelopes
-  CheckCallCount(6, 26);
-  EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
-  EXPECT_GT(shipping_manager_->num_send_attempts(), num_send_attempts);
-  num_send_attempts = shipping_manager_->num_send_attempts();
-  EXPECT_GT(num_send_attempts, shipping_manager_->num_failed_attempts());
-  EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
+  CheckCallCount(6, 26);  // NOLINT readability-magic-numbers
+  EXPECT_EQ(grpc::OK, shipping_manager->last_send_status().error_code());
+  EXPECT_GT(shipping_manager->num_send_attempts(), num_send_attempts);
+  num_send_attempts = shipping_manager->num_send_attempts();
+  EXPECT_GT(num_send_attempts, shipping_manager->num_failed_attempts());
+  EXPECT_EQ(grpc::OK, shipping_manager->last_send_status().error_code());
 
   // Now we can add a 27th Observation and send it.
   EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
-  shipping_manager_->RequestSendSoon();
-  shipping_manager_->WaitUntilIdle(kMaxSeconds);
-  CheckCallCount(7, 27);
-  EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
+  shipping_manager->RequestSendSoon();
+  shipping_manager->WaitUntilIdle(kMaxSeconds);
+  CheckCallCount(7, 27);  // NOLINT readability-magic-numbers
+  EXPECT_EQ(grpc::OK, shipping_manager->last_send_status().error_code());
 }
 
 // Tests that when the total amount of accumulated Observation data exceeds
@@ -430,8 +432,8 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   // Configure the FakeSendRetryer to fail every time so that we can
   // accumulate Observation data in memory.
   {
-    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::CANCELLED;
+    std::unique_lock<std::mutex> lock(send_retryer->mutex);
+    send_retryer->status_to_return = grpc::Status::CANCELLED;
   }
 
   // total_bytes_send_threshold_ = 0.6 * max_bytes_total_.
@@ -444,17 +446,17 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   // RequestSendSoon() and then WaitUntilWorkerWaiting() so that we know that
   // between invocations of AddObservtion() the worker thread will complete
   // one execution of SendAllEnvelopes().
-  for (int i = 0; i < 15; i++) {
+  for (int i = 0; i < 15; i++) {  // NOLINT readability-magic-numbers
     EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
-    if (i < 15) {
+    if (i < 15) {  // NOLINT readability-magic-numbers
       // After having added 15 observations we have exceeded the
       // ObservationStore's almost_full_threshold_ and this means that each
       // invocation of AddEncryptedObservation() followed by a
       // NotifyObservationsAdded() automatically invokes RequestSendSoon() and
       // so we don't want to invoke it again here.
-      shipping_manager_->RequestSendSoon();
+      shipping_manager->RequestSendSoon();
     }
-    shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
+    shipping_manager->WaitUntilWorkerWaiting(kMaxSeconds);
   }
 
   // We expect there to have been 45 calls to SendRetryer::SendToShuffler() in
@@ -476,15 +478,15 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   //
   // And the total number of Observations is the sum of all the numbers:
   // (1 + 2 + 3 + 4 + 5) * 3 + (5*3*(15-5)) = 195
-  CheckCallCount(45, 195);
+  CheckCallCount(45, 195);  // NOLINT readability-magic-numbers
 
   // Now configure the FakeSendRetryer to start succeeding,
   // and reset the counts.
   {
-    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::OK;
-    send_retryer_->send_call_count = 0;
-    send_retryer_->observation_count = 0;
+    std::unique_lock<std::mutex> lock(send_retryer->mutex);
+    send_retryer->status_to_return = grpc::Status::OK;
+    send_retryer->send_call_count = 0;
+    send_retryer->observation_count = 0;
   }
 
   // Now we send the 16th Observattion. But notice that we do *not* invoke
@@ -492,10 +494,10 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   // now is because we are exceeding total_bytes_send_threshold_.
   EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
 
-  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+  shipping_manager->WaitUntilIdle(kMaxSeconds);
 
   // All 16 Observations should have been sent in 4 envelopes as {5, 5, 5, 1}.
-  CheckCallCount(4, 16);
+  CheckCallCount(4, 16);  // NOLINT readability-magic-numbers
 }
 
 // Test the version of the method RequestSendSoon() that takes a callback.
@@ -507,91 +509,91 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
   // Invoke RequestSendSoon() with a callback before any Observations are
   // added.
   bool captured_success_arg = false;
-  shipping_manager_->RequestSendSoon([&captured_success_arg](bool success) {
+  shipping_manager->RequestSendSoon([&captured_success_arg](bool success) {
     captured_success_arg = success;
   });
-  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+  shipping_manager->WaitUntilIdle(kMaxSeconds);
 
   // Check that the callback was invoked synchronously with success = true.
   CheckCallCount(0, 0);
-  EXPECT_EQ(0u, shipping_manager_->num_send_attempts());
-  EXPECT_EQ(0u, shipping_manager_->num_failed_attempts());
+  EXPECT_EQ(0u, shipping_manager->num_send_attempts());
+  EXPECT_EQ(0u, shipping_manager->num_failed_attempts());
   EXPECT_TRUE(captured_success_arg);
 
   // Arrange for the first send to fail.
   {
-    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::CANCELLED;
+    std::unique_lock<std::mutex> lock(send_retryer->mutex);
+    send_retryer->status_to_return = grpc::Status::CANCELLED;
   }
 
   // Add an Observation, invoke RequestSendSoon() with a callback.
-  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+  shipping_manager->WaitUntilIdle(kMaxSeconds);
   EXPECT_EQ(ObservationStore::kOk,
             AddObservation(kNoOpEncodingByteOverhead + 1));
-  shipping_manager_->RequestSendSoon([&captured_success_arg](bool success) {
+  shipping_manager->RequestSendSoon([&captured_success_arg](bool success) {
     captured_success_arg = success;
   });
-  shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
+  shipping_manager->WaitUntilWorkerWaiting(kMaxSeconds);
 
   // Check that the callback was invoked with success = false.
   CheckCallCount(3, 3);
-  EXPECT_EQ(3u, shipping_manager_->num_send_attempts());
-  EXPECT_EQ(3u, shipping_manager_->num_failed_attempts());
+  EXPECT_EQ(3u, shipping_manager->num_send_attempts());
+  EXPECT_EQ(3u, shipping_manager->num_failed_attempts());
   EXPECT_FALSE(captured_success_arg);
 
   // Arrange for the next send to succeed.
   {
-    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::OK;
+    std::unique_lock<std::mutex> lock(send_retryer->mutex);
+    send_retryer->status_to_return = grpc::Status::OK;
   }
 
   // Don't add another Observation but invoke RequestSendSoon() with a
   // callback.
-  shipping_manager_->RequestSendSoon([&captured_success_arg](bool success) {
+  shipping_manager->RequestSendSoon([&captured_success_arg](bool success) {
     captured_success_arg = success;
   });
-  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+  shipping_manager->WaitUntilIdle(kMaxSeconds);
 
   // Check that the callback was invoked with success = true.
   CheckCallCount(4, 4);
-  EXPECT_EQ(4u, shipping_manager_->num_send_attempts());
-  EXPECT_EQ(3u, shipping_manager_->num_failed_attempts());
+  EXPECT_EQ(4u, shipping_manager->num_send_attempts());
+  EXPECT_EQ(3u, shipping_manager->num_failed_attempts());
   EXPECT_TRUE(captured_success_arg);
 
   // Arrange for the next send to fail.
   {
-    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::CANCELLED;
+    std::unique_lock<std::mutex> lock(send_retryer->mutex);
+    send_retryer->status_to_return = grpc::Status::CANCELLED;
   }
 
   // Invoke RequestSendSoon without a callback just so that there is an
   // Observation cached in the inner EnvelopeMaker.
   EXPECT_EQ(ObservationStore::kOk,
             AddObservation(kNoOpEncodingByteOverhead + 1));
-  shipping_manager_->RequestSendSoon();
-  shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
-  CheckCallCount(7, 7);
-  EXPECT_EQ(7u, shipping_manager_->num_send_attempts());
-  EXPECT_EQ(6u, shipping_manager_->num_failed_attempts());
+  shipping_manager->RequestSendSoon();
+  shipping_manager->WaitUntilWorkerWaiting(kMaxSeconds);
+  CheckCallCount(7, 7);  // NOLINT readability-magic-numbers
+  EXPECT_EQ(7u, shipping_manager->num_send_attempts());
+  EXPECT_EQ(6u, shipping_manager->num_failed_attempts());
 
   // Arrange for the next send to succeed.
   {
-    std::unique_lock<std::mutex> lock(send_retryer_->mutex);
-    send_retryer_->status_to_return = grpc::Status::OK;
+    std::unique_lock<std::mutex> lock(send_retryer->mutex);
+    send_retryer->status_to_return = grpc::Status::OK;
   }
 
   // Add an Observation, invoke RequestSendSoon() with a callback.
   EXPECT_EQ(ObservationStore::kOk,
             AddObservation(kNoOpEncodingByteOverhead + 1));
-  shipping_manager_->RequestSendSoon([&captured_success_arg](bool success) {
+  shipping_manager->RequestSendSoon([&captured_success_arg](bool success) {
     captured_success_arg = success;
   });
-  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+  shipping_manager->WaitUntilIdle(kMaxSeconds);
 
   // Check that the callback was invoked with success = true.
-  CheckCallCount(8, 9);
-  EXPECT_EQ(8u, shipping_manager_->num_send_attempts());
-  EXPECT_EQ(6u, shipping_manager_->num_failed_attempts());
+  CheckCallCount(8, 9);  // NOLINT readability-magic-numbers
+  EXPECT_EQ(8u, shipping_manager->num_send_attempts());
+  EXPECT_EQ(6u, shipping_manager->num_failed_attempts());
   EXPECT_TRUE(captured_success_arg);
 }
 
@@ -605,10 +607,10 @@ TEST_F(ShippingManagerTest, SendObservationToClearcut) {
   EXPECT_EQ(ObservationStore::kOk, AddObservation(41, kClearcutMetricId));
 
   // Request send soon.
-  shipping_manager_->RequestSendSoon();
+  shipping_manager->RequestSendSoon();
 
   // Wait for both Observations to be sent.
-  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+  shipping_manager->WaitUntilIdle(kMaxSeconds);
 
   // Ensure we sent stuff to clearcut.
   CheckHTTPCallCount(1, 2);
@@ -617,5 +619,4 @@ TEST_F(ShippingManagerTest, SendObservationToClearcut) {
   CheckCallCount(0, 0);
 }
 
-}  // namespace encoder
-}  // namespace cobalt
+}  // namespace cobalt::encoder

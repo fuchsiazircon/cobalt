@@ -26,7 +26,7 @@ class SendRetryerInterface {
 
   virtual grpc::Status SendToShuffler(
       std::chrono::seconds initial_rpc_deadline,
-      std::chrono::seconds overerall_deadline,
+      std::chrono::seconds overall_deadline,
       send_retryer::CancelHandle* cancel_handle,
       const EncryptedMessage& encrypted_message) = 0;
 };
@@ -82,7 +82,7 @@ class SendRetryer : public SendRetryerInterface {
   //   after a TryCancel() because the cancellation is not guaranteed.
   grpc::Status SendToShuffler(
       std::chrono::seconds initial_rpc_deadline,
-      std::chrono::seconds overerall_deadline,
+      std::chrono::seconds overall_deadline,
       send_retryer::CancelHandle* cancel_handle,
       const EncryptedMessage& encrypted_message) override;
 

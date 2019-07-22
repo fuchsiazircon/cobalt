@@ -23,12 +23,11 @@
 #include "./logging.h"
 #include "third_party/gflags/include/gflags/gflags.h"
 
-namespace cobalt {
-namespace encoder {
+namespace cobalt::encoder {
 
 class DISABLED_ShufflerClientTest : public ::testing::Test {
  public:
-  DISABLED_ShufflerClientTest() {}
+  DISABLED_ShufflerClientTest() = default;
 
  protected:
 };
@@ -37,7 +36,7 @@ class DISABLED_ShufflerClientTest : public ::testing::Test {
 // can test in the unit test environment--since ShufflerClient is a thin wrapper
 // around gRPC there is no sensible place to insert a mock. ShufflerClient is
 // thouroughly tested by our integration tests.
-TEST_F(DISABLED_ShufflerClientTest, SmokeTest) {
+TEST_F(DISABLED_ShufflerClientTest, SmokeTest) {  // NOLINT
   static const std::string kUri = "www.not.really.a.uri";
   static const EncryptedMessage encrypted_message;
 
@@ -60,12 +59,10 @@ TEST_F(DISABLED_ShufflerClientTest, SmokeTest) {
   // Try again with use_tls = true.
   use_tls = true;
   // A context can only be used once.
-  context.reset(new grpc::ClientContext());
+  context = std::make_unique<grpc::ClientContext>();
   context->set_deadline(std::chrono::system_clock::now());
-  status =
-      shuffler_client->SendToShuffler(encrypted_message, context.get());
+  status = shuffler_client->SendToShuffler(encrypted_message, context.get());
   EXPECT_NE(grpc::OK, status.error_code());
 }
 
-}  // namespace encoder
-}  // namespace cobalt
+}  // namespace cobalt::encoder
