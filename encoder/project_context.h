@@ -14,8 +14,7 @@
 #include "config/encoding_config.h"
 #include "config/metric_config.h"
 
-namespace cobalt {
-namespace encoder {
+namespace cobalt::encoder {
 
 // A ProjectContext represents a particular Cobalt project and contains
 // a registry of the Metrics and EncodingConfigs contained in the project.
@@ -24,7 +23,7 @@ class ProjectContext {
   // Constructs a ProjectContext for the project with the given IDs
   // and ClientConfig.
   ProjectContext(uint32_t customer_id, uint32_t project_id,
-                 std::shared_ptr<config::ClientConfig> client_config);
+                 const std::shared_ptr<config::ClientConfig>& client_config);
 
   // Returns the Metric with the given ID in the project, or nullptr if there is
   // no such Metric. The caller does not take ownership of the returned
@@ -61,7 +60,6 @@ class ProjectContext {
   std::shared_ptr<config::ClientConfig> client_config_;
 };
 
-}  // namespace encoder
-}  // namespace cobalt
+}  // namespace cobalt::encoder
 
 #endif  // COBALT_ENCODER_PROJECT_CONTEXT_H_
