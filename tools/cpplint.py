@@ -49,6 +49,7 @@ CLANG_TIDY_WHITELIST = [
     os.path.join(SRC_ROOT_DIR, 'keys'),
     os.path.join(SRC_ROOT_DIR, 'manifest'),
     os.path.join(SRC_ROOT_DIR, 'meta'),
+    os.path.join(SRC_ROOT_DIR, 'tools'),
 ]
 
 
