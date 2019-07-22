@@ -105,7 +105,7 @@ class ProjectContext {
   // metric_definition (which should have been obtained via GetMetric()).
   // The Project and MetricDefinition must remain valid as long as the returned
   // MetricRef is being used.
-  const MetricRef RefMetric(const MetricDefinition* metric_definition) const;
+  MetricRef RefMetric(const MetricDefinition* metric_definition) const;
 
   // Gives access to the metadata for the project.
   const Project& project() const { return project_; }

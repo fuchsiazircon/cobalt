@@ -239,7 +239,7 @@ bool FetchAggregatedObservations(
 // true if all checks pass.
 bool CheckNumericEventObservations(
     const std::vector<uint32_t>& expected_report_ids,
-    uint32_t expected_event_code, const std::string expected_component_name,
+    uint32_t expected_event_code, const std::string& expected_component_name,
     int64_t expected_int_value, FakeObservationStore* observation_store,
     TestUpdateRecipient* update_recipient);
 
