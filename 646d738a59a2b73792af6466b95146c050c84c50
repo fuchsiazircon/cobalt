@@ -46,6 +46,30 @@
       "revId": "646d738a59a2b73792af6466b95146c050c84c50",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66eebda6_d6a85504",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-07-22T18:27:28Z",
+      "side": 1,
+      "message": "I\u0027ve had warnings where protobuf headers are not found, and it was usually solved by putting the proto_library into public_deps, but it looks like you\u0027re doing that here, so I\u0027m not sure.\n\nIn general, I believe that the way GN is supposed to work is that header files in dependencies are symlinked into the build directory, so all the headers are in a consistent location, and that way include_dirs is generally unnecessary. That being said, I haven\u0027t spent much time trying to get rid of your include_dirs, so maybe this is just wishful thinking.",
+      "parentUuid": "bc4dc7b5_196c66ce",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "646d738a59a2b73792af6466b95146c050c84c50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
