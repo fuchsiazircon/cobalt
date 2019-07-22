@@ -91,7 +91,7 @@ class ShippingManager : public ObservationStoreUpdateRecipient {
   // Observations were succesfully sent. It will be invoked with false if some
   // Observations were not able to be sent, but the status of any particular
   // Observation may not be determined. This is useful mainly in tests.
-  void RequestSendSoon(SendCallback send_callback);
+  void RequestSendSoon(const SendCallback& send_callback);
 
   // Blocks for |max_wait| seconds or until the worker thread has successfully
   // sent all previously added Observations and is idle, waiting for more
