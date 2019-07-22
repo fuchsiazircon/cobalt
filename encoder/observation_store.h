@@ -161,7 +161,7 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // Returns a vector containing the number of Observations that have been added
   // to the ObservationStore for each specified report ID.
   std::vector<uint64_t> num_observations_added_for_reports(
-      std::vector<uint32_t> report_ids) const;
+      const std::vector<uint32_t>& report_ids) const;
 
   // Resets the count of Observations that have been added to the
   // ObservationStore.
