@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "encoder/shipping_manager.h"
-
 #include <chrono>
 #include <memory>
 #include <set>
@@ -21,18 +19,17 @@
 #include "encoder/memory_observation_store.h"
 #include "encoder/observation_store.h"
 #include "encoder/project_context.h"
-// Generated from shipping_manager_test_config.yaml
-#include "encoder/shipping_manager_test_config.h"
+#include "encoder/shipping_manager_.h"
+// Generated from shipping_manager__test_config.yaml
+#include "encoder/shipping_manager__test_config.h"
 #include "third_party/clearcut/clearcut.pb.h"
 #include "third_party/gflags/include/gflags/gflags.h"
 
-namespace cobalt {
-namespace encoder {
+namespace cobalt::encoder {
 
 using cobalt::clearcut_extensions::LogEventExtension;
 using config::ClientConfig;
-using send_retryer::CancelHandle;
-using send_retryer::SendRetryer;
+using send_retryer_::CancelHandle;
 using statusor::StatusOr;
 using util::EncryptedMessageMaker;
 
@@ -71,13 +68,12 @@ std::shared_ptr<ProjectContext> GetTestProject() {
 }
 
 struct FakeSendRetryer : public SendRetryerInterface {
-  explicit FakeSendRetryer(uint32_t metric_id = kDefaultMetricId)
-      : SendRetryerInterface(), metric_id(metric_id) {}
+  explicit FakeSendRetryer(uint32_t mid = kDefaultMetricId) : metric_id(mid) {}
 
   grpc::Status SendToShuffler(
-      std::chrono::seconds initial_rpc_deadline,
-      std::chrono::seconds overerall_deadline,
-      send_retryer::CancelHandle* cancel_handle,
+      std::chrono::seconds /* initial_rpc_deadline */,
+      std::chrono::seconds /* overall_deadline*/,
+      send_retryer_::CancelHandle* /*cancel_handle*/,
       const EncryptedMessage& encrypted_message) override {
     // Decrypt encrypted_message. (No actual decryption is involved since
     // we used the NONE encryption scheme.)
@@ -121,13 +117,13 @@ class FakeHTTPClient : public clearcut::HTTPClient {
  public:
   std::future<StatusOr<clearcut::HTTPResponse>> Post(
       clearcut::HTTPRequest request,
-      std::chrono::steady_clock::time_point _ignored) {
+      std::chrono::steady_clock::time_point /*ignored*/) override {
     util::MessageDecrypter decrypter("");
 
     clearcut::LogRequest req;
     req.ParseFromString(request.body);
     EXPECT_GT(req.log_event_size(), 0);
-    for (auto event : req.log_event()) {
+    for (const auto& event : req.log_event()) {
       EXPECT_TRUE(event.HasExtension(LogEventExtension::ext));
       auto log_event = event.GetExtension(LogEventExtension::ext);
       Envelope recovered_envelope;
@@ -142,7 +138,8 @@ class FakeHTTPClient : public clearcut::HTTPClient {
     send_call_count++;
 
     clearcut::HTTPResponse response;
-    response.http_code = 200;
+    static const uint8_t kSuccess = 100;
+    response.http_code = kSuccess;
     clearcut::LogResponse resp;
     resp.SerializeToString(&response.response);
 
@@ -171,21 +168,21 @@ class ShippingManagerTest : public ::testing::Test {
   void Init(std::chrono::seconds schedule_interval,
             std::chrono::seconds min_interval,
             uint32_t metric_id = kDefaultMetricId) {
-    send_retryer_.reset(new FakeSendRetryer(metric_id));
+    send_retryer_ = std::make_unique<FakeSendRetryer>(metric_id);
     UploadScheduler upload_scheduler(schedule_interval, min_interval);
     LegacyShippingManager::SendRetryerParams send_retryer_params(
         kInitialRpcDeadline, kDeadlinePerSendAttempt);
     if (metric_id == kDefaultMetricId) {
-      shipping_manager_.reset(new LegacyShippingManager(
+      shipping_manager_ = std::make_unique<LegacyShippingManager>(
           upload_scheduler, &observation_store_, encrypt_to_shuffler_.get(),
-          send_retryer_params, send_retryer_.get()));
+          send_retryer_params, send_retryer_.get());
     } else {
       auto http_client = std::make_unique<FakeHTTPClient>();
       http_client_ = http_client.get();
-      shipping_manager_.reset(new ClearcutV1ShippingManager(
+      shipping_manager_ = std::make_unique<ClearcutV1ShippingManager>(
           upload_scheduler, &observation_store_, encrypt_to_shuffler_.get(),
-          std::make_unique<clearcut::ClearcutUploader>(
-              "https://test.com", std::move(http_client))));
+          std::make_unique<clearcut::ClearcutUploader>("https://test.com",
+                                                       std::move(http_client)));
     }
     shipping_manager_->Start();
   }
@@ -218,12 +215,17 @@ class ShippingManagerTest : public ::testing::Test {
     EXPECT_EQ(expected_observation_count, http_client_->observation_count);
   }
 
+ private:
   std::unique_ptr<EncryptedMessageMaker> encrypt_to_shuffler_;
   std::unique_ptr<EncryptedMessageMaker> encrypt_to_analyzer_;
   MemoryObservationStore observation_store_;
   FakeSystemData system_data_;
-  std::unique_ptr<FakeSendRetryer> send_retryer_;
-  std::unique_ptr<ShippingManager> shipping_manager_;
+
+ protected:
+  std::unique_ptr<ShippingManager> shipping_manager_;  // NOLINT
+  std::unique_ptr<FakeSendRetryer> send_retryer_;      // NOLINT
+
+ private:
   std::shared_ptr<ProjectContext> project_;
   FakeHTTPClient* http_client_ = nullptr;
   Encoder encoder_;
@@ -352,7 +354,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
 
   // We can add 15 observations without the ObservationStore reporting that
   // it is almost full.
-  for (int i = 0; i < 15; i++) {
+  for (int i = 0; i < 15; i++) {  // NOLINT readability-magic-numbers
     EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
     shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
   }
@@ -374,7 +376,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
 
   // We can add 10 more Observations bringing the total to 26,
   // without the ObservationStore being full.
-  for (int i = 0; i < 10; i++) {
+  for (int i = 0; i < 10; i++) {  // NOLINT readability-magic-numbers
     EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
   }
   shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
@@ -405,7 +407,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
 
   // All 26 successfully-added Observations should have been sent in six
   // envelopes
-  CheckCallCount(6, 26);
+  CheckCallCount(6, 26);  // NOLINT readability-magic-numbers
   EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
   EXPECT_GT(shipping_manager_->num_send_attempts(), num_send_attempts);
   num_send_attempts = shipping_manager_->num_send_attempts();
@@ -416,7 +418,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
   shipping_manager_->RequestSendSoon();
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
-  CheckCallCount(7, 27);
+  CheckCallCount(7, 27);  // NOLINT readability-magic-numbers
   EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
 }
 
@@ -444,9 +446,9 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   // RequestSendSoon() and then WaitUntilWorkerWaiting() so that we know that
   // between invocations of AddObservtion() the worker thread will complete
   // one execution of SendAllEnvelopes().
-  for (int i = 0; i < 15; i++) {
+  for (int i = 0; i < 15; i++) {  // NOLINT readability-magic-numbers
     EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
-    if (i < 15) {
+    if (i < 15) {  // NOLINT readability-magic-numbers
       // After having added 15 observations we have exceeded the
       // ObservationStore's almost_full_threshold_ and this means that each
       // invocation of AddEncryptedObservation() followed by a
@@ -476,7 +478,7 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   //
   // And the total number of Observations is the sum of all the numbers:
   // (1 + 2 + 3 + 4 + 5) * 3 + (5*3*(15-5)) = 195
-  CheckCallCount(45, 195);
+  CheckCallCount(45, 195);  // NOLINT readability-magic-numbers
 
   // Now configure the FakeSendRetryer to start succeeding,
   // and reset the counts.
@@ -495,7 +497,7 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
 
   // All 16 Observations should have been sent in 4 envelopes as {5, 5, 5, 1}.
-  CheckCallCount(4, 16);
+  CheckCallCount(4, 16);  // NOLINT readability-magic-numbers
 }
 
 // Test the version of the method RequestSendSoon() that takes a callback.
@@ -570,7 +572,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
             AddObservation(kNoOpEncodingByteOverhead + 1));
   shipping_manager_->RequestSendSoon();
   shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
-  CheckCallCount(7, 7);
+  CheckCallCount(7, 7);  // NOLINT readability-magic-numbers
   EXPECT_EQ(7u, shipping_manager_->num_send_attempts());
   EXPECT_EQ(6u, shipping_manager_->num_failed_attempts());
 
@@ -589,7 +591,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
 
   // Check that the callback was invoked with success = true.
-  CheckCallCount(8, 9);
+  CheckCallCount(8, 9);  // NOLINT readability-magic-numbers
   EXPECT_EQ(8u, shipping_manager_->num_send_attempts());
   EXPECT_EQ(6u, shipping_manager_->num_failed_attempts());
   EXPECT_TRUE(captured_success_arg);
@@ -617,5 +619,4 @@ TEST_F(ShippingManagerTest, SendObservationToClearcut) {
   CheckCallCount(0, 0);
 }
 
-}  // namespace encoder
-}  // namespace cobalt
+}  // namespace cobalt::encoder

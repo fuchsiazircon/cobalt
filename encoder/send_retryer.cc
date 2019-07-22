@@ -2,21 +2,19 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "encoder/send_retryer.h"
+
 #include <chrono>
 #include <cmath>
 #include <memory>
 #include <string>
 #include <utility>
 
-#include "encoder/send_retryer.h"
-
 #include "./logging.h"
 #include "encoder/shuffler_client.h"
 #include "util/clock.h"
 
-namespace cobalt {
-namespace encoder {
-namespace send_retryer {
+namespace cobalt::encoder::send_retryer {
 
 using util::SystemClock;
 
@@ -75,8 +73,8 @@ grpc::Status SendRetryer::SendToShuffler(
   // If the caller did not pass in a CancelHandle make a local one. We will
   // need it for the grpc::ClientContext so we can set a gRPC timeout.
   std::unique_ptr<CancelHandle> local_cancel_handle;
-  if (cancel_handle == NULL) {
-    local_cancel_handle.reset(new CancelHandle());
+  if (cancel_handle == nullptr) {
+    local_cancel_handle = std::make_unique<CancelHandle>();
     cancel_handle = local_cancel_handle.get();
   }
 
@@ -101,7 +99,7 @@ grpc::Status SendRetryer::SendToShuffler(
       }
 
       // We need a new ClientContext for every request.
-      cancel_handle->context_.reset(new grpc::ClientContext());
+      cancel_handle->context_ = std::make_unique<grpc::ClientContext>();
       client_context = cancel_handle->context_.get();
     }
 
@@ -205,6 +203,4 @@ grpc::Status SendRetryer::SendToShuffler(
   }
 }
 
-}  // namespace send_retryer
-}  // namespace encoder
-}  // namespace cobalt
+}  // namespace cobalt::encoder::send_retryer
