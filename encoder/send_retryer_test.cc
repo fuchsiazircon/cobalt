@@ -17,9 +17,7 @@
 #include "third_party/gflags/include/gflags/gflags.h"
 #include "util/clock.h"
 
-namespace cobalt {
-namespace encoder {
-namespace send_retryer {
+namespace cobalt::encoder::send_retryer {
 
 using util::IncrementingClock;
 
@@ -36,10 +34,10 @@ class FakeShufflerClient : public ShufflerClientInterface {
                      CancelHandle* cancel_handle)
       : incrementing_clock(incrementing_clock), cancel_handle(cancel_handle) {}
 
-  ~FakeShufflerClient() {}
+  ~FakeShufflerClient() override = default;
 
-  grpc::Status SendToShuffler(const EncryptedMessage& encrypted_message,
-                              grpc::ClientContext* context = nullptr) override {
+  grpc::Status SendToShuffler(const EncryptedMessage& /* encrypted_message */,
+                              grpc::ClientContext* context) override {
     call_count++;
     CHECK(context);
     // The gRPC deadline embedded in |context| is expressed as an absolute
@@ -71,18 +69,19 @@ class FakeShufflerClient : public ShufflerClientInterface {
 
 }  // namespace
 
+const std::chrono::seconds kDefaultDeadline = std::chrono::seconds(10);
 class SendRetryerTest : public ::testing::Test {
  public:
   SendRetryerTest() {
     std::unique_ptr<IncrementingClock> clock(new IncrementingClock());
     incrementing_clock_ = clock.get();
-    cancel_handle_.reset(new CancelHandle());
+    cancel_handle_ = std::make_unique<CancelHandle>();
     cancel_handle_->sleep_notification_function_ = [this](int sleep_millis) {
       sleep_millis_used_.push_back(sleep_millis);
     };
-    shuffler_client_.reset(
-        new FakeShufflerClient(incrementing_clock_, cancel_handle_.get()));
-    retryer_.reset(new SendRetryer(shuffler_client_.get()));
+    shuffler_client_ = std::make_unique<FakeShufflerClient>(
+        incrementing_clock_, cancel_handle_.get());
+    retryer_ = std::make_unique<SendRetryer>(shuffler_client_.get());
     retryer_->clock_ = std::move(clock);
     retryer_->initial_sleep_ = std::chrono::milliseconds(1);
   }
@@ -92,14 +91,13 @@ class SendRetryerTest : public ::testing::Test {
   // the given overall_deadline (also defaulting to 10 seconds), and our fixed
   // cancel_handle and encrypted_message.
   grpc::Status SendToShuffler(
-      std::chrono::seconds overerall_deadline = std::chrono::seconds(10)) {
-    return retryer_->SendToShuffler(std::chrono::seconds(10),
-                                    overerall_deadline, cancel_handle_.get(),
-                                    encrypted_message_);
+      std::chrono::seconds overerall_deadline = kDefaultDeadline) {
+    return retryer_->SendToShuffler(kDefaultDeadline, overerall_deadline,
+                                    cancel_handle_.get(), encrypted_message_);
   }
 
   // Checks that the status, call_count and deadlines are as expected.
-  void CheckResults(grpc::Status status, grpc::StatusCode expected_code,
+  void CheckResults(const grpc::Status& status, grpc::StatusCode expected_code,
                     uint32_t expected_call_count,
                     std::vector<int> expected_deadline_seconds) {
     EXPECT_EQ(expected_code, status.error_code());
@@ -125,10 +123,12 @@ class SendRetryerTest : public ::testing::Test {
     }
   }
 
-  std::unique_ptr<FakeShufflerClient> shuffler_client_;
+  std::unique_ptr<FakeShufflerClient> shuffler_client_;  // NOLINT
+  IncrementingClock* incrementing_clock_;                // NOLINT
+
+ private:
   std::unique_ptr<SendRetryer> retryer_;
   EncryptedMessage encrypted_message_;
-  IncrementingClock* incrementing_clock_;  // not owned.
   std::unique_ptr<CancelHandle> cancel_handle_;
   std::vector<int> sleep_millis_used_;
 };
@@ -138,7 +138,7 @@ class SendRetryerTest : public ::testing::Test {
 TEST_F(SendRetryerTest, ReturnsOkIn1) {
   auto status = SendToShuffler();
   // Expect 1 call with a deadline of 10 seconds to return OK.
-  CheckResults(status, grpc::OK, 1u, {10u});
+  CheckResults(status, grpc::OK, 1u, {10u});  // NOLINT
 }
 
 // Tests that when the ShufflerClient retruns a non-retryable status code
@@ -149,7 +149,7 @@ TEST_F(SendRetryerTest, ReturnsInvalidArgIn1) {
   auto status = SendToShuffler();
 
   // Expect 1 call with a deadline of 10 seconds to return INVALID_ARGUMENT.
-  CheckResults(status, grpc::INVALID_ARGUMENT, 1u, {10u});
+  CheckResults(status, grpc::INVALID_ARGUMENT, 1u, {10u});  // NOLINT
 }
 
 // Tests that when the ShufflerClient returns ABORTED the first time and OK
@@ -160,7 +160,7 @@ TEST_F(SendRetryerTest, ReturnsAbortedThenOk) {
   auto status = SendToShuffler(std::chrono::seconds::max());
 
   // Expect 2 call with deadlines seconds {10, 10} to return OK.
-  CheckResults(status, grpc::OK, 2u, {10u, 10u});
+  CheckResults(status, grpc::OK, 2u, {10u, 10u});  // NOLINT
 }
 
 // Tests that when the ShufflerClient returns UNAVAILABLE the first time and
@@ -173,7 +173,7 @@ TEST_F(SendRetryerTest, ReturnsUnavailableThenInvalidArgument) {
   auto status = SendToShuffler(std::chrono::seconds::max());
 
   // Expect 2 call with deadlines seconds {10, 10} to return INVALID_ARGUMENT.
-  CheckResults(status, grpc::INVALID_ARGUMENT, 2u, {10u, 10u});
+  CheckResults(status, grpc::INVALID_ARGUMENT, 2u, {10u, 10u});  // NOLINT
 }
 
 // Tests that when the ShufflerClient returns ABORTED the first time and
@@ -186,7 +186,7 @@ TEST_F(SendRetryerTest, ReturnsAbortedThenInternalThenOk) {
   auto status = SendToShuffler(std::chrono::seconds::max());
 
   // Expect 3 call with deadlines seconds {10, 10, 10} to return OK.
-  CheckResults(status, grpc::OK, 3u, {10u, 10u, 10u});
+  CheckResults(status, grpc::OK, 3u, {10u, 10u, 10u});  // NOLINT
 }
 
 // Tests that when the ShufflerClient returns DEADLINE_EXCEEDED multiple times
@@ -200,14 +200,14 @@ TEST_F(SendRetryerTest, ReturnsDeadlineExceededTwiceThenOk) {
       grpc::Status::OK};
   auto status = SendToShuffler(std::chrono::seconds::max());
 
-  CheckResults(status, grpc::OK, 5u, {10u, 15u, 23u, 35u, 53u});
+  CheckResults(status, grpc::OK, 5u, {10u, 15u, 23u, 35u, 53u});  // NOLINT
 }
 
 // Tests that the Retryer quits when the overall deadline is reached.
 TEST_F(SendRetryerTest, DeadlineExceededAfterOne) {
   // Each time clock_->now() is invoked it will be 10 seconds later than
   // the previous time.
-  incrementing_clock_->set_increment(std::chrono::seconds(10));
+  incrementing_clock_->set_increment(std::chrono::seconds(10));  // NOLINT
 
   // Instruct the FakeShufflerClient to return firt DEADLINE_EXCEEDED and
   // then OK. But it will never get a chance to return OK because it will
@@ -222,19 +222,19 @@ TEST_F(SendRetryerTest, DeadlineExceededAfterOne) {
   // will be 20 (simulated) seconds later than the start time and the overall
   // deadline will be within one second of expring and so there won't be a
   // second send.
-  auto status = SendToShuffler(std::chrono::seconds(21));
+  auto status = SendToShuffler(std::chrono::seconds(21));  // NOLINT
 
   // After the first DEADLINE_EXCEEDED the Retryer will give up and
   // return DEADLINE_EXCEEDED. We expect only one attempt with a gRPC
   // deadline of 10s.
-  CheckResults(status, grpc::DEADLINE_EXCEEDED, 1u, {10u});
+  CheckResults(status, grpc::DEADLINE_EXCEEDED, 1u, {10u});  // NOLINT
 }
 
 // Tests that the Retryer quits when the overall deadline is reached.
 TEST_F(SendRetryerTest, DeadlineExceededAfterTwo) {
   // Each time clock_->now() is invoked it will be 10 seconds later than
   // the previous time.
-  incrementing_clock_->set_increment(std::chrono::seconds(10));
+  incrementing_clock_->set_increment(std::chrono::seconds(10));  // NOLINT
 
   // Instruct the FakeShufflerClient to return DEADLINE_EXCEEDED twice and
   // then OK. But it will never get a chance to return OK because it will
@@ -250,12 +250,12 @@ TEST_F(SendRetryerTest, DeadlineExceededAfterTwo) {
   // will be 20 (simulated) seconds later than the start time and there will
   // be 5 seconds left for the overall deadline. The sleep times we are using
   // are negligable so the expected rpc timeout for the second send is 5s.
-  auto status = SendToShuffler(std::chrono::seconds(25));
+  auto status = SendToShuffler(std::chrono::seconds(25));  // NOLINT
 
   // After the second DEADLINE_EXCEEDED the Retryer will give up and return
   // DEADLINE_EXCEEDED. We expecte two attempts with gRPC deadlines of 10s
   // and 5s respectively.
-  CheckResults(status, grpc::DEADLINE_EXCEEDED, 2u, {10u, 5u});
+  CheckResults(status, grpc::DEADLINE_EXCEEDED, 2u, {10u, 5u});  // NOLINT
 }
 
 // Tests that when the ShufflerClient returns DEADLINE_EXCEEDED multiple times
@@ -277,9 +277,7 @@ TEST_F(SendRetryerTest, TestCancel) {
 
   // We expect Send() to have been invoked twice with deadlines of 10s and 15,
   // and then for the Retryer to notice the cancellation and return CANCELLED.
-  CheckResults(status, grpc::CANCELLED, 2u, {10u, 15u});
+  CheckResults(status, grpc::CANCELLED, 2u, {10u, 15u});  // NOLINT
 }
 
-}  // namespace send_retryer
-}  // namespace encoder
-}  // namespace cobalt
+}  // namespace cobalt::encoder::send_retryer
