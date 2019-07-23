@@ -35,7 +35,7 @@ class CurlHandle {
 
   static StatusOr<std::unique_ptr<CurlHandle>> Init();
 
-  StatusOr<HTTPResponse> Post(std::string url, std::string body);
+  StatusOr<HTTPResponse> Post(const std::string &url, std::string body);
 
  private:
   CurlHandle();
@@ -44,7 +44,7 @@ class CurlHandle {
                                   void *userdata);
   Status CURLCodeToStatus(CURLcode code);
 
-  char errbuf_[CURL_ERROR_SIZE];
+  char errbuf_[CURL_ERROR_SIZE];  // NOLINT modernize-avoid-c-arrays
   std::string response_body_;
   CURL *handle_;
 

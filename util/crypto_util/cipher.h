@@ -47,6 +47,7 @@ class SymmetricCipher {
   // in errors.h to obtain error information upon failure.
   // |key| Must have length |KEY_SIZE|.
   //
+  // NOLINTNEXTLINE modernize-avoid-c-arrays
   bool set_key(const byte key[KEY_SIZE]);
 
   // Performs AEAD encryption.
@@ -65,6 +66,7 @@ class SymmetricCipher {
   //
   // Returns true for success or false for failure. Use the functions
   // in errors.h to obtain error information upon failure.
+  // NOLINTNEXTLINE modernize-avoid-c-arrays
   bool Encrypt(const byte nonce[NONCE_SIZE], const byte* ptext,
                size_t ptext_len, std::vector<byte>* ctext);
 
@@ -81,6 +83,7 @@ class SymmetricCipher {
   //
   // Returns true for success or false for failure. Use the functions
   // in errors.h to obtain error information upon failure.
+  // NOLINTNEXTLINE modernize-avoid-c-arrays
   bool Decrypt(const byte nonce[NONCE_SIZE], const byte* ctext,
                size_t ctext_len, std::vector<byte>* ptext);
 
@@ -142,7 +145,9 @@ class HybridCipher {
 
   // Generates a cryptographically secure public/private key pair appropriate
   // for use by an instance of HybridCipher. Returns true on success.
+  // NOLINTNEXTLINE modernize-avoid-c-arrays
   static bool GenerateKeyPair(byte public_key[HybridCipher::PUBLIC_KEY_SIZE],
+                              // NOLINTNEXTLINE modernize-avoid-c-arrays
                               byte private_key[HybridCipher::PRIVATE_KEY_SIZE]);
 
   static bool GenerateKeyPairPEM(std::string* public_key_pem_out,
@@ -159,10 +164,12 @@ class HybridCipher {
 
   // |key| must have length |PUBLIC_KEY_SIZE| and be
   // X9.62 serialized
+  // NOLINTNEXTLINE modernize-avoid-c-arrays
   bool set_public_key(const byte key[PUBLIC_KEY_SIZE]);
 
   // Writes the SHA256 fingerprint of this HybridCipher's public key into
   // |fingerprint|. Returns true for success or false for failure.
+  // NOLINTNEXTLINE modernize-avoid-c-arrays
   bool public_key_fingerprint(byte fingerprint[PUBLIC_KEY_FINGERPRINT_SIZE]);
 
   // |key_pem| must be a PEM encoding of a public key as would be passed
@@ -177,6 +184,7 @@ class HybridCipher {
 
   // |key| must have length |PRIVATE_KEY_SIZE| and will be
   // interpreted as big-endian big integer.
+  // NOLINTNEXTLINE modernize-avoid-c-arrays
   bool set_private_key(const byte key[PRIVATE_KEY_SIZE]);
 
   // |key_pem| must be a PEM encoding of a private key as would be passed
@@ -233,7 +241,9 @@ class HybridCipher {
   // Returns true for success or false for failure. Use the functions
   // in errors.h to obtain error information upon failure.
   bool EncryptInternal(const byte* ptext, size_t ptext_len,
+                       // NOLINTNEXTLINE modernize-avoid-c-arrays
                        byte public_key_part_out[PUBLIC_KEY_SIZE],
+                       // NOLINTNEXTLINE modernize-avoid-c-arrays
                        byte salt_out[SALT_SIZE],
                        std::vector<byte>* symmetric_ctext_out);
 
@@ -256,9 +266,12 @@ class HybridCipher {
   //
   // Returns true for success or false for failure. Use the functions
   // in errors.h to obtain error information upon failure.
-  bool DecryptInternal(const byte public_key_part[PUBLIC_KEY_SIZE],
-                       const byte salt[SALT_SIZE], const byte* symmetric_ctext,
-                       size_t symmetric_ctext_len, std::vector<byte>* ptext);
+  bool DecryptInternal(
+      // NOLINTNEXTLINE modernize-avoid-c-arrays
+      const byte public_key_part[PUBLIC_KEY_SIZE],
+      // NOLINTNEXTLINE modernize-avoid-c-arrays
+      const byte salt[SALT_SIZE], const byte* symmetric_ctext,
+      size_t symmetric_ctext_len, std::vector<byte>* ptext);
 
   std::unique_ptr<HybridCipherContext> context_;
   std::unique_ptr<SymmetricCipher> symm_cipher_;
