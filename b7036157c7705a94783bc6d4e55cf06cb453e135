@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2336435_65c76804",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-07-23T19:23:59Z",
+      "side": 1,
+      "message": "This isn\u0027t necessarily a sum (it could be a max or min), so \"value\" is a better name. I wonder why it was changed back (maybe because of the names of variables passed to it elsewhere)?",
+      "range": {
+        "startLine": 990,
+        "startChar": 34,
+        "endLine": 990,
+        "endChar": 37
+      },
+      "revId": "b7036157c7705a94783bc6d4e55cf06cb453e135",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
