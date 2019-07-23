@@ -31,9 +31,7 @@ class GradientEvaluator {
  public:
   // Constructor sets up the dataset.
   GradientEvaluator(const InstanceSet &instances, const LabelSet &labels)
-      : instances_(instances),
-        instances_transposed_(instances.transpose()),
-        labels_(labels) {}
+      : instances_(instances), instances_transposed_(instances.transpose()), labels_(labels) {}
 
   virtual ~GradientEvaluator() {}
 
@@ -99,9 +97,7 @@ class GradientEvaluator {
   const InstanceSet &instances() const { return instances_; }
 
   // Returns the transpose pf instances.
-  const InstanceSet &instances_transposed() const {
-    return instances_transposed_;
-  }
+  const InstanceSet &instances_transposed() const { return instances_transposed_; }
 
   // Returns the labels.
   const LabelSet &labels() const { return labels_; }
