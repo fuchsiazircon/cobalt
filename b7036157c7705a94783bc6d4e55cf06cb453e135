@@ -22,6 +22,30 @@
       "revId": "b7036157c7705a94783bc6d4e55cf06cb453e135",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9177ed30_b76a54e1",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-07-23T19:33:13Z",
+      "side": 1,
+      "message": "This was changed to match the header file. I\u0027ll make the change there instead.",
+      "parentUuid": "a2336435_65c76804",
+      "range": {
+        "startLine": 990,
+        "startChar": 34,
+        "endLine": 990,
+        "endChar": 37
+      },
+      "revId": "b7036157c7705a94783bc6d4e55cf06cb453e135",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
