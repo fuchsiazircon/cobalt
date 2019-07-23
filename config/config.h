@@ -175,8 +175,7 @@ std::string Registry<RT>::MakeKey(uint32_t customer_id, uint32_t project_id,
   // Two 32-bit positive ints (at most 10 digits each) plus 2 colons plus a
   // trailing null is <= 23 bytes.
   char out[23];
-  int size =
-      snprintf(out, sizeof(out), "%u:%u:", customer_id, project_id);
+  int size = snprintf(out, sizeof(out), "%u:%u:", customer_id, project_id);
   if (size <= 0) {
     return "";
   }
