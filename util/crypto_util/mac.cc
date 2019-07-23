@@ -19,8 +19,7 @@
 
 namespace cobalt::crypto::hmac {
 
-bool HMAC(const byte *key, const size_t key_len, const byte *data,
-          const size_t data_len,
+bool HMAC(const byte *key, const size_t key_len, const byte *data, const size_t data_len,
           byte tag[TAG_SIZE]  // NOLINT modernize-avoid-c-arrays
 ) {
   unsigned int out_len_unused;
