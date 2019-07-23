@@ -70,6 +70,30 @@
       "revId": "646d738a59a2b73792af6466b95146c050c84c50",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36f2b2aa_4b6b833e",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-07-23T19:37:44Z",
+      "side": 1,
+      "message": "It\u0027s probably fine to leave this. I can look into a more holistic solution another time.",
+      "parentUuid": "66eebda6_d6a85504",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "646d738a59a2b73792af6466b95146c050c84c50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
