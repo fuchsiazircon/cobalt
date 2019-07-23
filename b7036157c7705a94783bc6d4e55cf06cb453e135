@@ -46,6 +46,30 @@
       "revId": "b7036157c7705a94783bc6d4e55cf06cb453e135",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "875c011a_3b504f85",
+        "filename": "logger/event_aggregator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-07-23T19:34:45Z",
+      "side": 1,
+      "message": "Oh that makes sense, I guess I forgot to change it in the header. Thanks!",
+      "parentUuid": "9177ed30_b76a54e1",
+      "range": {
+        "startLine": 990,
+        "startChar": 34,
+        "endLine": 990,
+        "endChar": 37
+      },
+      "revId": "b7036157c7705a94783bc6d4e55cf06cb453e135",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
