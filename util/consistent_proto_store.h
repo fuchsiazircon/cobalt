@@ -6,6 +6,7 @@
 #define COBALT_UTIL_CONSISTENT_PROTO_STORE_H_
 
 #include <google/protobuf/message_lite.h>
+
 #include <memory>
 #include <string>
 

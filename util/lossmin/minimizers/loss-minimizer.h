@@ -43,9 +43,9 @@
 #include <string>
 #include <vector>
 
+#include "third_party/eigen/Eigen/Core"
 #include "util/lossmin/eigen-types.h"
 #include "util/lossmin/minimizers/gradient-evaluator.h"
-#include "third_party/eigen/Eigen/Core"
 
 namespace cobalt_lossmin {
 

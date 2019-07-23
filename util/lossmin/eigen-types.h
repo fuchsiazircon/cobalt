@@ -26,26 +26,14 @@ typedef Eigen::SparseVector<float> SparseVectorXf;
 typedef Eigen::SparseVector<double> SparseVectorXd;
 
 // Matrix.
-typedef Eigen::Matrix<
-    float,
-    Eigen::Dynamic,
-    Eigen::Dynamic,
-    Eigen::ColMajor> MatrixXf;
-typedef Eigen::Matrix<
-    float,
-    Eigen::Dynamic,
-    Eigen::Dynamic,
-    Eigen::RowMajor> RowMatrixXf;
-typedef Eigen::Matrix<
-    double,
-    Eigen::Dynamic,
-    Eigen::Dynamic,
-    Eigen::ColMajor> MatrixXd;
-typedef Eigen::Matrix<
-    double,
-    Eigen::Dynamic,
-    Eigen::Dynamic,
-    Eigen::RowMajor> RowMatrixXd;
+typedef Eigen::Matrix<float, Eigen::Dynamic, Eigen::Dynamic, Eigen::ColMajor>
+    MatrixXf;
+typedef Eigen::Matrix<float, Eigen::Dynamic, Eigen::Dynamic, Eigen::RowMajor>
+    RowMatrixXf;
+typedef Eigen::Matrix<double, Eigen::Dynamic, Eigen::Dynamic, Eigen::ColMajor>
+    MatrixXd;
+typedef Eigen::Matrix<double, Eigen::Dynamic, Eigen::Dynamic, Eigen::RowMajor>
+    RowMatrixXd;
 
 // Instances and parameters.
 typedef VectorXd Weights;
