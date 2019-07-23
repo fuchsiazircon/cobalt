@@ -71,7 +71,7 @@ class HybridTinkEncryptedMessageMaker : public EncryptedMessageMaker {
  public:
   HybridTinkEncryptedMessageMaker(
       std::unique_ptr<::crypto::tink::HybridEncrypt> encrypter,
-      const std::string& context_info, uint32_t key_index);
+      std::string context_info, uint32_t key_index);
 
   bool Encrypt(const google::protobuf::MessageLite& message,
                EncryptedMessage* encrypted_message) const;
