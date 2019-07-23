@@ -19,11 +19,8 @@ class Status {
   Status(StatusCode code, const std::string &error_message)
       : code_(code), error_message_(error_message) {}
 
-  Status(StatusCode code, const std::string &error_message,
-         const std::string &error_details)
-      : code_(code),
-        error_message_(error_message),
-        error_details_(error_details) {}
+  Status(StatusCode code, const std::string &error_message, const std::string &error_details)
+      : code_(code), error_message_(error_message), error_details_(error_details) {}
 
   // Pre-defined special status objects.
   static const Status &OK;

@@ -62,21 +62,18 @@ class EnvelopeMaker : public ObservationStore::EnvelopeHolder {
   // if the provided observation's serialized, encrypted size is not too large
   // by itself, but adding the additional observation would cause the sum of the
   // sizes of all added Observations to be greater than this value.
-  EnvelopeMaker(size_t max_bytes_each_observation = SIZE_MAX,
-                size_t max_num_bytes = SIZE_MAX);
+  EnvelopeMaker(size_t max_bytes_each_observation = SIZE_MAX, size_t max_num_bytes = SIZE_MAX);
 
   // CanAddObservation returns the status that EnvelopeMaker would return if you
   // passed the |message| into AddEncryptedObservation. This allows the user to
   // check if a call will succeed before moving the unique_ptr into
   // AddEncryptedObservation.
-  ObservationStore::StoreStatus CanAddObservation(
-      const EncryptedMessage& message);
+  ObservationStore::StoreStatus CanAddObservation(const EncryptedMessage& message);
 
   // AddEncryptedObservation adds a message and its associated metadata to the
   // store. This should return the same value as CanAddObservation.
   ObservationStore::StoreStatus AddEncryptedObservation(
-      std::unique_ptr<EncryptedMessage> message,
-      std::unique_ptr<ObservationMetadata> metadata);
+      std::unique_ptr<EncryptedMessage> message, std::unique_ptr<ObservationMetadata> metadata);
 
   const Envelope& GetEnvelope() override { return envelope_; }
 
@@ -88,8 +85,7 @@ class EnvelopeMaker : public ObservationStore::EnvelopeHolder {
     num_bytes_ = 0;
   }
 
-  void MergeWith(
-      std::unique_ptr<ObservationStore::EnvelopeHolder> other) override;
+  void MergeWith(std::unique_ptr<ObservationStore::EnvelopeHolder> other) override;
 
   // Returns an approximation to the size of the Envelope in bytes. This value
   // is the sum of the sizes of the serialized, encrypted Observations contained

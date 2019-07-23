@@ -17,14 +17,11 @@ namespace cobalt {
 namespace logger {
 
 // A HistogramPtr provides a moveable way of passing the buckets of a Histogram.
-typedef std::unique_ptr<google::protobuf::RepeatedPtrField<HistogramBucket>>
-    HistogramPtr;
+typedef std::unique_ptr<google::protobuf::RepeatedPtrField<HistogramBucket>> HistogramPtr;
 
 // A EventValuesPtr provides a moveable way of passing the dimensions of a
 // custom event.
-typedef std::unique_ptr<
-    google::protobuf::Map<std::string, CustomDimensionValue>>
-    EventValuesPtr;
+typedef std::unique_ptr<google::protobuf::Map<std::string, CustomDimensionValue>> EventValuesPtr;
 
 }  // namespace logger
 }  // namespace cobalt
