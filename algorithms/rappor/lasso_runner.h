@@ -107,8 +107,7 @@ class LassoRunner {
   // interested in heavy hitters, we may not need to run the entire path and
   // want to be more conservative as to how quickly the new nonzero coefficients
   // are identified.
-  void RunFirstRapporStep(const int max_nonzero_coeffs,
-                          const double max_solution_1_norm,
+  void RunFirstRapporStep(const int max_nonzero_coeffs, const double max_solution_1_norm,
                           const cobalt_lossmin::LabelSet& as_label_set,
                           cobalt_lossmin::Weights* est_candidate_weights,
                           std::vector<int>* second_step_cols);
@@ -129,13 +128,13 @@ class LassoRunner {
   // The problem is repeatedly solved using the parallel boosting with momentum
   // algorithm with |est_candidate_weights| as the initial guess.
   // The variables exact_est_candidate_weights and est_candidate_errors
-  void GetExactValuesAndStdErrs(
-      const double l1, const cobalt_lossmin::Weights& est_candidate_weights,
-      const std::vector<double>& est_standard_errs,
-      const cobalt_lossmin::InstanceSet& instances,
-      const cobalt_lossmin::LabelSet& as_label_set,
-      cobalt_lossmin::Weights* exact_est_candidate_weights,
-      cobalt_lossmin::Weights* est_candidate_errors);
+  void GetExactValuesAndStdErrs(const double l1,
+                                const cobalt_lossmin::Weights& est_candidate_weights,
+                                const std::vector<double>& est_standard_errs,
+                                const cobalt_lossmin::InstanceSet& instances,
+                                const cobalt_lossmin::LabelSet& as_label_set,
+                                cobalt_lossmin::Weights* exact_est_candidate_weights,
+                                cobalt_lossmin::Weights* est_candidate_errors);
 
   // Returns reference to minimizer_data_.
   const MinimizerData& minimizer_data() const { return minimizer_data_; }
