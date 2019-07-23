@@ -2,13 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "util/consistent_proto_store.h"
+
 #include <fstream>
 
-#include "util/consistent_proto_store.h"
+#include "./gtest.h"
 #include "util/consistent_proto_store_test.pb.h"
 #include "util/posix_file_system.h"
-
-#include "./gtest.h"
 
 namespace cobalt {
 namespace util {
