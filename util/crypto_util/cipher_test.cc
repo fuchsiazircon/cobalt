@@ -12,16 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "util/crypto_util/cipher.h"
+
 #include <gtest/gtest.h>
+#include <limits.h>
 #include <openssl/bn.h>
 #include <openssl/ec.h>
 #include <openssl/evp.h>
 
-#include <limits.h>
 #include <string>
 #include <vector>
 
-#include "util/crypto_util/cipher.h"
 #include "util/crypto_util/errors.h"
 #include "util/crypto_util/random.h"
 #include "util/crypto_util/types.h"
