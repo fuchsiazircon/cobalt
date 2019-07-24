@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b304cc3_fd9b584a",
+        "filename": "encoder/client_secret_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-07-24T21:54:54Z",
+      "side": 1,
+      "message": "What are we avoiding here?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 44
+      },
+      "revId": "068ab765f37a9b7ad5d1458023cf324e67814d99",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f23e00_b5d42b36",
+        "filename": "encoder/envelope_maker_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-07-24T21:54:54Z",
+      "side": 1,
+      "message": "What is this avoiding?",
+      "range": {
+        "startLine": 273,
+        "startChar": 65,
+        "endLine": 278,
+        "endChar": 73
+      },
+      "revId": "068ab765f37a9b7ad5d1458023cf324e67814d99",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc8ce06f_d5e39f83",
+        "filename": "encoder/file_observation_store_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-07-24T21:54:54Z",
+      "side": 1,
+      "message": "Is this \nint num_envelopes \u003d 5; \nint envelope_size \u003d 4;\n?",
+      "range": {
+        "startLine": 159,
+        "startChar": 21,
+        "endLine": 159,
+        "endChar": 27
+      },
+      "revId": "068ab765f37a9b7ad5d1458023cf324e67814d99",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
