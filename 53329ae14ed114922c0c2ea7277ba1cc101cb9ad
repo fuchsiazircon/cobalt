@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5654d76_24a8b022",
+        "filename": "tools/cpplint.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-24T21:28:44Z",
+      "side": 1,
+      "message": "Please change to new header.",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 11
+      },
+      "revId": "53329ae14ed114922c0c2ea7277ba1cc101cb9ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d10c0337_ceace769",
+        "filename": "tools/cpplint.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-24T21:28:44Z",
+      "side": 1,
+      "message": "Let\u0027s fix the comments to describe what this does now. Maybe change the name of the file too?",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "53329ae14ed114922c0c2ea7277ba1cc101cb9ad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
