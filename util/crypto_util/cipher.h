@@ -15,6 +15,7 @@
 #ifndef COBALT_UTIL_CRYPTO_UTIL_CIPHER_H_
 #define COBALT_UTIL_CRYPTO_UTIL_CIPHER_H_
 
+#include <array>
 #include <memory>
 #include <string>
 #include <vector>
@@ -47,7 +48,7 @@ class SymmetricCipher {
   // in errors.h to obtain error information upon failure.
   // |key| Must have length |KEY_SIZE|.
   //
-  bool set_key(const byte key[KEY_SIZE]);
+  bool set_key(const std::array<byte, KEY_SIZE>& key);
 
   // Performs AEAD encryption.
   //
@@ -65,7 +66,7 @@ class SymmetricCipher {
   //
   // Returns true for success or false for failure. Use the functions
   // in errors.h to obtain error information upon failure.
-  bool Encrypt(const byte nonce[NONCE_SIZE], const byte* ptext, size_t ptext_len,
+  bool Encrypt(const std::array<byte, NONCE_SIZE>& nonce, const byte* ptext, size_t ptext_len,
                std::vector<byte>* ctext);
 
   // Performs AEAD decryption.
@@ -81,7 +82,7 @@ class SymmetricCipher {
   //
   // Returns true for success or false for failure. Use the functions
   // in errors.h to obtain error information upon failure.
-  bool Decrypt(const byte nonce[NONCE_SIZE], const byte* ctext, size_t ctext_len,
+  bool Decrypt(const std::array<byte, NONCE_SIZE>& nonce, const byte* ctext, size_t ctext_len,
                std::vector<byte>* ptext);
 
  private:
@@ -142,8 +143,8 @@ class HybridCipher {
 
   // Generates a cryptographically secure public/private key pair appropriate
   // for use by an instance of HybridCipher. Returns true on success.
-  static bool GenerateKeyPair(byte public_key[HybridCipher::PUBLIC_KEY_SIZE],
-                              byte private_key[HybridCipher::PRIVATE_KEY_SIZE]);
+  static bool GenerateKeyPair(std::array<byte, HybridCipher::PUBLIC_KEY_SIZE>* public_key,
+                              std::array<byte, HybridCipher::PRIVATE_KEY_SIZE>* private_key);
 
   static bool GenerateKeyPairPEM(std::string* public_key_pem_out, std::string* private_key_pem_out);
 
@@ -158,11 +159,11 @@ class HybridCipher {
 
   // |key| must have length |PUBLIC_KEY_SIZE| and be
   // X9.62 serialized
-  bool set_public_key(const byte key[PUBLIC_KEY_SIZE]);
+  bool set_public_key(const std::array<byte, PUBLIC_KEY_SIZE>& key);
 
   // Writes the SHA256 fingerprint of this HybridCipher's public key into
   // |fingerprint|. Returns true for success or false for failure.
-  bool public_key_fingerprint(byte fingerprint[PUBLIC_KEY_FINGERPRINT_SIZE]);
+  bool public_key_fingerprint(std::array<byte, PUBLIC_KEY_FINGERPRINT_SIZE>* fingerprint);
 
   // |key_pem| must be a PEM encoding of a public key as would be passed
   // to |set_public_key|.
@@ -176,7 +177,7 @@ class HybridCipher {
 
   // |key| must have length |PRIVATE_KEY_SIZE| and will be
   // interpreted as big-endian big integer.
-  bool set_private_key(const byte key[PRIVATE_KEY_SIZE]);
+  bool set_private_key(const std::array<byte, PRIVATE_KEY_SIZE>& key);
 
   // |key_pem| must be a PEM encoding of a private key as would be passed
   // to |set_private_key|.
@@ -230,7 +231,8 @@ class HybridCipher {
   // Returns true for success or false for failure. Use the functions
   // in errors.h to obtain error information upon failure.
   bool EncryptInternal(const byte* ptext, size_t ptext_len,
-                       byte public_key_part_out[PUBLIC_KEY_SIZE], byte salt_out[SALT_SIZE],
+                       std::array<byte, PUBLIC_KEY_SIZE>* public_key_part_out,
+                       std::array<byte, SALT_SIZE>* salt_out,
                        std::vector<byte>* symmetric_ctext_out);
 
   // Performs ECDH-based hybrid decryption.
@@ -252,9 +254,9 @@ class HybridCipher {
   //
   // Returns true for success or false for failure. Use the functions
   // in errors.h to obtain error information upon failure.
-  bool DecryptInternal(const byte public_key_part[PUBLIC_KEY_SIZE], const byte salt[SALT_SIZE],
-                       const byte* symmetric_ctext, size_t symmetric_ctext_len,
-                       std::vector<byte>* ptext);
+  bool DecryptInternal(const std::array<byte, PUBLIC_KEY_SIZE>& public_key_part,
+                       const std::array<byte, SALT_SIZE>& salt, const byte* symmetric_ctext,
+                       size_t symmetric_ctext_len, std::vector<byte>* ptext);
 
   std::unique_ptr<HybridCipherContext> context_;
   std::unique_ptr<SymmetricCipher> symm_cipher_;
