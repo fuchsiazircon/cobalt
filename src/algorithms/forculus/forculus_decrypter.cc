@@ -77,7 +77,7 @@ ForculusDecrypter::Status ForculusDecrypter::Decrypt(std::string* plain_text_out
   std::vector<byte> recoverd_text;
   // Our encryption scheme uses a zero nonce. (Note that C++11 initializes
   // the entire array to 0 with this syntax.)
-  static const byte kZeroNonce[SymmetricCipher::NONCE_SIZE] = {0};
+  static const std::array<byte, SymmetricCipher::NONCE_SIZE> kZeroNonce = {0};
   if (!cipher.Decrypt(kZeroNonce, reinterpret_cast<const byte*>(ciphertext_.data()),
                       ciphertext_.size(), &recoverd_text)) {
     // TODO(pseudorandom, rudominer) One reason that decryption might fail
