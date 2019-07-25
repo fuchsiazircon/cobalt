@@ -48,7 +48,7 @@ TEST(FieldElementTest, TestConstructors) {
   // Expect that the byte constructor discards all but the first 4 bytes.
   {
     const FieldElement el = FromBytes({0, 1, 2, 3, 4, 5});
-    const byte* bytes = el.KeyBytes();
+    auto bytes = el.KeyBytes();
     EXPECT_EQ(0, bytes[0]);
     EXPECT_EQ(1, bytes[1]);
     EXPECT_EQ(2, bytes[2]);
@@ -60,7 +60,7 @@ TEST(FieldElementTest, TestConstructors) {
   // Expect that the string constructor discards all but the first 4 bytes.
   {
     const FieldElement el = FromString({0, 1, 2, 3, 4, 5, 6});
-    const byte* bytes = el.KeyBytes();
+    auto bytes = el.KeyBytes();
     EXPECT_EQ(0, bytes[0]);
     EXPECT_EQ(1, bytes[1]);
     EXPECT_EQ(2, bytes[2]);
@@ -72,7 +72,7 @@ TEST(FieldElementTest, TestConstructors) {
   // Expect that 1 is represented in little-endian as 1 0 0 0 ...
   {
     const FieldElement el = FieldElement(true);
-    const byte* bytes = el.KeyBytes();
+    auto bytes = el.KeyBytes();
     EXPECT_EQ(1, bytes[0]);
     EXPECT_EQ(0, bytes[1]);
     EXPECT_EQ(0, bytes[2]);
@@ -84,7 +84,7 @@ TEST(FieldElementTest, TestConstructors) {
   // Expect that 0 is represented as 0 0 0 ...
   {
     const FieldElement el = FieldElement(false);
-    const byte* bytes = el.KeyBytes();
+    auto bytes = el.KeyBytes();
     EXPECT_EQ(0, bytes[0]);
     EXPECT_EQ(0, bytes[1]);
     EXPECT_EQ(0, bytes[2]);
