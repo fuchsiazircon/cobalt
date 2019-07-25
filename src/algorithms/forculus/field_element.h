@@ -87,7 +87,9 @@ class FieldElement {
   // symmetric cipher. The returned bytes are based on the underlying byte
   // representation of the FieldElement. Each FieldElement yields a different
   // key.
-  [[nodiscard]] const byte* KeyBytes() const;
+  [[nodiscard]] std::array<byte, crypto::SymmetricCipher::KEY_SIZE> KeyBytes() const;
+
+  [[nodiscard]] const std::vector<byte>& bytes() const { return bytes_; };
 
   // Arithmetic operations below
 
