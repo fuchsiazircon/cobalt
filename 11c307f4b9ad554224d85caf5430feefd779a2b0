@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d16536d_b97c9049",
+        "filename": "cobaltb.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-25T18:59:31Z",
+      "side": 1,
+      "message": "Please add a comment. What are you doing here? And how is it related to the rest of this CL?",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 36
+      },
+      "revId": "11c307f4b9ad554224d85caf5430feefd779a2b0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
