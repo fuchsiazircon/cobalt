@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e069d89_0f7d5803",
+        "filename": "tools/cpplint.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-25T19:24:42Z",
+      "side": 1,
+      "message": "I think I made this comment on a different CL: Please fix the comments and maybe the name of this script.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "revId": "073862a8b7e3e35ab8311ab46ec8ac2a9e2c80ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
