@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8af9ffb9_728beba8",
+        "filename": "logger/encoder.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-25T16:38:50Z",
+      "side": 1,
+      "message": "This kind of check is fantastic and will really benefit Cobalt. How is it now integrated into the development flow? Is clang-tidy run automatically? Can we run it with cobaltb.py?",
+      "range": {
+        "startLine": 164,
+        "startChar": 23,
+        "endLine": 164,
+        "endChar": 24
+      },
+      "revId": "b9c1716a6634caf28b24a1ece920dc8c3c038f37",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
