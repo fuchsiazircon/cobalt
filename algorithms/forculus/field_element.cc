@@ -206,13 +206,16 @@ void FieldElement::operator/=(const FieldElement& other) {
   FromUInt64(quotient, &bytes_);
 }
 
-const byte* FieldElement::KeyBytes() const { return bytes_.data(); }
+std::array<byte, crypto::SymmetricCipher::KEY_SIZE> FieldElement::KeyBytes() const {
+  std::array<byte, crypto::SymmetricCipher::KEY_SIZE> key_bytes;
+  std::copy_n(bytes_.begin(), std::min(bytes_.size(), key_bytes.size()), key_bytes.begin());
+  return key_bytes;
+}
 
 std::ostream& operator<<(std::ostream& os, const FieldElement& el) {
-  const byte* data = el.KeyBytes();
-  for (size_t i = 0; i < FieldElement::kDataSize; i++) {
-    os << std::hex << std::setfill('0') << std::setw(2) << static_cast<uint32_t>(*data) << " ";
-    data++;
+  auto data = el.bytes();
+  for (auto datum : data) {
+    os << std::hex << std::setfill('0') << std::setw(2) << static_cast<uint32_t>(datum) << " ";
   }
   return os;
 }
