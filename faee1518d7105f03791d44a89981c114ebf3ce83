@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "915f2f61_82b1f00a",
+        "filename": "algorithms/forculus/field_element.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-07-25T19:34:23Z",
+      "side": 1,
+      "message": "This is the modern method of declaring nested namespaces (it is equivalent to the existing code). See: https://clang.llvm.org/extra/clang-tidy/checks/modernize-concat-nested-namespaces.html",
+      "parentUuid": "065874f9_15f54c48",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "faee1518d7105f03791d44a89981c114ebf3ce83",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9932bd7_e3c88ea3",
         "filename": "algorithms/forculus/field_element.h",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "faee1518d7105f03791d44a89981c114ebf3ce83",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39114159_e04d4ad3",
+        "filename": "algorithms/forculus/field_element.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-07-25T19:34:23Z",
+      "side": 1,
+      "message": "The check is: https://clang.llvm.org/extra/clang-tidy/checks/modernize-use-nodiscard.html.\n\nIt helps us avoid calling functions like this and just ignoring the result.",
+      "parentUuid": "c9932bd7_e3c88ea3",
+      "range": {
+        "startLine": 95,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 16
+      },
+      "revId": "faee1518d7105f03791d44a89981c114ebf3ce83",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
