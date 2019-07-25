@@ -46,6 +46,30 @@
       "revId": "232f602bdf094e5a003da0416e12765883733591",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a9a6d94_2febfca0",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-25T21:03:00Z",
+      "side": 1,
+      "message": "\u003e I can change it to constexpr.\nI would have thought that was better, but the clang-tidy example uses const so I don\u0027t know.\n\u003e \n\u003e The check is: https://clang.llvm.org/extra/clang-tidy/checks/readability-magic-numbers.html\n\u003e \n\u003e The constant is used in two different functions.\nok",
+      "parentUuid": "da8fec4b_7a85b4f4",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "revId": "232f602bdf094e5a003da0416e12765883733591",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
