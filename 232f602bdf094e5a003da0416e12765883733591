@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7250b534_95288c57",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-25T19:07:34Z",
+      "side": 1,
+      "message": "Should this be constexpr? (and elsewere).\nAlso which check forces this change? It is common practice in Google3 code to not create constants like this.\nAlso, since this constant is only used in one place could we please put the constant declaration next to where it is used?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "revId": "232f602bdf094e5a003da0416e12765883733591",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
