@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b26face4_ebcafa6c",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-07-25T20:21:17Z",
+      "side": 1,
+      "message": "I don\u0027t see an advantage to making them global.",
+      "parentUuid": "ffc970ae_55a68ae4",
+      "range": {
+        "startLine": 713,
+        "startChar": 37,
+        "endLine": 715,
+        "endChar": 38
+      },
+      "revId": "e3da33277a0c1228b0eba24d2aaa6e4834c77c5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c3050b4_a65de1bc",
         "filename": "tools/test_app2/test_app.cc",
         "patchSetId": 17
