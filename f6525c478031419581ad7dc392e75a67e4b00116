@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "531bf96d_57645dbe",
+        "filename": "util/clearcut/curl_handle.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-07-25T20:06:57Z",
+      "side": 1,
+      "message": "!errbuf_.empty()",
+      "range": {
+        "startLine": 82,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "f6525c478031419581ad7dc392e75a67e4b00116",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a21816f_8712279c",
+        "filename": "util/consistent_proto_store.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-07-25T20:06:57Z",
+      "side": 1,
+      "message": "add nolint as per Mitch\u0027s ask.",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "f6525c478031419581ad7dc392e75a67e4b00116",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f54fbec_f9407244",
+        "filename": "util/datetime_util.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-07-25T20:06:57Z",
+      "side": 1,
+      "message": "(nit) This can probably be a tiny util of isValid(calendar_date) but I am not too concerned about it. Feel free to change it or keep it as you want.",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 51
+      },
+      "revId": "f6525c478031419581ad7dc392e75a67e4b00116",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41c84d10_2f89c5ea",
+        "filename": "util/encrypted_message_util.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-07-25T20:06:57Z",
+      "side": 1,
+      "message": "Revert as per Mitch\u0027s email",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "f6525c478031419581ad7dc392e75a67e4b00116",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "418ea6f6_b11d202d",
+        "filename": "util/encrypted_message_util.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-07-25T20:06:57Z",
+      "side": 1,
+      "message": "Oh interesting. Why is this better than passing by reference and then copying?",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 45
+      },
+      "revId": "f6525c478031419581ad7dc392e75a67e4b00116",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20672e05_45465745",
+        "filename": "util/lossmin/eigen-types.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-07-25T20:06:57Z",
+      "side": 1,
+      "message": "Why are we doing this at all?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 51
+      },
+      "revId": "f6525c478031419581ad7dc392e75a67e4b00116",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d108cd0_16b5933b",
+        "filename": "util/lossmin/minimizers/loss-minimizer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-07-25T20:06:57Z",
+      "side": 1,
+      "message": "Are these not global constants?",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 40
+      },
+      "revId": "f6525c478031419581ad7dc392e75a67e4b00116",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
