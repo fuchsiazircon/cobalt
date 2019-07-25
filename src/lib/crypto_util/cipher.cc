@@ -15,7 +15,9 @@
 #include "src/lib/crypto_util/cipher.h"
 
 #include <cstring>
+#include <iterator>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -57,12 +59,13 @@ const EVP_AEAD* GetAEAD() {
 
 // For hybrid mode, we can fix the nonce to all zeroes without losing
 // security. See: https://goto.google.com/aes-gcm-zero-nonce-security
-constexpr byte kAllZeroNonce[SymmetricCipher::NONCE_SIZE] = {0x00};
+constexpr std::array<byte, SymmetricCipher::NONCE_SIZE> kAllZeroNonce = {0x00};
 
 // Serializes the public key in |eckey| into |buffer|. Returns true on success.
-bool SerializeECPublicKey(EC_KEY* eckey, byte buffer[HybridCipher::PUBLIC_KEY_SIZE]) {
+bool SerializeECPublicKey(EC_KEY* eckey, std::array<byte, HybridCipher::PUBLIC_KEY_SIZE>* buffer) {
   return EC_POINT_point2oct(EC_KEY_get0_group(eckey), EC_KEY_get0_public_key(eckey),
-                            POINT_CONVERSION_COMPRESSED, buffer, HybridCipher::PUBLIC_KEY_SIZE,
+                            POINT_CONVERSION_COMPRESSED, buffer->data(),
+                            HybridCipher::PUBLIC_KEY_SIZE,
                             nullptr) == HybridCipher::PUBLIC_KEY_SIZE;
 }
 
@@ -74,8 +77,8 @@ bool SerializeECPublicKey(EC_KEY* eckey, byte buffer[HybridCipher::PUBLIC_KEY_SI
 // failed. In that case the contents of |public_key| and |private_key| are
 // unspecified and they should not be relied upon.
 std::unique_ptr<EC_KEY, decltype(&::EC_KEY_free)> GenerateHybridCipherKeyPair(
-    byte public_key[HybridCipher::PUBLIC_KEY_SIZE],
-    byte private_key[HybridCipher::PRIVATE_KEY_SIZE]) {
+    std::array<byte, HybridCipher::PUBLIC_KEY_SIZE>* public_key,
+    std::array<byte, HybridCipher::PRIVATE_KEY_SIZE>* private_key) {
   std::unique_ptr<EC_KEY, decltype(&::EC_KEY_free)> eckey(
       EC_KEY_new_by_curve_name(EC_CURVE_CONSTANT), EC_KEY_free);
   if (!eckey) {
@@ -96,7 +99,7 @@ std::unique_ptr<EC_KEY, decltype(&::EC_KEY_free)> GenerateHybridCipherKeyPair(
 
   // Serialize private_key if requested.
   if (private_key) {
-    if (!BN_bn2bin_padded(private_key, HybridCipher::PRIVATE_KEY_SIZE,
+    if (!BN_bn2bin_padded(private_key->data(), HybridCipher::PRIVATE_KEY_SIZE,
                           EC_KEY_get0_private_key(eckey.get()))) {
       eckey.reset();
       return eckey;
@@ -108,7 +111,7 @@ std::unique_ptr<EC_KEY, decltype(&::EC_KEY_free)> GenerateHybridCipherKeyPair(
 // Builds an ECKEY containing only a public-key using the given byte
 // buffer. Return NULL to indicate failure.
 std::unique_ptr<EC_KEY, decltype(&::EC_KEY_free)> BuildECKeyPublic(
-    const byte public_key[HybridCipher::PUBLIC_KEY_SIZE]) {
+    const std::array<byte, HybridCipher::PUBLIC_KEY_SIZE>& public_key) {
   std::unique_ptr<EC_KEY, decltype(&::EC_KEY_free)> eckey(
       EC_KEY_new_by_curve_name(EC_CURVE_CONSTANT), EC_KEY_free);
   if (!eckey) {
@@ -123,7 +126,7 @@ std::unique_ptr<EC_KEY, decltype(&::EC_KEY_free)> BuildECKeyPublic(
   }
 
   // Read bytes from public_key into ecpoint
-  if (!EC_POINT_oct2point(EC_KEY_get0_group(eckey.get()), ecpoint.get(), public_key,
+  if (!EC_POINT_oct2point(EC_KEY_get0_group(eckey.get()), ecpoint.get(), public_key.data(),
                           HybridCipher::PUBLIC_KEY_SIZE, nullptr)) {
     eckey.reset();
     return eckey;
@@ -144,9 +147,9 @@ class CipherContext {
  public:
   ~CipherContext() { EVP_AEAD_CTX_cleanup(&impl_); }
 
-  bool SetKey(const byte key[SymmetricCipher::KEY_SIZE]) {
+  bool SetKey(const std::array<byte, SymmetricCipher::KEY_SIZE>& key) {
     EVP_AEAD_CTX_cleanup(&impl_);
-    return EVP_AEAD_CTX_init(&impl_, GetAEAD(), key, SymmetricCipher::KEY_SIZE,
+    return EVP_AEAD_CTX_init(&impl_, GetAEAD(), key.data(), SymmetricCipher::KEY_SIZE,
                              EVP_AEAD_DEFAULT_TAG_LENGTH, nullptr);
   }
 
@@ -177,24 +180,26 @@ SymmetricCipher::SymmetricCipher() : context_(new CipherContext()) {}
 
 SymmetricCipher::~SymmetricCipher() = default;
 
-bool SymmetricCipher::set_key(const byte key[KEY_SIZE]) { return context_->SetKey(key); }
+bool SymmetricCipher::set_key(const std::array<byte, KEY_SIZE>& key) {
+  return context_->SetKey(key);
+}
 
-bool SymmetricCipher::Encrypt(const byte nonce[NONCE_SIZE], const byte* ptext, size_t ptext_len,
-                              std::vector<byte>* ctext) {
+bool SymmetricCipher::Encrypt(const std::array<byte, NONCE_SIZE>& nonce, const byte* ptext,
+                              size_t ptext_len, std::vector<byte>* ctext) {
   size_t max_out_len = EVP_AEAD_max_overhead(GetAEAD()) + ptext_len;
   ctext->resize(max_out_len);
   size_t out_len;
-  int rc = EVP_AEAD_CTX_seal(context_->get(), ctext->data(), &out_len, max_out_len, nonce,
-                             NONCE_SIZE, ptext, ptext_len, nullptr, 0);
+  int rc = EVP_AEAD_CTX_seal(context_->get(), ctext->data(), &out_len, max_out_len, nonce.data(),
+                             nonce.size(), ptext, ptext_len, nullptr, 0);
   ctext->resize(out_len);
   return rc;
 }
 
-bool SymmetricCipher::Decrypt(const byte nonce[NONCE_SIZE], const byte* ctext, size_t ctext_len,
-                              std::vector<byte>* ptext) {
+bool SymmetricCipher::Decrypt(const std::array<byte, NONCE_SIZE>& nonce, const byte* ctext,
+                              size_t ctext_len, std::vector<byte>* ptext) {
   ptext->resize(ctext_len);
   size_t out_len;
-  int rc = EVP_AEAD_CTX_open(context_->get(), ptext->data(), &out_len, ptext->size(), nonce,
+  int rc = EVP_AEAD_CTX_open(context_->get(), ptext->data(), &out_len, ptext->size(), nonce.data(),
                              NONCE_SIZE, ctext, ctext_len, nullptr, 0);
   ptext->resize(out_len);
   return rc;
@@ -203,8 +208,8 @@ bool SymmetricCipher::Decrypt(const byte nonce[NONCE_SIZE], const byte* ctext, s
 // HybridCipher methods.
 
 // static
-bool HybridCipher::GenerateKeyPair(byte public_key[HybridCipher::PUBLIC_KEY_SIZE],
-                                   byte private_key[HybridCipher::PRIVATE_KEY_SIZE]) {
+bool HybridCipher::GenerateKeyPair(std::array<byte, HybridCipher::PUBLIC_KEY_SIZE>* public_key,
+                                   std::array<byte, HybridCipher::PRIVATE_KEY_SIZE>* private_key) {
   auto key = GenerateHybridCipherKeyPair(public_key, private_key);
   return (key != nullptr);
 }
@@ -257,7 +262,7 @@ HybridCipher::HybridCipher()
 
 HybridCipher::~HybridCipher() = default;
 
-bool HybridCipher::set_public_key(const byte public_key[PUBLIC_KEY_SIZE]) {
+bool HybridCipher::set_public_key(const std::array<byte, PUBLIC_KEY_SIZE>& public_key) {
   auto eckey = BuildECKeyPublic(public_key);
   if (!eckey) {
     return false;
@@ -288,7 +293,7 @@ bool HybridCipher::set_public_key_pem(const std::string& key_pem) {
   return EVP_PKEY_set1_EC_KEY(context_->GetKey(), EVP_PKEY_get0_EC_KEY(evpkey.get()));
 }
 
-bool HybridCipher::set_private_key(const byte private_key[PRIVATE_KEY_SIZE]) {
+bool HybridCipher::set_private_key(const std::array<byte, PRIVATE_KEY_SIZE>& private_key) {
   std::unique_ptr<EC_KEY, decltype(&::EC_KEY_free)> eckey(
       EC_KEY_new_by_curve_name(EC_CURVE_CONSTANT), EC_KEY_free);
   if (!eckey) {
@@ -296,7 +301,7 @@ bool HybridCipher::set_private_key(const byte private_key[PRIVATE_KEY_SIZE]) {
   }
 
   std::unique_ptr<BIGNUM, decltype(&::BN_free)> bn_private_key(
-      BN_bin2bn(private_key, PRIVATE_KEY_SIZE, nullptr), BN_free);
+      BN_bin2bn(private_key.data(), PRIVATE_KEY_SIZE, nullptr), BN_free);
   if (!bn_private_key) {
     return false;
   }
@@ -331,34 +336,34 @@ bool HybridCipher::set_private_key_pem(const std::string& key_pem) {
 }
 
 bool HybridCipher::Encrypt(const byte* ptext, size_t ptext_len, std::vector<byte>* hybrid_ctext) {
-  byte public_key_part[PUBLIC_KEY_SIZE];
-  byte salt[SALT_SIZE];
+  std::array<byte, PUBLIC_KEY_SIZE> public_key_part;
+  std::array<byte, SALT_SIZE> salt;
   std::vector<byte> symmetric_ctext;
-  if (!EncryptInternal(ptext, ptext_len, public_key_part, salt, &symmetric_ctext)) {
+  if (!EncryptInternal(ptext, ptext_len, &public_key_part, &salt, &symmetric_ctext)) {
     return false;
   }
   hybrid_ctext->resize(symmetric_ctext.size() + PUBLIC_KEY_SIZE + SALT_SIZE);
-  std::memcpy(hybrid_ctext->data(), public_key_part, PUBLIC_KEY_SIZE);
-  std::memcpy(hybrid_ctext->data() + PUBLIC_KEY_SIZE, salt, SALT_SIZE);
+  std::memcpy(hybrid_ctext->data(), public_key_part.data(), PUBLIC_KEY_SIZE);
+  std::memcpy(hybrid_ctext->data() + PUBLIC_KEY_SIZE, salt.data(), SALT_SIZE);
   std::memcpy(hybrid_ctext->data() + PUBLIC_KEY_SIZE + SALT_SIZE, symmetric_ctext.data(),
               symmetric_ctext.size());
   return true;
 }
 
-bool HybridCipher::public_key_fingerprint(byte fingerprint[SHA256_DIGEST_LENGTH]) {
-  byte buffer[HybridCipher::PUBLIC_KEY_SIZE];
-  if (!SerializeECPublicKey(EVP_PKEY_get0_EC_KEY(context_->GetKey()), buffer)) {
+bool HybridCipher::public_key_fingerprint(std::array<byte, SHA256_DIGEST_LENGTH>* fingerprint) {
+  std::array<byte, HybridCipher::PUBLIC_KEY_SIZE> buffer;
+  if (!SerializeECPublicKey(EVP_PKEY_get0_EC_KEY(context_->GetKey()), &buffer)) {
     return false;
   }
-  if (!SHA256(buffer, HybridCipher::PUBLIC_KEY_SIZE, fingerprint)) {
+  if (!SHA256(buffer.data(), HybridCipher::PUBLIC_KEY_SIZE, fingerprint->data())) {
     return false;
   }
   return true;
 }
 
 bool HybridCipher::EncryptInternal(const byte* ptext, size_t ptext_len,
-                                   byte public_key_part_out[PUBLIC_KEY_SIZE],
-                                   byte salt_out[SALT_SIZE],
+                                   std::array<byte, PUBLIC_KEY_SIZE>* public_key_part_out,
+                                   std::array<byte, SALT_SIZE>* salt_out,
                                    std::vector<byte>* symmetric_ctext_out) {
   // Generate fresh EC key (g^y, y). The public key part g^y is also serialized
   // into |public_key_part_out|.
@@ -367,25 +372,25 @@ bool HybridCipher::EncryptInternal(const byte* ptext, size_t ptext_len,
     return false;
   }
 
-  byte shared_key[ECDH_SHARED_KEY_SIZE];  // To store g^(xy) after ECDH
+  std::array<byte, ECDH_SHARED_KEY_SIZE> shared_key;  // To store g^(xy) after ECDH
   const EC_POINT* ec_pub_point = EC_KEY_get0_public_key(EVP_PKEY_get0_EC_KEY(context_->GetKey()));
   size_t shared_key_len =
-      ECDH_compute_key(shared_key, sizeof(shared_key), ec_pub_point, eckey.get(), nullptr);
-  if (shared_key_len != sizeof(shared_key)) {
+      ECDH_compute_key(shared_key.data(), shared_key.size(), ec_pub_point, eckey.get(), nullptr);
+  if (shared_key_len != shared_key.size()) {
     return false;
   }
 
   // Fill salt with random bytes
   Random rand;
-  rand.RandomBytes(salt_out, SALT_SIZE);
+  rand.RandomBytes(salt_out->data(), salt_out->size());
 
   // Derive hkdf_derived_key by running HKDF with SHA512 and random salt
-  byte hkdf_derived_key[SymmetricCipher::KEY_SIZE];
+  std::array<byte, SymmetricCipher::KEY_SIZE> hkdf_derived_key;
   std::vector<byte> hkdf_input(PUBLIC_KEY_SIZE + ECDH_SHARED_KEY_SIZE);
   std::memcpy(hkdf_input.data(), public_key_part_out, PUBLIC_KEY_SIZE);
-  std::memcpy(hkdf_input.data() + PUBLIC_KEY_SIZE, shared_key, ECDH_SHARED_KEY_SIZE);
-  if (!HKDF(hkdf_derived_key, SymmetricCipher::KEY_SIZE, EVP_sha512(), hkdf_input.data(),
-            hkdf_input.size(), salt_out, SALT_SIZE, nullptr, 0)) {
+  std::memcpy(hkdf_input.data() + PUBLIC_KEY_SIZE, shared_key.data(), ECDH_SHARED_KEY_SIZE);
+  if (!HKDF(hkdf_derived_key.data(), SymmetricCipher::KEY_SIZE, EVP_sha512(), hkdf_input.data(),
+            hkdf_input.size(), salt_out->data(), SALT_SIZE, nullptr, 0)) {
     return false;
   }
 
@@ -407,34 +412,38 @@ bool HybridCipher::Decrypt(const byte* hybrid_ctext, size_t ctext_len, std::vect
   if (!hybrid_ctext || ctext_len < PUBLIC_KEY_SIZE + SALT_SIZE + 1) {
     return false;
   }
-  return DecryptInternal(hybrid_ctext, hybrid_ctext + PUBLIC_KEY_SIZE,
-                         hybrid_ctext + PUBLIC_KEY_SIZE + SALT_SIZE,
+  std::array<byte, PUBLIC_KEY_SIZE> public_key_part;
+  std::array<byte, SALT_SIZE> salt;
+  std::copy_n(hybrid_ctext, PUBLIC_KEY_SIZE, public_key_part.begin());
+  std::copy_n(hybrid_ctext + PUBLIC_KEY_SIZE, SALT_SIZE, salt.begin());
+  return DecryptInternal(public_key_part, salt, hybrid_ctext + PUBLIC_KEY_SIZE + SALT_SIZE,
                          ctext_len - (PUBLIC_KEY_SIZE + SALT_SIZE), ptext);
 }
 
-bool HybridCipher::DecryptInternal(const byte public_key_part[PUBLIC_KEY_SIZE],
-                                   const byte salt[SALT_SIZE], const byte* symmetric_ctext,
-                                   size_t symmetric_ctext_len, std::vector<byte>* ptext) {
+bool HybridCipher::DecryptInternal(const std::array<byte, PUBLIC_KEY_SIZE>& public_key_part,
+                                   const std::array<byte, SALT_SIZE>& salt,
+                                   const byte* symmetric_ctext, size_t symmetric_ctext_len,
+                                   std::vector<byte>* ptext) {
   auto eckey = BuildECKeyPublic(public_key_part);
   if (!eckey) {
     return false;
   }
 
-  byte shared_key[ECDH_SHARED_KEY_SIZE];  // To store g^(xy) after ECDH
+  std::array<byte, ECDH_SHARED_KEY_SIZE> shared_key;  // To store g^(xy) after ECDH
   size_t shared_key_len =
-      ECDH_compute_key(shared_key, sizeof(shared_key), EC_KEY_get0_public_key(eckey.get()),
+      ECDH_compute_key(shared_key.data(), shared_key.size(), EC_KEY_get0_public_key(eckey.get()),
                        EVP_PKEY_get0_EC_KEY(context_->GetKey()), nullptr);
-  if (shared_key_len != sizeof(shared_key)) {
+  if (shared_key_len != shared_key.size()) {
     return false;
   }
 
   // Derive hkdf_derived_key by running HKDF with SHA512 and given salt
-  byte hkdf_derived_key[SymmetricCipher::KEY_SIZE];
+  std::array<byte, SymmetricCipher::KEY_SIZE> hkdf_derived_key;
   std::vector<byte> hkdf_input(PUBLIC_KEY_SIZE + ECDH_SHARED_KEY_SIZE);
-  std::memcpy(hkdf_input.data(), public_key_part, PUBLIC_KEY_SIZE);
-  std::memcpy(hkdf_input.data() + PUBLIC_KEY_SIZE, shared_key, ECDH_SHARED_KEY_SIZE);
-  if (!HKDF(hkdf_derived_key, SymmetricCipher::KEY_SIZE, EVP_sha512(), hkdf_input.data(),
-            hkdf_input.size(), salt, SALT_SIZE, nullptr, 0)) {
+  std::memcpy(hkdf_input.data(), public_key_part.data(), PUBLIC_KEY_SIZE);
+  std::memcpy(hkdf_input.data() + PUBLIC_KEY_SIZE, shared_key.data(), ECDH_SHARED_KEY_SIZE);
+  if (!HKDF(hkdf_derived_key.data(), hkdf_derived_key.size(), EVP_sha512(), hkdf_input.data(),
+            hkdf_input.size(), salt.data(), salt.size(), nullptr, 0)) {
     return false;
   }
 
