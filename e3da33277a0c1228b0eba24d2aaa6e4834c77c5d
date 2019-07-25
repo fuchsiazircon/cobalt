@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffc970ae_55a68ae4",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-07-25T19:52:40Z",
+      "side": 1,
+      "message": "These can probably be global constants.",
+      "range": {
+        "startLine": 713,
+        "startChar": 37,
+        "endLine": 715,
+        "endChar": 38
+      },
+      "revId": "e3da33277a0c1228b0eba24d2aaa6e4834c77c5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c3050b4_a65de1bc",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-07-25T19:52:40Z",
+      "side": 1,
+      "message": "ditto. \nconst int kMinCommandSizeLogEventCount \u003d 7;\nconst int kMaxCommandSizeLogEventCount \u003d 8;\n\n(or did we decide on constexpr?)",
+      "range": {
+        "startLine": 771,
+        "startChar": 37,
+        "endLine": 773,
+        "endChar": 38
+      },
+      "revId": "e3da33277a0c1228b0eba24d2aaa6e4834c77c5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a42e88c8_044781fb",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-07-25T19:52:40Z",
+      "side": 1,
+      "message": "index_prefix_len? I am ok with it either way but wanted to suggest an alternative if you like it better.",
+      "range": {
+        "startLine": 1321,
+        "startChar": 13,
+        "endLine": 1321,
+        "endChar": 22
+      },
+      "revId": "e3da33277a0c1228b0eba24d2aaa6e4834c77c5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7de3a8f7_5f691d6b",
+        "filename": "tools/test_app2/test_app.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-07-25T19:52:40Z",
+      "side": 1,
+      "message": "ditto-\u003e day_prefix_len?",
+      "range": {
+        "startLine": 1350,
+        "startChar": 13,
+        "endLine": 1350,
+        "endChar": 20
+      },
+      "revId": "e3da33277a0c1228b0eba24d2aaa6e4834c77c5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
