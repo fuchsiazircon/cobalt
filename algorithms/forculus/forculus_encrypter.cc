@@ -175,7 +175,7 @@ ForculusEncrypter::Status ForculusEncrypter::Encrypt(const std::string& plaintex
   SymmetricCipher cipher;
   cipher.set_key(coefficients[0].KeyBytes());
   // We use a zero-nonce to achieve deterministic encryption.
-  static const byte kZeroNonce[SymmetricCipher::NONCE_SIZE] = {0};
+  static const std::array<byte, SymmetricCipher::NONCE_SIZE> kZeroNonce = {0};
   std::vector<byte> ciphertext;
   if (!cipher.Encrypt(kZeroNonce, reinterpret_cast<const byte*>(plaintext.data()), plaintext.size(),
                       &ciphertext)) {
