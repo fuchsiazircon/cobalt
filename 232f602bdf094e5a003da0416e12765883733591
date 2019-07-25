@@ -22,6 +22,30 @@
       "revId": "232f602bdf094e5a003da0416e12765883733591",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da8fec4b_7a85b4f4",
+        "filename": "algorithms/rappor/basic_rappor_analyzer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-07-25T19:37:53Z",
+      "side": 1,
+      "message": "I can change it to constexpr.\n\nThe check is: https://clang.llvm.org/extra/clang-tidy/checks/readability-magic-numbers.html\n\nThe constant is used in two different functions.",
+      "parentUuid": "7250b534_95288c57",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "revId": "232f602bdf094e5a003da0416e12765883733591",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
