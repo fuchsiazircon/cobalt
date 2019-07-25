@@ -22,6 +22,30 @@
       "revId": "073862a8b7e3e35ab8311ab46ec8ac2a9e2c80ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0c0193_fdbac3f7",
+        "filename": "tools/cpplint.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-07-25T19:30:53Z",
+      "side": 1,
+      "message": "I updated the comments, but I think the script name should stay the same. (we have golint.py, so cpplint.py matches) I might change the filename to clang-tidy.py once clang-tidy is actually run on all files.",
+      "parentUuid": "0e069d89_0f7d5803",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "revId": "073862a8b7e3e35ab8311ab46ec8ac2a9e2c80ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
