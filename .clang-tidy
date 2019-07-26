@@ -52,4 +52,6 @@ CheckOptions:
     value:           'NULL'
   - key:             readability-braces-around-statements.ShortStatementLines
     value:           '2'
+  - key:             readability-magic-numbers.IgnoredIntegerValues
+    value:           '1;2;3;4;5;6;7;8;9;10;16;32;64;100;128;200;256;300;400;500;512;1000;1024;2048'
 ...
