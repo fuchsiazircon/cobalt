@@ -22,6 +22,30 @@
       "revId": "53057c3278a98cc3fb9e2e8ffbf128df6283f681",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c4270fa_353a5e0e",
+        "filename": "tools/cpplint.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-07-26T22:28:45Z",
+      "side": 1,
+      "message": "I\u0027ve renamed it to TEST_FILE_CLANG_TIDY_CHECKS (since that\u0027s what this will be a list of).",
+      "parentUuid": "a7952139_6723e9e0",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "53057c3278a98cc3fb9e2e8ffbf128df6283f681",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
