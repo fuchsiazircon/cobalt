@@ -10,6 +10,9 @@ source_set("curl_http_client") {
     ":curl_handle",
     "//third_party/curl:libcurl",
   ]
+
+  configs += [ "//build/config:c++11-compat" ]
+  configs -= [ "//build/config:c++11-compat" ]
 }
 
 source_set("curl_handle") {
