@@ -22,6 +22,30 @@
       "revId": "5778dffd0b3fdae6c43f075d0208b0ea46bca6cb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e53ccedd_90fb8b66",
+        "filename": ".clang-tidy",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-26T19:47:23Z",
+      "side": 1,
+      "message": "In my local repo, since I don\u0027t have this CL yet, I have add -readability-magic-numbers.\nI wonder if we should just do that? Coders and code-reviewrs can use there own \njudgement as to when to make a named constant.\nThis feels like something that cannot be well-automated. wdyt?",
+      "parentUuid": "f5150734_6d268855",
+      "range": {
+        "startLine": 56,
+        "startChar": 94,
+        "endLine": 56,
+        "endChar": 98
+      },
+      "revId": "5778dffd0b3fdae6c43f075d0208b0ea46bca6cb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
