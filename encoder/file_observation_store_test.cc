@@ -17,7 +17,8 @@
 // Generated from file_observation_store_test_config.yaml
 #include "encoder/file_observation_store_test_config.h"
 
-namespace cobalt::encoder {
+namespace cobalt {
+namespace encoder {
 
 using config::ClientConfig;
 using ::testing::MatchesRegex;
@@ -352,4 +353,5 @@ TEST(FilenameGenerator, PadsTimestamp) {
       MatchesRegex(R"(1234567890123-[0-9]{10}.data)"));
 }
 
-}  // namespace cobalt::encoder
+}  // namespace encoder
+}  // namespace cobalt
