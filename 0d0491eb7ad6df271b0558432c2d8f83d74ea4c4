@@ -16,6 +16,24 @@
       "revId": "0d0491eb7ad6df271b0558432c2d8f83d74ea4c4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe4174f_73992c29",
+        "filename": "encoder/envelope_maker_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-07-30T19:32:05Z",
+      "side": 1,
+      "message": "It is a self-referential TODO to remind me to remove that TODO.",
+      "parentUuid": "24130252_68ca0a97",
+      "revId": "0d0491eb7ad6df271b0558432c2d8f83d74ea4c4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
