@@ -10,33 +10,39 @@
 #include <google/protobuf/text_format.h>
 #include <google/protobuf/util/message_differencer.h>
 
+#include "./logging.h"
 #include "./observation.pb.h"
 #include "./observation2.pb.h"
+#include "./tracing.h"
 #include "algorithms/rappor/rappor_config_helper.h"
 #include "algorithms/rappor/rappor_encoder.h"
 #include "config/encodings.pb.h"
 #include "encoder/client_secret.h"
-#include "encoder/encoder.h"
-#include "encoder/shipping_manager.h"
 #include "logger/encoder.h"
 #include "logger/project_context_factory.h"
 #include "util/encrypted_message_util.h"
+
+using ::google::protobuf::util::MessageDifferencer;
 
 namespace cobalt {
 
 using crypto::byte;
 using crypto::hash::DIGEST_SIZE;
+
+using config::ProjectConfigs;
+
 using encoder::ClientSecret;
+
 using rappor::BasicRapporEncoder;
+using rappor::RapporConfigHelper;
+
+using util::EncryptedMessageMaker;
 using util::MessageDecrypter;
 
 namespace logger {
 namespace testing {
 
 namespace {
-
-constexpr uint32_t kComponentNameHashSize = 32;
-
 // Populates |*hash_out| with the SHA256 of |component|, unless |component|
 // is empty in which case *hash_out is set to the empty string also. An
 // empty string indicates that the component_name feature is not being used.
@@ -250,7 +256,7 @@ bool FetchAggregatedObservations(std::vector<Observation2>* observations,
 
 bool CheckNumericEventObservations(const std::vector<uint32_t>& expected_report_ids,
                                    uint32_t expected_event_code,
-                                   const std::string& expected_component_name,
+                                   const std::string expected_component_name,
                                    int64_t expected_int_value,
                                    FakeObservationStore* observation_store,
                                    TestUpdateRecipient* update_recipient) {
@@ -271,8 +277,8 @@ bool CheckNumericEventObservations(const std::vector<uint32_t>& expected_report_
         return false;
       }
     } else {
-      EXPECT_EQ(numeric_event.component_name_hash().size(), kComponentNameHashSize);
-      if (numeric_event.component_name_hash().size() != kComponentNameHashSize) {
+      EXPECT_EQ(numeric_event.component_name_hash().size(), 32u);
+      if (numeric_event.component_name_hash().size() != 32u) {
         return false;
       }
     }
@@ -366,7 +372,10 @@ bool CheckUniqueActivesObservations(const ExpectedUniqueActivesObservations& exp
     }
   }
   // Check that every expected Observation has been received.
-  return expected_values.empty();
+  if (!expected_values.empty()) {
+    return false;
+  }
+  return true;
 }
 
 bool CheckPerDeviceNumericObservations(
@@ -390,7 +399,7 @@ bool CheckPerDeviceNumericObservations(
       for (const auto& expected_obs : window_size_pair.second) {
         expected_params.daily_num_obs++;
         expected_params.num_obs_per_report[id_pair.first.first]++;
-        const std::string& component = std::get<0>(expected_obs);
+        std::string component = std::get<0>(expected_obs);
         std::string component_hash;
         HashComponentNameIfNotEmpty(component, &component_hash);
         component_hashes[component_hash] = component;
@@ -440,8 +449,9 @@ bool CheckPerDeviceNumericObservations(
     auto hash_iter = component_hashes.find(obs_component_hash);
     if (hash_iter == component_hashes.end()) {
       return false;
+    } else {
+      obs_component = component_hashes[obs_component_hash];
     }
-    obs_component = component_hashes[obs_component_hash];
     auto obs_tuple =
         std::make_tuple(obs_component, obs.per_device_numeric().integer_event_obs().event_code(),
                         obs.per_device_numeric().integer_event_obs().value());
@@ -471,8 +481,11 @@ bool CheckPerDeviceNumericObservations(
     }
     expected_report_participation_obs.erase(obs_key);
   }
+  if (!expected_report_participation_obs.empty()) {
+    return false;
+  }
 
-  return expected_report_participation_obs.empty();
+  return true;
 }
 
 }  // namespace testing

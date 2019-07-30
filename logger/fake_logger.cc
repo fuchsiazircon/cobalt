@@ -13,9 +13,6 @@
 #include <vector>
 
 #include "config/project_configs.h"
-#include "encoder/shipping_manager.h"
-#include "logger/encoder.h"
-#include "logger/local_aggregation.pb.h"
 #include "logger/logger_interface.h"
 #include "util/status.h"
 
@@ -85,7 +82,6 @@ Status FakeLogger::LogFrameRate(uint32_t metric_id, const std::vector<uint32_t>&
   event.set_metric_id(metric_id);
   auto* frame_rate_event = event.mutable_frame_rate_event();
   CopyEventCodesAndComponent(event_codes, component, frame_rate_event);
-  // NOLINTNEXTLINE readability-magic-numbers
   frame_rate_event->set_frames_per_1000_seconds(std::round(fps * 1000.0));
   last_event_logged_ = event;
 

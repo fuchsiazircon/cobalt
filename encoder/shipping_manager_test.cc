@@ -14,7 +14,6 @@
 #include "./clearcut_extensions.pb.h"
 #include "./gtest.h"
 #include "./logging.h"
-#include "encoder/encoder.h"
 #include "encoder/fake_system_data.h"
 #include "encoder/memory_observation_store.h"
 #include "encoder/observation_store.h"
@@ -30,29 +29,27 @@ using util::EncryptedMessageMaker;
 
 namespace {
 
-constexpr uint32_t kCustomerId = 11;
-constexpr uint32_t kProjectId = 12;
-constexpr uint32_t kMetricId = 13;
+const uint32_t kCustomerId = 11;
+const uint32_t kProjectId = 12;
+const uint32_t kMetricId = 13;
 
-constexpr size_t kMaxBytesPerObservation = 50;
-constexpr size_t kMaxBytesPerEnvelope = 200;
-constexpr size_t kMaxBytesTotal = 1000;
+const size_t kMaxBytesPerObservation = 50;
+const size_t kMaxBytesPerEnvelope = 200;
+const size_t kMaxBytesTotal = 1000;
 const std::chrono::seconds kMaxSeconds = UploadScheduler::kMaxSeconds;
-
-constexpr int kHttpOk = 200;
-constexpr int kHttpInternalServerError = 500;
 
 class FakeHTTPClient : public clearcut::HTTPClient {
  public:
   std::future<StatusOr<clearcut::HTTPResponse>> Post(
-      clearcut::HTTPRequest request, std::chrono::steady_clock::time_point /*ignored*/) override {
+      clearcut::HTTPRequest request, std::chrono::steady_clock::time_point _ignored) {
     std::unique_lock<std::mutex> lock(mutex);
+
     util::MessageDecrypter decrypter("");
 
     clearcut::LogRequest req;
     req.ParseFromString(request.body);
     EXPECT_GT(req.log_event_size(), 0);
-    for (const auto& event : req.log_event()) {
+    for (auto event : req.log_event()) {
       EXPECT_TRUE(event.HasExtension(LogEventExtension::ext));
       auto log_event = event.GetExtension(LogEventExtension::ext);
       Envelope recovered_envelope;
@@ -76,7 +73,7 @@ class FakeHTTPClient : public clearcut::HTTPClient {
   }
 
   std::mutex mutex;
-  int http_response_code_to_return = kHttpOk;
+  int http_response_code_to_return = 200;
   int send_call_count = 0;
   int observation_count = 0;
 };
@@ -93,10 +90,10 @@ class ShippingManagerTest : public ::testing::Test {
     UploadScheduler upload_scheduler(schedule_interval, min_interval);
     auto http_client = std::make_unique<FakeHTTPClient>();
     http_client_ = http_client.get();
-    shipping_manager_ = std::make_unique<ClearcutV1ShippingManager>(
+    shipping_manager_.reset(new ClearcutV1ShippingManager(
         upload_scheduler, &observation_store_, encrypt_to_shuffler_.get(),
         std::make_unique<clearcut::ClearcutUploader>("https://test.com", std::move(http_client)),
-        nullptr /* internal_logger */, 1 /*max_attempts_per_upload*/);
+        nullptr /* internal_logger */, 1 /*max_attempts_per_upload*/));
     shipping_manager_->Start();
   }
 
@@ -125,19 +122,11 @@ class ShippingManagerTest : public ::testing::Test {
     EXPECT_EQ(expected_observation_count, http_client_->observation_count);
   }
 
- private:
   std::unique_ptr<EncryptedMessageMaker> encrypt_to_shuffler_;
   MemoryObservationStore observation_store_;
   FakeSystemData system_data_;
-
- protected:
-  // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
   std::unique_ptr<ShippingManager> shipping_manager_;
-  // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
   FakeHTTPClient* http_client_ = nullptr;
-
- private:
-  std::shared_ptr<ProjectContext> project_;
 };
 
 // We construct a ShippingManager and destruct it without calling any methods.
@@ -255,12 +244,12 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   // Configure the HttpClient to fail every time.
   {
     std::unique_lock<std::mutex> lock(http_client_->mutex);
-    http_client_->http_response_code_to_return = kHttpInternalServerError;
+    http_client_->http_response_code_to_return = 500;
   }
 
   // We can add 15 observations without the ObservationStore reporting that
   // it is almost full.
-  for (int i = 0; i < 15; i++) {  // NOLINT readability-magic-numbers
+  for (int i = 0; i < 15; i++) {
     EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
     shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
   }
@@ -302,7 +291,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   // and reset the counts.
   {
     std::unique_lock<std::mutex> lock(http_client_->mutex);
-    http_client_->http_response_code_to_return = kHttpOk;
+    http_client_->http_response_code_to_return = 200;
     http_client_->send_call_count = 0;
     http_client_->observation_count = 0;
   }
@@ -313,7 +302,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
 
   // All 26 successfully-added Observations should have been sent in six
   // envelopes
-  CheckCallCount(6, 26);  // NOLINT readability-magic-numbers
+  CheckCallCount(6, 26);
   EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
   EXPECT_GT(shipping_manager_->num_send_attempts(), num_send_attempts);
   num_send_attempts = shipping_manager_->num_send_attempts();
@@ -324,7 +313,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
   shipping_manager_->RequestSendSoon();
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
-  CheckCallCount(7, 27);  // NOLINT readability-magic-numbers
+  CheckCallCount(7, 27);
   EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
 }
 
@@ -339,7 +328,7 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   // accumulate Observation data in memory.
   {
     std::unique_lock<std::mutex> lock(http_client_->mutex);
-    http_client_->http_response_code_to_return = kHttpInternalServerError;
+    http_client_->http_response_code_to_return = 500;
   }
 
   // total_bytes_send_threshold_ = 0.6 * max_bytes_total_.
@@ -352,9 +341,9 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   // RequestSendSoon() and then WaitUntilWorkerWaiting() so that we know that
   // between invocations of AddObservtion() the worker thread will complete
   // one execution of SendAllEnvelopes().
-  for (int i = 0; i < 15; i++) {  // NOLINT readability-magic-numbers
+  for (int i = 0; i < 15; i++) {
     EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
-    if (i < 15) {  // NOLINT readability-magic-numbers
+    if (i < 15) {
       // After having added 15 observations we have exceeded the
       // ObservationStore's almost_full_threshold_ and this means that each
       // invocation of AddEncryptedObservation() followed by a
@@ -384,13 +373,13 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   //
   // And the total number of Observations is the sum of all the numbers:
   // (1 + 2 + 3 + 4 + 5) * 3 + (5*3*(15-5)) = 195
-  CheckCallCount(45, 195);  // NOLINT readability-magic-numbers
+  CheckCallCount(45, 195);
 
   // Now configure the HttpClient to start succeeding,
   // and reset the counts.
   {
     std::unique_lock<std::mutex> lock(http_client_->mutex);
-    http_client_->http_response_code_to_return = kHttpOk;
+    http_client_->http_response_code_to_return = 200;
     http_client_->send_call_count = 0;
     http_client_->observation_count = 0;
   }
@@ -403,7 +392,7 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
 
   // All 16 Observations should have been sent in 4 envelopes as {5, 5, 5, 1}.
-  CheckCallCount(4, 16);  // NOLINT readability-magic-numbers
+  CheckCallCount(4, 16);
 }
 
 // Test the version of the method RequestSendSoon() that takes a callback.
@@ -428,7 +417,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
   // Arrange for the first send to fail.
   {
     std::unique_lock<std::mutex> lock(http_client_->mutex);
-    http_client_->http_response_code_to_return = kHttpInternalServerError;
+    http_client_->http_response_code_to_return = 500;
   }
 
   // Add an Observation, invoke RequestSendSoon() with a callback.
@@ -447,7 +436,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
   // Arrange for the next send to succeed.
   {
     std::unique_lock<std::mutex> lock(http_client_->mutex);
-    http_client_->http_response_code_to_return = kHttpOk;
+    http_client_->http_response_code_to_return = 200;
   }
 
   // Don't add another Observation but invoke RequestSendSoon() with a
@@ -465,7 +454,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
   // Arrange for the next send to fail.
   {
     std::unique_lock<std::mutex> lock(http_client_->mutex);
-    http_client_->http_response_code_to_return = kHttpInternalServerError;
+    http_client_->http_response_code_to_return = 500;
   }
 
   // Invoke RequestSendSoon without a callback just so that there is an
@@ -473,14 +462,14 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
   EXPECT_EQ(ObservationStore::kOk, AddObservation(31));
   shipping_manager_->RequestSendSoon();
   shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
-  CheckCallCount(7, 7);  // NOLINT readability-magic-numbers
+  CheckCallCount(7, 7);
   EXPECT_EQ(7u, shipping_manager_->num_send_attempts());
   EXPECT_EQ(6u, shipping_manager_->num_failed_attempts());
 
   // Arrange for the next send to succeed.
   {
     std::unique_lock<std::mutex> lock(http_client_->mutex);
-    http_client_->http_response_code_to_return = kHttpOk;
+    http_client_->http_response_code_to_return = 200;
   }
 
   // Add an Observation, invoke RequestSendSoon() with a callback.
@@ -490,7 +479,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
 
   // Check that the callback was invoked with success = true.
-  CheckCallCount(8, 9);  // NOLINT readability-magic-numbers
+  CheckCallCount(8, 9);
   EXPECT_EQ(8u, shipping_manager_->num_send_attempts());
   EXPECT_EQ(6u, shipping_manager_->num_failed_attempts());
   EXPECT_TRUE(captured_success_arg);
