@@ -14,7 +14,6 @@
 #include "./clearcut_extensions.pb.h"
 #include "./gtest.h"
 #include "./logging.h"
-#include "encoder/encoder.h"
 #include "encoder/fake_system_data.h"
 #include "encoder/memory_observation_store.h"
 #include "encoder/observation_store.h"
@@ -135,9 +134,6 @@ class ShippingManagerTest : public ::testing::Test {
   std::unique_ptr<ShippingManager> shipping_manager_;
   // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
   FakeHTTPClient* http_client_ = nullptr;
-
- private:
-  std::shared_ptr<ProjectContext> project_;
 };
 
 // We construct a ShippingManager and destruct it without calling any methods.
