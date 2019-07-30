@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import("//build/toolchain/ccache.gni")
+
 config("cobalt_standalone") {
   defines = [ "HAVE_GLOG" ]
 }
@@ -108,4 +110,23 @@ config("default_warnings") {
 
 config("c++11-compat") {
   cflags_cc = [ "-Wc++11-compat" ]
+}
+
+config("werror") {
+  if (!use_ccache) {
+    cflags = [
+      "-Werror",
+
+      # Declarations marked as deprecated should cause build failures, rather
+      # they should emit warnings to notify developers about the use of
+      # deprecated interfaces.
+      "-Wno-error=deprecated-declarations",
+
+      # Do not add additional -Wno-error to this config.
+    ]
+
+    cflags_cc = [
+      "-Wno-error=c++11-compat",
+    ]
+  }
 }
