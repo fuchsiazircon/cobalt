@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af7c7081_8c219e72",
+        "filename": "config/config_change_validator/src/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-08-02T16:46:22Z",
+      "side": 1,
+      "message": "gopackages support will need to be made to cobalt\u0027s copy of go_build.gni as well.",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "f9f857913576e21dadb330b9d1e96815fb0521ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
