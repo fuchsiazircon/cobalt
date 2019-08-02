@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ac15b772_41cd751d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-08-02T17:34:22Z",
+      "side": 1,
+      "message": "you need a full URL here, since it\u0027s a different repo.\n\nhttps://fuchsia.googlesource.com/fuchsia/+/d8e6f5c2115e422b59107b9d230f16de134d0710",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 10,
+        "endChar": 79
+      },
+      "revId": "f9f857913576e21dadb330b9d1e96815fb0521ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af7c7081_8c219e72",
         "filename": "config/config_change_validator/src/BUILD.gn",
         "patchSetId": 1
