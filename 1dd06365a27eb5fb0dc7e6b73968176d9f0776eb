@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "950a46d0_61bb8e86",
+        "filename": ".gitmodules",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-02T18:15:22Z",
+      "side": 0,
+      "message": "This seems to still be in use:\nhttps://fuchsia.googlesource.com/cobalt/+/refs/heads/master/util/gcs/gcs_util.cc",
+      "range": {
+        "startLine": 80,
+        "startChar": 24,
+        "endLine": 80,
+        "endChar": 30
+      },
+      "revId": "1dd06365a27eb5fb0dc7e6b73968176d9f0776eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
