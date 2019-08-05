@@ -65,6 +65,7 @@ source_set("shipping_manager") {
     "$cobalt_root/src/observation_store:observation_store_update_recipient",
     "$cobalt_root/third_party/clearcut:clearcut",
     "//third_party/grpc:grpc++",
+    "$cobalt_root:logging",
   ]
 }
 

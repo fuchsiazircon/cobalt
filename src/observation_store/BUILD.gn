@@ -43,6 +43,14 @@ source_set("observation_store") {
     ":observation_store_update_recipient",
     "$cobalt_root/src/logger:internal_metrics",
     "$cobalt_root/src/logger:logger_interface",
+    "$cobalt_root:tracing",
+    "$cobalt_root/util:encrypted_message_util",
+  ]
+}
+
+source_set("stored_observation") {
+  sources = [
+    "stored_observation.h",
   ]
   public_deps = [
     "$cobalt_root:cobalt_proto",
@@ -63,5 +71,6 @@ source_set("tests") {
 
   deps = [
     ":observation_store",
+    "$cobalt_root/util:maybe_encrypted",
   ]
 }
