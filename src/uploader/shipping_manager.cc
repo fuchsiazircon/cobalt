@@ -282,7 +282,7 @@ std::unique_ptr<EnvelopeHolder> ClearcutV1ShippingManager::SendEnvelopeToBackend
     std::unique_ptr<EnvelopeHolder> envelope_to_send) {
   auto log_extension = std::make_unique<LogEventExtension>();
 
-  if (!encrypt_to_shuffler_->Encrypt(envelope_to_send->GetEnvelope(),
+  if (!encrypt_to_shuffler_->Encrypt(envelope_to_send->GetEnvelope(encrypt_to_analyzer_),
                                      log_extension->mutable_cobalt_encrypted_envelope())) {
     // TODO(rudominer) log
     // Drop on floor.
