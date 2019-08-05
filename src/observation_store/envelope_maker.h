@@ -16,7 +16,7 @@
 #include "src/pb/observation.pb.h"
 
 namespace cobalt {
-namespace encoder {
+namespace observation_store {
 
 // EnvelopeMaker is an implementation of ObservationStore::EnvelopeHolder that
 // holds its Envelope in memory. This implementation is used by
@@ -41,17 +41,30 @@ class EnvelopeMaker : public ObservationStore::EnvelopeHolder {
                          size_t max_num_bytes = SIZE_MAX);
 
   // CanAddObservation returns the status that EnvelopeMaker would return if you
-  // passed the |message| into AddEncryptedObservation. This allows the user to
+  // passed the |message| into StoreObservation. This allows the user to
   // check if a call will succeed before moving the unique_ptr into
-  // AddEncryptedObservation.
-  ObservationStore::StoreStatus CanAddObservation(const EncryptedMessage& message);
+  // StoreObservation.
+  ObservationStore::StoreStatus CanAddObservation(const StoredObservation& message);
 
-  // AddEncryptedObservation adds a message and its associated metadata to the
+  // StoreObservation adds a message and its associated metadata to the
   // store. This should return the same value as CanAddObservation.
-  ObservationStore::StoreStatus AddEncryptedObservation(
-      std::unique_ptr<EncryptedMessage> message, std::unique_ptr<ObservationMetadata> metadata);
+  ObservationStore::StoreStatus StoreObservation(std::unique_ptr<StoredObservation> message,
+                                                 std::unique_ptr<ObservationMetadata> metadata);
 
-  const Envelope& GetEnvelope() override { return envelope_; }
+  const Envelope& GetEnvelope(util::EncryptedMessageMaker* encrypter) override {
+    for (auto src_batch : *stored_envelope_.mutable_batch()) {
+      auto dst_batch =
+          GetBatch(std::unique_ptr<ObservationMetadata>(src_batch.release_meta_data()));
+      for (auto obs : *src_batch.mutable_observation()) {
+        if (obs.has_encrypted()) {
+          dst_batch->add_encrypted_observation()->Swap(obs.release_encrypted());
+        }
+      }
+    }
+
+    stored_envelope_.clear_batch();
+    return envelope_;
+  }
 
   bool Empty() const { return envelope_.batch_size() == 0; }
 
@@ -76,9 +89,19 @@ class EnvelopeMaker : public ObservationStore::EnvelopeHolder {
   // Returns the ObservationBatch containing the given |metadata|. If
   // this is the first time we have seen the given |metadata| then a
   // new ObservationBatch is created.
+  StoredObservationBatch* GetStoredBatch(std::unique_ptr<ObservationMetadata> metadata);
+
+  // Returns the ObservationBatch containing the given |metadata|. If
+  // this is the first time we have seen the given |metadata| then a
+  // new ObservationBatch is created.
   ObservationBatch* GetBatch(std::unique_ptr<ObservationMetadata> metadata);
 
+  StoredEnvelope stored_envelope_;
   Envelope envelope_;
+
+  // The keys of the map are serialized ObservationMetadata. The values
+  // are the ObservationBatch containing that Metadata
+  std::unordered_map<std::string, StoredObservationBatch*> stored_batch_map_;
 
   // The keys of the map are serialized ObservationMetadata. The values
   // are the ObservationBatch containing that Metadata
@@ -92,7 +115,7 @@ class EnvelopeMaker : public ObservationStore::EnvelopeHolder {
   const size_t max_num_bytes_;
 };
 
-}  // namespace encoder
+}  // namespace observation_store
 }  // namespace cobalt
 
 #endif  // COBALT_SRC_OBSERVATION_STORE_ENVELOPE_MAKER_H_

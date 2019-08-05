@@ -23,7 +23,7 @@
 #include "third_party/statusor/statusor.h"
 
 namespace cobalt {
-namespace encoder {
+namespace observation_store {
 
 // FileObservationStore is an implementation of ObservationStore that persists
 // observations to a file system.
@@ -35,6 +35,8 @@ namespace encoder {
 // This object is thread safe.
 class FileObservationStore : public ObservationStore {
  public:
+  using ObservationStore::StoreObservation;
+
   // FileEnvelopeHolder is an implementation of
   // ObservationStore::EnvelopeHolder.
   //
@@ -61,7 +63,7 @@ class FileObservationStore : public ObservationStore {
     ~FileEnvelopeHolder() override;
 
     void MergeWith(std::unique_ptr<EnvelopeHolder> container) override;
-    const Envelope &GetEnvelope() override;
+    const Envelope &GetEnvelope(util::EncryptedMessageMaker *encrypter) override;
     size_t Size() override;
     const std::set<std::string> &file_names() { return file_names_; }
     void clear() { file_names_.clear(); }
@@ -116,8 +118,6 @@ class FileObservationStore : public ObservationStore {
                        std::string root_directory, std::string name = "FileObservationStore",
                        logger::LoggerInterface *internal_logger = nullptr);
 
-  StoreStatus AddEncryptedObservation(std::unique_ptr<EncryptedMessage> message,
-                                      std::unique_ptr<ObservationMetadata> metadata) override;
   std::unique_ptr<EnvelopeHolder> TakeNextEnvelopeHolder() override;
   void ReturnEnvelopeHolder(std::unique_ptr<EnvelopeHolder> envelopes) override;
 
@@ -137,6 +137,9 @@ class FileObservationStore : public ObservationStore {
   std::vector<std::string> ListFinalizedFiles() const;
 
  private:
+  StoreStatus StoreObservation(std::unique_ptr<StoredObservation> message,
+                               std::unique_ptr<ObservationMetadata> metadata) override;
+
   struct Fields {
     bool metadata_written;
     // last_written_metadata is a string encoding of the last metadata written
@@ -185,7 +188,7 @@ class FileObservationStore : public ObservationStore {
   std::unique_ptr<logger::InternalMetrics> internal_metrics_;
 };
 
-}  // namespace encoder
+}  // namespace observation_store
 }  // namespace cobalt
 
 #endif  // COBALT_SRC_OBSERVATION_STORE_FILE_OBSERVATION_STORE_H_

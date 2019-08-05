@@ -86,18 +86,18 @@ using ExpectedPerDeviceNumericObservations =
 using ExpectedReportParticipationObservations = std::set<std::pair<MetricReportId, uint32_t>>;
 
 // A mock ObservationStore.
-class FakeObservationStore : public ::cobalt::encoder::ObservationStoreWriterInterface {
+class FakeObservationStore : public ::cobalt::observation_store::ObservationStoreWriterInterface {
  public:
-  StoreStatus AddEncryptedObservation(std::unique_ptr<EncryptedMessage> message,
-                                      std::unique_ptr<ObservationMetadata> metadata) override {
+  StoreStatus StoreObservation(std::unique_ptr<observation_store::StoredObservation> message,
+                               std::unique_ptr<ObservationMetadata> metadata) override {
     messages_received.emplace_back(std::move(message));
     metadata_received.emplace_back(std::move(metadata));
     num_observations_added_++;
     return kOk;
   }
 
-  std::vector<std::unique_ptr<EncryptedMessage>> messages_received;     // NOLINT
-  std::vector<std::unique_ptr<ObservationMetadata>> metadata_received;  // NOLINT
+  std::vector<std::unique_ptr<observation_store::StoredObservation>> messages_received;  // NOLINT
+  std::vector<std::unique_ptr<ObservationMetadata>> metadata_received;                   // NOLINT
 
   size_t num_observations_added() { return num_observations_added_; }
 
@@ -108,7 +108,7 @@ class FakeObservationStore : public ::cobalt::encoder::ObservationStoreWriterInt
 };
 
 // A mock ObservationStoreUpdateRecipient.
-class TestUpdateRecipient : public ::cobalt::encoder::ObservationStoreUpdateRecipient {
+class TestUpdateRecipient : public ::cobalt::observation_store::ObservationStoreUpdateRecipient {
  public:
   void NotifyObservationsAdded() override { invocation_count++; }
 

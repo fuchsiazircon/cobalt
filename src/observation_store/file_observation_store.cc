@@ -11,17 +11,36 @@
 
 #include "src/logger/logger_interface.h"
 #include "src/logging.h"
-#include "src/observation_store/file_observation_store_internal.pb.h"
+#include "src/observation_store/observation_store_internal.pb.h"
 #include "src/tracing.h"
 #include "third_party/protobuf/src/google/protobuf/util/delimited_message_util.h"
 
 namespace cobalt {
-namespace encoder {
+namespace observation_store {
 
 using statusor::StatusOr;
 using util::FileSystem;
 using util::Status;
 using util::StatusCode;
+
+namespace {
+size_t StoredObservationSize(const StoredObservation &message) {
+  switch (message.observation_case()) {
+    case StoredObservation::ObservationCase::kEncrypted: {
+      auto encrypted = message.encrypted();
+      // "+1" below is for the |scheme| field of EncryptedMessage.
+      return encrypted.ciphertext().size() + encrypted.public_key_fingerprint().size() + 1;
+    }
+    case StoredObservation::ObservationCase::kUnencrypted:
+      // TODO(zmbush): Figure this out
+      LOG(ERROR) << "Not sure how to size kUnencrypted";
+      return 0;
+    default:
+      LOG(WARNING) << "A StoredObservation with an unexpected type encountered";
+      return 9999999;
+  }
+}
+}  // namespace
 
 constexpr char kActiveFileName[] = "in_progress.data";
 // The first part of the filename is 13 digits representing the milliseconds
@@ -76,13 +95,13 @@ FileObservationStore::FileObservationStore(size_t max_bytes_per_observation,
   }
 }
 
-ObservationStore::StoreStatus FileObservationStore::AddEncryptedObservation(
-    std::unique_ptr<EncryptedMessage> message, std::unique_ptr<ObservationMetadata> metadata) {
-  TRACE_DURATION("cobalt_core", "FileObservationStore::AddEncryptedObservation");
+ObservationStore::StoreStatus FileObservationStore::StoreObservation(
+    std::unique_ptr<StoredObservation> message, std::unique_ptr<ObservationMetadata> metadata) {
+  TRACE_DURATION("cobalt_core", "FileObservationStore::StoreObservation");
   auto fields = protected_fields_.lock();
 
   // "+1" below is for the |scheme| field of EncryptedMessage.
-  size_t obs_size = message->ciphertext().size() + message->public_key_fingerprint().size() + 1;
+  size_t obs_size = StoredObservationSize(*message);
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Attempted,
                                  obs_size, metadata->customer_id(), metadata->project_id());
 
@@ -96,12 +115,12 @@ ObservationStore::StoreStatus FileObservationStore::AddEncryptedObservation(
 
   if (obs_size > max_bytes_per_observation_) {
     LOG(WARNING) << "An observation that was too big was passed in to "
-                    "FileObservationStore::AddEncryptedObservation(): "
+                    "FileObservationStore::StoreObservation(): "
                  << obs_size;
     return kObservationTooBig;
   }
 
-  VLOG(6) << name_ << ": AddEncryptedObservation() metric=(" << metadata->customer_id() << ","
+  VLOG(6) << name_ << ": StoreObservation() metric=(" << metadata->customer_id() << ","
           << metadata->project_id() << "," << metadata->metric_id() << "), size=" << obs_size
           << ".";
 
@@ -114,7 +133,7 @@ ObservationStore::StoreStatus FileObservationStore::AddEncryptedObservation(
 
   if (!fields->metadata_written || metadata_str != fields->last_written_metadata) {
     VLOG(5) << name_ << ": Writing observation metadata.";
-    ObservationStoreRecord stored_metadata;
+    FileObservationStoreRecord stored_metadata;
     stored_metadata.mutable_meta_data()->Swap(metadata.get());
     if (!google::protobuf::util::SerializeDelimitedToZeroCopyStream(stored_metadata, active_file)) {
       LOG(WARNING) << name_ << ": Unable to write metadata to `" << active_file_name_ << "`";
@@ -124,8 +143,14 @@ ObservationStore::StoreStatus FileObservationStore::AddEncryptedObservation(
     fields->last_written_metadata = metadata_str;
   }
 
-  ObservationStoreRecord stored_message;
-  stored_message.mutable_encrypted_observation()->Swap(message.get());
+  FileObservationStoreRecord stored_message;
+  if (message->has_encrypted()) {
+    stored_message.mutable_encrypted_observation()->Swap(message->mutable_encrypted());
+  } else if (message->has_unencrypted()) {
+    stored_message.mutable_unencrypted_observation()->Swap(message->mutable_unencrypted());
+  } else {
+    LOG(WARNING) << "A StoredObservation with an unexpected type encountered";
+  }
   if (!google::protobuf::util::SerializeDelimitedToZeroCopyStream(stored_message, active_file)) {
     LOG(WARNING) << "Unable to write encrypted_observation to `" << active_file_name_ << "`";
     return kWriteFailed;
@@ -346,7 +371,8 @@ void FileObservationStore::FileEnvelopeHolder::MergeWith(
   envelope_read_ = false;
 }
 
-const Envelope &FileObservationStore::FileEnvelopeHolder::GetEnvelope() {
+const Envelope &FileObservationStore::FileEnvelopeHolder::GetEnvelope(
+    util::EncryptedMessageMaker * /*encrypter*/) {
   if (envelope_read_) {
     return envelope_;
   }
@@ -355,7 +381,7 @@ const Envelope &FileObservationStore::FileEnvelopeHolder::GetEnvelope() {
   std::unordered_map<std::string, ObservationBatch *> batch_map;
   ObservationBatch *current_batch;
 
-  ObservationStoreRecord stored;
+  FileObservationStoreRecord stored;
 
   for (const auto &file_name : file_names_) {
     std::ifstream ifs(FullPath(file_name), std::ifstream::in);
@@ -407,5 +433,5 @@ size_t FileObservationStore::FileEnvelopeHolder::Size() {
   return cached_file_size_;
 }
 
-}  // namespace encoder
+}  // namespace observation_store
 }  // namespace cobalt

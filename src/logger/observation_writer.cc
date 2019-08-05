@@ -14,7 +14,7 @@
 namespace cobalt {
 namespace logger {
 
-using ::cobalt::encoder::ObservationStoreWriterInterface;
+using ::cobalt::observation_store::ObservationStoreWriterInterface;
 
 Status ObservationWriter::WriteObservation(const Observation2 &observation,
                                            std::unique_ptr<ObservationMetadata> metadata) const {
@@ -24,12 +24,10 @@ Status ObservationWriter::WriteObservation(const Observation2 &observation,
     LOG(ERROR) << "Encryption of an Observation failed.";
     return kOther;
   }
-  auto maybe_encrypted_observation =
-      std::make_unique<util::MaybeEncrypted<Observation2>>(std::move(encrypted_observation));
-  auto store_status = observation_store_->StoreObservation(std::move(maybe_encrypted_observation),
-                                                           std::move(metadata));
+  auto store_status =
+      observation_store_->StoreObservation(std::move(encrypted_observation), std::move(metadata));
   if (store_status != ObservationStoreWriterInterface::kOk) {
-    LOG_FIRST_N(ERROR, 10) << "ObservationStore::AddEncryptedObservation() failed with status "
+    LOG_FIRST_N(ERROR, 10) << "ObservationStore::StoreObservation() failed with status "
                            << store_status;
     return kOther;
   }

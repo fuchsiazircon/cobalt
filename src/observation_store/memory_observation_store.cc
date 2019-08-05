@@ -10,7 +10,7 @@
 #include "src/logging.h"
 
 namespace cobalt {
-namespace encoder {
+namespace observation_store {
 
 namespace {
 
@@ -28,15 +28,15 @@ MemoryObservationStore::MemoryObservationStore(size_t max_bytes_per_observation,
       finalized_envelopes_size_(0),
       internal_metrics_(logger::InternalMetrics::NewWithLogger(internal_logger)) {}
 
-ObservationStore::StoreStatus MemoryObservationStore::AddEncryptedObservation(
-    std::unique_ptr<EncryptedMessage> message, std::unique_ptr<ObservationMetadata> metadata) {
+ObservationStore::StoreStatus MemoryObservationStore::StoreObservation(
+    std::unique_ptr<StoredObservation> message, std::unique_ptr<ObservationMetadata> metadata) {
   std::unique_lock<std::mutex> lock(envelope_mutex_);
 
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Attempted,
                                  SizeLocked(), metadata->customer_id(), metadata->project_id());
 
   if (SizeLocked() > max_bytes_total_) {
-    VLOG(4) << "MemoryObservationStore::AddEncryptedObservation(): Rejecting "
+    VLOG(4) << "MemoryObservationStore::StoreObservation(): Rejecting "
                "observation because the store is full. ("
             << SizeLocked() << " > " << max_bytes_total_ << ")";
     return kStoreFull;
@@ -45,7 +45,7 @@ ObservationStore::StoreStatus MemoryObservationStore::AddEncryptedObservation(
   auto status_peek = current_envelope_->CanAddObservation(*message);
 
   if (status_peek == kStoreFull) {
-    VLOG(4) << "MemoryObservationStore::AddEncryptedObservation(): Current "
+    VLOG(4) << "MemoryObservationStore::StoreObservation(): Current "
                "envelope would return kStoreFull. Swapping it out for "
                "a new EnvelopeMaker";
     AddEnvelopeToSend(std::move(current_envelope_));
@@ -56,7 +56,7 @@ ObservationStore::StoreStatus MemoryObservationStore::AddEncryptedObservation(
   uint32_t project_id = metadata->project_id();
   auto report_id = metadata->report_id();
 
-  auto status = current_envelope_->AddEncryptedObservation(std::move(message), std::move(metadata));
+  auto status = current_envelope_->StoreObservation(std::move(message), std::move(metadata));
   if (status == kOk) {
     num_obs_per_report_[report_id]++;
     internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Succeeded,
@@ -134,5 +134,5 @@ bool MemoryObservationStore::Empty() const {
   return current_envelope_->Empty() && finalized_envelopes_.empty();
 }
 
-}  // namespace encoder
+}  // namespace observation_store
 }  // namespace cobalt

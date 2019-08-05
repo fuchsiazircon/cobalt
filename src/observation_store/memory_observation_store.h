@@ -13,17 +13,17 @@
 #include "src/observation_store/observation_store.h"
 
 namespace cobalt {
-namespace encoder {
+namespace observation_store {
 
 // MemoryObservationStore is an ObservationStore that stores its data in memory.
 class MemoryObservationStore : public ObservationStore {
  public:
+  using ObservationStore::StoreObservation;
+
   MemoryObservationStore(size_t max_bytes_per_observation, size_t max_bytes_per_envelope,
                          size_t max_bytes_total,
                          logger::LoggerInterface* internal_logger = nullptr);
 
-  StoreStatus AddEncryptedObservation(std::unique_ptr<EncryptedMessage> message,
-                                      std::unique_ptr<ObservationMetadata> metadata) override;
   std::unique_ptr<EnvelopeHolder> TakeNextEnvelopeHolder() override;
   void ReturnEnvelopeHolder(std::unique_ptr<EnvelopeHolder> envelopes) override;
 
@@ -35,6 +35,9 @@ class MemoryObservationStore : public ObservationStore {
   }
 
  private:
+  StoreStatus StoreObservation(std::unique_ptr<StoredObservation> message,
+                               std::unique_ptr<ObservationMetadata> metadata) override;
+
   std::unique_ptr<EnvelopeMaker> NewEnvelopeMaker();
   size_t SizeLocked() const;
   void ReturnEnvelopeHolderLocked(std::unique_ptr<EnvelopeHolder> envelope);
@@ -52,7 +55,7 @@ class MemoryObservationStore : public ObservationStore {
   std::unique_ptr<logger::InternalMetrics> internal_metrics_;
 };
 
-}  // namespace encoder
+}  // namespace observation_store
 }  // namespace cobalt
 
 #endif  // COBALT_SRC_OBSERVATION_STORE_MEMORY_OBSERVATION_STORE_H_
