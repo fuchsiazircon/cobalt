@@ -14,8 +14,7 @@ class ObservationStoreUpdateRecipient {
  public:
   virtual ~ObservationStoreUpdateRecipient() = default;
 
-  // Notifies the Recipient that AddEncryptedObservation() has been invoked on
-  // the ObservationStore.
+  // Notifies the Recipient that StoreObservation() has been invoked on the ObservationStore.
   virtual void NotifyObservationsAdded() = 0;
 };
 
