@@ -113,8 +113,7 @@ class ShippingManagerTest : public ::testing::Test {
     metadata->set_project_id(kProjectId);
     metadata->set_metric_id(kMetricId);
 
-    auto retval =
-        observation_store_.AddEncryptedObservation(std::move(message), std::move(metadata));
+    auto retval = observation_store_.StoreObservation(std::move(message), std::move(metadata));
     shipping_manager_->NotifyObservationsAdded();
     return retval;
   }
@@ -338,40 +337,35 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
     http_client_->http_response_code_to_return = kHttpInternalServerError;
   }
 
-  // total_bytes_send_threshold_ = 0.6 * max_bytes_total_.
-  // kMaxBytesTotal = 1000 so total_bytes_send_threshold_ = 600.
-  // We are using Observations of size 40 and 40 * 15 = 600 so the first
-  // Observation that causes us to exceed total_bytes_send_threshold_ is #16.
+  // total_bytes_send_threshold_ = 0.6 * max_bytes_total_.  kMaxBytesTotal = 1000 so
+  // total_bytes_send_threshold_ = 600.  We are using Observations of size 40 and 40 * 15 = 600 so
+  // the first Observation that causes us to exceed total_bytes_send_threshold_ is #16.
   //
-  // Add 15 Observations. We want to do this in such a way that we don't
-  // exceed max_bytes_per_envelope_.  Each time we will invoke
-  // RequestSendSoon() and then WaitUntilWorkerWaiting() so that we know that
-  // between invocations of AddObservtion() the worker thread will complete
-  // one execution of SendAllEnvelopes().
+  // Add 15 Observations. We want to do this in such a way that we don't exceed
+  // max_bytes_per_envelope_.  Each time we will invoke RequestSendSoon() and then
+  // WaitUntilWorkerWaiting() so that we know that between invocations of AddObservtion() the worker
+  // thread will complete one execution of SendAllEnvelopes().
   for (int i = 0; i < 15; i++) {  // NOLINT readability-magic-numbers
     EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
     if (i < 15) {  // NOLINT readability-magic-numbers
-      // After having added 15 observations we have exceeded the
-      // ObservationStore's almost_full_threshold_ and this means that each
-      // invocation of AddEncryptedObservation() followed by a
-      // NotifyObservationsAdded() automatically invokes RequestSendSoon() and
-      // so we don't want to invoke it again here.
+      // After having added 15 observations we have exceeded the ObservationStore's
+      // almost_full_threshold_ and this means that each invocation of StoreObservation() followed
+      // by a NotifyObservationsAdded() automatically invokes RequestSendSoon() and so we don't want
+      // to invoke it again here.
       shipping_manager_->RequestSendSoon();
     }
     shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
   }
 
-  // We expect there to have been 45 calls to SendRetryer::SendToShuffler() in
-  // which the Envelopes sent contained a total of 195 Observations. Here we
-  // explain how this was calculated. See the comments at the top of the file on
-  // kMinEnvelopeSendSize. There it is explained that the ObservationStore will
-  // attempt to bundle together up to 5 observations into a sinle envelope
-  // before sending. None of the sends succeed so the ObservationStore keeps
-  // accumulating more Envelopes containing 5 Observations that failed to send.
-  // Below is the complete pattern of send attempts. Each set in braces
-  // represents one execution of SendAllEnvelopes(). The numbers in each set
-  // represent the invocations of SendEnvelopeToBackend() with an Envelope that
-  // contains that many observations.
+  // We expect there to have been 45 calls to SendRetryer::SendToShuffler() in which the Envelopes
+  // sent contained a total of 195 Observations. Here we explain how this was calculated. See the
+  // comments at the top of the file on kMinEnvelopeSendSize. There it is explained that the
+  // ObservationStore will attempt to bundle together up to 5 observations into a sinle envelope
+  // before sending. None of the sends succeed so the ObservationStore keeps accumulating more
+  // Envelopes containing 5 Observations that failed to send.  Below is the complete pattern of send
+  // attempts. Each set in braces represents one execution of SendAllEnvelopes(). The numbers in
+  // each set represent the invocations of SendEnvelopeToBackend() with an Envelope that contains
+  // that many observations.
   //
   // {1, 1, 1}, {2, 2, 2}, {3, 3, 3}, {4, 4, 4}, {5, 5, 5}, {5, 5, 5}, ...
   //
