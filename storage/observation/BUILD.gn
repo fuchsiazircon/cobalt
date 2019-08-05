@@ -1,0 +1,14 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+source_set("stored_observation") {
+  sources =[
+  "stored_observation.h",
+  ]
+  public_deps=[
+    "$cobalt_root/util:maybe_encrypted",
+    "$cobalt_root:cobalt_proto",
+    "$cobalt_root:logging",
+    ]
+}
