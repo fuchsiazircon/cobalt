@@ -346,7 +346,8 @@ void FileObservationStore::FileEnvelopeHolder::MergeWith(
   envelope_read_ = false;
 }
 
-const Envelope &FileObservationStore::FileEnvelopeHolder::GetEnvelope() {
+const Envelope &FileObservationStore::FileEnvelopeHolder::GetEnvelope(
+    util::EncryptedMessageMaker * /*encrypter*/) {
   if (envelope_read_) {
     return envelope_;
   }
