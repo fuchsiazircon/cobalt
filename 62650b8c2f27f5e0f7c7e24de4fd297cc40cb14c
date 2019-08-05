@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "301803a6_88db3cae",
+        "filename": ".gitmodules",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-05T15:08:31Z",
+      "side": 1,
+      "message": "Comment about why?",
+      "range": {
+        "startLine": 4,
+        "startChar": 1,
+        "endLine": 4,
+        "endChar": 15
+      },
+      "revId": "62650b8c2f27f5e0f7c7e24de4fd297cc40cb14c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
