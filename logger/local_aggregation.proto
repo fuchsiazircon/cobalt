@@ -99,7 +99,13 @@ message AggregationConfig {
   // ReportDefinition.
   ReportDefinition report = 3;
   // A list of window sizes for this report, sorted in increasing order.
+  // This field is deprecated in favor of |aggregation_days|.
   repeated uint32 window_size = 4;
+  // A list of window sizes in hours for this report, sorted in increasing order.
+  // This field is currently ignored.
+  repeated uint32 aggregation_hours = 5;
+  // A list of window sizes in days for this report, sorted in increasing order.
+  repeated uint32 aggregation_days = 6;
 }
 
 // A container used by the EventAggregator to store the history of generated
