@@ -160,8 +160,14 @@ source_set("event_aggregator") {
     ":status",
     "$cobalt_root/src:logging",
     "$cobalt_root/src/algorithms/rappor:rappor_encoder",
+<<<<<<< HEAD
     "$cobalt_root/src/lib/util:consistent_proto_store",
     "$cobalt_root/src/lib/util:proto_util",
+=======
+    "$cobalt_root/src/lib:consistent_proto_store",
+    "$cobalt_root/src/lib:protected_fields",
+    "$cobalt_root/src/lib:proto_util",
+>>>>>>> f039fb3... [WIP]
     "$cobalt_root/src/pb",
     "$cobalt_root/src/registry:cobalt_registry_proto",
     "$cobalt_root/src/registry:packed_event_codes",
