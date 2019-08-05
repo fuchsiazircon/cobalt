@@ -55,9 +55,8 @@ class EventAggregator {
  public:
   // Maximum value of |backfill_days| allowed by the constructor.
   static const size_t kMaxAllowedBackfillDays = 1000;
-  // GenerateObservations() ignores all aggregation window sizes larger than
-  // this value.
-  static const uint32_t kMaxAllowedAggregationWindowSize = 365;
+  // All aggregation windows larger than this number of days are ignored.
+  static const uint32_t kMaxAllowedAggregationDays = 365;
 
   // Constructs an EventAggregator.
   //
@@ -368,16 +367,16 @@ class EventAggregator {
   void SetSteadyClock(util::SteadyClockInterface* clock) { steady_clock_.reset(clock); }
 
   struct WorkerThreadController {
-   // Setting this value to true requests that the worker thread stop.
-   bool shut_down = true;
+    // Setting this value to true requests that the worker thread stop.
+    bool shut_down = true;
 
-   // Setting this value to true requests that the worker thread immediately perform its work rather than
-   // waiting for the next scheduled time to run. After the worker thread has completed its work, it
-   // will reset this value to false.
-   bool immediate_run_trigger = false;
+    // Setting this value to true requests that the worker thread immediately perform its work
+    // rather than waiting for the next scheduled time to run. After the worker thread has completed
+    // its work, it will reset this value to false.
+    bool immediate_run_trigger = false;
 
-   // Used to wait on to execute periodic EventAggregator tasks.
-   std::condition_variable_any shutdown_notifier;
+    // Used to wait on to execute periodic EventAggregator tasks.
+    std::condition_variable_any shutdown_notifier;
   };
 
   struct ShutDownFlag {

@@ -99,7 +99,11 @@ message AggregationConfig {
   // ReportDefinition.
   ReportDefinition report = 3;
   // A list of window sizes for this report, sorted in increasing order.
+  // This field is deprecated in favor of |aggregation_days|.
   repeated uint32 window_size = 4;
+  // A list of aggregation windows with units in days for this report, sorted
+  // in increasing order.
+  repeated uint32 aggregation_days = 5;
 }
 
 // A container used by the EventAggregator to store the history of generated
@@ -130,7 +134,7 @@ message AggregatedObservationHistory {
 
 message UniqueActivesObservationHistory {
   // Keyed by single event code.
-  map<uint32, HistoryByWindowSize> by_event_code = 1;
+  map<uint32, HistoryByAggregationWindow> by_event_code = 1;
 }
 
 message PerDeviceNumericObservationHistory {
@@ -151,12 +155,12 @@ message ReportParticipationObservationHistory {
 
 message HistoryByEventCode {
   // Keyed by packed multi-event code.
-  map<uint64, HistoryByWindowSize> by_event_code = 1;
+  map<uint64, HistoryByAggregationWindow> by_event_code = 1;
 }
 
-message HistoryByWindowSize {
-  // Keyed by window size. The value at a window size is the latest day index
-  // for which an Observation has been generated for this report, event code,
-  // and window size.
-  map<uint32, uint32> by_window_size = 1;
+message HistoryByAggregationWindow {
+  // Keyed by number of aggregation days. The value at a key is the latest
+  // day index for which an Observation has been generated for this report,
+  // event code, and number of days.
+  map<uint32, uint32> by_aggregation_days = 1;
 }
