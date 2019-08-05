@@ -54,7 +54,7 @@ metric_definitions:
     - report_name: "NetworkActivity_UniqueDevices"
       report_type: UNIQUE_N_DAY_ACTIVES
       local_privacy_noise_level: LARGE
-      window_size:
-        - 1
-        - 7
-        - 30
+      aggregation_window:
+        - days: 1
+        - days: 7
+        - days: 30
