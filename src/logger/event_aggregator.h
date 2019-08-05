@@ -56,9 +56,9 @@ class EventAggregator {
  public:
   // Maximum value of |backfill_days| allowed by the constructor.
   static const size_t kMaxAllowedBackfillDays = 1000;
-  // GenerateObservations() ignores all aggregation window sizes larger than
-  // this value.
-  static const uint32_t kMaxAllowedAggregationWindowSize = 365;
+  // GenerateObservations() ignores all aggregation window sizes with units in
+  // days which are larger than this number of days.
+  static const uint32_t kMaxAllowedAggregationDays = 365;
 
   // Constructs an EventAggregator.
   //

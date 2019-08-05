@@ -652,17 +652,17 @@ class EventAggregatorTest : public ::testing::Test {
     EXPECT_GE(day_last_garbage_collected_, backfill_days)
         << "The day index of last garbage collection must be larger than "
            "the number of backfill days.";
-    uint32_t max_window_size = 1;
-    for (uint32_t window_size : config.report().window_size()) {
-      if (window_size > max_window_size) {
-        max_window_size = window_size;
+    uint32_t max_aggregation_days = 1;
+    for (uint32_t aggregation_days : config.aggregation_days()) {
+      if (aggregation_days > max_aggregation_days) {
+        max_aggregation_days = aggregation_days;
       }
     }
-    if (day_last_garbage_collected_ - backfill_days < (max_window_size + 1)) {
+    if (day_last_garbage_collected_ - backfill_days < (max_aggregation_days + 1)) {
       return day_store_created_ - backfill_days;
     }
-    return (day_store_created_ < (day_last_garbage_collected_ - max_window_size + 1))
-               ? (day_last_garbage_collected_ - backfill_days - max_window_size + 1)
+    return (day_store_created_ < (day_last_garbage_collected_ - max_aggregation_days + 1))
+               ? (day_last_garbage_collected_ - backfill_days - max_aggregation_days + 1)
                : day_store_created_ - backfill_days;
   }
 
