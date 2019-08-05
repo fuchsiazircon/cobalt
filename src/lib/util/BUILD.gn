@@ -134,6 +134,7 @@ source_set("maybe_encrypted") {
     ":encrypted_message_util",
   ]
 }
+
 source_set("protected_fields") {
   sources = [
     "protected_fields.h",
