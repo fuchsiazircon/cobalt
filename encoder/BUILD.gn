@@ -15,6 +15,7 @@ group("encoder") {
     "$cobalt_root/config:client_config",
     "$cobalt_root/logger:channel_mapper",
     "$cobalt_root/logger:internal_metrics",
+    "$cobalt_root/src/observation_store:stored_observation",
     "$cobalt_root/util:clock",
     "$cobalt_root/util:encrypted_message_util",
   ]
@@ -89,6 +90,7 @@ source_set("observation_store") {
     ":observation_store_update_recipient",
     "$cobalt_root/logger:internal_metrics",
     "$cobalt_root/logger:logger_interface",
+    "$cobalt_root/util:protected_fields",
   ]
   public_deps = [
     "$cobalt_root:cobalt_proto",
