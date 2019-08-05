@@ -61,7 +61,7 @@ class FileObservationStore : public ObservationStore {
     ~FileEnvelopeHolder() override;
 
     void MergeWith(std::unique_ptr<EnvelopeHolder> container) override;
-    const Envelope &GetEnvelope() override;
+    const Envelope &GetEnvelope(util::EncryptedMessageMaker *encrypter) override;
     size_t Size() override;
     const std::set<std::string> &file_names() { return file_names_; }
     void clear() { file_names_.clear(); }
