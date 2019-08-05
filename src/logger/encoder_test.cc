@@ -399,7 +399,7 @@ TEST_F(EncoderTest, EncodePerDeviceNumericObservation) {
   EXPECT_EQ(kCount, integer_obs.value());
 }
 
-TEST_F(EncoderTest, EncodePerDeviceNumericHistogramObservation) {
+TEST_F(EncoderTest, EncodePerDeviceHistogramObservation) {
   const char kMetricName[] = "ConnectionFailures";
   const char kReportName[] = "ConnectionFailures_PerDeviceHistogram";
   const uint32_t kExpectedMetricId = 10;
