@@ -28,7 +28,6 @@ namespace cobalt {
 namespace logger {
 
 const std::chrono::hours kOneDay(24);
-
 // The EventAggregator manages an in-memory store of aggregated Event values,
 // indexed by report, day index, and other dimensions specific to the report
 // type (e.g. event code). Periodically, this data is used to generate
@@ -56,9 +55,12 @@ class EventAggregator {
  public:
   // Maximum value of |backfill_days| allowed by the constructor.
   static const size_t kMaxAllowedBackfillDays = 1000;
-  // GenerateObservations() ignores all aggregation window sizes larger than
-  // this value.
-  static const uint32_t kMaxAllowedAggregationWindowSize = 365;
+  // GenerateObservations() ignores all aggregation window sizes with units in
+  // days which are larger than this number of days.
+  static const uint32_t kMaxAllowedAggregationDays = 365;
+  // GenerateObservations() ignores all aggregation window sizes with units in
+  // hours which are larger than this number of days.
+  static const uint32_t kMaxAllowedAggregationHours = 23;
 
   // Constructs an EventAggregator.
   //
@@ -355,6 +357,10 @@ class EventAggregator {
   Status GenerateSingleReportParticipationObservation(MetricRef metric_ref,
                                                       const ReportDefinition* report,
                                                       uint32_t obs_day_index) const;
+
+  Status GeneratePerDeviceNumericObservations(MetricRef metric_ref, const std::string& report_key,
+                                              const ReportAggregates& report_aggregates,
+                                              uint32_t final_day_index);
 
   LocalAggregateStore CopyLocalAggregateStore() {
     auto local_aggregate_store = protected_aggregate_store_.lock()->local_aggregate_store;
