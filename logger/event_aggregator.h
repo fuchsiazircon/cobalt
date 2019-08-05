@@ -27,11 +27,6 @@
 namespace cobalt {
 namespace logger {
 
-<<<<<<< HEAD
-=======
-const std::chrono::hours kOneDay(24);
-
->>>>>>> eca9323... [local-aggregation] Handle OnDeviceAggregationWindows in EventAggregator
 // The EventAggregator manages an in-memory store of aggregated Event values,
 // indexed by report, day index, and other dimensions specific to the report
 // type (e.g. event code). Periodically, this data is used to generate
@@ -59,12 +54,9 @@ class EventAggregator {
  public:
   // Maximum value of |backfill_days| allowed by the constructor.
   static const size_t kMaxAllowedBackfillDays = 1000;
-  // GenerateObservations() ignores all aggregation window sizes with units in
-  // days which are larger than this number of days.
-  static const uint32_t kMaxAllowedAggregationDays = 365;
-  // GenerateObservations() ignores all aggregation window sizes with units in
-  // hours which are larger than this number of days.
-  static const uint32_t kMaxAllowedAggregationHours = 23;
+  // GenerateObservations() ignores all aggregation window sizes larger than
+  // this value.
+  static const uint32_t kMaxAllowedAggregationWindowSize = 365;
 
   // Constructs an EventAggregator.
   //
@@ -110,10 +102,11 @@ class EventAggregator {
       const Encoder* encoder, const ObservationWriter* observation_writer,
       util::ConsistentProtoStore* local_aggregate_proto_store,
       util::ConsistentProtoStore* obs_history_proto_store,
-      size_t backfill_days = 0,
-      std::chrono::seconds aggregate_backup_interval = std::chrono::minutes(1),
-      std::chrono::seconds generate_obs_interval = std::chrono::hours(1),
-      std::chrono::seconds gc_interval = kOneDay);
+      const size_t backfill_days = 0,
+      const std::chrono::seconds aggregate_backup_interval =
+          std::chrono::minutes(1),
+      const std::chrono::seconds generate_obs_interval = std::chrono::hours(1),
+      const std::chrono::seconds gc_interval = std::chrono::hours(24));
 
   // Shut down the worker thread before destructing the EventAggregator.
   ~EventAggregator() { ShutDown(); }
@@ -310,13 +303,13 @@ class EventAggregator {
   // Observations are not generated for aggregation windows larger than
   // |kMaxAllowedAggregationWindowSize|.
   Status GenerateUniqueActivesObservations(
-      MetricRef metric_ref, const std::string& report_key,
+      const MetricRef metric_ref, const std::string& report_key,
       const ReportAggregates& report_aggregates, uint32_t num_event_codes,
       uint32_t final_day_index);
 
   // Helper method called by GenerateUniqueActivesObservations() to generate
   // and write a single Observation.
-  Status GenerateSingleUniqueActivesObservation(MetricRef metric_ref,
+  Status GenerateSingleUniqueActivesObservation(const MetricRef metric_ref,
                                                 const ReportDefinition* report,
                                                 uint32_t obs_day_index,
                                                 uint32_t event_code,
@@ -343,20 +336,20 @@ class EventAggregator {
   // Observations are not generated for aggregation windows larger than
   // |kMaxAllowedAggregationWindowSize|.
   Status GeneratePerDeviceNumericObservations(
-      MetricRef metric_ref, const std::string& report_key,
+      const MetricRef metric_ref, const std::string& report_key,
       const ReportAggregates& report_aggregates, uint32_t final_day_index);
 
   // Helper method called by GeneratePerDeviceNumericObservations() to generate
-  // and write a single Observation with value |value|.
+  // and write a single Observation with value |sum|.
   Status GenerateSinglePerDeviceNumericObservation(
-      MetricRef metric_ref, const ReportDefinition* report,
+      const MetricRef metric_ref, const ReportDefinition* report,
       uint32_t obs_day_index, const std::string& component, uint32_t event_code,
-      uint32_t window_size, int64_t value) const;
+      uint32_t window_size, int64_t sum) const;
 
   // Helper method called by GeneratePerDeviceNumericObservations() to generate
   // and write a single ReportParticipationObservation.
   Status GenerateSingleReportParticipationObservation(
-      MetricRef metric_ref, const ReportDefinition* report,
+      const MetricRef metric_ref, const ReportDefinition* report,
       uint32_t obs_day_index) const;
 
   LocalAggregateStore CopyLocalAggregateStore() {

@@ -32,24 +32,6 @@ namespace logger {
 
 namespace {
 
-// Move all items from the |window_size| field to the |aggregation_days| field
-// of each AggregationConfig, preserving the order of the items. We can assume
-// that the |aggregation_days| field is empty if the |window_size| field is
-// nonempty. The caller should hold the mutex protecting the
-// LocalAggregateStore.
-//
-// TODO(pesk): Remove this function once all existing AggregationConfigs have
-// been updated.
-void ConvertWindowSizeToAggregationDaysLocked(LocalAggregateStore* store) {
-  for (auto pair : store->by_report_key()) {
-    auto config = pair.second.mutable_aggregation_config();
-    for (const auto& window_size : config->window_size()) {
-      config->add_aggregation_days(window_size);
-    }
-    config->clear_window_size();
-  }
-}
-
 // Creates an AggregationConfig from a ProjectContext, MetricDefinition, and
 // ReportDefinition and populates the aggregation_config field of a specified
 // ReportAggregates. Also sets the type of the ReportAggregates based on the
@@ -69,55 +51,19 @@ bool PopulateReportAggregates(const ProjectContext& project_context,
       *project_context.GetMetric(metric.id());
   *aggregation_config->mutable_report() = report;
 
-  std::vector<uint32_t> aggregation_days;
-  std::vector<uint32_t> aggregation_hours;
+  std::vector<uint32_t> window_sizes;
   for (const uint32_t window_size : report.window_size()) {
     if (window_size == 0 ||
-        window_size > EventAggregator::kMaxAllowedAggregationDays) {
-      LOG(ERROR) << "Daily windows must contain at least 1 and no more than "
-                 << EventAggregator::kMaxAllowedAggregationDays << " days.";
+        window_size > EventAggregator::kMaxAllowedAggregationWindowSize) {
+      LOG(ERROR) << "Window size must be positive and cannot exceed "
+                 << EventAggregator::kMaxAllowedAggregationWindowSize;
       return false;
     }
-    aggregation_days.push_back(window_size);
+    window_sizes.push_back(window_size);
   }
-  for (const auto& window : report.aggregation_window()) {
-    switch (window.units_case()) {
-      case OnDeviceAggregationWindow::kDays: {
-        uint32_t num_days = window.days();
-        if (num_days == 0 ||
-            num_days > EventAggregator::kMaxAllowedAggregationDays) {
-          LOG(ERROR)
-              << "Daily windows must contain at least 1 and no more than "
-              << EventAggregator::kMaxAllowedAggregationDays << " days.";
-          return false;
-        }
-        aggregation_days.push_back(num_days);
-        break;
-      }
-      case OnDeviceAggregationWindow::kHours: {
-        uint32_t num_hours = window.hours();
-        if (num_hours == 0 ||
-            num_hours > EventAggregator::kMaxAllowedAggregationHours) {
-          LOG(ERROR)
-              << "Hourly windows must contain at least 1 and no more than "
-              << EventAggregator::kMaxAllowedAggregationHours << " hours.";
-          return false;
-        }
-        aggregation_hours.push_back(num_hours);
-        break;
-      }
-      default:
-        LOG(ERROR) << "Invalid OnDeviceAggregationWindow type "
-                   << window.units_case();
-    }
-  }
-  std::sort(aggregation_days.begin(), aggregation_days.end());
-  std::sort(aggregation_hours.begin(), aggregation_hours.end());
-  for (const uint32_t num_days : aggregation_days) {
-    aggregation_config->add_aggregation_days(num_days);
-  }
-  for (const uint32_t num_hours : aggregation_hours) {
-    aggregation_config->add_aggregation_hours(num_hours);
+  std::sort(window_sizes.begin(), window_sizes.end());
+  for (const uint32_t window_size : window_sizes) {
+    aggregation_config->add_window_size(window_size);
   }
 
   switch (report.report_type()) {
@@ -136,8 +82,8 @@ bool PopulateReportAggregates(const ProjectContext& project_context,
   }
 }
 
-// Populates a ReportAggregationKey proto message and then populates a
-// string with the base64 encoding of the serialized proto.
+// Populates a ReportAggregationKey proto message and then populates a string
+// with the base64 encoding of the serialized proto.
 bool PopulateReportKey(uint32_t customer_id, uint32_t project_id,
                        uint32_t metric_id, uint32_t report_id,
                        std::string* key) {
@@ -149,13 +95,12 @@ bool PopulateReportKey(uint32_t customer_id, uint32_t project_id,
   return SerializeToBase64(key_data, key);
 }
 
-// Given a ProjectContext, MetricDefinition, and ReportDefinition and a
-// pointer to the LocalAggregateStore, checks whether a key with the same
-// customer, project, metric, and report ID already exists in the
-// LocalAggregateStore. If not, creates and inserts a new key and value.
-// Returns kInvalidArguments if creation of the key or value fails, and kOK
-// otherwise. The caller should hold the mutex protecting the
-// LocalAggregateStore.
+// Given a ProjectContext, MetricDefinition, and ReportDefinition and a pointer
+// to the LocalAggregateStore, checks whether a key with the same customer,
+// project, metric, and report ID already exists in the LocalAggregateStore. If
+// not, creates and inserts a new key and value. Returns kInvalidArguments if
+// creation of the key or value fails, and kOK otherwise. The caller should hold
+// the mutex protecting the LocalAggregateStore.
 Status MaybeInsertReportConfigLocked(const ProjectContext& project_context,
                                      const MetricDefinition& metric,
                                      const ReportDefinition& report,
@@ -202,8 +147,7 @@ EventAggregator::EventAggregator(
       << "aggregate_backup_interval must be less than or equal to "
          "generate_obs_interval";
   CHECK_LE(aggregate_backup_interval.count(), gc_interval.count())
-      << "aggregate_backup_interval must be less than or equal to "
-         "gc_interval";
+      << "aggregate_backup_interval must be less than or equal to gc_interval";
   CHECK_LE(backfill_days, kMaxAllowedBackfillDays)
       << "backfill_days must be less than or equal to "
       << kMaxAllowedBackfillDays;
@@ -259,8 +203,7 @@ EventAggregator::EventAggregator(
       obs_history_ = AggregatedObservationHistoryStore();
     }
   }
-  clock_ = std::make_unique<SystemClock>();
-  ConvertWindowSizeToAggregationDaysLocked(&(locked->local_aggregate_store));
+  clock_.reset(new SystemClock());
 }
 
 void EventAggregator::Start() {
@@ -577,8 +520,7 @@ void EventAggregator::DoScheduledTasks(
       TimeToDayIndex(current_time_t, MetricDefinition::UTC);
   auto current_day_index_local =
       TimeToDayIndex(current_time_t, MetricDefinition::LOCAL);
-  // Skip the tasks (but do schedule a retry) if either day index is too
-  // small.
+  // Skip the tasks (but do schedule a retry) if either day index is too small.
   uint32_t min_allowed_day_index =
       kMaxAllowedAggregationWindowSize + backfill_days_ + 1;
   bool skip_tasks = (current_day_index_utc < min_allowed_day_index ||
@@ -618,19 +560,19 @@ void EventAggregator::DoScheduledTasks(
   }
 }
 
-////////////////////// GarbageCollect and helper functions
-////////////////////////
+////////////////////// GarbageCollect and helper functions /////////////////////
 
 namespace {
+
 void GarbageCollectUniqueActivesReportAggregates(
-    uint32_t day_index, uint32_t max_aggregation_days, uint32_t backfill_days,
+    uint32_t day_index, uint32_t max_window_size, uint32_t backfill_days,
     UniqueActivesReportAggregates* report_aggregates) {
   auto map_by_event_code = report_aggregates->mutable_by_event_code();
   for (auto event_code = map_by_event_code->begin();
        event_code != map_by_event_code->end();) {
     auto map_by_day = event_code->second.mutable_by_day_index();
     for (auto day = map_by_day->begin(); day != map_by_day->end();) {
-      if (day->first <= day_index - backfill_days - max_aggregation_days) {
+      if (day->first <= day_index - backfill_days - max_window_size) {
         day = map_by_day->erase(day);
       } else {
         ++day;
@@ -645,7 +587,7 @@ void GarbageCollectUniqueActivesReportAggregates(
 }
 
 void GarbageCollectNumericReportAggregates(
-    uint32_t day_index, uint32_t max_aggregation_days, uint32_t backfill_days,
+    uint32_t day_index, uint32_t max_window_size, uint32_t backfill_days,
     PerDeviceNumericAggregates* report_aggregates) {
   auto map_by_component = report_aggregates->mutable_by_component();
   for (auto component = map_by_component->begin();
@@ -655,7 +597,7 @@ void GarbageCollectNumericReportAggregates(
          event_code != map_by_event_code->end();) {
       auto map_by_day = event_code->second.mutable_by_day_index();
       for (auto day = map_by_day->begin(); day != map_by_day->end();) {
-        if (day->first <= day_index - backfill_days - max_aggregation_days) {
+        if (day->first <= day_index - backfill_days - max_window_size) {
           day = map_by_day->erase(day);
         } else {
           ++day;
@@ -684,14 +626,13 @@ Status EventAggregator::GarbageCollect(uint32_t day_index_utc,
   }
   CHECK_LT(day_index_utc, UINT32_MAX);
   CHECK_LT(day_index_local, UINT32_MAX);
-  CHECK_GE(day_index_utc, kMaxAllowedAggregationDays + backfill_days_);
-  CHECK_GE(day_index_local, kMaxAllowedAggregationDays + backfill_days_);
+  CHECK_GE(day_index_utc, kMaxAllowedAggregationWindowSize + backfill_days_);
+  CHECK_GE(day_index_local, kMaxAllowedAggregationWindowSize + backfill_days_);
 
   auto locked = protected_aggregate_store_.lock();
   for (auto pair : locked->local_aggregate_store.by_report_key()) {
     uint32_t day_index;
-    const auto& config = pair.second.aggregation_config();
-    switch (config.metric().time_zone_policy()) {
+    switch (pair.second.aggregation_config().metric().time_zone_policy()) {
       case MetricDefinition::UTC: {
         day_index = day_index_utc;
         break;
@@ -705,36 +646,26 @@ Status EventAggregator::GarbageCollect(uint32_t day_index_utc,
             << "The TimeZonePolicy of this MetricDefinition is invalid.";
         continue;
     }
-    uint32_t max_aggregation_days = 0u;
-    if (config.aggregation_days_size() > 0) {
-      max_aggregation_days =
-          std::max(max_aggregation_days,
-                   config.aggregation_days(config.aggregation_days_size() - 1));
-    } else if (config.aggregation_hours_size() > 0) {
+    if (pair.second.aggregation_config().window_size_size() == 0) {
       LOG_FIRST_N(ERROR, 10)
           << "This ReportDefinition does not have a window size.";
       continue;
     }
-    if (max_aggregation_days > day_index) {
-      LOG_FIRST_N(ERROR, 10)
-          << "The maximum number of aggregation days " << max_aggregation_days
-          << " for this ReportDefinition is out of range.";
-      continue;
-    }
-    // Don't attempt to GC data for past hours on the same day.
-    // TODO(pesk): Handle this case once the LocalAggregateStore knows about
-    // hour indices.
-    if (max_aggregation_days == 0u) {
+    uint32_t max_window_size = pair.second.aggregation_config().window_size(
+        pair.second.aggregation_config().window_size_size() - 1);
+    if (max_window_size == 0u || max_window_size > day_index) {
+      LOG_FIRST_N(ERROR, 10) << "The maximum window size " << max_window_size
+                             << " of this ReportDefinition is out of range.";
       continue;
     }
     // For each ReportAggregates, descend to and iterate over the sub-map of
     // local aggregates keyed by day index. Keep buckets with day indices
-    // greater than |day_index| - |backfill_days_| - |max_aggregation_days|, and
+    // greater than |day_index| - |backfill_days_| - |max_window_size|, and
     // remove all buckets with smaller day indices.
     switch (pair.second.type_case()) {
       case ReportAggregates::kUniqueActivesAggregates: {
         GarbageCollectUniqueActivesReportAggregates(
-            day_index, max_aggregation_days, backfill_days_,
+            day_index, max_window_size, backfill_days_,
             locked->local_aggregate_store.mutable_by_report_key()
                 ->at(pair.first)
                 .mutable_unique_actives_aggregates());
@@ -742,7 +673,7 @@ Status EventAggregator::GarbageCollect(uint32_t day_index_utc,
       }
       case ReportAggregates::kNumericAggregates: {
         GarbageCollectNumericReportAggregates(
-            day_index, max_aggregation_days, backfill_days_,
+            day_index, max_window_size, backfill_days_,
             locked->local_aggregate_store.mutable_by_report_key()
                 ->at(pair.first)
                 .mutable_numeric_aggregates());
@@ -792,20 +723,19 @@ Status EventAggregator::GenerateObservations(uint32_t final_day_index_utc,
     }
 
     const auto& report = config.report();
-    // Don't attempt to generate observations for this report if it only has
-    // hourly aggregation windows.
-    // TODO(pesk): generate hourly observations once the LocalAggregateStore
-    // knows about hour indices.
-    if (config.aggregation_days_size() == 0u) {
+    // PopulateReportAggregates has checked that there is at least one window
+    // size and that all window sizes are positive and <=
+    // kMaxAllowedAggregationWindowSize, and has sorted the elements of
+    // config.window_size() in increasing order.
+    if (config.window_size_size() == 0u) {
+      LOG_FIRST_N(ERROR, 10) << "This ReportDefinition has no window_size.";
       continue;
     }
-    // Aggregation days have already been sorted in increasing order.
-    uint32_t max_aggregation_days =
-        config.aggregation_days(config.aggregation_days_size() - 1);
-    if (max_aggregation_days == 0u || max_aggregation_days > final_day_index) {
-      LOG_FIRST_N(ERROR, 10)
-          << "The number of aggregation days " << max_aggregation_days
-          << " of this ReportDefinition is out of range.";
+    uint32_t max_window_size =
+        config.window_size(config.window_size_size() - 1);
+    if (max_window_size == 0u || max_window_size > final_day_index) {
+      LOG_FIRST_N(ERROR, 10) << "The maximum window size " << max_window_size
+                             << " of this ReportDefinition is out of range.";
       continue;
     }
     switch (metric.metric_type()) {
@@ -853,18 +783,18 @@ Status EventAggregator::GenerateObservations(uint32_t final_day_index_utc,
   return kOK;
 }
 
-////////// GenerateUniqueActivesObservations and helper methods
-///////////////////
+////////// GenerateUniqueActivesObservations and helper methods ////////////////
 
 namespace {
+
 // Given the set of daily aggregates for a fixed event code, and the size and
 // end date of an aggregation window, returns the first day index within that
 // window on which the event code occurred. Returns 0 if the event code did
 // not occur within the window.
 uint32_t FirstActiveDayIndexInWindow(const DailyAggregates& daily_aggregates,
                                      uint32_t obs_day_index,
-                                     uint32_t aggregation_days) {
-  for (uint32_t day_index = obs_day_index - aggregation_days + 1;
+                                     uint32_t window_size) {
+  for (uint32_t day_index = obs_day_index - window_size + 1;
        day_index <= obs_day_index; day_index++) {
     auto day_aggregate = daily_aggregates.by_day_index().find(day_index);
     if (day_aggregate != daily_aggregates.by_day_index().end() &&
@@ -880,16 +810,16 @@ uint32_t FirstActiveDayIndexInWindow(const DailyAggregates& daily_aggregates,
 // of an aggregation window, returns true if the occurrence falls within
 // the window and false if not.
 bool IsActivityInWindow(uint32_t active_day_index, uint32_t obs_day_index,
-                        uint32_t aggregation_days) {
+                        uint32_t window_size) {
   return (active_day_index <= obs_day_index &&
-          active_day_index > obs_day_index - aggregation_days);
+          active_day_index > obs_day_index - window_size);
 }
 
 }  // namespace
 
 uint32_t EventAggregator::UniqueActivesLastGeneratedDayIndex(
     const std::string& report_key, uint32_t event_code,
-    uint32_t aggregation_days) const {
+    uint32_t window_size) const {
   auto report_history = obs_history_.by_report_key().find(report_key);
   if (report_history == obs_history_.by_report_key().end()) {
     return 0u;
@@ -902,7 +832,7 @@ uint32_t EventAggregator::UniqueActivesLastGeneratedDayIndex(
     return 0u;
   }
   auto window_size_history =
-      event_code_history->second.by_window_size().find(aggregation_days);
+      event_code_history->second.by_window_size().find(window_size);
   if (window_size_history ==
       event_code_history->second.by_window_size().end()) {
     return 0u;
@@ -912,11 +842,10 @@ uint32_t EventAggregator::UniqueActivesLastGeneratedDayIndex(
 
 Status EventAggregator::GenerateSingleUniqueActivesObservation(
     const MetricRef metric_ref, const ReportDefinition* report,
-    uint32_t obs_day_index, uint32_t event_code, uint32_t aggregation_days,
+    uint32_t obs_day_index, uint32_t event_code, uint32_t window_size,
     bool was_active) const {
   auto encoder_result = encoder_->EncodeUniqueActivesObservation(
-      metric_ref, report, obs_day_index, event_code, was_active,
-      aggregation_days);
+      metric_ref, report, obs_day_index, event_code, was_active, window_size);
   if (encoder_result.status != kOK) {
     return encoder_result.status;
   }
@@ -951,20 +880,21 @@ Status EventAggregator::GenerateUniqueActivesObservations(
     bool found_event_code =
         (daily_aggregates !=
          report_aggregates.unique_actives_aggregates().by_event_code().end());
-    for (uint32_t aggregation_days :
-         report_aggregates.aggregation_config().aggregation_days()) {
-      // Skip any aggregation window larger than kMaxAllowedAggregationDays.
-      if (aggregation_days > kMaxAllowedAggregationDays) {
+    for (uint32_t window_size :
+         report_aggregates.aggregation_config().report().window_size()) {
+      // Skip any window size larger than
+      // kMaxAllowedAggregationWindowSize.
+      if (window_size > kMaxAllowedAggregationWindowSize) {
         LOG(WARNING) << "GenerateUniqueActivesObservations ignoring a window "
                         "size exceeding the maximum allowed value";
         continue;
       }
       // Find the earliest day index for which an Observation has not yet
-      // been generated for this report, event code, and aggregation window. If
+      // been generated for this report, event code, and window size. If
       // that day index is later than |final_day_index|, no Observation is
       // generated on this invocation.
       auto last_gen = UniqueActivesLastGeneratedDayIndex(report_key, event_code,
-                                                         aggregation_days);
+                                                         window_size);
       auto first_day_index = std::max(last_gen + 1, backfill_period_start);
       // The latest day index on which |event_type| is known to have
       // occurred, so far. This value will be updated as we search
@@ -985,40 +915,38 @@ Status EventAggregator::GenerateUniqueActivesObservations(
           // Observation of activity or inactivity depending on the result of
           // the search.
           if (IsActivityInWindow(active_day_index, obs_day_index,
-                                 aggregation_days)) {
+                                 window_size)) {
             was_active = true;
           } else {
             active_day_index = FirstActiveDayIndexInWindow(
-                daily_aggregates->second, obs_day_index, aggregation_days);
+                daily_aggregates->second, obs_day_index, window_size);
             was_active = IsActivityInWindow(active_day_index, obs_day_index,
-                                            aggregation_days);
+                                            window_size);
           }
         }
         auto status = GenerateSingleUniqueActivesObservation(
             metric_ref, &report_aggregates.aggregation_config().report(),
-            obs_day_index, event_code, aggregation_days, was_active);
+            obs_day_index, event_code, window_size, was_active);
         if (status != kOK) {
           return status;
         }
         // Update |obs_history_| with the latest date of Observation
-        // generation for this report, event code, and number of aggregation
-        // days.
+        // generation for this report, event code, and window size.
         (*(*(*obs_history_.mutable_by_report_key())[report_key]
                 .mutable_unique_actives_history()
                 ->mutable_by_event_code())[event_code]
-              .mutable_by_window_size())[aggregation_days] = obs_day_index;
+              .mutable_by_window_size())[window_size] = obs_day_index;
       }
     }
   }
   return kOK;
 }
 
-////////// GeneratePerDeviceNumericObservations and helper methods
-////////////////
+////////// GeneratePerDeviceNumericObservations and helper methods /////////////
 
 uint32_t EventAggregator::PerDeviceNumericLastGeneratedDayIndex(
     const std::string& report_key, const std::string& component,
-    uint32_t event_code, uint32_t aggregation_days) const {
+    uint32_t event_code, uint32_t window_size) const {
   const auto& report_history = obs_history_.by_report_key().find(report_key);
   if (report_history == obs_history_.by_report_key().end()) {
     return 0u;
@@ -1040,7 +968,7 @@ uint32_t EventAggregator::PerDeviceNumericLastGeneratedDayIndex(
     return 0u;
   }
   const auto& window_size_history =
-      event_code_history->second.by_window_size().find(aggregation_days);
+      event_code_history->second.by_window_size().find(window_size);
   if (window_size_history ==
       event_code_history->second.by_window_size().end()) {
     return 0u;
@@ -1060,10 +988,10 @@ uint32_t EventAggregator::ReportParticipationLastGeneratedDayIndex(
 Status EventAggregator::GenerateSinglePerDeviceNumericObservation(
     const MetricRef metric_ref, const ReportDefinition* report,
     uint32_t obs_day_index, const std::string& component, uint32_t event_code,
-    uint32_t aggregation_days, int64_t value) const {
+    uint32_t window_size, int64_t value) const {
   auto encoder_result = encoder_->EncodePerDeviceNumericObservation(
       metric_ref, report, obs_day_index, component,
-      UnpackEventCodesProto(event_code), value, aggregation_days);
+      UnpackEventCodesProto(event_code), value, window_size);
   if (encoder_result.status != kOK) {
     return encoder_result.status;
   }
@@ -1119,45 +1047,42 @@ Status EventAggregator::GeneratePerDeviceNumericObservations(
       const auto& event_code_aggregates = event_code_pair.second;
       // Populate a helper map keyed by day indices which belong to the range
       // [|backfill_period_start|, |final_day_index|]. The value at a day
-      // index is the list of aggregation windows, in increasing size order, for
-      // which an Observation should be generated for that day index.
-      std::map<uint32_t, std::vector<uint32_t>> aggregation_windows_by_obs_day;
-      for (auto aggregation_days :
-           report_aggregates.aggregation_config().aggregation_days()) {
+      // index is the list of window sizes, in increasing order, for which an
+      // Observation should be generated for that day index.
+      std::map<uint32_t, std::vector<uint32_t>> window_sizes_by_obs_day;
+      for (auto window_size :
+           report_aggregates.aggregation_config().window_size()) {
         auto last_gen = PerDeviceNumericLastGeneratedDayIndex(
-            report_key, component, event_code, aggregation_days);
+            report_key, component, event_code, window_size);
         auto first_day_index = std::max(last_gen + 1, backfill_period_start);
         for (auto obs_day_index = first_day_index;
              obs_day_index <= final_day_index; obs_day_index++) {
-          aggregation_windows_by_obs_day[obs_day_index].push_back(
-              aggregation_days);
+          window_sizes_by_obs_day[obs_day_index].push_back(window_size);
         }
       }
       // Iterate over the day indices |obs_day_index| for which we might need
       // to generate an Observation. For each day index, generate an
-      // Observation for each needed aggregation window.
+      // Observation for each needed window size.
       //
-      // More precisely, for each needed aggregation window, iterate over the
-      // days within that window. If at least one numeric event was logged
-      // during the window, compute the aggregate of the numeric values over the
-      // window and generate a PerDeviceNumericObservation. Whether or not a
-      // numeric event was found, update the AggregatedObservationHistory for
-      // this report, component, event code, and window size with
-      // |obs_day_index| as the most recent date of Observation generation.
-      // This reflects the fact that all needed Observations were generated
-      // for the window ending on that date.
+      // More precisely, for each needed window size, iterate over the days
+      // within that window. If at least one numeric event was logged during the
+      // window, compute the aggregate of the numeric values over the window and
+      // generate a PerDeviceNumericObservation. Whether or not a numeric event
+      // was found, update the AggregatedObservationHistory for this report,
+      // component, event code, and window size with |obs_day_index| as the most
+      // recent date of Observation generation. This reflects the fact that all
+      // needed Observations were generated for the window ending on that date.
       for (auto obs_day_index = backfill_period_start;
            obs_day_index <= final_day_index; obs_day_index++) {
-        const auto& aggregation_windows =
-            aggregation_windows_by_obs_day.find(obs_day_index);
-        if (aggregation_windows == aggregation_windows_by_obs_day.end()) {
+        const auto& window_sizes = window_sizes_by_obs_day.find(obs_day_index);
+        if (window_sizes == window_sizes_by_obs_day.end()) {
           continue;
         }
         bool found_value_for_window = false;
         int64_t window_aggregate = 0;
         uint32_t num_days = 0;
-        for (auto aggregation_days : aggregation_windows->second) {
-          while (num_days < aggregation_days) {
+        for (auto window_size : window_sizes->second) {
+          while (num_days < window_size) {
             bool found_value_for_day = false;
             const auto& day_aggregates =
                 event_code_aggregates.by_day_index().find(obs_day_index -
@@ -1206,7 +1131,7 @@ Status EventAggregator::GeneratePerDeviceNumericObservations(
           if (found_value_for_window) {
             auto status = GenerateSinglePerDeviceNumericObservation(
                 metric_ref, &report_aggregates.aggregation_config().report(),
-                obs_day_index, component, event_code, aggregation_days,
+                obs_day_index, component, event_code, window_size,
                 window_aggregate);
             if (status != kOK) {
               return status;
@@ -1219,7 +1144,7 @@ Status EventAggregator::GeneratePerDeviceNumericObservations(
                     .mutable_per_device_numeric_history()
                     ->mutable_by_component())[component]
                   .mutable_by_event_code())[event_code]
-                .mutable_by_window_size())[aggregation_days] = obs_day_index;
+                .mutable_by_window_size())[window_size] = obs_day_index;
         }
       }
     }
