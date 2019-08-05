@@ -160,6 +160,7 @@ source_set("event_aggregator") {
     ":status",
     "$cobalt_root:cobalt_proto",
     "$cobalt_root:logging",
+    "$cobalt_root/util:protected_fields",
     "$cobalt_root/algorithms/rappor:rappor_encoder",
     "$cobalt_root/config:cobalt_registry_proto",
     "$cobalt_root/config:packed_event_codes",
@@ -230,6 +231,7 @@ source_set("channel_mapper") {
 
   public_deps = [
     "$cobalt_root:logging",
+    "$cobalt_root/util:protected_fields",
     "$cobalt_root/config:cobalt_registry_proto",
   ]
 }
