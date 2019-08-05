@@ -164,6 +164,7 @@ source_set("event_aggregator") {
     "$cobalt_root/src/config:cobalt_registry_proto",
     "$cobalt_root/src/config:packed_event_codes",
     "$cobalt_root/util:consistent_proto_store",
+    "$cobalt_root/util:protected_fields",
     "$cobalt_root/util:proto_util",
   ]
 }

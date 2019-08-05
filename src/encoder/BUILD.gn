@@ -89,6 +89,7 @@ source_set("observation_store") {
     ":observation_store_update_recipient",
     "$cobalt_root/src/logger:internal_metrics",
     "$cobalt_root/src/logger:logger_interface",
+    "$cobalt_root/util:protected_fields",
   ]
   public_deps = [
     "$cobalt_root:cobalt_proto",
