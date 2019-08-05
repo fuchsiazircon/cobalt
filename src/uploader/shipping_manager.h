@@ -154,6 +154,9 @@ class ShippingManager : public ObservationStoreUpdateRecipient {
   // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
   util::EncryptedMessageMaker* encrypt_to_shuffler_;
 
+  // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
+  util::EncryptedMessageMaker* encrypt_to_analyzer_;
+
  private:
   // The background worker thread that runs the method "Run()."
   std::thread worker_thread_;
