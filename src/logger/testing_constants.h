@@ -176,26 +176,32 @@ constexpr MetricReportId kDeviceBootsMetricReportId =
     MetricReportId(kDeviceBootsMetricId, kDeviceBootsUniqueDevicesReportId);
 constexpr MetricReportId kFeaturesActiveMetricReportId =
     MetricReportId(kFeaturesActiveMetricId, kFeaturesActiveUniqueDevicesReportId);
-constexpr MetricReportId kNetworkActivityMetricReportId =
-    MetricReportId(kNetworkActivityMetricId, kNetworkActivityUniqueDevicesReportId);
+constexpr MetricReportId kNetworkActivityWindowSizeMetricReportId =
+    MetricReportId(kNetworkActivityMetricId, kNetworkActivityUniqueDevicesWindowSizeReportId);
+constexpr MetricReportId kNetworkActivityAggregationWindowMetricReportId = MetricReportId(
+    kNetworkActivityMetricId, kNetworkActivityUniqueDevicesAggregationWindowReportId);
 
 // Expected parameters of the locally aggregated reports in this registry
 const ExpectedAggregationParams kExpectedAggregationParams = {
-    21,
+    30,
 
-    {kDeviceBootsMetricReportId, kFeaturesActiveMetricReportId, kNetworkActivityMetricReportId},
+    {kDeviceBootsMetricReportId, kFeaturesActiveMetricReportId,
+     kNetworkActivityWindowSizeMetricReportId, kNetworkActivityAggregationWindowMetricReportId},
 
     {{kDeviceBootsMetricReportId, 2},
      {kFeaturesActiveMetricReportId, 10},
-     {kNetworkActivityMetricReportId, 9}},
+     {kNetworkActivityWindowSizeMetricReportId, 9},
+     {kNetworkActivityAggregationWindowMetricReportId, 9}},
 
     {{kDeviceBootsMetricReportId, 2},
      {kFeaturesActiveMetricReportId, 5},
-     {kNetworkActivityMetricReportId, 3}},
+     {kNetworkActivityWindowSizeMetricReportId, 3},
+     {kNetworkActivityAggregationWindowMetricReportId, 3}},
 
     {{kDeviceBootsMetricReportId, {1}},
      {kFeaturesActiveMetricReportId, {7, 30}},
-     {kNetworkActivityMetricReportId, {1, 7, 30}}}};
+     {kNetworkActivityWindowSizeMetricReportId, {1, 7, 30}},
+     {kNetworkActivityAggregationWindowMetricReportId, {1, 7, 30}}}};
 
 }  // namespace unique_actives
 

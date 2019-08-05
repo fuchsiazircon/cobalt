@@ -652,17 +652,17 @@ class EventAggregatorTest : public ::testing::Test {
     EXPECT_GE(day_last_garbage_collected_, backfill_days)
         << "The day index of last garbage collection must be larger than "
            "the number of backfill days.";
-    uint32_t max_window_size = 1;
-    for (uint32_t window_size : config.report().window_size()) {
-      if (window_size > max_window_size) {
-        max_window_size = window_size;
+    uint32_t max_aggregation_days = 1;
+    for (uint32_t aggregation_days : config.aggregation_days()) {
+      if (aggregation_days > max_aggregation_days) {
+        max_aggregation_days = aggregation_days;
       }
     }
-    if (day_last_garbage_collected_ - backfill_days < (max_window_size + 1)) {
+    if (day_last_garbage_collected_ - backfill_days < (max_aggregation_days + 1)) {
       return day_store_created_ - backfill_days;
     }
-    return (day_store_created_ < (day_last_garbage_collected_ - max_window_size + 1))
-               ? (day_last_garbage_collected_ - backfill_days - max_window_size + 1)
+    return (day_store_created_ < (day_last_garbage_collected_ - max_aggregation_days + 1))
+               ? (day_last_garbage_collected_ - backfill_days - max_aggregation_days + 1)
                : day_store_created_ - backfill_days;
   }
 
@@ -895,7 +895,7 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigsWithSameKey) {
   // aggregated reports in the union of the unique_actives and
   // unique_actives_noise_free registries.
   auto local_aggregate_store = CopyLocalAggregateStore();
-  EXPECT_EQ(4u, local_aggregate_store.by_report_key().size());
+  EXPECT_EQ(5u, local_aggregate_store.by_report_key().size());
   // The MetricReportId |kFeaturesActiveMetricReportId| appears in both
   // registries. The associated ReportAggregationKeys are identical, but the
   // FeaturesActive_UniqueDevices reports in the two registries have different
@@ -1075,8 +1075,12 @@ TEST_F(UniqueActivesEventAggregatorTest, LogEvents) {
                                          day_index, 0u, &logged_activity));
     EXPECT_EQ(kOK, LogUniqueActivesEvent(testing::unique_actives::kFeaturesActiveMetricReportId,
                                          day_index, 4u, &logged_activity));
-    EXPECT_EQ(kOK, LogUniqueActivesEvent(testing::unique_actives::kNetworkActivityMetricReportId,
-                                         day_index, 1u, &logged_activity));
+    EXPECT_EQ(kOK, LogUniqueActivesEvent(
+                       testing::unique_actives::kNetworkActivityWindowSizeMetricReportId, day_index,
+                       1u, &logged_activity));
+    EXPECT_EQ(kOK, LogUniqueActivesEvent(
+                       testing::unique_actives::kNetworkActivityAggregationWindowMetricReportId,
+                       day_index, 1u, &logged_activity));
     EXPECT_TRUE(CheckUniqueActivesAggregates(logged_activity, day_index));
     AdvanceClock(kDay);
   }
@@ -1122,7 +1126,7 @@ TEST_F(UniqueActivesEventAggregatorTest, GarbageCollect) {
 // collection.
 //
 // For 35 days, logs 2 events each day for the NetworkActivity_UniqueDevices
-// report and 2 events for the FeaturesActive_UniqueDevices report, all
+// reports and 2 events for the FeaturesActive_UniqueDevices report, all
 // with event code 0.
 //
 // Each day, calls GenerateObservations() with the day index of the previous
@@ -1141,8 +1145,12 @@ TEST_F(UniqueActivesEventAggregatorTest, GenerateObservations) {
                                             testing::unique_actives::kExpectedAggregationParams,
                                             observation_store_.get(), update_recipient_.get()));
     for (int i = 0; i < 2; i++) {
-      EXPECT_EQ(kOK, LogUniqueActivesEvent(testing::unique_actives::kNetworkActivityMetricReportId,
-                                           day_index, 0u));
+      EXPECT_EQ(kOK, LogUniqueActivesEvent(
+                         testing::unique_actives::kNetworkActivityWindowSizeMetricReportId,
+                         day_index, 0u));
+      EXPECT_EQ(kOK, LogUniqueActivesEvent(
+                         testing::unique_actives::kNetworkActivityAggregationWindowMetricReportId,
+                         day_index, 0u));
       EXPECT_EQ(kOK, LogUniqueActivesEvent(testing::unique_actives::kFeaturesActiveMetricReportId,
                                            day_index, 0u));
     }
@@ -1162,7 +1170,7 @@ TEST_F(UniqueActivesEventAggregatorTest, GenerateObservations) {
 // LocalAggregateStore is garbage-collected each day.
 //
 // For 35 days, logs 2 events each day for the NetworkActivity_UniqueDevices
-// report and 2 events for the FeaturesActive_UniqueDevices report, all
+// reports and 2 events for the FeaturesActive_UniqueDevices report, all
 // with event code 0.
 //
 // Each day following the first day, calls GenerateObservations() and then
@@ -1183,8 +1191,12 @@ TEST_F(UniqueActivesEventAggregatorTest, GenerateObservationsWithGc) {
                                             observation_store_.get(), update_recipient_.get()));
     EXPECT_EQ(kOK, GarbageCollect(day_index));
     for (int i = 0; i < 2; i++) {
-      EXPECT_EQ(kOK, LogUniqueActivesEvent(testing::unique_actives::kNetworkActivityMetricReportId,
-                                           day_index, 0u));
+      EXPECT_EQ(kOK, LogUniqueActivesEvent(
+                         testing::unique_actives::kNetworkActivityWindowSizeMetricReportId,
+                         day_index, 0u));
+      EXPECT_EQ(kOK, LogUniqueActivesEvent(
+                         testing::unique_actives::kNetworkActivityAggregationWindowMetricReportId,
+                         day_index, 0u));
       EXPECT_EQ(kOK, LogUniqueActivesEvent(testing::unique_actives::kFeaturesActiveMetricReportId,
                                            day_index, 0u));
     }
@@ -1209,7 +1221,7 @@ TEST_F(UniqueActivesEventAggregatorTest, GenerateObservationsWithGc) {
 //
 // Logging pattern:
 // For 35 days, logs 2 events each day for the
-// NetworkActivity_UniqueDevices report and 2 events for the
+// NetworkActivity_UniqueDevices reports and 2 events for the
 // FeaturesActive_UniqueDevices report, all with event code 0.
 //
 // Observation generation pattern:
@@ -1233,8 +1245,12 @@ TEST_F(UniqueActivesEventAggregatorTest, GenerateObservationsWithBackfill) {
   for (int offset = 0; offset < 35; offset++) {
     auto day_index = CurrentDayIndex();
     for (int i = 0; i < 2; i++) {
-      EXPECT_EQ(kOK, LogUniqueActivesEvent(testing::unique_actives::kNetworkActivityMetricReportId,
-                                           day_index, 0u));
+      EXPECT_EQ(kOK, LogUniqueActivesEvent(
+                         testing::unique_actives::kNetworkActivityWindowSizeMetricReportId,
+                         day_index, 0u));
+      EXPECT_EQ(kOK, LogUniqueActivesEvent(
+                         testing::unique_actives::kNetworkActivityAggregationWindowMetricReportId,
+                         day_index, 0u));
       EXPECT_EQ(kOK, LogUniqueActivesEvent(testing::unique_actives::kFeaturesActiveMetricReportId,
                                            day_index, 0u));
     }
@@ -1278,7 +1294,7 @@ TEST_F(UniqueActivesEventAggregatorTest, GenerateObservationsWithBackfill) {
 //
 // Logging pattern:
 // For 35 days, logs 2 events each day for the
-// NetworkActivity_UniqueDevices report and 2 events for the
+// NetworkActivity_UniqueDevices reports and 2 events for the
 // FeaturesActive_Unique_Devices report, all with event code 0.
 //
 // Observation generation pattern:
@@ -1304,8 +1320,12 @@ TEST_F(UniqueActivesEventAggregatorTest, GenerateObservationsWithBackfillAndGc) 
   for (int offset = 0; offset < num_days; offset++) {
     auto day_index = CurrentDayIndex();
     for (int i = 0; i < 2; i++) {
-      EXPECT_EQ(kOK, LogUniqueActivesEvent(testing::unique_actives::kNetworkActivityMetricReportId,
-                                           day_index, 0u));
+      EXPECT_EQ(kOK, LogUniqueActivesEvent(
+                         testing::unique_actives::kNetworkActivityWindowSizeMetricReportId,
+                         day_index, 0u));
+      EXPECT_EQ(kOK, LogUniqueActivesEvent(
+                         testing::unique_actives::kNetworkActivityAggregationWindowMetricReportId,
+                         day_index, 0u));
       EXPECT_EQ(kOK, LogUniqueActivesEvent(testing::unique_actives::kFeaturesActiveMetricReportId,
                                            day_index, 0u));
     }
