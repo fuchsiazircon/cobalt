@@ -14,12 +14,16 @@
 #include "src/lib/util/maybe_encrypted.h"
 #include "src/logger/logger_interface.h"
 #include "src/logging.h"
+#include "src/observation_store/observation_store_reader_interface.h"
 #include "src/pb/envelope.pb.h"
 #include "src/pb/observation.pb.h"
 #include "src/pb/observation_batch.pb.h"
 
 namespace cobalt {
 namespace encoder {
+
+using ObservationMap = std::map<std::unique_ptr<ObservationMetadata>,
+                                std::vector<std::unique_ptr<util::MaybeEncrypted<Observation2>>>>;
 
 // ObservationStoreWriterInterface is an abstract interface to a store
 // of Observations, to be used by code that writes to this store. This is
@@ -78,12 +82,12 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // Envelope. When EnvelopeHolder is deleted, the underlying data storage for
   // the owned Envelope will be deleted. The ObservationStore considers the
   // envelopes owned by EnvelopeHolders to no longer be in the store.
-  class EnvelopeHolder {
+  class EnvelopeHolder : public storage::observation::BatchedObservations {
    public:
     EnvelopeHolder() = default;
 
     // When this EnvelopeHolder is deleted, the underlying data will be deleted.
-    virtual ~EnvelopeHolder() = default;
+    ~EnvelopeHolder() override = default;
 
     // MergeWith takes posession of the Envelope owned by |other| and merges
     // that EnvelopeHolder's underlying data with that of its own. After the
@@ -91,10 +95,9 @@ class ObservationStore : public ObservationStoreWriterInterface {
     // without deleting any underlying data.
     virtual void MergeWith(std::unique_ptr<EnvelopeHolder> other) = 0;
 
-    // Returns a const reference to the Envelope owned by this EnvelopeHolder.
-    // This is not necessarily a cheap operation and may involve reading from
-    // disk.
-    virtual const Envelope& GetEnvelope() = 0;
+    // Returns a const reference to the ObservationMap owned by this EnvelopeHolder.
+    // This is not necessarily a cheap operation and may involve reading from disk.
+    const ObservationMap& GetObservations();
 
     // Returns an estimated size on the wire of the resulting Envelope owned by
     // thes EnvelopeHolder.
@@ -103,6 +106,9 @@ class ObservationStore : public ObservationStoreWriterInterface {
    private:
     EnvelopeHolder(const EnvelopeHolder&) = delete;
     EnvelopeHolder& operator=(const EnvelopeHolder&) = delete;
+
+    bool observation_map_created_;
+    ObservationMap observation_map_;
   };
 
   // max_bytes_per_observation. AddEncryptedObservation() will return
