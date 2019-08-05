@@ -125,3 +125,13 @@ static_library("proto_util") {
     "//third_party/protobuf:protobuf_lite",
   ]
 }
+
+source_set("maybe_encrypted") {
+  sources = [
+    "maybe_encrypted.h",
+  ]
+
+  deps = [
+    ":encrypted_message_util",
+  ]
+}
