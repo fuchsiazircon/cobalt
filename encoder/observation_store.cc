@@ -28,6 +28,27 @@ ObservationStore::ObservationStore(size_t max_bytes_per_observation, size_t max_
   CHECK_LE(0, max_bytes_per_envelope_);
 }
 
+const ObservationMap &ObservationStore::EnvelopeHolder::GetObservations() {
+  if (observation_map_created_) {
+    return observation_map_;
+  }
+
+  observation_map_.clear();
+
+  for (const auto &batch : GetEnvelope().batch()) {
+    std::vector<std::unique_ptr<util::MaybeEncrypted<Observation2>>> observations;
+    for (const auto &obs : batch.encrypted_observation()) {
+      observations.push_back(std::make_unique<util::MaybeEncrypted<Observation2>>(
+          std::make_unique<EncryptedMessage>(obs)));
+    }
+    observation_map_[std::make_unique<ObservationMetadata>(batch.meta_data())] =
+        std::move(observations);
+  }
+
+  observation_map_created_ = true;
+  return observation_map_;
+}
+
 bool ObservationStore::IsAlmostFull() const { return Size() > almost_full_threshold_; }
 
 std::string ObservationStore::StatusDebugString(StoreStatus status) {

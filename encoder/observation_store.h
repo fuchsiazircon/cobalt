@@ -12,12 +12,18 @@
 #include <vector>
 
 #include "./envelope.pb.h"
+#include "./logging.h"
 #include "./observation.pb.h"
 #include "./observation_batch.pb.h"
 #include "logger/logger_interface.h"
+#include "storage/observation/observation_store_reader_interface.h"
+#include "util/maybe_encrypted.h"
 
 namespace cobalt {
 namespace encoder {
+
+using ObservationMap = std::map<std::unique_ptr<ObservationMetadata>,
+                                std::vector<std::unique_ptr<util::MaybeEncrypted<Observation2>>>>;
 
 // ObservationStoreWriterInterface is an abstract interface to a store
 // of Observations, to be used by code that writes to this store. This is
@@ -39,6 +45,18 @@ class ObservationStoreWriterInterface {
     kWriteFailed,
   };
 
+  virtual StoreStatus StoreObservation(
+      std::unique_ptr<util::MaybeEncrypted<Observation2>> observation,
+      std::unique_ptr<ObservationMetadata> metadata) {
+    if (auto message = observation->take_encrypted()) {
+      return AddEncryptedObservation(std::move(message), std::move(metadata));
+    }
+    LOG(INFO)
+        << "ObservationStoreWriterInterface cannot support storing unencrypted observations yet";
+    return kWriteFailed;
+  }
+
+ private:
   virtual StoreStatus AddEncryptedObservation(std::unique_ptr<EncryptedMessage> message,
                                               std::unique_ptr<ObservationMetadata> metadata) = 0;
 };
@@ -82,6 +100,10 @@ class ObservationStore : public ObservationStoreWriterInterface {
     // disk.
     virtual const Envelope& GetEnvelope() = 0;
 
+    // Returns a const reference to the ObservationMap owned by this EnvelopeHolder.
+    // This is not necessarily a cheap operation and may involve reading from disk.
+    const ObservationMap& GetObservations();
+
     // Returns an estimated size on the wire of the resulting Envelope owned by
     // thes EnvelopeHolder.
     virtual size_t Size() = 0;
@@ -89,6 +111,9 @@ class ObservationStore : public ObservationStoreWriterInterface {
    private:
     EnvelopeHolder(const EnvelopeHolder&) = delete;
     EnvelopeHolder& operator=(const EnvelopeHolder&) = delete;
+
+    bool observation_map_created_;
+    ObservationMap observation_map_;
   };
 
   // max_bytes_per_observation. AddEncryptedObservation() will return
