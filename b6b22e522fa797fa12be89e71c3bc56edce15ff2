@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00fa5573_6acc28e3",
+        "filename": "setup.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-05T22:31:16Z",
+      "side": 1,
+      "message": "Zach I think we can get rid of most of this script. I don\u0027t think we need this bit, do you?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 4
+      },
+      "revId": "b6b22e522fa797fa12be89e71c3bc56edce15ff2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "351c4d1d_7d9a128d",
+        "filename": "setup.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-05T22:31:16Z",
+      "side": 1,
+      "message": "Do we still need to do this? Does Fuchsia need protoc-gen-go? (If you don\u0027t know, that\u0027s fine.)",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 40
+      },
+      "revId": "b6b22e522fa797fa12be89e71c3bc56edce15ff2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
