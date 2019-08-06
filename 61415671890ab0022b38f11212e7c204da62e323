@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5cb2c9b2_246beeb0",
+        "filename": "build/config/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-08-06T18:49:30Z",
+      "side": 1,
+      "message": "This was copied from fuchsia, I\u0027m honestly not sure what the explanation is.",
+      "parentUuid": "2c730154_3f96774a",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 18
+      },
+      "revId": "61415671890ab0022b38f11212e7c204da62e323",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39315890_64802e8a",
         "filename": "build/config/BUILD.gn",
         "patchSetId": 10
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "87f3b5da_686319ad",
+        "filename": "build/config/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-08-06T18:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39315890_64802e8a",
+      "range": {
+        "startLine": 120,
+        "startChar": 42,
+        "endLine": 120,
+        "endChar": 69
+      },
+      "revId": "61415671890ab0022b38f11212e7c204da62e323",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04149a3c_20cd12c8",
         "filename": "third_party/grpc",
         "patchSetId": 10
@@ -68,6 +116,30 @@
       "revId": "61415671890ab0022b38f11212e7c204da62e323",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5401a94b_e3f02870",
+        "filename": "third_party/grpc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-08-06T18:49:30Z",
+      "side": 1,
+      "message": "Yes, the version we had had build warnings that made turning on warnings impossible.",
+      "parentUuid": "04149a3c_20cd12c8",
+      "range": {
+        "startLine": 1,
+        "startChar": 18,
+        "endLine": 1,
+        "endChar": 24
+      },
+      "revId": "61415671890ab0022b38f11212e7c204da62e323",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
