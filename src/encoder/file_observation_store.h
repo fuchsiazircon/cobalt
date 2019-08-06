@@ -14,9 +14,9 @@
 #include <unordered_map>
 #include <vector>
 
-#include "encoder/envelope_maker.h"
-#include "encoder/observation_store.h"
 #include "logger/internal_metrics.h"
+#include "src/encoder/envelope_maker.h"
+#include "src/encoder/observation_store.h"
 #include "third_party/protobuf/src/google/protobuf/io/zero_copy_stream_impl.h"
 #include "third_party/statusor/statusor.h"
 #include "util/file_system.h"
