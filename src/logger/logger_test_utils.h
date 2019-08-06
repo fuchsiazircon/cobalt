@@ -14,10 +14,10 @@
 #include <vector>
 
 #include "./gtest.h"
-#include "logger/fake_logger.h"
-#include "logger/local_aggregation.pb.h"
-#include "logger/logger_interface.h"
-#include "logger/project_context.h"
+#include "src/logger/fake_logger.h"
+#include "src/logger/local_aggregation.pb.h"
+#include "src/logger/logger_interface.h"
+#include "src/logger/project_context.h"
 #include "src/observation_store/observation_store.h"
 #include "src/observation_store/observation_store_update_recipient.h"
 #include "src/registry/project_configs.h"
