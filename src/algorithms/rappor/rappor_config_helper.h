@@ -7,8 +7,8 @@
 
 #include <string>
 
-#include "config/metric_definition.pb.h"
-#include "config/report_definition.pb.h"
+#include "src/config/metric_definition.pb.h"
+#include "src/config/report_definition.pb.h"
 
 namespace cobalt {
 namespace rappor {

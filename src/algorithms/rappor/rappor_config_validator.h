@@ -21,7 +21,7 @@
 #include <vector>
 
 #include "./observation.pb.h"
-#include "config/encodings.pb.h"
+#include "src/config/encodings.pb.h"
 
 namespace cobalt {
 namespace rappor {

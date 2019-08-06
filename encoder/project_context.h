@@ -10,9 +10,9 @@
 #include <unordered_map>
 #include <utility>
 
-#include "config/client_config.h"
-#include "config/encoding_config.h"
-#include "config/metric_config.h"
+#include "src/config/client_config.h"
+#include "src/config/encoding_config.h"
+#include "src/config/metric_config.h"
 
 namespace cobalt {
 namespace encoder {
