@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Copyright 2017 The Fuchsia Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
@@ -180,4 +181,12 @@ group("tests") {
     "config_change_validator:tests",
     "config_parser:tests",
   ]
+=======
+group("cobalt_registry_proto") {
+  deps = ["$cobalt_root/src/registry:cobalt_registry_proto"]
+}
+
+group("id") {
+  deps = ["$cobalt_root/src/registry:id"]
+>>>>>>> [src] Move config to src/registry
 }
