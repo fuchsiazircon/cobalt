@@ -20,7 +20,7 @@
 #include <utility>
 
 #include "./observation.pb.h"
-#include "encoder/client_secret.h"
+#include "src/encoder/client_secret.h"
 #include "src/registry/encodings.pb.h"
 
 namespace cobalt {
