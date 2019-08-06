@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c730154_3f96774a",
+        "filename": "build/config/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-06T17:49:56Z",
+      "side": 1,
+      "message": "Add comment explaining this please.",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 18
+      },
+      "revId": "61415671890ab0022b38f11212e7c204da62e323",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39315890_64802e8a",
+        "filename": "build/config/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-06T17:49:56Z",
+      "side": 1,
+      "message": "should not cause build failures?",
+      "range": {
+        "startLine": 120,
+        "startChar": 42,
+        "endLine": 120,
+        "endChar": 69
+      },
+      "revId": "61415671890ab0022b38f11212e7c204da62e323",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04149a3c_20cd12c8",
+        "filename": "third_party/grpc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-06T17:49:56Z",
+      "side": 1,
+      "message": "Is this intentionally part of this CL?",
+      "range": {
+        "startLine": 1,
+        "startChar": 18,
+        "endLine": 1,
+        "endChar": 24
+      },
+      "revId": "61415671890ab0022b38f11212e7c204da62e323",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
