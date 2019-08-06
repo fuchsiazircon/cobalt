@@ -8,9 +8,9 @@
 #include <deque>
 #include <memory>
 
-#include "logger/internal_metrics.h"
 #include "src/encoder/envelope_maker.h"
 #include "src/encoder/observation_store.h"
+#include "src/logger/internal_metrics.h"
 
 namespace cobalt {
 namespace encoder {
