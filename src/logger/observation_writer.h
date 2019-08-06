@@ -8,9 +8,9 @@
 #include <memory>
 
 #include "./observation2.pb.h"
-#include "logger/status.h"
 #include "src/encoder/observation_store.h"
 #include "src/encoder/observation_store_update_recipient.h"
+#include "src/logger/status.h"
 #include "util/encrypted_message_util.h"
 
 namespace cobalt {
