@@ -101,11 +101,6 @@ This directory contains GN files needed for building Cobalt. Most of these files
 should be similar if not identical to the associated file in the Fuchsia
 repository [here](https://fuchsia.googlesource.com/fuchsia/+/master/build).
 
-### encoder
-This directory contains the code for Cobalt's Encoder, which is a
-client library whose job is to encode Observations using one of several
-privacy-preserving encodings, and send Envelopes to the Shuffler using gRPC.
-
 ### keys
 This directory contains development keys for encrypting observations/envelopes
 to the backend.
@@ -137,6 +132,11 @@ decode Observations.
 This directory contains the implementation of Cobalt's config registration
 system. A client that wants to use Cobalt starts by registering configurations
 of their *Metrics*, *Encodings* and *Reports*.
+
+### src/encoder
+This directory contains the code for Cobalt's Encoder, which is a
+client library whose job is to encode Observations using one of several
+privacy-preserving encodings, and send Envelopes to the Shuffler using gRPC.
 
 ### tools
 This directory contains build, test and deployment tooling.
