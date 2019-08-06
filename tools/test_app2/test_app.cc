@@ -15,9 +15,6 @@
 #include <vector>
 
 #include "./observation2.pb.h"
-#include "encoder/memory_observation_store.h"
-#include "encoder/shipping_manager.h"
-#include "encoder/system_data.h"
 #include "gflags/gflags.h"
 #include "glog/logging.h"
 #include "logger/encoder.h"
@@ -29,6 +26,9 @@
 #include "src/config/cobalt_registry.pb.h"
 #include "src/config/metric_definition.pb.h"
 #include "src/config/project_configs.h"
+#include "src/encoder/memory_observation_store.h"
+#include "src/encoder/shipping_manager.h"
+#include "src/encoder/system_data.h"
 #include "third_party/statusor/statusor.h"
 #include "util/clearcut/curl_http_client.h"
 #include "util/clock.h"

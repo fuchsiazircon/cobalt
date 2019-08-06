@@ -20,8 +20,8 @@
 #include <utility>
 
 #include "./observation.pb.h"
-#include "encoder/client_secret.h"
 #include "src/config/encodings.pb.h"
+#include "src/encoder/client_secret.h"
 
 namespace cobalt {
 namespace forculus {

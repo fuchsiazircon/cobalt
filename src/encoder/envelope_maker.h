@@ -12,7 +12,7 @@
 #include "./encrypted_message.pb.h"
 #include "./logging.h"
 #include "./observation.pb.h"
-#include "encoder/observation_store.h"
+#include "src/encoder/observation_store.h"
 #include "util/encrypted_message_util.h"
 
 namespace cobalt {

@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-#include "encoder/system_data.h"
+#include "src/encoder/system_data.h"
 
 namespace cobalt {
 namespace encoder {
