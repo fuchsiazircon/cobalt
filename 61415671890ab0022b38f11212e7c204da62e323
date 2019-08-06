@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c28bb96d_ca162046",
+        "filename": "build/config/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-06T19:13:19Z",
+      "side": 1,
+      "message": "There is a comment here that might explain it.\nhttps://fuchsia.googlesource.com/fuchsia/+/refs/heads/master/build/config/fuchsia/BUILD.gn#32\n\nI am concerned about making this file harder to maintain in the future by somebody who does not know the history. Currently we have this half-support of ccache that nobody is using and so probably doesn\u0027t work.\n\nI would either\n(a) Remove support for ccache\nor \n(b) Leave notes and links back to the original files from which you copied this so that in the future somebody who is trying to maintain or fix  this file will have a place to start looking for answers.",
+      "parentUuid": "5cb2c9b2_246beeb0",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 18
+      },
+      "revId": "61415671890ab0022b38f11212e7c204da62e323",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39315890_64802e8a",
         "filename": "build/config/BUILD.gn",
         "patchSetId": 10
