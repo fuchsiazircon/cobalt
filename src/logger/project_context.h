@@ -10,7 +10,7 @@
 #include <string>
 #include <utility>
 
-#include "logger/status.h"
+#include "src/logger/status.h"
 #include "src/registry/cobalt_registry.pb.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/project.pb.h"
