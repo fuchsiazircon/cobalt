@@ -28,7 +28,7 @@ source_set("forculus_encrypter") {
   public_deps = [
     ":forculus_utils",
     "$cobalt_root:cobalt_proto",
-    "$cobalt_root/encoder:client_secret",
+    "$cobalt_root/src/encoder:client_secret",
     "$cobalt_root/src/registry:cobalt_registry_proto",
     "$cobalt_root/util:datetime_util",
     "$cobalt_root/util/crypto_util",
