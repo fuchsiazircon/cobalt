@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "4ca4ca89_ca037cb8",
+        "filename": "build/config/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-08-06T19:16:57Z",
+      "side": 1,
+      "message": "I copied the comment from the file you linked. I think I\u0027ll probably just remove ccache support in a future CL, since it\u0027s not really used (or necessary since cobalt is a relatively quick build).",
+      "parentUuid": "c28bb96d_ca162046",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 18
+      },
+      "revId": "61415671890ab0022b38f11212e7c204da62e323",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39315890_64802e8a",
         "filename": "build/config/BUILD.gn",
         "patchSetId": 10
