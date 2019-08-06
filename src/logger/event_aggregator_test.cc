@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "logger/event_aggregator.h"
+#include "src/logger/event_aggregator.h"
 
 #include <algorithm>
 #include <map>
@@ -16,10 +16,10 @@
 
 #include "./event.pb.h"
 #include "./gtest.h"
-#include "logger/logger_test_utils.h"
-#include "logger/testing_constants.h"
 #include "src/config/packed_event_codes.h"
 #include "src/config/project_configs.h"
+#include "src/logger/logger_test_utils.h"
+#include "src/logger/testing_constants.h"
 #include "util/clock.h"
 #include "util/datetime_util.h"
 #include "util/proto_util.h"

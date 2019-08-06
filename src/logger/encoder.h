@@ -11,14 +11,14 @@
 
 #include "./event.pb.h"
 #include "./observation2.pb.h"
-#include "logger/project_context.h"
-#include "logger/status.h"
-#include "logger/types.h"
 #include "src/algorithms/rappor/rappor_encoder.h"
 #include "src/config/metric_definition.pb.h"
 #include "src/config/report_definition.pb.h"
 #include "src/encoder/client_secret.h"
 #include "src/encoder/system_data.h"
+#include "src/logger/project_context.h"
+#include "src/logger/status.h"
+#include "src/logger/types.h"
 #include "util/crypto_util/random.h"
 
 namespace cobalt {
