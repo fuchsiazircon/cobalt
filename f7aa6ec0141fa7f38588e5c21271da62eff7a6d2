@@ -22,6 +22,30 @@
       "revId": "f7aa6ec0141fa7f38588e5c21271da62eff7a6d2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d474d60d_bc7bccb1",
+        "filename": "config/buckets_config_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-08-06T21:50:52Z",
+      "side": 1,
+      "message": "Done.  Also fixed in buckets_config.cc and the dependency in BUILD.gn.  Thanks!",
+      "parentUuid": "5b68cf04_0cc241d9",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "f7aa6ec0141fa7f38588e5c21271da62eff7a6d2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
