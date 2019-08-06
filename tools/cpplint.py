@@ -26,6 +26,8 @@ SKIP_LINT_DIRS = [
     os.path.join(SRC_ROOT_DIR, 'out'),
     os.path.join(SRC_ROOT_DIR, 'sysroot'),
     os.path.join(SRC_ROOT_DIR, 'third_party'),
+    os.path.join(SRC_ROOT_DIR, 'src', 'bin', 'config_parser', 'src',
+                 'source_generator', 'source_generator_test_files'),
 ]
 
 TEST_FILE_REGEX = re.compile('.*_(unit)?tests?.cc$')
