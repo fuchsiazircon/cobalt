@@ -26,7 +26,7 @@ SKIP_LINT_DIRS = [
     os.path.join(SRC_ROOT_DIR, 'out'),
     os.path.join(SRC_ROOT_DIR, 'sysroot'),
     os.path.join(SRC_ROOT_DIR, 'third_party'),
-    os.path.join(SRC_ROOT_DIR, 'config', 'config_parser', 'src',
+    os.path.join(SRC_ROOT_DIR, 'src', 'bin', 'config_parser', 'src',
                  'source_generator', 'source_generator_test_files'),
 ]
 
@@ -42,6 +42,9 @@ def report_error(filename, linenum, message):
 
 
 def has_guard(f):
+  if os.path.islink(f):
+    return True
+
   localpath = os.path.relpath(f, SRC_ROOT_DIR)
   guard = 'COBALT_%s_' % re.sub(r'[-/.]', '_', localpath).upper()
   ifndef = ''
