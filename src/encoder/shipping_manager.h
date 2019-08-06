@@ -16,8 +16,8 @@
 #include <vector>
 
 #include "./logging.h"
-#include "logger/internal_metrics.h"
 #include "src/encoder/upload_scheduler.h"
+#include "src/logger/internal_metrics.h"
 #include "src/observation_store/observation_store.h"
 #include "src/observation_store/observation_store_update_recipient.h"
 #include "third_party/clearcut/uploader.h"
