@@ -7,6 +7,9 @@ group("tests") {
   deps = [
     "algorithms:tests",
     "bin:tests",
+    "encoder:unittests",
+    "observation_store:tests",
     "registry:tests",
+    "uploader:tests",
   ]
 }
