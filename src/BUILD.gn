@@ -6,6 +6,9 @@ group("tests") {
   testonly = true
   deps = [
     "algorithms:tests",
+    "encoder:unittests",
+    "observation_store:tests",
     "registry:tests",
+    "uploader:tests",
   ]
 }
