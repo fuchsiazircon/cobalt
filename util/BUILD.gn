@@ -52,7 +52,7 @@ static_library("datetime_util") {
   ]
   configs += [ "$cobalt_root:cobalt_config" ]
   deps = [
-    "$cobalt_root/config:cobalt_registry_proto",
+    "$cobalt_root/src/config:cobalt_registry_proto",
   ]
 }
 

@@ -59,8 +59,8 @@
 #include <chrono>
 #include <cstdint>
 
-#include "config/metric_definition.pb.h"
-#include "config/metrics.pb.h"
+#include "src/config/metric_definition.pb.h"
+#include "src/config/metrics.pb.h"
 
 namespace cobalt {
 namespace util {

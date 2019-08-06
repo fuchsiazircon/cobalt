@@ -8,11 +8,11 @@
 #include <memory>
 #include <string>
 
-#include "config/metric_definition.pb.h"
-#include "config/project.pb.h"
-#include "config/project_configs.h"
 #include "encoder/project_context.h"
 #include "logger/project_context.h"
+#include "src/config/metric_definition.pb.h"
+#include "src/config/project.pb.h"
+#include "src/config/project_configs.h"
 
 namespace cobalt {
 namespace logger {
