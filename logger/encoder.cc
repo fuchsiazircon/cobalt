@@ -330,6 +330,7 @@ Encoder::Result Encoder::MakeObservation(MetricRef metric, const ReportDefinitio
     if (report->system_profile_field_size() == 0) {
       metadata->mutable_system_profile()->set_board_name(profile.board_name());
       metadata->mutable_system_profile()->set_product_name(profile.product_name());
+      metadata->mutable_system_profile()->set_channel(profile.channel());
     } else {
       for (const auto& field : report->system_profile_field()) {
         switch (field) {
