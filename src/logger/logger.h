@@ -11,13 +11,13 @@
 #include <vector>
 
 #include "./observation2.pb.h"
-#include "logger/encoder.h"
-#include "logger/event_aggregator.h"
-#include "logger/internal_metrics.h"
-#include "logger/logger_interface.h"
-#include "logger/observation_writer.h"
-#include "logger/project_context.h"
-#include "logger/status.h"
+#include "src/logger/encoder.h"
+#include "src/logger/event_aggregator.h"
+#include "src/logger/internal_metrics.h"
+#include "src/logger/logger_interface.h"
+#include "src/logger/observation_writer.h"
+#include "src/logger/project_context.h"
+#include "src/logger/status.h"
 #include "util/clock.h"
 
 namespace cobalt {

@@ -10,11 +10,11 @@
 #include <string>
 #include <utility>
 
-#include "logger/status.h"
 #include "src/config/cobalt_registry.pb.h"
 #include "src/config/metric_definition.pb.h"
 #include "src/config/project.pb.h"
 #include "src/config/project_configs.h"
+#include "src/logger/status.h"
 #include "third_party/statusor/statusor.h"
 
 namespace cobalt {

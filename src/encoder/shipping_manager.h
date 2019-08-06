@@ -16,10 +16,10 @@
 #include <vector>
 
 #include "./logging.h"
-#include "logger/internal_metrics.h"
 #include "src/encoder/observation_store.h"
 #include "src/encoder/observation_store_update_recipient.h"
 #include "src/encoder/upload_scheduler.h"
+#include "src/logger/internal_metrics.h"
 #include "third_party/clearcut/uploader.h"
 #include "util/encrypted_message_util.h"
 

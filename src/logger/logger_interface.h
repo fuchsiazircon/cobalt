@@ -11,8 +11,8 @@
 #include <vector>
 
 #include "./observation2.pb.h"
-#include "logger/status.h"
-#include "logger/types.h"
+#include "src/logger/status.h"
+#include "src/logger/types.h"
 
 namespace cobalt {
 namespace logger {
