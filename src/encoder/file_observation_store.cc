@@ -11,8 +11,8 @@
 
 #include "./logging.h"
 #include "./tracing.h"
-#include "logger/logger_interface.h"
 #include "src/encoder/file_observation_store_internal.pb.h"
+#include "src/logger/logger_interface.h"
 #include "third_party/protobuf/src/google/protobuf/util/delimited_message_util.h"
 
 namespace cobalt {
