@@ -8,5 +8,6 @@ group("tests") {
     "algorithms:tests",
     "encoder:unittests",
     "registry:tests",
+    "logger:tests",
   ]
 }
