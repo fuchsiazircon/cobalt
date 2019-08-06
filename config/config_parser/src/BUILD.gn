@@ -56,7 +56,7 @@ go_library("main") {
 }
 
 go_binary("bin") {
-  gopackage = "main"
+  gopackages = [ "main" ]
   output_name = "config_parser"
 
   deps = [
