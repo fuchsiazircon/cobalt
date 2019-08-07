@@ -14,7 +14,6 @@
 #include <utility>
 #include <vector>
 
-#include "./observation2.pb.h"
 #include "gflags/gflags.h"
 #include "glog/logging.h"
 #include "src/encoder/memory_observation_store.h"
@@ -33,6 +32,7 @@
 #include "src/logger/project_context.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logger/status.h"
+#include "src/pb/observation2.pb.h"
 #include "src/registry/cobalt_registry.pb.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/project_configs.h"

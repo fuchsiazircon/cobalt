@@ -13,9 +13,9 @@
 #include <utility>
 #include <vector>
 
-#include "./gtest.h"
 #include "src/encoder/observation_store.h"
 #include "src/encoder/observation_store_update_recipient.h"
+#include "src/gtest.h"
 #include "src/lib/consistent_proto_store.h"
 #include "src/lib/posix_file_system.h"
 #include "src/lib/status.h"
