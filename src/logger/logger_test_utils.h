@@ -16,14 +16,14 @@
 #include "./gtest.h"
 #include "src/encoder/observation_store.h"
 #include "src/encoder/observation_store_update_recipient.h"
+#include "src/lib/consistent_proto_store.h"
+#include "src/lib/posix_file_system.h"
+#include "src/lib/status.h"
 #include "src/logger/fake_logger.h"
 #include "src/logger/local_aggregation.pb.h"
 #include "src/logger/logger_interface.h"
 #include "src/logger/project_context.h"
 #include "src/registry/project_configs.h"
-#include "util/consistent_proto_store.h"
-#include "util/posix_file_system.h"
-#include "util/status.h"
 
 namespace cobalt {
 namespace logger {

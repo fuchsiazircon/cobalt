@@ -14,6 +14,7 @@
 #include "./envelope.pb.h"
 #include "./observation.pb.h"
 #include "./observation_batch.pb.h"
+#include "src/lib/maybe_encrypted.h"
 #include "src/logger/logger_interface.h"
 
 namespace cobalt {
