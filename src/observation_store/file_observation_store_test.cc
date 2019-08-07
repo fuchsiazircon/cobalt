@@ -7,10 +7,10 @@
 #include <random>
 #include <utility>
 
-#include "./gtest.h"
-#include "./logging.h"
 #include "src/encoder/client_secret.h"
+#include "src/gtest.h"
 #include "src/lib/posix_file_system.h"
+#include "src/logging.h"
 #include "third_party/googletest/googlemock/include/gmock/gmock.h"
 
 namespace cobalt {
