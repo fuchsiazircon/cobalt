@@ -142,6 +142,30 @@
       "revId": "87e3da6b96bfa3d390813d1d531d55775c7a40ea",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb2ab63b_630360eb",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-08-07T18:26:28Z",
+      "side": 1,
+      "message": "This is a non-trivial change though. We should probably add the default fields to all metrics which don\u0027t have them currently for consistency.",
+      "parentUuid": "7febf5aa_490531bc",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 73
+      },
+      "revId": "87e3da6b96bfa3d390813d1d531d55775c7a40ea",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
