@@ -14,8 +14,8 @@
 
 #include "src/lib/pem_util.h"
 
-#include "./logging.h"
 #include "src/lib/file_util.h"
+#include "src/logging.h"
 
 namespace cobalt {
 namespace util {
