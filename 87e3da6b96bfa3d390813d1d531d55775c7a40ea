@@ -94,6 +94,30 @@
       "revId": "87e3da6b96bfa3d390813d1d531d55775c7a40ea",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7075d5ab_8b8e9d9e",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-07T18:21:51Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "155eed2d_786bafc7",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 73
+      },
+      "revId": "87e3da6b96bfa3d390813d1d531d55775c7a40ea",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
