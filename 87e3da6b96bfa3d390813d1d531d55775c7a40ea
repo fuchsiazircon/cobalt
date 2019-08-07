@@ -190,6 +190,30 @@
       "revId": "87e3da6b96bfa3d390813d1d531d55775c7a40ea",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b3cc16d_c113b827",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-08-07T21:04:00Z",
+      "side": 1,
+      "message": "Updated the logic to remove the defaults. It needs a rebase once the config repo rolls for the tests to pass.",
+      "parentUuid": "0ec6583b_caa5ce82",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 73
+      },
+      "revId": "87e3da6b96bfa3d390813d1d531d55775c7a40ea",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
