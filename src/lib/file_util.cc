@@ -7,9 +7,9 @@
 #include <streambuf>
 #include <string>
 
-#include "./logging.h"
 #include "src/lib/status.h"
 #include "src/lib/status_codes.h"
+#include "src/logging.h"
 
 namespace cobalt {
 namespace util {

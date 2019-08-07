@@ -8,9 +8,9 @@
 #include <memory>
 #include <vector>
 
-#include "./observation2.pb.h"
-#include "./observation_batch.pb.h"
 #include "src/lib/maybe_encrypted.h"
+#include "src/pb/observation2.pb.h"
+#include "src/pb/observation_batch.pb.h"
 
 namespace cobalt {
 namespace storage {
