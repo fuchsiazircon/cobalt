@@ -12,5 +12,6 @@ group("tests") {
     "observation_store:tests",
     "registry:tests",
     "uploader:tests",
+    "lib:tests",
   ]
 }
