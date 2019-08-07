@@ -29,9 +29,9 @@ source_set("forculus_encrypter") {
     ":forculus_utils",
     "$cobalt_root:cobalt_proto",
     "$cobalt_root/src/encoder:client_secret",
+    "$cobalt_root/src/lib:datetime_util",
+    "$cobalt_root/src/lib/crypto_util",
     "$cobalt_root/src/registry:cobalt_registry_proto",
-    "$cobalt_root/util:datetime_util",
-    "$cobalt_root/util/crypto_util",
   ]
   configs += [ "$cobalt_root:cobalt_config" ]
 }
