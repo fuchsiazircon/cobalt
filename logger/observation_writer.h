@@ -9,9 +9,9 @@
 
 #include "./observation2.pb.h"
 #include "logger/status.h"
+#include "src/lib/encrypted_message_util.h"
 #include "src/observation_store/observation_store.h"
 #include "src/observation_store/observation_store_update_recipient.h"
-#include "util/encrypted_message_util.h"
 
 namespace cobalt {
 namespace logger {
