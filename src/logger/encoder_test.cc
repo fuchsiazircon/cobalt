@@ -14,12 +14,12 @@
 #include "./observation.pb.h"
 #include "./observation2.pb.h"
 #include "src/encoder/fake_system_data.h"
+#include "src/lib/crypto_util/base64.h"
 #include "src/logger/project_context.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logger/status.h"
 #include "src/logger/test_registries/encoder_test_registry.cb.h"
 #include "src/registry/packed_event_codes.h"
-#include "util/crypto_util/base64.h"
 
 namespace cobalt {
 
