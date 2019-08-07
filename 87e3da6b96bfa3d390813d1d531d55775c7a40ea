@@ -70,6 +70,30 @@
       "revId": "87e3da6b96bfa3d390813d1d531d55775c7a40ea",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "155eed2d_786bafc7",
+        "filename": "logger/encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-08-07T18:18:04Z",
+      "side": 1,
+      "message": "+ 20 to this. \n\nWe can probably suggest to people to use a certain set but invisible defaults are confusing.",
+      "parentUuid": "6fbff32d_1dd7a2c9",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 73
+      },
+      "revId": "87e3da6b96bfa3d390813d1d531d55775c7a40ea",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
