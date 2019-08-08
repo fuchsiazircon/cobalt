@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "033f7443_1db5b047",
+        "filename": "config/aggregation_window.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-08T18:34:02Z",
+      "side": 1,
+      "message": "What do you think this will look like in a YAML file? My guess is that this:\n\n  window_size: [1]\n\nbecomes:\n\n  aggregation_window:\n    days: 1\n\nDoes that look right?",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fca8bd6a_2ac460f2",
+        "filename": "config/aggregation_window.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-08T18:34:02Z",
+      "side": 1,
+      "message": "Are oneofs handled correctly by the YAML parser? For example, would this cause an error:\n\n  aggregation_window:\n    hours: 1\n    days: 1\n\nIt\u0027s possible the YAML parser is not smart, and just calls set_hours() and then set_days() in sequence, which does not cause an error (the last set call wins):\n\nhttps://sites.google.com/a/google.com/protocol-buffers/user-docs/miscellaneous-howtos/oneof?pli\u003d1#TOC-Oneof-features-and-things-you-should-be-aware-of",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e013aad_351e5fe2",
+        "filename": "config/aggregation_window.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-08T18:34:02Z",
+      "side": 1,
+      "message": "Why are these enums instead of integers? Do we not support an arbitrary aggregation window size?",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22244ca1_5d2fbde4",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-08T18:34:02Z",
+      "side": 1,
+      "message": "I think this is incorrect, as there are fields below that are numbered 100-102. But I\u0027m also not sure that using a Next ID indicator makes sense when you\u0027ve decided to skip ID numbers (also, skipping ID numbers, which is usually done to attach some relevance to the field IDs, is discouraged). Is there anything that enforces this Next id value? E.g. in Google3 there is a proto linter that verifies this.",
+      "range": {
+        "startLine": 41,
+        "startChar": 14,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d7b9900_8c4c4791",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-08T18:34:02Z",
+      "side": 1,
+      "message": "It\u0027s usually better to sort fields in protos so that similar fields are located together, rather than sorting by field ID (which is sorting historically, but history can be seen in other ways). I suggest moving this up after the field it will eventually replace.",
+      "range": {
+        "startLine": 460,
+        "startChar": 58,
+        "endLine": 460,
+        "endChar": 60
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "514905e7_6647b36a",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-08T18:34:02Z",
+      "side": 1,
+      "message": "Why is it repeated? What does it mean to have two different aggregation windows?",
+      "range": {
+        "startLine": 460,
+        "startChar": 2,
+        "endLine": 460,
+        "endChar": 10
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
