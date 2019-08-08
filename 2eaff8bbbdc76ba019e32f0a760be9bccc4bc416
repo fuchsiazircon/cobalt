@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5527ea8e_d94e04a4",
+        "filename": "config/aggregation_window.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-08T21:02:15Z",
+      "side": 1,
+      "message": "Another possibility would be\n\nenum AggregationWindowHours {\n  UNSET \u003d 0;\n  ONE_HOUR \u003d 1;\n  ONE_DAY \u003d 24;\n  SEVEN_DAYS \u003d 168;\n  THIRTY_DAYS \u003d 720;\n}",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "2eaff8bbbdc76ba019e32f0a760be9bccc4bc416",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36235992_ccf908fb",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-08T21:02:15Z",
+      "side": 1,
+      "message": "Consider changing this to non-repeated. Do you think anybody will really want to run a single report that is the union of two local aggregations?",
+      "range": {
+        "startLine": 420,
+        "startChar": 2,
+        "endLine": 420,
+        "endChar": 10
+      },
+      "revId": "2eaff8bbbdc76ba019e32f0a760be9bccc4bc416",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
