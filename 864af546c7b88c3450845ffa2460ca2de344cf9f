@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "56094aaf_79e3a4e6",
+        "filename": "config/aggregation_window.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-08T19:28:49Z",
+      "side": 1,
+      "message": "Either of these are valid YAML:\n\naggregation_window:\n  - days: 1\n\naggregation_window: [days: 1]\n\nA config with multiple windows could look like either this:\n\naggregation_window:\n  - days: 1\n  - days: 7\n  - hours: 1\n\nor this:\n\naggregation_window: [days: 1, days: 7, hours: 1]",
+      "parentUuid": "033f7443_1db5b047",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fca8bd6a_2ac460f2",
         "filename": "config/aggregation_window.proto",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50351cea_98a10ad9",
+        "filename": "config/aggregation_window.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-08T19:28:49Z",
+      "side": 1,
+      "message": "The repeated oneof is handled correctly: each aggregation_window is a separate object, of the correct flavor. (I tested this locally.)",
+      "parentUuid": "fca8bd6a_2ac460f2",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f1d422eb_65249939",
+        "filename": "config/aggregation_window.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-08T19:28:49Z",
+      "side": 1,
+      "message": "Yes, the idea was to require an extra layer of code review if someone wants to use a window size not listed here. (In particular, we\u0027re wary of aggregation windows which are too long, both for space and privacy reasons.)",
+      "parentUuid": "1e013aad_351e5fe2",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22244ca1_5d2fbde4",
         "filename": "config/report_definition.proto",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2019-08-08T18:34:02Z",
       "side": 1,
       "message": "I think this is incorrect, as there are fields below that are numbered 100-102. But I\u0027m also not sure that using a Next ID indicator makes sense when you\u0027ve decided to skip ID numbers (also, skipping ID numbers, which is usually done to attach some relevance to the field IDs, is discouraged). Is there anything that enforces this Next id value? E.g. in Google3 there is a proto linter that verifies this.",
+      "range": {
+        "startLine": 41,
+        "startChar": 14,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6320a984_6c2e15cc",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-08T19:28:49Z",
+      "side": 1,
+      "message": "This value isn\u0027t enforced. I don\u0027t have a strong opinion about whether to keep it, but given that we do have a section with IDs 100-102, it seems reasonable (if not ideal) to me to add the line \"Next id: 103\" above that section. WDYT?",
+      "parentUuid": "22244ca1_5d2fbde4",
       "range": {
         "startLine": 41,
         "startChar": 14,
@@ -137,6 +233,54 @@
       "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5019f533_0e955703",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-08T19:28:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "6d7b9900_8c4c4791",
+      "range": {
+        "startLine": 460,
+        "startChar": 58,
+        "endLine": 460,
+        "endChar": 60
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "268b1d06_4db4914c",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-08T19:28:49Z",
+      "side": 1,
+      "message": "If a report has multiple aggregation windows, then a separate observation is generated for each window. This allows people to get, say, \"daily actives\" and \"weekly actives\" for the same feature without configuring a separate report for each time window.",
+      "parentUuid": "514905e7_6647b36a",
+      "range": {
+        "startLine": 460,
+        "startChar": 2,
+        "endLine": 460,
+        "endChar": 10
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
