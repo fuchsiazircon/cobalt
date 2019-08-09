@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "1bfbaf3d_da5a32d8",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-09T18:16:50Z",
+      "side": 1,
+      "message": "That\u0027s non-standard, but does seem to fit better with the non-standard way we\u0027re using tag numbers. If this is the typical pattern for our proto files, I\u0027m fine with either.",
+      "parentUuid": "6320a984_6c2e15cc",
+      "range": {
+        "startLine": 41,
+        "startChar": 14,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d7b9900_8c4c4791",
         "filename": "config/report_definition.proto",
         "patchSetId": 6
@@ -281,6 +305,30 @@
       "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10e7ec4c_32af10dc",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-09T18:16:50Z",
+      "side": 1,
+      "message": "Can you add this to the comments documenting this field?",
+      "parentUuid": "268b1d06_4db4914c",
+      "range": {
+        "startLine": 460,
+        "startChar": 2,
+        "endLine": 460,
+        "endChar": 10
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
