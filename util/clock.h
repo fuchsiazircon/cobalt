@@ -7,6 +7,7 @@
 
 #include <chrono>
 #include <iomanip>
+#include <optional>
 #include <sstream>
 #include <string>
 
@@ -78,6 +79,15 @@ class IncrementingClock : public ClockInterface {
       std::chrono::system_clock::time_point(std::chrono::system_clock::duration(0));
   std::chrono::system_clock::duration increment_ = std::chrono::system_clock::duration(1);
   std::function<void(std::chrono::system_clock::time_point)> callback_;
+};
+
+// An abstract interface to a clock that may be inaccurate. The maybe_now() method returns the
+// current time if the clock is trustworthy, and nullopt otherwise.
+class MaybeInaccurateClockInterface {
+ public:
+  virtual ~MaybeInaccurateClockInterface() = default;
+
+  virtual std::optional<std::chrono::system_clock::time_point> maybe_now() = 0;
 };
 
 }  // namespace util
