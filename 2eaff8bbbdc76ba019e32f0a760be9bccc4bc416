@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "70bf7162_c0fc9971",
+        "filename": "config/aggregation_window.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-09T02:22:02Z",
+      "side": 1,
+      "message": "I think the current oneof makes the YAML more readable: no need to calculate how many hours are in a week. (It may well be easiest to translate everything into hours internally, though.)",
+      "parentUuid": "5527ea8e_d94e04a4",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "2eaff8bbbdc76ba019e32f0a760be9bccc4bc416",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36235992_ccf908fb",
         "filename": "config/report_definition.proto",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-08T21:02:15Z",
       "side": 1,
       "message": "Consider changing this to non-repeated. Do you think anybody will really want to run a single report that is the union of two local aggregations?",
+      "range": {
+        "startLine": 420,
+        "startChar": 2,
+        "endLine": 420,
+        "endChar": 10
+      },
+      "revId": "2eaff8bbbdc76ba019e32f0a760be9bccc4bc416",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75bf3249_779817aa",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-09T02:22:02Z",
+      "side": 1,
+      "message": "When we talked about this last year, it sounded like the vote was to make window_size a repeated field in order to minimize repetition in configs. The goal here is to let people get e.g. both \"daily actives\" and \"weekly actives\" for the same feature without defining separate reports. \n\nIn practice, I don\u0027t think anyone is doing that yet (everyone who\u0027s using local aggregation is just using a 1-day window), so I\u0027m open to reconsidering. But I do think this is more usable, and additionally it makes it easy for the EventAggregator to avoid storing duplicate aggregates for overlapping windows.",
+      "parentUuid": "36235992_ccf908fb",
       "range": {
         "startLine": 420,
         "startChar": 2,
