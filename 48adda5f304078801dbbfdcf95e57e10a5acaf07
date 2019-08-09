@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f24e7a3_27d8e6e6",
+        "filename": "util/clock.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-09T20:39:44Z",
+      "side": 1,
+      "message": "I don\u0027t really like naming something that is optional with the \"maybe\" prefix. The fact that it sometimes doesn\u0027t return a value should be obvious from the type.\n\nI can\u0027t find any guidance on this practice within Google. Do you know of any?\n\nIn the absence of guidance, I usually try to do what a very popular common Google library does. I think absl is the most common (in Java, we used to use Guava as the example of correct style). I found no uses of \"maybe\" prefixes in absl, but I did find some optional return values where the method name is not using any special keyword. For example:\nhttp://google3/third_party/absl/time/civil_time.h?rcl\u003d255659840\u0026l\u003d521\n\nThe same applies to the class name. Perhaps just \"InaccurateClockInterface\"? Or how about \"InaccurateAtStartupClockInterface\" as it describes exactly the scenario we\u0027re solving, and indicates that our solution doesn\u0027t work for clocks that become inaccurate later on.",
+      "range": {
+        "startLine": 90,
+        "startChar": 63,
+        "endLine": 90,
+        "endChar": 72
+      },
+      "revId": "48adda5f304078801dbbfdcf95e57e10a5acaf07",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
