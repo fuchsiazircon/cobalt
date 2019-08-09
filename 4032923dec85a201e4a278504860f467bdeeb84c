@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcf8f10d_83772c3e",
+        "filename": "tools/cpplint.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-09T15:46:29Z",
+      "side": 1,
+      "message": "Please add a comment about the fact that you couldn\u0027t get clang-tidy\u0027s header-guard check to work and a TODO to revisit.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "4032923dec85a201e4a278504860f467bdeeb84c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
