@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "909847e9_0a8fc056",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-09T18:49:31Z",
+      "side": 1,
+      "message": "Sounds good, I guess I\u0027ll keep both \"Next ids\".",
+      "parentUuid": "1bfbaf3d_da5a32d8",
+      "range": {
+        "startLine": 41,
+        "startChar": 14,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d7b9900_8c4c4791",
         "filename": "config/report_definition.proto",
         "patchSetId": 6
@@ -329,6 +353,30 @@
       "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa32de6_c348881c",
+        "filename": "config/report_definition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-09T18:49:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10e7ec4c_32af10dc",
+      "range": {
+        "startLine": 460,
+        "startChar": 2,
+        "endLine": 460,
+        "endChar": 10
+      },
+      "revId": "864af546c7b88c3450845ffa2460ca2de344cf9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
