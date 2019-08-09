@@ -22,6 +22,30 @@
       "revId": "4032923dec85a201e4a278504860f467bdeeb84c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "030562cc_f6d46d10",
+        "filename": "tools/cpplint.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-08-09T15:48:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf8f10d_83772c3e",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "4032923dec85a201e4a278504860f467bdeeb84c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
