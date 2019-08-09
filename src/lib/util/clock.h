@@ -2,11 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_SRC_LIB_UTIL_CLOCK_H_
-#define COBALT_SRC_LIB_UTIL_CLOCK_H_
+#ifndef COBALT_UTIL_CLOCK_H_
+#define COBALT_UTIL_CLOCK_H_
 
 #include <chrono>
 #include <iomanip>
+#include <optional>
 #include <sstream>
 #include <string>
 
@@ -80,7 +81,17 @@ class IncrementingClock : public ClockInterface {
   std::function<void(std::chrono::system_clock::time_point)> callback_;
 };
 
+// An abstract interface to a clock that refuses to provide the time if a quality condition is not
+// satisfied; for example, if the clock has not been initialized from a trustworthy source.
+class ValidatedClockInterface {
+ public:
+  virtual ~ValidatedClockInterface() = default;
+
+  // Returns the current time if an accurate clock is avaliable or nullopt otherwise.
+  virtual std::optional<std::chrono::system_clock::time_point> now() = 0;
+};
+
 }  // namespace util
 }  // namespace cobalt
 
-#endif  // COBALT_SRC_LIB_UTIL_CLOCK_H_
+#endif  // COBALT_UTIL_CLOCK_H_
