@@ -22,6 +22,30 @@
       "revId": "48adda5f304078801dbbfdcf95e57e10a5acaf07",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0825a7d_cb43208e",
+        "filename": "util/clock.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-10T00:22:04Z",
+      "side": 1,
+      "message": "I\u0027m happy to go with absl\u0027s convention and change the method name to now(). As for the class name, how about something like GatedClockInterface or GuardedClockInterface? We might want to make the state transition two-way later and the interface definition is compatible with that, so I think it\u0027s better if the interface name isn\u0027t too specific to the current use-case. If you think those suggestions are too abstract, InaccurateClockInterface is OK with me too (I just don\u0027t like that it implies that the clock is always inaccurate).",
+      "parentUuid": "0f24e7a3_27d8e6e6",
+      "range": {
+        "startLine": 90,
+        "startChar": 63,
+        "endLine": 90,
+        "endChar": 72
+      },
+      "revId": "48adda5f304078801dbbfdcf95e57e10a5acaf07",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
