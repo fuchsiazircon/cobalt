@@ -46,6 +46,53 @@
       "revId": "135d20b2388bb084570786220a28100b014910ab",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3313116_26d34e79",
+        "filename": "util/clock.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-12T22:49:06Z",
+      "side": 1,
+      "message": "I\u0027m ok with whatever you decide. To my ear \"GatedClockInterface\" doesn\u0027t say anything about reliability. I think the clock might be gated on performance (like you are not allowed to ask for the time that often) or security (only some people are allowed to know what time it is.)",
+      "parentUuid": "e7e602ab_90bae99b",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 11
+      },
+      "revId": "135d20b2388bb084570786220a28100b014910ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07b1c3b7_f47b6f8b",
+        "filename": "util/clock.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-12T22:49:06Z",
+      "side": 1,
+      "message": "How about:\n\nReturns the current time if an accurate clock is available or nullopt otherwise.",
+      "range": {
+        "startLine": 90,
+        "startChar": 30,
+        "endLine": 90,
+        "endChar": 68
+      },
+      "revId": "135d20b2388bb084570786220a28100b014910ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
