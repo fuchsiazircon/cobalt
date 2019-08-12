@@ -46,6 +46,30 @@
       "revId": "48adda5f304078801dbbfdcf95e57e10a5acaf07",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0896ca59_56f20938",
+        "filename": "util/clock.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-12T19:14:23Z",
+      "side": 1,
+      "message": "Sure, another name for the class sounds fine. Either suggestion works for me. \n\nI think this line should also have comments on it describing why the return value is optional (similar to the class comment).",
+      "parentUuid": "c0825a7d_cb43208e",
+      "range": {
+        "startLine": 90,
+        "startChar": 63,
+        "endLine": 90,
+        "endChar": 72
+      },
+      "revId": "48adda5f304078801dbbfdcf95e57e10a5acaf07",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
