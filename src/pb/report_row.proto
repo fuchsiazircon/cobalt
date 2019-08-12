@@ -221,8 +221,13 @@ message UniqueActivesReportRow {
   // event code.
   repeated string event_code = 3;
 
-  // The size in days of the aggregation window.
+  // The size in days of the aggregation window (deprecated).
+  // TODO(pesk): remove this field once the transition to aggregation_window is
+  // complete.
   uint32 window_size = 4;
+
+  // A string describing the aggregation window, with units.
+  string aggregation_window = 8;
 
   // The total count of active devices for the window of size |window_size|
   // ending on |date|, over all reporting devices with the |system_profile|.
@@ -288,8 +293,13 @@ message PerDeviceNumericStatsReportRow {
   // a non-empty component string that was not pre-registered.
   string component = 4;
 
-  // The size in days of the aggregation window.
+  // The size in days of the aggregation window (deprecated).
+  // TODO(pesk): remove this field once the transition to aggregation_window is
+  // complete.
   uint32 window_size = 5;
+
+  // A string describing the aggregation window, with units.
+  string aggregation_window = 9;
 
   // The mean of the values contributing to this report row.
   float mean = 6;
