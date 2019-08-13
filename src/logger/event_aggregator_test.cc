@@ -117,7 +117,6 @@ class EventAggregatorTest : public ::testing::Test {
     // the beginning of time.
     mock_clock_ = new IncrementingClock(std::chrono::system_clock::duration(0));
     mock_clock_->set_time(std::chrono::system_clock::time_point(std::chrono::seconds(10 * kYear)));
-    event_aggregator_->SetClock(mock_clock_);
     day_store_created_ = CurrentDayIndex();
   }
 
@@ -3367,7 +3366,7 @@ TEST_F(NoiseFreeMixedTimeZoneEventAggregatorTest, LocalAfterUTC) {
 // started.
 TEST_F(EventAggregatorWorkerTest, StartWorkerThread) {
   EXPECT_TRUE(in_shutdown_state());
-  event_aggregator_->Start();
+  event_aggregator_->Start(std::unique_ptr<util::ClockInterface>(mock_clock_));
   EXPECT_TRUE(in_run_state());
 }
 
@@ -3376,7 +3375,7 @@ TEST_F(EventAggregatorWorkerTest, StartWorkerThread) {
 // expected states.
 TEST_F(EventAggregatorWorkerTest, StartAndShutDownWorkerThread) {
   EXPECT_TRUE(in_shutdown_state());
-  event_aggregator_->Start();
+  event_aggregator_->Start(std::unique_ptr<util::ClockInterface>(mock_clock_));
   EXPECT_TRUE(in_run_state());
   ShutDownWorkerThread();
   EXPECT_TRUE(in_shutdown_state());
@@ -3385,7 +3384,7 @@ TEST_F(EventAggregatorWorkerTest, StartAndShutDownWorkerThread) {
 // Starts the worker thread and immediately shuts it down. Checks that the
 // LocalAggregateStore was backed up during shutdown.
 TEST_F(EventAggregatorWorkerTest, BackUpBeforeShutdown) {
-  event_aggregator_->Start();
+  event_aggregator_->Start(std::unique_ptr<util::ClockInterface>(mock_clock_));
   ShutDownWorkerThread();
   EXPECT_EQ(1, local_aggregate_proto_store_->write_count_);
 }
@@ -3393,7 +3392,7 @@ TEST_F(EventAggregatorWorkerTest, BackUpBeforeShutdown) {
 // Starts the worker thread and calls
 // EventAggregator::UpdateAggregationConfigs() on the main thread.
 TEST_F(EventAggregatorWorkerTest, UpdateAggregationConfigs) {
-  event_aggregator_->Start();
+  event_aggregator_->Start(std::unique_ptr<util::ClockInterface>(mock_clock_));
   // Provide the EventAggregator with the all_report_types registry.
   auto project_context = GetTestProject(testing::all_report_types::kCobaltRegistryBase64);
   EXPECT_EQ(kOK, event_aggregator_->UpdateAggregationConfigs(*project_context));
@@ -3409,7 +3408,7 @@ TEST_F(EventAggregatorWorkerTest, UpdateAggregationConfigs) {
 // backed up at least once during the lifetime of the worker thread.
 TEST_F(EventAggregatorWorkerTest, LogEvents) {
   auto day_index = CurrentDayIndex();
-  event_aggregator_->Start();
+  event_aggregator_->Start(std::unique_ptr<util::ClockInterface>(mock_clock_));
   // Provide the EventAggregator with the all_report_types registry.
   auto project_context = GetTestProject(testing::all_report_types::kCobaltRegistryBase64);
   EXPECT_EQ(kOK, event_aggregator_->UpdateAggregationConfigs(*project_context));
