@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bfe6d79_db061b39",
+        "filename": "report_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-13T22:57:18Z",
+      "side": 1,
+      "message": "Update comment now that aggregation windows are not just days?",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 206,
+        "endChar": 9
+      },
+      "revId": "5844e6b1ad4a7a5766859ea03a1d3b510f139535",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdfafe11_c4f30bc8",
+        "filename": "report_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-13T22:57:18Z",
+      "side": 1,
+      "message": "Is there a standard format for this? Perhaps we should use the absl duration definition:\n\nhttps://cs.corp.google.com/piper///depot/google3/third_party/absl/time/time.h?rcl\u003d262420758\u0026l\u003d610\n\nExcept that doesn\u0027t support days.\n\nPerhaps the C++ chrono_literals can help, though \"d\" is not technically standard until C++20:\n\nhttps://en.cppreference.com/w/cpp/symbol_index/chrono_literals",
+      "range": {
+        "startLine": 229,
+        "startChar": 54,
+        "endLine": 229,
+        "endChar": 59
+      },
+      "revId": "5844e6b1ad4a7a5766859ea03a1d3b510f139535",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ff55dd6_1d20f590",
+        "filename": "report_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-13T22:57:18Z",
+      "side": 1,
+      "message": "Here and below in the comments are several references to window_size. Should they be updated now, or later when window_size is removed?",
+      "range": {
+        "startLine": 232,
+        "startChar": 63,
+        "endLine": 232,
+        "endChar": 74
+      },
+      "revId": "5844e6b1ad4a7a5766859ea03a1d3b510f139535",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
