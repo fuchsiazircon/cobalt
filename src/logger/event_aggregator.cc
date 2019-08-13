@@ -190,13 +190,19 @@ EventAggregator::EventAggregator(const Encoder* encoder,
       obs_history_ = AggregatedObservationHistoryStore();
     }
   }
-  clock_ = std::make_unique<SystemClock>();
 }
 
 void EventAggregator::Start() {
+  Start(std::make_unique<SystemClock>());
+}
+
+void EventAggregator::Start(std::unique_ptr<util::ClockInterface> clock) {
   auto locked = protected_shutdown_flag_.lock();
   locked->shut_down = false;
-  std::thread t([this] { this->Run(); });
+  std::thread
+      t(std::bind([this](std::unique_ptr<util::ClockInterface>& clock) {
+    this->Run(std::move(clock));
+  }, std::move(clock)));
   worker_thread_ = std::move(t);
 }
 
@@ -435,8 +441,8 @@ void EventAggregator::ShutDown() {
   }
 }
 
-void EventAggregator::Run() {
-  auto current_time = clock_->now();
+void EventAggregator::Run(std::unique_ptr<util::ClockInterface> clock) {
+  auto current_time = clock->now();
   // Schedule Observation generation to happen in the first cycle.
   next_generate_obs_ = current_time;
   // Schedule garbage collection to happen |gc_interval_| seconds from now.
@@ -466,7 +472,7 @@ void EventAggregator::Run() {
     // Check whether it is time to generate Observations or to garbage-collect
     // the LocalAggregate store. If so, do that task and schedule the next
     // occurrence.
-    DoScheduledTasks(clock_->now());
+    DoScheduledTasks(clock->now());
   }
 }
 
