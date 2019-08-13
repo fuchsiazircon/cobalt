@@ -149,8 +149,14 @@ message UniqueActivesObservation {
   // or non-occurrence of |event_code| during the window associated with this
   // Observation.
   BasicRapporObservation basic_rappor_obs = 1;
-  // The size in days of the rolling window associated with this Observation.
+  // The size in days of the rolling window associated with this Observation (deprecated).
+  // TODO(pesk): remove this field once the transition to aggregation_window
+  // is complete.
   uint32 window_size = 2;
+  // A string representing the time window for on-device aggregation associated
+  // with this Observation.
+  // Format: Nh (where N is a number of hours) or Nd (where N is a number of days.)
+  string aggregation_window = 4;
   // The event codes for each of the metric_dimensions of this observation.
   // Multiple event codes are packed together into the bits of this value.
   uint64 event_code = 3;
@@ -174,8 +180,14 @@ message PerDeviceNumericObservation {
   // An IntegerEventObservation containing the event code, component,
   // and occurrence count associated with this Observation.
   IntegerEventObservation integer_event_obs = 1;
-  // The size in days of the rolling window associated with this Observation.
+  // The size in days of the rolling window associated with this Observation (deprecated).
+  // TODO(pesk): remove this field once the transition to aggregation_window
+  // is complete.
   uint32 window_size = 2;
+  // A string representing the time window for on-device aggregation associated
+  // with this Observation.
+  // Format: Nh (where N is a number of hours) or Nd (where N is a number of days.)
+  string aggregation_window = 3;
 };
 
 // A value for a single dimension of a Cobalt custom metric. Both CustomEvent
