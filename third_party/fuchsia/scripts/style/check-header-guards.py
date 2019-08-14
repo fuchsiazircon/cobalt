@@ -27,9 +27,9 @@ import re
 import string
 import sys
 
-FUCHSIA_ROOT = os.path.dirname(  # $root
-    os.path.dirname(             # scripts
-    os.path.dirname(             # style
+SOURCE_ROOT = os.path.dirname(  # $root
+    os.path.dirname(            # scripts
+    os.path.dirname(            # style
     os.path.realpath(
     os.path.abspath(__file__)))))
 
@@ -63,17 +63,17 @@ def adjust_for_location(header_guard):
     return header_guard
 
 
-def header_guard_from_path(path):
+def header_guard_from_path(path, source_root, guard_prefix):
     """Compute the header guard from the path"""
-    assert(path.startswith(FUCHSIA_ROOT))
-    relative_path = path[len(FUCHSIA_ROOT):].strip('/')
+    assert(path.startswith(source_root))
+    relative_path = path[len(source_root):].strip('/')
     upper_path = relative_path.upper()
     header_guard = re.sub(disallowed_header_characters, '_', upper_path) + '_'
     header_guard = adjust_for_location(header_guard)
-    return header_guard
+    return guard_prefix + header_guard
 
 
-def check_file(path, fix_guards=False):
+def check_file(path, fix_guards, source_root, guard_prefix):
     """Check whether the file has a correct header guard.
 
     A header guard can either be a #pragma once, or else a matching set of
@@ -93,7 +93,7 @@ def check_file(path, fix_guards=False):
     if path[-2:] != '.h':
         return True
 
-    header_guard = header_guard_from_path(path)
+    header_guard = header_guard_from_path(path, source_root, guard_prefix)
     all_header_guards[header_guard].append(path)
 
     ifndef = re.compile('^#ifndef %s$' % header_guard)
@@ -223,7 +223,7 @@ def fix_header_guard(path, header_guard):
     return False
 
 
-def check_dir(p, fix_guards=False):
+def check_dir(p, fix_guards, source_root, guard_prefix):
     """Walk recursively over a directory checking .h files"""
 
     def prune(d):
@@ -235,7 +235,7 @@ def check_dir(p, fix_guards=False):
         # Prune dot directories like .git
         [dirs.remove(d) for d in list(dirs) if prune(d)]
         for path in paths:
-            check_file(os.path.join(root, path), fix_guards=fix_guards)
+            check_file(os.path.join(root, path), fix_guards, source_root, guard_prefix)
 
 
 def check_collisions():
@@ -252,14 +252,24 @@ def main():
     parser.add_argument('--fix',
                         help='Correct wrong header guards',
                         action='store_true')
+    parser.add_argument('--source_root',
+                        type=str,
+                        help='The root directory of the repository',
+                        default=SOURCE_ROOT)
+    parser.add_argument('--guard_prefix',
+                        type=str,
+                        help='A prefix to add to all header guards',
+                        default='')
     (arg_results, other_args) = parser.parse_known_args()
     fix_guards = arg_results.fix
+    source_root = arg_results.source_root
+    guard_prefix = arg_results.guard_prefix
     for p in other_args:
         p = os.path.realpath(os.path.abspath(p))
         if os.path.isdir(p):
-            check_dir(p, fix_guards=fix_guards)
+            check_dir(p, fix_guards, source_root, guard_prefix)
         else:
-            check_file(p, fix_guards=fix_guards)
+            check_file(p, fix_guards, source_root, guard_prefix)
     check_collisions()
 
 

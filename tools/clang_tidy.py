@@ -18,6 +18,8 @@ SRC_ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, os.pardir))
 OUT_DIR = os.path.abspath(os.path.join(THIS_DIR, os.pardir, 'out'))
 CLANG_TIDY = os.path.join(SRC_ROOT_DIR, 'sysroot', 'share', 'clang',
                           'run-clang-tidy.py')
+CHECK_HEADER_GUARDS = os.path.join(SRC_ROOT_DIR, 'third_party', 'fuchsia',
+                                   'scripts', 'style', 'check-header-guards.py')
 
 # A list of directories which should be skipped while walking the directory
 # tree looking for C++ files to be linted. We also skip directories starting
@@ -46,44 +48,10 @@ def has_guard(f):
   if os.path.islink(f):
     return True
 
-  localpath = os.path.relpath(f, SRC_ROOT_DIR)
-  guard = 'COBALT_%s_' % re.sub(r'[-/.]', '_', localpath).upper()
-  ifndef = ''
-  ifndef_linenum = 0
-  define = ''
-  endif = ''
-  endif_linenum = 0
-  with open(f) as fd:
-    for linenum, line in enumerate(fd):
-      linesplit = line.split()
-      if len(linesplit) >= 2:
-        if not ifndef and linesplit[0] == '#ifndef':
-          ifndef = linesplit[1]
-          ifndef_linenum = linenum
-        if not define and linesplit[0] == '#define':
-          define = linesplit[1]
-      if line.startswith('#endif'):
-        endif = line
-        endif_linenum = linenum
-
-  if not ifndef or not define or ifndef != define:
-    report_error(
-        localpath, 0,
-        'No #ifndef header guard found, suggested CPP variable is %s' % guard)
-    return False
-
-  if ifndef != guard:
-    report_error(localpath, ifndef_linenum,
-                 '#ifndef header guard has wrong style, please use %s' % guard)
-    return False
-
-  endif_re = re.compile(r'#endif\s*//\s*' + guard + r'\b')
-  if endif_re.match(endif):
-    return True
-
-  report_error(localpath, endif_linenum,
-               '#endif line should be "#endif  // %s"' % guard)
-  return False
+  return subprocess.check_output([
+      CHECK_HEADER_GUARDS, '--source_root', SRC_ROOT_DIR, '--guard_prefix',
+      'COBALT_', f
+  ])
 
 
 def main(only_directories=[]):
