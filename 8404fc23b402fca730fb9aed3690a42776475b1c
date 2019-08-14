@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b66e6abf_990e247f",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-14T01:42:21Z",
+      "side": 1,
+      "message": "The Start() method is not allowed to be invoked more than once, right? Can we pass the clock into the constructor instead?",
+      "range": {
+        "startLine": 118,
+        "startChar": 13,
+        "endLine": 118,
+        "endChar": 56
+      },
+      "revId": "8404fc23b402fca730fb9aed3690a42776475b1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c17157b5_d84520c1",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3369,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-14T01:42:21Z",
+      "side": 1,
+      "message": "I\u0027m confused by this. You have a mock clock that is being manipulated by this test but you are not passing it to the EventAggregator under test.",
+      "range": {
+        "startLine": 3369,
+        "startChar": 32,
+        "endLine": 3369,
+        "endChar": 43
+      },
+      "revId": "8404fc23b402fca730fb9aed3690a42776475b1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
