@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "f2e45dc2_2ea1be50",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-14T21:53:59Z",
+      "side": 1,
+      "message": "That said, I am not trying to demand that you address this situation since it is orthogonal to your concerns in this CL. It is fine with me for you to commit this CL without addressing this concern.",
+      "parentUuid": "e50b2fa5_31e69836",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 19
+      },
+      "revId": "7d56276dcb8db5a2ac588d09c4449ca53eb08a9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f6db2f5_bba617fb",
         "filename": "src/logger/event_aggregator_test.cc",
         "patchSetId": 5
