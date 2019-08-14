@@ -19,9 +19,9 @@ SRC_ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, os.pardir))
 # passed an encoding type to return a string, otherwise it returns a bytes type.
 def _run_command(command):
   if sys.version_info >= (3, 6):
-    return subprocess.check_output(command, encoding="UTF-8")
+    return subprocess.check_output(command, encoding="UTF-8", cwd=SRC_ROOT_DIR)
   else:
-    return subprocess.check_output(command)
+    return subprocess.check_output(command, cwd=SRC_ROOT_DIR)
 
 
 class Formatter(object):
@@ -78,6 +78,13 @@ class Formatter(object):
     # Check to see if the binary specified in the command can be executed.
     paths = os.getenv("PATH").split(":")
     binary = self._cmd[0]
+
+    if binary.startswith("./"):
+      bin_path = os.path.join(SRC_ROOT_DIR, binary)
+      if os.path.exists(bin_path) and os.access(bin_path, os.X_OK):
+        self._can_use_bin = True
+        return True
+
     for path in paths:
       bin_path = os.path.join(path, binary)
       if os.path.exists(bin_path) and os.access(bin_path, os.X_OK):
@@ -100,6 +107,7 @@ class FormattingSession(object):
             "clang-format", "-style=file", "-fallback-style=Google",
             "-sort-includes", "-i"
         ]),
+        Formatter([".h"], ["./tools/check-header-guards.py", "--fix"]),
         Formatter([".go"], ["gofmt", "-w"]),
         Formatter([".gn"], ["gn", "format", "--in-place"]),
         Formatter([".py"], ["pyformat", "-i"]),

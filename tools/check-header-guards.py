@@ -25,47 +25,24 @@ import re
 import string
 import sys
 
-FUCHSIA_ROOT = os.path.dirname(  # $root
-    os.path.dirname(  # scripts
-        os.path.dirname(  # style
-            os.path.realpath(os.path.abspath(__file__)))))
-
-SYSROOT_PREFIXES = [
-    'ZIRCON_SYSTEM_PUBLIC',
-    'ZIRCON_THIRD_PARTY_ULIB_MUSL_INCLUDE',
-]
-sysroot_prefix = re.compile('^(' + string.join(SYSROOT_PREFIXES, '|') + ')_')
-
-PUBLIC_PREFIXES = [
-    'ZIRCON_SYSTEM_ULIB_.*_INCLUDE', 'GARNET_PUBLIC', 'PERIDOT_PUBLIC',
-    'TOPAZ_PUBLIC', 'SDK'
-]
-public_prefix = re.compile('^(' + string.join(PUBLIC_PREFIXES, '|') + ')_')
+THIS_DIR = os.path.realpath(os.path.dirname(__file__))
+SRC_ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, os.pardir))
 
 all_header_guards = collections.defaultdict(list)
 
 pragma_once = re.compile('^#pragma once$')
 disallowed_header_characters = re.compile('[^a-zA-Z0-9_]')
 
-
-def adjust_for_location(header_guard):
-  """Remove internal location prefix from public headers if applicable."""
-  # Remove public prefixes
-  header_guard = public_prefix.sub('', header_guard, 1)
-  # Replace sysroot prefixes
-  header_guard = sysroot_prefix.sub('SYSROOT_', header_guard, 1)
-
-  return header_guard
-
-
 def header_guard_from_path(path):
   """Compute the header guard from the path"""
-  assert (path.startswith(FUCHSIA_ROOT))
-  relative_path = path[len(FUCHSIA_ROOT):].strip('/')
+  assert (path.startswith(SRC_ROOT_DIR))
+  relative_path = path[len(SRC_ROOT_DIR):].strip('/')
   upper_path = relative_path.upper()
   header_guard = re.sub(disallowed_header_characters, '_', upper_path) + '_'
-  header_guard = adjust_for_location(header_guard)
-  return header_guard
+  if header_guard.startswith('THIRD_PARTY'):
+    return header_guard
+  else:
+    return 'COBALT_' + header_guard
 
 
 def check_file(path, fix_guards=False):
