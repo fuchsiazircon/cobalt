@@ -93,6 +93,30 @@
       "revId": "8404fc23b402fca730fb9aed3690a42776475b1c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fbbfd7a_f5591d91",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3369,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-14T17:52:27Z",
+      "side": 1,
+      "message": "That\u0027s right, the EventAggregator currently uses a system clock in 2 different ways: to schedule worker thread tasks, and to find out the relevant day index when generating observations. The EventAggregatorWorkerTest tests use the clock only for worker thread scheduling and the tests don\u0027t need to manipulate the clock, so what Cameron\u0027s doing here makes sense.\n\nThis wouldn\u0027t affect the way these tests look, but I do think that it would be better to use 2 different clocks in the EventAggregator: a system clock to get day indices, and a steady clock to schedule worker tasks. That would make task scheduling independent of daylight savings, leap seconds, time zone changes, etc. The steady clock could be created in the EventAggregator constructor (and maybe modified using a private SetSteadyClock method if any future tests of the worker thread need to control its scheduling), and the system clock would be passed in at the Start() method as in this CL.\n\nWDYT? Would you want to make that change as part of this CL, too?",
+      "parentUuid": "5068b0f9_b1e4f9c7",
+      "range": {
+        "startLine": 3369,
+        "startChar": 32,
+        "endLine": 3369,
+        "endChar": 43
+      },
+      "revId": "8404fc23b402fca730fb9aed3690a42776475b1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
