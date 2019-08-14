@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3b5b9824_cebc0f45",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-14T17:23:31Z",
+      "side": 1,
+      "message": "The point of this change is to make sure that the clock is not used before it is accurate. The event aggregator doesn\u0027t need the clock until Start() is called, so we accomplish that goal by only giving the event aggregator a clock in the Start() method, and not calling Start() until the clock is accurate (coming soon). If we pass the clock in the constructor, even if it is not currently used until after it is accurate, there\u0027s no enforcement of that and future developers may add additional clock usages that come before the clock is accurate.",
+      "parentUuid": "b66e6abf_990e247f",
+      "range": {
+        "startLine": 118,
+        "startChar": 13,
+        "endLine": 118,
+        "endChar": 56
+      },
+      "revId": "8404fc23b402fca730fb9aed3690a42776475b1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c17157b5_d84520c1",
         "filename": "src/logger/event_aggregator_test.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-14T01:42:21Z",
       "side": 1,
       "message": "I\u0027m confused by this. You have a mock clock that is being manipulated by this test but you are not passing it to the EventAggregator under test.",
+      "range": {
+        "startLine": 3369,
+        "startChar": 32,
+        "endLine": 3369,
+        "endChar": 43
+      },
+      "revId": "8404fc23b402fca730fb9aed3690a42776475b1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5068b0f9_b1e4f9c7",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3369,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-14T17:23:31Z",
+      "side": 1,
+      "message": "I am also a bit confused by these tests. AFAICT, the previous mock clock is used in two ways: 1) to track the time in the test class but not used directly in the event aggregator (e.g. in the DoScheduledTasksNow() test method, the mock clock is used to generate the times that are then passed into the event aggregator), 2) as the clock that is used by the event aggregator in the tests of the Start/Run methods but no time manipulations seem to be needed in these tests.\n\nI tried to make this clearer by renaming the mock_clock_ to test_clock_, and added a comment about it\u0027s use. Let me know if that makes it clearer, or if you see other improvements that could be made.",
+      "parentUuid": "c17157b5_d84520c1",
       "range": {
         "startLine": 3369,
         "startChar": 32,
