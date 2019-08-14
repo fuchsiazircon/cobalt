@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3e81131_3b10e4e2",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-14T21:51:22Z",
+      "side": 1,
+      "message": "Let me suggest a refinement of this comment. (Feel free to ignore if you don\u0027t like it.)\n\n// Starts the worker thread.\n//\n// |clock| The clock that should be used by the worker thread for scheduling tasks and\n//         determining the current day and hour.\n//         On systems on which the clock may be initially inaccurate, the caller should \n//         wait to invoke this method until after it is known that the clock is accurate.",
+      "range": {
+        "startLine": 117,
+        "startChar": 30,
+        "endLine": 118,
+        "endChar": 20
+      },
+      "revId": "7d56276dcb8db5a2ac588d09c4449ca53eb08a9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e50b2fa5_31e69836",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-14T21:51:22Z",
+      "side": 1,
+      "message": "I suspect we are not really using test_clock_ at all in any meaningful way. For example AdvanceClock() is never invoked with any argument other than kDay and the advanced clock is never used for anything other than invoking CurrentDayIndex(). That could be replaced by:\nday_index++",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 19
+      },
+      "revId": "7d56276dcb8db5a2ac588d09c4449ca53eb08a9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f6db2f5_bba617fb",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-14T21:51:22Z",
+      "side": 1,
+      "message": "Is the test_clock_ really playing any role at all? In this method for example it seems it would work just as well to write\nauto current_time \u003d 1000;",
+      "range": {
+        "startLine": 162,
+        "startChar": 24,
+        "endLine": 162,
+        "endChar": 35
+      },
+      "revId": "7d56276dcb8db5a2ac588d09c4449ca53eb08a9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

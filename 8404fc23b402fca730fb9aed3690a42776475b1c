@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1658897e_80d7d0ad",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-14T21:51:22Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "3b5b9824_cebc0f45",
+      "range": {
+        "startLine": 118,
+        "startChar": 13,
+        "endLine": 118,
+        "endChar": 56
+      },
+      "revId": "8404fc23b402fca730fb9aed3690a42776475b1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c17157b5_d84520c1",
         "filename": "src/logger/event_aggregator_test.cc",
         "patchSetId": 4
