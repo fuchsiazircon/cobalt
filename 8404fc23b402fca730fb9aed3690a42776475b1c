@@ -141,6 +141,30 @@
       "revId": "8404fc23b402fca730fb9aed3690a42776475b1c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8631a179_c98ae6fd",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3369,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-15T22:55:29Z",
+      "side": 1,
+      "message": "Done. But I think there should be more changes which I can\u0027t do in this CL. Particularly because the current ClockInterface and it\u0027s SystemClock implementation are used in the fuchsia tree. In order to do this properly, I think we should rename ClockInterface to SystemClockInterface.",
+      "parentUuid": "0fbbfd7a_f5591d91",
+      "range": {
+        "startLine": 3369,
+        "startChar": 32,
+        "endLine": 3369,
+        "endChar": 43
+      },
+      "revId": "8404fc23b402fca730fb9aed3690a42776475b1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

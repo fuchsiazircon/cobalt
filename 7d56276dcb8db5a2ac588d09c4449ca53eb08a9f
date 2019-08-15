@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "692c742c_19f2ec6c",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-15T22:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3e81131_3b10e4e2",
+      "range": {
+        "startLine": 117,
+        "startChar": 30,
+        "endLine": 118,
+        "endChar": 20
+      },
+      "revId": "7d56276dcb8db5a2ac588d09c4449ca53eb08a9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e50b2fa5_31e69836",
         "filename": "src/logger/event_aggregator_test.cc",
         "patchSetId": 5
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "8a6bf236_10ba63f2",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-15T22:55:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc9c271d_23696037",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 19
+      },
+      "revId": "7d56276dcb8db5a2ac588d09c4449ca53eb08a9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f6db2f5_bba617fb",
         "filename": "src/logger/event_aggregator_test.cc",
         "patchSetId": 5
@@ -140,6 +188,30 @@
       "revId": "7d56276dcb8db5a2ac588d09c4449ca53eb08a9f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14d6e6ff_e506821f",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-15T22:55:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b0c3149_fba3ef43",
+      "range": {
+        "startLine": 162,
+        "startChar": 24,
+        "endLine": 162,
+        "endChar": 35
+      },
+      "revId": "7d56276dcb8db5a2ac588d09c4449ca53eb08a9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
