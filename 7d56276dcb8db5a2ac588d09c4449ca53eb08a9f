@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "cc9c271d_23696037",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-15T17:44:47Z",
+      "side": 1,
+      "message": "I think it\u0027s almost true that we could replace test_clock_ with a day_index_ data member. As I see it the reasons to keep test_clock_ are:\n- Some tests of DoScheduledClock do use the clock in a meaningful way (see my other comment on this CL)\n- Tests of hourly aggregation will need to get hour indices as well as day indices, and it seems simpler to coordinate increments in the two indices via a clock.\n\nI do think it\u0027s a useful suggestion though -- I\u0027d love to simplify these tests and make them easier to understand -- and I\u0027ll think about it when I\u0027m adding tests of hourly aggregation. I agree no need to block this CL on it.",
+      "parentUuid": "f2e45dc2_2ea1be50",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 19
+      },
+      "revId": "7d56276dcb8db5a2ac588d09c4449ca53eb08a9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f6db2f5_bba617fb",
         "filename": "src/logger/event_aggregator_test.cc",
         "patchSetId": 5
@@ -83,6 +107,30 @@
       "writtenOn": "2019-08-14T21:51:22Z",
       "side": 1,
       "message": "Is the test_clock_ really playing any role at all? In this method for example it seems it would work just as well to write\nauto current_time \u003d 1000;",
+      "range": {
+        "startLine": 162,
+        "startChar": 24,
+        "endLine": 162,
+        "endChar": 35
+      },
+      "revId": "7d56276dcb8db5a2ac588d09c4449ca53eb08a9f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b0c3149_fba3ef43",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-15T17:44:47Z",
+      "side": 1,
+      "message": "Some tests use test_clock_ to coordinate the day index of logged test events with the day index computed by EventAggregator::DoScheduledTasks. UniqueActivesNoiseFreeEventAggregatorTest.CheckObservationValuesMultiDayWithGarbageCollection is an example (ugh, sorry about the long name). Changing current_time to a constant would require some changes in those tests to make sure that events were logged at the correct offsets from current_time, and I think it\u0027s simpler to use test_clock_ to keep track of that.",
+      "parentUuid": "6f6db2f5_bba617fb",
       "range": {
         "startLine": 162,
         "startChar": 24,
