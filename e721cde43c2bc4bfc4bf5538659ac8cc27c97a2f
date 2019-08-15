@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d35be693_c5ee1c99",
+        "filename": "src/system_data/system_data.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-08-15T19:14:09Z",
+      "side": 1,
+      "message": "/* channel_mapper */",
+      "range": {
+        "startLine": 106,
+        "startChar": 62,
+        "endLine": 106,
+        "endChar": 76
+      },
+      "revId": "e721cde43c2bc4bfc4bf5538659ac8cc27c97a2f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
