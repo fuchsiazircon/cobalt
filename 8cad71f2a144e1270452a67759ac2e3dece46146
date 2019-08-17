@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b2b1556_9f1dcf92",
+        "filename": "event.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-17T01:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "836b5278_659f7bf4",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 49
+      },
+      "revId": "8cad71f2a144e1270452a67759ac2e3dece46146",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7975b85_2d55c8a4",
         "filename": "util/datetime_util.h",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-16T02:00:57Z",
       "side": 1,
       "message": "Ugh. We need to fix that we have two of these.",
+      "range": {
+        "startLine": 98,
+        "startChar": 56,
+        "endLine": 98,
+        "endChar": 70
+      },
+      "revId": "8cad71f2a144e1270452a67759ac2e3dece46146",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26c341b8_64d9db4a",
+        "filename": "util/datetime_util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-17T01:50:27Z",
+      "side": 1,
+      "message": "Yeah, a shared proto would be better.",
+      "parentUuid": "e7975b85_2d55c8a4",
       "range": {
         "startLine": 98,
         "startChar": 56,
