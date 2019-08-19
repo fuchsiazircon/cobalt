@@ -11,7 +11,9 @@
 #include <string>
 #include <vector>
 
+#include "src/lib/util/maybe_encrypted.h"
 #include "src/logger/logger_interface.h"
+#include "src/logging.h"
 #include "src/pb/envelope.pb.h"
 #include "src/pb/observation.pb.h"
 #include "src/pb/observation_batch.pb.h"
@@ -39,6 +41,18 @@ class ObservationStoreWriterInterface {
     kWriteFailed,
   };
 
+  virtual StoreStatus StoreObservation(
+      std::unique_ptr<util::MaybeEncrypted<Observation2>> observation,
+      std::unique_ptr<ObservationMetadata> metadata) {
+    if (auto message = observation->take_encrypted()) {
+      return AddEncryptedObservation(std::move(message), std::move(metadata));
+    }
+    LOG(INFO)
+        << "ObservationStoreWriterInterface cannot support storing unencrypted observations yet.";
+    return kWriteFailed;
+  }
+
+ private:
   virtual StoreStatus AddEncryptedObservation(std::unique_ptr<EncryptedMessage> message,
                                               std::unique_ptr<ObservationMetadata> metadata) = 0;
 };
