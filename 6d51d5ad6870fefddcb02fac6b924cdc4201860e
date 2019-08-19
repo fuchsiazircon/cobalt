@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2a1de77_170c04b7",
+        "filename": "src/lib/util/maybe_encrypted.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-08-19T18:09:59Z",
+      "side": 1,
+      "message": "I\u0027m concerned about introducing this concept into Cobalt. I understand why you want it for the ObservationStore but we are here making it a first-class concept and it is not clear to me that is a useful thing to do in general.\n\nThe concept we want to capture is that the ObservationStore stores some object that corresponds to an Observation, but it doesn\u0027t necessarily have to be literally a serialized Observation or literally a serialized EncryptedMessage.\n\nMay I suggest an alternative? How about a new proto message that looks something like this:\n\n// A StoredObservation contains data about one Observation and is stored in the ObservationStore.\nStoredObservation {\noneof {\n EncryptedMessage encrypted_observation \u003d 1;\n Observation unencrypted_observation \u003d 2;\n}\n}\n\n\nI can imagine later adding additional elements of this one-of if we later want to change how we process Observations.\n\nwdyt?",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "6d51d5ad6870fefddcb02fac6b924cdc4201860e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
