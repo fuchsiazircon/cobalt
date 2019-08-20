@@ -113,8 +113,7 @@ class ShippingManagerTest : public ::testing::Test {
     metadata->set_project_id(kProjectId);
     metadata->set_metric_id(kMetricId);
 
-    auto retval =
-        observation_store_.AddEncryptedObservation(std::move(message), std::move(metadata));
+    auto retval = observation_store_.StoreObservation(std::move(message), std::move(metadata));
     shipping_manager_->NotifyObservationsAdded();
     return retval;
   }
