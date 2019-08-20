@@ -23,7 +23,7 @@
 #include "third_party/statusor/statusor.h"
 
 namespace cobalt {
-namespace encoder {
+namespace observation_store {
 
 // FileObservationStore is an implementation of ObservationStore that persists
 // observations to a file system.
@@ -185,7 +185,7 @@ class FileObservationStore : public ObservationStore {
   std::unique_ptr<logger::InternalMetrics> internal_metrics_;
 };
 
-}  // namespace encoder
+}  // namespace observation_store
 }  // namespace cobalt
 
 #endif  // COBALT_SRC_OBSERVATION_STORE_FILE_OBSERVATION_STORE_H_
