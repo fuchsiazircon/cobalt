@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9af3e906_bebb945b",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-20T19:40:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a73f02e_8ba551ec",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 15
+      },
+      "revId": "2f1ed2b2e56cf9291e52a21258594aae924086e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c743bed_44c325ef",
         "filename": "src/logger/event_aggregator.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "2f1ed2b2e56cf9291e52a21258594aae924086e3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3e0f051_f696bf57",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-20T19:40:25Z",
+      "side": 1,
+      "message": "I agree it\u0027s possible now, but I think the option to leave this open for testing is better (otherwise why do we even have the interface?). I also think we should test this sooner rather than later. I would feel more comfortable about some of these changes if the cobalt_app in Fuchsia had tests.",
+      "parentUuid": "8c743bed_44c325ef",
+      "range": {
+        "startLine": 124,
+        "startChar": 29,
+        "endLine": 124,
+        "endChar": 54
+      },
+      "revId": "2f1ed2b2e56cf9291e52a21258594aae924086e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
