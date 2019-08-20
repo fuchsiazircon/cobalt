@@ -11,14 +11,20 @@
 #include <string>
 #include <vector>
 
+#include "src/lib/util/maybe_encrypted.h"
 #include "src/logger/logger_interface.h"
+#include "src/logging.h"
 #include "src/observation_store/observation_store_internal.pb.h"
+#include "src/observation_store/observation_store_reader_interface.h"
 #include "src/pb/envelope.pb.h"
 #include "src/pb/observation.pb.h"
 #include "src/pb/observation_batch.pb.h"
 
 namespace cobalt {
 namespace observation_store {
+
+using ObservationMap = std::map<std::unique_ptr<ObservationMetadata>,
+                                std::vector<std::unique_ptr<util::MaybeEncrypted<Observation2>>>>;
 
 // ObservationStoreWriterInterface is an abstract interface to a store
 // of Observations, to be used by code that writes to this store. This is
@@ -28,7 +34,7 @@ class ObservationStoreWriterInterface {
   virtual ~ObservationStoreWriterInterface() = default;
 
   enum StoreStatus {
-    // AddEncryptedObservation() succeeded.
+    // StoreObservation() succeeded.
     kOk = 0,
     // The Observation was not added to the store because it is too big.
     kObservationTooBig,
@@ -61,7 +67,7 @@ class ObservationStoreWriterInterface {
 // ObservationStore is an abstract interface to an underlying store of encrypted
 // observations and their metadata. These are organized within the store into
 // Envelopes. Individual (encrypted observation, metadata) pairs are added
-// one-at-a-time via the method AddEncryptedObservation(). These pairs are
+// one-at-a-time via the method StoreObservation(). These pairs are
 // pooled together and will eventually be combined into an Envelope. These
 // Envelopes are then collected into a list, and will be returned one-at-a-time
 // from calls to TakeNextEnvelopeHolder(). If there are no envelopes available
@@ -79,12 +85,12 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // Envelope. When EnvelopeHolder is deleted, the underlying data storage for
   // the owned Envelope will be deleted. The ObservationStore considers the
   // envelopes owned by EnvelopeHolders to no longer be in the store.
-  class EnvelopeHolder {
+  class EnvelopeHolder : public storage::observation::BatchedObservations {
    public:
     EnvelopeHolder() = default;
 
     // When this EnvelopeHolder is deleted, the underlying data will be deleted.
-    virtual ~EnvelopeHolder() = default;
+    ~EnvelopeHolder() override = default;
 
     // MergeWith takes posession of the Envelope owned by |other| and merges
     // that EnvelopeHolder's underlying data with that of its own. After the
@@ -92,10 +98,9 @@ class ObservationStore : public ObservationStoreWriterInterface {
     // without deleting any underlying data.
     virtual void MergeWith(std::unique_ptr<EnvelopeHolder> other) = 0;
 
-    // Returns a const reference to the Envelope owned by this EnvelopeHolder.
-    // This is not necessarily a cheap operation and may involve reading from
-    // disk.
-    virtual const Envelope& GetEnvelope() = 0;
+    // Returns a const reference to the ObservationMap owned by this EnvelopeHolder.
+    // This is not necessarily a cheap operation and may involve reading from disk.
+    const ObservationMap& GetObservations();
 
     // Returns an estimated size on the wire of the resulting Envelope owned by
     // thes EnvelopeHolder.
@@ -104,9 +109,12 @@ class ObservationStore : public ObservationStoreWriterInterface {
    private:
     EnvelopeHolder(const EnvelopeHolder&) = delete;
     EnvelopeHolder& operator=(const EnvelopeHolder&) = delete;
+
+    bool observation_map_created_;
+    ObservationMap observation_map_;
   };
 
-  // max_bytes_per_observation. AddEncryptedObservation() will return
+  // max_bytes_per_observation. StoreObservation() will return
   // kObservationTooBig if the given encrypted Observation's serialized size is
   // bigger than this.
   //
@@ -118,7 +126,7 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // max_bytes_total. This is the maximum size of the Observations in the store.
   // If the size of the accumulated Observation data reaches this value then
   // ObservationStore will not accept any more Observations:
-  // AddEncryptedObservation() will return kStoreFull, until enough observations
+  // StoreObservation() will return kStoreFull, until enough observations
   // are removed from the store.
   //
   // REQUIRED:

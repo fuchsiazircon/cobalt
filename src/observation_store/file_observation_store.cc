@@ -23,6 +23,25 @@ using util::FileSystem;
 using util::Status;
 using util::StatusCode;
 
+namespace {
+size_t StoredObservationSize(const StoredObservation &message) {
+  switch (message.observation_case()) {
+    case StoredObservation::ObservationCase::kEncrypted: {
+      auto encrypted = message.encrypted();
+      // "+1" below is for the |scheme| field of EncryptedMessage.
+      return encrypted.ciphertext().size() + encrypted.public_key_fingerprint().size() + 1;
+    }
+    case StoredObservation::ObservationCase::kUnencrypted:
+      // TODO(zmbush): Figure this out
+      LOG(ERROR) << "Not sure how to size kUnencrypted";
+      return 0;
+    default:
+      LOG(WARNING) << "A StoredObservation with an unexpected type encountered";
+      return 9999999;
+  }
+}
+}  // namespace
+
 constexpr char kActiveFileName[] = "in_progress.data";
 // The first part of the filename is 13 digits representing the milliseconds
 // since the unix epoch. The millisecond timestamp became 13 digits in
@@ -79,17 +98,10 @@ FileObservationStore::FileObservationStore(size_t max_bytes_per_observation,
 ObservationStore::StoreStatus FileObservationStore::StoreObservation(
     std::unique_ptr<StoredObservation> observation, std::unique_ptr<ObservationMetadata> metadata) {
   TRACE_DURATION("cobalt_core", "FileObservationStore::StoreObservation");
-  if (!observation->has_encrypted()) {
-    LOG(WARNING) << "FileObservationStore does not yet support unencrypted observations";
-    return kWriteFailed;
-  }
-
-  auto message = observation->mutable_encrypted();
-
   auto fields = protected_fields_.lock();
 
   // "+1" below is for the |scheme| field of EncryptedMessage.
-  size_t obs_size = message->ciphertext().size() + message->public_key_fingerprint().size() + 1;
+  size_t obs_size = StoredObservationSize(*observation);
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Attempted,
                                  obs_size, metadata->customer_id(), metadata->project_id());
 
@@ -132,7 +144,13 @@ ObservationStore::StoreStatus FileObservationStore::StoreObservation(
   }
 
   FileObservationStoreRecord stored_message;
-  stored_message.mutable_encrypted_observation()->Swap(message);
+  if (observation->has_encrypted()) {
+    stored_message.mutable_encrypted_observation()->Swap(observation->mutable_encrypted());
+  } else if (observation->has_unencrypted()) {
+    stored_message.mutable_unencrypted_observation()->Swap(observation->mutable_unencrypted());
+  } else {
+    LOG(WARNING) << "A StoredObservation with an unexpected type encountered";
+  }
   if (!google::protobuf::util::SerializeDelimitedToZeroCopyStream(stored_message, active_file)) {
     LOG(WARNING) << "Unable to write encrypted_observation to `" << active_file_name_ << "`";
     return kWriteFailed;
@@ -353,7 +371,8 @@ void FileObservationStore::FileEnvelopeHolder::MergeWith(
   envelope_read_ = false;
 }
 
-const Envelope &FileObservationStore::FileEnvelopeHolder::GetEnvelope() {
+const Envelope &FileObservationStore::FileEnvelopeHolder::GetEnvelope(
+    util::EncryptedMessageMaker * /*encrypter*/) {
   if (envelope_read_) {
     return envelope_;
   }
