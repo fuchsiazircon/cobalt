@@ -22,6 +22,30 @@
       "revId": "4195f8dabd41bbd9c4a7768248aae75f5485d63f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9708fa47_8d4e94f4",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-08-20T17:46:51Z",
+      "side": 1,
+      "message": "Sure. Sent you fxr/312546 to fix it.\n\nI\u0027m actually not sure how this got added, as I\u0027m pretty sure I didn\u0027t add it. Looking at the history of this file, it seems it was added at the same time that I ran some tooling, perhaps lint or fmt. Any ideas? Any tips on how to catch this before submit?",
+      "parentUuid": "a404cecb_f2d2171c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "4195f8dabd41bbd9c4a7768248aae75f5485d63f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
