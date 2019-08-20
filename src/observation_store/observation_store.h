@@ -11,6 +11,7 @@
 #include <string>
 #include <vector>
 
+#include "src/lib/util/encrypted_message_util.h"
 #include "src/logger/logger_interface.h"
 #include "src/observation_store/observation_store_internal.pb.h"
 #include "src/pb/envelope.pb.h"
@@ -94,8 +95,8 @@ class ObservationStore : public ObservationStoreWriterInterface {
 
     // Returns a const reference to the Envelope owned by this EnvelopeHolder.
     // This is not necessarily a cheap operation and may involve reading from
-    // disk.
-    virtual const Envelope& GetEnvelope() = 0;
+    // disk or encrypting observations.
+    virtual const Envelope& GetEnvelope(util::EncryptedMessageMaker* encrypter) = 0;
 
     // Returns an estimated size on the wire of the resulting Envelope owned by
     // thes EnvelopeHolder.
