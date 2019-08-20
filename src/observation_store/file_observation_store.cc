@@ -347,7 +347,7 @@ void FileObservationStore::FileEnvelopeHolder::MergeWith(
 }
 
 const Envelope &FileObservationStore::FileEnvelopeHolder::GetEnvelope(
-    util::EncryptedMessageMaker * /*encrypter*/) {
+    util::EncryptedMessageMaker *encrypter) {
   if (envelope_read_) {
     return envelope_;
   }
@@ -384,6 +384,9 @@ const Envelope &FileObservationStore::FileEnvelopeHolder::GetEnvelope(
         }
       } else if (stored.has_encrypted_observation()) {
         current_batch->add_encrypted_observation()->Swap(stored.mutable_encrypted_observation());
+      } else if (stored.has_unencrypted_observation()) {
+        encrypter->Encrypt(stored.unencrypted_observation(),
+                           current_batch->add_encrypted_observation());
       } else {
         clean_eof = false;
         break;
