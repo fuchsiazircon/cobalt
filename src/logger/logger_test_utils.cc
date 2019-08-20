@@ -162,7 +162,7 @@ bool FetchObservations(std::vector<Observation2>* observations,
       return false;
     }
     bool successfullyDeserialized = message_decrypter.DecryptMessage(
-        *(observation_store->messages_received[i]), &(observations->at(i)));
+        observation_store->messages_received[i]->encrypted(), &(observations->at(i)));
     EXPECT_TRUE(successfullyDeserialized);
     if (!successfullyDeserialized) {
       return false;
@@ -229,7 +229,7 @@ bool FetchAggregatedObservations(std::vector<Observation2>* observations,
       return false;
     }
     bool successfullyDeserialized = message_decrypter.DecryptMessage(
-        *(observation_store->messages_received[i]), &(observations->at(i)));
+        observation_store->messages_received[i]->encrypted(), &(observations->at(i)));
     EXPECT_TRUE(successfullyDeserialized);
     if (!successfullyDeserialized) {
       return false;
