@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fbc0e634_aedae9dd",
+        "filename": "report_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-20T00:07:12Z",
+      "side": 1,
+      "message": "Done, thanks for catching that.",
+      "parentUuid": "9bfe6d79_db061b39",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 206,
+        "endChar": 9
+      },
+      "revId": "5844e6b1ad4a7a5766859ea03a1d3b510f139535",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdfafe11_c4f30bc8",
         "filename": "report_row.proto",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1528d8f8_10689a10",
+        "filename": "report_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-20T00:07:12Z",
+      "side": 1,
+      "message": "I added a comment based on the chrono_literals. The ReportGenerator determines the format of this string, so there\u0027s no particular enforcement of a standard format, but I agree it\u0027s good to keep it consistent and document it here so that people can easily figure out how to filter on it.",
+      "parentUuid": "bdfafe11_c4f30bc8",
+      "range": {
+        "startLine": 229,
+        "startChar": 54,
+        "endLine": 229,
+        "endChar": 59
+      },
+      "revId": "5844e6b1ad4a7a5766859ea03a1d3b510f139535",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ff55dd6_1d20f590",
         "filename": "report_row.proto",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "5844e6b1ad4a7a5766859ea03a1d3b510f139535",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9a9ecc_4a2ebc75",
+        "filename": "report_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-20T00:07:12Z",
+      "side": 1,
+      "message": "I split the difference and made these comments more generic.",
+      "parentUuid": "3ff55dd6_1d20f590",
+      "range": {
+        "startLine": 232,
+        "startChar": 63,
+        "endLine": 232,
+        "endChar": 74
+      },
+      "revId": "5844e6b1ad4a7a5766859ea03a1d3b510f139535",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
