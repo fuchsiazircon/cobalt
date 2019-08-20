@@ -63,7 +63,8 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   // Envelopes to the shuffler.
   ShippingManager(const UploadScheduler& upload_scheduler,
                   observation_store::ObservationStore* observation_store,
-                  util::EncryptedMessageMaker* encrypt_to_shuffler);
+                  util::EncryptedMessageMaker* encrypt_to_shuffler,
+                  util::EncryptedMessageMaker* encrypt_to_analyzer);
 
   // The destructor will stop the worker thread and wait for it to stop
   // before exiting.
@@ -156,6 +157,9 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
   util::EncryptedMessageMaker* encrypt_to_shuffler_;
 
+  // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
+  util::EncryptedMessageMaker* encrypt_to_analyzer_;
+
  private:
   // The background worker thread that runs the method "Run()."
   std::thread worker_thread_;
@@ -245,6 +249,7 @@ class ClearcutV1ShippingManager : public ShippingManager {
   ClearcutV1ShippingManager(const UploadScheduler& upload_scheduler,
                             observation_store::ObservationStore* observation_store,
                             util::EncryptedMessageMaker* encrypt_to_shuffler,
+                            util::EncryptedMessageMaker* encrypt_to_analyzer,
                             std::unique_ptr<::clearcut::ClearcutUploader> clearcut,
                             logger::LoggerInterface* internal_logger = nullptr,
                             size_t max_attempts_per_upload = clearcut::kMaxRetries);
