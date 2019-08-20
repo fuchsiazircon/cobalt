@@ -62,9 +62,13 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   //
   // encrypt_to_shuffler: An EncryptedMessageMaker used to encrypt
   // Envelopes to the shuffler.
+  //
+  // encrypt_to_analyzer: An EncryptedMessageMaker used to encrypt
+  // Envelopes to the analyzer.
   ShippingManager(const UploadScheduler& upload_scheduler,
                   observation_store::ObservationStore* observation_store,
-                  util::EncryptedMessageMaker* encrypt_to_shuffler);
+                  util::EncryptedMessageMaker* encrypt_to_shuffler,
+                  util::EncryptedMessageMaker* encrypt_to_analyzer);
 
   // The destructor will stop the worker thread and wait for it to stop
   // before exiting.
@@ -157,6 +161,9 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
   util::EncryptedMessageMaker* encrypt_to_shuffler_;
 
+  // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
+  util::EncryptedMessageMaker* encrypt_to_analyzer_;
+
  private:
   // The background worker thread that runs the method "Run()."
   std::thread worker_thread_;
@@ -243,10 +250,23 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
 // is the backend used by Cobalt 1.0.
 class ClearcutV1ShippingManager : public ShippingManager {
  public:
+  // DEPRECATED
+  // TODO(crbug.com/fuchsia/3752): Delete this after it is no longer used.
   ClearcutV1ShippingManager(
       const UploadScheduler& upload_scheduler,
       observation_store::ObservationStore* observation_store,
       util::EncryptedMessageMaker* encrypt_to_shuffler,
+      std::unique_ptr<::clearcut::ClearcutUploader> clearcut,
+      int32_t log_source_id = config::defaultConfigurationData.GetLogSourceId(),
+      logger::LoggerInterface* internal_logger = nullptr,
+      size_t max_attempts_per_upload = clearcut::kMaxRetries,
+      std::string api_key = "cobalt-default-api-key");
+
+  ClearcutV1ShippingManager(
+      const UploadScheduler& upload_scheduler,
+      observation_store::ObservationStore* observation_store,
+      util::EncryptedMessageMaker* encrypt_to_shuffler,
+      util::EncryptedMessageMaker* encrypt_to_analyzer,
       std::unique_ptr<::clearcut::ClearcutUploader> clearcut,
       int32_t log_source_id = config::defaultConfigurationData.GetLogSourceId(),
       logger::LoggerInterface* internal_logger = nullptr,
