@@ -38,10 +38,12 @@ grpc::Status CobaltStatusToGrpcStatus(const util::Status& status) {
 
 ShippingManager::ShippingManager(const UploadScheduler& upload_scheduler,
                                  ObservationStore* observation_store,
-                                 util::EncryptedMessageMaker* encrypt_to_shuffler)
+                                 util::EncryptedMessageMaker* encrypt_to_shuffler,
+                                 util::EncryptedMessageMaker* encrypt_to_analyzer)
     : upload_scheduler_(upload_scheduler),
       next_scheduled_send_time_(std::chrono::system_clock::now() + upload_scheduler_.Interval()),
-      encrypt_to_shuffler_(encrypt_to_shuffler) {
+      encrypt_to_shuffler_(encrypt_to_shuffler),
+      encrypt_to_analyzer_(encrypt_to_analyzer) {
   CHECK(observation_store);
   protected_fields_.lock()->observation_store = observation_store;
 }
@@ -276,7 +278,18 @@ ClearcutV1ShippingManager::ClearcutV1ShippingManager(
     util::EncryptedMessageMaker* encrypt_to_shuffler,
     std::unique_ptr<clearcut::ClearcutUploader> clearcut, int32_t log_source_id,
     logger::LoggerInterface* internal_logger, size_t max_attempts_per_upload, std::string api_key)
-    : ShippingManager(upload_scheduler, observation_store, encrypt_to_shuffler),
+    : ClearcutV1ShippingManager(upload_scheduler, observation_store, encrypt_to_shuffler, nullptr,
+                                std::move(clearcut), log_source_id, internal_logger,
+                                max_attempts_per_upload, api_key) {}
+
+ClearcutV1ShippingManager::ClearcutV1ShippingManager(
+    const UploadScheduler& upload_scheduler, ObservationStore* observation_store,
+    util::EncryptedMessageMaker* encrypt_to_shuffler,
+    util::EncryptedMessageMaker* encrypt_to_analyzer,
+    std::unique_ptr<clearcut::ClearcutUploader> clearcut, int32_t log_source_id,
+    logger::LoggerInterface* internal_logger, size_t max_attempts_per_upload, std::string api_key)
+    : ShippingManager(upload_scheduler, observation_store, encrypt_to_shuffler,
+                      encrypt_to_analyzer),
       max_attempts_per_upload_(max_attempts_per_upload),
       clearcut_(std::move(clearcut)),
       log_source_id_(log_source_id),
@@ -287,7 +300,7 @@ std::unique_ptr<EnvelopeHolder> ClearcutV1ShippingManager::SendEnvelopeToBackend
     std::unique_ptr<EnvelopeHolder> envelope_to_send) {
   auto log_extension = std::make_unique<LogEventExtension>();
 
-  auto envelope = envelope_to_send->GetEnvelope();
+  auto envelope = envelope_to_send->GetEnvelope(encrypt_to_shuffler_);
   envelope.set_api_key(api_key_);
   if (!encrypt_to_shuffler_->Encrypt(envelope,
                                      log_extension->mutable_cobalt_encrypted_envelope())) {
