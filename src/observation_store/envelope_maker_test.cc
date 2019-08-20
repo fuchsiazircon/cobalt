@@ -29,7 +29,6 @@ class EnvelopeMakerTest : public ::testing::Test {
  public:
   EnvelopeMakerTest()
       : envelope_maker_(new EnvelopeMaker()),
-
         encrypt_(util::EncryptedMessageMaker::MakeUnencrypted()) {}
 
   // Returns the current value of envelope_maker_ and resets envelope_maker_
