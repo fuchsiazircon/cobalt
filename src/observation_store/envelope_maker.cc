@@ -97,6 +97,25 @@ StoredObservationBatch* EnvelopeMaker::GetBatch(std::unique_ptr<ObservationMetad
   return batch_map_[serialized_metadata].get();
 }
 
+StoredObservationBatch* EnvelopeMaker::GetStoredBatch(
+    std::unique_ptr<ObservationMetadata> metadata) {
+  // Serialize metadata.
+  std::string serialized_metadata;
+  (*metadata).SerializeToString(&serialized_metadata);
+
+  // See if metadata is already in stored_batch_map_. If so return it.
+  auto iter = stored_batch_map_.find(serialized_metadata);
+  if (iter != stored_batch_map_.end()) {
+    return iter->second;
+  }
+
+  // Create a new ObservationBatch and add it to both stored_envelope_ and stored_batch_map_.
+  StoredObservationBatch* observation_batch = stored_envelope_.add_batch();
+  observation_batch->set_allocated_meta_data(metadata.release());
+  stored_batch_map_[serialized_metadata] = observation_batch;
+  return observation_batch;
+}
+
 void EnvelopeMaker::MergeWith(std::unique_ptr<ObservationStore::EnvelopeHolder> other_ref) {
   CHECK(other_ref);
   auto other = std::unique_ptr<EnvelopeMaker>(static_cast<EnvelopeMaker*>(other_ref.release()));
