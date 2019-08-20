@@ -11,7 +11,9 @@
 #include <string>
 #include <vector>
 
+#include "src/lib/util/encrypted_message_util.h"
 #include "src/logger/logger_interface.h"
+#include "src/observation_store/observation_store_internal.pb.h"
 #include "src/pb/envelope.pb.h"
 #include "src/pb/observation.pb.h"
 #include "src/pb/observation_batch.pb.h"
@@ -39,8 +41,22 @@ class ObservationStoreWriterInterface {
     kWriteFailed,
   };
 
-  virtual StoreStatus AddEncryptedObservation(std::unique_ptr<EncryptedMessage> message,
-                                              std::unique_ptr<ObservationMetadata> metadata) = 0;
+  StoreStatus StoreObservation(std::unique_ptr<EncryptedMessage> observation,
+                               std::unique_ptr<ObservationMetadata> metadata) {
+    auto obs = std::make_unique<StoredObservation>();
+    obs->set_allocated_encrypted(observation.release());
+    return StoreObservation(std::move(obs), std::move(metadata));
+  }
+
+  StoreStatus StoreObservation(std::unique_ptr<Observation2> observation,
+                               std::unique_ptr<ObservationMetadata> metadata) {
+    auto obs = std::make_unique<StoredObservation>();
+    obs->set_allocated_unencrypted(observation.release());
+    return StoreObservation(std::move(obs), std::move(metadata));
+  }
+
+  virtual StoreStatus StoreObservation(std::unique_ptr<StoredObservation> observation,
+                                       std::unique_ptr<ObservationMetadata> metadata) = 0;
 };
 
 // ObservationStore is an abstract interface to an underlying store of encrypted
@@ -79,8 +95,8 @@ class ObservationStore : public ObservationStoreWriterInterface {
 
     // Returns a const reference to the Envelope owned by this EnvelopeHolder.
     // This is not necessarily a cheap operation and may involve reading from
-    // disk.
-    virtual const Envelope& GetEnvelope() = 0;
+    // disk or encrypting.
+    virtual const Envelope& GetEnvelope(util::EncryptedMessageMaker* encrypter) = 0;
 
     // Returns an estimated size on the wire of the resulting Envelope owned by
     // thes EnvelopeHolder.
@@ -117,12 +133,14 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // Returns a human-readable name for the StoreStatus.
   static std::string StatusDebugString(StoreStatus status);
 
+  using ObservationStoreWriterInterface::StoreObservation;
+
   // Adds the given (encrypted observation, metadata) pair into the store. If
   // this causes the pool of observations to exceed max_bytes_per_envelope, then
   // the ObservationStore will construct an EnvelopeHolder to be returned from
   // TakeNextEnvelopeHolder().
-  StoreStatus AddEncryptedObservation(std::unique_ptr<EncryptedMessage> message,
-                                      std::unique_ptr<ObservationMetadata> metadata) override = 0;
+  StoreStatus StoreObservation(std::unique_ptr<StoredObservation> observation,
+                               std::unique_ptr<ObservationMetadata> metadata) override = 0;
 
   // Returns the next EnvelopeHolder from the list of EnvelopeHolders in the
   // store. If there are no more EnvelopeHolders available, this will return
