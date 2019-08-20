@@ -86,6 +86,7 @@ class ShippingManagerTest : public ::testing::Test {
  public:
   ShippingManagerTest()
       : encrypt_to_shuffler_(EncryptedMessageMaker::MakeUnencrypted()),
+        encrypt_to_analyzer_(EncryptedMessageMaker::MakeUnencrypted()),
         observation_store_(kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal) {}
 
  protected:
@@ -95,6 +96,7 @@ class ShippingManagerTest : public ::testing::Test {
     http_client_ = http_client.get();
     shipping_manager_ = std::make_unique<ClearcutV1ShippingManager>(
         upload_scheduler, &observation_store_, encrypt_to_shuffler_.get(),
+        encrypt_to_analyzer_.get(),
         std::make_unique<clearcut::ClearcutUploader>("https://test.com", std::move(http_client)),
         /*log_source_id=*/11, /*internal_logger=*/nullptr, /*max_attempts_per_upload=*/1);
     shipping_manager_->Start();
@@ -112,8 +114,7 @@ class ShippingManagerTest : public ::testing::Test {
     metadata->set_project_id(kProjectId);
     metadata->set_metric_id(kMetricId);
 
-    auto retval =
-        observation_store_.AddEncryptedObservation(std::move(message), std::move(metadata));
+    auto retval = observation_store_.StoreObservation(std::move(message), std::move(metadata));
     shipping_manager_->NotifyObservationsAdded();
     return retval;
   }
@@ -127,6 +128,7 @@ class ShippingManagerTest : public ::testing::Test {
 
  private:
   std::unique_ptr<EncryptedMessageMaker> encrypt_to_shuffler_;
+  std::unique_ptr<EncryptedMessageMaker> encrypt_to_analyzer_;
   MemoryObservationStore observation_store_;
   FakeSystemData system_data_;
 
