@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a404cecb_f2d2171c",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-08-20T16:36:13Z",
+      "side": 1,
+      "message": "\u003cmemory\u003e is already included in this file. Can you delete this?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "4195f8dabd41bbd9c4a7768248aae75f5485d63f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
