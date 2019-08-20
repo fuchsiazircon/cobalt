@@ -93,6 +93,30 @@
       "revId": "2f1ed2b2e56cf9291e52a21258594aae924086e3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50176f03_59a94de5",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-20T20:13:41Z",
+      "side": 1,
+      "message": "That makes sense. I agree that we should have tests of the EventAggregator with worker thread running (probably in Fuchsia rather than Cobalt core).",
+      "parentUuid": "e3e0f051_f696bf57",
+      "range": {
+        "startLine": 124,
+        "startChar": 29,
+        "endLine": 124,
+        "endChar": 54
+      },
+      "revId": "2f1ed2b2e56cf9291e52a21258594aae924086e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
