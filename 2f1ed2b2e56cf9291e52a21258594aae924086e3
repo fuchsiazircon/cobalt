@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a73f02e_8ba551ec",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-20T18:58:13Z",
+      "side": 1,
+      "message": "I might add \"Intended for use in tests only\" to the description.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 15
+      },
+      "revId": "2f1ed2b2e56cf9291e52a21258594aae924086e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c743bed_44c325ef",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-20T18:58:13Z",
+      "side": 1,
+      "message": "I think this is probably the right choice, but just for consideration, it should be possible to make this a SystemClock instead of a SystemClockInterface. We don\u0027t have any tests right now that manipulate this clock, and I\u0027m not sure if we\u0027ll add any. Fine with me to leave this as is though.",
+      "range": {
+        "startLine": 124,
+        "startChar": 29,
+        "endLine": 124,
+        "endChar": 54
+      },
+      "revId": "2f1ed2b2e56cf9291e52a21258594aae924086e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
