@@ -38,10 +38,12 @@ grpc::Status CobaltStatusToGrpcStatus(const util::Status& status) {
 
 ShippingManager::ShippingManager(const UploadScheduler& upload_scheduler,
                                  ObservationStore* observation_store,
-                                 util::EncryptedMessageMaker* encrypt_to_shuffler)
+                                 util::EncryptedMessageMaker* encrypt_to_shuffler,
+                                 util::EncryptedMessageMaker* encrypt_to_analyzer)
     : upload_scheduler_(upload_scheduler),
       next_scheduled_send_time_(std::chrono::system_clock::now() + upload_scheduler_.Interval()),
-      encrypt_to_shuffler_(encrypt_to_shuffler) {
+      encrypt_to_shuffler_(encrypt_to_shuffler),
+      encrypt_to_analyzer_(encrypt_to_analyzer) {
   CHECK(observation_store);
   _mutex_protected_fields_do_not_access_directly_.observation_store = observation_store;
 }
@@ -274,7 +276,17 @@ ClearcutV1ShippingManager::ClearcutV1ShippingManager(
     util::EncryptedMessageMaker* encrypt_to_shuffler,
     std::unique_ptr<clearcut::ClearcutUploader> clearcut, logger::LoggerInterface* internal_logger,
     size_t max_attempts_per_upload)
-    : ShippingManager(upload_scheduler, observation_store, encrypt_to_shuffler),
+    : ClearcutV1ShippingManager(upload_scheduler, observation_store, encrypt_to_shuffler, nullptr,
+                                std::move(clearcut), internal_logger, max_attempts_per_upload) {}
+
+ClearcutV1ShippingManager::ClearcutV1ShippingManager(
+    const UploadScheduler& upload_scheduler, ObservationStore* observation_store,
+    util::EncryptedMessageMaker* encrypt_to_shuffler,
+    util::EncryptedMessageMaker* encrypt_to_analyzer,
+    std::unique_ptr<clearcut::ClearcutUploader> clearcut, logger::LoggerInterface* internal_logger,
+    size_t max_attempts_per_upload)
+    : ShippingManager(upload_scheduler, observation_store, encrypt_to_shuffler,
+                      encrypt_to_analyzer),
       max_attempts_per_upload_(max_attempts_per_upload),
       clearcut_(std::move(clearcut)),
       internal_metrics_(logger::InternalMetrics::NewWithLogger(internal_logger)) {}
@@ -283,7 +295,7 @@ std::unique_ptr<EnvelopeHolder> ClearcutV1ShippingManager::SendEnvelopeToBackend
     std::unique_ptr<EnvelopeHolder> envelope_to_send) {
   auto log_extension = std::make_unique<LogEventExtension>();
 
-  if (!encrypt_to_shuffler_->Encrypt(envelope_to_send->GetEnvelope(),
+  if (!encrypt_to_shuffler_->Encrypt(envelope_to_send->GetEnvelope(encrypt_to_analyzer_),
                                      log_extension->mutable_cobalt_encrypted_envelope())) {
     // TODO(rudominer) log
     // Drop on floor.
