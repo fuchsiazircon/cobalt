@@ -22,12 +22,30 @@
 namespace cobalt {
 namespace observation_store {
 
+namespace {
+size_t StoredObservationSize(const StoredObservation& message) {
+  switch (message.observation_case()) {
+    case StoredObservation::ObservationCase::kEncrypted: {
+      auto encrypted = message.encrypted();
+      // "+1" below is for the |scheme| field of EncryptedMessage.
+      return encrypted.ciphertext().size() + encrypted.public_key_fingerprint().size() + 1;
+    }
+    case StoredObservation::ObservationCase::kUnencrypted:
+      // TODO(zmbush): Figure this out
+      LOG(ERROR) << "Not sure how to size kUnencrypted";
+      return 0;
+    default:
+      LOG(WARNING) << "A StoredObservation with an unexpected type encountered";
+      return 9999999;
+  }
+}
+}  // namespace
+
 EnvelopeMaker::EnvelopeMaker(size_t max_bytes_each_observation, size_t max_num_bytes)
     : max_bytes_each_observation_(max_bytes_each_observation), max_num_bytes_(max_num_bytes) {}
 
-ObservationStore::StoreStatus EnvelopeMaker::CanAddObservation(const EncryptedMessage& message) {
-  // "+1" below is for the |scheme| field of EncryptedMessage.
-  size_t obs_size = message.ciphertext().size() + message.public_key_fingerprint().size() + 1;
+ObservationStore::StoreStatus EnvelopeMaker::CanAddObservation(const StoredObservation& message) {
+  size_t obs_size = StoredObservationSize(message);
   if (obs_size > max_bytes_each_observation_) {
     VLOG(1) << "WARNING: An Observation that was too big was passed in to "
                "EnvelopeMaker::CanAddObservation(): "
@@ -45,15 +63,14 @@ ObservationStore::StoreStatus EnvelopeMaker::CanAddObservation(const EncryptedMe
   return ObservationStore::kOk;
 }
 
-ObservationStore::StoreStatus EnvelopeMaker::AddEncryptedObservation(
-    std::unique_ptr<EncryptedMessage> message, std::unique_ptr<ObservationMetadata> metadata) {
-  auto status = CanAddObservation(*message);
+ObservationStore::StoreStatus EnvelopeMaker::StoreObservation(
+    std::unique_ptr<StoredObservation> observation, std::unique_ptr<ObservationMetadata> metadata) {
+  auto status = CanAddObservation(*observation);
   if (status != ObservationStore::kOk) {
     return status;
   }
 
-  // "+1" below is for the |scheme| field of EncryptedMessage.
-  num_bytes_ += message->ciphertext().size() + message->public_key_fingerprint().size() + 1;
+  num_bytes_ += StoredObservationSize(*observation);
   // Put the encrypted observation into the appropriate ObservationBatch.
   GetBatch(std::move(metadata))->add_observation()->mutable_encrypted()->Swap(message.get());
   return ObservationStore::kOk;
@@ -96,6 +113,25 @@ StoredObservationBatch* EnvelopeMaker::GetBatch(std::unique_ptr<ObservationMetad
 
   batch_map_[serialized_metadata] = std::make_unique<StoredObservationBatch>();
   return batch_map_[serialized_metadata].get();
+}
+
+StoredObservationBatch* EnvelopeMaker::GetStoredBatch(
+    std::unique_ptr<ObservationMetadata> metadata) {
+  // Serialize metadata.
+  std::string serialized_metadata;
+  (*metadata).SerializeToString(&serialized_metadata);
+
+  // See if metadata is already in stored_batch_map_. If so return it.
+  auto iter = stored_batch_map_.find(serialized_metadata);
+  if (iter != stored_batch_map_.end()) {
+    return iter->second;
+  }
+
+  // Create a new ObservationBatch and add it to both stored_envelope_ and stored_batch_map_.
+  StoredObservationBatch* observation_batch = stored_envelope_.add_batch();
+  observation_batch->set_allocated_meta_data(metadata.release());
+  stored_batch_map_[serialized_metadata] = observation_batch;
+  return observation_batch;
 }
 
 void EnvelopeMaker::MergeWith(std::unique_ptr<ObservationStore::EnvelopeHolder> other_ref) {

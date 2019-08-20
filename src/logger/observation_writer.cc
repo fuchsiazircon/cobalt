@@ -7,6 +7,7 @@
 #include <memory>
 #include <utility>
 
+#include "src/lib/util/maybe_encrypted.h"
 #include "src/logging.h"
 #include "src/tracing.h"
 
