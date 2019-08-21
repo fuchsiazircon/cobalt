@@ -128,7 +128,9 @@ class Logger : public LoggerInterface {
 
   void SetClock(util::SystemClockInterface* clock) { clock_.reset(clock); }
 
-  const std::unique_ptr<ProjectContext> project_context_;
+  // ProjectContext is shared as it is used in all created EventRecords, which can outlive the
+  // Logger class.
+  const std::shared_ptr<ProjectContext> project_context_;
 
   const Encoder* encoder_;
   EventAggregator* event_aggregator_;
