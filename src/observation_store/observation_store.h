@@ -102,6 +102,8 @@ class ObservationStore : public ObservationStoreWriterInterface {
     // thes EnvelopeHolder.
     virtual size_t Size() = 0;
 
+    static size_t StoredObservationSize(const StoredObservation& observation);
+
    private:
     EnvelopeHolder(const EnvelopeHolder&) = delete;
     EnvelopeHolder& operator=(const EnvelopeHolder&) = delete;

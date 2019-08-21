@@ -71,8 +71,10 @@ class EnvelopeMakerTest : public ::testing::Test {
     ASSERT_NE(nullptr, envelope_maker_);
     // Add the Observation to the EnvelopeMaker
     size_t size_before_add = envelope_maker_->Size();
+    auto m = std::make_unique<StoredObservation>();
+    m->set_allocated_encrypted(message.release());
     ASSERT_EQ(expected_status,
-              envelope_maker_->AddEncryptedObservation(std::move(message), std::move(metadata)));
+              envelope_maker_->StoreObservation(std::move(m), std::move(metadata)));
     size_t size_after_add = envelope_maker_->Size();
     size_t expected_size_change = (expected_status == ObservationStore::kOk ? num_bytes : 0);
     EXPECT_EQ(expected_size_change, size_after_add - size_before_add);
