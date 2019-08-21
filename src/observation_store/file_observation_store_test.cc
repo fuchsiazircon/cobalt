@@ -352,7 +352,56 @@ TEST_F(FileObservationStoreTest, StressTest) {
   }
 }
 
+TEST_F(FileObservationStoreTest, CanWriteUnencrypted) {
+  auto observation = std::make_unique<Observation2>();
+  observation->set_random_id("test123");
+  observation->mutable_basic_rappor()->set_data("test");
+
+  auto encrypted_obs = std::make_unique<EncryptedMessage>();
+  encrypt_->Encrypt(*observation, encrypted_obs.get());
+
+  // Verify that our encrypted observation is non-trivial.
+  ASSERT_GT(encrypted_obs->ciphertext().size(), 0);
+
+  auto metadata = std::make_unique<ObservationMetadata>();
+  metadata->set_customer_id(kCustomerId);
+  metadata->set_project_id(kProjectId);
+  metadata->set_metric_id(10);
+
+  ASSERT_EQ(ObservationStore::kOk,
+            store_->StoreObservation(std::move(observation), std::move(metadata)));
+}
+
 TEST_F(FileObservationStoreTest, CanReadUnencrypted) {
+  auto observation = std::make_unique<Observation2>();
+  observation->set_random_id("test123");
+  observation->mutable_basic_rappor()->set_data("test");
+
+  auto encrypted_obs = std::make_unique<EncryptedMessage>();
+  encrypt_->Encrypt(*observation, encrypted_obs.get());
+
+  // Verify that our encrypted observation is non-trivial.
+  ASSERT_GT(encrypted_obs->ciphertext().size(), 0);
+
+  auto metadata = std::make_unique<ObservationMetadata>();
+  metadata->set_customer_id(kCustomerId);
+  metadata->set_project_id(kProjectId);
+  metadata->set_metric_id(10);
+
+  ASSERT_EQ(ObservationStore::kOk,
+            store_->StoreObservation(std::move(observation), std::move(metadata)));
+
+  auto envelope = store_->TakeNextEnvelopeHolder();
+  ASSERT_NE(envelope, nullptr);
+  auto read_env = envelope->GetEnvelope(encrypt_.get());
+  ASSERT_EQ(read_env.batch_size(), 1);
+  ASSERT_EQ(read_env.batch(0).encrypted_observation_size(), 1);
+
+  // Verify that we got the observation we expected.
+  ASSERT_EQ(read_env.batch(0).encrypted_observation(0).ciphertext(), encrypted_obs->ciphertext());
+}
+
+TEST_F(FileObservationStoreTest, CanReadWriteUnencrypted) {
   auto observation = std::make_unique<Observation2>();
   observation->set_random_id("test123");
   observation->mutable_basic_rappor()->set_data("test");
