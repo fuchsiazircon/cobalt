@@ -12,7 +12,6 @@
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/project.pb.h"
 #include "src/registry/project_configs.h"
-#include "src/system_data/project_context.h"
 
 namespace cobalt {
 namespace logger {
@@ -26,18 +25,11 @@ namespace logger {
 //
 // The factory's CobaltRegistry may be in one of the following states:
 // - Invalid: The bytes could not be successfully deserialized.
-// - A single Cobalt 0.1 project.
-// - A single Cobalt 1.0 project.
-// - Multiple projects of either type.
+// - single-project
+// - multi-project
 //
 // Invoke one of the status methods is_valid(), is_single_project()
-// is_single_legacy_project() to determine which state the factory's
-// CobaltRegistry is in.
-//
-// There are two different classes named "ProjectContext".
-// logger::ProjectContext is for Cobalt 1.0 and encoder::ProjectContext is
-// for Cobalt 0.1. A ProjectContextFactory can create both types of
-// ProjectContext.
+// to determine which state the factory's CobaltRegistry is in.
 //
 // Depending on which state the factory's CobaltRegistry is in, invoke one
 // of the New*() or Take*() methods to retrieve a new ProjectContext().
@@ -76,17 +68,10 @@ class ProjectContextFactory {
   bool is_valid() { return project_configs_ != nullptr || client_config_ != nullptr; }
 
   // Returns true if the factory's CobaltRegistry is valid and contains
-  // a single project and that is a Cobalt 1.0 project.
+  // a single project.
   bool is_single_project() {
-    return client_config_ == nullptr && project_configs_ != nullptr &&
+    return project_configs_ != nullptr &&
            project_configs_->is_single_project();
-  }
-
-  // Return true if the factory's CobaltRegistry is valid and contains
-  // a single project and that is a Cobalt 0.1 project.
-  bool is_single_legacy_project() {
-    return project_configs_ == nullptr && client_config_ != nullptr &&
-           client_config_->is_single_project();
   }
 
   // Returns a ProjectContext for the Cobalt 1.0 project with the given
