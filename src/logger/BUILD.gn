@@ -2,8 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("$cobalt_root/metrics_registry.gni")
 import("//third_party/protobuf/proto_library.gni")
+import("$cobalt_root/metrics_registry.gni")
 
 metrics_registry("internal_metrics_config") {
   customer_id = 2147483647
@@ -93,7 +93,6 @@ source_set("project_context_factory") {
 
   public_deps = [
     ":project_context",
-    "$cobalt_root/src/system_data:legacy_project_context",
   ]
 }
 
