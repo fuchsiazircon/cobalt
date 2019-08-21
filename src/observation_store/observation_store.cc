@@ -69,4 +69,20 @@ std::vector<uint64_t> ObservationStore::num_observations_added_for_reports(
 
 void ObservationStore::ResetObservationCounter() { num_obs_per_report_.clear(); }
 
+size_t ObservationStore::EnvelopeHolder::StoredObservationSize(
+    const StoredObservation &observation) {
+  switch (observation.observation_case()) {
+    case StoredObservation::ObservationCase::kEncrypted: {
+      const auto &encrypted = observation.encrypted();
+      // "+1" below is for the |scheme| field of EncryptedMessage.
+      return encrypted.ciphertext().size() + encrypted.public_key_fingerprint().size() + 1;
+    }
+    case StoredObservation::ObservationCase::kUnencrypted:
+      return observation.unencrypted().ByteSizeLong();
+    default:
+      LOG(WARNING) << "A StoredObservation with an unexpected type encountered";
+      return std::numeric_limits<size_t>::max();
+  }
+}
+
 }  // namespace cobalt::observation_store
