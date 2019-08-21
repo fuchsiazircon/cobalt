@@ -1,0 +1,283 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/logger/undated_event_manager.h"
+
+#include <memory>
+#include <string>
+
+#include <google/protobuf/text_format.h>
+#include <google/protobuf/util/message_differencer.h>
+
+#include "gtest/gtest.h"
+#include "src/algorithms/rappor/rappor_encoder.h"
+#include "src/lib/util/clock.h"
+#include "src/lib/util/datetime_util.h"
+#include "src/lib/util/encrypted_message_util.h"
+#include "src/logger/encoder.h"
+#include "src/logger/event_aggregator.h"
+#include "src/logger/fake_logger.h"
+#include "src/logger/internal_metrics_config.cb.h"
+#include "src/logger/logger_test_utils.h"
+#include "src/logger/project_context.h"
+#include "src/logger/status.h"
+#include "src/logger/testing_constants.h"
+#include "src/pb/observation.pb.h"
+#include "src/pb/observation2.pb.h"
+#include "src/registry/encodings.pb.h"
+#include "src/registry/packed_event_codes.h"
+#include "src/system_data/client_secret.h"
+
+#ifndef PROTO_LITE
+using ::google::protobuf::util::MessageDifferencer;
+#endif
+
+namespace cobalt {
+
+using encoder::ClientSecret;
+using encoder::SystemDataInterface;
+
+using util::EncryptedMessageMaker;
+using util::IncrementingSteadyClock;
+using util::IncrementingSystemClock;
+
+namespace logger {
+
+using testing::FakeObservationStore;
+using testing::GetTestProject;
+using testing::MockConsistentProtoStore;
+using testing::TestUpdateRecipient;
+
+namespace {
+std::tm kSystemTime = {
+    .tm_sec = 30,
+    .tm_min = 20,
+    .tm_hour = 10,
+    .tm_mday = 2,    // 2nd
+    .tm_mon = 7,     // August
+    .tm_year = 119,  // 2019
+};
+const auto kSystemTimePoint = std::chrono::system_clock::from_time_t(std::mktime(&kSystemTime));
+constexpr int kDayIndex = 18110;  // 2019-08-02
+
+// Use a smaller max saved size for testing.
+constexpr size_t kMaxSavedEventMemory = 1000;
+
+// Filenames for constructors of ConsistentProtoStores
+constexpr char kAggregateStoreFilename[] = "local_aggregate_store_backup";
+constexpr char kObsHistoryFilename[] = "obs_history_backup";
+
+}  // namespace
+
+class UndatedEventManagerTest : public ::testing::Test {
+ protected:
+  void SetUp() override {
+    observation_store_ = std::make_unique<FakeObservationStore>();
+    update_recipient_ = std::make_unique<TestUpdateRecipient>();
+    observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
+    observation_writer_ = std::make_unique<ObservationWriter>(
+        observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
+    encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), system_data_.get());
+    local_aggregate_proto_store_ =
+        std::make_unique<MockConsistentProtoStore>(kAggregateStoreFilename);
+    obs_history_proto_store_ = std::make_unique<MockConsistentProtoStore>(kObsHistoryFilename);
+    event_aggregator_ = std::make_unique<EventAggregator>(encoder_.get(), observation_writer_.get(),
+                                                          local_aggregate_proto_store_.get(),
+                                                          obs_history_proto_store_.get());
+    internal_logger_ = std::make_unique<testing::FakeLogger>();
+
+    mock_system_clock_ =
+        std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
+    mock_system_clock_->set_time(kSystemTimePoint);
+    mock_steady_clock_ = new IncrementingSteadyClock();
+
+    undated_event_manager_ = std::make_unique<UndatedEventManager>(
+        encoder_.get(), event_aggregator_.get(), observation_writer_.get(), system_data_.get(),
+        kMaxSavedEventMemory);
+    undated_event_manager_->SetSteadyClock(mock_steady_clock_);
+  }
+
+  void TearDown() override {
+    event_aggregator_.reset();
+    undated_event_manager_.reset();
+  }
+
+  std::unique_ptr<UndatedEventManager> undated_event_manager_;
+  std::unique_ptr<testing::FakeLogger> internal_logger_;
+  std::unique_ptr<ObservationWriter> observation_writer_;
+  std::unique_ptr<FakeObservationStore> observation_store_;
+  std::unique_ptr<TestUpdateRecipient> update_recipient_;
+  std::unique_ptr<IncrementingSystemClock> mock_system_clock_;
+  IncrementingSteadyClock* mock_steady_clock_;
+
+ private:
+  std::unique_ptr<Encoder> encoder_;
+  std::unique_ptr<EventAggregator> event_aggregator_;
+  std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
+  std::unique_ptr<SystemDataInterface> system_data_;
+  std::unique_ptr<MockConsistentProtoStore> local_aggregate_proto_store_;
+  std::unique_ptr<MockConsistentProtoStore> obs_history_proto_store_;
+};
+
+// Test that the UndatedEventManager makes its own copy of the ProjectContext.
+TEST_F(UndatedEventManagerTest, DeletedProjectContext) {
+  std::shared_ptr<ProjectContext> project_context =
+      GetTestProject(testing::all_report_types::kCobaltRegistryBase64);
+
+  // Create an event and save it.
+  auto event_record = std::make_unique<EventRecord>(
+      project_context, testing::all_report_types::kErrorOccurredMetricId);
+  event_record->GetEvent()->mutable_occurrence_event()->set_event_code(42);
+  ASSERT_NE(nullptr, event_record->GetMetric());
+
+  //
+  project_context.reset();
+
+  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+
+  // Check that no immediate Observations were generated.
+  EXPECT_EQ(0, observation_store_->num_observations_added());
+  EXPECT_EQ(1, undated_event_manager_->NumSavedEvents());
+
+  // Flush the saved events, this will generate immediate observations.
+  ASSERT_EQ(kOK, undated_event_manager_->Flush(mock_system_clock_.get(), internal_logger_.get()));
+  EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
+
+  // Now there should be an observation.
+  EXPECT_EQ(1, observation_store_->num_observations_added());
+  // Monotonic clock was not advanced, so the day index is the current one.
+  EXPECT_EQ(kDayIndex, observation_store_->metadata_received[0]->day_index());
+  // One internal metric call for the number of cached events.
+  EXPECT_EQ(1, internal_logger_->call_count());
+  EXPECT_EQ(kInaccurateClockEventsCachedMetricId,
+            internal_logger_->last_event_logged().metric_id());
+}
+
+TEST_F(UndatedEventManagerTest, OneImmediatelyFlushedEvent) {
+  std::shared_ptr<ProjectContext> project_context =
+      GetTestProject(testing::all_report_types::kCobaltRegistryBase64);
+
+  // Create an event and save it.
+  auto event_record = std::make_unique<EventRecord>(
+      project_context, testing::all_report_types::kErrorOccurredMetricId);
+  event_record->GetEvent()->mutable_occurrence_event()->set_event_code(42);
+  ASSERT_NE(nullptr, event_record->GetMetric());
+  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+
+  // Check that no immediate Observations were generated.
+  EXPECT_EQ(0, observation_store_->num_observations_added());
+  EXPECT_EQ(1, undated_event_manager_->NumSavedEvents());
+
+  // Flush the saved events, this will generate immediate observations.
+  ASSERT_EQ(kOK, undated_event_manager_->Flush(mock_system_clock_.get(), internal_logger_.get()));
+  EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
+
+  // Now there should be an observation.
+  EXPECT_EQ(1, observation_store_->num_observations_added());
+  // Monotonic clock was not advanced, so the day index is the current one.
+  EXPECT_EQ(kDayIndex, observation_store_->metadata_received[0]->day_index());
+  // One internal metric call for the number of cached events.
+  EXPECT_EQ(1, internal_logger_->call_count());
+  EXPECT_EQ(kInaccurateClockEventsCachedMetricId,
+            internal_logger_->last_event_logged().metric_id());
+}
+
+TEST_F(UndatedEventManagerTest, OneDayDelayInSystemClockAccuracy) {
+  std::shared_ptr<ProjectContext> project_context =
+      GetTestProject(testing::all_report_types::kCobaltRegistryBase64);
+
+  // Create an event and save it.
+  auto event_record = std::make_unique<EventRecord>(
+      project_context, testing::all_report_types::kErrorOccurredMetricId);
+  event_record->GetEvent()->mutable_occurrence_event()->set_event_code(42);
+  ASSERT_NE(nullptr, event_record->GetMetric());
+  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+
+  // Check that no immediate Observations were generated.
+  EXPECT_EQ(0, observation_store_->num_observations_added());
+  EXPECT_EQ(1, undated_event_manager_->NumSavedEvents());
+
+  // One day later, the clock is finally accurate, flush the saved events, this will generate
+  // observations.
+  mock_steady_clock_->increment_by(std::chrono::hours(24));
+  ASSERT_EQ(kOK, undated_event_manager_->Flush(mock_system_clock_.get(), internal_logger_.get()));
+  EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
+
+  // Now there should be an observation.
+  EXPECT_EQ(1, observation_store_->num_observations_added());
+  // Day index is from the previous day, due to the monotonic time advancing one day.
+  EXPECT_EQ(kDayIndex - 1, observation_store_->metadata_received[0]->day_index());
+  // One internal metric call for the number of cached events.
+  EXPECT_EQ(1, internal_logger_->call_count());
+  EXPECT_EQ(kInaccurateClockEventsCachedMetricId,
+            internal_logger_->last_event_logged().metric_id());
+}
+
+TEST_F(UndatedEventManagerTest, TooManyEventsToStore) {
+  std::shared_ptr<ProjectContext> project_context =
+      GetTestProject(testing::all_report_types::kCobaltRegistryBase64);
+
+  // String such that only 10 of these will fit in the allocated memory for saved events.
+  std::string str(static_cast<size_t>(kMaxSavedEventMemory * 0.090), 's');
+
+  // Create some events and save them. These will be dropped
+  auto event_record = std::make_unique<EventRecord>(
+      project_context, testing::all_report_types::kModuleDownloadsMetricId);
+  event_record->GetEvent()->mutable_string_used_event()->set_str(str);
+  ASSERT_NE(nullptr, event_record->GetMetric());
+  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  event_record = std::make_unique<EventRecord>(project_context,
+                                               testing::all_report_types::kModuleDownloadsMetricId);
+  event_record->GetEvent()->mutable_string_used_event()->set_str(str);
+  ASSERT_NE(nullptr, event_record->GetMetric());
+  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  event_record = std::make_unique<EventRecord>(project_context,
+                                               testing::all_report_types::kModuleDownloadsMetricId);
+  event_record->GetEvent()->mutable_string_used_event()->set_str(str);
+  ASSERT_NE(nullptr, event_record->GetMetric());
+  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  event_record = std::make_unique<EventRecord>(project_context,
+                                               testing::all_report_types::kModuleDownloadsMetricId);
+  event_record->GetEvent()->mutable_string_used_event()->set_str(str);
+  ASSERT_NE(nullptr, event_record->GetMetric());
+  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+
+  // Save events beyond the max size of the cache. Only 10 events should fit in memory.
+  // Each event is on a different day.
+  for (int i = 15; i > 0; i--) {
+    mock_steady_clock_->increment_by(std::chrono::hours(24));
+    event_record = std::make_unique<EventRecord>(
+        project_context, testing::all_report_types::kModuleDownloadsMetricId);
+    event_record->GetEvent()->mutable_string_used_event()->set_str(str);
+    ASSERT_NE(nullptr, event_record->GetMetric());
+    ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  }
+
+  // Check that no immediate Observations were generated.
+  ASSERT_EQ(0, observation_store_->num_observations_added());
+  EXPECT_EQ(10, undated_event_manager_->NumSavedEvents());
+
+  // Flush the saved events, this will generate immediate observations.
+  ASSERT_EQ(kOK, undated_event_manager_->Flush(mock_system_clock_.get(), internal_logger_.get()));
+  EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
+
+  // Now there should be the maximum cache size of observation. There are 20 observations because
+  // the ModuleDownloads metric has two reports for it.
+  EXPECT_EQ(20, observation_store_->num_observations_added());
+
+  for (int i = 0; i < 10; i++) {
+    // Day index starts from 9 days ago and ends at today.
+    // There are 2 observations for each day because the ModuleDownloads metric has two reports for
+    // it.
+    EXPECT_EQ(kDayIndex - 9 + i, observation_store_->metadata_received[2 * i]->day_index());
+    EXPECT_EQ(kDayIndex - 9 + i, observation_store_->metadata_received[2 * i + 1]->day_index());
+  }
+  // Two internal metric calls for the number of cached and dropped events.
+  EXPECT_EQ(2, internal_logger_->call_count());
+  EXPECT_EQ(kInaccurateClockEventsDroppedMetricId,
+            internal_logger_->last_event_logged().metric_id());
+}
+
+}  // namespace logger
+}  // namespace cobalt
