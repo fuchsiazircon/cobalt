@@ -70,5 +70,22 @@ std::vector<uint64_t> ObservationStore::num_observations_added_for_reports(
 
 void ObservationStore::ResetObservationCounter() { num_obs_per_report_.clear(); }
 
+size_t ObservationStore::EnvelopeHolder::StoredObservationSize(const StoredObservation &message) {
+  switch (message.observation_case()) {
+    case StoredObservation::ObservationCase::kEncrypted: {
+      auto encrypted = message.encrypted();
+      // "+1" below is for the |scheme| field of EncryptedMessage.
+      return encrypted.ciphertext().size() + encrypted.public_key_fingerprint().size() + 1;
+    }
+    case StoredObservation::ObservationCase::kUnencrypted:
+      // TODO(zmbush): Figure this out
+      LOG(ERROR) << "Not sure how to size kUnencrypted";
+      return 0;
+    default:
+      LOG(WARNING) << "A StoredObservation with an unexpected type encountered";
+      return 9999999;
+  }
+}
+
 }  // namespace observation_store
 }  // namespace cobalt
