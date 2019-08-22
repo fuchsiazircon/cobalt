@@ -78,6 +78,7 @@ void PopulateBoardName(SystemProfile* profile) {
 #elif defined(__aarch64__)
 
 void PopulateBoardName(SystemProfile* profile) {
+  int test = 0;
   if (profile->board_name() == "") {
     profile->set_board_name("Generic ARM");
   }
