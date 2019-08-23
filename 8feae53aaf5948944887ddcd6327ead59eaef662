@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7aabc9ca_02bf85b4",
+        "filename": "src/logger/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-23T17:12:39Z",
+      "side": 1,
+      "message": "As we talked about yesterday, let\u0027s make this visible only to logger (and later to the undated event manager).",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 27
+      },
+      "revId": "8feae53aaf5948944887ddcd6327ead59eaef662",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
