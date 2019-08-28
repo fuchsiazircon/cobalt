@@ -115,9 +115,7 @@ class EventAggregatorTest : public ::testing::Test {
                                                           obs_history_proto_store_.get());
     // This clock is used to create and track times that are passed to the
     // EventAggregator, but is not passed to the EventAggregator itself.
-    test_clock_ =
-        std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(
-            0));
+    test_clock_ = std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
     // Initilize it to 10 years after the beginning of time.
     test_clock_->set_time(std::chrono::system_clock::time_point(std::chrono::seconds(10 * kYear)));
     day_store_created_ = CurrentDayIndex();
@@ -189,7 +187,7 @@ class EventAggregatorTest : public ::testing::Test {
     event_record.metric = project_context.GetMetric(metric_report_id.first);
     event_record.event->set_day_index(day_index);
     event_record.event->mutable_occurrence_event()->set_event_code(event_code);
-    auto status = event_aggregator_->LogUniqueActivesEvent(metric_report_id.second, &event_record);
+    auto status = event_aggregator_->LogUniqueActivesEvent(metric_report_id.second, event_record);
     if (logged_activity == nullptr) {
       return status;
     }
@@ -218,7 +216,7 @@ class EventAggregatorTest : public ::testing::Test {
     count_event->set_component(component);
     count_event->add_event_code(event_code);
     count_event->set_count(count);
-    auto status = event_aggregator_->LogCountEvent(metric_report_id.second, &event_record);
+    auto status = event_aggregator_->LogCountEvent(metric_report_id.second, event_record);
     if (logged_values == nullptr) {
       return status;
     }
@@ -247,7 +245,7 @@ class EventAggregatorTest : public ::testing::Test {
     elapsed_time_event->set_component(component);
     elapsed_time_event->add_event_code(event_code);
     elapsed_time_event->set_elapsed_micros(micros);
-    auto status = event_aggregator_->LogElapsedTimeEvent(metric_report_id.second, &event_record);
+    auto status = event_aggregator_->LogElapsedTimeEvent(metric_report_id.second, event_record);
     if (logged_values == nullptr) {
       return status;
     }
@@ -277,7 +275,7 @@ class EventAggregatorTest : public ::testing::Test {
     frame_rate_event->add_event_code(event_code);
     int64_t frames_per_1000_seconds = std::round(fps * 1000.0);
     frame_rate_event->set_frames_per_1000_seconds(frames_per_1000_seconds);
-    auto status = event_aggregator_->LogFrameRateEvent(metric_report_id.second, &event_record);
+    auto status = event_aggregator_->LogFrameRateEvent(metric_report_id.second, event_record);
     if (logged_values == nullptr) {
       return status;
     }
@@ -309,7 +307,7 @@ class EventAggregatorTest : public ::testing::Test {
       memory_usage_event->add_event_code(event_code);
     }
     memory_usage_event->set_bytes(bytes);
-    auto status = event_aggregator_->LogMemoryUsageEvent(metric_report_id.second, &event_record);
+    auto status = event_aggregator_->LogMemoryUsageEvent(metric_report_id.second, event_record);
     if (logged_values == nullptr) {
       return status;
     }
@@ -943,7 +941,7 @@ TEST_F(EventAggregatorTest, LogBadEvents) {
   EXPECT_EQ(kInvalidArguments,
             event_aggregator_->LogUniqueActivesEvent(
                 testing::unique_actives_noise_free::kEventsOccurredUniqueDevicesReportId,
-                &bad_event_record));
+                bad_event_record));
   // Attempt to call LogUniqueActivesEvent() with a valid metric and report
   // ID, but with an EventRecord wrapping an Event which is not an
   // OccurrenceEvent. Check that the result is |kInvalidArguments|.
@@ -952,7 +950,7 @@ TEST_F(EventAggregatorTest, LogBadEvents) {
   bad_event_record.event->mutable_count_event();
   EXPECT_EQ(kInvalidArguments,
             event_aggregator_->LogUniqueActivesEvent(
-                testing::unique_actives::kFeaturesActiveUniqueDevicesReportId, &bad_event_record));
+                testing::unique_actives::kFeaturesActiveUniqueDevicesReportId, bad_event_record));
   // Attempt to call LogPerDeviceCountEvent() with a valid metric and report
   // ID, but with an EventRecord wrapping an Event which is not a
   // CountEvent. Check that the result is |kInvalidArguments|.
@@ -962,7 +960,7 @@ TEST_F(EventAggregatorTest, LogBadEvents) {
   EXPECT_EQ(kInvalidArguments,
             event_aggregator_->LogCountEvent(
                 testing::per_device_numeric_stats::kConnectionFailuresPerDeviceCountReportId,
-                &bad_event_record));
+                bad_event_record));
 }
 
 // Tests that EventAggregator::GenerateObservations() returns a positive
@@ -3366,8 +3364,7 @@ TEST_F(NoiseFreeMixedTimeZoneEventAggregatorTest, LocalAfterUTC) {
 TEST_F(EventAggregatorWorkerTest, StartWorkerThread) {
   EXPECT_TRUE(in_shutdown_state());
   event_aggregator_->Start(
-      std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(
-          0)));
+      std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0)));
   EXPECT_TRUE(in_run_state());
 }
 
@@ -3377,8 +3374,7 @@ TEST_F(EventAggregatorWorkerTest, StartWorkerThread) {
 TEST_F(EventAggregatorWorkerTest, StartAndShutDownWorkerThread) {
   EXPECT_TRUE(in_shutdown_state());
   event_aggregator_->Start(
-      std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(
-          0)));
+      std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0)));
   EXPECT_TRUE(in_run_state());
   ShutDownWorkerThread();
   EXPECT_TRUE(in_shutdown_state());
@@ -3388,8 +3384,7 @@ TEST_F(EventAggregatorWorkerTest, StartAndShutDownWorkerThread) {
 // LocalAggregateStore was backed up during shutdown.
 TEST_F(EventAggregatorWorkerTest, BackUpBeforeShutdown) {
   event_aggregator_->Start(
-      std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(
-          0)));
+      std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0)));
   ShutDownWorkerThread();
   EXPECT_EQ(1, local_aggregate_proto_store_->write_count_);
 }
@@ -3398,8 +3393,7 @@ TEST_F(EventAggregatorWorkerTest, BackUpBeforeShutdown) {
 // EventAggregator::UpdateAggregationConfigs() on the main thread.
 TEST_F(EventAggregatorWorkerTest, UpdateAggregationConfigs) {
   event_aggregator_->Start(
-      std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(
-          0)));
+      std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0)));
   // Provide the EventAggregator with the all_report_types registry.
   auto project_context = GetTestProject(testing::all_report_types::kCobaltRegistryBase64);
   EXPECT_EQ(kOK, event_aggregator_->UpdateAggregationConfigs(*project_context));
@@ -3416,8 +3410,7 @@ TEST_F(EventAggregatorWorkerTest, UpdateAggregationConfigs) {
 TEST_F(EventAggregatorWorkerTest, LogEvents) {
   auto day_index = CurrentDayIndex();
   event_aggregator_->Start(
-      std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(
-          0)));
+      std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0)));
   // Provide the EventAggregator with the all_report_types registry.
   auto project_context = GetTestProject(testing::all_report_types::kCobaltRegistryBase64);
   EXPECT_EQ(kOK, event_aggregator_->UpdateAggregationConfigs(*project_context));
