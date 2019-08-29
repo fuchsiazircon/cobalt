@@ -62,7 +62,10 @@ class UndatedEventManager {
   // Saves the fact that an event has occurred.
   //
   // |event_record| The event that occurred.
-  Status Save(std::unique_ptr<EventRecord> event_record);
+  //
+  // Returns an error if the Save failed, along with ownership of the |event_record| that was passed
+  // in. Returns FAILED_PRECONDITION if the manager has already been flushed of saved events.
+  std::pair<Status, std::unique_ptr<EventRecord>> Save(std::unique_ptr<EventRecord> event_record);
 
   // Flush all the saved events now that the system clock is accurate.
   //
@@ -87,6 +90,7 @@ class UndatedEventManager {
   const encoder::SystemDataInterface* system_data_;
 
   size_t max_saved_event_memory_;
+  bool flushed = false;
 
   // A monotonic (steady) clock for tracking event time when the system clock is inaccurate.
   std::unique_ptr<util::SteadyClockInterface> steady_clock_;
