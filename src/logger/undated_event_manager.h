@@ -62,7 +62,10 @@ class UndatedEventManager {
   // Saves the fact that an event has occurred.
   //
   // |event_record| The event that occurred.
-  Status Save(std::unique_ptr<EventRecord> event_record);
+  //
+  // Returns an error if the Save failed, along with ownership of the |event_record| that was passed
+  // in. Returns FAILED_PRECONDITION if the manager has already been flushed of saved events.
+  std::pair<Status, std::unique_ptr<EventRecord>> Save(std::unique_ptr<EventRecord> event_record);
 
   // Flush all the saved events now that the system clock is accurate.
   //
@@ -102,6 +105,9 @@ class UndatedEventManager {
     // Mapping of identifiers of ProjectContexts to the stats for them.
     std::map<std::pair<uint32_t, uint32_t>, int64_t> num_events_cached_;
     std::map<std::pair<uint32_t, uint32_t>, int64_t> num_events_dropped_;
+
+    // Whether Flush() has already been called on this object.
+    bool flushed = false;
   };
   util::ProtectedFields<SavedRecordsFields> protected_saved_records_fields_;
 };

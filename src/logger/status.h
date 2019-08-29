@@ -26,7 +26,10 @@ enum Status {
   kFull = 4,
 
   // Other error.
-  kOther = 5
+  kOther = 5,
+
+  // The system is not in the required state for the operation.
+  kFailedPrecondition = 6
 };
 
 }  // namespace logger
