@@ -32,14 +32,22 @@ UndatedEventManager::UndatedEventManager(const Encoder* encoder, EventAggregator
   steady_clock_ = std::make_unique<util::SteadyClock>();
 }
 
-Status UndatedEventManager::Save(std::unique_ptr<EventRecord> event_record) {
+std::pair<Status, std::unique_ptr<EventRecord>> UndatedEventManager::Save(
+    std::unique_ptr<EventRecord> event_record) {
   auto id =
       std::make_pair(event_record->metric()->customer_id(), event_record->metric()->project_id());
   std::unique_ptr<SavedEventRecord> saved_record = std::make_unique<SavedEventRecord>(
       SavedEventRecord{steady_clock_->now(), std::move(event_record)});
 
-  // Save the event record to the FIFO queue.
   auto lock = protected_saved_records_fields_.lock();
+
+  if (lock->flushed) {
+    LOG(ERROR) << "Refusing to save an event after the queue has been flushed: "
+               << saved_record->event_record->metric()->id();
+    return std::make_pair(Status::kFailedPrecondition, std::move(saved_record->event_record));
+  }
+
+  // Save the event record to the FIFO queue.
   if (lock->saved_records_.size() >= max_saved_events_) {
     auto dropped_record = std::move(lock->saved_records_.front());
     lock->saved_records_.pop_front();
@@ -50,7 +58,7 @@ Status UndatedEventManager::Save(std::unique_ptr<EventRecord> event_record) {
   lock->saved_records_.emplace_back(std::move(saved_record));
   lock->num_events_cached_[id] += 1;
 
-  return Status::kOK;
+  return std::make_pair(Status::kOK, nullptr);
 }
 
 Status UndatedEventManager::Flush(util::SystemClockInterface* system_clock,
@@ -107,6 +115,8 @@ Status UndatedEventManager::Flush(util::SystemClockInterface* system_clock,
     internal_metrics->InaccurateClockEventsDropped(dropped_events.second, id.first, id.second);
   }
   lock->num_events_dropped_.clear();
+
+  lock->flushed = true;
 
   return Status::kOK;
 }

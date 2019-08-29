@@ -134,7 +134,7 @@ TEST_F(UndatedEventManagerTest, DeletedProjectContext) {
   // Drop the ProjectContext. If no one else has retained a copy, it will be deleted.
   project_context.reset();
 
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)).first);
 
   // Check that no immediate Observations were generated.
   EXPECT_EQ(0, observation_store_->num_observations_added());
@@ -163,7 +163,7 @@ TEST_F(UndatedEventManagerTest, OneImmediatelyFlushedEvent) {
       project_context, testing::all_report_types::kErrorOccurredMetricId);
   event_record->event()->mutable_occurrence_event()->set_event_code(42);
   ASSERT_NE(nullptr, event_record->metric());
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)).first);
 
   // Check that no immediate Observations were generated.
   EXPECT_EQ(0, observation_store_->num_observations_added());
@@ -192,7 +192,7 @@ TEST_F(UndatedEventManagerTest, OneDayDelayInSystemClockAccuracy) {
       project_context, testing::all_report_types::kErrorOccurredMetricId);
   event_record->event()->mutable_occurrence_event()->set_event_code(42);
   ASSERT_NE(nullptr, event_record->metric());
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)).first);
 
   // Check that no immediate Observations were generated.
   EXPECT_EQ(0, observation_store_->num_observations_added());
@@ -223,22 +223,22 @@ TEST_F(UndatedEventManagerTest, TooManyEventsToStore) {
       project_context, testing::all_report_types::kDeviceBootsMetricId);
   event_record->event()->mutable_occurrence_event()->set_event_code(1);
   ASSERT_NE(nullptr, event_record->metric());
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)).first);
   event_record = std::make_unique<EventRecord>(project_context,
                                                testing::all_report_types::kErrorOccurredMetricId);
   event_record->event()->mutable_occurrence_event()->set_event_code(99);
   ASSERT_NE(nullptr, event_record->metric());
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)).first);
   event_record = std::make_unique<EventRecord>(project_context,
                                                testing::all_report_types::kFeaturesActiveMetricId);
   event_record->event()->mutable_occurrence_event()->set_event_code(98);
   ASSERT_NE(nullptr, event_record->metric());
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)).first);
   event_record = std::make_unique<EventRecord>(project_context,
                                                testing::all_report_types::kErrorOccurredMetricId);
   event_record->event()->mutable_occurrence_event()->set_event_code(97);
   ASSERT_NE(nullptr, event_record->metric());
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)).first);
 
   // Save events beyond the max size of the cache. Only 10 events should fit in memory.
   // Each event is on a different day.
@@ -248,7 +248,7 @@ TEST_F(UndatedEventManagerTest, TooManyEventsToStore) {
                                                  testing::all_report_types::kErrorOccurredMetricId);
     event_record->event()->mutable_occurrence_event()->set_event_code(i);
     ASSERT_NE(nullptr, event_record->metric());
-    ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+    ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)).first);
   }
 
   // Check that no immediate Observations were generated and only the max were saved.
@@ -273,6 +273,30 @@ TEST_F(UndatedEventManagerTest, TooManyEventsToStore) {
   EXPECT_EQ(2, internal_logger_->call_count());
   EXPECT_EQ(kInaccurateClockEventsDroppedMetricId,
             internal_logger_->last_event_logged().metric_id());
+}
+
+TEST_F(UndatedEventManagerTest, SaveAfterFlush) {
+  std::shared_ptr<ProjectContext> project_context =
+      GetTestProject(testing::all_report_types::kCobaltRegistryBase64);
+
+  // Flush the empty manager, this will not generate any observations.
+  ASSERT_EQ(kOK, undated_event_manager_->Flush(mock_system_clock_.get(), internal_logger_.get()));
+  EXPECT_EQ(0, observation_store_->num_observations_added());
+  EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
+
+  // Create an event and try to save it.
+  auto event_record = std::make_unique<EventRecord>(
+      project_context, testing::all_report_types::kErrorOccurredMetricId);
+  event_record->event()->mutable_occurrence_event()->set_event_code(42);
+  ASSERT_NE(nullptr, event_record->metric());
+  auto result = undated_event_manager_->Save(std::move(event_record));
+  ASSERT_EQ(kFailedPrecondition, result.first);
+  ASSERT_NE(nullptr, result.second);
+  EXPECT_EQ(testing::all_report_types::kErrorOccurredMetricId, result.second->metric()->id());
+
+  // Check that no immediate Observations were generated and nothing was saved.
+  EXPECT_EQ(0, observation_store_->num_observations_added());
+  EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
 }
 
 }  // namespace logger
