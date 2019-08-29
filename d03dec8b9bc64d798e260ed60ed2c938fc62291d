@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d2d35fd_2f0b1b60",
+        "filename": "src/logger/event_loggers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-08-29T10:51:58Z",
+      "side": 1,
+      "message": "Suggestion: event_timestamp ?",
+      "range": {
+        "startLine": 55,
+        "startChar": 58,
+        "endLine": 55,
+        "endChar": 75
+      },
+      "revId": "d03dec8b9bc64d798e260ed60ed2c938fc62291d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
