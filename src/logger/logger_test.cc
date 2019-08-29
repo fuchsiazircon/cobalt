@@ -38,6 +38,8 @@ using encoder::ClientSecret;
 using encoder::SystemDataInterface;
 
 using util::EncryptedMessageMaker;
+using util::FakeValidatedClock;
+using util::IncrementingSteadyClock;
 using util::IncrementingSystemClock;
 using util::TimeToDayIndex;
 
@@ -91,15 +93,25 @@ class LoggerTest : public ::testing::Test {
                                                           local_aggregate_proto_store_.get(),
                                                           obs_history_proto_store_.get());
     internal_logger_ = std::make_unique<testing::FakeLogger>();
-    logger_ = std::make_unique<Logger>(GetTestProject(registry_base64), encoder_.get(),
-                                       event_aggregator_.get(), observation_writer_.get(),
-                                       system_data_.get(), internal_logger_.get());
+
     // Create a mock clock which does not increment by default when called.
     // Set the time to 1 year after the start of Unix time so that the start
     // date of any aggregation window falls after the start of time.
-    mock_clock_ = new IncrementingSystemClock(std::chrono::system_clock::duration(0));
+    mock_clock_ = std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
     mock_clock_->set_time(std::chrono::system_clock::time_point(std::chrono::seconds(kYear)));
-    logger_->SetClock(mock_clock_);
+    mock_steady_clock_ = std::make_unique<IncrementingSteadyClock>();
+    validated_clock_ = std::make_unique<FakeValidatedClock>(mock_clock_.get());
+    validated_clock_->SetAccurate(true);
+
+    undated_event_manager_ = std::make_unique<UndatedEventManager>(
+        encoder_.get(), event_aggregator_.get(), observation_writer_.get(), system_data_.get(),
+        mock_steady_clock_.get());
+    undated_event_manager_->UpdateProjects(*GetTestProject(registry_base64));
+
+    logger_ = std::make_unique<Logger>(GetTestProject(registry_base64), encoder_.get(),
+                                       event_aggregator_.get(), observation_writer_.get(),
+                                       system_data_.get(), validated_clock_.get(),
+                                       undated_event_manager_.get(), internal_logger_.get());
   }
 
   void TearDown() override {
@@ -130,17 +142,20 @@ class LoggerTest : public ::testing::Test {
   std::unique_ptr<testing::FakeLogger> internal_logger_;
   std::unique_ptr<ObservationWriter> observation_writer_;
   std::unique_ptr<FakeObservationStore> observation_store_;
+  std::unique_ptr<FakeValidatedClock> validated_clock_;
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
   ExpectedAggregationParams expected_aggregation_params_;
 
  private:
+  std::unique_ptr<UndatedEventManager> undated_event_manager_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<EventAggregator> event_aggregator_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
   std::unique_ptr<SystemDataInterface> system_data_;
   std::unique_ptr<MockConsistentProtoStore> local_aggregate_proto_store_;
   std::unique_ptr<MockConsistentProtoStore> obs_history_proto_store_;
-  IncrementingSystemClock* mock_clock_;
+  std::unique_ptr<IncrementingSystemClock> mock_clock_;
+  std::unique_ptr<IncrementingSteadyClock> mock_steady_clock_;
 };
 
 // Creates a Logger for a ProjectContext where each of the metrics
@@ -152,6 +167,17 @@ class PerDeviceNumericLoggerTest : public LoggerTest {
                      testing::per_device_numeric_stats::kExpectedAggregationParams);
   }
 };
+
+// Tests the method LogEvent().
+TEST_F(LoggerTest, SavedLogEvent) {
+  validated_clock_->SetAccurate(false);
+  ASSERT_EQ(kOK, logger_->LogEvent(testing::all_report_types::kErrorOccurredMetricId, 42));
+  // Check that no immediate Observations were generated.
+  std::vector<Observation2> immediate_observations(0);
+  std::vector<uint32_t> expected_immediate_report_ids = {};
+  ASSERT_TRUE(FetchObservations(&immediate_observations, expected_immediate_report_ids,
+                                observation_store_.get(), update_recipient_.get()));
+}
 
 // Tests the method LogEvent().
 TEST_F(LoggerTest, LogEvent) {
