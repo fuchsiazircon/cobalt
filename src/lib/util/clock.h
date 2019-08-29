@@ -128,9 +128,7 @@ class IncrementingSteadyClock : public SteadyClockInterface {
   std::chrono::steady_clock::time_point peek_now() { return time_; }
 
   // Set the value by which the clock is incremented each time it is called.
-  void set_increment(std::chrono::steady_clock::duration increment) {
-    increment_ = increment;
-  }
+  void set_increment(std::chrono::steady_clock::duration increment) { increment_ = increment; }
 
   // Increment the clock's current time once.
   void increment_by(std::chrono::steady_clock::duration increment) {
@@ -156,11 +154,43 @@ class IncrementingSteadyClock : public SteadyClockInterface {
 
  private:
   std::chrono::steady_clock::time_point time_ =
-      std::chrono::steady_clock::time_point(std::chrono::steady_clock::duration(
-          0));
-  std::chrono::steady_clock::duration
-      increment_ = std::chrono::steady_clock::duration(1);
+      std::chrono::steady_clock::time_point(std::chrono::steady_clock::duration(0));
+  std::chrono::steady_clock::duration increment_ = std::chrono::steady_clock::duration(1);
   std::function<void(std::chrono::steady_clock::time_point)> callback_;
+};
+
+// A wrapper for a SystemClockInterface that is always accurate.
+class AlwaysAccurateClock : public util::ValidatedClockInterface {
+ public:
+  explicit AlwaysAccurateClock(std::unique_ptr<SystemClockInterface> system_clock)
+      : system_clock_(std::move(system_clock)) {}
+
+  std::optional<std::chrono::system_clock::time_point> now() override {
+    return system_clock_->now();
+  }
+
+ private:
+  std::unique_ptr<SystemClockInterface> system_clock_;
+};
+
+// A wrapper for a SystemClockInterface that allows a test to control whether the clock is accurate.
+class FakeValidatedClock : public util::ValidatedClockInterface {
+ public:
+  explicit FakeValidatedClock(SystemClockInterface* incrementing_clock)
+      : incrementing_clock_(incrementing_clock) {}
+
+  std::optional<std::chrono::system_clock::time_point> now() override {
+    if (accurate_) {
+      return incrementing_clock_->now();
+    }
+    return std::nullopt;
+  }
+
+  void SetAccurate(bool accurate) { accurate_ = accurate; }
+
+ private:
+  SystemClockInterface* incrementing_clock_;
+  bool accurate_ = false;
 };
 
 }  // namespace util
