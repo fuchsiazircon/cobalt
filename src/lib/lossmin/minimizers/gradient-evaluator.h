@@ -44,18 +44,18 @@ class GradientEvaluator {
   // Eigen's matrix-vector multiply directly but can potentially be easily
   // parallelized (when parallel implementation is desired but open mp is not
   // available).
-  [[nodiscard]] virtual Weights Residual(const Weights &weights) const;
+  virtual Weights Residual(const Weights &weights) const;
 
   // Returns the loss for given parameters 'weights'.
   // The default implementation computes the normalized norm of vector returned
   // by Residual(weights): 0.5 / N * || A * x - y ||_2^2, where A == instances_
   // y == labels_, x == 'weights', N = instances_.rows().
-  [[nodiscard]] virtual double Loss(const Weights &weights) const;
+  virtual double Loss(const Weights &weights) const;
 
   // This is the same as Loss except (by default) instead of calling Residual,
   // it uses Eigen's efficient matrix-vector multiplication directly.
   // Note: It can be parallelized using open mp, if it is supported.
-  [[nodiscard]] virtual double SparseLoss(const Weights &weights) const;
+  virtual double SparseLoss(const Weights &weights) const;
 
   // Computes the gradient wrt the given parameters 'weights'. 'gradient' is
   // owned by the caller and should be initialized to zero.
@@ -76,13 +76,13 @@ class GradientEvaluator {
   virtual void SparseGradient(const Weights &weights, Weights *gradient) const;
 
   // Returns the number of examples in the dataset.
-  [[nodiscard]] int NumExamples() const { return instances_.rows(); }
+  int NumExamples() const { return instances_.rows(); }
 
   // Returns the number of features.
-  [[nodiscard]] int NumFeatures() const { return instances_.cols(); }
+  int NumFeatures() const { return instances_.cols(); }
 
   // Alias for the number of features (these are often used interchangeably).
-  [[nodiscard]] int NumWeights() const { return NumFeatures(); }
+  int NumWeights() const { return NumFeatures(); }
 
   // Returns the per-coordinate curvature of the data. Used to set the learning
   // rates of ParallelBoostingWithMomentum.
@@ -91,16 +91,16 @@ class GradientEvaluator {
   // Returns sparsity, defined as the maximum instance l0 norm. Used to help
   // set learning rates in ParallelBoostingWithMomentum.
   // TODO(bazyli): exploit sparsity in the implementation.
-  [[nodiscard]] double Sparsity() const;
+  double Sparsity() const;
 
   // Returns the instances.
-  [[nodiscard]] const InstanceSet &instances() const { return instances_; }
+  const InstanceSet &instances() const { return instances_; }
 
   // Returns the transpose pf instances.
-  [[nodiscard]] const InstanceSet &instances_transposed() const { return instances_transposed_; }
+  const InstanceSet &instances_transposed() const { return instances_transposed_; }
 
   // Returns the labels.
-  [[nodiscard]] const LabelSet &labels() const { return labels_; }
+  const LabelSet &labels() const { return labels_; }
 
  private:
   // Training instances.

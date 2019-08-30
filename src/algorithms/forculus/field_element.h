@@ -87,7 +87,7 @@ class FieldElement {
   // symmetric cipher. The returned bytes are based on the underlying byte
   // representation of the FieldElement. Each FieldElement yields a different
   // key.
-  [[nodiscard]] const byte* KeyBytes() const;
+  const byte* KeyBytes() const;
 
   // Arithmetic operations below
 
