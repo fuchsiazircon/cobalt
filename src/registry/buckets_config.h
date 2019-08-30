@@ -27,13 +27,13 @@ class IntegerBucketConfig {
   // Maps an integer value to a bucket index.
   // Recall that index 0 is the index of the underflow bucket and
   // OverflowBucket() is the index of the overflow bucket.
-  [[nodiscard]] uint32_t BucketIndex(int64_t val) const;
+  uint32_t BucketIndex(int64_t val) const;
 
   // Returns the index of the underflow bucket: 0.
-  [[nodiscard]] uint32_t UnderflowBucket() const { return 0; }
+  uint32_t UnderflowBucket() const { return 0; }
 
   // Returns the index of the overflow bucket.
-  [[nodiscard]] uint32_t OverflowBucket() const { return floors_.size(); }
+  uint32_t OverflowBucket() const { return floors_.size(); }
 
  private:
   // Constructs an IntegerBucketConfig with the specified floors. See floors_.

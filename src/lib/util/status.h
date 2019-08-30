@@ -28,11 +28,11 @@ class Status {
   static const Status &OK;
   static const Status &CANCELLED;
 
-  [[nodiscard]] StatusCode error_code() const { return code_; }
-  [[nodiscard]] std::string error_message() const { return error_message_; }
-  [[nodiscard]] std::string error_details() const { return error_details_; }
+  StatusCode error_code() const { return code_; }
+  std::string error_message() const { return error_message_; }
+  std::string error_details() const { return error_details_; }
 
-  [[nodiscard]] bool ok() const { return code_ == StatusCode::OK; }
+  bool ok() const { return code_ == StatusCode::OK; }
 
   // Ignores any errors. This method does nothing except potentially suppress
   // complaints from any tools that are checking that errors are not dropped on

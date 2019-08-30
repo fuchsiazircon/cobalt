@@ -33,16 +33,16 @@ class MetricRef {
   // being used.
   MetricRef(const Project* project, const MetricDefinition* metric_definition);
 
-  [[nodiscard]] const Project& project() const;
+  const Project& project() const;
 
-  [[nodiscard]] std::string ProjectDebugString() const;
+  std::string ProjectDebugString() const;
 
-  [[nodiscard]] uint32_t metric_id() const;
+  uint32_t metric_id() const;
 
-  [[nodiscard]] const std::string& metric_name() const;
+  const std::string& metric_name() const;
 
   // Returns the string <customer_name>.<project_name>.<metric_name>
-  [[nodiscard]] std::string FullyQualifiedName() const;
+  std::string FullyQualifiedName() const;
 
  private:
   friend class ProjectContext;

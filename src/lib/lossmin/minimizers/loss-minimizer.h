@@ -90,7 +90,7 @@ class LossMinimizer {
 
   // Returns the total loss for given parameters 'weights', including l1 and l2
   // regularization.
-  [[nodiscard]] virtual double Loss(const Weights &weights) const {
+  virtual double Loss(const Weights &weights) const {
     double loss = gradient_evaluator_.Loss(weights);
     if (l2_ > 0.0) {
       loss += 0.5 * l2_ *  // NOLINT readability-magic-numbers
@@ -117,39 +117,37 @@ class LossMinimizer {
   void SimpleConvergenceCheck(const std::vector<double> &loss);
 
   // Setters and getters for convergence criteria parameters.
-  [[nodiscard]] bool converged() const { return converged_; }
+  bool converged() const { return converged_; }
   void set_converged(bool converged) { converged_ = converged; }
-  [[nodiscard]] bool reached_solution() const { return reached_solution_; }
+  bool reached_solution() const { return reached_solution_; }
   void set_reached_solution(bool reached_solution) { reached_solution_ = reached_solution; }
-  [[nodiscard]] double convergence_threshold() const { return convergence_threshold_; }
+  double convergence_threshold() const { return convergence_threshold_; }
   void set_convergence_threshold(double convergence_threshold) {
     convergence_threshold_ = convergence_threshold;
   }
-  [[nodiscard]] double simple_convergence_threshold() const {
-    return simple_convergence_threshold_;
-  }
+  double simple_convergence_threshold() const { return simple_convergence_threshold_; }
   void set_simple_convergence_threshold(double simple_convergence_threshold) {
     simple_convergence_threshold_ = simple_convergence_threshold;
   }
   void set_num_convergence_epochs(int num_convergence_epochs) {
     num_convergence_epochs_ = num_convergence_epochs;
   }
-  [[nodiscard]] double zero_threshold() const { return zero_threshold_; }
+  double zero_threshold() const { return zero_threshold_; }
   void set_zero_threshold(double zero_threshold) { zero_threshold_ = zero_threshold; }
 
   // Returns a reference to 'gradient_evaluator_'.
-  [[nodiscard]] const GradientEvaluator &gradient_evaluator() const { return gradient_evaluator_; }
+  const GradientEvaluator &gradient_evaluator() const { return gradient_evaluator_; }
 
   // Getter/setter of the l1 regularization parameter.
-  [[nodiscard]] double l1() const { return l1_; }
+  double l1() const { return l1_; }
   void set_l1(double l1) { l1_ = l1; }
 
   // Getter/setter of the l2 regularization parameter.
-  [[nodiscard]] double l2() const { return l2_; }
+  double l2() const { return l2_; }
   void set_l2(double l2) { l2_ = l2; }
 
   // Returns the number of iterations the last time Run() was executed.
-  [[nodiscard]] int num_epochs_run() const { return num_epochs_run_; }
+  int num_epochs_run() const { return num_epochs_run_; }
 
   // Applies L1Prox coefficientwise to 'weights' and 'threshold'.
   static void L1Prox(double threshold, Weights *weights) {

@@ -136,7 +136,7 @@ class LassoRunner {
                                 cobalt_lossmin::Weights* est_candidate_errors);
 
   // Returns reference to minimizer_data_.
-  [[nodiscard]] const MinimizerData& minimizer_data() const { return minimizer_data_; }
+  const MinimizerData& minimizer_data() const { return minimizer_data_; }
 
  private:
   friend class LassoRunnerTest;

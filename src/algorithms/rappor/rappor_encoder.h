@@ -47,7 +47,7 @@ class RapporEncoder {
   // kInvalidConfig if the |config| passed to the constructor is not valid.
   Status Encode(const ValuePart& value, RapporObservation* observation_out);
 
-  [[nodiscard]] uint32_t cohort() const { return cohort_num_; }
+  uint32_t cohort() const { return cohort_num_; }
 
  private:
   friend class StringRapporEncoderTest;
