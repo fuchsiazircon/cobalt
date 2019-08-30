@@ -105,7 +105,7 @@ class Registry {
   // Returns the |T| with the given ID triple, or nullptr if there is
   // no such |T|. The caller does not take ownership of the returned
   // pointer.
-  [[nodiscard]] const T* Get(uint32_t customer_id, uint32_t project_id, uint32_t id) const {
+  const T* Get(uint32_t customer_id, uint32_t project_id, uint32_t id) const {
     auto iterator = map_.find(MakeKey(customer_id, project_id, id));
     if (iterator == map_.end()) {
       return nullptr;
@@ -113,8 +113,7 @@ class Registry {
     return iterator->second.get();
   }
 
-  [[nodiscard]] const T* Get(uint32_t customer_id, uint32_t project_id,
-                             const std::string& name) const {
+  const T* Get(uint32_t customer_id, uint32_t project_id, const std::string& name) const {
     auto iterator = name_map_.find(MakeKey(customer_id, project_id, name));
     if (iterator == name_map_.end()) {
       return nullptr;

@@ -29,16 +29,16 @@ class SystemDataInterface {
   virtual ~SystemDataInterface() = default;
 
   // Returns the SystemProfile for the current system.
-  [[nodiscard]] virtual const SystemProfile& system_profile() const = 0;
+  virtual const SystemProfile& system_profile() const = 0;
 
   // Returns a vector with all experiments the system has a notion of.
-  [[nodiscard]] virtual const std::vector<Experiment>& experiments() const = 0;
+  virtual const std::vector<Experiment>& experiments() const = 0;
 
   // Returns the current channel.
-  [[nodiscard]] virtual const std::string& channel() const = 0;
+  virtual const std::string& channel() const = 0;
 
   // Returns the current ReleaseStage.
-  [[nodiscard]] virtual const ReleaseStage& release_stage() const = 0;
+  virtual const ReleaseStage& release_stage() const = 0;
 };
 
 // The embedding client creates a singleton instance of SystemData at start-up

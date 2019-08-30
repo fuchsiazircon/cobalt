@@ -141,21 +141,21 @@ class ObservationStore : public ObservationStoreWriterInterface {
 
   // Returns true when the size of the data in the ObservationStore exceeds 60%
   // of max_bytes_total.
-  [[nodiscard]] bool IsAlmostFull() const;
+  bool IsAlmostFull() const;
 
   // Returns an approximation of the size of all the data in the store.
-  [[nodiscard]] virtual size_t Size() const = 0;
+  virtual size_t Size() const = 0;
 
   // Returns wether or not the store is entirely empty.
-  [[nodiscard]] virtual bool Empty() const = 0;
+  virtual bool Empty() const = 0;
 
   // Returns the number of Observations that have been added to the
   // ObservationStore.
-  [[nodiscard]] uint64_t num_observations_added() const;
+  uint64_t num_observations_added() const;
 
   // Returns a vector containing the number of Observations that have been added
   // to the ObservationStore for each specified report ID.
-  [[nodiscard]] std::vector<uint64_t> num_observations_added_for_reports(
+  std::vector<uint64_t> num_observations_added_for_reports(
       const std::vector<uint32_t>& report_ids) const;
 
   // Resets the count of Observations that have been added to the

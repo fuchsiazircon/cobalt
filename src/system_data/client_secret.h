@@ -60,7 +60,7 @@ class ClientSecret {
 
   // Is this ClientSecret valid? An invalid ClientSecret may occur when an
   // invalid token is passed to FromToken(), or after a move occurs.
-  [[nodiscard]] bool valid() const { return !bytes_.empty(); }
+  bool valid() const { return !bytes_.empty(); }
 
   // Returns a token that may be used to reconstitute this ClientSecret
   // using the FromToken() function. Returns the empty string if this
@@ -69,7 +69,7 @@ class ClientSecret {
   // This method is not thread safe.
   std::string GetToken();
 
-  [[nodiscard]] const byte* data() const { return bytes_.data(); }
+  const byte* data() const { return bytes_.data(); }
 
   static const size_t kNumSecretBytes = 16;
 

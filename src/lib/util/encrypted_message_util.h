@@ -41,7 +41,7 @@ class EncryptedMessageMaker {
                        EncryptedMessage* encrypted_message) const = 0;
 
   // Returns the EncryptionScheme used by the EncryptedMessageMaker.
-  [[nodiscard]] virtual EncryptedMessage::EncryptionScheme scheme() const = 0;
+  virtual EncryptedMessage::EncryptionScheme scheme() const = 0;
 
   // Make an UnencryptedMessageMaker.
   // Message will be serialized, but not encrypted: they will be sent in plain
@@ -75,7 +75,7 @@ class HybridTinkEncryptedMessageMaker : public EncryptedMessageMaker {
   bool Encrypt(const google::protobuf::MessageLite& message,
                EncryptedMessage* encrypted_message) const override;
 
-  [[nodiscard]] EncryptedMessage::EncryptionScheme scheme() const override {
+  EncryptedMessage::EncryptionScheme scheme() const override {
     return EncryptedMessage::HYBRID_TINK;
   }
 
@@ -92,9 +92,7 @@ class UnencryptedMessageMaker : public EncryptedMessageMaker {
   bool Encrypt(const google::protobuf::MessageLite& message,
                EncryptedMessage* encrypted_message) const override;
 
-  [[nodiscard]] EncryptedMessage::EncryptionScheme scheme() const override {
-    return EncryptedMessage::NONE;
-  }
+  EncryptedMessage::EncryptionScheme scheme() const override { return EncryptedMessage::NONE; }
 };
 
 class MessageDecrypter {
