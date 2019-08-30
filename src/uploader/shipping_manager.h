@@ -144,7 +144,7 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   // it may be invoked via a (virtual) destructor and this can lead to a
   // C++ runtime error indicated by a crash printing the message
   // "Pure virtual function called!"
-  [[nodiscard]] virtual std::string name() const { return "ShippingManager"; }
+  virtual std::string name() const { return "ShippingManager"; }
 
   UploadScheduler upload_scheduler_;
 
@@ -263,7 +263,7 @@ class ClearcutV1ShippingManager : public ShippingManager {
       std::unique_ptr<observation_store::ObservationStore::EnvelopeHolder> envelope_to_send)
       override;
 
-  [[nodiscard]] std::string name() const override { return "ClearcutV1ShippingManager"; }
+  std::string name() const override { return "ClearcutV1ShippingManager"; }
 
   const size_t max_attempts_per_upload_;
 
