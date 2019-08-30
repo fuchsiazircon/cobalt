@@ -8,13 +8,14 @@ Checks: >
   misc-*,
   -misc-noexcept*,
   modernize-*,
+  -modernize-avoid-c-arrays,
+  -modernize-concat-nested-namespaces,
   -modernize-deprecated-headers,
   -modernize-raw-string-literal,
   -modernize-return-braced-init-list,
   -modernize-use-equals-delete,
+  -modernize-use-nodiscard,
   -modernize-use-trailing-return-type,
-  -modernize-avoid-c-arrays,
-  -modernize-concat-nested-namespaces,
   performance-*,
   readability-*,
   -readability-implicit-bool-conversion,
@@ -23,7 +24,7 @@ Checks: >
 WarningsAsErrors: '*'
 AnalyzeTemporaryDtors: false
 FormatStyle:     file
-HeaderFilterRegex: '.*\.\./(keys|manifest|meta|src|util)'
+HeaderFilterRegex: '.*\.\./(keys|manifest|meta|src)'
 CheckOptions:
   - key:             bugprone-assert-side-effect.AssertMacros
     value:           'FXL_DCHECK'
