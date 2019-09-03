@@ -138,6 +138,21 @@ static_library("posix_file_system") {
   ]
 }
 
+source_set("fake_file_system") {
+  testonly = true
+  sources = [
+    "fake_file_system.h",
+  ]
+  deps = [
+    ":posix_file_system",
+    ":proto_serialization",
+    "$cobalt_root/third_party/statusor",
+    "//third_party/googletest:gmock",
+  ]
+
+  configs -= [ "//build/config:no_exceptions" ]
+}
+
 static_library("consistent_proto_store") {
   sources = [
     "consistent_proto_store.cc",
