@@ -4,14 +4,19 @@
 
 #include "src/observation_store/file_observation_store.h"
 
+#include <regex.h>
+
 #include <ctime>
 #include <iomanip>
+#include <memory>
 #include <regex>
 #include <utility>
 
 #include "src/logger/logger_interface.h"
 #include "src/logging.h"
+#include "src/observation_store/observation_store.h"
 #include "src/observation_store/observation_store_internal.pb.h"
+#include "src/pb/observation_batch.pb.h"
 #include "src/tracing.h"
 #include "third_party/protobuf/src/google/protobuf/util/delimited_message_util.h"
 
@@ -33,6 +38,23 @@ const std::regex kFinalizedFileRegex(R"(\d{13}-\d{10}.data)");
 constexpr uint32_t kTimestampWidth = 13;
 constexpr uint64_t kMinRandomNumber = 1000000000;
 constexpr uint64_t kMaxRandomNumber = 9999999999;
+
+std::unique_ptr<FileObservationStore> FileObservationStore::MakeFileObservationStore(
+    size_t max_bytes_per_observation, size_t max_bytes_per_envelope, size_t max_bytes_total,
+    std::unique_ptr<util::FileSystem> fs, std::string root_directory, std::string name,
+    logger::LoggerInterface *internal_logger) {
+  // Check if root_directory_ already exists.
+  if (!fs->ListFiles(root_directory).ok()) {
+    // If it doesn't exist, try to create it.
+    if (!fs->MakeDirectory(root_directory)) {
+      return nullptr;
+    }
+  }
+
+  return std::make_unique<FileObservationStore>(
+      max_bytes_per_observation, max_bytes_per_envelope, max_bytes_total, std::move(fs),
+      std::move(root_directory), std::move(name), internal_logger);
+}
 
 FileObservationStore::FileObservationStore(size_t max_bytes_per_observation,
                                            size_t max_bytes_per_envelope, size_t max_bytes_total,
@@ -73,6 +95,12 @@ FileObservationStore::FileObservationStore(size_t max_bytes_per_observation,
     // place.
     FinalizeActiveFile(&fields);
   }
+}
+
+ObservationStore::StoreStatus FileObservationStore::StoreObservation(
+    const StoredObservation &observation, const ObservationMetadata &metadata) {
+  return StoreObservation(std::make_unique<StoredObservation>(observation),
+                          std::make_unique<ObservationMetadata>(metadata));
 }
 
 ObservationStore::StoreStatus FileObservationStore::StoreObservation(
@@ -229,6 +257,8 @@ google::protobuf::io::OstreamOutputStream *FileObservationStore::GetActiveFile(
   }
   return f->active_file.get();
 }
+
+void FileObservationStore::SetOutputBlockSize(int size) { output_block_size_ = size; }
 
 std::vector<std::string> FileObservationStore::ListFinalizedFiles() const {
   auto files = fs_->ListFiles(root_directory_).ConsumeValueOr({});

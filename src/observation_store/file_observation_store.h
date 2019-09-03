@@ -19,6 +19,7 @@
 #include "src/logger/internal_metrics.h"
 #include "src/observation_store/envelope_maker.h"
 #include "src/observation_store/observation_store.h"
+#include "src/observation_store/observation_store_internal.pb.h"
 #include "third_party/protobuf/src/google/protobuf/io/zero_copy_stream_impl.h"
 #include "third_party/statusor/statusor.h"
 
@@ -103,6 +104,11 @@ class FileObservationStore : public ObservationStore {
     mutable std::uniform_int_distribution<uint64_t> random_int_;
   };
 
+  std::unique_ptr<FileObservationStore> static MakeFileObservationStore(
+      size_t max_bytes_per_observation, size_t max_bytes_per_envelope, size_t max_bytes_total,
+      std::unique_ptr<util::FileSystem> fs, std::string root_directory, std::string name,
+      logger::LoggerInterface *internal_logger);
+
   // |fs|. An implementation of FileSystem used to interact with the system's
   // filesystem.
   //
@@ -119,6 +125,10 @@ class FileObservationStore : public ObservationStore {
   using ObservationStore::StoreObservation;
   StoreStatus StoreObservation(std::unique_ptr<StoredObservation> observation,
                                std::unique_ptr<ObservationMetadata> metadata) override;
+
+  StoreStatus StoreObservation(const StoredObservation &observation,
+                               const ObservationMetadata &metadata);
+
   std::unique_ptr<EnvelopeHolder> TakeNextEnvelopeHolder() override;
   void ReturnEnvelopeHolder(std::unique_ptr<EnvelopeHolder> envelopes) override;
 
@@ -144,8 +154,7 @@ class FileObservationStore : public ObservationStore {
     // to the active_file. If another observation comes in with an identical
     // metadata, it is not necessary to write it again.
     std::string last_written_metadata;
-    std::unique_ptr<util::FileSystem::StreamBuf> active_streambuf;
-    std::unique_ptr<std::ostream> active_ostream;
+    std::unique_ptr<util::FileSystem::OutputStream> active_ostream;
     std::unique_ptr<google::protobuf::io::OstreamOutputStream> active_file;
     // files_taken lists the filenames that have been "Taken" from the store.
     // These should not be used to construct EnvelopeHolders for
@@ -170,6 +179,9 @@ class FileObservationStore : public ObservationStore {
 
   bool FinalizeActiveFile(util::ProtectedFields<Fields>::LockedFieldsPtr *fields);
 
+  friend class HybridObservationStore;
+  void SetOutputBlockSize(int size);
+
   // GetActiveFile returns a pointer to the current OstreamOutputStream. If the
   // file is not yet opened, it will be opened by this function.
   //
@@ -178,6 +190,7 @@ class FileObservationStore : public ObservationStore {
   google::protobuf::io::OstreamOutputStream *GetActiveFile(
       util::ProtectedFields<Fields>::LockedFieldsPtr *fields);
 
+  int output_block_size_;
   const std::unique_ptr<util::FileSystem> fs_;
   const std::string root_directory_;
   const std::string active_file_name_;
