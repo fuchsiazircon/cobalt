@@ -6,12 +6,15 @@
 
 #include <ctime>
 #include <iomanip>
+#include <memory>
 #include <regex>
 #include <utility>
 
 #include "src/logger/logger_interface.h"
 #include "src/logging.h"
+#include "src/observation_store/observation_store.h"
 #include "src/observation_store/observation_store_internal.pb.h"
+#include "src/pb/observation_batch.pb.h"
 #include "src/tracing.h"
 #include "third_party/protobuf/src/google/protobuf/util/delimited_message_util.h"
 
@@ -73,6 +76,12 @@ FileObservationStore::FileObservationStore(size_t max_bytes_per_observation,
     // place.
     FinalizeActiveFile(&fields);
   }
+}
+
+ObservationStore::StoreStatus FileObservationStore::StoreObservation(
+    const StoredObservation &observation, const ObservationMetadata &metadata) {
+  return StoreObservation(std::make_unique<StoredObservation>(observation),
+                          std::make_unique<ObservationMetadata>(metadata));
 }
 
 ObservationStore::StoreStatus FileObservationStore::StoreObservation(
