@@ -36,6 +36,8 @@ source_set("observation_store") {
     "file_observation_store.h",
     "memory_observation_store.cc",
     "memory_observation_store.h",
+    "hybrid_observation_store.cc",
+    "hybrid_observation_store.h",
     "observation_store.cc",
     "observation_store.h",
   ]
