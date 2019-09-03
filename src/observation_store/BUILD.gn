@@ -34,6 +34,8 @@ source_set("observation_store") {
     "envelope_maker.h",
     "file_observation_store.cc",
     "file_observation_store.h",
+    "hybrid_observation_store.cc",
+    "hybrid_observation_store.h",
     "memory_observation_store.cc",
     "memory_observation_store.h",
     "observation_store.cc",
