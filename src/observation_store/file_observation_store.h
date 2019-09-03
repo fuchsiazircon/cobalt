@@ -19,6 +19,7 @@
 #include "src/logger/internal_metrics.h"
 #include "src/observation_store/envelope_maker.h"
 #include "src/observation_store/observation_store.h"
+#include "src/observation_store/observation_store_internal.pb.h"
 #include "third_party/protobuf/src/google/protobuf/io/zero_copy_stream_impl.h"
 #include "third_party/statusor/statusor.h"
 
@@ -119,6 +120,10 @@ class FileObservationStore : public ObservationStore {
   using ObservationStore::StoreObservation;
   StoreStatus StoreObservation(std::unique_ptr<StoredObservation> observation,
                                std::unique_ptr<ObservationMetadata> metadata) override;
+
+  StoreStatus StoreObservation(const StoredObservation &observation,
+                               const ObservationMetadata &metadata);
+
   std::unique_ptr<EnvelopeHolder> TakeNextEnvelopeHolder() override;
   void ReturnEnvelopeHolder(std::unique_ptr<EnvelopeHolder> envelopes) override;
 
