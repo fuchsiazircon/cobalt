@@ -473,7 +473,7 @@ void EventAggregator::Run(std::unique_ptr<util::SystemClockInterface> system_clo
     // Check whether it is time to generate Observations or to garbage-collect
     // the LocalAggregate store. If so, do that task and schedule the next
     // occurrence.
-    DoScheduledTasks(system_clock->now(), steady_time);
+    DoScheduledTasks(system_clock->now(), steady_clock_->now());
   }
 }
 
