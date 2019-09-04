@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2aa3d6c8_e72919f7",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3467,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-04T01:30:22Z",
+      "side": 1,
+      "message": "Could you please update this comment too?",
+      "range": {
+        "startLine": 3433,
+        "startChar": 0,
+        "endLine": 3467,
+        "endChar": 34
+      },
+      "revId": "4378b00376467c7ba6894ff6022bef6d33a49589",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
