@@ -30,14 +30,14 @@ std::string GetTestDirName(const std::string &base) {
 
 class TestConsistentProtoStore : public ConsistentProtoStore {
  public:
-  explicit TestConsistentProtoStore(std::string filename)
+  explicit TestConsistentProtoStore(const std::string &filename)
       : ConsistentProtoStore(filename, std::make_unique<PosixFileSystem>()),
         fail_write_tmp_(false),
         fail_move_tmp_(false),
         fail_delete_primary_(false),
         fail_move_override_to_primary_(false) {}
 
-  ~TestConsistentProtoStore() {}
+  ~TestConsistentProtoStore() override = default;
 
   void FailNextWriteToTmp() { fail_write_tmp_ = true; }
   void FailNextMoveTmpToOverride() { fail_move_tmp_ = true; }
@@ -97,7 +97,7 @@ class ConsistentProtoStoreTest : public ::testing::Test {
     // Clean up the directory
     PosixFileSystem fs;
     auto files = fs.ListFiles(directory_).ConsumeValueOr({});
-    for (auto file : files) {
+    for (const auto &file : files) {
       fs.Delete(directory_ + "/" + file);
     }
     fs.Delete(directory_);
