@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd1df9be_51971792",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-05T19:29:51Z",
+      "side": 1,
+      "message": "Please add a comment explaining why we accept event_codes.size() \u003c metric.metric_dimension_size().\n\nIn particular let\u0027s mentions that Cobalt uses the following invariant:\nA user can *append* additional metric dimensions but cannot *insert* new metric dimensions earlier in the list of dimensions and cannot *delete* a metric dimension.\n\nQuestion: Do we currently have special handling for event_code 0 anywhere in Cobalt logic? In other words, does event_code\u003d0 mean \u003cunset\u003e or \u003cunspecified\u003e? The reason I ask is that if a user adds an additional metric dimension then all previously collected Observations will contain a zero for that new metric dimension and so it would be useful if that zero meant \u003cunset\u003e rather than something else.",
+      "range": {
+        "startLine": 263,
+        "startChar": 25,
+        "endLine": 263,
+        "endChar": 26
+      },
+      "revId": "031c7b0ae667ed52a685a3653b53d8e3d69b4392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "816e7766_654ea60c",
+        "filename": "src/logger/logger_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-05T19:29:51Z",
+      "side": 1,
+      "message": "This comment is confusing in this context. You write it should not be used but then you check that you get kOK.",
+      "range": {
+        "startLine": 405,
+        "startChar": 44,
+        "endLine": 405,
+        "endChar": 50
+      },
+      "revId": "031c7b0ae667ed52a685a3653b53d8e3d69b4392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
