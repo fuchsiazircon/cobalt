@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2831a0e_6b9d0d82",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1990,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-05T01:08:09Z",
+      "side": 1,
+      "message": "One more nit: there are actually 5 valid event codes (0 through 4 inclusive).",
+      "range": {
+        "startLine": 1990,
+        "startChar": 38,
+        "endLine": 1990,
+        "endChar": 55
+      },
+      "revId": "0881f31ad30808f9a3ee11a7ca076e62366f00c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
