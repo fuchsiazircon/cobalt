@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "00a47fb5_6343d761",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-09-05T20:14:16Z",
+      "side": 1,
+      "message": "Done. Also, I\u0027m not sure if there is any special logic for event_code 0. In that, I don\u0027t think there is any distinction between one event_code that is zero, and no event codes.",
+      "parentUuid": "dd1df9be_51971792",
+      "range": {
+        "startLine": 263,
+        "startChar": 25,
+        "endLine": 263,
+        "endChar": 26
+      },
+      "revId": "031c7b0ae667ed52a685a3653b53d8e3d69b4392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "816e7766_654ea60c",
         "filename": "src/logger/logger_test.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "031c7b0ae667ed52a685a3653b53d8e3d69b4392",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98d65593_a93dd006",
+        "filename": "src/logger/logger_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-09-05T20:14:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "816e7766_654ea60c",
+      "range": {
+        "startLine": 405,
+        "startChar": 44,
+        "endLine": 405,
+        "endChar": 50
+      },
+      "revId": "031c7b0ae667ed52a685a3653b53d8e3d69b4392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
