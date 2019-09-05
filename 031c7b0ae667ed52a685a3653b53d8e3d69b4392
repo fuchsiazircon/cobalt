@@ -93,6 +93,30 @@
       "revId": "031c7b0ae667ed52a685a3653b53d8e3d69b4392",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70106806_5d8e8332",
+        "filename": "src/logger/logger_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-05T22:28:48Z",
+      "side": 1,
+      "message": "I was suggesting you change the wording of the comment. Why is it true that the simple version of LogMemoryUsage() should not be used? With your change it is fine, no?",
+      "parentUuid": "98d65593_a93dd006",
+      "range": {
+        "startLine": 405,
+        "startChar": 44,
+        "endLine": 405,
+        "endChar": 50
+      },
+      "revId": "031c7b0ae667ed52a685a3653b53d8e3d69b4392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
