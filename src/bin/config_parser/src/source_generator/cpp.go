@@ -5,13 +5,45 @@
 // This file implements outputLanguage for C++
 package source_generator
 
+import (
+	"fmt"
+	"regexp"
+	"strings"
+)
+
 type CPP struct{}
+
+// Gets header guards of the form:
+//
+// COBALT_REGISTRY_{PROJECT_NAME}_{CUSTOMER_NAME}_{NAMESPACE}_GEN_
+func getHeaderGuard(projectName, customerName string, namespaces []string) string {
+	re := regexp.MustCompile(`[^a-zA-Z0-9_]`)
+	base := fmt.Sprintf("%s_%s", projectName, customerName)
+	if len(namespaces) > 0 {
+		base += "_" + strings.Join(namespaces, "_")
+	}
+	fname := strings.ToUpper(re.ReplaceAllLiteralString(base, "_"))
+
+	return "COBALT_REGISTRY_" + fname + "_GEN_"
+}
 
 func (_ CPP) getCommentPrefix() string { return "//" }
 
-func (_ CPP) writeExtraHeader(so *sourceOutputter) {
-	so.writeLine("#pragma once")
+func (_ CPP) writeExtraHeader(so *sourceOutputter, projectName, customerName string, namespaces []string) {
+	if projectName == "" || customerName == "" {
+		so.writeLine("#pragma once")
+	} else {
+		guard := getHeaderGuard(projectName, customerName, namespaces)
+		so.writeLine("#ifndef " + guard)
+		so.writeLine("#define " + guard)
+	}
 	so.writeLine("")
+}
+
+func (_ CPP) writeExtraFooter(so *sourceOutputter, projectName, customerName string, namespaces []string) {
+	if projectName != "" && customerName != "" {
+		so.writeLine("#endif  // " + getHeaderGuard(projectName, customerName, namespaces))
+	}
 }
 
 func enumNamespace(name ...string) string {
