@@ -210,6 +210,9 @@ var cfgTests = []struct {
 	{v1ProjectConfigYaml, "golden_v1.cb.h", config_parser.CobaltVersion1, CppOutputFactory("config", []string{}, false), false},
 	{v1ProjectConfigYaml, "golden_v1.cb.rs", config_parser.CobaltVersion1, RustOutputFactory("config", []string{}, false), false},
 
+	{v1ProjectConfigYaml, "golden_v1_with_ns.cb.h", config_parser.CobaltVersion1, CppOutputFactory("config", []string{"ns1", "ns2"}, false), false},
+	{v1ProjectConfigYaml, "golden_v1_with_ns.cb.rs", config_parser.CobaltVersion1, RustOutputFactory("config", []string{"ns1", "ns2"}, false), false},
+
 	{v1ProjectConfigYaml, "golden_v1_filtered.cb.dart", config_parser.CobaltVersion1, DartOutputFactory("config", false), true},
 	{v1ProjectConfigYaml, "golden_v1_filtered.cb.h", config_parser.CobaltVersion1, CppOutputFactory("config", []string{}, false), true},
 	{v1ProjectConfigYaml, "golden_v1_filtered.cb.rs", config_parser.CobaltVersion1, RustOutputFactory("config", []string{}, false), true},
