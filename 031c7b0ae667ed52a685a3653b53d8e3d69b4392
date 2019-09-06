@@ -117,6 +117,30 @@
       "revId": "031c7b0ae667ed52a685a3653b53d8e3d69b4392",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61397902_a5eb81cb",
+        "filename": "src/logger/logger_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-09-06T15:25:09Z",
+      "side": 1,
+      "message": "I did change the wording.",
+      "parentUuid": "70106806_5d8e8332",
+      "range": {
+        "startLine": 405,
+        "startChar": 44,
+        "endLine": 405,
+        "endChar": 50
+      },
+      "revId": "031c7b0ae667ed52a685a3653b53d8e3d69b4392",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
