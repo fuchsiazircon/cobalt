@@ -9,7 +9,7 @@
 #include <utility>
 #include <vector>
 
-#include "src/gtest.h"
+#include "gtest/gtest.h"
 #include "src/lib/crypto_util/base64.h"
 #include "src/logger/project_context.h"
 #include "src/logger/project_context_factory.h"

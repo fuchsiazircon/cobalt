@@ -6,7 +6,7 @@
 
 #include <vector>
 
-#include "src/gtest.h"
+#include "gtest/gtest.h"
 #include "src/logger/fake_logger.h"
 
 namespace cobalt::logger {

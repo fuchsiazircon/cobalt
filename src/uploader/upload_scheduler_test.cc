@@ -4,7 +4,7 @@
 
 #include "src/uploader/upload_scheduler.h"
 
-#include "src/gtest.h"
+#include "gtest/gtest.h"
 
 namespace cobalt::encoder {
 
