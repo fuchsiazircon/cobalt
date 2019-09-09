@@ -10,7 +10,7 @@
 #include <string>
 #include <utility>
 
-#include "src/gtest.h"
+#include "gtest/gtest.h"
 #include "src/logging.h"
 
 namespace cobalt::encoder {
