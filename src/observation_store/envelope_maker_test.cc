@@ -6,7 +6,7 @@
 
 #include <utility>
 
-#include "src/gtest.h"
+#include "gtest/gtest.h"
 #include "src/logging.h"
 #include "third_party/gflags/include/gflags/gflags.h"
 
