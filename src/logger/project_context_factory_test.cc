@@ -9,7 +9,7 @@
 
 #include <google/protobuf/text_format.h>
 
-#include "src/gtest.h"
+#include "gtest/gtest.h"
 #include "src/lib/crypto_util/base64.h"
 #include "src/logger/test_registries/project_context_factory_test_registry/a.cb.h"
 #include "src/logger/test_registries/project_context_factory_test_registry/b.cb.h"
