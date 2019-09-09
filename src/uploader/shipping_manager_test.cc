@@ -11,7 +11,7 @@
 #include <utility>
 #include <vector>
 
-#include "src/gtest.h"
+#include "gtest/gtest.h"
 #include "src/logging.h"
 #include "src/observation_store/memory_observation_store.h"
 #include "src/observation_store/observation_store.h"

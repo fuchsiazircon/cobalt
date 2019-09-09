@@ -7,6 +7,7 @@
 #include <string>
 #include <utility>
 
+#include "gtest/gtest.h"
 #include "src/lib/crypto_util/base64.h"
 #include "src/lib/crypto_util/cipher.h"
 #include "src/pb/encrypted_message.pb.h"
@@ -14,7 +15,6 @@
 #include "src/pb/key.pb.h"
 #include "src/pb/observation.pb.h"
 #include "src/pb/observation2.pb.h"
-#include "third_party/googletest/googletest/include/gtest/gtest.h"
 #include "third_party/tink/cc/cleartext_keyset_handle.h"
 #include "third_party/tink/cc/hybrid_config.h"
 #include "third_party/tink/cc/hybrid_decrypt_factory.h"
