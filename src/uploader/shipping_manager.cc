@@ -271,12 +271,19 @@ void ShippingManager::InvokeSendCallbacksLockHeld(MutexProtectedFields* fields, 
 ClearcutV1ShippingManager::ClearcutV1ShippingManager(
     const UploadScheduler& upload_scheduler, ObservationStore* observation_store,
     util::EncryptedMessageMaker* encrypt_to_shuffler,
-    std::unique_ptr<clearcut::ClearcutUploader> clearcut, logger::LoggerInterface* internal_logger,
+    std::unique_ptr<clearcut::ClearcutUploader> clearcut,
+    const config::ConfigurationData* configuration_data, logger::LoggerInterface* internal_logger,
     size_t max_attempts_per_upload)
     : ShippingManager(upload_scheduler, observation_store, encrypt_to_shuffler),
       max_attempts_per_upload_(max_attempts_per_upload),
       clearcut_(std::move(clearcut)),
-      internal_metrics_(logger::InternalMetrics::NewWithLogger(internal_logger)) {}
+      internal_metrics_(logger::InternalMetrics::NewWithLogger(internal_logger)) {
+  if (configuration_data != nullptr) {
+    configuration_data_ = configuration_data;
+  } else {
+    configuration_data_ = &config::defaultConfigurationData;
+  }
+}
 
 std::unique_ptr<EnvelopeHolder> ClearcutV1ShippingManager::SendEnvelopeToBackend(
     std::unique_ptr<EnvelopeHolder> envelope_to_send) {
@@ -296,7 +303,7 @@ std::unique_ptr<EnvelopeHolder> ClearcutV1ShippingManager::SendEnvelopeToBackend
                                    envelope_to_send->Size());
 
   clearcut::LogRequest request;
-  request.set_log_source(clearcut::kFuchsiaCobaltShufflerInputDevel);
+  request.set_log_source(configuration_data_->GetLogSource());
   request.add_log_event()->SetAllocatedExtension(LogEventExtension::ext, log_extension.release());
 
   util::Status status;
