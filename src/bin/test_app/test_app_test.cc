@@ -12,8 +12,8 @@
 #include <google/protobuf/text_format.h>
 
 #include "gflags/gflags.h"
+#include "gtest/gtest.h"
 #include "src/bin/test_app/test_registry/test_registry.cb.h"
-#include "src/gtest.h"
 #include "src/lib/crypto_util/base64.h"
 #include "src/logger/logger_test_utils.h"
 #include "src/logger/project_context.h"
