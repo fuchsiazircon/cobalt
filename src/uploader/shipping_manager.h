@@ -20,6 +20,7 @@
 #include "src/logging.h"
 #include "src/observation_store/observation_store.h"
 #include "src/observation_store/observation_store_update_recipient.h"
+#include "src/system_data/configuration_data.h"
 #include "src/uploader/upload_scheduler.h"
 #include "third_party/clearcut/uploader.h"
 
@@ -246,6 +247,7 @@ class ClearcutV1ShippingManager : public ShippingManager {
                             observation_store::ObservationStore* observation_store,
                             util::EncryptedMessageMaker* encrypt_to_shuffler,
                             std::unique_ptr<::clearcut::ClearcutUploader> clearcut,
+                            config::ConfigurationData* configuration_data = nullptr,
                             logger::LoggerInterface* internal_logger = nullptr,
                             size_t max_attempts_per_upload = clearcut::kMaxRetries);
 
@@ -269,6 +271,7 @@ class ClearcutV1ShippingManager : public ShippingManager {
 
   std::mutex clearcut_mutex_;
   std::unique_ptr<::clearcut::ClearcutUploader> clearcut_;
+  config::ConfigurationData* configuration_data_;
   std::unique_ptr<logger::InternalMetrics> internal_metrics_;
 };
 
