@@ -17,7 +17,7 @@
 #include <string>
 #include <utility>
 
-#include "src/gtest.h"
+#include "gtest/gtest.h"
 
 namespace cobalt::encoder {
 
