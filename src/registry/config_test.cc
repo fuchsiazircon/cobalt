@@ -16,11 +16,11 @@
 #include <utility>
 #include <vector>
 
+#include "gtest/gtest.h"
 #include "src/registry/config_text_parser.h"
 #include "src/registry/encoding_config.h"
 #include "src/registry/metric_config.h"
 #include "src/registry/report_config.h"
-#include "third_party/googletest/googletest/include/gtest/gtest.h"
 
 namespace cobalt {
 namespace config {

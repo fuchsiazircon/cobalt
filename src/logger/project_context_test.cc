@@ -11,7 +11,7 @@
 
 #include <google/protobuf/text_format.h>
 
-#include "src/gtest.h"
+#include "gtest/gtest.h"
 #include "src/lib/crypto_util/base64.h"
 #include "src/logger/test_registries/project_context_test_registry.cb.h"
 #include "src/logging.h"
