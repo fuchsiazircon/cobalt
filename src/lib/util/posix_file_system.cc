@@ -8,8 +8,13 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
+#include <fstream>
+#include <ios>
 #include <memory>
 #include <sstream>
+#include <streambuf>
+
+#include "src/lib/util/file_system.h"
 
 namespace cobalt::util {
 
@@ -65,6 +70,33 @@ bool PosixFileSystem::FileExists(const std::string &file) {
 
 bool PosixFileSystem::Rename(const std::string &from, const std::string &to) {
   return std::rename(from.c_str(), to.c_str()) == 0;
+}
+
+namespace {
+
+class PosixStreamBuf : public FileSystem::StreamBuf {
+ public:
+  explicit PosixStreamBuf(const std::string &file) {
+    buf_.open(file, std::ios::out | std::ios::app);
+  }
+
+  bool is_open() override { return buf_.is_open(); }
+  void close() override { buf_.close(); }
+
+  std::streamsize xsputn(const char_type *s, std::streamsize n) override {
+    return buf_.sputn(s, n);
+  }
+
+  int_type overflow(int_type ch) override { return buf_.sputc(ch); }
+
+ private:
+  std::filebuf buf_;
+};
+
+}  // namespace
+
+std::unique_ptr<FileSystem::StreamBuf> PosixFileSystem::Open(const std::string &file) {
+  return std::make_unique<PosixStreamBuf>(file);
 }
 
 }  // namespace cobalt::util
