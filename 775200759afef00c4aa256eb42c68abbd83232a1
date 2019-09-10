@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "0b624e75_dc94d885",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-10T23:56:54Z",
+      "side": 1,
+      "message": "Sorry, I meant \"whether or not undated_event_manager\" is *null*",
+      "parentUuid": "86344b9b_d323ac75",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "775200759afef00c4aa256eb42c68abbd83232a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35599bc4_54e030e0",
         "filename": "src/logger/logger.cc",
         "patchSetId": 7
