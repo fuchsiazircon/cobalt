@@ -143,7 +143,8 @@ class FileObservationStore : public ObservationStore {
     // to the active_file. If another observation comes in with an identical
     // metadata, it is not necessary to write it again.
     std::string last_written_metadata;
-    std::ofstream active_fstream;
+    std::unique_ptr<util::FileSystem::StreamBuf> active_streambuf;
+    std::unique_ptr<std::ostream> active_ostream;
     std::unique_ptr<google::protobuf::io::OstreamOutputStream> active_file;
     // files_taken lists the filenames that have been "Taken" from the store.
     // These should not be used to construct EnvelopeHolders for
