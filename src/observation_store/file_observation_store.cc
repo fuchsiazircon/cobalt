@@ -153,8 +153,9 @@ bool FileObservationStore::FinalizeActiveFile(
 
   // Close the current file (if it is open).
   f->active_file = nullptr;
-  if (f->active_fstream.is_open()) {
-    f->active_fstream.close();
+  f->active_ostream = nullptr;
+  if (f->active_streambuf && f->active_streambuf->is_open()) {
+    f->active_streambuf->close();
   }
   f->metadata_written = false;
 
@@ -210,16 +211,16 @@ google::protobuf::io::OstreamOutputStream *FileObservationStore::GetActiveFile(
   auto &f = *fields;
 
   if (f->active_file == nullptr) {
-    f->active_fstream.open(active_file_name_);
-
-    if (!f->active_fstream.is_open()) {
+    f->active_streambuf = fs_->Open(active_file_name_);
+    if (!f->active_streambuf->is_open()) {
       LOG_FIRST_N(ERROR, 10) << "Failed to open file. (Perhaps the disk is full): "
                              << active_file_name_ << " (" << std::strerror(errno) << ")";
       return nullptr;
     }
 
+    f->active_ostream = std::make_unique<std::ostream>(f->active_streambuf.get());
     f->active_file =
-        std::make_unique<google::protobuf::io::OstreamOutputStream>(&f->active_fstream);
+        std::make_unique<google::protobuf::io::OstreamOutputStream>(f->active_ostream.get());
   }
   return f->active_file.get();
 }
