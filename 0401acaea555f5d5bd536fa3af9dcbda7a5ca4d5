@@ -22,6 +22,30 @@
       "revId": "0401acaea555f5d5bd536fa3af9dcbda7a5ca4d5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81faf5fc_ec7d64a4",
+        "filename": "src/uploader/shipping_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-10T21:41:17Z",
+      "side": 1,
+      "message": "I don\u0027t think the Fuchsia code should have to know about the different Clearcut log sources that Cobalt Core can write to. And having it passed in opens up the possibility that the wrong value is passed in (it\u0027s just an integer), resulting in unexpected behavior.\n\nLonger term, I also want to pass more information to Cobalt Core in the ConfigurationData. For example, in order to save data locally so that users can run tests of their new unsubmitted metrics, ConfigurationData could be passed in here that specifies a local file to save the observations to, instead of (or in addition to) sending them to Clearcut. See fxb/3896 for more info on this possible use case.",
+      "parentUuid": "b7280794_2e39dca2",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 49
+      },
+      "revId": "0401acaea555f5d5bd536fa3af9dcbda7a5ca4d5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
