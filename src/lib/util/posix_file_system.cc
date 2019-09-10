@@ -8,8 +8,16 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
+#include <fstream>
+#include <ios>
+#include <map>
 #include <memory>
 #include <sstream>
+#include <streambuf>
+
+#include "google/protobuf/io/zero_copy_stream.h"
+#include "google/protobuf/io/zero_copy_stream_impl.h"
+#include "src/lib/util/file_system.h"
 
 namespace cobalt::util {
 
@@ -65,6 +73,34 @@ bool PosixFileSystem::FileExists(const std::string &file) {
 
 bool PosixFileSystem::Rename(const std::string &from, const std::string &to) {
   return std::rename(from.c_str(), to.c_str()) == 0;
+}
+
+statusor::StatusOr<std::unique_ptr<google::protobuf::io::ZeroCopyInputStream>>
+PosixFileSystem::InputStream(const std::string &file, int block_size) {
+  auto fs = open(file.c_str(), O_RDWR);
+  if (fs == -1) {
+    std::stringstream ss;
+    ss << "Unable to open file [" << file << "] in read mode: " << std::strerror(errno) << "["
+       << errno << "]";
+    return Status(StatusCode::INTERNAL, ss.str());
+  }
+  auto stream = std::make_unique<google::protobuf::io::FileInputStream>(fs, block_size);
+  stream->SetCloseOnDelete(true);
+  return StatusOr(std::move(stream));
+}
+
+statusor::StatusOr<std::unique_ptr<google::protobuf::io::ZeroCopyOutputStream>>
+PosixFileSystem::OutputStream(const std::string &file, int block_size) {
+  auto fs = open(file.c_str(), O_WRONLY | O_CREAT, S_IRUSR | S_IWUSR);
+  if (fs == -1) {
+    std::stringstream ss;
+    ss << "Unable to open file [" << file << "] in write mode: " << std::strerror(errno) << "["
+       << errno << "]";
+    return Status(StatusCode::INTERNAL, ss.str());
+  }
+  auto stream = std::make_unique<google::protobuf::io::FileOutputStream>(fs, block_size);
+  stream->SetCloseOnDelete(true);
+  return StatusOr(std::move(stream));
 }
 
 }  // namespace cobalt::util
