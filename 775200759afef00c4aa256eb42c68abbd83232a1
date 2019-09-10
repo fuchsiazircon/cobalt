@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c949a60e_e51862b7",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-10T23:55:56Z",
+      "side": 1,
+      "message": "Suggestion: \"A wrapper for a SystemClockInterface that allows a test to control whether the clock is accurate.\"",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 24
+      },
+      "revId": "775200759afef00c4aa256eb42c68abbd83232a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86344b9b_d323ac75",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-10T23:55:56Z",
+      "side": 1,
+      "message": "I think we shouldn\u0027t CHECK this -- instead, we should make sure that the logger works whether or not undated_event_manager is full, since the Cobalt app in Fuchsia decides when the UndatedEventManager gets destroyed. As long as the app calls the destructor on the main thread I don\u0027t think (should confirm) that we need to worry about losing the UndatedEventManager in the middle of a Logger function call, so it should be sufficient to check for nullptr before each access to the UndatedEventManager.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "775200759afef00c4aa256eb42c68abbd83232a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35599bc4_54e030e0",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-10T23:55:56Z",
+      "side": 1,
+      "message": "aggregation configurations -\u003e project contexts",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 95
+      },
+      "revId": "775200759afef00c4aa256eb42c68abbd83232a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6dd543b_3121fea7",
+        "filename": "src/logger/logger.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-10T23:55:56Z",
+      "side": 1,
+      "message": "Same comment as on fxr/315350: can we replace these with a single clock?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 72
+      },
+      "revId": "775200759afef00c4aa256eb42c68abbd83232a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
