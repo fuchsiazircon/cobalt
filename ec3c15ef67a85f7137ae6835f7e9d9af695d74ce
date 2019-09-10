@@ -22,6 +22,30 @@
       "revId": "ec3c15ef67a85f7137ae6835f7e9d9af695d74ce",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "951ca892_10beba5a",
+        "filename": "src/bin/config_parser/src/source_generator/cpp.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-09-10T21:29:30Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "84b895b5_5f79896d",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "ec3c15ef67a85f7137ae6835f7e9d9af695d74ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
