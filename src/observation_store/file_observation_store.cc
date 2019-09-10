@@ -153,8 +153,9 @@ bool FileObservationStore::FinalizeActiveFile(
 
   // Close the current file (if it is open).
   f->active_file = nullptr;
-  if (f->active_fstream.is_open()) {
-    f->active_fstream.close();
+  if (f->active_ostream && f->active_ostream->is_open()) {
+    f->active_ostream->close();
+    f->active_ostream = nullptr;
   }
   f->metadata_written = false;
 
@@ -210,16 +211,15 @@ google::protobuf::io::OstreamOutputStream *FileObservationStore::GetActiveFile(
   auto &f = *fields;
 
   if (f->active_file == nullptr) {
-    f->active_fstream.open(active_file_name_);
-
-    if (!f->active_fstream.is_open()) {
+    f->active_ostream = fs_->Ostream(active_file_name_);
+    if (!f->active_ostream->is_open()) {
       LOG_FIRST_N(ERROR, 10) << "Failed to open file. (Perhaps the disk is full): "
                              << active_file_name_ << " (" << std::strerror(errno) << ")";
       return nullptr;
     }
 
     f->active_file =
-        std::make_unique<google::protobuf::io::OstreamOutputStream>(&f->active_fstream);
+        std::make_unique<google::protobuf::io::OstreamOutputStream>(f->active_ostream.get());
   }
   return f->active_file.get();
 }
@@ -357,8 +357,8 @@ const Envelope &FileObservationStore::FileEnvelopeHolder::GetEnvelope() {
   ObservationStoreRecord stored;
 
   for (const auto &file_name : file_names_) {
-    std::ifstream ifs(FullPath(file_name), std::ifstream::in);
-    google::protobuf::io::IstreamInputStream iis(&ifs);
+    auto istream = fs_->Istream(FullPath(file_name));
+    google::protobuf::io::IstreamInputStream iis(istream.get());
 
     bool clean_eof;
     while (google::protobuf::util::ParseDelimitedFromZeroCopyStream(&stored, &iis, &clean_eof)) {
