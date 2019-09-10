@@ -5,13 +5,15 @@
 #ifndef COBALT_SRC_LIB_UTIL_FILE_SYSTEM_H_
 #define COBALT_SRC_LIB_UTIL_FILE_SYSTEM_H_
 
+#include <istream>
+#include <memory>
+#include <ostream>
 #include <string>
 #include <vector>
 
 #include "third_party/statusor/statusor.h"
 
-namespace cobalt {
-namespace util {
+namespace cobalt::util {
 
 // FileSystem is an abstract class used for interacting with the file system
 // in a platform independent way.
@@ -62,10 +64,28 @@ class FileSystem {
   // Returns: True if the file was renamed successfully.
   virtual bool Rename(const std::string &from, const std::string &to) = 0;
 
+  class InputStream : public std::istream {
+   public:
+    explicit InputStream(std::streambuf *buffer) : std::istream(buffer) {}
+
+    virtual bool is_open() = 0;
+    virtual void close() = 0;
+  };
+
+  class OutputStream : public std::ostream {
+   public:
+    explicit OutputStream(std::streambuf *buffer) : std::ostream(buffer) {}
+
+    virtual bool is_open() = 0;
+    virtual void close() = 0;
+  };
+
+  virtual std::unique_ptr<InputStream> Istream(const std::string &file) = 0;
+  virtual std::unique_ptr<OutputStream> Ostream(const std::string &file) = 0;
+
   virtual ~FileSystem() = default;
 };
 
-}  // namespace util
-}  // namespace cobalt
+}  // namespace cobalt::util
 
 #endif  // COBALT_SRC_LIB_UTIL_FILE_SYSTEM_H_

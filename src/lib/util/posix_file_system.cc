@@ -8,8 +8,14 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 
+#include <fstream>
+#include <ios>
+#include <map>
 #include <memory>
 #include <sstream>
+#include <streambuf>
+
+#include "src/lib/util/file_system.h"
 
 namespace cobalt::util {
 
@@ -65,6 +71,44 @@ bool PosixFileSystem::FileExists(const std::string &file) {
 
 bool PosixFileSystem::Rename(const std::string &from, const std::string &to) {
   return std::rename(from.c_str(), to.c_str()) == 0;
+}
+
+namespace {
+
+class PosixInputStream : public FileSystem::InputStream {
+ public:
+  explicit PosixInputStream(const std::string &file) : FileSystem::InputStream(&buffer_) {
+    buffer_.open(file, std::ios::in);
+  }
+
+  bool is_open() override { return buffer_.is_open(); }
+  void close() override { buffer_.close(); }
+
+ private:
+  std::filebuf buffer_;
+};
+
+class PosixOutputStream : public FileSystem::OutputStream {
+ public:
+  explicit PosixOutputStream(const std::string &file) : FileSystem::OutputStream(&buffer_) {
+    buffer_.open(file, std::ios::out | std::ios::app);
+  }
+
+  bool is_open() override { return buffer_.is_open(); }
+  void close() override { buffer_.close(); }
+
+ private:
+  std::filebuf buffer_;
+};
+
+}  // namespace
+
+std::unique_ptr<FileSystem::InputStream> PosixFileSystem::Istream(const std::string &file) {
+  return std::make_unique<PosixInputStream>(file);
+}
+
+std::unique_ptr<FileSystem::OutputStream> PosixFileSystem::Ostream(const std::string &file) {
+  return std::make_unique<PosixOutputStream>(file);
 }
 
 }  // namespace cobalt::util
