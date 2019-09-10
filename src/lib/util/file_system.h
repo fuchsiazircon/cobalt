@@ -5,13 +5,17 @@
 #ifndef COBALT_SRC_LIB_UTIL_FILE_SYSTEM_H_
 #define COBALT_SRC_LIB_UTIL_FILE_SYSTEM_H_
 
+#include <istream>
+#include <memory>
+#include <ostream>
 #include <string>
 #include <vector>
 
+#include <google/protobuf/io/zero_copy_stream.h>
+
 #include "third_party/statusor/statusor.h"
 
-namespace cobalt {
-namespace util {
+namespace cobalt::util {
 
 // FileSystem is an abstract class used for interacting with the file system
 // in a platform independent way.
@@ -62,10 +66,25 @@ class FileSystem {
   // Returns: True if the file was renamed successfully.
   virtual bool Rename(const std::string &from, const std::string &to) = 0;
 
+  statusor::StatusOr<std::unique_ptr<::google::protobuf::io::ZeroCopyInputStream>> InputStream(
+      const std::string &file) {
+    return InputStream(file, -1);
+  }
+
+  virtual statusor::StatusOr<std::unique_ptr<::google::protobuf::io::ZeroCopyInputStream>>
+  InputStream(const std::string &file, int block_size) = 0;
+
+  statusor::StatusOr<std::unique_ptr<::google::protobuf::io::ZeroCopyOutputStream>> OutputStream(
+      const std::string &file) {
+    return OutputStream(file, -1);
+  }
+
+  virtual statusor::StatusOr<std::unique_ptr<::google::protobuf::io::ZeroCopyOutputStream>>
+  OutputStream(const std::string &file, int block_size) = 0;
+
   virtual ~FileSystem() = default;
 };
 
-}  // namespace util
-}  // namespace cobalt
+}  // namespace cobalt::util
 
 #endif  // COBALT_SRC_LIB_UTIL_FILE_SYSTEM_H_
