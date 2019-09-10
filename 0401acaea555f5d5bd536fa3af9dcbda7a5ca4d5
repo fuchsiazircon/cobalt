@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7280794_2e39dca2",
+        "filename": "src/uploader/shipping_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-09-10T21:22:53Z",
+      "side": 1,
+      "message": "What\u0027s the advantage of this instead of passing in the log source as a constructor param?",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 49
+      },
+      "revId": "0401acaea555f5d5bd536fa3af9dcbda7a5ca4d5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
