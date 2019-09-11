@@ -22,6 +22,30 @@
       "revId": "22e11c174353f5d7192e9ffb1c1dcc8ed26de7ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1428608a_24ac8e77",
+        "filename": "src/logger/event_loggers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-11T20:54:29Z",
+      "side": 1,
+      "message": "Sure, since it\u0027s only part of the private implementation of EventLogger, and it\u0027s not being used currently, I removed it.",
+      "parentUuid": "2bea8e19_02ad87ab",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 75
+      },
+      "revId": "22e11c174353f5d7192e9ffb1c1dcc8ed26de7ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
