@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bea8e19_02ad87ab",
+        "filename": "src/logger/event_loggers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-11T00:31:14Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to do any further validation after timestamps have been assigned, or if it\u0027s necessary, to fold it into FinalizeEvent. One objection is just that the group of similar method names makes the interface a bit hard to understand, but also I don\u0027t think we\u0027re able to react to validation failures at this stage of logging so it may not be worth doing.",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 75
+      },
+      "revId": "22e11c174353f5d7192e9ffb1c1dcc8ed26de7ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
