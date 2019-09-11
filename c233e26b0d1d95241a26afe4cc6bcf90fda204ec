@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc0b1182_e6dfcc16",
+        "filename": "src/logger/undated_event_manager.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-11T23:43:29Z",
+      "side": 1,
+      "message": "Something in my development cycle is causing this to happen, and I can\u0027t figure out what. I think it\u0027s either my IDE or the cobaltb.py fmt.",
+      "parentUuid": "aaaaa632_ffdfc730",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07614b44_48483610",
         "filename": "src/logger/undated_event_manager.cc",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-10T23:07:13Z",
       "side": 1,
       "message": "This is more of a comment than a question, but it was a bit surprising to me to see this use of a non-proto-specific collection utility from google/protobuf/ (and elsewhere in this CL). I don\u0027t have a problem with it (this looks useful, maybe we should use it elsewhere!), it\u0027s just not something we\u0027ve done as far as I\u0027m aware and it might surprise other people too.\n\nI also want to double-check that you intentionally didn\u0027t include protobuf as a dependency in the build rule -- I\u0027m not sure it\u0027s necessary, but it\u0027s possible that the build would succeed some of the time even if it were necessary and not included, so I just want to be sure.",
+      "range": {
+        "startLine": 57,
+        "startChar": 42,
+        "endLine": 57,
+        "endChar": 97
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55b7a5b0_09fa98a1",
+        "filename": "src/logger/undated_event_manager.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-11T23:43:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this either. Really, I just want access to map_util.h from the GTL:\nhttps://g3doc.corp.google.com/util/gtl/README.md\n\nAs noted here, the Find* methods are preferable to accessing the map directly:\nhttps://cs.corp.google.com/piper///depot/google3/util/gtl/map_util.h?rcl\u003d206632574\u0026l\u003d132\n\nBut I couldn\u0027t find the GTL anywhere else, except in google::protobuf. However, no one else is using this instance of it in Fuchsia.\n\nIs there a better place to find the GTL?\n\n(I definitely missed the dependency though, and can add that.)",
+      "parentUuid": "07614b44_48483610",
       "range": {
         "startLine": 57,
         "startChar": 42,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "642ded77_785445e0",
+        "filename": "src/logger/undated_event_manager.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-11T23:43:29Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "f489e35f_53f16c12",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 40
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0677540_a3fafd3f",
         "filename": "src/logger/undated_event_manager.cc",
         "patchSetId": 9
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "27d00959_f0eb9586",
+        "filename": "src/logger/undated_event_manager.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-11T23:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0677540_a3fafd3f",
+      "range": {
+        "startLine": 114,
+        "startChar": 36,
+        "endLine": 114,
+        "endChar": 91
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73368c5c_20ebba1f",
         "filename": "src/logger/undated_event_manager.h",
         "patchSetId": 9
@@ -105,6 +201,30 @@
       "writtenOn": "2019-09-10T23:07:13Z",
       "side": 1,
       "message": "It seems more natural to me to make this a constructor parameter, since the \"right\" value will differ from one platform to another. We might still want a constant with some worst-case backstop value (say, 1000).\n\nAlso, since what we really care about is memory usage, we could save readers a mental calculation by expressing the limit in bytes.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 37
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00267ae1_005465f3",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-11T23:43:29Z",
+      "side": 1,
+      "message": "Done, with a caveat. There doesn\u0027t seem to be a great way to calculate the memory usage of the stored event records. Instead I calculated the serialized byte size of the Events. Let me know what you think about this.",
+      "parentUuid": "73368c5c_20ebba1f",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "13e9aa34_439852d0",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-11T23:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83e40530_59d7cca1",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 57
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04a08f0f_0b02a3d9",
         "filename": "src/logger/undated_event_manager.h",
         "patchSetId": 9
@@ -151,6 +295,30 @@
       "writtenOn": "2019-09-10T23:07:13Z",
       "side": 1,
       "message": "I\u0027m confused about who owns the ProjectContexts. I think this class should own them (or have a shared pointer) but it looks like that\u0027s not the case. Could you document that here?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 83
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b9817e_0efb6b1c",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-11T23:43:29Z",
+      "side": 1,
+      "message": "The intention is for them to be unowned (which I now documented). I thought the event aggregator behaved the same way, but I see now it does not. Will this behavior be a problem?",
+      "parentUuid": "04a08f0f_0b02a3d9",
       "range": {
         "startLine": 109,
         "startChar": 0,
@@ -180,6 +348,24 @@
     },
     {
       "key": {
+        "uuid": "06e292e4_4d32915a",
+        "filename": "src/logger/undated_event_manager_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-11T23:43:29Z",
+      "side": 1,
+      "message": "How would I verify that?",
+      "parentUuid": "d4b6982c_84243f4a",
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d10874e9_c074a07c",
         "filename": "src/logger/undated_event_manager_test.cc",
         "patchSetId": 9
@@ -200,6 +386,30 @@
       "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9e89149_a21e62ea",
+        "filename": "src/logger/undated_event_manager_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-11T23:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d10874e9_c074a07c",
+      "range": {
+        "startLine": 106,
+        "startChar": 43,
+        "endLine": 106,
+        "endChar": 55
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "921101e5_d65647de",
+        "filename": "src/logger/undated_event_manager_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-11T23:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af596cf6_26868577",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 42
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "939b1b3a_9318920b",
         "filename": "src/logger/undated_event_manager_test.cc",
         "patchSetId": 9
@@ -237,6 +471,30 @@
       "writtenOn": "2019-09-10T23:07:13Z",
       "side": 1,
       "message": "Let\u0027s also test the UndatedEventManager\u0027s ability to take or share ownership of the ProjectContexts it manages. Can we add a test that deletes the original project_context after calling UpdateProjects() and checks that the UndatedEventManager still functions?\n\n(I\u0027m pretty sure that the current implementation is missing something in that it doesn\u0027t allow Loggers to provide a project and then die, but I might be missing something and a test would make it easier to verify.)",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 90
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9322130c_25a6a0cc",
+        "filename": "src/logger/undated_event_manager_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-11T23:43:29Z",
+      "side": 1,
+      "message": "I thought the intention was for the ProjectContexts to not be owned by the UndatedEventManager. We should talk.",
+      "parentUuid": "939b1b3a_9318920b",
       "range": {
         "startLine": 119,
         "startChar": 2,
@@ -269,6 +527,30 @@
       "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "756590e1_0462b7ee",
+        "filename": "src/logger/undated_event_manager_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-11T23:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9810b2b_e8b6fd2f",
+      "range": {
+        "startLine": 134,
+        "startChar": 29,
+        "endLine": 134,
+        "endChar": 60
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
