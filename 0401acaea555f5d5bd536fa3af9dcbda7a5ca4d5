@@ -46,6 +46,30 @@
       "revId": "0401acaea555f5d5bd536fa3af9dcbda7a5ca4d5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fe36806_a9a45221",
+        "filename": "src/uploader/shipping_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-11T00:51:12Z",
+      "side": 1,
+      "message": "I implemented the changes we discussed. Now the ConfigurationData class encapsulates the data for different configurations.\n\nSee fxr/318209 for how the new ConfigurationData class will be used in Fuchsia.",
+      "parentUuid": "81faf5fc_ec7d64a4",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 49
+      },
+      "revId": "0401acaea555f5d5bd536fa3af9dcbda7a5ca4d5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
