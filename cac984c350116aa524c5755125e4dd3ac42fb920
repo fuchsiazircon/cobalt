@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b140d859_d7aa8462",
+        "filename": "src/logger/event_loggers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-11T22:11:57Z",
+      "side": 1,
+      "message": "Super nitpicky but I think it would be easier to understand the sequence of events if these two methods appeared in the opposite order. Feel free to disregard if this was a considered choice.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "cac984c350116aa524c5755125e4dd3ac42fb920",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
