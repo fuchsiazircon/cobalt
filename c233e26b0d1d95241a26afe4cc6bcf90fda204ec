@@ -331,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "cad6bcee_267cb6b4",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-12T00:07:49Z",
+      "side": 1,
+      "message": "It would be a problem if the UndatedEventManager outlived some Logger that had given it a raw pointer to its ProjectContext. The Logger is the sole owner of the ProjectContext, so the ProjectContext would get destructed together with the Logger, and then the UndatedEventManager would be left with an invalid pointer.\n\nSome options are (1) have UpdateProjects() make and own a copy, or (2) change the Logger\u0027s std::unique_ptr\u003cProjectContext\u003e to a std::shared_ptr\u003cProjectContext\u003e and have the UndatedEventManager share ownership. With shared ownership, the ProjectContext will live as long as either the Logger or the UndatedEventManager is still around. \n\nThe EventAggregator makes a copy because it needs to write the project info to disk. We  don\u0027t have that constraint here so (2) seems preferable, although it\u0027ll require a change to Logger first.",
+      "parentUuid": "d3b9817e_0efb6b1c",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 83
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4b6982c_84243f4a",
         "filename": "src/logger/undated_event_manager_test.cc",
         "patchSetId": 9
