@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "631ef35a_31f64743",
+        "filename": "src/system_data/configuration_data.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-09-12T00:43:32Z",
+      "side": 1,
+      "message": "nit: leftover.\n\nCan you add a comment describing what those are?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 50
+      },
+      "revId": "533bc000d63a4d98e97ba9064155fa72e04dca48",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7873c8ab_cfe64872",
+        "filename": "src/system_data/configuration_data.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-09-12T00:43:32Z",
+      "side": 1,
+      "message": "Let\u0027s include LogSourceId or some such in the names.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "533bc000d63a4d98e97ba9064155fa72e04dca48",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2749ba4_6fc1505b",
+        "filename": "src/system_data/configuration_data.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-09-12T00:43:32Z",
+      "side": 1,
+      "message": "Up to you, but how about GetLogSourceId ?",
+      "range": {
+        "startLine": 41,
+        "startChar": 24,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "533bc000d63a4d98e97ba9064155fa72e04dca48",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5a03e85_c0f11f7c",
+        "filename": "src/uploader/shipping_manager.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-09-12T00:43:32Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s pass in the log source id directly.",
+      "range": {
+        "startLine": 250,
+        "startChar": 28,
+        "endLine": 250,
+        "endChar": 90
+      },
+      "revId": "533bc000d63a4d98e97ba9064155fa72e04dca48",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ffcf855_496fd99a",
+        "filename": "src/uploader/shipping_manager_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-09-12T00:43:32Z",
+      "side": 1,
+      "message": "Can you document the new nullptr like the internal logger one?",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 15
+      },
+      "revId": "533bc000d63a4d98e97ba9064155fa72e04dca48",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
