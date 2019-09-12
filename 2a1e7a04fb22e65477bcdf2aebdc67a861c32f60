@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f69c34ba_148c3b0c",
+        "filename": "src/uploader/shipping_manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-12T23:46:24Z",
+      "side": 1,
+      "message": "I suggest something that you can recognize when you see it. Maybe \"cobalt-default-api-key\".\nIt\u0027s once per envelope so I suppose size doesn\u0027t matter too much.",
+      "range": {
+        "startLine": 251,
+        "startChar": 51,
+        "endLine": 251,
+        "endChar": 57
+      },
+      "revId": "2a1e7a04fb22e65477bcdf2aebdc67a861c32f60",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
