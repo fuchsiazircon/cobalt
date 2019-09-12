@@ -22,6 +22,30 @@
       "revId": "26d272fadbd2504696dc00c8feeb627d12579f49",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e9c1ab0_c8af50e4",
+        "filename": "src/lib/crypto_util/cipher_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-09-12T14:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ee5ee8b_c04802da",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "26d272fadbd2504696dc00c8feeb627d12579f49",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
