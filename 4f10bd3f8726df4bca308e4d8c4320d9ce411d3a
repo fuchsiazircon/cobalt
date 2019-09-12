@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27a8e941_2445ee87",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-12T22:06:14Z",
+      "side": 1,
+      "message": "This generally looks good but I think it (and its use) could be a little simpler. I think it would be fine to leave it as a struct rather than a class actually -- this is still just a container. I could also see making it a class with a private std::shared_ptr\u003cProjectContext\u003e since most users of the class won\u0027t need to access that, but metric_ and event_ may as well be public. WDYT?",
+      "revId": "4f10bd3f8726df4bca308e4d8c4320d9ce411d3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e31ec4ac_a6c772fb",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-12T22:06:14Z",
+      "side": 1,
+      "message": "wandering include (this is probably some auto-formatting from your editor)",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "4f10bd3f8726df4bca308e4d8c4320d9ce411d3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
