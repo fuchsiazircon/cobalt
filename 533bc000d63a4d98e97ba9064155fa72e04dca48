@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "77fef2df_0d246158",
+        "filename": "src/system_data/configuration_data.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-09-12T21:20:16Z",
+      "side": 1,
+      "message": "I\u0027ve played around with it a bit and I think your solution is the best way.",
+      "parentUuid": "1eedf0a7_5c6c4c4a",
+      "range": {
+        "startLine": 38,
+        "startChar": 16,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "533bc000d63a4d98e97ba9064155fa72e04dca48",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2749ba4_6fc1505b",
         "filename": "src/system_data/configuration_data.h",
         "patchSetId": 8
