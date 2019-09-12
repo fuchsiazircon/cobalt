@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "53c7d83e_cc26f30d",
+        "filename": "src/system_data/configuration_data.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-12T17:38:49Z",
+      "side": 1,
+      "message": "I kept it because it was in the original code (uploader.h), and could be useful for someone wanting to test a new log format/source. But keeping it as an unused comment caused build problems. Added a comment about all this.",
+      "parentUuid": "631ef35a_31f64743",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 50
+      },
+      "revId": "533bc000d63a4d98e97ba9064155fa72e04dca48",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7873c8ab_cfe64872",
         "filename": "src/system_data/configuration_data.cc",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3801b0d5_e3ca706d",
+        "filename": "src/system_data/configuration_data.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-12T17:38:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7873c8ab_cfe64872",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "533bc000d63a4d98e97ba9064155fa72e04dca48",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a05f056f_44c77cfa",
         "filename": "src/system_data/configuration_data.h",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-12T00:51:29Z",
       "side": 1,
       "message": "What\u0027s the reasoning for const char* instead of std::string?",
+      "range": {
+        "startLine": 38,
+        "startChar": 16,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "533bc000d63a4d98e97ba9064155fa72e04dca48",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eedf0a7_5c6c4c4a",
+        "filename": "src/system_data/configuration_data.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-12T17:38:49Z",
+      "side": 1,
+      "message": "Originally I was returning \"const std::string\u0026\". But that resulted in empty strings, I think because in the code I\u0027m returning a string literal? I\u0027m not sure. Basically I want to return a constant that the caller can\u0027t change. What\u0027s the best way to do that?",
+      "parentUuid": "a05f056f_44c77cfa",
       "range": {
         "startLine": 38,
         "startChar": 16,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9e38adcd_195a9022",
+        "filename": "src/system_data/configuration_data.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-12T17:38:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2749ba4_6fc1505b",
+      "range": {
+        "startLine": 41,
+        "startChar": 24,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "533bc000d63a4d98e97ba9064155fa72e04dca48",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5a03e85_c0f11f7c",
         "filename": "src/uploader/shipping_manager.h",
         "patchSetId": 8
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "01440441_69e0e55b",
+        "filename": "src/uploader/shipping_manager.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-12T17:38:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5a03e85_c0f11f7c",
+      "range": {
+        "startLine": 250,
+        "startChar": 28,
+        "endLine": 250,
+        "endChar": 90
+      },
+      "revId": "533bc000d63a4d98e97ba9064155fa72e04dca48",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ffcf855_496fd99a",
         "filename": "src/uploader/shipping_manager_test.cc",
         "patchSetId": 8
@@ -137,6 +257,30 @@
       "revId": "533bc000d63a4d98e97ba9064155fa72e04dca48",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab9bd6f2_b42374cd",
+        "filename": "src/uploader/shipping_manager_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-12T17:38:49Z",
+      "side": 1,
+      "message": "Yes, thanks for noticing. The existing ones are not quite the standard, so I updated them as well.\n\nhttps://g3doc.corp.google.com/company/readability/home/acquiring-readability/c-readability-advice.md?cl\u003dhead#comment-argument-literals-with-their-parameter-names",
+      "parentUuid": "3ffcf855_496fd99a",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 15
+      },
+      "revId": "533bc000d63a4d98e97ba9064155fa72e04dca48",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
