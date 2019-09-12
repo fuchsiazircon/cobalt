@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4197c44d_92937775",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-12T00:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c949a60e_e51862b7",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 24
+      },
+      "revId": "775200759afef00c4aa256eb42c68abbd83232a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86344b9b_d323ac75",
         "filename": "src/logger/logger.cc",
         "patchSetId": 7
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "3f5cb4d1_04fe5979",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-12T00:10:45Z",
+      "side": 1,
+      "message": "This is an interesting point. I think you\u0027re saying that the Logger may be being constructed after the clock is known to be accurate, in which case the caller can omit the UndatedEventManager argument. I was thinking that if the ValidatedClock is passed, then the UndatedEventManager must also be passed.\n\nHowever, I don\u0027t think you can check if the UndatedEventManager pointer that was passed in the Logger constructor, which was valid at that time, is now pointing to a deleted UndatedEventManager. That\u0027s why I have gated all use of the UndatedEventManager pointer by a call to the ValidatedClock. If the clock is valid, you can\u0027t call the UndatedEventManager, as the caller may have destructed it. But I don\u0027t know of a good way to better communicate that requirement.\n\nAlso, I think there\u0027s probably an unavoidable race condition of the caller calling Flush() and destructing an UndatedEventManager while the Logger is still in the process of making a call to the UndatedEventManager\u0027s Save() method. So I don\u0027t think the caller will be able to destruct the UndatedEventManager, ever. We should just make sure that it frees all it\u0027s memory when it is flushed, such that keeping it around is okay.",
+      "parentUuid": "0b624e75_dc94d885",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "775200759afef00c4aa256eb42c68abbd83232a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35599bc4_54e030e0",
         "filename": "src/logger/logger.cc",
         "patchSetId": 7
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "fe3e8ebf_6311d5df",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-12T00:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35599bc4_54e030e0",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 95
+      },
+      "revId": "775200759afef00c4aa256eb42c68abbd83232a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6dd543b_3121fea7",
         "filename": "src/logger/logger.h",
         "patchSetId": 7
@@ -115,6 +187,30 @@
       "revId": "775200759afef00c4aa256eb42c68abbd83232a1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a80b4bbc_6cc27494",
+        "filename": "src/logger/logger.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-12T00:10:45Z",
+      "side": 1,
+      "message": "In this case, we can\u0027t, because the Logger needs to be able to take a clock that will be passed in by the Fuchsia Cobalt app. So there will always be a case where the Logger can\u0027t own the clock. In the UndatedEventManager, the only use case where the clock needs to be passed in is for testing, so the single clock solution works there.",
+      "parentUuid": "b6dd543b_3121fea7",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 72
+      },
+      "revId": "775200759afef00c4aa256eb42c68abbd83232a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
