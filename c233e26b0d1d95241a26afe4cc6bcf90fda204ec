@@ -355,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "f7c419e4_36df06fb",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-12T21:41:32Z",
+      "side": 1,
+      "message": "I implemented the solution we discussed (I think), which is having the EventRecords contain a shared_ptr to the ProjectContext for the Event. As azani@ suggested, it also has a \"convenience\" method to get a pointer directly to the MetricDefinition. This also allowed me to remove the UpdateProjects method from the UndatedEventManager, which I think is a win.\n\nThere\u0027s a little bit of cleanup still to do, but PTAL and let me know if you think it is better.",
+      "parentUuid": "cad6bcee_267cb6b4",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 83
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4b6982c_84243f4a",
         "filename": "src/logger/undated_event_manager_test.cc",
         "patchSetId": 9
@@ -528,6 +552,30 @@
       "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29d7cddf_36dda917",
+        "filename": "src/logger/undated_event_manager_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-12T21:41:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9322130c_25a6a0cc",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 90
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
