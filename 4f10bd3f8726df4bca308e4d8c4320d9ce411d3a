@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "67cc5deb_608667a2",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-13T00:21:16Z",
+      "side": 1,
+      "message": "I tried to keep it a struct, but I couldn\u0027t figure out how to construct it. It needs to have a constructor that takes the existing shared_ptr, as I don\u0027t want to expose the shared_ptr via any methods/fields. But it can\u0027t take the metric in the constructor as it needs to pull it out of the ProjectContext.\n\nI also think the protection of the fields behind const methods is a good thing, especially as the use of this object is expanding to more objects.\n\nThe ProjectContext pointer also can\u0027t be private as it is accessed by several other classes. The EventLoggers use it to access things like the FullMetricName and FullyQualifiedName.",
+      "parentUuid": "27a8e941_2445ee87",
+      "revId": "4f10bd3f8726df4bca308e4d8c4320d9ce411d3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e31ec4ac_a6c772fb",
         "filename": "src/logger/event_record.h",
         "patchSetId": 11
@@ -39,6 +57,30 @@
       "revId": "4f10bd3f8726df4bca308e4d8c4320d9ce411d3a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f04e9116_23e5d877",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-13T00:21:16Z",
+      "side": 1,
+      "message": "AAARGGGH! Fixed :) One time I\u0027ll catch the tool that does this in the act, and fix it.",
+      "parentUuid": "e31ec4ac_a6c772fb",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "4f10bd3f8726df4bca308e4d8c4320d9ce411d3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
