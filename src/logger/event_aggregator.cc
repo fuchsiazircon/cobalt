@@ -67,6 +67,7 @@ bool PopulateReportAggregates(const ProjectContext& project_context, const Metri
       return true;
     }
     case ReportDefinition::PER_DEVICE_NUMERIC_STATS:
+    
     case ReportDefinition::PER_DEVICE_HISTOGRAM: {
       report_aggregates->set_allocated_numeric_aggregates(new PerDeviceNumericAggregates);
       return true;
