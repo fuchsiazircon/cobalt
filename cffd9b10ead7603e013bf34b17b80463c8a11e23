@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a94e92de_b5000616",
+        "filename": "src/pb/report_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-09-16T21:49:03Z",
+      "side": 1,
+      "message": "To be honest I just copy pasted this comment from the rest of the report row protos. Seems to have been added by Mitch in this CL (https://cs.corp.google.com/fuchsia/third_party/cobalt/report_row.proto?g\u003d0\u0026rcl\u003d76ddd9ac43a9c583c79fb262e53dd3ffb48a81a6\u0026dlp\u003dfuchsia\u0026dlf\u003dthird_party/cobalt/report_row.proto\u0026dlc\u003d366312687094a9e9dd5dc8bb5547cfc2f9ccb917\u0026dlr\u003d2\u0026dlgp\u003dreport_row.proto\u0026dlgr\u003dfuchsia/cobalt\u0026drp\u003dfuchsia\u0026drf\u003dthird_party/cobalt/report_row.proto\u0026drc\u003d76ddd9ac43a9c583c79fb262e53dd3ffb48a81a6\u0026drr\u003d3\u0026drgp\u003dreport_row.proto\u0026drgr\u003dfuchsia/cobalt)",
+      "parentUuid": "481ebc18_a81048dd",
+      "range": {
+        "startLine": 364,
+        "startChar": 10,
+        "endLine": 364,
+        "endChar": 60
+      },
+      "revId": "cffd9b10ead7603e013bf34b17b80463c8a11e23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50972166_822020d7",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "cffd9b10ead7603e013bf34b17b80463c8a11e23",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b30f2f56_907d45ef",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-09-16T21:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50972166_822020d7",
+      "range": {
+        "startLine": 305,
+        "startChar": 25,
+        "endLine": 305,
+        "endChar": 80
+      },
+      "revId": "cffd9b10ead7603e013bf34b17b80463c8a11e23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
