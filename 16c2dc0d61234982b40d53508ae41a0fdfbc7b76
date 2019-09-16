@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50f4f065_e73032fd",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:59:57Z",
+      "side": 1,
+      "message": "Fields are optional by default in proto3, so you don\u0027t need the keyword.",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 10
+      },
+      "revId": "16c2dc0d61234982b40d53508ae41a0fdfbc7b76",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
