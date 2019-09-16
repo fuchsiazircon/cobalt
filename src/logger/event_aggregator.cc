@@ -921,7 +921,7 @@ Status EventAggregator::GenerateSinglePerDeviceNumericObservation(
       break;
     }
     case ReportDefinition::PER_DEVICE_HISTOGRAM: {
-      encoder_result = encoder_->EncodePerDeviceNumericHistogramObservation(
+      encoder_result = encoder_->EncodePerDeviceHistogramObservation(
           metric_ref, report, obs_day_index, component, UnpackEventCodesProto(event_code), value,
           window_size);
       break;

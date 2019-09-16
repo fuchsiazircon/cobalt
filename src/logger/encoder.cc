@@ -13,12 +13,13 @@
 #include "src/logger/project_context.h"
 #include "src/logging.h"
 #include "src/pb/observation2.pb.h"
-#include "src/registry/packed_event_codes.h"
 #include "src/registry/buckets_config.h"
+#include "src/registry/packed_event_codes.h"
 #include "src/tracing.h"
 
 namespace cobalt::logger {
 
+using ::cobalt::config::IntegerBucketConfig;
 using ::cobalt::crypto::byte;
 using ::cobalt::crypto::hash::DIGEST_SIZE;
 using ::cobalt::encoder::ClientSecret;
@@ -27,7 +28,6 @@ using ::cobalt::forculus::ForculusEncrypter;
 using ::cobalt::rappor::BasicRapporEncoder;
 using ::cobalt::rappor::RapporConfigHelper;
 using ::cobalt::rappor::RapporEncoder;
-using ::cobalt::config::IntegerBucketConfig;
 using ::google::protobuf::RepeatedField;
 
 namespace {
@@ -260,10 +260,10 @@ Encoder::Result Encoder::EncodeUniqueActivesObservation(MetricRef metric,
 
 Encoder::Result Encoder::EncodePerDeviceNumericObservation(
     MetricRef metric, const ReportDefinition* report, uint32_t day_index,
-    const std::string& component, const RepeatedField<uint32_t>& event_codes, int64_t count,
+    const std::string& component, const RepeatedField<uint32_t>& event_codes, int64_t value,
     uint32_t window_size) const {
   auto result =
-      EncodeIntegerEventObservation(metric, report, day_index, event_codes, component, count);
+      EncodeIntegerEventObservation(metric, report, day_index, event_codes, component, value);
   auto* integer_event_observation = result.observation->release_numeric_event();
   auto* per_device_observation = result.observation->mutable_per_device_numeric();
   per_device_observation->set_allocated_integer_event_obs(integer_event_observation);
@@ -271,10 +271,9 @@ Encoder::Result Encoder::EncodePerDeviceNumericObservation(
   return result;
 }
 
-Encoder::Result Encoder::EncodePerDeviceNumericHistogramObservation(
+Encoder::Result Encoder::EncodePerDeviceHistogramObservation(
     MetricRef metric, const ReportDefinition* report, uint32_t day_index,
-    const std::string& component, const RepeatedField<uint32_t>& event_codes, int64_t count,
-    uint32_t window_size) const {
+    const std::string& component, const RepeatedField<uint32_t>& event_codes, int64_t value) const {
   auto result = MakeObservation(metric, report, day_index);
   auto* observation = result.observation.get();
   auto* histogram_observation = observation->mutable_per_device_histogram()->mutable_histogram();
@@ -295,7 +294,7 @@ Encoder::Result Encoder::EncodePerDeviceNumericHistogramObservation(
     return result;
   }
   auto bucket = histogram_observation->add_buckets();
-  bucket->set_index(integer_bucket_config->BucketIndex(count));
+  bucket->set_index(integer_bucket_config->BucketIndex(value));
   bucket->set_count(1);
 
   return result;
