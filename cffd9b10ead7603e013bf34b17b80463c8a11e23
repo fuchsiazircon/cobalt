@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "481ebc18_a81048dd",
+        "filename": "src/pb/report_row.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-09-16T20:52:08Z",
+      "side": 1,
+      "message": "Is this true or a feature enhancement thats coming (and if so, is there a bug ID I can track)?  Currently, the report generator unit tests check that the label is of the form \"\u003ccode N\u003e\".",
+      "range": {
+        "startLine": 364,
+        "startChar": 10,
+        "endLine": 364,
+        "endChar": 60
+      },
+      "revId": "cffd9b10ead7603e013bf34b17b80463c8a11e23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50972166_822020d7",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-09-16T20:52:08Z",
+      "side": 1,
+      "message": "In metric_definition.proto for each of these metric types, should add PER_DEVICE_HISTOGRAM to their compatible report types comment.",
+      "range": {
+        "startLine": 305,
+        "startChar": 25,
+        "endLine": 305,
+        "endChar": 80
+      },
+      "revId": "cffd9b10ead7603e013bf34b17b80463c8a11e23",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
