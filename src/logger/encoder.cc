@@ -15,7 +15,6 @@
 #include "src/pb/observation2.pb.h"
 #include "src/registry/buckets_config.h"
 #include "src/registry/packed_event_codes.h"
-#include "src/registry/buckets_config.h"
 #include "src/tracing.h"
 
 namespace cobalt::logger {
@@ -29,7 +28,6 @@ using ::cobalt::forculus::ForculusEncrypter;
 using ::cobalt::rappor::BasicRapporEncoder;
 using ::cobalt::rappor::RapporConfigHelper;
 using ::cobalt::rappor::RapporEncoder;
-using ::cobalt::config::IntegerBucketConfig;
 using ::google::protobuf::RepeatedField;
 
 namespace {

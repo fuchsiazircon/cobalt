@@ -83,6 +83,8 @@ class EventLogger {
                                     const RepeatedField<uint32_t>& event_codes);
 
  private:
+  friend class EventLoggersAddObservationTest;
+
   // Validate that the event is suitable for logging.
   //
   // Most of the event validation should be done here, as this occurs at the time

@@ -1,0 +1,30 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+##########################################################################
+#  This file contains MetricDefinitions used in Logger tests.
+#  It is compiled into per_device_histogram_test_registry.h, which is
+#  included in testing_constants.h.
+#
+#  When editing this file, also update testing_constants.h with any
+#  changes to report IDs or to local aggregation parameters.
+##########################################################################
+
+metric_definitions:
+
+- id: 1
+  metric_name: "SettingsChanged"
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - event_codes:
+        0: SettingA
+        1: SettingB
+        2: SettingC
+  reports:
+    # Report ID: 2024497361
+    - report_name: "SettingsChanged_PerDeviceHistogram"
+      report_type: PER_DEVICE_HISTOGRAM
+      window_size:
+        - 7
+        - 30
