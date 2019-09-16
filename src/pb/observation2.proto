@@ -183,6 +183,29 @@ message PerDeviceNumericObservation {
   OnDeviceAggregationWindow aggregation_window = 3;
 };
 
+// Observations of type PerDeviceHistogramObservation are used when a MetricDefinition of type
+// EVENT_COUNT, ELAPSED_TIME, MEMORY_USAGE, or FRAME_RATE is reported with a ReportDefinition of
+// type PER_DEVICE_HISTOGRAM. An Observation of this type is created by aggregating Events on-device
+// and then creating a histogram to represent the  aggregation. Currently all supported aggregations
+// produce one number  (example: SUM) and therefore all Observations of this type will represent one
+// value. 
+//
+// A PerDeviceHistogramObservation is generated each day, for each aggregation window size of
+// the ReportDefinition, for each pair (component, event code) for which an event was logged during
+// the window. In addition, for each day and for each window size, each device generates one
+// ReportParticipationObservation for that report. The number of those Observations is used by the
+// ReportGenerator to compute the number of devices on which each pair (component, event code) was
+// *not* logged during the window.
+message PerDeviceHistogramObservation {
+  // A histogram of the aggregated value(s) over the aggregation_window. This
+  // can represent a single or multiple values depending on the aggregation type.
+  optional HistogramObservation histogram = 1;
+
+  // The size in days or hours of the rolling window associated with this
+  // Observation.
+  optional OnDeviceAggregationWindow aggregation_window = 2;
+};
+
 // A value for a single dimension of a Cobalt custom metric. Both CustomEvent
 // (the object logged to the Cobalt client on the device) and CustomObservation
 // (transmitted from the Cobalt client device to the server) contain a
