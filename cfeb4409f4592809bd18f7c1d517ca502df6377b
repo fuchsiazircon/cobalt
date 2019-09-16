@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb6999f6_85e75bc5",
+        "filename": "src/logger/event_loggers.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "I think what you\u0027re doing is reasonable and you don\u0027t need to change it, but I do wonder if there\u0027s a way to avoid passing the full metric name just for error logging. Maybe it would make sense to have the registry parser generate the fully qualified name for each metric (and report?) as part of the metric (or report) definition proto -- I can think of a couple of places where that would be convenient to have. Not sure it\u0027s worth the space usage, though.",
+      "range": {
+        "startLine": 73,
+        "startChar": 32,
+        "endLine": 73,
+        "endChar": 67
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a999e99b_7af29cba",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "See the comment on GetEvent(). I think there\u0027s a case for returning a const ref to a shared pointer here (see the \"Distinction\" here, for a similar ref-counted pointer: https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#object-ownership-and-calling-conventions). However, I think the ownership semantics would be clearer if this returned a const ProjectContext*. Let me know if you had another reason to use this return type instead.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 80
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "befc2045_18ea69db",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "A return type of const Event* would more idiomatic. See \"What about passing or returning a smart pointer by reference?\" here: https://www.chromium.org/developers/smart-pointer-guidelines\n\nI\u0027d probably also name this method event() (and metric() above) but it\u0027s up to you.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 81
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4630fc1e_7e2e7ee4",
+        "filename": "src/logger/logger.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "How about \"RecordLoggerCall\"? \"RecordInternalMetricCall\" makes it sound like only logger calls for internal metrics are being recorded.",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4687f942_4a95b304",
+        "filename": "src/logger/undated_event_manager.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "This looks like the best way of getting the size of the Event specifically, but it would be much better not to undercount the size of the saved event record. One thought is to define a size() method on EventRecord which returns event_-\u003eByteSizeLong() + sizeof the other fields, and then a size() method on SavedEventRecord which returns event_record-\u003esize() + sizeof the timestamp.\n\nHowever, I\u0027m undecided about one thing -- whether to factor in the size of the ProjectContext itself, as opposed to just the size of the std::shared_ptr\u003cProjectContext\u003e. Treating this as a pointer in the size calculation makes more sense to me in the expected use case, but there is a scenario in which the UndatedEventManager is solely responsible for keeping lots of ProjectContexts alive, and then the cost of adding new ProjectContexts might become significant.\n\nWant to get a second opinion on this?",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 82
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4785560e_a00acbbe",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "Suggestion: delete this? Since the context is part of EventRecord, not SavedEventRecord. You could change the comment on event_record to \"The event that occurred, with its context\" or something.",
+      "range": {
+        "startLine": 23,
+        "startChar": 46,
+        "endLine": 23,
+        "endChar": 54
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e45354b_7a387999",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "Suggestion: maybe kDefaultMaxSavedEventBytes or kDefaultMaxStoredBytes so the unit is documented? (Likewise max_saved_event_bytes or max_stored_bytes for the constructor argument?)",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18de1eb7_f9fd1cdc",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "typo: is",
+      "range": {
+        "startLine": 33,
+        "startChar": 73,
+        "endLine": 33,
+        "endChar": 75
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75fe8c87_4686a553",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "Suggestion: \"Saves information about an event that occurred.\"",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 63,
+        "endChar": 47
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da43b72d_4f26fef1",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "This mutex is also guarding the class\u0027s internal counters (saved_records_size_ and the maps), so how about moving the mutex either above or below all of those members and expanding the comment?",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 70
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be780422_364fe69e",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "Suggestion: comment that num_events_cached_ is the total number of events that have ever been saved, whether or not they were later dropped.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 69
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7db6b92_38474e93",
+        "filename": "src/logger/undated_event_manager_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "Since we\u0027re not making a copy, how about something like \"Tests that UndatedEventManager can outlive the source of a ProjectContext?\"",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 78
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10a6ca71_d3a2c3e4",
+        "filename": "src/logger/undated_event_manager_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "Stray comment mark?",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 4
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "630d715f_09bea9cd",
+        "filename": "src/logger/undated_event_manager.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "I see this is no longer relevant, but for future reference, I asked Mitch and Zach about this and the options they were most comfortable with were:\n* Just use collection.find()/collection.end() patterns\n* If we really want to use a dependency of something in third_party, go through the process to open-source it as a standalone file or project (if necessary) and add it as an explicit dependency",
+      "parentUuid": "55b7a5b0_09fa98a1",
+      "range": {
+        "startLine": 57,
+        "startChar": 42,
+        "endLine": 57,
+        "endChar": 97
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f489e35f_53f16c12",
         "filename": "src/logger/undated_event_manager.cc",
         "patchSetId": 9
@@ -234,6 +258,30 @@
       "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26dcd152_b288a925",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "Resolving this (the constructor argument looks good) and commenting elsewhere about how the size is computed.",
+      "parentUuid": "00267ae1_005465f3",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 37
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -379,6 +427,30 @@
     },
     {
       "key": {
+        "uuid": "df3c429a_b4be5eaf",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "This looks great. I\u0027ll resolve this comment and add some minor points in separate comments.",
+      "parentUuid": "f7c419e4_36df06fb",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 83
+      },
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4b6982c_84243f4a",
         "filename": "src/logger/undated_event_manager_test.cc",
         "patchSetId": 9
@@ -411,6 +483,24 @@
       "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "517fac3e_35ecde6d",
+        "filename": "src/logger/undated_event_manager_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-16T23:49:14Z",
+      "side": 1,
+      "message": "You can call this method to generate observations from the EventAggregator, passing the day index according to mock_clock_:\nhttps://fuchsia.googlesource.com/cobalt/+/refs/heads/master/src/logger/event_aggregator.h#184\nand then check the contents of the observation store. \n\nThere\u0027s an argument that this is already tested by event_loggers_test, so it\u0027s fine with me if you\u0027d rather not add in another test now.\n\nHowever, once the EventAggregator is able to aggregate events and generate observations by hour, this would be a nice way to test that the UndatedEventManager is correctly populating the hour_index field of Events. The hour index of an event itself won\u0027t get piped through to the contents of the observation store, but we can check it indirectly by seeing whether the EventAggregator added the event value to the correct bucket.",
+      "parentUuid": "06e292e4_4d32915a",
+      "revId": "c233e26b0d1d95241a26afe4cc6bcf90fda204ec",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
