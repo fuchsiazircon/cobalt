@@ -18,18 +18,12 @@ package cobalt;
 
 option go_package = "config";
 
-import "src/registry/encodings.proto";
-import "src/registry/metrics.proto";
 import "src/registry/metric_definition.proto";
-import "src/registry/report_configs.proto";
 
 // ProjectConfigFile is a representation of a yaml config file for a single
 // cobalt project.
 message ProjectConfigFile {
-  // Cobalt 0.1 configuration.
-  repeated EncodingConfig encoding_configs = 1;
-  repeated Metric metric_configs = 2;
-  repeated ReportConfig report_configs = 3;
+  reserved 1, 2, 3;
 
   // Cobalt 1.0 registration.
   repeated MetricDefinition metric_definitions = 4;
@@ -70,12 +64,7 @@ message ProjectConfig {
 //     |encoding_configs|, |metric_configs| and |report_configs| and the
 //     Cobalt 1.0 project data will be contained in the field |customers|.
 message CobaltRegistry {
-  reserved 4;
-  // Cobalt 0.1 registry.
-  repeated EncodingConfig encoding_configs = 1;
-  repeated Metric metric_configs = 2;
-  repeated ReportConfig report_configs = 3;
-
+  reserved 1, 2, 3, 4;
   // Cobalt 1.0 registration.
   repeated CustomerConfig customers = 5;
 }

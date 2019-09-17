@@ -6,7 +6,7 @@
 
 #include "gflags/gflags.h"
 #include "src/logging.h"
-#include "src/registry/metrics.pb.h"
+#include "src/registry/common.pb.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
 
 namespace cobalt::config {
