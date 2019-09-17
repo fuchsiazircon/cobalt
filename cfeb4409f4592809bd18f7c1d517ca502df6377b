@@ -232,6 +232,30 @@
     },
     {
       "key": {
+        "uuid": "2d16d924_d914cf53",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-17T17:32:09Z",
+      "side": 1,
+      "message": "One more thing -- since NumSavedEvents() is public, let\u0027s either lock the mutex before reading the counter, or add a comment saying that it\u0027s not threadsafe.",
+      "parentUuid": "da43b72d_4f26fef1",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 70
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be780422_364fe69e",
         "filename": "src/logger/undated_event_manager.h",
         "patchSetId": 15
