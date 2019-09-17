@@ -194,8 +194,6 @@ EventAggregator::EventAggregator(const Encoder* encoder,
   steady_clock_ = std::make_unique<SteadyClock>();
 }
 
-void EventAggregator::Start() { Start(std::make_unique<SystemClock>()); }
-
 void EventAggregator::Start(std::unique_ptr<util::SystemClockInterface> clock) {
   auto locked = protected_shutdown_flag_.lock();
   locked->shut_down = false;
