@@ -117,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "0af04c5a_41376e0b",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-09-17T17:37:14Z",
+      "side": 1,
+      "message": "FYI, absl/synchronization/** is banned: https://fuchsia.googlesource.com/fuchsia/+/master/docs/development/languages/c-cpp/library_restrictions.md#third_party_absl_cpp. Can we use std::mutex instead of absl::Mutex?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4785560e_a00acbbe",
         "filename": "src/logger/undated_event_manager.h",
         "patchSetId": 15
