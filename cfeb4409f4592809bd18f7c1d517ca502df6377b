@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "73d3f663_74d0734f",
+        "filename": "src/logger/undated_event_manager.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-17T22:53:59Z",
+      "side": 1,
+      "message": "We definitely can\u0027t use non-lite proto, so anything that uses reflection is off-limits.\n\nI\u0027d rather not encode a limit on memory usage which might significantly underestimate the actual usage. I\u0027d suggest seeing whether someone else knows of a better solution, or else (sorry!) go back to setting a limit on the number of events, so that anyone who needs to know the memory usage can provide their own estimate of the size of an event, to the required accuracy.",
+      "parentUuid": "b9afbfd1_fe393434",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 82
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0af04c5a_41376e0b",
         "filename": "src/logger/undated_event_manager.h",
         "patchSetId": 15
