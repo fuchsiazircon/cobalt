@@ -5,9 +5,9 @@ syntax = "proto3";
 
 package cobalt;
 
-import "src/registry/metrics.proto";
-import "src/registry/report_definition.proto";
 import "src/registry/annotations.proto";
+import "src/registry/common.proto";
+import "src/registry/report_definition.proto";
 
 option go_package = "config";
 

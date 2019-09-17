@@ -1,21 +1,9 @@
-// Copyright 2016 The Fuchsia Authors
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//    http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 syntax = "proto3";
 
 package cobalt;
-
-option go_package = "config";
 
 // A specification of a field from SystemProfile. These are used in a Metric to
 // specify which fields should be included in collected Observations and they
@@ -118,7 +106,7 @@ message IntegerBuckets {
     ExponentialIntegerBuckets exponential = 1;
     LinearIntegerBuckets linear = 2;
   }
-};
+}
 
 // A |Metric| is composed of one or more |MetricParts|. A |MetricPart| has a
 // name which is specified as the key in the |parts| field of |Metric|, a
@@ -180,102 +168,4 @@ message MetricPart {
   // ID of the defult encoding scheme to use to encode this MetricPart if no
   // other encoding ID is given.
   uint32 default_encoding_id = 4;
-}
-
-// A Metric represents a real-world value to be observed and reported by Cobalt.
-// For example "Fuchsia Usage Hour-of-the-day" might be a metric that measures
-// Fuchsia system usage as a function of the hour of the day.
-// Each Observation from the Encoder is for a particular metric.
-// Each Observation for the metric "Fuchsia Usage Hour-of-the-day" would
-// report the hour of the day for a particular usage of Fuchsia.
-// A Metric has one or more named parts and each Observation sent by the Encoder
-// must contain ObservationParts corresponding to these Metric parts.
-// For example the Metric described above might have only one part named
-// "hour" and so each Observation for this metric should have a single
-// ObservationPart named "hour". On the other hand the Metric "Fuchsia Usage
-// City-and-Rating" might have two parts called "City" and "Rating".
-message Metric {
-  // Next ID: 11
-
-  // These three numbers form this Metric's unique ID in the Cobalt Config
-  // DB.
-  uint32 customer_id = 1;
-  uint32 project_id = 2;
-  uint32 id = 3;
-
-  string name = 4;
-  string description = 5;
-
-  // The keys are the names of the part.
-  map<string, MetricPart> parts = 6;
-
-  // The list of SystemProfileFields to include in the metadata for each
-  // observation. When sent to the Shuffler this will be sent only once per
-  // ObservationBatch.
-  repeated SystemProfileField system_profile_field = 8;
-
-  // A ShufflerBackend specifies which backend an observation should be sent to.
-  enum ShufflerBackend {
-    // The legacy GRPC GKE backend
-    LEGACY_BACKEND = 0;
-    // The first version of the clearcut backend.
-    V1_BACKEND = 1;
-  }
-  // Specifies a destination where observations should be sent.
-  ShufflerBackend backend = 9;
-
-  // A TimeZonePolicy specifies how the day_index of an Observation should
-  // be computed based on the actual time of encoding.
-  enum TimeZonePolicy {
-    // There is no default. Either LOCAL or UTC must be specified.
-    UNSET = 0;
-
-    // Use the local date at encoding time to compute the day_index.
-    LOCAL = 1;
-
-    // Use the date in UTC at encoding time to compute the day_index.
-    UTC = 2;
-  }
-
-  // Which TimeZonePolicy should Encoders use when encoding Observations for
-  // this metric?
-  TimeZonePolicy time_zone_policy = 7;
-
-  message Metadata {
-    // The time after which this metric is no longer valid. If this field is not
-    // supplied, the metric is considered currently expired, and is not
-    // guaranteed to be reported by cobalt.
-    //
-    // Note: This should be a date encoded as yyyy/mm/dd and should not be
-    // further than 1 year in the future.
-    string expires_after = 1;
-
-    // Primary contact for questions/bugs regarding this metric (may be a
-    // group). This should be a fully qualified email address (e.g.
-    // my-group@test.com)
-    string owner = 2;
-
-    // This represents the highest stage of build for which a metric will be
-    // reported. A DEBUG metric will not be reported in FISHFOOD or above, etc.
-    // A metric that should always be reported should have a value of PROD.
-    // The list of metrics with this value should be kept as small as feasible.
-    enum BuildLevel {
-      NEVER_REPORT = 0;
-
-      // These should all be the same as BuildLevel in observation.proto.
-      DEBUG = 10;
-      FISHFOOD = 20;
-      DOGFOOD = 40;
-      PROD = 99;
-    }
-    BuildLevel max_build_level = 4;
-  }
-  Metadata meta_data = 10;
-}
-
-// Constains the list of all Metrics that are registered in the
-// Cobalt system. An instance of RegisteredMetrics is deserialized
-// from a text file.
-message RegisteredMetrics {
-  repeated Metric element = 1;
 }

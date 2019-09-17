@@ -7,9 +7,8 @@ package cobalt;
 
 import "src/registry/aggregation_window.proto";
 import "src/registry/annotations.proto";
-import "src/registry/metrics.proto";
-import "src/registry/report_configs.proto";
 import "src/registry/window_size.proto";
+import "src/registry/common.proto";
 
 option go_package = "config";
 
@@ -496,4 +495,9 @@ message ReportDefinition {
   // This field is implementation-specific. If omitted Cobalt will use its
   // default settings to determine the location of the exported report.
   string export_location_override = 102;
+}
+
+message DifferentialPrivacyConfig {
+  float epsilon = 1;
+  float delta = 2;
 }
