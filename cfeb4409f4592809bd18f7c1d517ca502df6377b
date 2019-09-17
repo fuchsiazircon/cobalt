@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "de42963c_40beb3fd",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-17T22:46:06Z",
+      "side": 1,
+      "message": "In this case (unless I missed something again) callers don\u0027t need to modify the ProjectContext, and they shouldn\u0027t take ownership of it, so const ProjectContext* is the return type you want.",
+      "parentUuid": "6c9edc9b_a678ad7a",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 80
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "befc2045_18ea69db",
         "filename": "src/logger/event_record.h",
         "patchSetId": 15
@@ -107,6 +131,30 @@
       "side": 1,
       "message": "I\u0027m unsure of the correct thing to do here, with all the possible places I can put \"const\" and the different ways to return pointers. My intention is to make it so callers can not somehow invalidate the pointer object stored in the EventRecord.\n\nIt turns out I can\u0027t use \"const Event*\" as some of the callers need to modify the contents of the Event. \"Event*\" seems to work, and I think because the method is marked const that the caller can\u0027t change the pointer. So maybe that is best?",
       "parentUuid": "befc2045_18ea69db",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 81
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f7b3608_236127d2",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-17T22:46:06Z",
+      "side": 1,
+      "message": "Ah sorry, I forgot that the EventLoggers need to set the day and hour index of the event. One option is to return a const Event* from this method and add a set method for the fields that may need to be modified. I think returning an Event* is also fine.\n\nI\u0027m not sure I understand what you mean by \"change the pointer\", let\u0027s talk about it.",
+      "parentUuid": "88cc1ee4_93c4854d",
       "range": {
         "startLine": 33,
         "startChar": 0,
