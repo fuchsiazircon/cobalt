@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "6c9edc9b_a678ad7a",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-17T21:52:05Z",
+      "side": 1,
+      "message": "See below comment reply. Though somehow in this case, \"const ProjectContext*\" is acceptable.",
+      "parentUuid": "a999e99b_7af29cba",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 80
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "befc2045_18ea69db",
         "filename": "src/logger/event_record.h",
         "patchSetId": 15
@@ -59,6 +83,30 @@
       "writtenOn": "2019-09-16T23:49:14Z",
       "side": 1,
       "message": "A return type of const Event* would more idiomatic. See \"What about passing or returning a smart pointer by reference?\" here: https://www.chromium.org/developers/smart-pointer-guidelines\n\nI\u0027d probably also name this method event() (and metric() above) but it\u0027s up to you.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 81
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88cc1ee4_93c4854d",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-17T21:52:05Z",
+      "side": 1,
+      "message": "I\u0027m unsure of the correct thing to do here, with all the possible places I can put \"const\" and the different ways to return pointers. My intention is to make it so callers can not somehow invalidate the pointer object stored in the EventRecord.\n\nIt turns out I can\u0027t use \"const Event*\" as some of the callers need to modify the contents of the Event. \"Event*\" seems to work, and I think because the method is marked const that the caller can\u0027t change the pointer. So maybe that is best?",
+      "parentUuid": "befc2045_18ea69db",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "6ae42581_d27dc930",
+        "filename": "src/logger/logger.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-17T21:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4630fc1e_7e2e7ee4",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4687f942_4a95b304",
         "filename": "src/logger/undated_event_manager.cc",
         "patchSetId": 15
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "b9afbfd1_fe393434",
+        "filename": "src/logger/undated_event_manager.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-17T21:52:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure it\u0027s worth the extra complexity to try and get a better size, since we will never get the true size as the ByteSizeLong() is not accurately reflecting the size in memory of the proto object. So the best we can do is something that is representative of the size of the object, which is what I think ByteSizeLong() gives us for the proto. This allows us to make relative adjustments to the max memory setting passed in the constructor, such as \"let\u0027s cut the memory use in half by dividing the max_saved_event_memory by 2\". Anything more accurate doesn\u0027t seem to be possible.\n\nOn a side note, the full proto implementation does support a method to get the in-memory size of the object:\nhttps://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.message#Message.SpaceUsed.details\nHowever, I\u0027m not sure we want to switch off of the lite proto implementation we currently use: go/mobile-cpp-protos",
+      "parentUuid": "4687f942_4a95b304",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 82
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0af04c5a_41376e0b",
         "filename": "src/logger/undated_event_manager.h",
         "patchSetId": 15
@@ -128,6 +224,30 @@
       "writtenOn": "2019-09-17T17:37:14Z",
       "side": 1,
       "message": "FYI, absl/synchronization/** is banned: https://fuchsia.googlesource.com/fuchsia/+/master/docs/development/languages/c-cpp/library_restrictions.md#third_party_absl_cpp. Can we use std::mutex instead of absl::Mutex?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b1f4955_0a5c5af8",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-17T21:52:05Z",
+      "side": 1,
+      "message": "std::mutex is banned at Google:\nhttp://go/cstyle#Other_Features\nhttp://go/c++-concurrency#alternatives-5\n\nPossibly this is a situation that warrants an exception to that rule. However, the ideal solution is perhaps a redirect such that our Cobalt code will use the Fuchsia alternatives for concurrency (if they are available) and fall back to the Abseil otherwise. I\u0027m sure this has come up with other libraries, have we done this before?",
+      "parentUuid": "0af04c5a_41376e0b",
       "range": {
         "startLine": 11,
         "startChar": 0,
@@ -209,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "83b77cad_748f4c01",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-17T21:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18de1eb7_f9fd1cdc",
+      "range": {
+        "startLine": 33,
+        "startChar": 73,
+        "endLine": 33,
+        "endChar": 75
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75fe8c87_4686a553",
         "filename": "src/logger/undated_event_manager.h",
         "patchSetId": 15
@@ -279,6 +423,30 @@
     },
     {
       "key": {
+        "uuid": "351aa887_1ffe621c",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-17T21:52:05Z",
+      "side": 1,
+      "message": "Moved it up. But as discussed, it is not needed in the NumSavedEvents() call as that one is thread-safe.",
+      "parentUuid": "2d16d924_d914cf53",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 70
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be780422_364fe69e",
         "filename": "src/logger/undated_event_manager.h",
         "patchSetId": 15
@@ -322,6 +490,30 @@
       "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1f2ea12_f6e88b4a",
+        "filename": "src/logger/undated_event_manager_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-17T21:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7db6b92_38474e93",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 78
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
