@@ -294,9 +294,9 @@ Encoder::Result Encoder::EncodePerDeviceNumericHistogramObservation(
     result.status = kOther;
     return result;
   }
-  auto bucket = histogram_observation->mutable_buckets()->add_buckets();
-  bucket.set_value(integer_bucket_config->BucketIndex(count));
-  bucket.set_count(1);
+  auto bucket = histogram_observation->add_buckets();
+  bucket->set_index(integer_bucket_config->BucketIndex(count));
+  bucket->set_count(1);
 
   return result;
 }
