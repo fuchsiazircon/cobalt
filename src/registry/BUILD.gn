@@ -15,7 +15,6 @@ proto_library("cobalt_registry_proto") {
     "annotations.proto",
     "cobalt_registry.proto",
     "common.proto",
-    "encodings.proto",
     "metric_definition.proto",
     "project.proto",
     "report_definition.proto",
