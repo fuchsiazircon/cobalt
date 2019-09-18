@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "src/lib/util/encrypted_message_util.h"
+#include "src/lib/util/protected_fields.h"
 #include "src/logger/internal_metrics.h"
 #include "src/logging.h"
 #include "src/observation_store/observation_store.h"
@@ -113,13 +114,13 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
 
   // These diagnostic stats are mostly useful in a testing environment but
   // may possibly prove useful in production also.
-  size_t num_send_attempts();
-  size_t num_failed_attempts();
-  grpc::Status last_send_status();
+  size_t num_send_attempts() const;
+  size_t num_failed_attempts() const;
+  grpc::Status last_send_status() const;
 
  private:
   // Has the ShippingManager been shut down?
-  bool shut_down();
+  bool shut_down() const;
 
   // Causes the ShippingManager to shut down. Any active sends will be canceled.
   // All condition variables will be notified in order to wake up any waiting
@@ -153,23 +154,17 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   // protected by a mutex.
   std::chrono::system_clock::time_point next_scheduled_send_time_;
 
- protected:
+ private:
+  friend class ClearcutV1ShippingManager;
+
   // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
   util::EncryptedMessageMaker* encrypt_to_shuffler_;
 
- private:
   // The background worker thread that runs the method "Run()."
   std::thread worker_thread_;
 
-  // A struct that contains a mutex and all the fields we want to protect
-  // with that mutex.
-  struct MutexProtectedFields {
-    // Protects access to all variables below.
-    std::mutex mutex;
-
-    // Variables accessed by the worker thread and the API
-    // threads. These are protected by |mutex|.
-
+  // A struct that contains all the fields we want protected by a mutex.
+  struct UnprotectedFields {
     bool expedited_send_requested = false;
 
     // The queue of callbacks that will be invoked when the next send
@@ -194,49 +189,24 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
 
     observation_store::ObservationStore* observation_store;
 
-    std::condition_variable add_observation_notifier;
-    std::condition_variable expedited_send_notifier;
-    std::condition_variable shutdown_notifier;
-    std::condition_variable idle_notifier;
-    std::condition_variable waiting_for_schedule_notifier;
+    std::condition_variable_any add_observation_notifier;
+    std::condition_variable_any expedited_send_notifier;
+    std::condition_variable_any shutdown_notifier;
+    std::condition_variable_any idle_notifier;
+    std::condition_variable_any waiting_for_schedule_notifier;
   };
+  using Fields = util::ProtectedFields<UnprotectedFields>;
 
-  // Constructing a LockedFields object constructs a std::unique_lock and
-  // therefore locks the mutex in |fields|.
-  struct LockedFields {
-    explicit LockedFields(MutexProtectedFields* fields) : lock(fields->mutex), fields(fields) {}
-    std::unique_lock<std::mutex> lock;
-    MutexProtectedFields* fields;  // not owned.
-  };
-
-  // All of the fields that are accessed by multiple threads and therefore
-  // need to be protected by a mutex. Do not access this variable directly.
-  // Instead invoke the method lock() which returns a smart pointer to a
-  // |LockedFields| that wraps this field. All access to this field should
-  // be via the following idiom:
-  //
-  // auto locked = lock();
-  // locked->fields->[field_name].
-  MutexProtectedFields _mutex_protected_fields_do_not_access_directly_;
-
- protected:
-  // Provides access to the fields that are protected by a mutex while
-  // acquiring a lock on the mutex. Destroy the returned std::unique_ptr to
-  // release the mutex.
-  std::unique_ptr<LockedFields> lock() {
-    // NOLINTNEXTLINE modernize-make-unique
-    return std::unique_ptr<LockedFields>(
-        new LockedFields(&_mutex_protected_fields_do_not_access_directly_));
-  }
+  Fields protected_fields_;
 
  private:
   // Does the work of RequestSendSoon() and assumes that the fields->mutex lock
   // is held.
-  void RequestSendSoonLockHeld(MutexProtectedFields* fields);
+  void RequestSendSoonLockHeld(Fields::LockedFieldsPtr* fields);
 
   // InvokeSendCallbacksLockHeld invokes all SendCallbacks in
   // send_callback_queue, and also clears the send_callback_queue list.
-  void InvokeSendCallbacksLockHeld(MutexProtectedFields* fields, bool success);
+  void InvokeSendCallbacksLockHeld(Fields::LockedFieldsPtr* fields, bool success);
 };
 
 // A concrete subclass of ShippingManager for sending data to Clearcut, which
