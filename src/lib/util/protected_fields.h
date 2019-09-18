@@ -160,7 +160,7 @@ class BaseProtectedFields {
   Fields fields_;
 
  public:
-  explicit BaseProtectedFields(Fields initial_fields) : fields_(initial_fields) {}
+  explicit BaseProtectedFields(Fields initial_fields) : fields_(std::move(initial_fields)) {}
 
   BaseProtectedFields& operator=(const BaseProtectedFields&) = delete;
   BaseProtectedFields(const BaseProtectedFields&) = delete;
