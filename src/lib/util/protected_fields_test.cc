@@ -92,6 +92,20 @@ TEST(ProtectedFields, ConditionVariables) {
   ASSERT_EQ(true, protected_fields.const_lock()->shutdown_complete);
 }
 
+TEST(ProtectedFields, Constructor) {
+  struct ConstructableFields {
+    uint32_t value = 1000;
+    std::string other_value;
+
+    explicit ConstructableFields(std::string v) : other_value(std::move(v)) {}
+  };
+
+  ProtectedFields<ConstructableFields> protected_fields("Constructed Value");
+
+  ASSERT_EQ(1000u, protected_fields.lock()->value);
+  ASSERT_EQ("Constructed Value", protected_fields.lock()->other_value);
+}
+
 TEST(RWProtectedFields, StressTest) {
   std::vector<std::thread> threads;
   struct SafeField {
