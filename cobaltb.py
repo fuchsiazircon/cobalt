@@ -150,7 +150,7 @@ def _build(args):
   # If goma isn't running, start it.
   if use_goma:
     try:
-      subprocess.check_call(['%s/gomacc' % goma_dir, 'port'])
+      subprocess.check_output(['%s/gomacc' % goma_dir, 'port'])
     except subprocess.CalledProcessError:
       subprocess.check_call(['%s/goma_ctl.py' % goma_dir, 'ensure_start'])
 
