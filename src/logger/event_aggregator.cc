@@ -66,7 +66,8 @@ bool PopulateReportAggregates(const ProjectContext& project_context, const Metri
       report_aggregates->set_allocated_unique_actives_aggregates(new UniqueActivesReportAggregates);
       return true;
     }
-    case ReportDefinition::PER_DEVICE_NUMERIC_STATS: {
+    case ReportDefinition::PER_DEVICE_NUMERIC_STATS:
+    case ReportDefinition::PER_DEVICE_HISTOGRAM: {
       report_aggregates->set_allocated_numeric_aggregates(new PerDeviceNumericAggregates);
       return true;
     }
@@ -230,7 +231,8 @@ Status EventAggregator::UpdateAggregationConfigs(const ProjectContext& project_c
       case MetricDefinition::MEMORY_USAGE: {
         for (const auto& report : metric.reports()) {
           switch (report.report_type()) {
-            case ReportDefinition::PER_DEVICE_NUMERIC_STATS: {
+            case ReportDefinition::PER_DEVICE_NUMERIC_STATS:
+            case ReportDefinition::PER_DEVICE_HISTOGRAM: {
               status = MaybeInsertReportConfigLocked(project_context, metric, report,
                                                      &(locked->local_aggregate_store));
               if (status != kOK) {
@@ -703,7 +705,8 @@ Status EventAggregator::GenerateObservations(uint32_t final_day_index_utc,
       case MetricDefinition::FRAME_RATE:
       case MetricDefinition::MEMORY_USAGE: {
         switch (report.report_type()) {
-          case ReportDefinition::PER_DEVICE_NUMERIC_STATS: {
+          case ReportDefinition::PER_DEVICE_NUMERIC_STATS:
+          case ReportDefinition::PER_DEVICE_HISTOGRAM: {
             auto status = GeneratePerDeviceNumericObservations(metric_ref, pair.first, pair.second,
                                                                final_day_index);
             if (status != kOK) {
@@ -909,9 +912,25 @@ uint32_t EventAggregator::ReportParticipationLastGeneratedDayIndex(
 Status EventAggregator::GenerateSinglePerDeviceNumericObservation(
     const MetricRef metric_ref, const ReportDefinition* report, uint32_t obs_day_index,
     const std::string& component, uint32_t event_code, uint32_t window_size, int64_t value) const {
-  auto encoder_result = encoder_->EncodePerDeviceNumericObservation(
-      metric_ref, report, obs_day_index, component, UnpackEventCodesProto(event_code), value,
-      window_size);
+  Encoder::Result encoder_result;
+  switch (report->report_type()) {
+    case ReportDefinition::PER_DEVICE_NUMERIC_STATS: {
+      encoder_result = encoder_->EncodePerDeviceNumericObservation(
+          metric_ref, report, obs_day_index, component, UnpackEventCodesProto(event_code), value,
+          window_size);
+      break;
+    }
+    case ReportDefinition::PER_DEVICE_HISTOGRAM: {
+      encoder_result = encoder_->EncodePerDeviceHistogramObservation(
+          metric_ref, report, obs_day_index, component, UnpackEventCodesProto(event_code), value,
+          window_size);
+      break;
+    }
+    default:
+      LOG(ERROR) << "Unexpected report type " << report->report_type();
+      return kInvalidArguments;
+  }
+
   if (encoder_result.status != kOK) {
     return encoder_result.status;
   }
