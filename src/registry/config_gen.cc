@@ -27,7 +27,6 @@
 #include <google/protobuf/text_format.h>
 
 #include "src/registry/common.pb.h"
-#include "src/registry/encodings.pb.h"
 
 using cobalt::EncodingConfig;
 using cobalt::ForculusConfig;
