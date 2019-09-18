@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7a9bdc6f_66da1ad9",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-18T18:09:02Z",
+      "side": 1,
+      "message": "Done. I also updated some other usage of this shared pointer to stop passing it as a const ref and make it a shared pointer to const (immutable).",
+      "parentUuid": "de42963c_40beb3fd",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 80
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "befc2045_18ea69db",
         "filename": "src/logger/event_record.h",
         "patchSetId": 15
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "Ah sorry, I forgot that the EventLoggers need to set the day and hour index of the event. One option is to return a const Event* from this method and add a set method for the fields that may need to be modified. I think returning an Event* is also fine.\n\nI\u0027m not sure I understand what you mean by \"change the pointer\", let\u0027s talk about it.",
       "parentUuid": "88cc1ee4_93c4854d",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 81
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b94c82b_a8ed34f9",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-18T18:09:02Z",
+      "side": 1,
+      "message": "It\u0027s not just the date/hour. The EventRecord is created with an empty Event in it, and the Logger then uses this method to populate all the data in the Event. I think the Event* return value has to be used.",
+      "parentUuid": "1f7b3608_236127d2",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -353,6 +401,30 @@
       "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24931b05_f03e1c64",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-18T18:09:02Z",
+      "side": 1,
+      "message": "After discussing with some other people, it seems std::mutex is the best/easiest solution for now. Done.",
+      "parentUuid": "9b1f4955_0a5c5af8",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
