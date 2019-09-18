@@ -75,6 +75,15 @@ class ProtectedFields {
       return cv->wait_until(lock_, timeout_time, pred);
     }
 
+    // Resets the LockedFieldsPtr.
+    //
+    // After this point, the associated mutex is no longer locked, and the inner fields are no
+    // longer available.
+    void reset() {
+      lock_.unlock();
+      fields_ = nullptr;
+    }
+
    private:
     friend class ProtectedFields;
     LockedFieldsPtr(std::mutex* mutex, Fields* fields) : lock_(*mutex), fields_(fields) {}
@@ -84,8 +93,8 @@ class ProtectedFields {
 
    public:
     // Disable copy/assign. Only allow move.
-    LockedFieldsPtr(LockedFieldsPtr&&) noexcept;
-    LockedFieldsPtr& operator=(LockedFieldsPtr&&) noexcept;
+    LockedFieldsPtr(LockedFieldsPtr&&) noexcept = default;
+    LockedFieldsPtr& operator=(LockedFieldsPtr&&) noexcept = default;
     LockedFieldsPtr& operator=(const LockedFieldsPtr&) = delete;
     LockedFieldsPtr(const LockedFieldsPtr&) = delete;
   };
@@ -137,6 +146,15 @@ class ProtectedFields {
       return cv->wait_until(lock_, timeout_time, pred);
     }
 
+    // Resets the ConstLockedFieldsPtr.
+    //
+    // After this point, the associated mutex is no longer locked, and the inner fields are no
+    // longer available.
+    void reset() {
+      lock_.unlock();
+      fields_ = nullptr;
+    }
+
    private:
     friend class ProtectedFields;
     ConstLockedFieldsPtr(std::mutex* mutex, const Fields* fields)
@@ -147,8 +165,8 @@ class ProtectedFields {
 
    public:
     // Disable copy/assign. Only allow move.
-    ConstLockedFieldsPtr(ConstLockedFieldsPtr&&) noexcept;
-    ConstLockedFieldsPtr& operator=(ConstLockedFieldsPtr&&) noexcept;
+    ConstLockedFieldsPtr(ConstLockedFieldsPtr&&) noexcept = default;
+    ConstLockedFieldsPtr& operator=(ConstLockedFieldsPtr&&) noexcept = default;
     ConstLockedFieldsPtr& operator=(const ConstLockedFieldsPtr&) = delete;
     ConstLockedFieldsPtr(const ConstLockedFieldsPtr&) = delete;
   };
