@@ -332,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "b1fa6b6d_ecadcbf1",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-09-18T16:35:37Z",
+      "side": 1,
+      "message": "In the thread discussing the banning of absl/synchronization, abarth@ recommended std::mutex. Since we are a fuchsia project, we should respect the fuchsia standards before the google standards if there are differing requirements between the two.",
+      "parentUuid": "9b1f4955_0a5c5af8",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4785560e_a00acbbe",
         "filename": "src/logger/undated_event_manager.h",
         "patchSetId": 15
