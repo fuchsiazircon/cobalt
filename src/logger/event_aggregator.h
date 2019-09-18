@@ -333,13 +333,19 @@ class EventAggregator {
   //
   // Observations are not generated for aggregation windows larger than
   // |kMaxAllowedAggregationWindowSize|.
-  Status GeneratePerDeviceNumericObservations(MetricRef metric_ref, const std::string& report_key,
-                                              const ReportAggregates& report_aggregates,
-                                              uint32_t final_day_index);
+  Status GenerateObsFromNumericAggregates(MetricRef metric_ref, const std::string& report_key,
+                                          const ReportAggregates& report_aggregates,
+                                          uint32_t final_day_index);
 
   // Helper method called by GeneratePerDeviceNumericObservations() to generate
   // and write a single Observation with value |value|.
   Status GenerateSinglePerDeviceNumericObservation(
+      MetricRef metric_ref, const ReportDefinition* report, uint32_t obs_day_index,
+      const std::string& component, uint32_t event_code, uint32_t window_size, int64_t value) const;
+
+  // Helper method called by GeneratePerDeviceNumericObservations() to generate
+  // and write a single Observation with value |value|.
+  Status GenerateSinglePerDeviceHistogramObservation(
       MetricRef metric_ref, const ReportDefinition* report, uint32_t obs_day_index,
       const std::string& component, uint32_t event_code, uint32_t window_size, int64_t value) const;
 
