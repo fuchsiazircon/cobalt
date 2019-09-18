@@ -57,6 +57,15 @@ class BaseProtectedFields {
       lock_.unlock();
     }
 
+    // Resets the ConstLockedFieldsPtr.
+    //
+    // After this point, the associated mutex is no longer locked, and the inner fields are no
+    // longer available.
+    void reset() {
+      lock_.unlock();
+      fields_ = nullptr;
+    }
+
    private:
     friend class BaseProtectedFields;
     BaseLockedFieldsPtr(Mutex* mutex, InnerFields* fields) : lock_(*mutex), fields_(fields) {}
