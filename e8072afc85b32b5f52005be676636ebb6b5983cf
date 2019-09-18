@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "069ca360_ac1c28c0",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-18T23:23:52Z",
+      "side": 1,
+      "message": "The format of other method names is Encode\u003cObservationTypeName\u003e so how about EncodePerDeviceHistogramObservation?",
+      "range": {
+        "startLine": 323,
+        "startChar": 9,
+        "endLine": 323,
+        "endChar": 51
+      },
+      "revId": "e8072afc85b32b5f52005be676636ebb6b5983cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c8a4567_cac0c186",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-18T23:23:52Z",
+      "side": 1,
+      "message": "Since there\u0027s no WindowSize field in the PerDeviceHistogramObservation, how about removing the window_size argument and instead putting a \"TODO(pesk): add aggregation_window argument\" in the top comment?",
+      "range": {
+        "startLine": 326,
+        "startChar": 21,
+        "endLine": 326,
+        "endChar": 41
+      },
+      "revId": "e8072afc85b32b5f52005be676636ebb6b5983cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139be39b_e324ecd1",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-18T23:23:52Z",
+      "side": 1,
+      "message": "Could we change this to |value|? (I should also make this change for EncodePerDeviceNumericObservation.) At one point these values represented event counts, but now they could represent memory usage, frame rate, etc. It\u0027s extra confusing in this method because there\u0027s a different thing called |count| in the implementation (the count of 1 for the bucket containing this value).",
+      "range": {
+        "startLine": 326,
+        "startChar": 6,
+        "endLine": 326,
+        "endChar": 19
+      },
+      "revId": "e8072afc85b32b5f52005be676636ebb6b5983cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
