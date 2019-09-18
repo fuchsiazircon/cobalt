@@ -281,9 +281,11 @@ func getOutputFormatter(format, namespace, varName string, forTesting bool) (Out
 		return CppOutputFactory(varName, namespaceList, forTesting), nil
 	case "dart":
 		return DartOutputFactory(varName, forTesting), nil
+	case "go":
+		return GoOutputFactory(varName, namespaceList, forTesting), nil
 	case "rust":
 		return RustOutputFactory(varName, namespaceList, forTesting), nil
 	default:
-		return nil, fmt.Errorf("'%v' is an invalid out_format parameter. 'bin', 'b64', 'cpp', 'dart', and 'rust' are the only valid values for out_format.", format)
+		return nil, fmt.Errorf("'%v' is an invalid out_format parameter. 'bin', 'b64', 'cpp', 'dart', 'go', and 'rust' are the only valid values for out_format.", format)
 	}
 }
