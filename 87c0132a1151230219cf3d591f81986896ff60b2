@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf9d10ec_e0834610",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-09-18T18:12:42Z",
+      "side": 1,
+      "message": "FYI, we have https://fuchsia.googlesource.com/cobalt/+/master/src/lib/util/protected_fields.h that can be used to protect a group of variables in a way that is enforced by the type system, rather than convention. See the FileObservationStore for an example of how its used.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "87c0132a1151230219cf3d591f81986896ff60b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
