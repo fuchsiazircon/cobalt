@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccfea962_99563485",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-09-19T19:45:04Z",
+      "side": 1,
+      "message": "While we\u0027re here, let\u0027s also check that the printed port is also nonzero (like we did before).",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 63
+      },
+      "revId": "0860972660c551cfd22379c32b895cfd3a6c0b96",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
