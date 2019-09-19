@@ -7,10 +7,9 @@
 
 #include <chrono>
 #include <condition_variable>
-#include <mutex>
+#include <shared_mutex>
 
-namespace cobalt {
-namespace util {
+namespace cobalt::util {
 
 // ProtectedFields is a useful abstraction for having an object that is
 // protected by a mutex.
@@ -39,23 +38,23 @@ class ProtectedFields {
 
     // Calls the wait() method of a condition variable with a reference to the
     // mutex.
-    void wait_with(std::condition_variable* cv) { return cv->wait(lock_); }
+    void wait_with(std::condition_variable_any* cv) { cv->wait(lock_); }
 
     template <class Predicate>
-    void wait_with(std::condition_variable* cv, Predicate pred) {
+    void wait_with(std::condition_variable_any* cv, Predicate pred) {
       return cv->wait(lock_, pred);
     }
 
     // Calls the wait_for() method of a condition variable with a reference to
     // the mutex.
     template <class Rep, class Period>
-    std::cv_status wait_for_with(std::condition_variable* cv,
+    std::cv_status wait_for_with(std::condition_variable_any* cv,
                                  const std::chrono::duration<Rep, Period>& rel_time) {
       return cv->wait(lock_, rel_time);
     }
 
     template <class Rep, class Period, class Predicate>
-    bool wait_for_with(std::condition_variable* cv,
+    bool wait_for_with(std::condition_variable_any* cv,
                        const std::chrono::duration<Rep, Period>& rel_time, Predicate pred) {
       return cv->wait_for(lock_, rel_time, pred);
     }
@@ -63,13 +62,13 @@ class ProtectedFields {
     // Calls the wait_until() method of a condition variable with a reference to
     // the mutex.
     template <class Clock, class Duration>
-    std::cv_status wait_until_with(std::condition_variable* cv,
+    std::cv_status wait_until_with(std::condition_variable_any* cv,
                                    const std::chrono::time_point<Clock, Duration>& timeout_time) {
       return cv->wait_until(lock_, timeout_time);
     }
 
     template <class Clock, class Duration, class Predicate>
-    bool wait_until_with(std::condition_variable* cv,
+    bool wait_until_with(std::condition_variable_any* cv,
                          const std::chrono::time_point<Clock, Duration>& timeout_time,
                          Predicate pred) {
       return cv->wait_until(lock_, timeout_time, pred);
@@ -86,9 +85,9 @@ class ProtectedFields {
 
    private:
     friend class ProtectedFields;
-    LockedFieldsPtr(std::mutex* mutex, Fields* fields) : lock_(*mutex), fields_(fields) {}
+    LockedFieldsPtr(std::shared_mutex* mutex, Fields* fields) : lock_(*mutex), fields_(fields) {}
 
-    std::unique_lock<std::mutex> lock_;
+    std::unique_lock<std::shared_mutex> lock_;
     Fields* fields_;
 
    public:
@@ -110,23 +109,23 @@ class ProtectedFields {
 
     // Calls the wait() method of a condition variable with a reference to the
     // mutex.
-    void wait_with(std::condition_variable* cv) { return cv->wait(lock_); }
+    void wait_with(std::condition_variable_any* cv) { cv->wait(lock_); }
 
     template <class Predicate>
-    void wait_with(std::condition_variable* cv, Predicate pred) {
+    void wait_with(std::condition_variable_any* cv, Predicate pred) {
       return cv->wait(lock_, pred);
     }
 
     // Calls the wait_for() method of a condition variable with a reference to
     // the mutex.
     template <class Rep, class Period>
-    std::cv_status wait_for_with(std::condition_variable* cv,
+    std::cv_status wait_for_with(std::condition_variable_any* cv,
                                  const std::chrono::duration<Rep, Period>& rel_time) {
       return cv->wait(lock_, rel_time);
     }
 
     template <class Rep, class Period, class Predicate>
-    bool wait_for_with(std::condition_variable* cv,
+    bool wait_for_with(std::condition_variable_any* cv,
                        const std::chrono::duration<Rep, Period>& rel_time, Predicate pred) {
       return cv->wait_for(lock_, rel_time, pred);
     }
@@ -134,13 +133,13 @@ class ProtectedFields {
     // Calls the wait_until() method of a condition variable with a reference to
     // the mutex.
     template <class Clock, class Duration>
-    std::cv_status wait_until_with(std::condition_variable* cv,
+    std::cv_status wait_until_with(std::condition_variable_any* cv,
                                    const std::chrono::time_point<Clock, Duration>& timeout_time) {
       return cv->wait_until(lock_, timeout_time);
     }
 
     template <class Clock, class Duration, class Predicate>
-    bool wait_until_with(std::condition_variable* cv,
+    bool wait_until_with(std::condition_variable_any* cv,
                          const std::chrono::time_point<Clock, Duration>& timeout_time,
                          Predicate pred) {
       return cv->wait_until(lock_, timeout_time, pred);
@@ -157,10 +156,10 @@ class ProtectedFields {
 
    private:
     friend class ProtectedFields;
-    ConstLockedFieldsPtr(std::mutex* mutex, const Fields* fields)
+    ConstLockedFieldsPtr(std::shared_mutex* mutex, const Fields* fields)
         : lock_(*mutex), fields_(fields) {}
 
-    std::unique_lock<std::mutex> lock_;
+    std::shared_lock<std::shared_mutex> lock_;
     const Fields* fields_;
 
    public:
@@ -175,7 +174,7 @@ class ProtectedFields {
   ConstLockedFieldsPtr const_lock() const { return ConstLockedFieldsPtr(&mutex_, &fields_); }
 
  private:
-  mutable std::mutex mutex_;
+  mutable std::shared_mutex mutex_;
   Fields fields_;
 
  public:
@@ -184,7 +183,6 @@ class ProtectedFields {
   ProtectedFields() = default;
 };
 
-}  // namespace util
-}  // namespace cobalt
+}  // namespace cobalt::util
 
 #endif  // COBALT_SRC_LIB_UTIL_PROTECTED_FIELDS_H_
