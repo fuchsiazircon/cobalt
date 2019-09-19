@@ -22,6 +22,30 @@
       "revId": "87c0132a1151230219cf3d591f81986896ff60b2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb8a86e1_373956cd",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-19T20:42:46Z",
+      "side": 1,
+      "message": "I started to use that, but it doesn\u0027t allow me to access the fields without locking. Not all access to the fields needs to be protected (reading them is thread-safe), and the ProtectedFields doesn\u0027t seem to allow for that.",
+      "parentUuid": "cf9d10ec_e0834610",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "87c0132a1151230219cf3d591f81986896ff60b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
