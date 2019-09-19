@@ -194,11 +194,11 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
 
     observation_store::ObservationStore* observation_store;
 
-    std::condition_variable add_observation_notifier;
-    std::condition_variable expedited_send_notifier;
-    std::condition_variable shutdown_notifier;
-    std::condition_variable idle_notifier;
-    std::condition_variable waiting_for_schedule_notifier;
+    std::condition_variable_any add_observation_notifier;
+    std::condition_variable_any expedited_send_notifier;
+    std::condition_variable_any shutdown_notifier;
+    std::condition_variable_any idle_notifier;
+    std::condition_variable_any waiting_for_schedule_notifier;
   };
 
   // Constructing a LockedFields object constructs a std::unique_lock and
