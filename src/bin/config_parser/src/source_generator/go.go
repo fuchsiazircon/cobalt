@@ -6,17 +6,20 @@
 package source_generator
 
 import (
-  "strings"
+	"strings"
 )
 
 type Go struct {
-  packageName string
+	packageName string
 }
 
 func (_ Go) getCommentPrefix() string { return "//" }
 
-func (g Go) writeExtraHeader(so *sourceOutputter) {
+func (g Go) writeExtraHeader(so *sourceOutputter, projectName, customerName string, namespaces []string) {
 	so.writeLineFmt("package %s", g.packageName)
+}
+
+func (_ Go) writeExtraFooter(so *sourceOutputter, projectName, customerName string, namespaces []string) {
 }
 
 func (_ Go) writeEnumBegin(so *sourceOutputter, name ...string) {
@@ -39,9 +42,9 @@ func (_ Go) writeEnumEnd(so *sourceOutputter, name ...string) {
 
 func (_ Go) writeEnumExport(so *sourceOutputter, enumName, name []string) {}
 
-func (_ Go) writeNamespaceBegin(so *sourceOutputter, name ...string) { }
+func (_ Go) writeNamespacesBegin(so *sourceOutputter, namespaces []string) {}
 
-func (_ Go) writeNamespaceEnd(so *sourceOutputter) {}
+func (_ Go) writeNamespacesEnd(so *sourceOutputter, namespaces []string) {}
 
 func (_ Go) writeConstInt(so *sourceOutputter, value uint32, name ...string) {
 	so.writeLineFmt("const %s uint32 = %d;", toPascalCase(name...), value)
@@ -55,5 +58,5 @@ func (_ Go) writeStringConstant(so *sourceOutputter, value string, name ...strin
 // namespace is a list of nested namespaces inside of which the variable will be defined.
 // If forTesting is true, a constant will be generated for each report ID, based on the report's name.
 func GoOutputFactory(varName string, namespace []string, forTesting bool) OutputFormatter {
-  return newSourceOutputterWithNamespaces(Go{packageName: strings.Join(namespace, "_")}, varName, namespace, forTesting).getOutputFormatter()
+	return newSourceOutputterWithNamespaces(Go{packageName: strings.Join(namespace, "_")}, varName, namespace, forTesting).getOutputFormatter()
 }
