@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3e9eff1_c52fd9b0",
+        "filename": "src/bin/config_parser/src/source_generator/go.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-09-19T18:54:42Z",
+      "side": 1,
+      "message": "It looks like you have an out-of-date cobalt checkout, the signature of this function has changed recently.",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "f8bf8098c2db515b6624a472e2520dde7967aa6e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
