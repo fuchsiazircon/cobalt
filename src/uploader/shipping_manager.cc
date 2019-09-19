@@ -168,8 +168,8 @@ void ShippingManager::Run() {
     // Sleep for upload_scheduler_.MinInterval() or until shut_down_.
     VLOG(4) << name() << " worker: sleeping for " << upload_scheduler_.MinInterval().count()
             << " seconds.";
-    locked.wait_for_with(&locked->shutdown_notifier, upload_scheduler_.MinInterval(),
-                         [&locked] { return (locked->shut_down); });
+    locked->shutdown_notifier.wait_for(locked, upload_scheduler_.MinInterval(),
+                                       [&locked] { return (locked->shut_down); });
 
     VLOG(4) << name() << " worker: waking up from sleep. shut_down_=" << locked->shut_down;
     if (locked->shut_down) {
@@ -188,9 +188,8 @@ void ShippingManager::Run() {
       InvokeSendCallbacksLockHeld(&locked, true);
       locked->idle = true;
       locked->idle_notifier.notify_all();
-      locked.wait_with(&locked->add_observation_notifier, [&locked] {
-        return (locked->shut_down || !locked->observation_store->Empty());
-      });
+      locked->add_observation_notifier.wait(
+          locked, [&locked] { return (locked->shut_down || !locked->observation_store->Empty()); });
       VLOG(5) << name()
               << " worker: Waking up because an Observation was "
                  "added.";
@@ -202,10 +201,10 @@ void ShippingManager::Run() {
       if (next_scheduled_send_time_ <= now || locked->expedited_send_requested) {
         VLOG(4) << name() << " worker: time to send now.";
         locked->expedited_send_requested = false;
-        locked.reset();
+        locked.unlock();
         SendAllEnvelopes();
         next_scheduled_send_time_ = std::chrono::system_clock::now() + upload_scheduler_.Interval();
-        locked = protected_fields_.lock();
+        locked.lock();
       } else {
         // Wait until the next scheduled send time or until notified of
         // a new request for an expedited send or we are shut down.
@@ -214,9 +213,9 @@ void ShippingManager::Run() {
                 << " for next scheduled send.";
         locked->waiting_for_schedule = true;
         locked->waiting_for_schedule_notifier.notify_all();
-        locked.wait_until_with(
-            &locked->expedited_send_notifier, next_scheduled_send_time_,
-            [&locked] { return (locked->shut_down || locked->expedited_send_requested); });
+        locked->expedited_send_notifier.wait_until(locked, next_scheduled_send_time_, [&locked] {
+          return (locked->shut_down || locked->expedited_send_requested);
+        });
         locked->waiting_for_schedule = false;
       }
     }
@@ -339,8 +338,8 @@ void ShippingManager::WaitUntilIdle(std::chrono::seconds max_wait) {
   if (locked->shut_down || locked->idle) {
     return;
   }
-  locked.wait_for_with(&locked->idle_notifier, max_wait,
-                       [&locked] { return (locked->shut_down || locked->idle); });
+  locked->idle_notifier.wait_for(locked, max_wait,
+                                 [&locked] { return (locked->shut_down || locked->idle); });
 }
 
 void ShippingManager::WaitUntilWorkerWaiting(std::chrono::seconds max_wait) {
@@ -348,8 +347,8 @@ void ShippingManager::WaitUntilWorkerWaiting(std::chrono::seconds max_wait) {
   if (locked->shut_down || locked->waiting_for_schedule) {
     return;
   }
-  locked.wait_for_with(&locked->waiting_for_schedule_notifier, max_wait,
-                       [&locked] { return (locked->shut_down || locked->waiting_for_schedule); });
+  locked->waiting_for_schedule_notifier.wait_for(
+      locked, max_wait, [&locked] { return (locked->shut_down || locked->waiting_for_schedule); });
 }
 
 }  // namespace cobalt::encoder
