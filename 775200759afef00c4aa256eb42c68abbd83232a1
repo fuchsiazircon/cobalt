@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "037dfdb8_44191e17",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-19T01:24:56Z",
+      "side": 1,
+      "message": "Based on the discussion we had, I switched to using weak_ptrs for the UndatedEventManager, and added checks in the Logger both for whether the manager is available and if the flush has been called.\n\nIt got a little bit weird with the EventRecord ownership, as I had to change the UndatedEventManager\u0027s Save method to also return ownership of the EvetnRecord it was passed, so that the Logger can use it in the subsequent call to the EventLogger. Let me know if you see a better way.",
+      "parentUuid": "3f5cb4d1_04fe5979",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "775200759afef00c4aa256eb42c68abbd83232a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35599bc4_54e030e0",
         "filename": "src/logger/logger.cc",
         "patchSetId": 7
