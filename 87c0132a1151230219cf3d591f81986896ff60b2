@@ -70,6 +70,30 @@
       "revId": "87c0132a1151230219cf3d591f81986896ff60b2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0c9092b_1833ea50",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-09-19T21:10:46Z",
+      "side": 1,
+      "message": "FYI: https://fuchsia-review.googlesource.com/c/cobalt/+/321417",
+      "parentUuid": "22c12775_93fcd092",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "87c0132a1151230219cf3d591f81986896ff60b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
