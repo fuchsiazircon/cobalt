@@ -100,7 +100,7 @@ class UndatedEventManager {
     std::map<std::pair<uint32_t, uint32_t>, int64_t> num_events_cached_;
     std::map<std::pair<uint32_t, uint32_t>, int64_t> num_events_dropped_;
   };
-  util::ProtectedFields<SavedRecordsFields> protected_saved_records_fields_;
+  util::RWProtectedFields<SavedRecordsFields> protected_saved_records_fields_;
 };
 
 }  // namespace cobalt::logger
