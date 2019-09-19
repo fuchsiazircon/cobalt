@@ -46,6 +46,30 @@
       "revId": "87c0132a1151230219cf3d591f81986896ff60b2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22c12775_93fcd092",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-09-19T20:52:03Z",
+      "side": 1,
+      "message": "For read-only cases, you can use const_lock(). I also just realized that we can switch protected_fields to use std::shared_mutex, and let const_lock() take a std::shared_lock.\n\nIs there a reason you\u0027re concerned about needing to read protected values without locking the mutex?",
+      "parentUuid": "fb8a86e1_373956cd",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "87c0132a1151230219cf3d591f81986896ff60b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
