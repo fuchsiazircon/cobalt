@@ -118,6 +118,30 @@
       "revId": "87c0132a1151230219cf3d591f81986896ff60b2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "061a1e3e_9d563371",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-09-20T15:36:40Z",
+      "side": 1,
+      "message": "Thank you.",
+      "parentUuid": "76791cc2_3cd15e6c",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "87c0132a1151230219cf3d591f81986896ff60b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
