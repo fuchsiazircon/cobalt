@@ -94,6 +94,30 @@
       "revId": "87c0132a1151230219cf3d591f81986896ff60b2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76791cc2_3cd15e6c",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-20T01:14:09Z",
+      "side": 1,
+      "message": "I think const_lock() still blocks if someone else has an exclusive lock.\n\nI don\u0027t see the point in locking to perform a thread-safe read. By the time the read method returns the lock has been released, so the data may have changed anyway, thus the lock was pointless.\n\nIn this specific case, the read is currently only used in tests to verify the changes made during the test. While I don\u0027t have a test like this yet, you could imagine wanting to block the thing that is holding the lock in a test, to verify some intermediate state of the system.\n\nAnyway, it\u0027s a minor point, and I could see an argument for the code safety being more important. So I switched to the protected_fields for now.",
+      "parentUuid": "a0c9092b_1833ea50",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 64
+      },
+      "revId": "87c0132a1151230219cf3d591f81986896ff60b2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
