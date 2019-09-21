@@ -78,4 +78,7 @@ message CobaltRegistry {
 
   // Cobalt 1.0 registration.
   repeated CustomerConfig customers = 5;
+
+  // The CL version number for this Registry.
+  int64 version = 6;
 }
