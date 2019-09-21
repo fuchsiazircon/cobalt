@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42fd017c_e872e0e9",
+        "filename": "src/logger/encoder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-21T00:13:47Z",
+      "side": 1,
+      "message": "Thanks for changing this.",
+      "range": {
+        "startLine": 263,
+        "startChar": 86,
+        "endLine": 263,
+        "endChar": 91
+      },
+      "revId": "37a8d069f94ca802938860fe7fbd943e6390be0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44bea5b9_2ab23f9c",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-21T00:13:47Z",
+      "side": 1,
+      "message": "You can remove this since the argument isn\u0027t used.",
+      "range": {
+        "startLine": 291,
+        "startChar": 1,
+        "endLine": 293,
+        "endChar": 58
+      },
+      "revId": "37a8d069f94ca802938860fe7fbd943e6390be0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2272099c_b5dcf461",
+        "filename": "src/logger/event_aggregator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-21T00:13:47Z",
+      "side": 1,
+      "message": "See my patch set comment on whether or not to include this file. Comments in case you do include it, or for later:\n\nI think it makes sense to share a lot of the code for generating PerDeviceNumericObservations and PerDeviceHistogramObservations, but it might be easier to see what\u0027s going on if they have separate GenerateSingle*Observation methods. (For example, the error message in this method mentions PerDeviceNumericsObservations.)\n\nThis is probably something you\u0027ll think about a lot during the refactor, but here\u0027s what I\u0027d do for now:\n* define a new method called GenerateSinglePerDeviceHistogramObservation\n* rename GeneratePerDeviceNumericObservations to GenerateObsFromNumericAggregates (or whatever similar thing sounds good to you)\n* move this switch statement into GenerateObsFromNumericAggregates at the point where GenerateSingle*Observation() is called.",
+      "range": {
+        "startLine": 916,
+        "startChar": 0,
+        "endLine": 916,
+        "endChar": 34
+      },
+      "revId": "37a8d069f94ca802938860fe7fbd943e6390be0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
