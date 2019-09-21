@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e82d35f5_254f4486",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-21T00:47:36Z",
+      "side": 1,
+      "message": "Oh sorry, I meant to highlight this same thing in the comment above EncodePerDeviceHistogramObservation. Could you take it out of that comment?",
+      "parentUuid": "13974505_5f7df773",
+      "range": {
+        "startLine": 291,
+        "startChar": 1,
+        "endLine": 293,
+        "endChar": 58
+      },
+      "revId": "37a8d069f94ca802938860fe7fbd943e6390be0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2272099c_b5dcf461",
         "filename": "src/logger/event_aggregator.cc",
         "patchSetId": 8

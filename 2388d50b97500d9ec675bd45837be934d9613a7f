@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "324381cf_e7b217c6",
+        "filename": "src/logger/event_aggregator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-21T00:47:36Z",
+      "side": 1,
+      "message": "-\u003e PerDeviceHistogramObservation",
+      "range": {
+        "startLine": 944,
+        "startChar": 36,
+        "endLine": 944,
+        "endChar": 63
+      },
+      "revId": "2388d50b97500d9ec675bd45837be934d9613a7f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
