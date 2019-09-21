@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "13974505_5f7df773",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-09-21T00:35:35Z",
+      "side": 1,
+      "message": "I will leave it until the aggregation_window change since it is not related to this CL",
+      "parentUuid": "44bea5b9_2ab23f9c",
+      "range": {
+        "startLine": 291,
+        "startChar": 1,
+        "endLine": 293,
+        "endChar": 58
+      },
+      "revId": "37a8d069f94ca802938860fe7fbd943e6390be0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2272099c_b5dcf461",
         "filename": "src/logger/event_aggregator.cc",
         "patchSetId": 8
@@ -68,6 +92,30 @@
       "revId": "37a8d069f94ca802938860fe7fbd943e6390be0d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09317a54_4179ca22",
+        "filename": "src/logger/event_aggregator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-09-21T00:35:35Z",
+      "side": 1,
+      "message": "I did not like all the code duplication but that makes sense. Done.",
+      "parentUuid": "2272099c_b5dcf461",
+      "range": {
+        "startLine": 916,
+        "startChar": 0,
+        "endLine": 916,
+        "endChar": 34
+      },
+      "revId": "37a8d069f94ca802938860fe7fbd943e6390be0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
