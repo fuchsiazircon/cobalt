@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3681fb8c_ff13e589",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-23T18:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67cc5deb_608667a2",
+      "revId": "4f10bd3f8726df4bca308e4d8c4320d9ce411d3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e31ec4ac_a6c772fb",
         "filename": "src/logger/event_record.h",
         "patchSetId": 11

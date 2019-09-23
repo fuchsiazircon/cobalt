@@ -239,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "2cd7e279_3ea94e4d",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-23T18:23:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2d63a083_815c7d6a",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 81
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4630fc1e_7e2e7ee4",
         "filename": "src/logger/logger.h",
         "patchSetId": 15
@@ -378,6 +402,30 @@
       "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd142d4a_b524fef3",
+        "filename": "src/logger/undated_event_manager.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-23T18:23:40Z",
+      "side": 1,
+      "message": "The ProjectContexts are not only used by the EventRecords or the UndatedEventManager, so only a pointer to them is stored. I don\u0027t think we need to consider the size of the underlying ProjectContext objects as they are usually stored somewhere regardless of the UndatedEventManager\u0027s pointers to them.\n\nI went back to using the number of saved records for now. I set it to a max of 10,000, but we can look at the internal metrics and see if that makes sense.",
+      "parentUuid": "f9469b9b_92c8771e",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 82
+      },
+      "revId": "cfeb4409f4592809bd18f7c1d517ca502df6377b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
