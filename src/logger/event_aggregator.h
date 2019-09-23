@@ -350,7 +350,7 @@ class EventAggregator {
                                                       uint32_t obs_day_index) const;
 
   LocalAggregateStore CopyLocalAggregateStore() {
-    auto local_aggregate_store = protected_aggregate_store_.lock()->local_aggregate_store;
+    auto local_aggregate_store = protected_aggregate_store_.lock().fields()->local_aggregate_store;
     return local_aggregate_store;
   }
 

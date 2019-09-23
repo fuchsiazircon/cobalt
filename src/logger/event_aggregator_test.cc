@@ -810,7 +810,7 @@ class EventAggregatorWorkerTest : public EventAggregatorTest {
   bool in_run_state() { return (!shutdown_flag_set() && worker_joinable()); }
 
   bool shutdown_flag_set() {
-    return event_aggregator_->protected_shutdown_flag_.const_lock()->shut_down;
+    return event_aggregator_->protected_shutdown_flag_.const_lock().fields()->shut_down;
   }
 
   bool worker_joinable() { return event_aggregator_->worker_thread_.joinable(); }

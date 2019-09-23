@@ -146,7 +146,7 @@ EventAggregator::EventAggregator(const Encoder* encoder,
   backfill_days_ = backfill_days;
   auto locked = protected_aggregate_store_.lock();
   auto restore_aggregates_status =
-      local_aggregate_proto_store_->Read(&(locked->local_aggregate_store));
+      local_aggregate_proto_store_->Read(&(locked.fields()->local_aggregate_store));
   switch (restore_aggregates_status.error_code()) {
     case StatusCode::OK: {
       VLOG(4) << "Read LocalAggregateStore from disk.";
@@ -156,7 +156,7 @@ EventAggregator::EventAggregator(const Encoder* encoder,
       VLOG(4) << "No file found for local_aggregate_proto_store. Proceeding "
                  "with empty LocalAggregateStore. File will be created on "
                  "first snapshot of the LocalAggregateStore.";
-      locked->local_aggregate_store.Clear();
+      locked.fields()->local_aggregate_store.Clear();
       break;
     }
     default: {
@@ -165,7 +165,7 @@ EventAggregator::EventAggregator(const Encoder* encoder,
                  << "\nError message: " << restore_aggregates_status.error_message()
                  << "\nError details: " << restore_aggregates_status.error_details()
                  << "\nProceeding with empty LocalAggregateStore.";
-      locked->local_aggregate_store.Clear();
+      locked.fields()->local_aggregate_store.Clear();
     }
   }
   auto restore_history_status = obs_history_proto_store_->Read(&obs_history_);
@@ -195,7 +195,7 @@ EventAggregator::EventAggregator(const Encoder* encoder,
 
 void EventAggregator::Start(std::unique_ptr<util::SystemClockInterface> clock) {
   auto locked = protected_shutdown_flag_.lock();
-  locked->shut_down = false;
+  locked.fields()->shut_down = false;
   std::thread t(std::bind(
       [this](std::unique_ptr<util::SystemClockInterface>& clock) { this->Run(std::move(clock)); },
       std::move(clock)));
@@ -214,7 +214,7 @@ Status EventAggregator::UpdateAggregationConfigs(const ProjectContext& project_c
           switch (report.report_type()) {
             case ReportDefinition::UNIQUE_N_DAY_ACTIVES: {
               status = MaybeInsertReportConfigLocked(project_context, metric, report,
-                                                     &(locked->local_aggregate_store));
+                                                     &(locked.fields()->local_aggregate_store));
               if (status != kOK) {
                 return status;
               }
@@ -232,7 +232,7 @@ Status EventAggregator::UpdateAggregationConfigs(const ProjectContext& project_c
           switch (report.report_type()) {
             case ReportDefinition::PER_DEVICE_NUMERIC_STATS: {
               status = MaybeInsertReportConfigLocked(project_context, metric, report,
-                                                     &(locked->local_aggregate_store));
+                                                     &(locked.fields()->local_aggregate_store));
               if (status != kOK) {
                 return status;
               }
@@ -261,8 +261,8 @@ Status EventAggregator::LogUniqueActivesEvent(uint32_t report_id, const EventRec
     return kInvalidArguments;
   }
   auto locked = protected_aggregate_store_.lock();
-  auto aggregates = locked->local_aggregate_store.mutable_by_report_key()->find(key);
-  if (aggregates == locked->local_aggregate_store.mutable_by_report_key()->end()) {
+  auto aggregates = locked.fields()->local_aggregate_store.mutable_by_report_key()->find(key);
+  if (aggregates == locked.fields()->local_aggregate_store.mutable_by_report_key()->end()) {
     LOG(ERROR) << "The Local Aggregate Store received an unexpected key.";
     return kInvalidArguments;
   }
@@ -350,8 +350,9 @@ Status EventAggregator::LogNumericEvent(const std::string& report_key, uint32_t 
                                         const std::string& component, uint64_t event_code,
                                         int64_t value) {
   auto locked = protected_aggregate_store_.lock();
-  auto aggregates = locked->local_aggregate_store.mutable_by_report_key()->find(report_key);
-  if (aggregates == locked->local_aggregate_store.mutable_by_report_key()->end()) {
+  auto aggregates =
+      locked.fields()->local_aggregate_store.mutable_by_report_key()->find(report_key);
+  if (aggregates == locked.fields()->local_aggregate_store.mutable_by_report_key()->end()) {
     LOG(ERROR) << "The Local Aggregate Store received an unexpected key.";
     return kInvalidArguments;
   }
@@ -428,12 +429,12 @@ void EventAggregator::ShutDown() {
   if (worker_thread_.joinable()) {
     {
       auto locked = protected_shutdown_flag_.lock();
-      locked->shut_down = true;
-      locked->shutdown_notifier.notify_all();
+      locked.fields()->shut_down = true;
+      locked.fields()->shutdown_notifier.notify_all();
     }
     worker_thread_.join();
   } else {
-    protected_shutdown_flag_.lock()->shut_down = true;
+    protected_shutdown_flag_.lock().fields()->shut_down = true;
   }
 }
 
@@ -448,15 +449,15 @@ void EventAggregator::Run(std::unique_ptr<util::SystemClockInterface> system_clo
   while (true) {
     // If shutdown has been requested, back up the LocalAggregateStore and
     // exit.
-    if (locked->shut_down) {
+    if (locked.fields()->shut_down) {
       BackUpLocalAggregateStore();
       return;
     }
     // Sleep until the next scheduled backup of the LocalAggregateStore or
     // until notified of shutdown. Back up the LocalAggregateStore after
     // waking.
-    auto shutdown_requested = locked->shutdown_notifier.wait_for(
-        locked, aggregate_backup_interval_, [&locked]() { return locked->shut_down; });
+    auto shutdown_requested = locked.fields()->shutdown_notifier.wait_for(
+        locked, aggregate_backup_interval_, [&locked]() { return locked.fields()->shut_down; });
     BackUpLocalAggregateStore();
     // If the worker thread was woken up by a shutdown request, exit.
     // Otherwise, complete any scheduled Observation generation and garbage
@@ -578,7 +579,7 @@ Status EventAggregator::GarbageCollect(uint32_t day_index_utc, uint32_t day_inde
   CHECK_GE(day_index_local, kMaxAllowedAggregationWindowSize + backfill_days_);
 
   auto locked = protected_aggregate_store_.lock();
-  for (const auto& pair : locked->local_aggregate_store.by_report_key()) {
+  for (const auto& pair : locked.fields()->local_aggregate_store.by_report_key()) {
     uint32_t day_index;
     switch (pair.second.aggregation_config().metric().time_zone_policy()) {
       case MetricDefinition::UTC: {
@@ -612,14 +613,16 @@ Status EventAggregator::GarbageCollect(uint32_t day_index_utc, uint32_t day_inde
       case ReportAggregates::kUniqueActivesAggregates: {
         GarbageCollectUniqueActivesReportAggregates(
             day_index, max_window_size, backfill_days_,
-            locked->local_aggregate_store.mutable_by_report_key()
+            locked.fields()
+                ->local_aggregate_store.mutable_by_report_key()
                 ->at(pair.first)
                 .mutable_unique_actives_aggregates());
         break;
       }
       case ReportAggregates::kNumericAggregates: {
         GarbageCollectNumericReportAggregates(day_index, max_window_size, backfill_days_,
-                                              locked->local_aggregate_store.mutable_by_report_key()
+                                              locked.fields()
+                                                  ->local_aggregate_store.mutable_by_report_key()
                                                   ->at(pair.first)
                                                   .mutable_numeric_aggregates());
         break;

@@ -37,8 +37,9 @@ class BaseProtectedFields {
   template <class InnerFields, class LockType>
   class BaseLockedFieldsPtr {
    public:
-    InnerFields* operator->() { return fields_; }
-    InnerFields& operator*() { return *fields_; }
+    InnerFields* fields() { return fields_; }
+    /*InnerFields* operator->() { return fields_; }
+    InnerFields& operator*() { return *fields_; }*/
 
     // Blocks until a lock can be obtained for the current execution agent (thread, process, task).
     // If an exception is thrown, no lock is obtained. Additionally, after the lock is obtained, the

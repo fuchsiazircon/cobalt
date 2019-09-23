@@ -79,10 +79,10 @@ FileObservationStore::FileObservationStore(size_t max_bytes_per_observation,
 
   {
     auto fields = protected_fields_.lock();
-    fields->finalized_bytes = 0;
+    fields.fields()->finalized_bytes = 0;
 
     for (const auto &file : ListFinalizedFiles()) {
-      fields->finalized_bytes += fs_->FileSize(FullPath(file)).ConsumeValueOr(0);
+      fields.fields()->finalized_bytes += fs_->FileSize(FullPath(file)).ConsumeValueOr(0);
     }
 
     // If there exists an active file, it likely means that the process
@@ -131,14 +131,16 @@ ObservationStore::StoreStatus FileObservationStore::StoreObservation(
           << metadata->project_id() << "," << metadata->metric_id() << "), size=" << obs_size
           << ".";
 
-  size_t estimated_new_byte_count = fields->finalized_bytes + active_file->ByteCount() + obs_size;
+  size_t estimated_new_byte_count =
+      fields.fields()->finalized_bytes + active_file->ByteCount() + obs_size;
   if (estimated_new_byte_count > max_bytes_total_) {
     VLOG(4) << name_ << ": The observation store is full. estimated_new_byte_count="
             << estimated_new_byte_count << " > " << max_bytes_total_ << ".";
     return kStoreFull;
   }
 
-  if (!fields->metadata_written || metadata_str != fields->last_written_metadata) {
+  if (!fields.fields()->metadata_written ||
+      metadata_str != fields.fields()->last_written_metadata) {
     VLOG(5) << name_ << ": Writing observation metadata.";
     FileObservationStoreRecord stored_metadata;
     stored_metadata.mutable_meta_data()->Swap(metadata.get());
@@ -146,8 +148,8 @@ ObservationStore::StoreStatus FileObservationStore::StoreObservation(
       LOG(WARNING) << name_ << ": Unable to write metadata to `" << active_file_name_ << "`";
       return kWriteFailed;
     }
-    fields->metadata_written = true;
-    fields->last_written_metadata = metadata_str;
+    fields.fields()->metadata_written = true;
+    fields.fields()->last_written_metadata = metadata_str;
   }
 
   FileObservationStoreRecord stored_message;
@@ -186,12 +188,12 @@ bool FileObservationStore::FinalizeActiveFile(
   auto &f = *fields;
 
   // Close the current file (if it is open).
-  f->active_file = nullptr;
-  if (f->active_ostream && f->active_ostream->is_open()) {
-    f->active_ostream->close();
-    f->active_ostream = nullptr;
+  f.fields()->active_file = nullptr;
+  if (f.fields()->active_ostream && f.fields()->active_ostream->is_open()) {
+    f.fields()->active_ostream->close();
+    f.fields()->active_ostream = nullptr;
   }
-  f->metadata_written = false;
+  f.fields()->metadata_written = false;
 
   auto filesize = fs_->FileSize(active_file_name_);
   if (filesize.ok()) {
@@ -210,7 +212,7 @@ bool FileObservationStore::FinalizeActiveFile(
     return false;
   }
 
-  f->finalized_bytes += fs_->FileSize(new_name).ConsumeValueOr(0);
+  f.fields()->finalized_bytes += fs_->FileSize(new_name).ConsumeValueOr(0);
   return true;
 }
 
@@ -244,18 +246,18 @@ google::protobuf::io::OstreamOutputStream *FileObservationStore::GetActiveFile(
     util::ProtectedFields<Fields>::LockedFieldsPtr *fields) {
   auto &f = *fields;
 
-  if (f->active_file == nullptr) {
-    f->active_ostream = fs_->Ostream(active_file_name_);
-    if (!f->active_ostream->is_open()) {
+  if (f.fields()->active_file == nullptr) {
+    f.fields()->active_ostream = fs_->Ostream(active_file_name_);
+    if (!f.fields()->active_ostream->is_open()) {
       LOG_FIRST_N(ERROR, 10) << "Failed to open file. (Perhaps the disk is full): "
                              << active_file_name_ << " (" << std::strerror(errno) << ")";
       return nullptr;
     }
 
-    f->active_file = std::make_unique<google::protobuf::io::OstreamOutputStream>(
-        f->active_ostream.get(), output_block_size_);
+    f.fields()->active_file = std::make_unique<google::protobuf::io::OstreamOutputStream>(
+        f.fields()->active_ostream.get(), output_block_size_);
   }
-  return f->active_file.get();
+  return f.fields()->active_file.get();
 }
 
 void FileObservationStore::SetOutputBlockSize(int size) { output_block_size_ = size; }
@@ -277,7 +279,7 @@ StatusOr<std::string> FileObservationStore::GetOldestFinalizedFile(
 
   std::string found_file_name;
   for (const auto &file : ListFinalizedFiles()) {
-    if (f->files_taken.find(file) == f->files_taken.end()) {
+    if (f.fields()->files_taken.find(file) == f.fields()->files_taken.end()) {
       if (found_file_name.empty()) {
         found_file_name = file;
       } else {
@@ -305,7 +307,7 @@ std::unique_ptr<ObservationStore::EnvelopeHolder> FileObservationStore::TakeNext
 
   auto oldest_file_name_or = GetOldestFinalizedFile(&fields);
   if (!oldest_file_name_or.ok()) {
-    if (!fields->active_file || fields->active_file->ByteCount() == 0) {
+    if (!fields.fields()->active_file || fields.fields()->active_file->ByteCount() == 0) {
       // Active file isn't open or is empty. Return nullptr.
       return nullptr;
     }
@@ -320,8 +322,8 @@ std::unique_ptr<ObservationStore::EnvelopeHolder> FileObservationStore::TakeNext
   }
 
   auto oldest_file_name = oldest_file_name_or.ConsumeValueOrDie();
-  fields->files_taken.insert(oldest_file_name);
-  fields->finalized_bytes -= fs_->FileSize(FullPath(oldest_file_name)).ConsumeValueOr(0);
+  fields.fields()->files_taken.insert(oldest_file_name);
+  fields.fields()->finalized_bytes -= fs_->FileSize(FullPath(oldest_file_name)).ConsumeValueOr(0);
   return std::make_unique<FileEnvelopeHolder>(fs_.get(), root_directory_, oldest_file_name);
 }
 
@@ -332,18 +334,18 @@ void FileObservationStore::ReturnEnvelopeHolder(
 
   auto fields = protected_fields_.lock();
   for (const auto &file_name : env->file_names()) {
-    fields->files_taken.erase(file_name);
-    fields->finalized_bytes += fs_->FileSize(FullPath(file_name)).ConsumeValueOr(0);
+    fields.fields()->files_taken.erase(file_name);
+    fields.fields()->finalized_bytes += fs_->FileSize(FullPath(file_name)).ConsumeValueOr(0);
   }
   env->clear();
 }
 
 size_t FileObservationStore::Size() const {
   auto fields = protected_fields_.const_lock();
-  auto bytes = fields->finalized_bytes;
+  auto bytes = fields.fields()->finalized_bytes;
   VLOG(4) << name_ << "::Size(): finalized_bytes=" << bytes;
-  if (fields->active_file) {
-    bytes += fields->active_file->ByteCount();
+  if (fields.fields()->active_file) {
+    bytes += fields.fields()->active_file->ByteCount();
   } else {
     VLOG(4) << name_ << "::Size(): there is no active file.";
   }
