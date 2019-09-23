@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8f536c5_40e7a251",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-09-23T21:28:55Z",
+      "side": 1,
+      "message": "nit: remove extra whitespace on previous line, and move this line two spaces left to align with the other case statements",
+      "revId": "0be7262e8049976ad6547d1307b401b661343b0f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
