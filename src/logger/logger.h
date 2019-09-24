@@ -12,7 +12,7 @@
 
 #include "src/lib/util/clock.h"
 #include "src/logger/encoder.h"
-#include "src/logger/event_aggregator.h"
+#include "src/local_aggregation/event_aggregator.h"
 #include "src/logger/internal_metrics.h"
 #include "src/logger/internal_metrics_config.cb.h"
 #include "src/logger/logger_interface.h"

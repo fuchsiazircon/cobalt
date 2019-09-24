@@ -11,7 +11,7 @@
 #include <vector>
 
 #include "src/logger/encoder.h"
-#include "src/logger/event_aggregator.h"
+#include "src/local_aggregation/event_aggregator.h"
 #include "src/logger/event_record.h"
 #include "src/logger/observation_writer.h"
 #include "src/logger/project_context.h"
