@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "1a421ca5_71bafdb7",
+        "filename": "src/logger/logger.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-24T17:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d417acd1_0eb78db5",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 28
+      },
+      "revId": "e1ca6454a7cbaf65c2c38d79d3353f34cc1e2847",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cef2ffe9_396b6273",
         "filename": "src/logger/logger_test.cc",
         "patchSetId": 15
