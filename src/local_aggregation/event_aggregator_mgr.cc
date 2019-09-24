@@ -1,8 +1,12 @@
-// Copyright 2019 The Fuchsia Authors. All rights reserved.
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/local_aggregation/event_aggregator_mgr.h"
+#include <algorithm>
+#include <map>
+#include <string>
+#include <utility>
+#include <vector>
 
 #include "src/lib/util/datetime_util.h"
 
@@ -13,8 +17,9 @@ using logger::Status;
 using util::ConsistentProtoStore;
 using util::TimeToDayIndex;
 
-EventAggregatorManager::EventAggregatorManager(const logger::Encoder* encoder,
-                                               const logger::ObservationWriter* observation_writer,
+
+EventAggregatorManager::EventAggregatorManager(const Encoder* encoder,
+                                               const ObservationWriter* observation_writer,
                                                ConsistentProtoStore* local_aggregate_proto_store,
                                                ConsistentProtoStore* obs_history_proto_store,
                                                const size_t backfill_days,
@@ -29,10 +34,28 @@ EventAggregatorManager::EventAggregatorManager(const logger::Encoder* encoder,
       std::make_unique<AggregateStore>(encoder, observation_writer, local_aggregate_proto_store,
                                        obs_history_proto_store, backfill_days);
   event_aggregator_ = std::make_unique<EventAggregator>(aggregate_store_.get());
+
+  CHECK_LE(aggregate_backup_interval.count(), generate_obs_interval.count())
+      << "aggregate_backup_interval must be less than or equal to "
+         "generate_obs_interval";
+  CHECK_LE(aggregate_backup_interval.count(), gc_interval.count())
+      << "aggregate_backup_interval must be less than or equal to gc_interval";
+  CHECK_LE(backfill_days, kMaxAllowedBackfillDays)
+      << "backfill_days must be less than or equal to " << kMaxAllowedBackfillDays;
+  aggregate_backup_interval_ = aggregate_backup_interval;
+  generate_obs_interval_ = generate_obs_interval;
+  gc_interval_ = gc_interval;
+  backfill_days_ = backfill_days;
+
+  steady_clock_ = std::make_unique<SteadyClock>();
+
+  aggregate_store_ =
+      make_unique<AggregateStore>(local_aggregate_proto_store, obs_history_proto_store);
+  event_aggregator_ = make_unique<EventAggregator>(aggregate_store_->get());
 }
 
 void EventAggregatorManager::Start(std::unique_ptr<util::SystemClockInterface> clock) {
-  auto locked = protected_worker_thread_controller_.lock();
+  auto locked = protected_shutdown_flag_.lock();
   locked->shut_down = false;
   std::thread t(std::bind(
       [this](std::unique_ptr<util::SystemClockInterface>& clock) { this->Run(std::move(clock)); },
@@ -79,6 +102,7 @@ void EventAggregatorManager::Run(std::unique_ptr<util::SystemClockInterface> sys
       return locked->shut_down;
     });
     aggregate_store_->BackUpLocalAggregateStore();
+
     // If the worker thread was woken up by a shutdown request, exit.
     // Otherwise, complete any scheduled Observation generation and garbage
     // collection.
@@ -102,6 +126,7 @@ void EventAggregatorManager::DoScheduledTasks(std::chrono::system_clock::time_po
   uint32_t min_allowed_day_index = kMaxAllowedAggregationDays + backfill_days_;
   bool skip_tasks =
       (yesterday_utc < min_allowed_day_index || yesterday_local_time < min_allowed_day_index);
+
   if (steady_time >= next_generate_obs_) {
     next_generate_obs_ += generate_obs_interval_;
     if (skip_tasks) {

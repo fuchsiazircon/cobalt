@@ -35,6 +35,7 @@ class EventAggregator {
   // aggregate_store: an AggregateStore, which is used to store the local aggregations.
   explicit EventAggregator(AggregateStore* aggregate_store);
 
+
   // Updates the EventAggregator's view of the Cobalt metric and report
   // registry.
   //
@@ -84,13 +85,13 @@ class EventAggregator {
   // not found in the LocalAggregateStore, or if the Event wrapped by
   // EventRecord is not of the expected type.
   //
-  // AddCountEvent: |event_record| should wrap a CountEvent.
+  // LogCountEvent: |event_record| should wrap a CountEvent.
   logger::Status AddCountEvent(uint32_t report_id, const logger::EventRecord& event_record);
-  // AddElapsedTimeEvent: |event_record| should wrap an ElapsedTimeEvent.
+  // LogElapsedTimeEvent: |event_record| should wrap an ElapsedTimeEvent.
   logger::Status AddElapsedTimeEvent(uint32_t report_id, const logger::EventRecord& event_record);
-  // AddFrameRateEvent: |event_record| should wrap a FrameRateEvent.
+  // LogFrameRateEvent: |event_record| should wrap a FrameRateEvent.
   logger::Status AddFrameRateEvent(uint32_t report_id, const logger::EventRecord& event_record);
-  // AddMemoryUsageEvent: |event_record| should wrap a MemoryUsageEvent.
+  // LogMemoryUsageEvent: |event_record| should wrap a MemoryUsageEvent.
   logger::Status AddMemoryUsageEvent(uint32_t report_id, const logger::EventRecord& event_record);
 
  private:

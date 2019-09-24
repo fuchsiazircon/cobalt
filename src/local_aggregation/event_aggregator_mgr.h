@@ -17,8 +17,15 @@
 #include "src/local_aggregation/event_aggregator.h"
 #include "src/local_aggregation/local_aggregation.pb.h"
 #include "src/logger/encoder.h"
+#include "src/logger/event_record.h"
+#include "src/logger/local_aggregation.pb.h"
 #include "src/logger/observation_writer.h"
 #include "src/logger/status.h"
+#include "src/logging.h"
+#include "src/pb/event.pb.h"
+#include "src/pb/observation2.pb.h"
+#include "src/registry/metric_definition.pb.h"
+#include "src/registry/report_definition.pb.h"
 
 namespace cobalt {
 
@@ -47,42 +54,53 @@ namespace local_aggregation {
 // for any windows of interest in the future.
 class EventAggregatorManager {
  public:
-  // Constructs a class to manage local aggregation and provide EventAggregators.
+  // Maximum value of |backfill_days| allowed by the constructor.
+  static const size_t kMaxAllowedBackfillDays = 1000;
+  // GenerateObservations() ignores all aggregation window sizes larger than
+  // this value.
+  static const uint32_t kMaxAllowedAggregationWindowSize = 365;
+
+  // Constructs an EventAggregator.
   //
-  // An EventAggregator maintains daily aggregates of Events in a LocalAggregateStore, uses an
-  // Encoder to generate Observations for rolling windows ending on a specified day index, and
-  // writes the Observations to an ObservationStore using an ObservationWriter.
+  // An EventAggregator maintains daily aggregates of Events in a
+  // LocalAggregateStore, uses an Encoder to generate Observations for rolling
+  // windows ending on a specified day index, and writes the Observations to
+  // an ObservationStore using an ObservationWriter.
   //
   // encoder: the singleton instance of an Encoder on the system.
   //
-  // local_aggregate_proto_store: A ConsistentProtoStore to be used by the EventAggregator to store
-  // snapshots of its in-memory store of event aggregates.
+  // local_aggregate_proto_store: A ConsistentProtoStore to be used by the
+  // EventAggregator to store snapshots of its in-memory store of event
+  // aggregates.
   //
-  // obs_history_proto_store: A ConsistentProtoStore to be used by the EventAggregator to store
-  // snapshots of its in-memory history of generated Observations.
-  //
-  // backfill_days: the number of past days for which the EventAggregator generates and sends
-  // Observations, in addition to a requested day index. See the comment above
-  // EventAggregator::GenerateObservations for more detail. The constructor CHECK-fails if a value
-  // larger than |kEventAggregatorMaxAllowedBackfillDays| is passed.
-  //
-  // aggregate_backup_interval: the interval in seconds at which a snapshot of the in-memory store
-  // of event aggregates should be written to |local_aggregate_proto_store|.
-  //
-  // generate_obs_interval: the interval in seconds at which the EventAggregator should generate
+  // obs_history_proto_store: A ConsistentProtoStore to be used by the
+  // EventAggregator to store snapshots of its in-memory history of generated
   // Observations.
   //
-  // gc_interval: the interval in seconds at which the LocalAggregateStore should be
-  // garbage-collected.
+  // backfill_days: the number of past days for which the EventAggregator
+  // generates and sends Observations, in addition to a requested day index.
+  // See the comment above EventAggregator::GenerateObservations for more
+  // detail. The constructor CHECK-fails if a value larger than
+  // |kEventAggregatorMaxAllowedBackfillDays| is passed.
   //
-  // The constructor CHECK-fails if the value of |aggregate_backup_interval| is larger than either
-  // of |generate_obs_interval| or |gc_interval|. In practice, the value of
-  // |aggregate_backup_interval| should be small relative to the values of |generate_obs_interval|
-  // and |gc_interval|, since each of Observation generation and garbage collection will be done at
-  // the smallest multiple of |aggregate_backup_interval| which is greater than or equal to its
-  // specified interval.
-  EventAggregatorManager(const logger::Encoder* encoder,
-                         const logger::ObservationWriter* observation_writer,
+  // aggregate_backup_interval: the interval in seconds at which a snapshot of
+  // the in-memory store of event aggregates should be written to
+  // |local_aggregate_proto_store|.
+  //
+  // generate_obs_interval: the interval in seconds at which the
+  // EventAggregator should generate Observations.
+  //
+  // gc_interval: the interval in seconds at which the LocalAggregateStore
+  // should be garbage-collected.
+  //
+  // The constructor CHECK-fails if the value of |aggregate_backup_interval| is
+  // larger than either of |generate_obs_interval| or |gc_interval|. In
+  // practice, the value of |aggregate_backup_interval| should be small relative
+  // to the values of |generate_obs_interval| and |gc_interval|, since each of
+  // Observation generation and garbage collection will be done at the smallest
+  // multiple of |aggregate_backup_interval| which is greater than or equal to
+  // its specified interval.
+  EventAggregatorManager(const Encoder* encoder, const ObservationWriter* observation_writer,
                          util::ConsistentProtoStore* local_aggregate_proto_store,
                          util::ConsistentProtoStore* obs_history_proto_store,
                          size_t backfill_days = 0,
@@ -90,19 +108,17 @@ class EventAggregatorManager {
                          std::chrono::seconds generate_obs_interval = std::chrono::hours(1),
                          std::chrono::seconds gc_interval = std::chrono::hours(kHoursInADay));
 
-  // Shut down the worker thread before destructing the EventAggregatorManager.
+  // Shut down the worker thread before destructing the EventAggregator.
   ~EventAggregatorManager() { ShutDown(); }
 
   // Starts the worker thread.
   //
-  // |clock| The clock that should be used by the worker thread for scheduling tasks and determining
-  //         the current day and hour. On systems on which the clock may be initially inaccurate,
-  //         the caller should wait to invoke this method until after it is known that the clock is
+  // |clock| The clock that should be used by the worker thread for scheduling
+  //         tasks and determining the current day and hour. On systems on which
+  //         the clock may be initially inaccurate, the caller should wait to
+  //         invoke this method until after it is known that the clock is
   //         accurate.
   void Start(std::unique_ptr<util::SystemClockInterface> clock);
-
-  // Returns a pointer to an EventAggregator to be used for logging.
-  EventAggregator* GetEventAggregator() { return event_aggregator_.get(); }
 
  private:
   friend class TestEventAggregatorManager;
@@ -168,6 +184,7 @@ class EventAggregatorManager {
   std::chrono::steady_clock::time_point next_generate_obs_;
   std::chrono::steady_clock::time_point next_gc_;
   std::unique_ptr<util::SteadyClockInterface> steady_clock_;
+
 
   std::unique_ptr<AggregateStore> aggregate_store_;
   std::unique_ptr<EventAggregator> event_aggregator_;

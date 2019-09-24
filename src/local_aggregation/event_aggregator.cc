@@ -86,6 +86,9 @@ bool ValidateEventType(Event::TypeCase expected_event_type, const Event& event) 
 
 }  // namespace
 
+EventAggregator::EventAggregator(AggregateStore* aggregate_store)
+    : aggregate_store_(aggregate_store_) {}
+
 Status EventAggregator::AddUniqueActivesEvent(uint32_t report_id, const EventRecord& event_record) {
   auto* event = event_record.event();
   if (!ValidateEventType(Event::kOccurrenceEvent, *event)) {
@@ -100,6 +103,7 @@ Status EventAggregator::AddUniqueActivesEvent(uint32_t report_id, const EventRec
 Status EventAggregator::AddCountEvent(uint32_t report_id, const EventRecord& event_record) {
   auto* event = event_record.event();
   if (!ValidateEventType(Event::kCountEvent, *event)) {
+
     return kInvalidArguments;
   }
 
@@ -114,6 +118,7 @@ Status EventAggregator::AddCountEvent(uint32_t report_id, const EventRecord& eve
 Status EventAggregator::AddElapsedTimeEvent(uint32_t report_id, const EventRecord& event_record) {
   auto* event = event_record.event();
   if (!ValidateEventType(Event::kElapsedTimeEvent, *event)) {
+
     return kInvalidArguments;
   }
 
@@ -143,6 +148,7 @@ Status EventAggregator::AddFrameRateEvent(uint32_t report_id, const EventRecord&
 Status EventAggregator::AddMemoryUsageEvent(uint32_t report_id, const EventRecord& event_record) {
   auto* event = event_record.event();
   if (!ValidateEventType(Event::kMemoryUsageEvent, *event)) {
+
     return kInvalidArguments;
   }
 
@@ -154,4 +160,5 @@ Status EventAggregator::AddMemoryUsageEvent(uint32_t report_id, const EventRecor
       memory_usage_event.component(), config::PackEventCodes(memory_usage_event.event_code()),
       event->day_index(), memory_usage_event.bytes());
 }
+
 }  // namespace cobalt::local_aggregation
