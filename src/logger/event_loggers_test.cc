@@ -18,6 +18,7 @@
 #include "src/lib/util/encrypted_message_util.h"
 #include "src/local_aggregation/event_aggregator.h"
 #include "src/logger/encoder.h"
+#include "src/local_aggregation/event_aggregator.h"
 #include "src/logger/logger_test_utils.h"
 #include "src/logger/project_context.h"
 #include "src/logger/status.h"
