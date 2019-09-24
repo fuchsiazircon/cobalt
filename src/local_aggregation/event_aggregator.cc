@@ -260,6 +260,7 @@ Status EventAggregator::UpdateAggregationConfigs(const ProjectContext& project_c
   return kOK;
 }
 
+<<<<<<< Updated upstream
 Status EventAggregator::LogUniqueActivesEvent(uint32_t report_id, const EventRecord& event_record) {
   if (!event_record.event()->has_occurrence_event()) {
     LOG(ERROR) << "EventAggregator::LogUniqueActivesEvent can only "
@@ -399,6 +400,8 @@ Status EventAggregator::LogNumericEvent(const std::string& report_key, uint32_t 
   }
 }
 
+=======
+>>>>>>> Stashed changes
 Status EventAggregator::GenerateObservationsNoWorker(uint32_t final_day_index_utc,
                                                      uint32_t final_day_index_local) {
   if (worker_thread_.joinable()) {
