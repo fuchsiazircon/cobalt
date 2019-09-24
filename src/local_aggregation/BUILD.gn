@@ -24,8 +24,14 @@ proto_library("cobalt_local_aggregation_proto") {
 
 source_set("event_aggregator") {
   sources = [
+    "aggregate_store.cc",
+    "aggregate_store.h",
     "event_aggregator.cc",
     "event_aggregator.h",
+    "event_aggregator_mgr.cc",
+    "event_aggregator_mgr.h",
+    "observation_generator.cc",
+    "observation_generator.h",
   ]
 
   public_configs = [
