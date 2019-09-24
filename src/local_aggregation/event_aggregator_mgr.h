@@ -1,0 +1,149 @@
+// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef COBALT_SRC_LOCAL_AGGREGATION_EVENT_AGGREGATOR_MGR_H_
+#define COBALT_SRC_LOCAL_AGGREGATION_EVENT_AGGREGATOR_MGR_H_
+
+#include <condition_variable>
+#include <memory>
+#include <string>
+#include <thread>
+
+#include "src/lib/util/clock.h"
+#include "src/lib/util/consistent_proto_store.h"
+#include "src/lib/util/protected_fields.h"
+#include "src/logger/encoder.h"
+#include "src/logger/event_record.h"
+#include "src/logger/local_aggregation.pb.h"
+#include "src/logger/observation_writer.h"
+#include "src/logger/status.h"
+#include "src/logging.h"
+#include "src/pb/event.pb.h"
+#include "src/pb/observation2.pb.h"
+#include "src/registry/metric_definition.pb.h"
+#include "src/registry/report_definition.pb.h"
+
+namespace cobalt {
+namespace logger {
+
+const std::chrono::hours kOneDay(24);
+
+class EventAggregatorManager {
+ public:
+  // Maximum value of |backfill_days| allowed by the constructor.
+  static const size_t kMaxAllowedBackfillDays = 1000;
+  // GenerateObservations() ignores all aggregation window sizes larger than
+  // this value.
+  static const uint32_t kMaxAllowedAggregationWindowSize = 365;
+
+  // Constructs an EventAggregator.
+  //
+  // An EventAggregator maintains daily aggregates of Events in a
+  // LocalAggregateStore, uses an Encoder to generate Observations for rolling
+  // windows ending on a specified day index, and writes the Observations to
+  // an ObservationStore using an ObservationWriter.
+  //
+  // encoder: the singleton instance of an Encoder on the system.
+  //
+  // local_aggregate_proto_store: A ConsistentProtoStore to be used by the
+  // EventAggregator to store snapshots of its in-memory store of event
+  // aggregates.
+  //
+  // obs_history_proto_store: A ConsistentProtoStore to be used by the
+  // EventAggregator to store snapshots of its in-memory history of generated
+  // Observations.
+  //
+  // backfill_days: the number of past days for which the EventAggregator
+  // generates and sends Observations, in addition to a requested day index.
+  // See the comment above EventAggregator::GenerateObservations for more
+  // detail. The constructor CHECK-fails if a value larger than
+  // |kEventAggregatorMaxAllowedBackfillDays| is passed.
+  //
+  // aggregate_backup_interval: the interval in seconds at which a snapshot of
+  // the in-memory store of event aggregates should be written to
+  // |local_aggregate_proto_store|.
+  //
+  // generate_obs_interval: the interval in seconds at which the
+  // EventAggregator should generate Observations.
+  //
+  // gc_interval: the interval in seconds at which the LocalAggregateStore
+  // should be garbage-collected.
+  //
+  // The constructor CHECK-fails if the value of |aggregate_backup_interval| is
+  // larger than either of |generate_obs_interval| or |gc_interval|. In
+  // practice, the value of |aggregate_backup_interval| should be small relative
+  // to the values of |generate_obs_interval| and |gc_interval|, since each of
+  // Observation generation and garbage collection will be done at the smallest
+  // multiple of |aggregate_backup_interval| which is greater than or equal to
+  // its specified interval.
+  EventAggregatorManager(const Encoder* encoder, const ObservationWriter* observation_writer,
+                         util::ConsistentProtoStore* local_aggregate_proto_store,
+                         util::ConsistentProtoStore* obs_history_proto_store,
+                         size_t backfill_days = 0,
+                         std::chrono::seconds aggregate_backup_interval = std::chrono::minutes(1),
+                         std::chrono::seconds generate_obs_interval = std::chrono::hours(1),
+                         std::chrono::seconds gc_interval = kOneDay);
+
+  // Shut down the worker thread before destructing the EventAggregator.
+  ~EventAggregatorManager() { ShutDown(); }
+
+  // Starts the worker thread.
+  //
+  // |clock| The clock that should be used by the worker thread for scheduling
+  //         tasks and determining the current day and hour. On systems on which
+  //         the clock may be initially inaccurate, the caller should wait to
+  //         invoke this method until after it is known that the clock is
+  //         accurate.
+  void Start(std::unique_ptr<util::SystemClockInterface> clock);
+
+ private:
+  // Request that the worker thread shut down and wait for it to exit. The
+  // worker thread backs up the LocalAggregateStore before exiting.
+  void ShutDown();
+
+  // Main loop executed by the worker thread. The thread sleeps for
+  // |aggregate_backup_interval_| seconds or until notified of shutdown, then
+  // calls BackUpLocalAggregateStore(). If not notified of shutdown, calls
+  // DoScheduledTasks() and schedules the next occurrence of any completed
+  // tasks.
+  void Run(std::unique_ptr<util::SystemClockInterface> system_clock);
+
+  // Helper method called by Run(). If |next_generate_obs_| is less than or
+  // equal to |steady_time|, calls GenerateObservations() with the day index of
+  // the previous day from |system_time| in each of UTC and local time, and then
+  // backs up the history of generated Observations. If |next_gc_| is less than
+  // or equal to |steady_time|, calls GarbageCollect() with the day index of the
+  // previous day from |system_time| in each of UTC and local time and then
+  // backs up the LocalAggregateStore. In each case, an error is logged and
+  // execution continues if the operation fails.
+  void DoScheduledTasks(std::chrono::system_clock::time_point system_time,
+                        std::chrono::steady_clock::time_point steady_time);
+
+  // Sets the EventAggregator's SteadyClockInterface. Only for use in tests.
+  void SetSteadyClock(util::SteadyClockInterface* clock) { steady_clock_.reset(clock); }
+
+  struct ShutDownFlag {
+    bool shut_down = true;
+    std::condition_variable shutdown_notifier;
+  };
+
+  size_t backfill_days_ = 0;
+
+  std::thread worker_thread_;
+  util::ProtectedFields<ShutDownFlag> protected_shutdown_flag_;
+  std::chrono::seconds aggregate_backup_interval_;
+  std::chrono::seconds generate_obs_interval_;
+  std::chrono::seconds gc_interval_;
+  std::chrono::steady_clock::time_point next_generate_obs_;
+  std::chrono::steady_clock::time_point next_gc_;
+  std::unique_ptr<util::SteadyClockInterface> steady_clock_;
+
+  std::unique_ptr<AggregateStore> aggregate_store_;
+  std::unique_ptr<EventAggregator> event_aggregator_;
+};
+
+}  // namespace logger
+}  // namespace cobalt
+
+#endif  // COBALT_SRC_LOCAL_AGGREGATION_EVENT_AGGREGATOR_MGR_H_
