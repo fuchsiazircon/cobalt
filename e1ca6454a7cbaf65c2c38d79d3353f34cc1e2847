@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "67532a7c_0999e0d8",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-24T01:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ae5ea59_75a8366f",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 44
+      },
+      "revId": "e1ca6454a7cbaf65c2c38d79d3353f34cc1e2847",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9a80564_2db4b8dd",
         "filename": "src/logger/logger.cc",
         "patchSetId": 15
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2054a058_bc9d9874",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-24T01:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a80564_2db4b8dd",
+      "range": {
+        "startLine": 166,
+        "startChar": 48,
+        "endLine": 166,
+        "endChar": 50
+      },
+      "revId": "e1ca6454a7cbaf65c2c38d79d3353f34cc1e2847",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cba90a25_182b8e7b",
         "filename": "src/logger/logger.cc",
         "patchSetId": 15
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-23T23:54:15Z",
       "side": 1,
       "message": "Personally I think this is more readable, but it\u0027s up to you:\n\nauto undated_event_manager \u003d undated_event_manager_.lock();\nif (undated_event_manager) {\n    // do stuff\n}",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 52
+      },
+      "revId": "e1ca6454a7cbaf65c2c38d79d3353f34cc1e2847",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe8dc2ba_9f23a47e",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-24T01:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cba90a25_182b8e7b",
       "range": {
         "startLine": 167,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "bfd32f7c_e7122b83",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-24T01:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3431f46_adc54698",
+      "range": {
+        "startLine": 179,
+        "startChar": 7,
+        "endLine": 179,
+        "endChar": 13
+      },
+      "revId": "e1ca6454a7cbaf65c2c38d79d3353f34cc1e2847",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c0cd910_36f40010",
         "filename": "src/logger/logger.h",
         "patchSetId": 15
@@ -105,6 +201,30 @@
       "writtenOn": "2019-09-23T23:54:15Z",
       "side": 1,
       "message": "Could you document what should be passed if the clock is already accurate? Something like \"An expired pointer may [or should] be passed if the clock is already accurate.\"",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 28
+      },
+      "revId": "e1ca6454a7cbaf65c2c38d79d3353f34cc1e2847",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34faae1d_c32da469",
+        "filename": "src/logger/logger.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-24T01:05:03Z",
+      "side": 1,
+      "message": "I think the intention is that the other constructor is used if the clock is already accurate. This constructor is specifically \"for a Logger to use on systems where the clock may be inaccurate\". Should I update the documentation to better reflect that? Or did you have something else in mind?",
+      "parentUuid": "6c0cd910_36f40010",
       "range": {
         "startLine": 93,
         "startChar": 0,
@@ -134,6 +254,24 @@
     },
     {
       "key": {
+        "uuid": "cbee3b8c_a9a5365b",
+        "filename": "src/logger/logger_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-24T01:05:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cef2ffe9_396b6273",
+      "revId": "e1ca6454a7cbaf65c2c38d79d3353f34cc1e2847",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "733d7bc0_9605407e",
         "filename": "src/logger/logger_test.cc",
         "patchSetId": 15
@@ -145,6 +283,30 @@
       "writtenOn": "2019-09-23T23:54:15Z",
       "side": 1,
       "message": "Suggestion: add something like \"and redirection once the clock is accurate\" to distinguish this from the comment above",
+      "range": {
+        "startLine": 495,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 60
+      },
+      "revId": "e1ca6454a7cbaf65c2c38d79d3353f34cc1e2847",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6547ced_402da8f9",
+        "filename": "src/logger/logger_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-24T01:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "733d7bc0_9605407e",
       "range": {
         "startLine": 495,
         "startChar": 0,
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "9f4454b6_cd9bf8b7",
+        "filename": "src/logger/status.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-24T01:05:03Z",
+      "side": 1,
+      "message": "This file is no longer changing.",
+      "parentUuid": "f0ba76e1_ec01ae44",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "e1ca6454a7cbaf65c2c38d79d3353f34cc1e2847",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4a1cc40_49665fea",
         "filename": "src/logger/undated_event_manager.cc",
         "patchSetId": 15
@@ -191,6 +377,30 @@
       "writtenOn": "2019-09-23T23:54:15Z",
       "side": 1,
       "message": "Small suggestion: also log the project ID, and add \"project id: \" and \"metric id: \" before the IDs to make this easier to read in logs",
+      "range": {
+        "startLine": 45,
+        "startChar": 18,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "e1ca6454a7cbaf65c2c38d79d3353f34cc1e2847",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c56cd8ad_c790ce37",
+        "filename": "src/logger/undated_event_manager.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-24T01:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4a1cc40_49665fea",
       "range": {
         "startLine": 45,
         "startChar": 18,
@@ -223,6 +433,30 @@
       "revId": "e1ca6454a7cbaf65c2c38d79d3353f34cc1e2847",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b2dcd30_13a18abf",
+        "filename": "src/logger/undated_event_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-09-24T01:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c802febc_db3c9ee1",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 49
+      },
+      "revId": "e1ca6454a7cbaf65c2c38d79d3353f34cc1e2847",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
