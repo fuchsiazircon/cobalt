@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e6e9cf2_7a641f44",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-24T00:22:17Z",
+      "side": 1,
+      "message": "Could you take these lines out since this argument isn\u0027t being used?",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 58
+      },
+      "revId": "851fec2c959ae08918a26578fafb099e28fe6fcb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
