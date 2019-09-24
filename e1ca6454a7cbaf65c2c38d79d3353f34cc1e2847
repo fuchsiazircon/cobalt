@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "d417acd1_0eb78db5",
+        "filename": "src/logger/logger.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-24T16:56:40Z",
+      "side": 1,
+      "message": "I think something like this would be clearer:\n\"Constructor for a Logger when the clock is and will remain accurate\"\nand \"Constructor for a Logger when the clock is not yet accurate\"",
+      "parentUuid": "34faae1d_c32da469",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 28
+      },
+      "revId": "e1ca6454a7cbaf65c2c38d79d3353f34cc1e2847",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cef2ffe9_396b6273",
         "filename": "src/logger/logger_test.cc",
         "patchSetId": 15
