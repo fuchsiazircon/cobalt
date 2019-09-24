@@ -22,6 +22,30 @@
       "revId": "851fec2c959ae08918a26578fafb099e28fe6fcb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f15a8e9_defda8bd",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-09-24T00:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e6e9cf2_7a641f44",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 58
+      },
+      "revId": "851fec2c959ae08918a26578fafb099e28fe6fcb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
