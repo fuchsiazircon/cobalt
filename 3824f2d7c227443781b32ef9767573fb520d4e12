@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c1657084_d46887be",
+        "filename": "src/logger/event_loggers_test.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-09-25T23:36:07Z",
+      "side": 1,
+      "message": "I am hoping that during the refactor I can delete all the code in this SetUp method.",
+      "parentUuid": "366613e5_c14b48f2",
+      "range": {
+        "startLine": 1374,
+        "startChar": 1,
+        "endLine": 1374,
+        "endChar": 92
+      },
+      "revId": "3824f2d7c227443781b32ef9767573fb520d4e12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8cfdbf9_b484cc17",
         "filename": "src/logger/event_loggers_test.cc",
         "patchSetId": 25
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0cfbfd4d_0f90fdbe",
+        "filename": "src/logger/event_loggers_test.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-09-25T23:36:07Z",
+      "side": 1,
+      "message": "The Log* methods do a lot at the same time, so I wanted to check that the behavior is as expected on a smaller unit of work. This way the tests will be more finer grained and thus easier to debug.",
+      "parentUuid": "c8cfdbf9_b484cc17",
+      "range": {
+        "startLine": 1468,
+        "startChar": 0,
+        "endLine": 1468,
+        "endChar": 90
+      },
+      "revId": "3824f2d7c227443781b32ef9767573fb520d4e12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9777ba3a_31b4f117",
         "filename": "src/logger/test_registries/per_device_histogram_test_registry.yaml",
         "patchSetId": 25
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-25T23:23:22Z",
       "side": 1,
       "message": "Could you add an explicit aggregation_type to this report? It\u0027s not required yet (default is SUM) but it would be nice to start including it.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "3824f2d7c227443781b32ef9767573fb520d4e12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3c86835_e741a9b7",
+        "filename": "src/logger/test_registries/per_device_histogram_test_registry.yaml",
+        "patchSetId": 25
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-09-25T23:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9777ba3a_31b4f117",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -91,6 +163,30 @@
       "revId": "3824f2d7c227443781b32ef9767573fb520d4e12",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b96c499_bd47f238",
+        "filename": "src/logger/test_registries/per_device_histogram_test_registry.yaml",
+        "patchSetId": 25
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-09-25T23:36:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1263a61a_28405e55",
+      "range": {
+        "startLine": 56,
+        "startChar": 19,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "3824f2d7c227443781b32ef9767573fb520d4e12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
