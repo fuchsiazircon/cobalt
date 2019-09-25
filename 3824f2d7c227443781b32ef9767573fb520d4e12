@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "366613e5_c14b48f2",
+        "filename": "src/logger/event_loggers_test.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-25T23:23:22Z",
+      "side": 1,
+      "message": "Optional since you\u0027re only using this for tests of PerDeviceHistogram, but at some point this could be moved out of SetUp() and instead called from a SetUpFromMetrics() method (which also calls SetUp()) to make it easier to test event loggers with other locally aggregated report types.",
+      "range": {
+        "startLine": 1374,
+        "startChar": 1,
+        "endLine": 1374,
+        "endChar": 92
+      },
+      "revId": "3824f2d7c227443781b32ef9767573fb520d4e12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8cfdbf9_b484cc17",
+        "filename": "src/logger/event_loggers_test.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-25T23:23:22Z",
+      "side": 1,
+      "message": "I think it\u0027s more useful to test EventLogger\u0027s Log() method as a whole for a report type rather than the Maybe*() methods individually. How about using a FakeObservationStore in the EventLogger and TestEventAggregator constructors and inspecting its contents to make sure that no immediate observations were generated, and then (in the same test) checking that the correct number of local aggregates are in the store?",
+      "range": {
+        "startLine": 1468,
+        "startChar": 0,
+        "endLine": 1468,
+        "endChar": 90
+      },
+      "revId": "3824f2d7c227443781b32ef9767573fb520d4e12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9777ba3a_31b4f117",
+        "filename": "src/logger/test_registries/per_device_histogram_test_registry.yaml",
+        "patchSetId": 25
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-25T23:23:22Z",
+      "side": 1,
+      "message": "Could you add an explicit aggregation_type to this report? It\u0027s not required yet (default is SUM) but it would be nice to start including it.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "3824f2d7c227443781b32ef9767573fb520d4e12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1263a61a_28405e55",
+        "filename": "src/logger/test_registries/per_device_histogram_test_registry.yaml",
+        "patchSetId": 25
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-25T23:23:22Z",
+      "side": 1,
+      "message": "Did you mean for these (here and below) to be PER_DEVICE_NUMERIC_STATS instead of PER_DEVICE_HISTOGRAM? Looking at how they\u0027re used, I think you wanted PER_DEVICE_HISTOGRAM.",
+      "range": {
+        "startLine": 56,
+        "startChar": 19,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "3824f2d7c227443781b32ef9767573fb520d4e12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

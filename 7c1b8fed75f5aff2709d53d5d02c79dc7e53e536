@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c85fada0_9af24943",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-25T23:23:22Z",
+      "side": 1,
+      "message": "-\u003e GenerateObsFromNumericAggregates()",
+      "range": {
+        "startLine": 347,
+        "startChar": 29,
+        "endLine": 347,
+        "endChar": 67
+      },
+      "revId": "7c1b8fed75f5aff2709d53d5d02c79dc7e53e536",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

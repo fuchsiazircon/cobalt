@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cba2fbc3_ab0a09fe",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-25T23:23:22Z",
+      "side": 1,
+      "message": "-\u003e PerDeviceHistogramObservation",
+      "range": {
+        "startLine": 319,
+        "startChar": 37,
+        "endLine": 319,
+        "endChar": 73
+      },
+      "revId": "f3704bf47f1ba7a0f8b91d946c72206cc16bf69c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48d5775d_d185e44f",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-25T23:23:22Z",
+      "side": 1,
+      "message": "-\u003e observations",
+      "range": {
+        "startLine": 325,
+        "startChar": 5,
+        "endLine": 325,
+        "endChar": 33
+      },
+      "revId": "f3704bf47f1ba7a0f8b91d946c72206cc16bf69c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43a2da1_e7ef711b",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-25T23:23:22Z",
+      "side": 1,
+      "message": "-\u003e PerDeviceHistogramObservation",
+      "range": {
+        "startLine": 327,
+        "startChar": 52,
+        "endLine": 327,
+        "endChar": 88
+      },
+      "revId": "f3704bf47f1ba7a0f8b91d946c72206cc16bf69c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc86dc78_be9dc202",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-25T23:23:22Z",
+      "side": 1,
+      "message": "-\u003e GenerateObsFromNumericAggregates",
+      "range": {
+        "startLine": 339,
+        "startChar": 29,
+        "endLine": 339,
+        "endChar": 67
+      },
+      "revId": "f3704bf47f1ba7a0f8b91d946c72206cc16bf69c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
