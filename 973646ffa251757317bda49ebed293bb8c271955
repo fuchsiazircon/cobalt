@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d85c12d_a977c365",
+        "filename": "src/registry/cobalt_registry.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-26T23:50:52Z",
+      "side": 1,
+      "message": "Switch to new header please.",
+      "range": {
+        "startLine": 3,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 42
+      },
+      "revId": "973646ffa251757317bda49ebed293bb8c271955",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d32ef91_d8e13555",
+        "filename": "src/registry/cobalt_registry.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-26T23:50:52Z",
+      "side": 1,
+      "message": "Please fix.",
+      "range": {
+        "startLine": 49,
+        "startChar": 27,
+        "endLine": 49,
+        "endChar": 50
+      },
+      "revId": "973646ffa251757317bda49ebed293bb8c271955",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b09d96b_2a34ce26",
+        "filename": "src/registry/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-26T23:50:52Z",
+      "side": 1,
+      "message": "This is not true any more. This enum may be moved into report_definition.proto.",
+      "range": {
+        "startLine": 8,
+        "startChar": 56,
+        "endLine": 8,
+        "endChar": 77
+      },
+      "revId": "973646ffa251757317bda49ebed293bb8c271955",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22ded998_12a1c5b0",
+        "filename": "src/registry/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-26T23:50:52Z",
+      "side": 1,
+      "message": "I don\u0027t think we need the file common.proto. Firstly, everything else other than the histogram bucket config messages are only used by either a metric definition or a report definition but not both. Histogram buckets are used by both.\n\nBut we already have metric_definition.proto importing report_definition.proto. So let\u0027s just put the histogram stuff into report_definition.proto.",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 33
+      },
+      "revId": "973646ffa251757317bda49ebed293bb8c271955",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b95ede_d74a6ebc",
+        "filename": "src/registry/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-26T23:50:52Z",
+      "side": 1,
+      "message": "This can be moved into metric_definition.proto.",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 18
+      },
+      "revId": "973646ffa251757317bda49ebed293bb8c271955",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4ae1720_78707b74",
+        "filename": "src/registry/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-26T23:50:52Z",
+      "side": 1,
+      "message": "This can be moved into report_definition.proto.",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 27
+      },
+      "revId": "973646ffa251757317bda49ebed293bb8c271955",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
