@@ -143,6 +143,54 @@
     },
     {
       "key": {
+        "uuid": "bcb8e79d_b8971d40",
+        "filename": "src/logger/event_loggers_test.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-09-26T18:10:21Z",
+      "side": 1,
+      "message": "I think separating everything in the redesign will make it a lot easier to set up the test cases since we wouldn\u0027t have to initialize a lot of the things to begin with. An example is we would not need to initialize an Observation Encrypter or a project context for the event loggers since neither of those do anything the logger is in charge of.",
+      "parentUuid": "096da63b_9aa047cf",
+      "range": {
+        "startLine": 1468,
+        "startChar": 0,
+        "endLine": 1468,
+        "endChar": 90
+      },
+      "revId": "3824f2d7c227443781b32ef9767573fb520d4e12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bea2bdf1_0557bc75",
+        "filename": "src/logger/event_loggers_test.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-09-26T18:10:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efe9855d_8c3fe496",
+      "range": {
+        "startLine": 1468,
+        "startChar": 0,
+        "endLine": 1468,
+        "endChar": 37
+      },
+      "revId": "3824f2d7c227443781b32ef9767573fb520d4e12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9777ba3a_31b4f117",
         "filename": "src/logger/test_registries/per_device_histogram_test_registry.yaml",
         "patchSetId": 25
