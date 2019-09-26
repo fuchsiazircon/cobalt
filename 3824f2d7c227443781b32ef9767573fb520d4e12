@@ -96,6 +96,53 @@
     },
     {
       "key": {
+        "uuid": "096da63b_9aa047cf",
+        "filename": "src/logger/event_loggers_test.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-26T00:17:04Z",
+      "side": 1,
+      "message": "That makes sense, as long as the top-level Log method for each EventLogger subclass is tested somewhere (and that\u0027s already done in this file). It would be nice to eventually have some reusable test classes that take care of most of the setup, though.",
+      "parentUuid": "0cfbfd4d_0f90fdbe",
+      "range": {
+        "startLine": 1468,
+        "startChar": 0,
+        "endLine": 1468,
+        "endChar": 90
+      },
+      "revId": "3824f2d7c227443781b32ef9767573fb520d4e12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efe9855d_8c3fe496",
+        "filename": "src/logger/event_loggers_test.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-26T00:17:04Z",
+      "side": 1,
+      "message": "How about EventLoggersAddEventTest instead? Since the EventLoggers are handling events, not observations.",
+      "range": {
+        "startLine": 1468,
+        "startChar": 0,
+        "endLine": 1468,
+        "endChar": 37
+      },
+      "revId": "3824f2d7c227443781b32ef9767573fb520d4e12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9777ba3a_31b4f117",
         "filename": "src/logger/test_registries/per_device_histogram_test_registry.yaml",
         "patchSetId": 25

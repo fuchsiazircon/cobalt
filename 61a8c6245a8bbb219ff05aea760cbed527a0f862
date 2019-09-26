@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba5a9c0c_a25ac0ff",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-09-26T00:17:04Z",
+      "side": 1,
+      "message": "Search and replace \"GeneratePerDeviceNumericObservations\" -\u003e \"GenerateObsFromNumericAggregates\" to update comments",
+      "revId": "61a8c6245a8bbb219ff05aea760cbed527a0f862",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
