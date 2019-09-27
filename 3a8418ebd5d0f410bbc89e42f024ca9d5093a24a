@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c42d653d_003ac146",
+        "filename": "src/lib/util/protected_fields.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-27T00:24:47Z",
+      "side": 1,
+      "message": "Please say more. Why is it useful? What does it do for you? Why is it better to use this instead of a straight mutex?",
+      "range": {
+        "startLine": 13,
+        "startChar": 24,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "3a8418ebd5d0f410bbc89e42f024ca9d5093a24a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64ca0c92_fb33beb7",
+        "filename": "src/lib/util/protected_fields.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-27T00:24:47Z",
+      "side": 1,
+      "message": "I think it is great to have this example usage. But I would like to see more. Could you beef-up this example or have multiple examples. The main additional thing I think is missing is examples of holding the mutex for more than one line of code.\n\nAlso this comment is currently a comment on the BaseProtectedFields class. It seems like it should be a top-of-file comment.",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 10
+      },
+      "revId": "3a8418ebd5d0f410bbc89e42f024ca9d5093a24a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8478301_b48d8b1d",
+        "filename": "src/lib/util/protected_fields.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-27T00:24:47Z",
+      "side": 1,
+      "message": "Link?",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 21
+      },
+      "revId": "3a8418ebd5d0f410bbc89e42f024ca9d5093a24a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
