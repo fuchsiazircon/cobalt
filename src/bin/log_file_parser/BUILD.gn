@@ -1,0 +1,40 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+executable("log_file_parser") {
+  testonly = true
+
+  sources = [
+    "log_file_parser.cc",
+  ]
+
+  configs += [ "$cobalt_root/src/registry:proto_config" ]
+
+  public_deps = [
+    "$cobalt_root/src/logger",
+    "$cobalt_root/src/logger:encoder",
+    "$cobalt_root/src/logger:event_aggregator",
+    "$cobalt_root/src/logger:undated_event_manager",
+    "//third_party/gflags",
+    "//third_party/googletest:gtest",
+  ]
+  deps = [
+    "$cobalt_root/src/pb",
+    "$cobalt_root:registry",
+    "$cobalt_root/src:logging",
+    "$cobalt_root/src/lib/clearcut:curl_http_client",
+    "$cobalt_root/src/lib/util:clock",
+    "$cobalt_root/src/lib/util:datetime_util",
+    "$cobalt_root/src/lib/util:file_util",
+    "$cobalt_root/src/lib/util:posix_file_system",
+    "$cobalt_root/src/lib/util:proto_serialization",
+    "$cobalt_root/src/logger:project_context_factory",
+    "$cobalt_root/src/observation_store",
+    "$cobalt_root/src/uploader:shipping_manager",
+    "//third_party/abseil-cpp",
+    "//third_party/grpc:grpc++",
+    "//third_party/protobuf:protobuf_lite",
+    "//third_party/tink/cc/util:status",
+  ]
+}
