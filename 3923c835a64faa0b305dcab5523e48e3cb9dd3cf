@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0779034_c4507311",
+        "filename": "src/lib/util/protected_fields.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-30T16:59:29Z",
+      "side": 1,
+      "message": "How about a comment on the requirements for the three template parameters?",
+      "range": {
+        "startLine": 58,
+        "startChar": 10,
+        "endLine": 58,
+        "endChar": 52
+      },
+      "revId": "3923c835a64faa0b305dcab5523e48e3cb9dd3cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef90187c_ca61202b",
+        "filename": "src/lib/util/protected_fields.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-30T16:59:29Z",
+      "side": 1,
+      "message": "Confusing word choice in this context since this inherits from something called BaseProtectedFields. How about \"simple\" or \"primary\" or \"default\"?",
+      "range": {
+        "startLine": 126,
+        "startChar": 7,
+        "endLine": 126,
+        "endChar": 11
+      },
+      "revId": "3923c835a64faa0b305dcab5523e48e3cb9dd3cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

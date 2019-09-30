@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec4f16e9_fcea35a3",
+        "filename": "src/lib/util/protected_fields.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-30T16:59:29Z",
+      "side": 1,
+      "message": "Thank you for the additional examples. Can you please add one that shows\u0027s how to use this with condition variables? Also one that discusses RW locks.\n\nOne reason for me being picky about this is that because of the use of templates it is not going to be immediately obvious what services this .h file provides.",
+      "revId": "036714052dbddf9bac7f945af6e03e0a26a211de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b2bd5d_abe95c0b",
+        "filename": "src/lib/util/protected_fields_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-09-30T16:59:29Z",
+      "side": 1,
+      "message": "Can you add a test case that uses condition variables?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 4
+      },
+      "revId": "036714052dbddf9bac7f945af6e03e0a26a211de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
