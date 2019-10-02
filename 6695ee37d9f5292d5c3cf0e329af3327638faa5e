@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4d78ef7_4d5b2b28",
+        "filename": "src/uploader/shipping_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-10-02T20:57:59Z",
+      "side": 1,
+      "message": "Instead of adding clearcut destinations after constructing the object (which opens up the possibility of forgetting to do so), why don\u0027t we either\n\n1. Create a new ShippingManager which takes a vector of ShippingManagers and multiplexes to all of them.\n\n2. Have the constructor take a vector of ClearcutDestinations?\n\n3. Have 2 parallel arrays one of the encrypters, one for the log_source_id. (I like this last option a lot less, but it seems possible.)",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 0
+      },
+      "revId": "6695ee37d9f5292d5c3cf0e329af3327638faa5e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
