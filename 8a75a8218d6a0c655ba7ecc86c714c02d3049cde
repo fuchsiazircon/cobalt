@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4b990b5_3eed0940",
+        "filename": "src/lib/util/protected_fields.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-02T15:46:06Z",
+      "side": 1,
+      "message": "Is this really what we mean here? I would think we would want to say something like: \nVariables of this type are accessed using pointer syntax.\nwdyt?",
+      "range": {
+        "startLine": 94,
+        "startChar": 5,
+        "endLine": 94,
+        "endChar": 58
+      },
+      "revId": "8a75a8218d6a0c655ba7ecc86c714c02d3049cde",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13a27896_0fee7d80",
+        "filename": "src/lib/util/protected_fields.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-02T15:46:06Z",
+      "side": 1,
+      "message": "I don\u0027t understand what the purpose of this is. Can you please help me understand.\n\nHere is a general thought: I am questioning whether we should have any special support for condition variables at all including the need to implement the basic_lockable interface. That seems like it is orthogonal to the main purpose of this utility and makes it more complicated. I\u0027m not sure I fully understand why we have any special support for condition variables. Is it just that we don\u0027t want to expose the underlying mutex directly? If we were ok exposing the underlying mutex directly then we wouldn\u0027t need any special support for condition variables, right? What do you think about doing that?\n\nA related concern of mine is this: a comment within the documentation for condition_variables_any says \"If the lock is std::unique_lock, std::condition_variable may provide better performance.\"",
+      "range": {
+        "startLine": 116,
+        "startChar": 11,
+        "endLine": 116,
+        "endChar": 15
+      },
+      "revId": "8a75a8218d6a0c655ba7ecc86c714c02d3049cde",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a39da75c_3db1fee8",
+        "filename": "src/uploader/shipping_manager.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-02T15:46:06Z",
+      "side": 1,
+      "message": "Is this change necessary for this CL or could it be in your next CL?",
+      "range": {
+        "startLine": 197,
+        "startChar": 28,
+        "endLine": 197,
+        "endChar": 31
+      },
+      "revId": "8a75a8218d6a0c655ba7ecc86c714c02d3049cde",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
