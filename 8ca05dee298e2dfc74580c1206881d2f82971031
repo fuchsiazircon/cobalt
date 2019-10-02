@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b42af88_7b3cb277",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-02T14:56:20Z",
+      "side": 1,
+      "message": "It\u0027s possible we are not using this. Worth a check.",
+      "range": {
+        "startLine": 380,
+        "startChar": 8,
+        "endLine": 380,
+        "endChar": 25
+      },
+      "revId": "8ca05dee298e2dfc74580c1206881d2f82971031",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f313dbca_73392f68",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-02T14:56:20Z",
+      "side": 1,
+      "message": "Please replace this comment with an explanation that this is only used for custom metrics. This is confusing as is since the comment describes how metrics worked in Cobalt 0.1.",
+      "range": {
+        "startLine": 384,
+        "startChar": 3,
+        "endLine": 387,
+        "endChar": 41
+      },
+      "revId": "8ca05dee298e2dfc74580c1206881d2f82971031",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
