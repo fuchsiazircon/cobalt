@@ -22,6 +22,30 @@
       "revId": "6695ee37d9f5292d5c3cf0e329af3327638faa5e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a23f408f_614a2cdf",
+        "filename": "src/uploader/shipping_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-10-02T22:12:52Z",
+      "side": 1,
+      "message": "I don\u0027t think I made it clear in the CL description or code that this is a temporary solution to get us through the transition, and will then be removed. I updated the CL description and added TODO comments to that effect. With that in mind, here are the responses to your alternatives:\n\n1. This is too much work for a temporary solution.\n2. I think this is less easy to implement and later revert.\n3. Same as 2.",
+      "parentUuid": "f4d78ef7_4d5b2b28",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 0
+      },
+      "revId": "6695ee37d9f5292d5c3cf0e329af3327638faa5e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
