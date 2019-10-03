@@ -38,12 +38,12 @@
 #include "src/registry/report_definition.pb.h"
 #include "src/system_data/system_data.h"
 #include "src/uploader/shipping_manager.h"
+#include "src/uploader/upload_scheduler.h"
 #include "third_party/protobuf/src/google/protobuf/io/zero_copy_stream_impl.h"
 #include "third_party/statusor/statusor.h"
 
 namespace cobalt {
 
-using encoder::ClearcutV1ShippingManager;
 using google::protobuf::RepeatedPtrField;
 using logger::Encoder;
 using logger::EventAggregator;
@@ -61,6 +61,7 @@ using observation_store::MemoryObservationStore;
 using system_data::ClientSecret;
 using system_data::SystemData;
 using system_data::SystemDataInterface;
+using uploader::ClearcutV1ShippingManager;
 using util::ConsistentProtoStore;
 using util::EncryptedMessageMaker;
 using util::FakeValidatedClock;
@@ -470,8 +471,8 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(char* argv[]) {
     envelope_encrypter = EncryptedMessageMaker::MakeForObservations(key_value).ValueOrDie();
   }
 
-  std::unique_ptr<SystemDataInterface> system_data(
-      new SystemData("test_app", "", ReleaseStage::DEBUG));
+  std::unique_ptr<SystemDataInterface> system_data(new SystemData(
+      {.product_name = "test_app", .version = "", .release_stage = ReleaseStage::DEBUG}));
 
   auto observation_store = std::make_unique<MemoryObservationStore>(
       kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal);
@@ -485,12 +486,16 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(char* argv[]) {
   // automatically and it will send immediately in response to
   // RequestSendSoon().
   auto upload_scheduler =
-      encoder::UploadScheduler(encoder::UploadScheduler::kMaxSeconds, std::chrono::seconds(0));
+      uploader::UploadScheduler({.target_interval = uploader::UploadScheduler::kMaxSeconds,
+                                 .min_interval = std::chrono::seconds(0),
+                                 .initial_interval = uploader::UploadScheduler::kMaxSeconds});
   if (mode == TestApp::kAutomatic) {
     // In automatic mode, let the ShippingManager send to the Shuffler
     // every 10 seconds.
     const auto upload_interval = std::chrono::seconds(10);
-    upload_scheduler = encoder::UploadScheduler(upload_interval, std::chrono::seconds(1));
+    upload_scheduler = uploader::UploadScheduler({.target_interval = upload_interval,
+                                                  .min_interval = std::chrono::seconds(1),
+                                                  .initial_interval = upload_interval});
   }
   auto shipping_manager = std::make_unique<ClearcutV1ShippingManager>(
       upload_scheduler, observation_store.get(), envelope_encrypter.get(),

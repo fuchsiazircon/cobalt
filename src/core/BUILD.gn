@@ -1,0 +1,17 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+source_set("core") {
+  sources = [
+    "cobalt_core.cc",
+    "cobalt_core.h",
+  ]
+
+  deps = [
+    "$cobalt_root/src/observation_store",
+    "$cobalt_root/src/system_data",
+    "$cobalt_root/src/system_data:configuration_data",
+    "$cobalt_root/src/uploader:shipping_manager",
+  ]
+}
