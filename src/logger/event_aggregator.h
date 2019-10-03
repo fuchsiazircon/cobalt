@@ -106,6 +106,20 @@ class EventAggregator {
                   std::chrono::seconds generate_obs_interval = std::chrono::hours(1),
                   std::chrono::seconds gc_interval = kOneDay);
 
+  struct Config {
+    std::string local_aggregate_proto_store_path;
+    std::string obs_history_proto_store_path;
+
+    size_t backfill_days = 0;
+    std::chrono::seconds aggregate_backup_interval = std::chrono::minutes(1);
+    std::chrono::seconds generate_obs_interval = std::chrono::minutes(1);
+    std::chrono::seconds gc_interval = kOneDay;
+  };
+
+  EventAggregator(Config cfg,
+                  const std::function<std::unique_ptr<util::FileSystem>()>& make_file_system,
+                  const Encoder* encoder, const ObservationWriter* observation_writer);
+
   // Shut down the worker thread before destructing the EventAggregator.
   ~EventAggregator() { ShutDown(); }
 
@@ -191,6 +205,9 @@ class EventAggregator {
   friend class EventAggregatorTest;
   friend class EventAggregatorWorkerTest;
   friend class TestEventAggregator;
+
+  void Setup(size_t backfill_days, std::chrono::seconds aggregate_backup_interval,
+             std::chrono::seconds generate_obs_interval, std::chrono::seconds gc_interval);
 
   // Request that the worker thread shut down and wait for it to exit. The
   // worker thread backs up the LocalAggregateStore before exiting.
@@ -368,16 +385,16 @@ class EventAggregator {
   void SetSteadyClock(util::SteadyClockInterface* clock) { steady_clock_.reset(clock); }
 
   struct WorkerThreadController {
-   // Setting this value to true requests that the worker thread stop.
-   bool shut_down = true;
+    // Setting this value to true requests that the worker thread stop.
+    bool shut_down = true;
 
-   // Setting this value to true requests that the worker thread immediately perform its work rather than
-   // waiting for the next scheduled time to run. After the worker thread has completed its work, it
-   // will reset this value to false.
-   bool immediate_run_trigger = false;
+    // Setting this value to true requests that the worker thread immediately perform its work
+    // rather than waiting for the next scheduled time to run. After the worker thread has completed
+    // its work, it will reset this value to false.
+    bool immediate_run_trigger = false;
 
-   // Used to wait on to execute periodic EventAggregator tasks.
-   std::condition_variable_any shutdown_notifier;
+    // Used to wait on to execute periodic EventAggregator tasks.
+    std::condition_variable_any shutdown_notifier;
   };
 
   struct ShutDownFlag {
@@ -391,8 +408,15 @@ class EventAggregator {
 
   const Encoder* encoder_;
   const ObservationWriter* observation_writer_;
+
+  // These are populated if the EventAggregator is constructed using Config.
+  std::unique_ptr<util::ConsistentProtoStore> owned_local_aggregate_proto_store_;
+  std::unique_ptr<util::ConsistentProtoStore> owned_obs_history_proto_store_;
+
+  // Pointers to proto stores (may be owned above, or passed in)
   util::ConsistentProtoStore* local_aggregate_proto_store_;
   util::ConsistentProtoStore* obs_history_proto_store_;
+
   util::ProtectedFields<AggregateStoreFields> protected_aggregate_store_;
   // Not protected by a mutex. Should only be accessed by |worker_thread_|.
   AggregatedObservationHistoryStore obs_history_;
