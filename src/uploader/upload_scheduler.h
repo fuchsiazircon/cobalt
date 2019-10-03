@@ -7,7 +7,9 @@
 
 #include <chrono>
 
+#include "absl/base/macros.h"
 #include "src/logging.h"
+#include "third_party/abseil-cpp/absl/base/macros.h"
 
 namespace cobalt::uploader {
 
@@ -40,10 +42,20 @@ class UploadScheduler {
   //
   // REQUIRED:
   // 0 <= min_interval <= target_interval <= kMaxSeconds
+  ABSL_DEPRECATED("Use UploaderConfig")
   UploadScheduler(std::chrono::seconds target_interval, std::chrono::seconds min_interval,
                   std::chrono::seconds initial_interval);
 
+  ABSL_DEPRECATED("Use UploaderConfig")
   UploadScheduler(std::chrono::seconds target_interval, std::chrono::seconds min_interval);
+
+  struct Config {
+    std::chrono::seconds target_interval;
+    std::chrono::seconds min_interval;
+    std::chrono::seconds initial_interval;
+  };
+
+  explicit UploadScheduler(Config cfg);
 
   [[nodiscard]] std::chrono::seconds MinInterval() const { return min_interval_; }
   std::chrono::seconds Interval();
