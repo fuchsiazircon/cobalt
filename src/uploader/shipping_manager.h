@@ -27,8 +27,7 @@
 
 #include "grpc++/grpc++.h"
 
-namespace cobalt {
-namespace encoder {
+namespace cobalt::uploader {
 
 // ShippingManager is the client-side component of Cobalt responsible for
 // periodically sending Envelopes, encrypted to the Shuffler, from the device
@@ -217,7 +216,7 @@ class ClearcutV1ShippingManager : public ShippingManager {
       observation_store::ObservationStore* observation_store,
       util::EncryptedMessageMaker* encrypt_to_shuffler,
       std::unique_ptr<::clearcut::ClearcutUploader> clearcut,
-      int32_t log_source_id = config::defaultConfigurationData.GetLogSourceId(),
+      int32_t log_source_id = system_data::defaultConfigurationData.GetLogSourceId(),
       logger::LoggerInterface* internal_logger = nullptr,
       size_t max_attempts_per_upload = clearcut::kMaxRetries,
       std::string api_key = "cobalt-default-api-key");
@@ -279,7 +278,6 @@ class ClearcutV1ShippingManager : public ShippingManager {
   std::vector<ClearcutDestination> clearcut_destinations_;
 };
 
-}  // namespace encoder
-}  // namespace cobalt
+}  // namespace cobalt::uploader
 
 #endif  // COBALT_SRC_UPLOADER_SHIPPING_MANAGER_H_

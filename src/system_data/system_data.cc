@@ -11,7 +11,7 @@
 
 #include "src/logging.h"
 
-namespace cobalt::encoder {
+namespace cobalt::system_data {
 
 namespace {
 
@@ -92,10 +92,17 @@ void PopulateBoardName(SystemProfile* profile) {}
 
 SystemData::SystemData(const std::string& product_name, const std::string& board_name_suggestion,
                        ReleaseStage release_stage, const std::string& version)
-    : release_stage_(release_stage) {
-  system_profile_.set_product_name(product_name);
-  system_profile_.set_board_name(board_name_suggestion);
-  system_profile_.set_system_version(version);
+    : SystemData({
+          .product_name = product_name,
+          .board_name_suggestion = board_name_suggestion,
+          .version = version,
+          .release_stage = release_stage,
+      }) {}
+
+SystemData::SystemData(SystemData::Config cfg) : release_stage_(cfg.release_stage) {
+  system_profile_.set_product_name(cfg.product_name);
+  system_profile_.set_board_name(cfg.board_name_suggestion);
+  system_profile_.set_system_version(std::move(cfg.version));
   SetChannel("<unset>");
   PopulateSystemProfile();
 }
@@ -136,4 +143,4 @@ void SystemData::PopulateSystemProfile() {
   PopulateBoardName(&system_profile_);
 }
 
-}  // namespace cobalt::encoder
+}  // namespace cobalt::system_data
