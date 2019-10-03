@@ -32,8 +32,10 @@ source_set("system_data") {
   ]
   configs += [ "$cobalt_root:cobalt_config" ]
   deps = [
+    "$cobalt_root/src:cobalt_config",
     "$cobalt_root/src:logging",
     "//third_party/abseil-cpp",
+    "//third_party/abseil-cpp/absl/base:core_headers",
     "//third_party/abseil-cpp/absl/synchronization",
   ]
   public_deps = [

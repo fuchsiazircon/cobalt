@@ -11,12 +11,13 @@
 #include <utility>
 #include <vector>
 
+#include "src/cobalt_config.h"
 #include "src/pb/observation_batch.pb.h"
 #include "src/registry/metric_definition.pb.h"
+#include "third_party/abseil-cpp/absl/base/macros.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
 
-namespace cobalt {
-namespace encoder {
+namespace cobalt::encoder {
 
 // An abstraction of the interface to SystemData that allows mocking in
 // tests.
@@ -59,8 +60,11 @@ class SystemData : public SystemDataInterface {
   // |version|: The version of the running system. The use of this field is
   // system-specific. For example on Fuchsia a possible value for |version| is
   // "20190220_01_RC00".
+  ABSL_DEPRECATED("Use SystemDataConfig")
   SystemData(const std::string& product_name, const std::string& board_name_suggestion,
              ReleaseStage release_stage, const std::string& version = "");
+
+  explicit SystemData(logger::SystemDataConfig cfg);
 
   ~SystemData() override = default;
 
@@ -98,7 +102,6 @@ class SystemData : public SystemDataInterface {
   ReleaseStage release_stage_;
 };
 
-}  // namespace encoder
-}  // namespace cobalt
+}  // namespace cobalt::encoder
 
 #endif  // COBALT_SRC_SYSTEM_DATA_SYSTEM_DATA_H_
