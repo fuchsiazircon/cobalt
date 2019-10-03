@@ -45,6 +45,21 @@ ShippingManager::ShippingManager(const UploadScheduler& upload_scheduler,
       next_scheduled_send_time_(std::chrono::system_clock::now() + upload_scheduler_.Interval()),
       protected_fields_(observation_store) {}
 
+std::unique_ptr<ShippingManager> ShippingManager::MakeShippingManager(
+    ShippingManager::Config cfg, ObservationStore* observation_store,
+    util::EncryptedMessageMaker* encrypt_to_analyzer) {
+  if (cfg.use_local_shipping_manager) {
+    return std::make_unique<LocalShippingManager>(observation_store, cfg.local_log_file_path,
+                                                  std::move(cfg.local_log_file_system));
+  } else {
+    return std::make_unique<ClearcutV1ShippingManager>(
+        UploadScheduler(cfg.upload_target_interval, cfg.upload_min_interval,
+                        cfg.upload_initial_interval),
+        observation_store, encrypt_to_analyzer, std::move(cfg.clearcut_uploader), nullptr,
+        cfg.clearcut_max_retries, cfg.api_key);
+  }
+}
+
 ShippingManager::~ShippingManager() {
   if (!worker_thread_.joinable()) {
     return;

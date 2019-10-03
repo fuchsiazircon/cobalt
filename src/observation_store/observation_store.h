@@ -17,6 +17,8 @@
 #include "src/pb/envelope.pb.h"
 #include "src/pb/observation.pb.h"
 #include "src/pb/observation_batch.pb.h"
+#include "third_party/abseil-cpp/absl/base/macros.h"
+#include "third_party/cobalt/src/lib/util/file_system.h"
 
 namespace cobalt {
 namespace observation_store {
@@ -135,8 +137,8 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // REQUIRED:
   // 0 <= max_bytes_per_observation <= max_bytes_per_envelope <= max_bytes_total
   // 0 <= max_bytes_per_envelope
-  explicit ObservationStore(size_t max_bytes_per_observation, size_t max_bytes_per_envelope,
-                            size_t max_bytes_total);
+  ObservationStore(size_t max_bytes_per_observation, size_t max_bytes_per_envelope,
+                   size_t max_bytes_total);
 
   ~ObservationStore() override = default;
 

@@ -51,7 +51,9 @@ source_set("event_aggregator_mgr") {
     "$cobalt_root/src/lib/util:clock",
     "$cobalt_root/src/lib/util:consistent_proto_store",
     "$cobalt_root/src/lib/util:datetime_util",
+    "$cobalt_root/src/lib/util:file_system",
     "$cobalt_root/src/logger:encoder",
+"$cobalt_root/src/core:config",
     "$cobalt_root/src/logger:observation_writer",
     "$cobalt_root/src/logger:status",
   ]

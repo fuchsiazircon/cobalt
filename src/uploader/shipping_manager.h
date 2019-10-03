@@ -25,6 +25,7 @@
 #include "src/observation_store/observation_store_update_recipient.h"
 #include "src/system_data/configuration_data.h"
 #include "src/uploader/upload_scheduler.h"
+#include "third_party/cobalt/src/lib/util/file_system.h"
 
 #include "grpc++/grpc++.h"
 
@@ -67,6 +68,24 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   ShippingManager(const UploadScheduler& upload_scheduler,
                   observation_store::ObservationStore* observation_store,
                   util::EncryptedMessageMaker* encrypt_to_analyzer);
+
+  struct Config {
+    std::chrono::seconds upload_target_interval;
+    std::chrono::seconds upload_min_interval;
+    std::chrono::seconds upload_initial_interval;
+
+    bool use_local_shipping_manager;
+
+    std::string local_log_file_path;
+    std::unique_ptr<util::FileSystem> local_log_file_system;
+
+    std::unique_ptr<lib::clearcut::ClearcutUploader> clearcut_uploader;
+    size_t clearcut_max_retries;
+    std::string api_key;
+  };
+  static std::unique_ptr<ShippingManager> MakeShippingManager(
+      Config cfg, observation_store::ObservationStore* observation_store,
+      util::EncryptedMessageMaker* encrypt_to_analyzer);
 
   // The destructor will stop the worker thread and wait for it to stop
   // before exiting.

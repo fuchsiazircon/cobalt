@@ -16,7 +16,7 @@
 namespace cobalt::system_data {
 
 TEST(SystemDataTest, BasicTest) {
-  SystemData system_data("test_product", "", GA, "test_version");
+  SystemData system_data("test_product", "", ReleaseStage::GA, "test_version");
   EXPECT_NE(SystemProfile::UNKNOWN_OS, system_data.system_profile().os());
   EXPECT_NE(SystemProfile::UNKNOWN_ARCH, system_data.system_profile().arch());
   EXPECT_EQ(ReleaseStage::GA, system_data.release_stage());

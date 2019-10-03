@@ -7,7 +7,9 @@
 
 #include <chrono>
 
+#include "absl/base/macros.h"
 #include "src/logging.h"
+#include "third_party/abseil-cpp/absl/base/macros.h"
 
 namespace cobalt::uploader {
 
