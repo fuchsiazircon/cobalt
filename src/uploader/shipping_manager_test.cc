@@ -115,7 +115,7 @@ class ShippingManagerTest : public ::testing::Test {
 
  protected:
   void Init(std::chrono::seconds schedule_interval, std::chrono::seconds min_interval) {
-    UploadScheduler upload_scheduler(schedule_interval, min_interval);
+    UploadScheduler upload_scheduler(schedule_interval, min_interval, schedule_interval);
     auto http_client = std::make_unique<FakeHTTPClient>();
     http_client_ = http_client.get();
     shipping_manager_ = std::make_unique<ClearcutV1ShippingManager>(
@@ -150,7 +150,7 @@ class ShippingManagerTest : public ::testing::Test {
  protected:
   std::unique_ptr<ClearcutV1ShippingManager> shipping_manager_;
   FakeHTTPClient* http_client_ = nullptr;
-};
+};  // namespace cobalt::uploader
 
 // We construct a ShippingManager and destruct it without calling any methods.
 // This tests that the destructor requests that the worker thread terminate

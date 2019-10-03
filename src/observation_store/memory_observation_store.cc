@@ -35,7 +35,6 @@ ObservationStore::StoreStatus MemoryObservationStore::StoreObservation(
   }
 
   auto message = observation->mutable_encrypted();
-
   std::unique_lock<std::mutex> lock(envelope_mutex_);
 
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Attempted,

@@ -13,6 +13,7 @@
 
 #include "src/pb/observation_batch.pb.h"
 #include "src/registry/metric_definition.pb.h"
+#include "third_party/abseil-cpp/absl/base/macros.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
 
 namespace cobalt::system_data {
