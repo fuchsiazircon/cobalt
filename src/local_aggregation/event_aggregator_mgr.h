@@ -6,10 +6,12 @@
 #define COBALT_SRC_LOCAL_AGGREGATION_EVENT_AGGREGATOR_MGR_H_
 
 #include <condition_variable>
+#include <cstddef>
 #include <memory>
 #include <string>
 #include <thread>
 
+#include "src/core/cobalt_config.h"
 #include "src/lib/util/clock.h"
 #include "src/lib/util/consistent_proto_store.h"
 #include "src/lib/util/protected_fields.h"
@@ -57,14 +59,16 @@ class EventAggregatorManager {
   // and |gc_interval|, since each of Observation generation and garbage collection will be done at
   // the smallest multiple of |aggregate_backup_interval| which is greater than or equal to its
   // specified interval.
-  EventAggregatorManager(const logger::Encoder* encoder,
-                         const logger::ObservationWriter* observation_writer,
-                         util::ConsistentProtoStore* local_aggregate_proto_store,
-                         util::ConsistentProtoStore* obs_history_proto_store,
-                         size_t backfill_days = 0,
-                         std::chrono::seconds aggregate_backup_interval = std::chrono::minutes(1),
-                         std::chrono::seconds generate_obs_interval = std::chrono::hours(1),
-                         std::chrono::seconds gc_interval = std::chrono::hours(24));
+  EventAggregatorManager(
+      const logger::Encoder* encoder, const logger::ObservationWriter* observation_writer,
+      util::ConsistentProtoStore* local_aggregate_proto_store,
+      util::ConsistentProtoStore* obs_history_proto_store, size_t backfill_days = 0,
+      std::chrono::seconds aggregate_backup_interval = kDefaultAggregateBackupInterval,
+      std::chrono::seconds generate_obs_interval = kDefaultGenerateObsInterval,
+      std::chrono::seconds gc_interval = kDefaultGCInterval);
+
+  EventAggregatorManager(const core::CobaltConfig& cfg, const logger::Encoder* encoder,
+                         const logger::ObservationWriter* observation_writer);
 
   // Starts the worker thread.
   //
@@ -73,6 +77,12 @@ class EventAggregatorManager {
   //         the caller should wait to invoke this method until after it is known that the clock is
   //         accurate.
   void Start(std::unique_ptr<util::SystemClockInterface> clock);
+
+  // Resets the state of the local aggregator.
+  //
+  // TODO(pesk): also clear the contents of the ConsistentProtoStores if we
+  // implement a mode which uses them.
+  void Reset();
 
   // Returns a pointer to an EventAggregator to be used for logging.
   EventAggregator* GetEventAggregator() { return event_aggregator_.get(); }
@@ -85,6 +95,16 @@ class EventAggregatorManager {
     event_aggregator_->SetSteadyClock(clock);
   }
 
+  const logger::Encoder* encoder_;
+  const logger::ObservationWriter* observation_writer_;
+  size_t backfill_days_ = 0;
+
+  static const std::chrono::seconds kDefaultAggregateBackupInterval;
+  static const std::chrono::seconds kDefaultGenerateObsInterval;
+  static const std::chrono::seconds kDefaultGCInterval;
+
+  std::unique_ptr<util::ConsistentProtoStore> owned_local_aggregate_proto_store_;
+  std::unique_ptr<util::ConsistentProtoStore> owned_obs_history_proto_store_;
   std::unique_ptr<EventAggregator> event_aggregator_;
 };
 
