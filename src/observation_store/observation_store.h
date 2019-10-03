@@ -11,10 +11,12 @@
 #include <string>
 #include <vector>
 
+#include "src/cobalt_config.h"
 #include "src/logger/logger_interface.h"
 #include "src/pb/envelope.pb.h"
 #include "src/pb/observation.pb.h"
 #include "src/pb/observation_batch.pb.h"
+#include "third_party/abseil-cpp/absl/base/macros.h"
 
 namespace cobalt {
 namespace observation_store {
@@ -109,8 +111,11 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // REQUIRED:
   // 0 <= max_bytes_per_observation <= max_bytes_per_envelope <= max_bytes_total
   // 0 <= max_bytes_per_envelope
-  explicit ObservationStore(size_t max_bytes_per_observation, size_t max_bytes_per_envelope,
-                            size_t max_bytes_total);
+  ABSL_DEPRECATED("Use ObservationStoreConfig")
+  ObservationStore(size_t max_bytes_per_observation, size_t max_bytes_per_envelope,
+                   size_t max_bytes_total);
+
+  explicit ObservationStore(const logger::ObservationStoreConfig& cfg);
 
   ~ObservationStore() override = default;
 

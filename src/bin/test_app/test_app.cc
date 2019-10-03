@@ -38,6 +38,7 @@
 #include "src/registry/report_definition.pb.h"
 #include "src/system_data/system_data.h"
 #include "src/uploader/shipping_manager.h"
+#include "src/uploader/upload_scheduler.h"
 #include "third_party/protobuf/src/google/protobuf/io/zero_copy_stream_impl.h"
 #include "third_party/statusor/statusor.h"
 
@@ -485,12 +486,16 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(char* argv[]) {
   // automatically and it will send immediately in response to
   // RequestSendSoon().
   auto upload_scheduler =
-      encoder::UploadScheduler(encoder::UploadScheduler::kMaxSeconds, std::chrono::seconds(0));
+      encoder::UploadScheduler({.target_interval = encoder::UploadScheduler::kMaxSeconds,
+                                .min_interval = std::chrono::seconds(0),
+                                .initial_interval = encoder::UploadScheduler::kMaxSeconds});
   if (mode == TestApp::kAutomatic) {
     // In automatic mode, let the ShippingManager send to the Shuffler
     // every 10 seconds.
     const auto upload_interval = std::chrono::seconds(10);
-    upload_scheduler = encoder::UploadScheduler(upload_interval, std::chrono::seconds(1));
+    upload_scheduler = encoder::UploadScheduler({.target_interval = upload_interval,
+                                                 .min_interval = std::chrono::seconds(1),
+                                                 .initial_interval = upload_interval});
   }
   auto shipping_manager = std::make_unique<ClearcutV1ShippingManager>(
       upload_scheduler, observation_store.get(), envelope_encrypter.get(),
