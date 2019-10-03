@@ -27,6 +27,14 @@ MemoryObservationStore::MemoryObservationStore(size_t max_bytes_per_observation,
       finalized_envelopes_size_(0),
       internal_metrics_(logger::InternalMetrics::NewWithLogger(internal_logger)) {}
 
+MemoryObservationStore::MemoryObservationStore(const ObservationStore::Config& cfg,
+                                               logger::LoggerInterface* internal_logger)
+    : ObservationStore(cfg),
+      envelope_send_threshold_size_(size_t(kSendThresholdPercent * max_bytes_per_envelope_)),
+      current_envelope_(new EnvelopeMaker(max_bytes_per_observation_, max_bytes_per_envelope_)),
+      finalized_envelopes_size_(0),
+      internal_metrics_(logger::InternalMetrics::NewWithLogger(internal_logger)) {}
+
 ObservationStore::StoreStatus MemoryObservationStore::StoreObservation(
     std::unique_ptr<StoredObservation> observation, std::unique_ptr<ObservationMetadata> metadata) {
   if (!observation->has_encrypted()) {
@@ -35,7 +43,6 @@ ObservationStore::StoreStatus MemoryObservationStore::StoreObservation(
   }
 
   auto message = observation->mutable_encrypted();
-
   std::unique_lock<std::mutex> lock(envelope_mutex_);
 
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Attempted,
