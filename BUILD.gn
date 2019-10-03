@@ -22,6 +22,8 @@ config("cobalt_config") {
       "//zircon/system/ulib/syslog/include",
     ]
   }
+
+  visibility = [ "$cobalt_root:*" ]
 }
 
 metrics_registry("registry") {
