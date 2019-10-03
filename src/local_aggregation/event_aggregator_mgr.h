@@ -66,6 +66,21 @@ class EventAggregatorManager {
                          std::chrono::seconds generate_obs_interval = std::chrono::hours(1),
                          std::chrono::seconds gc_interval = std::chrono::hours(24));
 
+  struct Config {
+    size_t backfill_days = 0;
+    std::chrono::seconds aggregate_backup_interval = std::chrono::minutes(1);
+    std::chrono::seconds generate_obs_interval = std::chrono::hours(1);
+    std::chrono::seconds gc_interval = std::chrono::hours(24);
+
+    std::string local_aggregate_proto_store_path;
+    std::string obs_history_proto_store_path;
+  };
+
+  EventAggregatorManager(
+      Config config, const logger::Encoder* encoder,
+      const logger::ObservationWriter* observation_writer,
+      const std::function<std::unique_ptr<util::FileSystem>()>& make_file_system);
+
   // Starts the worker thread.
   //
   // |clock| The clock that should be used by the worker thread for scheduling tasks and determining
@@ -73,6 +88,12 @@ class EventAggregatorManager {
   //         the caller should wait to invoke this method until after it is known that the clock is
   //         accurate.
   void Start(std::unique_ptr<util::SystemClockInterface> clock);
+
+  // Resets the state of the local aggregator.
+  //
+  // TODO(pesk): also clear the contents of the ConsistentProtoStores if we
+  // implement a mode which uses them.
+  void Reset();
 
   // Returns a pointer to an EventAggregator to be used for logging.
   EventAggregator* GetEventAggregator() { return event_aggregator_.get(); }
@@ -85,6 +106,12 @@ class EventAggregatorManager {
     event_aggregator_->SetSteadyClock(clock);
   }
 
+  const logger::Encoder* encoder_;
+  const logger::ObservationWriter* observation_writer_;
+  const Config cfg_;
+
+  std::unique_ptr<util::ConsistentProtoStore> owned_local_aggregate_proto_store_;
+  std::unique_ptr<util::ConsistentProtoStore> owned_obs_history_proto_store_;
   std::unique_ptr<EventAggregator> event_aggregator_;
 };
 
