@@ -34,6 +34,7 @@ source_set("lib") {
   ]
   deps = [
     "$cobalt_root:registry",
+    "$cobalt_root/src/core",
     "$cobalt_root/src:logging",
     "$cobalt_root/src/lib/clearcut:curl_http_client",
     "$cobalt_root/src/lib/util:clock",
