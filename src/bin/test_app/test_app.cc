@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "gflags/gflags.h"
+#include "src/core/cobalt_core.h"
 #include "src/lib/clearcut/curl_http_client.h"
 #include "src/lib/statusor/statusor.h"
 #include "src/lib/util/clock.h"
@@ -39,6 +40,7 @@
 #include "src/registry/report_definition.pb.h"
 #include "src/system_data/system_data.h"
 #include "src/uploader/shipping_manager.h"
+#include "src/uploader/upload_scheduler.h"
 #include "third_party/protobuf/src/google/protobuf/io/zero_copy_stream_impl.h"
 
 namespace cobalt {
@@ -317,15 +319,9 @@ class RealLoggerFactory : public LoggerFactory {
  public:
   ~RealLoggerFactory() override = default;
 
-  RealLoggerFactory(std::unique_ptr<EncryptedMessageMaker> observation_encrypter,
-                    std::unique_ptr<EncryptedMessageMaker> envelope_encrypter,
+  RealLoggerFactory(std::unique_ptr<core::CobaltCore> cobalt_core,
                     std::unique_ptr<ProjectContextFactory> project_context_factory,
-                    std::string customer_name, std::string project_name,
-                    std::unique_ptr<MemoryObservationStore> observation_store,
-                    std::unique_ptr<ClearcutV1ShippingManager> shipping_manager,
-                    std::unique_ptr<ConsistentProtoStore> local_aggregate_proto_store,
-                    std::unique_ptr<ConsistentProtoStore> obs_history_proto_store,
-                    std::unique_ptr<SystemDataInterface> system_data);
+                    std::string customer_name, std::string project_name);
 
   std::unique_ptr<LoggerInterface> NewLogger(uint32_t day_index) override;
   size_t ObservationCount() override;
@@ -336,53 +332,23 @@ class RealLoggerFactory : public LoggerFactory {
   const ProjectContext* project_context() override { return project_context_.get(); }
 
  private:
-  std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
-  std::unique_ptr<EncryptedMessageMaker> envelope_encrypter_;
+  std::unique_ptr<core::CobaltCore> cobalt_core_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
   std::string customer_name_;
   std::string project_name_;
   std::unique_ptr<ProjectContext> project_context_;
-  std::unique_ptr<MemoryObservationStore> observation_store_;
-  std::unique_ptr<ClearcutV1ShippingManager> shipping_manager_;
-  std::unique_ptr<ConsistentProtoStore> local_aggregate_proto_store_;
-  std::unique_ptr<ConsistentProtoStore> obs_history_proto_store_;
-  std::unique_ptr<SystemDataInterface> system_data_;
-  std::unique_ptr<Encoder> encoder_;
-  std::unique_ptr<ObservationWriter> observation_writer_;
-  std::unique_ptr<EventAggregator> event_aggregator_;
-  std::shared_ptr<UndatedEventManager> undated_event_manager_;
   std::unique_ptr<FakeValidatedClock> validated_clock_;
   std::unique_ptr<SystemClockInterface> mock_clock_;
 };
 
-RealLoggerFactory::RealLoggerFactory(
-    std::unique_ptr<EncryptedMessageMaker> observation_encrypter,
-    std::unique_ptr<EncryptedMessageMaker> envelope_encrypter,
-    std::unique_ptr<ProjectContextFactory> project_context_factory, std::string customer_name,
-    std::string project_name, std::unique_ptr<MemoryObservationStore> observation_store,
-    std::unique_ptr<ClearcutV1ShippingManager> shipping_manager,
-    std::unique_ptr<ConsistentProtoStore> local_aggregate_proto_store,
-    std::unique_ptr<ConsistentProtoStore> obs_history_proto_store,
-    std::unique_ptr<SystemDataInterface> system_data)
-    : observation_encrypter_(std::move(observation_encrypter)),
-      envelope_encrypter_(std::move(envelope_encrypter)),
+RealLoggerFactory::RealLoggerFactory(std::unique_ptr<core::CobaltCore> cobalt_core,
+                                     std::unique_ptr<ProjectContextFactory> project_context_factory,
+                                     std::string customer_name, std::string project_name)
+    : cobalt_core_(std::move(cobalt_core)),
       project_context_factory_(std::move(project_context_factory)),
       customer_name_(std::move(customer_name)),
       project_name_(std::move(project_name)),
-      project_context_(project_context_factory_->NewProjectContext(customer_name_, project_name_)),
-      observation_store_(std::move(observation_store)),
-      shipping_manager_(std::move(shipping_manager)),
-      local_aggregate_proto_store_(std::move(local_aggregate_proto_store)),
-      obs_history_proto_store_(std::move(obs_history_proto_store)),
-      system_data_(std::move(system_data)) {
-  encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), system_data_.get());
-  observation_writer_ = std::make_unique<ObservationWriter>(
-      observation_store_.get(), shipping_manager_.get(), observation_encrypter_.get());
-  event_aggregator_ = std::make_unique<EventAggregator>(encoder_.get(), observation_writer_.get(),
-                                                        local_aggregate_proto_store_.get(),
-                                                        obs_history_proto_store_.get());
-  undated_event_manager_ = std::make_shared<UndatedEventManager>(
-      encoder_.get(), event_aggregator_.get(), observation_writer_.get(), system_data_.get());
+      project_context_(project_context_factory_->NewProjectContext(customer_name_, project_name_)) {
 }
 
 std::unique_ptr<LoggerInterface> RealLoggerFactory::NewLogger(uint32_t day_index) {
@@ -395,35 +361,35 @@ std::unique_ptr<LoggerInterface> RealLoggerFactory::NewLogger(uint32_t day_index
     mock_clock_ = std::make_unique<SystemClock>();
   }
   validated_clock_ = std::make_unique<FakeValidatedClock>(mock_clock_.get());
-  std::unique_ptr<Logger> logger = std::make_unique<Logger>(
-      project_context_factory_->NewProjectContext(customer_name_, project_name_), encoder_.get(),
-      event_aggregator_.get(), observation_writer_.get(), system_data_.get(),
-      validated_clock_.get(), undated_event_manager_);
-  return std::move(logger);
+
+  return cobalt_core_->MakeLogger(
+      project_context_factory_->NewProjectContext(customer_name_, project_name_));
 }
 
 size_t RealLoggerFactory::ObservationCount() {
-  return observation_store_->num_observations_added();
+  return cobalt_core_->observation_store()->num_observations_added();
 }
 
-void RealLoggerFactory::ResetObservationCount() { observation_store_->ResetObservationCounter(); }
+void RealLoggerFactory::ResetObservationCount() {
+  cobalt_core_->observation_store()->ResetObservationCounter();
+}
 
 // TODO(pesk): also clear the contents of the ConsistentProtoStores if we
 // implement a mode which uses them.
 void RealLoggerFactory::ResetLocalAggregation() {
-  event_aggregator_ = std::make_unique<EventAggregator>(encoder_.get(), observation_writer_.get(),
-                                                        local_aggregate_proto_store_.get(),
-                                                        obs_history_proto_store_.get());
+  cobalt_core_->event_aggregator_manager()->Reset();
 }
 
 bool RealLoggerFactory::GenerateAggregatedObservations(uint32_t day_index) {
-  return kOK == event_aggregator_->GenerateObservationsNoWorker(day_index);
+  return kOK == cobalt_core_->event_aggregator_manager()
+                    ->GetEventAggregator()
+                    ->GenerateObservationsNoWorker(day_index);
 }
 
 bool RealLoggerFactory::SendAccumulatedObservations() {
-  shipping_manager_->RequestSendSoon();
-  shipping_manager_->WaitUntilIdle(kDeadlinePerSendAttempt);
-  auto status = shipping_manager_->last_send_status();
+  cobalt_core_->shipping_manager()->RequestSendSoon();
+  cobalt_core_->shipping_manager()->WaitUntilIdle(kDeadlinePerSendAttempt);
+  auto status = cobalt_core_->shipping_manager()->last_send_status();
   return status.ok();
 }
 
@@ -470,41 +436,51 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(char* argv[]) {
     envelope_encrypter = EncryptedMessageMaker::MakeForObservations(key_value).ValueOrDie();
   }
 
-  std::unique_ptr<SystemDataInterface> system_data(
-      new SystemData("test_app", "", ReleaseStage::DEBUG));
-
-  auto observation_store = std::make_unique<MemoryObservationStore>(
-      kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal);
-  auto local_aggregate_proto_store = std::make_unique<ConsistentProtoStore>(
-      FLAGS_local_aggregate_backup_file, std::make_unique<PosixFileSystem>());
-  auto obs_history_proto_store = std::make_unique<ConsistentProtoStore>(
-      FLAGS_aggregated_obs_history_backup_file, std::make_unique<PosixFileSystem>());
+  system_data::SystemData::Config system_data_cfg = {
+      .product_name = "test_app", .version = "", .release_stage = ReleaseStage::DEBUG};
+  observation_store::ObservationStore::Config observation_store_cfg = {
+      .max_bytes_per_event = kMaxBytesPerObservation,
+      .max_bytes_per_envelope = kMaxBytesPerEnvelope,
+      .max_bytes_total = kMaxBytesTotal,
+      .use_memory_observation_store = true,
+  };
+  std::vector<core::CobaltCore::LogSource> log_sources;
+  log_sources.emplace_back(core::CobaltCore::LogSource(
+      system_data::defaultConfigurationData.GetLogSourceId(), std::move(envelope_encrypter)));
 
   // By using (kMaxSeconds, 0) here we are effectively putting the
   // ShippingDispatcher in manual mode. It will never send
   // automatically and it will send immediately in response to
   // RequestSendSoon().
-  auto upload_scheduler =
-      uploader::UploadScheduler(uploader::UploadScheduler::kMaxSeconds, std::chrono::seconds(0));
+  uploader::UploadScheduler::Config upload_scheduler_cfg = {
+      .target_interval = uploader::UploadScheduler::kMaxSeconds,
+      .min_interval = std::chrono::seconds(0),
+      .initial_interval = uploader::UploadScheduler::kMaxSeconds};
+
   if (mode == TestApp::kAutomatic) {
     // In automatic mode, let the ShippingManager send to the Shuffler
     // every 10 seconds.
     const auto upload_interval = std::chrono::seconds(10);
-    upload_scheduler = uploader::UploadScheduler(upload_interval, std::chrono::seconds(1));
+    upload_scheduler_cfg = {.target_interval = upload_interval,
+                            .min_interval = std::chrono::seconds(1),
+                            .initial_interval = upload_interval};
   }
-  auto shipping_manager = std::make_unique<ClearcutV1ShippingManager>(
-      upload_scheduler, observation_store.get(), envelope_encrypter.get(),
-      observation_encrypter.get(),
-      std::make_unique<lib::clearcut::ClearcutUploader>(
-          FLAGS_clearcut_endpoint, std::make_unique<lib::clearcut::CurlHTTPClient>()));
-  shipping_manager->Start();
 
-  std::unique_ptr<LoggerFactory> logger_factory(new internal::RealLoggerFactory(
-      std::move(observation_encrypter), std::move(envelope_encrypter),
-      std::move(project_context_factory), FLAGS_customer_name, FLAGS_project_name,
-      std::move(observation_store), std::move(shipping_manager),
-      std::move(local_aggregate_proto_store), std::move(obs_history_proto_store),
-      std::move(system_data)));
+  local_aggregation::EventAggregatorManager::Config event_aggregator_manager_cfg = {
+      .local_aggregate_proto_store_path = FLAGS_local_aggregate_backup_file,
+      .obs_history_proto_store_path = FLAGS_aggregated_obs_history_backup_file,
+  };
+
+  auto cobalt_core = std::make_unique<core::CobaltCore>(
+      std::move(system_data_cfg), std::move(observation_store_cfg),
+      []() { return std::make_unique<PosixFileSystem>(); }, std::move(observation_encrypter),
+      std::move(log_sources), upload_scheduler_cfg,
+      std::make_unique<lib::clearcut::CurlHTTPClient>(), std::move(event_aggregator_manager_cfg),
+      nullptr);
+
+  std::unique_ptr<LoggerFactory> logger_factory(
+      new internal::RealLoggerFactory(std::move(cobalt_core), std::move(project_context_factory),
+                                      FLAGS_customer_name, FLAGS_project_name));
 
   std::unique_ptr<TestApp> test_app(
       new TestApp(std::move(logger_factory), FLAGS_metric_name, mode, &std::cout));
