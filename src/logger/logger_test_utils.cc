@@ -25,7 +25,7 @@ namespace cobalt {
 
 using crypto::byte;
 using crypto::hash::DIGEST_SIZE;
-using encoder::ClientSecret;
+using system_data::ClientSecret;
 using rappor::BasicRapporEncoder;
 using util::MessageDecrypter;
 
