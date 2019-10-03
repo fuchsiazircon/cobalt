@@ -9,9 +9,11 @@
 #include <regex>
 #include <utility>
 
+#include "src/logger/internal_metrics.h"
 #include "src/logger/logger_interface.h"
 #include "src/logging.h"
-#include "src/observation_store/observation_store_internal.pb.h"
+#include "src/observation_store/file_observation_store_internal.pb.h"
+#include "src/observation_store/observation_store.h"
 #include "src/tracing.h"
 #include "third_party/protobuf/src/google/protobuf/util/delimited_message_util.h"
 
@@ -33,6 +35,16 @@ const std::regex kFinalizedFileRegex(R"(\d{13}-\d{10}.data)");
 constexpr uint32_t kTimestampWidth = 13;
 constexpr uint64_t kMinRandomNumber = 1000000000;
 constexpr uint64_t kMaxRandomNumber = 9999999999;
+
+FileObservationStore::FileObservationStore(ObservationStore::Config cfg,
+                                           std::unique_ptr<util::FileSystem> fs,
+                                           logger::LoggerInterface *internal_logger)
+    : ObservationStore(cfg),
+      fs_(std::move(fs)),
+      root_directory_(std::move(cfg.root_directory)),
+      active_file_name_(FullPath(kActiveFileName)),
+      name_(std::move(cfg.name_prefix)),
+      internal_metrics_(logger::InternalMetrics::NewWithLogger(internal_logger)) {}
 
 FileObservationStore::FileObservationStore(size_t max_bytes_per_observation,
                                            size_t max_bytes_per_envelope, size_t max_bytes_total,

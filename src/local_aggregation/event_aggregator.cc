@@ -45,6 +45,62 @@ bool PopulateReportKey(uint32_t customer_id, uint32_t project_id, uint32_t metri
 
 }  // namespace
 
+LocalAggregateStore EventAggregator::MakeNewLocalAggregateStore(uint32_t version) {
+  LocalAggregateStore store;
+  store.set_version(version);
+  return store;
+}
+
+AggregatedObservationHistoryStore EventAggregator::MakeNewObservationHistoryStore(
+    uint32_t version) {
+  AggregatedObservationHistoryStore store;
+  store.set_version(version);
+  return store;
+}
+
+// We can upgrade from v0, but no other versions.
+Status EventAggregator::MaybeUpgradeLocalAggregateStore(LocalAggregateStore* store) {
+  uint32_t version = store->version();
+  if (version == kCurrentLocalAggregateStoreVersion) {
+    return kOK;
+  }
+  VLOG(4) << "Attempting to upgrade LocalAggregateStore from version " << version;
+  switch (version) {
+    case 0u:
+      return UpgradeLocalAggregateStoreFromVersion0(store);
+    default:
+      LOG(ERROR) << "Cannot upgrade LocalAggregateStore from version " << version;
+      return kInvalidArguments;
+  }
+}
+
+// The current version is the earliest version, so no other versions are accepted.
+Status EventAggregator::MaybeUpgradeObservationHistoryStore(
+    AggregatedObservationHistoryStore* store) {
+  uint32_t version = store->version();
+  if (version == kCurrentObservationHistoryStoreVersion) {
+    return kOK;
+  }
+  LOG(ERROR) << "Cannot upgrade AggregatedObservationHistoryStore from version " << version;
+  return kInvalidArguments;
+}
+
+EventAggregator::EventAggregator(
+    EventAggregator::Config cfg,
+    const std::function<std::unique_ptr<util::FileSystem>()>& make_file_system,
+    const Encoder* encoder, const ObservationWriter* observation_writer)
+    : encoder_(encoder),
+      observation_writer_(observation_writer),
+      owned_local_aggregate_proto_store_(new ConsistentProtoStore(
+          std::move(cfg.local_aggregate_proto_store_path), make_file_system())),
+      owned_obs_history_proto_store_(new ConsistentProtoStore(
+          std::move(cfg.obs_history_proto_store_path), make_file_system())),
+      local_aggregate_proto_store_(owned_local_aggregate_proto_store_.get()),
+      obs_history_proto_store_(owned_obs_history_proto_store_.get()) {
+  Setup(cfg.backfill_days, cfg.aggregate_backup_interval, cfg.generate_obs_interval,
+        cfg.gc_interval);
+}
+
 EventAggregator::EventAggregator(const Encoder* encoder,
                                  const ObservationWriter* observation_writer,
                                  ConsistentProtoStore* local_aggregate_proto_store,
@@ -52,7 +108,18 @@ EventAggregator::EventAggregator(const Encoder* encoder,
                                  const size_t backfill_days,
                                  const std::chrono::seconds aggregate_backup_interval,
                                  const std::chrono::seconds generate_obs_interval,
-                                 const std::chrono::seconds gc_interval) {
+                                 const std::chrono::seconds gc_interval)
+    : encoder_(encoder),
+      observation_writer_(observation_writer),
+      local_aggregate_proto_store_(local_aggregate_proto_store),
+      obs_history_proto_store_(obs_history_proto_store) {
+  Setup(backfill_days, aggregate_backup_interval, generate_obs_interval, gc_interval);
+}
+
+void EventAggregator::Setup(const size_t backfill_days,
+                            const std::chrono::seconds aggregate_backup_interval,
+                            const std::chrono::seconds generate_obs_interval,
+                            const std::chrono::seconds gc_interval) {
   CHECK_LE(aggregate_backup_interval.count(), generate_obs_interval.count())
       << "aggregate_backup_interval must be less than or equal to "
          "generate_obs_interval";
