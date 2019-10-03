@@ -41,6 +41,7 @@ source_set("observation_store") {
   ]
   deps = [
     ":observation_store_update_recipient",
+    "$cobalt_root/src:cobalt_config",
     "$cobalt_root/src:tracing",
     "$cobalt_root/src/lib/util:posix_file_system",
     "$cobalt_root/src/lib/util:protected_fields",
