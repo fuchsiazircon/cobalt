@@ -11,7 +11,6 @@
 
 #include "src/logger/logger_interface.h"
 #include "src/logging.h"
-#include "src/observation_store/observation_store_internal.pb.h"
 #include "src/tracing.h"
 #include "third_party/protobuf/src/google/protobuf/util/delimited_message_util.h"
 
