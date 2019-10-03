@@ -8,19 +8,24 @@
 #include <deque>
 #include <memory>
 
+#include "src/cobalt_config.h"
 #include "src/logger/internal_metrics.h"
+#include "src/logger/logger_interface.h"
 #include "src/observation_store/envelope_maker.h"
 #include "src/observation_store/observation_store.h"
 
-namespace cobalt {
-namespace observation_store {
+namespace cobalt::observation_store {
 
 // MemoryObservationStore is an ObservationStore that stores its data in memory.
 class MemoryObservationStore : public ObservationStore {
  public:
+  ABSL_DEPRECATED("Use ObservationStoreConfig")
   MemoryObservationStore(size_t max_bytes_per_observation, size_t max_bytes_per_envelope,
                          size_t max_bytes_total,
                          logger::LoggerInterface* internal_logger = nullptr);
+
+  explicit MemoryObservationStore(const logger::ObservationStoreConfig& cfg,
+                                  logger::LoggerInterface* internal_logger = nullptr);
 
   StoreStatus AddEncryptedObservation(std::unique_ptr<EncryptedMessage> message,
                                       std::unique_ptr<ObservationMetadata> metadata) override;
@@ -52,7 +57,6 @@ class MemoryObservationStore : public ObservationStore {
   std::unique_ptr<logger::InternalMetrics> internal_metrics_;
 };
 
-}  // namespace observation_store
-}  // namespace cobalt
+}  // namespace cobalt::observation_store
 
 #endif  // COBALT_SRC_OBSERVATION_STORE_MEMORY_OBSERVATION_STORE_H_

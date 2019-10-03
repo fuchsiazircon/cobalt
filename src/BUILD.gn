@@ -42,3 +42,13 @@ source_set("tracing") {
     ]
   }
 }
+
+source_set("cobalt_config") {
+  sources = [
+    "cobalt_config.h",
+  ]
+
+  public_deps = [
+    "$cobalt_root/src/registry:cobalt_registry_proto",
+  ]
+}
