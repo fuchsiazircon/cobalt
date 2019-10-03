@@ -14,6 +14,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "src/cobalt_config.h"
 #include "src/lib/util/file_system.h"
 #include "src/lib/util/protected_fields.h"
 #include "src/logger/internal_metrics.h"
@@ -111,9 +112,13 @@ class FileObservationStore : public ObservationStore {
   //
   // |name| is used in log messages to distinguish this instance of
   // FileObservationStore.
+  ABSL_DEPRECATED("Use ObservationStoreConfig")
   FileObservationStore(size_t max_bytes_per_observation, size_t max_bytes_per_envelope,
                        size_t max_bytes_total, std::unique_ptr<util::FileSystem> fs,
                        std::string root_directory, std::string name = "FileObservationStore",
+                       logger::LoggerInterface *internal_logger = nullptr);
+
+  FileObservationStore(logger::ObservationStoreConfig cfg, std::unique_ptr<util::FileSystem> fs,
                        logger::LoggerInterface *internal_logger = nullptr);
 
   StoreStatus AddEncryptedObservation(std::unique_ptr<EncryptedMessage> message,
