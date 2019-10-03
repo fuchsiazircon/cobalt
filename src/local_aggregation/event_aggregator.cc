@@ -130,6 +130,22 @@ RepeatedField<uint32_t> UnpackEventCodesProto(uint64_t packed_event_codes) {
 
 }  // namespace
 
+EventAggregator::EventAggregator(
+    EventAggregator::Config cfg,
+    const std::function<std::unique_ptr<util::FileSystem>()>& make_file_system,
+    const Encoder* encoder, const ObservationWriter* observation_writer)
+    : encoder_(encoder),
+      observation_writer_(observation_writer),
+      owned_local_aggregate_proto_store_(new ConsistentProtoStore(
+          std::move(cfg.local_aggregate_proto_store_path), make_file_system())),
+      owned_obs_history_proto_store_(new ConsistentProtoStore(
+          std::move(cfg.obs_history_proto_store_path), make_file_system())),
+      local_aggregate_proto_store_(owned_local_aggregate_proto_store_.get()),
+      obs_history_proto_store_(owned_obs_history_proto_store_.get()) {
+  Setup(cfg.backfill_days, cfg.aggregate_backup_interval, cfg.generate_obs_interval,
+        cfg.gc_interval);
+}
+
 EventAggregator::EventAggregator(const Encoder* encoder,
                                  const ObservationWriter* observation_writer,
                                  ConsistentProtoStore* local_aggregate_proto_store,
@@ -142,6 +158,13 @@ EventAggregator::EventAggregator(const Encoder* encoder,
       observation_writer_(observation_writer),
       local_aggregate_proto_store_(local_aggregate_proto_store),
       obs_history_proto_store_(obs_history_proto_store) {
+  Setup(backfill_days, aggregate_backup_interval, generate_obs_interval, gc_interval);
+}
+
+void EventAggregator::Setup(const size_t backfill_days,
+                            const std::chrono::seconds aggregate_backup_interval,
+                            const std::chrono::seconds generate_obs_interval,
+                            const std::chrono::seconds gc_interval) {
   CHECK_LE(aggregate_backup_interval.count(), generate_obs_interval.count())
       << "aggregate_backup_interval must be less than or equal to "
          "generate_obs_interval";

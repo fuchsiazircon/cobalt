@@ -16,7 +16,10 @@
 namespace cobalt::system_data {
 
 TEST(SystemDataTest, BasicTest) {
-  SystemData system_data("test_product", "", GA, "test_version");
+  SystemData system_data({.product_name = "test_product",
+                          .board_name_suggestion = "",
+                          .version = "test_version",
+                          .release_stage = GA});
   EXPECT_NE(SystemProfile::UNKNOWN_OS, system_data.system_profile().os());
   EXPECT_NE(SystemProfile::UNKNOWN_ARCH, system_data.system_profile().arch());
   EXPECT_EQ(ReleaseStage::GA, system_data.release_stage());
@@ -54,7 +57,9 @@ TEST(SystemDataTest, SetExperimentTest) {
   const int kExperimentId = 1;
   const int kArmId = 123;
 
-  SystemData system_data("test_product", "", ReleaseStage::DEBUG);
+  SystemData system_data({.product_name = "test_product",
+                          .board_name_suggestion = "",
+                          .release_stage = ReleaseStage::DEBUG});
 
   Experiment experiment;
   experiment.set_experiment_id(kExperimentId);
@@ -68,7 +73,10 @@ TEST(SystemDataTest, SetExperimentTest) {
 }
 
 TEST(SystemDataTest, SetChannelTest) {
-  SystemData system_data("test_product", "", ReleaseStage::DEBUG, "test_version");
+  SystemData system_data({.product_name = "test_product",
+                          .board_name_suggestion = "",
+                          .version = "test_version",
+                          .release_stage = ReleaseStage::DEBUG});
   EXPECT_EQ(system_data.channel(), "<unset>");
   EXPECT_EQ(system_data.release_stage(), ReleaseStage::DEBUG);
   system_data.SetChannel("Channel");
