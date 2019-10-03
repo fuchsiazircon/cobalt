@@ -150,7 +150,7 @@ class ShippingManagerTest : public ::testing::Test {
  protected:
   std::unique_ptr<ClearcutV1ShippingManager> shipping_manager_;
   FakeHTTPClient* http_client_ = nullptr;
-};
+};  // namespace cobalt::uploader
 
 // We construct a ShippingManager and destruct it without calling any methods.
 // This tests that the destructor requests that the worker thread terminate

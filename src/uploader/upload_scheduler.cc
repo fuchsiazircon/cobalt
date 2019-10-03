@@ -18,10 +18,10 @@ UploadScheduler::UploadScheduler(std::chrono::seconds target_interval,
     : current_interval_(initial_interval),
       target_interval_(target_interval),
       min_interval_(min_interval) {
-  CHECK_GE(min_interval.count(), 0);
+  CHECK_GE(min_interval_.count(), 0);
   CHECK_LE(current_interval_.count(), target_interval_.count());
   CHECK_LE(min_interval_.count(), target_interval_.count());
-  CHECK_LE(target_interval.count(), kMaxSeconds.count());
+  CHECK_LE(target_interval_.count(), kMaxSeconds.count());
 }
 
 UploadScheduler::UploadScheduler(std::chrono::seconds target_interval,
