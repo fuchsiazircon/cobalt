@@ -35,6 +35,7 @@ source_set("lib") {
   deps = [
     "$cobalt_root:registry",
     "$cobalt_root/src:logging",
+    "$cobalt_root/src/core",
     "$cobalt_root/src/lib/clearcut:curl_http_client",
     "$cobalt_root/src/lib/util:clock",
     "$cobalt_root/src/lib/util:datetime_util",
@@ -42,7 +43,6 @@ source_set("lib") {
     "$cobalt_root/src/lib/util:posix_file_system",
     "$cobalt_root/src/lib/util:proto_serialization",
     "$cobalt_root/src/logger:project_context_factory",
-    "$cobalt_root/src/observation_store",
     "$cobalt_root/src/uploader:shipping_manager",
     "//third_party/abseil-cpp",
     "//third_party/grpc:grpc++",
