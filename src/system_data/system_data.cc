@@ -92,10 +92,15 @@ void PopulateBoardName(SystemProfile* profile) {}
 
 SystemData::SystemData(const std::string& product_name, const std::string& board_name_suggestion,
                        ReleaseStage release_stage, const std::string& version)
-    : release_stage_(release_stage) {
-  system_profile_.set_product_name(product_name);
-  system_profile_.set_board_name(board_name_suggestion);
-  system_profile_.set_system_version(version);
+    : SystemData({.product_name = product_name,
+                  .board_name_suggestion = board_name_suggestion,
+                  .release_stage = release_stage,
+                  .version = version}) {}
+
+SystemData::SystemData(logger::SystemDataConfig cfg) : release_stage_(cfg.release_stage) {
+  system_profile_.set_product_name(cfg.product_name);
+  system_profile_.set_board_name(cfg.board_name_suggestion);
+  system_profile_.set_system_version(cfg.version);
   SetChannel("<unset>");
   PopulateSystemProfile();
 }
