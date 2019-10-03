@@ -13,6 +13,7 @@
 
 #include "src/pb/observation_batch.pb.h"
 #include "src/registry/metric_definition.pb.h"
+#include "third_party/abseil-cpp/absl/base/macros.h"
 #include "third_party/abseil-cpp/absl/synchronization/mutex.h"
 
 namespace cobalt::system_data {
@@ -58,8 +59,17 @@ class SystemData : public SystemDataInterface {
   // |version|: The version of the running system. The use of this field is
   // system-specific. For example on Fuchsia a possible value for |version| is
   // "20190220_01_RC00".
+  ABSL_DEPRECATED("Use SystemDataConfig")
   SystemData(const std::string& product_name, const std::string& board_name_suggestion,
              ReleaseStage release_stage, const std::string& version = "");
+
+  struct Config {
+    std::string product_name;
+    std::string board_name_suggestion;
+    std::string version = "";
+    ReleaseStage release_stage;
+  };
+  explicit SystemData(Config cfg);
 
   ~SystemData() override = default;
 
