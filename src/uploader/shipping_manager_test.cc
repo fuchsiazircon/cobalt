@@ -86,7 +86,9 @@ class ShippingManagerTest : public ::testing::Test {
  public:
   ShippingManagerTest()
       : encrypt_to_shuffler_(EncryptedMessageMaker::MakeUnencrypted()),
-        observation_store_(kMaxBytesPerObservation, kMaxBytesPerEnvelope, kMaxBytesTotal) {}
+        observation_store_({.max_bytes_per_event = kMaxBytesPerObservation,
+                            .max_bytes_per_envelope = kMaxBytesPerEnvelope,
+                            .max_bytes_total = kMaxBytesTotal}) {}
 
  protected:
   void Init(std::chrono::seconds schedule_interval, std::chrono::seconds min_interval) {

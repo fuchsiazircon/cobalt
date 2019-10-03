@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "src/cobalt_config.h"
 #include "src/logger/logger_interface.h"
 #include "src/logging.h"
 
@@ -24,6 +25,14 @@ MemoryObservationStore::MemoryObservationStore(size_t max_bytes_per_observation,
     : ObservationStore(max_bytes_per_observation, max_bytes_per_envelope, max_bytes_total),
       envelope_send_threshold_size_(size_t(kSendThresholdPercent * max_bytes_per_envelope_)),
       current_envelope_(new EnvelopeMaker(max_bytes_per_observation, max_bytes_per_envelope)),
+      finalized_envelopes_size_(0),
+      internal_metrics_(logger::InternalMetrics::NewWithLogger(internal_logger)) {}
+
+MemoryObservationStore::MemoryObservationStore(const logger::ObservationStoreConfig& cfg,
+                                               logger::LoggerInterface* internal_logger)
+    : ObservationStore(cfg),
+      envelope_send_threshold_size_(size_t(kSendThresholdPercent * max_bytes_per_envelope_)),
+      current_envelope_(new EnvelopeMaker(max_bytes_per_observation_, max_bytes_per_envelope_)),
       finalized_envelopes_size_(0),
       internal_metrics_(logger::InternalMetrics::NewWithLogger(internal_logger)) {}
 
