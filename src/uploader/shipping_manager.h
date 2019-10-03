@@ -119,6 +119,10 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   size_t num_failed_attempts() const;
   grpc::Status last_send_status() const;
 
+  // Resets the internal metrics for the ShippingManager and the ClearcutUploader to use the
+  // provided logger.
+  virtual void ResetInternalMetrics(logger::LoggerInterface* internal_logger = nullptr) = 0;
+
  private:
   friend class ClearcutV1ShippingManager;
   friend class LocalShippingManager;
@@ -261,7 +265,7 @@ class ClearcutV1ShippingManager : public ShippingManager {
 
   // Resets the internal metrics for the ShippingManager and the ClearcutUploader to use the
   // provided logger.
-  void ResetInternalMetrics(logger::LoggerInterface* internal_logger = nullptr);
+  void ResetInternalMetrics(logger::LoggerInterface* internal_logger) override;
 
  private:
   std::unique_ptr<observation_store::ObservationStore::EnvelopeHolder> SendEnvelopeToBackend(
@@ -300,6 +304,9 @@ class LocalShippingManager : public ShippingManager {
   // The destructor will stop the worker thread and wait for it to stop
   // before exiting.
   ~LocalShippingManager() override = default;
+
+  // We don't want to track internal metrics for LocalShippingManager
+  void ResetInternalMetrics(logger::LoggerInterface* internal_logger) override {}
 
  private:
   std::unique_ptr<observation_store::ObservationStore::EnvelopeHolder> SendEnvelopeToBackend(
