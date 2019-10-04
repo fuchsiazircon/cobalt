@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18c244b5_b2c8384f",
+        "filename": "src/lib/util/protected_fields.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-04T14:22:16Z",
+      "side": 1,
+      "message": "Could we add a test case that exercises this new functionality?",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 13
+      },
+      "revId": "fab5166db38cd442f5ef9634ebaddb3ad3f2fd73",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
