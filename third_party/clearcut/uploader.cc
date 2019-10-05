@@ -91,9 +91,21 @@ Status ClearcutUploader::TryUploadEvents(LogRequest* log_request,
 
   VLOG(5) << "ClearcutUploader: Received POST response: " << response.http_code << ".";
   if (response.http_code != 200) {
-    std::string escaped_body = absl::CEscape(request.body);
-    VLOG(1) << "ClearcutUploader: Failed POST request to " << url_
-            << " with request body=" << escaped_body << ".";
+    std::ostringstream s;
+    std::string escaped_request_body = absl::CEscape(request.body);
+    std::string escaped_response_body = absl::CEscape(response.response);
+    s << "ClearcutUploader: Response was not OK: " << response.http_code << ".";
+    s << " url=" << url_;
+    s << " response contained " << response.headers.size() << " <headers>";
+    for (const auto& pair : response.headers) {
+      s << "<key>" << pair.first << "</key>"
+        << ":"
+        << "<value>" << pair.second << "</value>,";
+    }
+    s << "</headers>";
+    s << " request <body>" << escaped_request_body << "</body>.";
+    s << " response <body>" << escaped_response_body << "</body>.";
+    VLOG(1) << s.str();
   }
 
   std::ostringstream s;

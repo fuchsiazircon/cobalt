@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef THIRD_PARTY_CLEARCUT_LOGGER_H_
-#define THIRD_PARTY_CLEARCUT_LOGGER_H_
+#ifndef COBALT_THIRD_PARTY_CLEARCUT_UPLOADER_H_
+#define COBALT_THIRD_PARTY_CLEARCUT_UPLOADER_H_
 
 #include <chrono>
 #include <memory>
@@ -18,7 +18,8 @@
 namespace clearcut {
 
 static const int32_t kFuchsiaClientType = 17;
-static const int32_t kMaxRetries = 5;
+static const int32_t kMaxRetries = 8;  // Wait between tries: 0.25s 0.5.s 1s 2s 4s 8s 16s
+static const int64_t kInitialBackoffMillis = 250;
 
 // A ClearcutUploader sends events to clearcut using the given HTTPClient.
 //
@@ -26,7 +27,8 @@ static const int32_t kMaxRetries = 5;
 class ClearcutUploader {
  public:
   ClearcutUploader(const std::string &url, std::unique_ptr<HTTPClient> client,
-                   int64_t upload_timeout = 0, int64_t initial_backoff_millis = 250);
+                   int64_t upload_timeout = 0,
+                   int64_t initial_backoff_millis = kInitialBackoffMillis);
 
   // Uploads the |log_request|  with retries.
   Status UploadEvents(LogRequest *log_request, int32_t max_retries = kMaxRetries);
@@ -50,4 +52,4 @@ class ClearcutUploader {
 
 }  // namespace clearcut
 
-#endif  // THIRD_PARTY_CLEARCUT_LOGGER_H_
+#endif  // COBALT_THIRD_PARTY_CLEARCUT_UPLOADER_H_

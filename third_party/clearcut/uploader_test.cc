@@ -7,18 +7,16 @@
 #include <chrono>
 #include <thread>
 
-#include "src/gtest.h"
 #include "src/logging.h"
 #include "third_party/clearcut/clearcut.pb.h"
 #include "third_party/gflags/include/gflags/gflags.h"
+#include "third_party/googletest/googletest/include/gtest/gtest.h"
 
 namespace clearcut {
 
 using cobalt::util::StatusCode;
 
 namespace {
-
-static const int64_t kInitialBackoffMillis = 10;
 
 static std::set<uint32_t> seen_event_codes;
 static int next_request_wait_millis;
@@ -42,7 +40,9 @@ class TestHTTPClient : public HTTPClient {
     }
 
     HTTPResponse response;
-    response.http_code = 200;
+    response.http_code = 500;
+    response.headers["Size"] = "LARGE";
+    response.headers["Color"] = "PURPLE";
     LogResponse resp;
     if (next_request_wait_millis != -1) {
       resp.set_next_request_wait_millis(next_request_wait_millis);
@@ -65,6 +65,7 @@ class UploaderTest : public ::testing::Test {
     fail_next_request = false;
     auto unique_client = std::make_unique<TestHTTPClient>();
     client = unique_client.get();
+    static const int64_t kInitialBackoffMillis = 1;
     uploader = std::make_unique<ClearcutUploader>("http://test.com", std::move(unique_client), 0,
                                                   kInitialBackoffMillis);
   }
@@ -72,6 +73,7 @@ class UploaderTest : public ::testing::Test {
  public:
   Status UploadClearcutDemoEvent(uint32_t event_code, int32_t max_retries = 1) {
     LogRequest request;
+    static const int32_t kClearcutDemoSource = 12345;
     request.set_log_source(kClearcutDemoSource);
     request.add_log_event()->set_event_code(event_code);
     return uploader->UploadEvents(&request, max_retries);
