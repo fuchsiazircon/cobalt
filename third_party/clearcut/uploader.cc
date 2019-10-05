@@ -14,24 +14,50 @@
 
 namespace clearcut {
 
+using cobalt::util::SleeperInterface;
 using cobalt::util::Status;
 using cobalt::util::StatusCode;
+using cobalt::util::SteadyClockInterface;
+
+namespace {
+
+std::unique_ptr<SteadyClockInterface> NewClockIfNoneProvided(
+    std::unique_ptr<SteadyClockInterface> provided) {
+  if (provided) {
+    return provided;
+  }
+  return std::make_unique<cobalt::util::SteadyClock>();
+}
+
+std::unique_ptr<SleeperInterface> NewSleeperIfNoneProvided(
+    std::unique_ptr<SleeperInterface> provided) {
+  if (provided) {
+    return provided;
+  }
+  return std::make_unique<cobalt::util::Sleeper>();
+}
+
+}  // namespace
 
 ClearcutUploader::ClearcutUploader(const std::string& url, std::unique_ptr<HTTPClient> client,
-                                   int64_t upload_timeout, int64_t initial_backoff_millis)
+                                   int64_t upload_timeout_millis, int64_t initial_backoff_millis,
+                                   std::unique_ptr<SteadyClockInterface> steady_clock,
+                                   std::unique_ptr<cobalt::util::SleeperInterface> sleeper)
     : url_(url),
       client_(std::move(client)),
-      upload_timeout_(upload_timeout),
+      upload_timeout_millis_(upload_timeout_millis),
       initial_backoff_millis_(initial_backoff_millis),
-      pause_uploads_until_(std::chrono::steady_clock::now())  // Set this to now() so that we
-                                                              // can immediately upload.
+      steady_clock_(NewClockIfNoneProvided(std::move(steady_clock))),
+      sleeper_(NewSleeperIfNoneProvided(std::move(sleeper))),
+      pause_uploads_until_(steady_clock_->now())  // Set this to now() so that we
+                                                  // can immediately upload.
 {}
 
 Status ClearcutUploader::UploadEvents(LogRequest* log_request, int32_t max_retries) {
   int32_t i = 0;
   auto deadline = std::chrono::steady_clock::time_point::max();
-  if (upload_timeout_ > 0) {
-    deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(upload_timeout_);
+  if (upload_timeout_millis_ > 0) {
+    deadline = steady_clock_->now() + std::chrono::milliseconds(upload_timeout_millis_);
   }
   auto backoff = std::chrono::milliseconds(initial_backoff_millis_);
   while (true) {
@@ -49,15 +75,20 @@ Status ClearcutUploader::UploadEvents(LogRequest* log_request, int32_t max_retri
       default:
         break;
     }
-    if (std::chrono::steady_clock::now() > deadline) {
+    if (steady_clock_->now() > deadline) {
       return Status(StatusCode::DEADLINE_EXCEEDED, "Deadline exceeded.");
     }
     // Exponential backoff.
-    auto time_until_pause_end = pause_uploads_until_ - std::chrono::steady_clock::now();
+    auto time_until_pause_end = pause_uploads_until_ - steady_clock_->now();
     if (time_until_pause_end > backoff) {
-      std::this_thread::sleep_for(time_until_pause_end);
+      VLOG(5) << "ClearcutUploader: Sleeping for time requested by server: "
+              << std::chrono::duration<double>(time_until_pause_end).count() << "s";
+      sleeper_->sleep_for(
+          std::chrono::duration_cast<std::chrono::milliseconds>(time_until_pause_end));
     } else {
-      std::this_thread::sleep_for(backoff);
+      VLOG(5) << "ClearcutUploader: Sleeping for backoff time: "
+              << std::chrono::duration<double>(backoff).count() << "s";
+      sleeper_->sleep_for(backoff);
     }
     backoff *= 2;
   }
@@ -65,7 +96,7 @@ Status ClearcutUploader::UploadEvents(LogRequest* log_request, int32_t max_retri
 
 Status ClearcutUploader::TryUploadEvents(LogRequest* log_request,
                                          std::chrono::steady_clock::time_point deadline) {
-  if (std::chrono::steady_clock::now() < pause_uploads_until_) {
+  if (steady_clock_->now() < pause_uploads_until_) {
     return Status(StatusCode::RESOURCE_EXHAUSTED,
                   "Uploads are currently paused at the request of the "
                   "clearcut server");
@@ -91,32 +122,42 @@ Status ClearcutUploader::TryUploadEvents(LogRequest* log_request,
 
   VLOG(5) << "ClearcutUploader: Received POST response: " << response.http_code << ".";
   if (response.http_code != 200) {
-    std::string escaped_body = absl::CEscape(request.body);
-    VLOG(1) << "ClearcutUploader: Failed POST request to " << url_
-            << " with request body=" << escaped_body << ".";
-  }
+    std::ostringstream s;
+    std::string escaped_request_body = absl::CEscape(request.body);
+    std::string escaped_response_body = absl::CEscape(response.response);
+    s << "ClearcutUploader: Response was not OK: " << response.http_code << ".";
+    s << " url=" << url_;
+    s << " response contained " << response.headers.size() << " <headers>";
+    for (const auto& pair : response.headers) {
+      s << "<key>" << pair.first << "</key>"
+        << ":"
+        << "<value>" << pair.second << "</value>,";
+    }
+    s << "</headers>";
+    s << " request <body>" << escaped_request_body << "</body>.";
+    s << " response <body>" << escaped_response_body << "</body>.";
+    VLOG(1) << s.str();
 
-  std::ostringstream s;
-  s << response.http_code << ": ";
-  switch (response.http_code) {
-    case 200:  // success
-      break;
-    case 400:  // bad request
-      s << "Bad Request";
-      return Status(StatusCode::INVALID_ARGUMENT, s.str());
-    case 401:  // Unauthorized
-    case 403:  // forbidden
-      s << "Permission Denied";
-      return Status(StatusCode::PERMISSION_DENIED, s.str());
-    case 404:  // not found
-      s << "Not Found";
-      return Status(StatusCode::NOT_FOUND, s.str());
-    case 503:  // service unavailable
-      s << "Service Unavailable";
-      return Status(StatusCode::RESOURCE_EXHAUSTED, s.str());
-    default:
-      s << "Unknown Error Code";
-      return Status(StatusCode::UNKNOWN, s.str());
+    std::ostringstream stauts_string_stream;
+    stauts_string_stream << response.http_code << ": ";
+    switch (response.http_code) {
+      case 400:  // bad request
+        stauts_string_stream << "Bad Request";
+        return Status(StatusCode::INVALID_ARGUMENT, stauts_string_stream.str());
+      case 401:  // Unauthorized
+      case 403:  // forbidden
+        stauts_string_stream << "Permission Denied";
+        return Status(StatusCode::PERMISSION_DENIED, stauts_string_stream.str());
+      case 404:  // not found
+        stauts_string_stream << "Not Found";
+        return Status(StatusCode::NOT_FOUND, stauts_string_stream.str());
+      case 503:  // service unavailable
+        stauts_string_stream << "Service Unavailable";
+        return Status(StatusCode::RESOURCE_EXHAUSTED, stauts_string_stream.str());
+      default:
+        stauts_string_stream << "Unknown Error Code";
+        return Status(StatusCode::UNKNOWN, stauts_string_stream.str());
+    }
   }
 
   LogResponse log_response;
@@ -125,8 +166,8 @@ Status ClearcutUploader::TryUploadEvents(LogRequest* log_request,
   }
 
   if (log_response.next_request_wait_millis() >= 0) {
-    pause_uploads_until_ = std::chrono::steady_clock::now() +
-                           std::chrono::milliseconds(log_response.next_request_wait_millis());
+    pause_uploads_until_ =
+        steady_clock_->now() + std::chrono::milliseconds(log_response.next_request_wait_millis());
   }
 
   return Status::OK;

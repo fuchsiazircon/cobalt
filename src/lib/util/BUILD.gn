@@ -10,6 +10,15 @@ source_set("clock") {
   ]
 }
 
+source_set("sleeper") {
+  sources = [
+    "sleeper.h",
+  ]
+  public_deps = [
+    ":clock",
+  ]
+}
+
 source_set("proto_serialization") {
   sources = [
     # Sources from protobuf that are not included in protobuf lite
