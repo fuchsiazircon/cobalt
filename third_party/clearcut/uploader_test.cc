@@ -7,31 +7,36 @@
 #include <chrono>
 #include <thread>
 
-#include "src/gtest.h"
+#include "src/lib/util/clock.h"
 #include "src/logging.h"
 #include "third_party/clearcut/clearcut.pb.h"
 #include "third_party/gflags/include/gflags/gflags.h"
+#include "third_party/googletest/googletest/include/gtest/gtest.h"
 
 namespace clearcut {
 
+using cobalt::util::IncrementingSteadyClock;
 using cobalt::util::StatusCode;
+using std::chrono::steady_clock;
 
 namespace {
 
-static const int64_t kInitialBackoffMillis = 10;
+constexpr char kFakeClearcutURL[] = "http://test.com";
+constexpr int64_t kUploadTimeoutMillis = 123456;
+constexpr std::chrono::milliseconds kFakeClockIncrement(1);
 
-static std::set<uint32_t> seen_event_codes;
-static int next_request_wait_millis;
-static bool fail_next_request;
-
-class TestHTTPClient : public HTTPClient {
+class FakeHttpClient : public HTTPClient {
  public:
   std::future<StatusOr<HTTPResponse>> Post(HTTPRequest request,
-                                           std::chrono::steady_clock::time_point _ignored) {
-    if (fail_next_request) {
-      fail_next_request = false;
+                                           std::chrono::steady_clock::time_point deadline) {
+    EXPECT_EQ(request.url, kFakeClearcutURL);
+    last_deadline_seen = deadline;
+    EXPECT_EQ(0, request.headers.size());
+    if (!error_statuses_to_return.empty()) {
+      auto next_status = error_statuses_to_return.front();
+      error_statuses_to_return.pop_front();
       std::promise<StatusOr<HTTPResponse>> response_promise;
-      response_promise.set_value(Status(StatusCode::DEADLINE_EXCEEDED, "Artificial post failure"));
+      response_promise.set_value(Status(next_status, "Artificial post failure"));
       return response_promise.get_future();
     }
 
@@ -42,7 +47,9 @@ class TestHTTPClient : public HTTPClient {
     }
 
     HTTPResponse response;
-    response.http_code = 200;
+    response.http_code = next_response_code;
+    response.headers["Size"] = "LARGE";
+    response.headers["Color"] = "PURPLE";
     LogResponse resp;
     if (next_request_wait_millis != -1) {
       resp.set_next_request_wait_millis(next_request_wait_millis);
@@ -54,27 +61,39 @@ class TestHTTPClient : public HTTPClient {
 
     return response_promise.get_future();
   }
+
+  std::set<uint32_t> seen_event_codes = {};
+  int next_request_wait_millis = -1;
+  int next_response_code = 200;
+  std::chrono::steady_clock::time_point last_deadline_seen;
+  std::deque<StatusCode> error_statuses_to_return;
 };
 
 }  // namespace
 
 class UploaderTest : public ::testing::Test {
-  void SetUp() {
-    seen_event_codes = {};
-    next_request_wait_millis = -1;
-    fail_next_request = false;
-    auto unique_client = std::make_unique<TestHTTPClient>();
+ protected:
+  void DoSetUp(int64_t upload_timeout_millis) {
+    auto unique_client = std::make_unique<FakeHttpClient>();
     client = unique_client.get();
-    uploader = std::make_unique<ClearcutUploader>("http://test.com", std::move(unique_client), 0,
-                                                  kInitialBackoffMillis);
+    auto unique_clock = std::make_unique<IncrementingSteadyClock>(kFakeClockIncrement);
+    fake_clock = unique_clock.get();
+    constexpr int64_t kInitialBackoffMillis = 1;
+    uploader = std::make_unique<ClearcutUploader>(kFakeClearcutURL, std::move(unique_client),
+                                                  upload_timeout_millis, kInitialBackoffMillis,
+                                                  std::move(unique_clock));
   }
+
+  void SetUp() { DoSetUp(kUploadTimeoutMillis); }
 
  public:
   Status UploadClearcutDemoEvent(uint32_t event_code, int32_t max_retries = 1) {
     LogRequest request;
+    constexpr int32_t kClearcutDemoSource = 12345;
     request.set_log_source(kClearcutDemoSource);
     request.add_log_event()->set_event_code(event_code);
-    return uploader->UploadEvents(&request, max_retries);
+    auto status = uploader->UploadEvents(&request, max_retries);
+    return status;
   }
 
   std::chrono::steady_clock::time_point get_pause_uploads_until() {
@@ -82,11 +101,12 @@ class UploaderTest : public ::testing::Test {
   }
 
   bool SawEventCode(uint32_t event_code) {
-    return seen_event_codes.find(event_code) != seen_event_codes.end();
+    return client->seen_event_codes.find(event_code) != client->seen_event_codes.end();
   }
 
   std::unique_ptr<ClearcutUploader> uploader;
-  TestHTTPClient *client;
+  FakeHttpClient *client;
+  IncrementingSteadyClock *fake_clock;
 };
 
 TEST_F(UploaderTest, BasicClearcutDemoUpload) {
@@ -101,44 +121,76 @@ TEST_F(UploaderTest, BasicClearcutDemoUpload) {
   ASSERT_TRUE(SawEventCode(4));
 }
 
+TEST_F(UploaderTest, CorrectDeadlineUsed) {
+  auto expected_deadline =
+      fake_clock->peek_then() + std::chrono::milliseconds(kUploadTimeoutMillis);
+  ASSERT_TRUE(UploadClearcutDemoEvent(1).ok());
+  EXPECT_EQ(client->last_deadline_seen, expected_deadline);
+
+  // Advance time by 10 minutes.
+  fake_clock->increment_by(std::chrono::minutes(10));
+  expected_deadline = fake_clock->peek_then() + std::chrono::milliseconds(kUploadTimeoutMillis);
+  ASSERT_TRUE(UploadClearcutDemoEvent(2).ok());
+  EXPECT_EQ(client->last_deadline_seen, expected_deadline);
+}
+
 TEST_F(UploaderTest, RateLimitingWorks) {
-  next_request_wait_millis = 10;
+  // Have the fake HTTP client return a response to the Uploader telling it that the server
+  // is asking it to wait 10ms.
+  client->next_request_wait_millis = 10;
+  fake_clock->set_time(std::chrono::steady_clock::time_point(std::chrono::milliseconds(0)));
   ASSERT_TRUE(UploadClearcutDemoEvent(100).ok());
   ASSERT_TRUE(SawEventCode(100));
 
-  int code = 150;
-  // Repeatedly try to upload until we pass the uploader's
-  // "pause_uploads_until_" field.
-  while (std::chrono::steady_clock::now() < get_pause_uploads_until()) {
-    ASSERT_FALSE(UploadClearcutDemoEvent(code).ok());
+  // Haven't waited long enough. Expect the Uploader to return an error.
+  fake_clock->set_time(std::chrono::steady_clock::time_point(std::chrono::milliseconds(8)));
+  ASSERT_EQ(UploadClearcutDemoEvent(150).error_code(), StatusCode::RESOURCE_EXHAUSTED);
+  ASSERT_FALSE(SawEventCode(150));
 
-    // We haven't waited long enough yet.
-    ASSERT_FALSE(SawEventCode(code));
+  // Haven't waited long enough. Expect the Uploader to return an error.
+  fake_clock->set_time(std::chrono::steady_clock::time_point(std::chrono::milliseconds(9)));
+  ASSERT_EQ(UploadClearcutDemoEvent(150).error_code(), StatusCode::RESOURCE_EXHAUSTED);
+  ASSERT_FALSE(SawEventCode(150));
 
-    code++;
-
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
-  }
-
-  // Assert that we've made at least 1 rate limit verification pass.
-  ASSERT_GT(code, 150);
-
-  // Now that the pause has expired, we should be able to upload.
-  ASSERT_TRUE(UploadClearcutDemoEvent(code).ok());
-
-  // Now it should work.
-  ASSERT_TRUE(SawEventCode(code));
+  // Now we have waited long enough.
+  fake_clock->set_time(std::chrono::steady_clock::time_point(std::chrono::milliseconds(12)));
+  ASSERT_TRUE(UploadClearcutDemoEvent(150).ok());
+  ASSERT_TRUE(SawEventCode(150));
 }
 
 TEST_F(UploaderTest, ShouldRetryOnFailedUpload) {
-  fail_next_request = true;
-  ASSERT_TRUE(UploadClearcutDemoEvent(1, 2).ok());
-  ASSERT_TRUE(SawEventCode(1));
+  // Fail three times.
+  client->error_statuses_to_return = {StatusCode::DEADLINE_EXCEEDED, StatusCode::RESOURCE_EXHAUSTED,
+                                      StatusCode::DEADLINE_EXCEEDED};
+  // Try three times.
+  ASSERT_FALSE(UploadClearcutDemoEvent(1, 3).ok());
+  ASSERT_FALSE(SawEventCode(1));
 
-  fail_next_request = true;
-  ASSERT_FALSE(UploadClearcutDemoEvent(2).ok());
-  ASSERT_TRUE(UploadClearcutDemoEvent(3).ok());
-  ASSERT_TRUE(SawEventCode(3));
+  // Fail three times.
+  client->error_statuses_to_return = {StatusCode::DEADLINE_EXCEEDED, StatusCode::RESOURCE_EXHAUSTED,
+                                      StatusCode::DEADLINE_EXCEEDED};
+  // Try four times.
+  ASSERT_TRUE(UploadClearcutDemoEvent(2, 4).ok());
+  ASSERT_TRUE(SawEventCode(2));
+
+  // Set up to fail three times but the first time we return a non-retryable error.
+  client->error_statuses_to_return = {StatusCode::INVALID_ARGUMENT, StatusCode::NOT_FOUND,
+                                      StatusCode::PERMISSION_DENIED};
+  // Set up to try four times but we will in fact only try once because the first time
+  // we return a non-retryable error.
+  ASSERT_EQ(UploadClearcutDemoEvent(3, 4).error_code(), StatusCode::INVALID_ARGUMENT);
+  ASSERT_FALSE(SawEventCode(3));
+}
+
+TEST_F(UploaderTest, ExceedsDeadline) {
+  // Do the setup again with a short timeout of 5ms.
+  DoSetUp(5);
+  // Fail three times.
+  client->error_statuses_to_return = {StatusCode::RESOURCE_EXHAUSTED,
+                                      StatusCode::RESOURCE_EXHAUSTED,
+                                      StatusCode::RESOURCE_EXHAUSTED};
+  // Try four times. The fourth attempt should fail with deadline exceeded.
+  EXPECT_EQ(UploadClearcutDemoEvent(1, 4).error_code(), StatusCode::DEADLINE_EXCEEDED);
 }
 
 }  // namespace clearcut

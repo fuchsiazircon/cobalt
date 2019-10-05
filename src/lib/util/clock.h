@@ -128,6 +128,11 @@ class IncrementingSteadyClock : public SteadyClockInterface {
   // Return the current value of time_ without advancing time.
   std::chrono::steady_clock::time_point peek_now() { return time_; }
 
+  // Return the value that now() will return without advancing time. This is
+  // different than peek_now() which returns instead the last value that now()
+  // did already return.
+  std::chrono::steady_clock::time_point peek_then() { return time_ + increment_; }
+
   // Set the value by which the clock is incremented each time it is called.
   void set_increment(std::chrono::steady_clock::duration increment) { increment_ = increment; }
 
