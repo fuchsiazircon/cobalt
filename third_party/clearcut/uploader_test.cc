@@ -7,27 +7,27 @@
 #include <chrono>
 #include <thread>
 
-#include "src/gtest.h"
+#include "src/lib/util/clock.h"
 #include "src/logging.h"
 #include "third_party/clearcut/clearcut.pb.h"
 #include "third_party/gflags/include/gflags/gflags.h"
+#include "third_party/googletest/googletest/include/gtest/gtest.h"
 
 namespace clearcut {
 
+using cobalt::util::IncrementingSteadyClock;
 using cobalt::util::StatusCode;
 
 namespace {
 
-static const int64_t kInitialBackoffMillis = 10;
+constexpr char kFakeClearcutURL[] = "http://test.com";
 
-static std::set<uint32_t> seen_event_codes;
-static int next_request_wait_millis;
-static bool fail_next_request;
-
-class TestHTTPClient : public HTTPClient {
+class FakeHttpClient : public HTTPClient {
  public:
   std::future<StatusOr<HTTPResponse>> Post(HTTPRequest request,
                                            std::chrono::steady_clock::time_point _ignored) {
+    EXPECT_EQ(request.url, kFakeClearcutURL);
+    EXPECT_EQ(0, request.headers.size());
     if (fail_next_request) {
       fail_next_request = false;
       std::promise<StatusOr<HTTPResponse>> response_promise;
@@ -42,7 +42,9 @@ class TestHTTPClient : public HTTPClient {
     }
 
     HTTPResponse response;
-    response.http_code = 200;
+    response.http_code = next_response_code;
+    response.headers["Size"] = "LARGE";
+    response.headers["Color"] = "PURPLE";
     LogResponse resp;
     if (next_request_wait_millis != -1) {
       resp.set_next_request_wait_millis(next_request_wait_millis);
@@ -54,24 +56,30 @@ class TestHTTPClient : public HTTPClient {
 
     return response_promise.get_future();
   }
+
+  std::set<uint32_t> seen_event_codes = {};
+  int next_request_wait_millis = -1;
+  bool fail_next_request = false;
+  int next_response_code = 200;
 };
 
 }  // namespace
 
 class UploaderTest : public ::testing::Test {
   void SetUp() {
-    seen_event_codes = {};
-    next_request_wait_millis = -1;
-    fail_next_request = false;
-    auto unique_client = std::make_unique<TestHTTPClient>();
+    auto unique_client = std::make_unique<FakeHttpClient>();
     client = unique_client.get();
-    uploader = std::make_unique<ClearcutUploader>("http://test.com", std::move(unique_client), 0,
-                                                  kInitialBackoffMillis);
+    auto unique_clock = std::make_unique<IncrementingSteadyClock>(std::chrono::milliseconds(1));
+    fake_clock = unique_clock.get();
+    constexpr int64_t kInitialBackoffMillis = 1;
+    uploader = std::make_unique<ClearcutUploader>(kFakeClearcutURL, std::move(unique_client), 0,
+                                                  kInitialBackoffMillis, std::move(unique_clock));
   }
 
  public:
   Status UploadClearcutDemoEvent(uint32_t event_code, int32_t max_retries = 1) {
     LogRequest request;
+    constexpr int32_t kClearcutDemoSource = 12345;
     request.set_log_source(kClearcutDemoSource);
     request.add_log_event()->set_event_code(event_code);
     return uploader->UploadEvents(&request, max_retries);
@@ -82,11 +90,12 @@ class UploaderTest : public ::testing::Test {
   }
 
   bool SawEventCode(uint32_t event_code) {
-    return seen_event_codes.find(event_code) != seen_event_codes.end();
+    return client->seen_event_codes.find(event_code) != client->seen_event_codes.end();
   }
 
   std::unique_ptr<ClearcutUploader> uploader;
-  TestHTTPClient *client;
+  FakeHttpClient *client;
+  IncrementingSteadyClock *fake_clock;
 };
 
 TEST_F(UploaderTest, BasicClearcutDemoUpload) {
@@ -102,14 +111,14 @@ TEST_F(UploaderTest, BasicClearcutDemoUpload) {
 }
 
 TEST_F(UploaderTest, RateLimitingWorks) {
-  next_request_wait_millis = 10;
+  client->next_request_wait_millis = 10;
   ASSERT_TRUE(UploadClearcutDemoEvent(100).ok());
   ASSERT_TRUE(SawEventCode(100));
 
   int code = 150;
   // Repeatedly try to upload until we pass the uploader's
   // "pause_uploads_until_" field.
-  while (std::chrono::steady_clock::now() < get_pause_uploads_until()) {
+  while (fake_clock->now() < get_pause_uploads_until()) {
     ASSERT_FALSE(UploadClearcutDemoEvent(code).ok());
 
     // We haven't waited long enough yet.
@@ -117,7 +126,10 @@ TEST_F(UploaderTest, RateLimitingWorks) {
 
     code++;
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    VLOG(1) << "UploaderTest: Current time: "
+            << std::chrono::duration<double, std::milli>(fake_clock->peek_now().time_since_epoch())
+                   .count()
+            << "ms.";
   }
 
   // Assert that we've made at least 1 rate limit verification pass.
@@ -131,11 +143,11 @@ TEST_F(UploaderTest, RateLimitingWorks) {
 }
 
 TEST_F(UploaderTest, ShouldRetryOnFailedUpload) {
-  fail_next_request = true;
+  client->fail_next_request = true;
   ASSERT_TRUE(UploadClearcutDemoEvent(1, 2).ok());
   ASSERT_TRUE(SawEventCode(1));
 
-  fail_next_request = true;
+  client->fail_next_request = true;
   ASSERT_FALSE(UploadClearcutDemoEvent(2).ok());
   ASSERT_TRUE(UploadClearcutDemoEvent(3).ok());
   ASSERT_TRUE(SawEventCode(3));
