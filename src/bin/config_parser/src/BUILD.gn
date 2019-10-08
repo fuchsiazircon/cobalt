@@ -7,12 +7,6 @@ import("//build/go/go_library.gni")
 import("//build/go/go_test.gni")
 import("//third_party/protobuf/proto_library.gni")
 
-go_library("config") {
-  name = "config"
-  source_dir = "$root_gen_dir/go-proto-gen/src/$cobalt_root/src/registry"
-  non_go_deps = [ "$cobalt_root/src/registry:cobalt_registry_proto" ]
-}
-
 proto_library("yamlpb_test_proto") {
   generate_cc = false
   generate_go = true
@@ -31,6 +25,7 @@ go_library("yamlpb_test_lib") {
   name = "config/config_parser/src/yamlpb"
   source_dir = "$root_gen_dir/go-proto-gen/src/$cobalt_root/src/bin/config_parser/src/yamlpb"
   non_go_deps = [ ":yamlpb_test_proto" ]
+  sources = ["yamlpb_test.pb.go"]
 }
 
 _source_packages = [
@@ -51,8 +46,8 @@ foreach(pkg, _source_packages) {
 go_library("main") {
   name = "main"
 
-  # sources = ["config_parser_main.go"]
   source_dir = "."
+  sources = ["config_parser_main.go"]
 }
 
 go_binary("bin") {
@@ -60,7 +55,7 @@ go_binary("bin") {
   output_name = "config_parser"
 
   deps = [
-    ":config",
+    "$cobalt_root/src/registry:cobalt_registry_proto_go",
     ":main",
     "//garnet/public/go/third_party:github.com/go-yaml/yaml",
     "//garnet/public/go/third_party:github.com/golang/glog",
@@ -88,7 +83,7 @@ foreach(pkg, _source_packages) {
     if (pkg == "yamlpb") {
       deps += [ ":yamlpb_test_lib" ]
     } else {
-      deps += [ ":config" ]
+      deps += [ "$cobalt_root/src/registry:cobalt_registry_proto_go" ]
     }
   }
 }
