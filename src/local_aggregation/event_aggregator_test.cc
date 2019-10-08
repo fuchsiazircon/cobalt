@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/logger/event_aggregator.h"
+#include "src/local_aggregation/event_aggregator.h"
 
 #include <algorithm>
 #include <map>
@@ -29,29 +29,28 @@ namespace cobalt {
 using config::PackEventCodes;
 using encoder::ClientSecret;
 using encoder::SystemDataInterface;
+using logger::testing::CheckPerDeviceNumericObservations;
+using logger::testing::CheckUniqueActivesObservations;
+using logger::testing::ExpectedAggregationParams;
+using logger::testing::ExpectedPerDeviceNumericObservations;
+using logger::testing::ExpectedReportParticipationObservations;
+using logger::testing::ExpectedUniqueActivesObservations;
+using logger::testing::FakeObservationStore;
+using logger::testing::FetchAggregatedObservations;
+using logger::testing::GetTestProject;
+using logger::testing::MakeAggregationConfig;
+using logger::testing::MakeAggregationKey;
+using logger::testing::MakeExpectedReportParticipationObservations;
+using logger::testing::MakeNullExpectedUniqueActivesObservations;
+using logger::testing::MockConsistentProtoStore;
+using logger::testing::TestUpdateRecipient;
 using util::EncryptedMessageMaker;
 using util::IncrementingSteadyClock;
 using util::IncrementingSystemClock;
 using util::SerializeToBase64;
 using util::TimeToDayIndex;
 
-namespace logger {
-
-using testing::CheckPerDeviceNumericObservations;
-using testing::CheckUniqueActivesObservations;
-using testing::ExpectedAggregationParams;
-using testing::ExpectedPerDeviceNumericObservations;
-using testing::ExpectedReportParticipationObservations;
-using testing::ExpectedUniqueActivesObservations;
-using testing::FakeObservationStore;
-using testing::FetchAggregatedObservations;
-using testing::GetTestProject;
-using testing::MakeAggregationConfig;
-using testing::MakeAggregationKey;
-using testing::MakeExpectedReportParticipationObservations;
-using testing::MakeNullExpectedUniqueActivesObservations;
-using testing::MockConsistentProtoStore;
-using testing::TestUpdateRecipient;
+namespace local_aggregation {
 
 namespace {
 // Number of seconds in a day
@@ -3507,5 +3506,5 @@ TEST_F(EventAggregatorWorkerTest, LogEvents) {
   EXPECT_GE(local_aggregate_proto_store_->write_count_, 1);
 }
 
-}  // namespace logger
+}  // namespace local_aggregation
 }  // namespace cobalt
