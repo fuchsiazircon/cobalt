@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_SRC_LOGGER_EVENT_AGGREGATOR_H_
-#define COBALT_SRC_LOGGER_EVENT_AGGREGATOR_H_
+#ifndef COBALT_SRC_LOCAL_AGGREGATION_EVENT_AGGREGATOR_MGR_H_
+#define COBALT_SRC_LOCAL_AGGREGATION_EVENT_AGGREGATOR_MGR_H_
 
 #include <condition_variable>
 #include <memory>
@@ -77,15 +77,16 @@ class EventAggregatorManager {
   // Observation generation and garbage collection will be done at the smallest
   // multiple of |aggregate_backup_interval| which is greater than or equal to
   // its specified interval.
-  EventAggregator(const Encoder* encoder, const ObservationWriter* observation_writer,
-                  util::ConsistentProtoStore* local_aggregate_proto_store,
-                  util::ConsistentProtoStore* obs_history_proto_store, size_t backfill_days = 0,
-                  std::chrono::seconds aggregate_backup_interval = std::chrono::minutes(1),
-                  std::chrono::seconds generate_obs_interval = std::chrono::hours(1),
-                  std::chrono::seconds gc_interval = kOneDay);
+  EventAggregatorManager(const Encoder* encoder, const ObservationWriter* observation_writer,
+                         util::ConsistentProtoStore* local_aggregate_proto_store,
+                         util::ConsistentProtoStore* obs_history_proto_store,
+                         size_t backfill_days = 0,
+                         std::chrono::seconds aggregate_backup_interval = std::chrono::minutes(1),
+                         std::chrono::seconds generate_obs_interval = std::chrono::hours(1),
+                         std::chrono::seconds gc_interval = kOneDay);
 
   // Shut down the worker thread before destructing the EventAggregator.
-  ~EventAggregator() { ShutDown(); }
+  ~EventAggregatorManager() { ShutDown(); }
 
   // Starts the worker thread.
   //
@@ -97,7 +98,6 @@ class EventAggregatorManager {
   void Start(std::unique_ptr<util::SystemClockInterface> clock);
 
  private:
-
   // Request that the worker thread shut down and wait for it to exit. The
   // worker thread backs up the LocalAggregateStore before exiting.
   void ShutDown();
@@ -128,11 +128,7 @@ class EventAggregatorManager {
     std::condition_variable shutdown_notifier;
   };
 
-  const Encoder* encoder_;
-  const ObservationWriter* observation_writer_;
-  util::ConsistentProtoStore* local_aggregate_proto_store_;
-  util::ConsistentProtoStore* obs_history_proto_store_;
-  util::ProtectedFields<AggregateStoreFields> protected_aggregate_store_;
+  size_t backfill_days_ = 0;
 
   std::thread worker_thread_;
   util::ProtectedFields<ShutDownFlag> protected_shutdown_flag_;
@@ -142,9 +138,12 @@ class EventAggregatorManager {
   std::chrono::steady_clock::time_point next_generate_obs_;
   std::chrono::steady_clock::time_point next_gc_;
   std::unique_ptr<util::SteadyClockInterface> steady_clock_;
+
+  std::unique_ptr<AggregateStore> aggregate_store_;
+  std::unique_ptr<EventAggregator> event_aggregator_;
 };
 
 }  // namespace logger
 }  // namespace cobalt
 
-#endif  // COBALT_SRC_LOGGER_EVENT_AGGREGATOR_H_
+#endif  // COBALT_SRC_LOCAL_AGGREGATION_EVENT_AGGREGATOR_MGR_H_
