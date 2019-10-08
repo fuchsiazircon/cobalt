@@ -6,24 +6,25 @@ import("//build/go/go_binary.gni")
 import("//build/go/go_library.gni")
 import("//build/go/go_test.gni")
 
-go_library("config") {
-  name = "config"
-  source_dir = "$root_gen_dir/go-proto-gen/src/$cobalt_root/src/registry"
-  non_go_deps = [ "$cobalt_root/src/registry:cobalt_registry_proto" ]
-}
-
 _source_packages = [ "validator" ]
 foreach(pkg, _source_packages) {
   go_library(pkg) {
     name = pkg
     source_dir = pkg
+    sources = [
+      "customers.go",
+      "escape_hatch.go",
+      "metrics.go",
+      "projects.go",
+      "registries.go",
+    ]
   }
 
   go_test("${pkg}_test") {
     gopackages = [ pkg ]
     deps = [
       ":$pkg",
-      ":config",
+      "$cobalt_root/src/registry:cobalt_registry_proto_go",
       "//garnet/public/go/third_party:github.com/golang/glog",
       "//garnet/public/go/third_party:github.com/golang/protobuf",
     ]
@@ -35,7 +36,9 @@ foreach(pkg, _source_packages) {
 go_library("main") {
   name = "main"
 
-  # sources = ["config_change_validator_main.go"]
+  sources = [
+    "config_change_validator_main.go",
+  ]
   source_dir = "."
 }
 
@@ -44,8 +47,8 @@ go_binary("bin") {
   output_name = "config_change_validator"
 
   deps = [
-    ":config",
     ":main",
+    "$cobalt_root/src/registry:cobalt_registry_proto_go",
     "//garnet/public/go/third_party:github.com/golang/glog",
     "//garnet/public/go/third_party:github.com/golang/protobuf",
   ]
