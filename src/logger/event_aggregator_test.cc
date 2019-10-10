@@ -2001,7 +2001,7 @@ TEST_F(UniqueActivesNoiseFreeEventAggregatorTest, CheckObservationValuesWithBack
 // ------------------------------------------------------
 // (1)                           1, 2, 3, 4
 // (7)                           1, 2, 3, 4
-TEST_F(UniqueActivesNoiseFreeEventAggregatorTest, Run) {
+TEST_F(UniqueActivesNoiseFreeEventAggregatorTest, DISABLED_Run) {
   auto day_index = CurrentDayIndex();
 
   // Form expected Observations for the 1 day of logging.
