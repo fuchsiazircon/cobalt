@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5233e28e_984576d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-10T19:42:57Z",
+      "side": 1,
+      "message": "We should probably make sure this code gets checked with clang_tidy.py as well.",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 55
+      },
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76c6634f_f0542b0a",
+        "filename": "third_party/clearcut/http_client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-10T19:42:57Z",
+      "side": 1,
+      "message": "Do we want to mark this with ABSL_DEPRECATED?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 78
+      },
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "980345e3_c2ae7763",
+        "filename": "third_party/clearcut/uploader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-10T19:42:57Z",
+      "side": 1,
+      "message": "out of curiosity, would it be possible for the default arguments for steady_clock/sleeper to be std::make_unique calls? That way we wouldn\u0027t need these functions, and we could instead just put a CHECK in the constructor.",
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "687dd06a_26ea7aa2",
+        "filename": "third_party/clearcut/uploader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-10T19:42:57Z",
+      "side": 1,
+      "message": "I don\u0027t remember why we did it this way originally, shouldn\u0027t these just be std::chrono::milliseconds? That way we wouldn\u0027t need the millis suffix.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab6ce8c0_640b8205",
+        "filename": "tools/gitfmt.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-10T19:42:57Z",
+      "side": 1,
+      "message": "You know, the more that I think about it, the more I think there\u0027s not really a good reason for this to be in third_party. It\u0027s for interacting with a third_party server, sure, but it\u0027s certainly not third_party *code*. I think it would be pretty reasonable to move this code into //src/clearcut or //src/uploader/clearcut.",
+      "range": {
+        "startLine": 191,
+        "startChar": 26,
+        "endLine": 191,
+        "endChar": 48
+      },
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
