@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97bff0f7_cf238126",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-11T23:38:47Z",
+      "side": 1,
+      "message": "I suggest changing the name of this struct to reflect the new more general usage. I also\nsuggest changing the name of the new field. I also suggest changing the comment on the new\nfield because, abstractly, it makes sense in contexts other than a test.\n\nFor example here is my take on it:\n\nstruct WorkerThreadController {\n   // Setting this value to true requests that the worker thread stop.\n   bool shut_down \u003d true;\n   \n   // Setting this value to true requests that the worker thread immediately perform its work rather than\n   // waiting for the next scheduled time to run. After the worker thread has completed its work, it\n   // will reset this value to false.\n   bool immediate_run_trigger \u003d false;\n    \n   // Used to wait on to execute periodic EventAggregator tasks.\n   std::condition_variable_any shutdown_notifier;\n}",
+      "range": {
+        "startLine": 370,
+        "startChar": 9,
+        "endLine": 370,
+        "endChar": 21
+      },
+      "revId": "35a9442c2886fcd580c754b720e213c9fce86bfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "683fcc28_f608c66b",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-11T23:38:47Z",
+      "side": 1,
+      "message": "Do the values of aggregate_back_interval, generate_obs_interval, and gc_interval matter for the correctness of this test? I have a feeling they do because in the test you advance time by a certain amount and expect that work has been done so you expect to have at least exceeded these intervals. If this is accurate then I think we want to specify values for these parameters here.",
+      "range": {
+        "startLine": 114,
+        "startChar": 29,
+        "endLine": 114,
+        "endChar": 40
+      },
+      "revId": "35a9442c2886fcd580c754b720e213c9fce86bfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7cf0454_ea0f9230",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-11T23:38:47Z",
+      "side": 1,
+      "message": "Maybe include \"Wait\" in the name of this method somewhere?",
+      "range": {
+        "startLine": 167,
+        "startChar": 7,
+        "endLine": 167,
+        "endChar": 14
+      },
+      "revId": "35a9442c2886fcd580c754b720e213c9fce86bfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c1b6780_bc39273b",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-11T23:38:47Z",
+      "side": 1,
+      "message": "I suggest that after this line you insert:\nstd::this_thread::yield();",
+      "range": {
+        "startLine": 179,
+        "startChar": 6,
+        "endLine": 179,
+        "endChar": 7
+      },
+      "revId": "35a9442c2886fcd580c754b720e213c9fce86bfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
