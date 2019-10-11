@@ -22,6 +22,30 @@
       "revId": "55786782063e70ea3a8d9941951f30cdf915dcae",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2553e4e3_c29315c6",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2040,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-10-11T21:52:37Z",
+      "side": 1,
+      "message": "Indeed it was flaky, which I was able to trigger by repeating the test. Now it is not. This passed:\n\n./cobaltb.py build \u0026\u0026 ./out/tests/cpp/cobalt_core_tests --gtest_filter\u003dUniqueActivesNoiseFreeEventAggregatorTest.Run --gtest_repeat\u003d10000 --gtest_break_on_failure",
+      "parentUuid": "8d7f1a21_06727bf7",
+      "range": {
+        "startLine": 2040,
+        "startChar": 5,
+        "endLine": 2040,
+        "endChar": 13
+      },
+      "revId": "55786782063e70ea3a8d9941951f30cdf915dcae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
