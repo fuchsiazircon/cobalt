@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d7f1a21_06727bf7",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2040,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-11T21:04:43Z",
+      "side": 1,
+      "message": "This comment is no longer accurate because you are no longer waiting. But actually that is a problem I think. Unless I am missing something this does not fix the test flake: actually I think it will make the test more flaky. This is because the test thread is asking the worker thread to do some work, but then it is not waiting for it to finish that work and yet it still expects to see that work completed.\n\nAm I understanding this wrong?",
+      "range": {
+        "startLine": 2040,
+        "startChar": 5,
+        "endLine": 2040,
+        "endChar": 13
+      },
+      "revId": "55786782063e70ea3a8d9941951f30cdf915dcae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
