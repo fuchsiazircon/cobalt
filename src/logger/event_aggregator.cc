@@ -457,13 +457,18 @@ void EventAggregator::Run(std::unique_ptr<util::SystemClockInterface> system_clo
     // Sleep until the next scheduled backup of the LocalAggregateStore or
     // until notified of shutdown. Back up the LocalAggregateStore after
     // waking.
-    auto shutdown_requested = locked->shutdown_notifier.wait_for(
-        locked, aggregate_backup_interval_, [&locked]() { return locked->shut_down; });
+    locked->shutdown_notifier.wait_for(locked, aggregate_backup_interval_, [&locked]() {
+      if (locked->manual_trigger) {
+        locked->manual_trigger = false;
+        return true;
+      }
+      return locked->shut_down;
+    });
     BackUpLocalAggregateStore();
     // If the worker thread was woken up by a shutdown request, exit.
     // Otherwise, complete any scheduled Observation generation and garbage
     // collection.
-    if (shutdown_requested) {
+    if (locked->shut_down) {
       return;
     }
     // Check whether it is time to generate Observations or to garbage-collect

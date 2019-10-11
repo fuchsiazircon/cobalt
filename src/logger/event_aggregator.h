@@ -24,8 +24,7 @@
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
 
-namespace cobalt {
-namespace logger {
+namespace cobalt::logger {
 
 const std::chrono::hours kOneDay(24);
 
@@ -369,7 +368,11 @@ class EventAggregator {
   void SetSteadyClock(util::SteadyClockInterface* clock) { steady_clock_.reset(clock); }
 
   struct ShutDownFlag {
+    // Used to trigger a shutdown of the EventAggregator.
     bool shut_down = true;
+    // Used in tests to manually trigger a run of the EventAggregator's scheduled tasks.
+    bool manual_trigger = false;
+    // Used to wait on to execute periodic EventAggregator tasks.
     std::condition_variable_any shutdown_notifier;
   };
 
@@ -392,7 +395,6 @@ class EventAggregator {
   std::unique_ptr<util::SteadyClockInterface> steady_clock_;
 };
 
-}  // namespace logger
-}  // namespace cobalt
+}  // namespace cobalt::logger
 
 #endif  // COBALT_SRC_LOGGER_EVENT_AGGREGATOR_H_
