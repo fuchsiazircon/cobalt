@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5e746942_954b647a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-11T18:59:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5233e28e_984576d5",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 55
+      },
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76c6634f_f0542b0a",
         "filename": "third_party/clearcut/http_client.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-10T19:42:57Z",
       "side": 1,
       "message": "Do we want to mark this with ABSL_DEPRECATED?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 78
+      },
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a420a5a_320d6dd3",
+        "filename": "third_party/clearcut/http_client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-11T18:59:51Z",
+      "side": 1,
+      "message": "Will that cause build warnings in Fuchsia spamming everyone? If so it is not worth it.",
+      "parentUuid": "76c6634f_f0542b0a",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "0d960a6a_fafb7e5e",
+        "filename": "third_party/clearcut/uploader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-11T18:59:51Z",
+      "side": 1,
+      "message": "Nice idea, thanks. Done.",
+      "parentUuid": "980345e3_c2ae7763",
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "687dd06a_26ea7aa2",
         "filename": "third_party/clearcut/uploader.h",
         "patchSetId": 3
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "486f64da_d5e29e1f",
+        "filename": "third_party/clearcut/uploader.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-11T18:59:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "687dd06a_26ea7aa2",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab6ce8c0_640b8205",
         "filename": "tools/gitfmt.py",
         "patchSetId": 3
@@ -99,6 +189,30 @@
       "writtenOn": "2019-10-10T19:42:57Z",
       "side": 1,
       "message": "You know, the more that I think about it, the more I think there\u0027s not really a good reason for this to be in third_party. It\u0027s for interacting with a third_party server, sure, but it\u0027s certainly not third_party *code*. I think it would be pretty reasonable to move this code into //src/clearcut or //src/uploader/clearcut.",
+      "range": {
+        "startLine": 191,
+        "startChar": 26,
+        "endLine": 191,
+        "endChar": 48
+      },
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79a08227_4fc600f0",
+        "filename": "tools/gitfmt.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-11T18:59:51Z",
+      "side": 1,
+      "message": "I agree. Let\u0027s do that. I think we should do that with all of our third_party code that actually lives in our repo.\nThat is, there should be nothing under third_party that is not a submodule.\n\nCould we do it in a different CL?\n\nIt will be a cross-repo multi-change, so it would require temporarily having two copies of the code, right?",
+      "parentUuid": "ab6ce8c0_640b8205",
       "range": {
         "startLine": 191,
         "startChar": 26,
