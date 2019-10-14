@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6b96688_7f442cc2",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-14T21:41:27Z",
+      "side": 1,
+      "message": "Maybe this should be \u0027peek_later\u0027. When I read peek_then without context, it sounds like it refers to the past, not the future.",
+      "range": {
+        "startLine": 134,
+        "startChar": 40,
+        "endLine": 134,
+        "endChar": 49
+      },
+      "revId": "a7fdd0c5dd446302834c2639a09dac72a627a59a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
