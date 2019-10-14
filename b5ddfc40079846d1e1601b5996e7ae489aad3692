@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "3cb69c07_c16131ab",
+        "filename": "third_party/clearcut/http_client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-14T16:50:25Z",
+      "side": 1,
+      "message": "I believe that would probably cause build warnings in Fuchsia.\n\nActually, couldn\u0027t we make headers a default argument and not need the two constructors?",
+      "parentUuid": "0a420a5a_320d6dd3",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 78
+      },
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "980345e3_c2ae7763",
         "filename": "third_party/clearcut/uploader.cc",
         "patchSetId": 3
@@ -128,6 +152,24 @@
       "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "399962a3_e4b3879f",
+        "filename": "third_party/clearcut/uploader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-14T16:50:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0d960a6a_fafb7e5e",
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -213,6 +255,30 @@
       "side": 1,
       "message": "I agree. Let\u0027s do that. I think we should do that with all of our third_party code that actually lives in our repo.\nThat is, there should be nothing under third_party that is not a submodule.\n\nCould we do it in a different CL?\n\nIt will be a cross-repo multi-change, so it would require temporarily having two copies of the code, right?",
       "parentUuid": "ab6ce8c0_640b8205",
+      "range": {
+        "startLine": 191,
+        "startChar": 26,
+        "endLine": 191,
+        "endChar": 48
+      },
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f53cd850_123d60a2",
+        "filename": "tools/gitfmt.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-14T16:50:25Z",
+      "side": 1,
+      "message": "Well, I think it could be solved with symlinks rather than two copies, but I\u0027d be fine with it being a separate CL. Please open a bug for doing this and add a TODO.",
+      "parentUuid": "79a08227_4fc600f0",
       "range": {
         "startLine": 191,
         "startChar": 26,
