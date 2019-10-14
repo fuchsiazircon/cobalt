@@ -336,6 +336,30 @@
       "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f3c9e93_0e1bb521",
+        "filename": "tools/gitfmt.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-14T22:57:40Z",
+      "side": 1,
+      "message": "Sounds good. Thanks!",
+      "parentUuid": "a9a7721e_80a0833c",
+      "range": {
+        "startLine": 191,
+        "startChar": 26,
+        "endLine": 191,
+        "endChar": 48
+      },
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
