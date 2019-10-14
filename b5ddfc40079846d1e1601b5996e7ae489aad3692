@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "a9826dff_383f9fc9",
+        "filename": "third_party/clearcut/http_client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-14T22:45:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cb69c07_c16131ab",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 78
+      },
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "980345e3_c2ae7763",
         "filename": "third_party/clearcut/uploader.cc",
         "patchSetId": 3
@@ -279,6 +303,30 @@
       "side": 1,
       "message": "Well, I think it could be solved with symlinks rather than two copies, but I\u0027d be fine with it being a separate CL. Please open a bug for doing this and add a TODO.",
       "parentUuid": "79a08227_4fc600f0",
+      "range": {
+        "startLine": 191,
+        "startChar": 26,
+        "endLine": 191,
+        "endChar": 48
+      },
+      "revId": "b5ddfc40079846d1e1601b5996e7ae489aad3692",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a7721e_80a0833c",
+        "filename": "tools/gitfmt.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-14T22:45:37Z",
+      "side": 1,
+      "message": "OK, done. Added fxb/38558 and a few comments.",
+      "parentUuid": "f53cd850_123d60a2",
       "range": {
         "startLine": 191,
         "startChar": 26,
