@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "abf35e12_b6f9b29b",
+        "filename": "src/logger/event_aggregator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-10-14T17:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97bff0f7_cf238126",
+      "range": {
+        "startLine": 370,
+        "startChar": 9,
+        "endLine": 370,
+        "endChar": 21
+      },
+      "revId": "35a9442c2886fcd580c754b720e213c9fce86bfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "683fcc28_f608c66b",
         "filename": "src/logger/event_aggregator_test.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "35a9442c2886fcd580c754b720e213c9fce86bfc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af653f7_b994ad08",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-10-14T17:52:14Z",
+      "side": 1,
+      "message": "They don\u0027t. In the previous test based on sleeps, they were needed, which is why I added them in that CL. Now they no longer matter so I removed them. I believe the clock advancements of one day in the tests depends only on the aggregation window of the metrics in use.",
+      "parentUuid": "683fcc28_f608c66b",
+      "range": {
+        "startLine": 114,
+        "startChar": 29,
+        "endLine": 114,
+        "endChar": 40
+      },
+      "revId": "35a9442c2886fcd580c754b720e213c9fce86bfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "68803c6e_56e17693",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-10-14T17:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7cf0454_ea0f9230",
+      "range": {
+        "startLine": 167,
+        "startChar": 7,
+        "endLine": 167,
+        "endChar": 14
+      },
+      "revId": "35a9442c2886fcd580c754b720e213c9fce86bfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c1b6780_bc39273b",
         "filename": "src/logger/event_aggregator_test.cc",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "35a9442c2886fcd580c754b720e213c9fce86bfc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d015b225_75c3930b",
+        "filename": "src/logger/event_aggregator_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-10-14T17:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c1b6780_bc39273b",
+      "range": {
+        "startLine": 179,
+        "startChar": 6,
+        "endLine": 179,
+        "endChar": 7
+      },
+      "revId": "35a9442c2886fcd580c754b720e213c9fce86bfc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
