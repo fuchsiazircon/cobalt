@@ -54,6 +54,17 @@ source_set("event_record") {
   ]
 }
 
+source_set("aggregation_utils") {
+  sources = [
+    "aggregation_utils.cc",
+    "aggregation_utils.h",
+  ]
+
+  public_deps = [
+    "$cobalt_root/src/registry:cobalt_registry_proto",
+  ]
+}
+
 source_set("project_context") {
   sources = [
     "project_context.cc",
@@ -156,6 +167,7 @@ source_set("event_aggregator") {
   ]
 
   public_deps = [
+    ":aggregation_utils",
     ":cobalt_local_aggregation_proto",
     ":encoder",
     ":event_record",
@@ -342,6 +354,19 @@ source_set("logger_test_utils") {
   public_configs = [ "$cobalt_root:cobalt_config" ]
 }
 
+source_set("aggregation_utils_test") {
+  testonly = true
+
+  sources = [
+    "aggregation_utils_test.cc",
+  ]
+
+  public_deps = [
+    ":aggregation_utils",
+    "//third_party/googletest:gtest",
+  ]
+}
+
 source_set("event_loggers_test") {
   testonly = true
 
@@ -412,6 +437,7 @@ source_set("encoder_test") {
     "$cobalt_root/src/logger:project_context_factory",
   ]
   public_deps = [
+    ":aggregation_utils",
     ":encoder",
     "test_registries:encoder_test_registry",
     "//third_party/googletest:gtest",
@@ -486,6 +512,7 @@ group("tests") {
   testonly = true
 
   deps = [
+    ":aggregation_utils_test",
     ":encoder_test",
     ":event_aggregator_test",
     ":event_loggers_test",
