@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf671bce_273d4839",
+        "filename": "src/local_aggregation/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-10-15T01:21:05Z",
+      "side": 1,
+      "message": "I think you want a visibility restriction in this file, so that nothing is visible by default.",
+      "revId": "a907371dfa63a2e37ac48ae111ec4d5795bfb758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a34c74c8_fe147330",
+        "filename": "src/local_aggregation/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-10-15T01:21:05Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "a907371dfa63a2e37ac48ae111ec4d5795bfb758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3305fe6_12d63c0d",
+        "filename": "src/local_aggregation/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-10-15T01:21:05Z",
+      "side": 1,
+      "message": "This needs to be added to src/BUILD.gn.",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 12
+      },
+      "revId": "a907371dfa63a2e37ac48ae111ec4d5795bfb758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f0f949a_53535d3b",
+        "filename": "src/local_aggregation/event_aggregator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-10-15T01:21:05Z",
+      "side": 1,
+      "message": "It seems a little weird to have dependencies from cobalt::logger into cobalt::local_aggregation, but still have dependencies back from cobalt::local_aggregation to cobalt::logger. Did you consider that these should exist in some other \"common\" package? (Not asking for you to change it in this CL, just curious if you looked into it, or if you see a way to make this probably much larger change.)",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "a907371dfa63a2e37ac48ae111ec4d5795bfb758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
