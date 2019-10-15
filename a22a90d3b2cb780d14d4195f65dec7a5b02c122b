@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "862d3bd1_eb75b608",
+        "filename": "src/lib/util/file_util_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2019-10-15T22:24:17Z",
+      "side": 1,
+      "message": "This broke the cobalt roller.\n\nFAILED: obj/third_party/cobalt/src/lib/util/file_util_test.file_util_test.cc.o \n/b/s/w/ir/cache/goma/client/gomacc  ../../prebuilt/third_party/clang/linux-x64/bin/clang++ -MD -MF obj/third_party/cobalt/src/lib/util/file_util_test.file_util_test.cc.o.d -DTOOLCHAIN_VERSION\u003d2EAvs0R5WziQIOZEocVAw1_3s_Rp5mhMDpd7r9HJHpoC -D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS -DNDEBUG\u003d1 -D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS -I../.. -Igen -I../../third_party/cobalt -Igen/third_party/cobalt -I../../garnet/public/lib/syslog/cpp -I../../zircon/system/ulib/syslog/include -I../../garnet/public -I../../peridot/public -I../../topaz/public -Igen/garnet/public -Igen/peridot/public -Igen/topaz/public -I../../zircon/system/ulib/syslog/include -I../../third_party/abseil-cpp -I../../third_party/googletest/googletest/include -fcolor-diagnostics -fexperimental-new-pass-manager -fcrash-diagnostics-dir\u003dclang-crashreports -idirafter ../../zircon/system/public -idirafter ../../zircon/system/ulib/zircon/include -idirafter ../../zircon/third_party/ulib/musl/include -idirafter ../../zircon/system/ulib/zircon/include -idirafter ../default.zircon/user.vdso-arm64-clang.shlib/gen --target\u003daarch64-fuchsia -fdebug-prefix-map\u003d/b/s/w/ir/k/fuchsia/\u003d../../ -no-canonical-prefixes -fomit-frame-pointer -g3 -Wall -Wextra -Wnewline-eof -Wno-unused-parameter -Wno-unknown-warning-option -Wno-implicit-int-float-conversion -Wno-unknown-warning-option -Wno-c99-designator -Wno-reorder-init-list -Wno-int-in-bool-context -fvisibility\u003dhidden -O3 -fdata-sections -ffunction-sections -ftrivial-auto-var-init\u003dpattern -Werror -Wno-error\u003ddeprecated-declarations -fsanitize\u003dshadow-call-stack -Wno-sign-compare -Wno-missing-field-initializers -Wno-unknown-warning-option -Wno-error\u003dimplicit-int-float-conversion -fvisibility-inlines-hidden -std\u003dc++17 -fno-exceptions -fno-rtti -Wthread-safety -c ../../third_party/cobalt/src/lib/util/file_util_test.cc -o obj/third_party/cobalt/src/lib/util/file_util_test.file_util_test.cc.o\n../../third_party/cobalt/src/lib/util/file_util_test.cc:7:10: fatal error: \u0027glog/logging.h\u0027 file not found\n#include \"glog/logging.h\"\n         ^~~~~~~~~~~~~~~~\n1 error generated.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "a22a90d3b2cb780d14d4195f65dec7a5b02c122b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
