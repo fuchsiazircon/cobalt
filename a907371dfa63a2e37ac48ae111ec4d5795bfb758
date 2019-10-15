@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ff554c50_d6690e57",
+        "filename": "src/local_aggregation/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-15T19:15:07Z",
+      "side": 1,
+      "message": "I agree. I wanted to do that in a later CL because currently our cobalt app still uses the whole binary. Once new modules are defined I will make them not visible to anything outside of this directory.",
+      "parentUuid": "cf671bce_273d4839",
+      "revId": "a907371dfa63a2e37ac48ae111ec4d5795bfb758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a34c74c8_fe147330",
         "filename": "src/local_aggregation/BUILD.gn",
         "patchSetId": 13
@@ -39,6 +57,30 @@
       "revId": "a907371dfa63a2e37ac48ae111ec4d5795bfb758",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef062181_baa58175",
+        "filename": "src/local_aggregation/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-15T19:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a34c74c8_fe147330",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "a907371dfa63a2e37ac48ae111ec4d5795bfb758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "a1585a5e_5da0c49c",
+        "filename": "src/local_aggregation/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-15T19:15:07Z",
+      "side": 1,
+      "message": "Good catch, thanks. Done.",
+      "parentUuid": "f3305fe6_12d63c0d",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 12
+      },
+      "revId": "a907371dfa63a2e37ac48ae111ec4d5795bfb758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f0f949a_53535d3b",
         "filename": "src/local_aggregation/event_aggregator.cc",
         "patchSetId": 13
@@ -85,6 +151,30 @@
       "revId": "a907371dfa63a2e37ac48ae111ec4d5795bfb758",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f386eb0d_cac98c86",
+        "filename": "src/local_aggregation/event_aggregator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-15T19:15:07Z",
+      "side": 1,
+      "message": "I agree. I think the status object should be moved outside the logger namespace but wanted to keep this CL to just the move. As far as the rest of the logger:: dependencies, I think MetricRef, ObservationWriter and ProjectContext are currently in logger:: and I feel like they make sense there. I will look into whether that is true as I do the redesign.",
+      "parentUuid": "7f0f949a_53535d3b",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "a907371dfa63a2e37ac48ae111ec4d5795bfb758",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

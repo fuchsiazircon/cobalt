@@ -22,6 +22,30 @@
       "revId": "683ed380124a4128eb87ec2e6087153a749a1fdf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e9d0b2_2565ff73",
+        "filename": "src/logger/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-15T19:15:07Z",
+      "side": 0,
+      "message": "Yes it still is, this is why I kept the event_aggregator target, included the local_aggregation:event_aggregator library in it and then kept the event_aggregator.h file which just includes the new namespace. I will delete the file and this target fully after I remove the dependency in the fuchsia repo.",
+      "parentUuid": "0de9338e_8a035b35",
+      "range": {
+        "startLine": 154,
+        "startChar": 33,
+        "endLine": 154,
+        "endChar": 0
+      },
+      "revId": "683ed380124a4128eb87ec2e6087153a749a1fdf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
