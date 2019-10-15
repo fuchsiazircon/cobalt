@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4b85883_071307b7",
+        "filename": "src/logger/encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-15T20:20:23Z",
+      "side": 1,
+      "message": "Should we separate these into some sort of utils file? I feel like many tests but also code could use them.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "2707ca518e637089e81ee942dd68ec87ea773520",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9465ef1e_43094c62",
+        "filename": "src/logger/event_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-15T20:20:23Z",
+      "side": 1,
+      "message": "Why are we keeping this as window_size instead of using AggregationWindow for this argument?",
+      "range": {
+        "startLine": 784,
+        "startChar": 24,
+        "endLine": 784,
+        "endChar": 46
+      },
+      "revId": "2707ca518e637089e81ee942dd68ec87ea773520",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
