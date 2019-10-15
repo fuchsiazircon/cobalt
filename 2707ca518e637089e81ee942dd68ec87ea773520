@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "dc032cb3_7bd7bca3",
+        "filename": "src/logger/encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-10-15T23:34:40Z",
+      "side": 1,
+      "message": "Actually, I think I\u0027ll put them in a util file in the new local_aggregation/ directory when that lands. It looks like src/lib/util is just for utilities that don\u0027t depend on core classes or protos.",
+      "parentUuid": "0f26b10c_e4b1aaed",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "2707ca518e637089e81ee942dd68ec87ea773520",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9465ef1e_43094c62",
         "filename": "src/logger/event_aggregator.cc",
         "patchSetId": 2
