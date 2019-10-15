@@ -38,6 +38,16 @@ source_set("status") {
   ]
 }
 
+source_set("aggregation_utils") {
+  sources = [
+    "aggregation_utils.h",
+  ]
+
+  public_deps = [
+    "$cobalt_root/src/registry:cobalt_registry_proto",
+  ]
+}
+
 source_set("event_record") {
   sources = [
     "event_record.h",
@@ -412,6 +422,7 @@ source_set("encoder_test") {
     "$cobalt_root/src/logger:project_context_factory",
   ]
   public_deps = [
+    ":aggregation_utils",
     ":encoder",
     "test_registries:encoder_test_registry",
     "//third_party/googletest:gtest",

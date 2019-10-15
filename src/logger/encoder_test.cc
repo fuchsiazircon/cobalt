@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "src/lib/crypto_util/base64.h"
+#include "src/logger/aggregation_utils.h"
 #include "src/logger/project_context.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logger/status.h"
@@ -320,34 +321,39 @@ TEST_F(EncoderTest, EncodeUniqueActivesObservation) {
   const uint32_t kExpectedMetricId = 9;
   const uint32_t kDayIndex = 111;
   const uint32_t kEventCode = 0;
-  const uint32_t kWindowSize = 1;
+  const uint32_t kAggregationDays = 7;
+  const uint32_t kAggregationHours = 1;
   auto pair = GetMetricAndReport(kMetricName, kReportName);
 
-  // Encode a valid UniqueActivesObservation of activity.
-  auto result_active =
-      encoder_->EncodeUniqueActivesObservation(project_context_->RefMetric(pair.first), pair.second,
-                                               kDayIndex, kEventCode, true, kWindowSize);
+  // Encode a valid UniqueActivesObservation of activity for a 7-day window.
+  auto result_active = encoder_->EncodeUniqueActivesObservation(
+      project_context_->RefMetric(pair.first), pair.second, kDayIndex, kEventCode, true,
+      MakeDayWindow(kAggregationDays));
   CheckResult(result_active, kExpectedMetricId, kDeviceBootsUniqueDevicesReportId, kDayIndex);
   // In the SystemProfile only the OS and ARCH should be set.
   CheckSystemProfile(result_active, SystemProfile::FUCHSIA, SystemProfile::ARM_64, "", "");
   ASSERT_TRUE(result_active.observation->has_unique_actives());
-  EXPECT_EQ(kWindowSize, result_active.observation->unique_actives().window_size());
-  EXPECT_EQ(kEventCode, result_active.observation->unique_actives().event_code());
-  ASSERT_TRUE(result_active.observation->unique_actives().has_basic_rappor_obs());
-  EXPECT_EQ(1u, result_active.observation->unique_actives().basic_rappor_obs().data().size());
+  auto active_obs = result_active.observation->unique_actives();
+  ASSERT_EQ(OnDeviceAggregationWindow::kDays, active_obs.aggregation_window().units_case());
+  EXPECT_EQ(kAggregationDays, active_obs.aggregation_window().days());
+  EXPECT_EQ(kEventCode, active_obs.event_code());
+  ASSERT_TRUE(active_obs.has_basic_rappor_obs());
+  EXPECT_EQ(1u, active_obs.basic_rappor_obs().data().size());
 
-  // Encode a valid UniqueActivesObservation of inactivity.
-  auto result_inactive =
-      encoder_->EncodeUniqueActivesObservation(project_context_->RefMetric(pair.first), pair.second,
-                                               kDayIndex, kEventCode, false, kWindowSize);
+  // Encode a valid UniqueActivesObservation of inactivity for a 1-hour window.
+  auto result_inactive = encoder_->EncodeUniqueActivesObservation(
+      project_context_->RefMetric(pair.first), pair.second, kDayIndex, kEventCode, false,
+      MakeHourWindow(kAggregationHours));
   CheckResult(result_inactive, kExpectedMetricId, kDeviceBootsUniqueDevicesReportId, kDayIndex);
   // In the SystemProfile only the OS and ARCH should be set.
   CheckSystemProfile(result_inactive, SystemProfile::FUCHSIA, SystemProfile::ARM_64, "", "");
   ASSERT_TRUE(result_inactive.observation->has_unique_actives());
-  EXPECT_EQ(kWindowSize, result_inactive.observation->unique_actives().window_size());
-  EXPECT_EQ(kEventCode, result_active.observation->unique_actives().event_code());
-  ASSERT_TRUE(result_inactive.observation->unique_actives().has_basic_rappor_obs());
-  EXPECT_EQ(1u, result_active.observation->unique_actives().basic_rappor_obs().data().size());
+  auto inactive_obs = result_inactive.observation->unique_actives();
+  ASSERT_EQ(OnDeviceAggregationWindow::kHours, inactive_obs.aggregation_window().units_case());
+  EXPECT_EQ(kAggregationHours, inactive_obs.aggregation_window().hours());
+  EXPECT_EQ(kEventCode, inactive_obs.event_code());
+  ASSERT_TRUE(inactive_obs.has_basic_rappor_obs());
+  EXPECT_EQ(1u, inactive_obs.basic_rappor_obs().data().size());
 }
 
 TEST_F(EncoderTest, EncodePerDeviceNumericObservation) {
@@ -358,22 +364,25 @@ TEST_F(EncoderTest, EncodePerDeviceNumericObservation) {
   const char kComponent[] = "Some Component";
   const uint32_t kEventCode = 0;
   const int64_t kCount = 1728;
-  const uint32_t kWindowSize = 7;
+  const uint32_t kAggregationDays = 7;
   auto pair = GetMetricAndReport(kMetricName, kReportName);
 
   google::protobuf::RepeatedField<uint32_t> event_codes;
   *event_codes.Add() = kEventCode;
 
-  auto result = encoder_->EncodePerDeviceNumericObservation(project_context_->RefMetric(pair.first),
-                                                            pair.second, kDayIndex, kComponent,
-                                                            event_codes, kCount, kWindowSize);
+  auto result = encoder_->EncodePerDeviceNumericObservation(
+      project_context_->RefMetric(pair.first), pair.second, kDayIndex, kComponent, event_codes,
+      kCount, MakeDayWindow(kAggregationDays));
   CheckResult(result, kExpectedMetricId, kConnectionFailuresPerDeviceCountReportId, kDayIndex);
   // In the SystemProfile only the OS and ARCH should be set.
   CheckSystemProfile(result, SystemProfile::FUCHSIA, SystemProfile::ARM_64, "", "");
   ASSERT_TRUE(result.observation->has_per_device_numeric());
-  EXPECT_EQ(kWindowSize, result.observation->per_device_numeric().window_size());
-  ASSERT_TRUE(result.observation->per_device_numeric().has_integer_event_obs());
-  auto integer_obs = result.observation->per_device_numeric().integer_event_obs();
+  auto per_device_numeric_obs = result.observation->per_device_numeric();
+  ASSERT_EQ(OnDeviceAggregationWindow::kDays,
+            per_device_numeric_obs.aggregation_window().units_case());
+  EXPECT_EQ(kAggregationDays, per_device_numeric_obs.aggregation_window().days());
+  ASSERT_TRUE(per_device_numeric_obs.has_integer_event_obs());
+  auto integer_obs = per_device_numeric_obs.integer_event_obs();
   EXPECT_EQ(kEventCode, integer_obs.event_code());
   EXPECT_EQ(32u, integer_obs.component_name_hash().size());
   EXPECT_EQ(kCount, integer_obs.value());
@@ -388,19 +397,23 @@ TEST_F(EncoderTest, EncodePerDeviceNumericHistogramObservation) {
   const uint32_t kEventCode = 0;
   const int64_t kCount = 41;
   const int64_t kExpectedBucket = 5;
+  const uint32_t kAggregationDays = 7;
   auto pair = GetMetricAndReport(kMetricName, kReportName);
 
   google::protobuf::RepeatedField<uint32_t> event_codes;
   *event_codes.Add() = kEventCode;
 
-  auto result = encoder_->EncodePerDeviceHistogramObservation(project_context_->RefMetric(pair.first),
-                                                            pair.second, kDayIndex, kComponent,
-                                                            event_codes, kCount);
+  auto result = encoder_->EncodePerDeviceHistogramObservation(
+      project_context_->RefMetric(pair.first), pair.second, kDayIndex, kComponent, event_codes,
+      kCount, MakeDayWindow(kAggregationDays));
   CheckResult(result, kExpectedMetricId, kConnectionFailuresPerDeviceHistogramReportId, kDayIndex);
   // In the SystemProfile only the OS and ARCH should be set.
   CheckSystemProfile(result, SystemProfile::FUCHSIA, SystemProfile::ARM_64, "", "");
   ASSERT_TRUE(result.observation->has_per_device_histogram());
-  // TODO(ninai) add aggregation window check
+  auto per_device_histogram_obs = result.observation->per_device_histogram();
+  ASSERT_EQ(OnDeviceAggregationWindow::kDays,
+            per_device_histogram_obs.aggregation_window().units_case());
+  EXPECT_EQ(kAggregationDays, per_device_histogram_obs.aggregation_window().days());
   ASSERT_TRUE(result.observation->per_device_histogram().has_histogram());
   auto histogram = result.observation->per_device_histogram().histogram();
   EXPECT_EQ(kEventCode, histogram.event_code());
