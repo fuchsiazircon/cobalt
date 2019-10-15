@@ -782,8 +782,10 @@ uint32_t EventAggregator::UniqueActivesLastGeneratedDayIndex(const std::string& 
 Status EventAggregator::GenerateSingleUniqueActivesObservation(
     const MetricRef metric_ref, const ReportDefinition* report, uint32_t obs_day_index,
     uint32_t event_code, uint32_t window_size, bool was_active) const {
+  OnDeviceAggregationWindow aggregation_window;
+  aggregation_window.set_days(AggregationDays(window_size));
   auto encoder_result = encoder_->EncodeUniqueActivesObservation(
-      metric_ref, report, obs_day_index, event_code, was_active, window_size);
+      metric_ref, report, obs_day_index, event_code, was_active, aggregation_window);
   if (encoder_result.status != kOK) {
     return encoder_result.status;
   }
@@ -916,9 +918,11 @@ uint32_t EventAggregator::ReportParticipationLastGeneratedDayIndex(
 Status EventAggregator::GenerateSinglePerDeviceNumericObservation(
     const MetricRef metric_ref, const ReportDefinition* report, uint32_t obs_day_index,
     const std::string& component, uint32_t event_code, uint32_t window_size, int64_t value) const {
+  OnDeviceAggregationWindow aggregation_window;
+  aggregation_window.set_days(AggregationDays(window_size));
   Encoder::Result encoder_result = encoder_->EncodePerDeviceNumericObservation(
       metric_ref, report, obs_day_index, component, UnpackEventCodesProto(event_code), value,
-      window_size);
+      aggregation_window);
   if (encoder_result.status != kOK) {
     return encoder_result.status;
   }
@@ -937,10 +941,12 @@ Status EventAggregator::GenerateSinglePerDeviceNumericObservation(
 
 Status EventAggregator::GenerateSinglePerDeviceHistogramObservation(
     const MetricRef metric_ref, const ReportDefinition* report, uint32_t obs_day_index,
-    const std::string& component, uint32_t event_code, uint32_t /*window_size*/,
-    int64_t value) const {
+    const std::string& component, uint32_t event_code, uint32_t window_size, int64_t value) const {
+  OnDeviceAggregationWindow aggregation_window;
+  aggregation_window.set_days(AggregationDays(window_size));
   Encoder::Result encoder_result = encoder_->EncodePerDeviceHistogramObservation(
-      metric_ref, report, obs_day_index, component, UnpackEventCodesProto(event_code), value);
+      metric_ref, report, obs_day_index, component, UnpackEventCodesProto(event_code), value,
+      aggregation_window);
 
   if (encoder_result.status != kOK) {
     return encoder_result.status;
