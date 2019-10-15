@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0f26b10c_e4b1aaed",
+        "filename": "src/logger/encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-10-15T22:13:33Z",
+      "side": 1,
+      "message": "Yeah, I agree it would be good to be able to reuse them. I don\u0027t think there\u0027s a natural home for them in an existing file, so I\u0027ll put them in a new file in src/lib/util/.",
+      "parentUuid": "c4b85883_071307b7",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "2707ca518e637089e81ee942dd68ec87ea773520",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9465ef1e_43094c62",
         "filename": "src/logger/event_aggregator.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-15T20:20:23Z",
       "side": 1,
       "message": "Why are we keeping this as window_size instead of using AggregationWindow for this argument?",
+      "range": {
+        "startLine": 784,
+        "startChar": 24,
+        "endLine": 784,
+        "endChar": 46
+      },
+      "revId": "2707ca518e637089e81ee942dd68ec87ea773520",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07135ef1_e92f7626",
+        "filename": "src/logger/event_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-10-15T22:13:33Z",
+      "side": 1,
+      "message": "I\u0027ll change this in a follow-up, but for now the EventAggregator deals with WindowSizes and the Encoder deals with OnDeviceAggregationWindows, so I did the conversion at the last possible time and changed the name accordingly. In the next CL all the window_sizes will change to aggregation_window. Does that sound OK?",
+      "parentUuid": "9465ef1e_43094c62",
       "range": {
         "startLine": 784,
         "startChar": 24,
