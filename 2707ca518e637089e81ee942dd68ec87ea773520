@@ -93,6 +93,30 @@
       "revId": "2707ca518e637089e81ee942dd68ec87ea773520",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64fabb56_070d2af6",
+        "filename": "src/logger/event_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-15T22:15:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "07135ef1_e92f7626",
+      "range": {
+        "startLine": 784,
+        "startChar": 24,
+        "endLine": 784,
+        "endChar": 46
+      },
+      "revId": "2707ca518e637089e81ee942dd68ec87ea773520",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
