@@ -306,6 +306,18 @@ class EventAggregator {
   // given arguments.
   uint32_t ReportParticipationLastGeneratedDayIndex(const std::string& report_key) const;
 
+  // Check that there is at least one window size and that all window sizes are positive and <=
+  // kMaxAllowedAggregationWindowSize, and has sorted the elements of config.window_size() in
+  // increasing order.
+  bool isValid(const AggregationConfig& config, uint32_t backfill_window_start,
+               uint32_t backfill_window_end);
+
+  // Calculates the day indexes of the first and last day in the requested backfill window based
+  // on the metric's time zone policy.
+  std::tuple<uint32_t, uint32_t> GetBackfillWindow(
+      uint32_t day_index_utc, uint32_t day_index_local,
+      MetricDefinition::TimeZonePolicy time_zone_policy);
+
   // For a fixed report of type UNIQUE_N_DAY_ACTIVES, generates an Observation
   // for each event code of the parent metric, for each window size of the
   // report, for the window of that size ending on |final_day_index|, unless
@@ -320,7 +332,8 @@ class EventAggregator {
                                                    const std::string& report_key,
                                                    const ReportAggregates& report_aggregates,
                                                    uint32_t num_event_codes,
-                                                   uint32_t final_day_index);
+                                                   uint32_t backfill_window_start,
+                                                   uint32_t backfill_window_end);
 
   // Helper method called by GenerateUniqueActivesObservations() to generate
   // and write a single Observation.
@@ -350,7 +363,8 @@ class EventAggregator {
   logger::Status GenerateObsFromNumericAggregates(logger::MetricRef metric_ref,
                                                   const std::string& report_key,
                                                   const ReportAggregates& report_aggregates,
-                                                  uint32_t final_day_index);
+                                                  uint32_t backfill_window_start,
+                                                  uint32_t backfill_window_end);
 
   // Helper method called by GenerateObsFromNumericAggregates() to generate and write a single
   // Observation with value |value|. The method will produce a PerDeviceNumericObservation or

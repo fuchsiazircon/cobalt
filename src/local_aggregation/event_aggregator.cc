@@ -585,6 +585,46 @@ void GarbageCollectNumericReportAggregates(uint32_t day_index, uint32_t max_wind
 
 }  // namespace
 
+bool EventAggregator::isValid(const AggregationConfig& config, uint32_t backfill_window_start,
+                              uint32_t backfill_window_end) {
+  if (config.window_size_size() == 0u) {
+    LOG_FIRST_N(ERROR, 10) << "This ReportDefinition has no window_size.";
+    return false;
+  }
+
+  uint32_t max_window_size = config.window_size(config.window_size_size() - 1);
+  if (max_window_size == 0u || max_window_size > backfill_window_end) {
+    LOG_FIRST_N(ERROR, 10) << "The maximum window size " << max_window_size
+                           << " of this ReportDefinition is out of range.";
+    return false;
+  }
+
+  if (backfill_window_end < backfill_days_ || backfill_window_start < 0) {
+    return false;
+  }
+
+  return true;
+}
+
+std::tuple<uint32_t, uint32_t> EventAggregator::GetBackfillWindow(
+    uint32_t day_index_utc, uint32_t day_index_local,
+    MetricDefinition::TimeZonePolicy time_zone_policy) {
+  uint32_t backfill_window_end = 0;
+  switch (time_zone_policy) {
+    case MetricDefinition::UTC: {
+      backfill_window_end = day_index_utc;
+    }
+    case MetricDefinition::LOCAL: {
+      backfill_window_end = day_index_local;
+    }
+    default:
+      LOG_FIRST_N(ERROR, 10) << "The TimeZonePolicy of this MetricDefinition is invalid.";
+  }
+
+  auto backfill_window_start = uint32_t(backfill_window_end - backfill_days_);
+  return std::tuple(backfill_window_start, backfill_window_end);
+}
+
 Status EventAggregator::GarbageCollect(uint32_t day_index_utc, uint32_t day_index_local) {
   if (day_index_local == 0u) {
     day_index_local = day_index_utc;
@@ -661,41 +701,20 @@ Status EventAggregator::GenerateObservations(uint32_t final_day_index_utc,
   // Lock, copy the LocalAggregateStore, and release the lock. Use the copy to
   // generate observations.
   auto local_aggregate_store = CopyLocalAggregateStore();
-  for (auto& pair : local_aggregate_store.by_report_key()) {
-    const auto& config = pair.second.aggregation_config();
 
+  for (const auto& [report_key, aggregates] : local_aggregate_store.by_report_key()) {
+    const auto& config = aggregates.aggregation_config();
     const auto& metric = config.metric();
-    auto metric_ref = MetricRef(&config.project(), &metric);
-    uint32_t final_day_index;
-    switch (metric.time_zone_policy()) {
-      case MetricDefinition::UTC: {
-        final_day_index = final_day_index_utc;
-        break;
-      }
-      case MetricDefinition::LOCAL: {
-        final_day_index = final_day_index_local;
-        break;
-      }
-      default:
-        LOG_FIRST_N(ERROR, 10) << "The TimeZonePolicy of this MetricDefinition is invalid.";
-        continue;
+    const auto& project = config.project();
+    const auto& report = config.report();
+
+    auto [backfill_window_start, backfill_window_end] =
+        GetBackfillWindow(final_day_index_utc, final_day_index_local, metric.time_zone_policy());
+
+    if (!isValid(config, backfill_window_start, backfill_window_end)) {
+      continue;
     }
 
-    const auto& report = config.report();
-    // PopulateReportAggregates has checked that there is at least one window
-    // size and that all window sizes are positive and <=
-    // kMaxAllowedAggregationWindowSize, and has sorted the elements of
-    // config.window_size() in increasing order.
-    if (config.window_size_size() == 0u) {
-      LOG_FIRST_N(ERROR, 10) << "This ReportDefinition has no window_size.";
-      continue;
-    }
-    uint32_t max_window_size = config.window_size(config.window_size_size() - 1);
-    if (max_window_size == 0u || max_window_size > final_day_index) {
-      LOG_FIRST_N(ERROR, 10) << "The maximum window size " << max_window_size
-                             << " of this ReportDefinition is out of range.";
-      continue;
-    }
     switch (metric.metric_type()) {
       case MetricDefinition::EVENT_OCCURRED: {
         auto num_event_codes = RapporConfigHelper::BasicRapporNumCategories(metric);
@@ -723,6 +742,7 @@ Status EventAggregator::GenerateObservations(uint32_t final_day_index_utc,
           case ReportDefinition::PER_DEVICE_HISTOGRAM: {
             auto status = GenerateObsFromNumericAggregates(metric_ref, pair.first, pair.second,
                                                            final_day_index);
+
             if (status != kOK) {
               return status;
             }
@@ -814,12 +834,8 @@ Status EventAggregator::GenerateUniqueActivesObservations(const MetricRef metric
                                                           const std::string& report_key,
                                                           const ReportAggregates& report_aggregates,
                                                           uint32_t num_event_codes,
-                                                          uint32_t final_day_index) {
-  CHECK_GT(final_day_index, backfill_days_);
-  // The earliest day index for which we might need to generate an
-  // Observation.
-  auto backfill_period_start = uint32_t(final_day_index - backfill_days_);
-
+                                                          uint32_t backfill_window_start,
+                                                          uint32_t backfill_window_end) {
   for (uint32_t event_code = 0; event_code < num_event_codes; event_code++) {
     auto daily_aggregates =
         report_aggregates.unique_actives_aggregates().by_event_code().find(event_code);
@@ -836,10 +852,10 @@ Status EventAggregator::GenerateUniqueActivesObservations(const MetricRef metric
       }
       // Find the earliest day index for which an Observation has not yet
       // been generated for this report, event code, and window size. If
-      // that day index is later than |final_day_index|, no Observation is
+      // that day index is later than |backfill_window_end|, no Observation is
       // generated on this invocation.
       auto last_gen = UniqueActivesLastGeneratedDayIndex(report_key, event_code, window_size);
-      auto first_day_index = std::max(last_gen + 1, backfill_period_start);
+      auto first_day_index = std::max(last_gen + 1, backfill_window_start);
       // The latest day index on which |event_type| is known to have
       // occurred, so far. This value will be updated as we search
       // forward from the earliest day index belonging to a window of
@@ -849,7 +865,7 @@ Status EventAggregator::GenerateUniqueActivesObservations(const MetricRef metric
       // to generate Observations. On each iteration, generate an
       // Observation for the window of size |window_size| ending on
       // |obs_day_index|.
-      for (uint32_t obs_day_index = first_day_index; obs_day_index <= final_day_index;
+      for (uint32_t obs_day_index = first_day_index; obs_day_index <= backfill_window_end;
            obs_day_index++) {
         bool was_active = false;
         if (found_event_code) {
@@ -992,11 +1008,8 @@ Status EventAggregator::GenerateSingleReportParticipationObservation(const Metri
 Status EventAggregator::GenerateObsFromNumericAggregates(const MetricRef metric_ref,
                                                          const std::string& report_key,
                                                          const ReportAggregates& report_aggregates,
-                                                         uint32_t final_day_index) {
-  CHECK_GT(final_day_index, backfill_days_);
-  // The first day index for which we might have to generate an Observation.
-  auto backfill_period_start = uint32_t(final_day_index - backfill_days_);
-
+                                                         uint32_t backfill_window_start,
+                                                         uint32_t backfill_window_end) {
   // Generate any necessary PerDeviceNumericObservations for this report.
   for (const auto& component_pair : report_aggregates.numeric_aggregates().by_component()) {
     const auto& component = component_pair.first;
@@ -1004,15 +1017,15 @@ Status EventAggregator::GenerateObsFromNumericAggregates(const MetricRef metric_
       auto event_code = event_code_pair.first;
       const auto& event_code_aggregates = event_code_pair.second;
       // Populate a helper map keyed by day indices which belong to the range
-      // [|backfill_period_start|, |final_day_index|]. The value at a day
+      // [|backfill_window_start|, |backfill_window_end|]. The value at a day
       // index is the list of window sizes, in increasing order, for which an
       // Observation should be generated for that day index.
       std::map<uint32_t, std::vector<uint32_t>> window_sizes_by_obs_day;
       for (auto window_size : report_aggregates.aggregation_config().window_size()) {
         auto last_gen =
             PerDeviceNumericLastGeneratedDayIndex(report_key, component, event_code, window_size);
-        auto first_day_index = std::max(last_gen + 1, backfill_period_start);
-        for (auto obs_day_index = first_day_index; obs_day_index <= final_day_index;
+        auto first_day_index = std::max(last_gen + 1, backfill_window_start);
+        for (auto obs_day_index = first_day_index; obs_day_index <= backfill_window_end;
              obs_day_index++) {
           window_sizes_by_obs_day[obs_day_index].push_back(window_size);
         }
@@ -1029,7 +1042,7 @@ Status EventAggregator::GenerateObsFromNumericAggregates(const MetricRef metric_
       // component, event code, and window size with |obs_day_index| as the most
       // recent date of Observation generation. This reflects the fact that all
       // needed Observations were generated for the window ending on that date.
-      for (auto obs_day_index = backfill_period_start; obs_day_index <= final_day_index;
+      for (auto obs_day_index = backfill_window_start; obs_day_index <= backfill_window_end;
            obs_day_index++) {
         const auto& window_sizes = window_sizes_by_obs_day.find(obs_day_index);
         if (window_sizes == window_sizes_by_obs_day.end()) {
@@ -1118,8 +1131,8 @@ Status EventAggregator::GenerateObsFromNumericAggregates(const MetricRef metric_
   }
   // Generate any necessary ReportParticipationObservations for this report.
   auto participation_last_gen = ReportParticipationLastGeneratedDayIndex(report_key);
-  auto participation_first_day_index = std::max(participation_last_gen + 1, backfill_period_start);
-  for (auto obs_day_index = participation_first_day_index; obs_day_index <= final_day_index;
+  auto participation_first_day_index = std::max(participation_last_gen + 1, backfill_window_start);
+  for (auto obs_day_index = participation_first_day_index; obs_day_index <= backfill_window_end;
        obs_day_index++) {
     GenerateSingleReportParticipationObservation(
         metric_ref, &report_aggregates.aggregation_config().report(), obs_day_index);
