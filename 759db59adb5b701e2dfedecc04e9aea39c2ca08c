@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cad061a_81266275",
+        "filename": "src/lib/util/file_system.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-16T01:29:57Z",
+      "side": 1,
+      "message": "Function/parameter comments please. And below.",
+      "range": {
+        "startLine": 69,
+        "startChar": 83,
+        "endLine": 69,
+        "endChar": 95
+      },
+      "revId": "759db59adb5b701e2dfedecc04e9aea39c2ca08c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85f78be0_02890a70",
+        "filename": "src/lib/util/file_system.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-16T01:29:57Z",
+      "side": 1,
+      "message": "Worth a typedef?",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 69,
+        "endChar": 81
+      },
+      "revId": "759db59adb5b701e2dfedecc04e9aea39c2ca08c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f05ac26_a27b6bc9",
+        "filename": "src/lib/util/posix_file_system.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-16T01:29:57Z",
+      "side": 1,
+      "message": "I would usually name a factory method like this NewInputStream().\nHave you seen examples in Fuchsia or Google3 of naming a Foo factory method Foo()?\n\n(A convention that I invented but I\u0027m not sure if anyone else uses is that NewFoo() returns a pointer to a Foo on the heap whereas MakeFoo() returns a Foo by value.)",
+      "range": {
+        "startLine": 27,
+        "startChar": 81,
+        "endLine": 27,
+        "endChar": 92
+      },
+      "revId": "759db59adb5b701e2dfedecc04e9aea39c2ca08c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10b01678_13093335",
+        "filename": "src/lib/util/consistent_proto_store.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-16T01:29:57Z",
+      "side": 0,
+      "message": "Why did you decide to drop this?",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 19
+      },
+      "revId": "d3f6f535f0fbdc6b4003b2b34c4adbb6a343eb82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2738f7_b85fde60",
+        "filename": "src/lib/util/consistent_proto_store.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-16T01:29:57Z",
+      "side": 0,
+      "message": "Was this condition possible in the previous version? If so, are we losing this check?",
+      "range": {
+        "startLine": 126,
+        "startChar": 7,
+        "endLine": 126,
+        "endChar": 14
+      },
+      "revId": "d3f6f535f0fbdc6b4003b2b34c4adbb6a343eb82",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
