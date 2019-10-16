@@ -46,6 +46,30 @@
       "revId": "683ed380124a4128eb87ec2e6087153a749a1fdf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d5aab12_e0c6ecea",
+        "filename": "src/logger/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-10-16T17:54:18Z",
+      "side": 0,
+      "message": "I didn\u0027t mean the rule in general, but this one line that defines the public_configs for this target. I think without it, the $cobalt_root in the public_deps below will not work once this rolls into Fuchsia, to correctly link to the cobalt dependencies that are in third_party. See fxr/326007 for where this failed and was fixed in the past.",
+      "parentUuid": "02e9d0b2_2565ff73",
+      "range": {
+        "startLine": 154,
+        "startChar": 33,
+        "endLine": 154,
+        "endChar": 0
+      },
+      "revId": "683ed380124a4128eb87ec2e6087153a749a1fdf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
