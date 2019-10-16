@@ -4,9 +4,13 @@
 
 #include "src/uploader/shipping_manager.h"
 
+#include <fstream>
 #include <mutex>
 #include <utility>
 
+#include "google/protobuf/io/zero_copy_stream_impl.h"
+#include "google/protobuf/message.h"
+#include "google/protobuf/text_format.h"
 #include "src/lib/util/protected_fields.h"
 #include "src/logger/logger_interface.h"
 #include "src/logging.h"
@@ -371,6 +375,72 @@ void ShippingManager::WaitUntilWorkerWaiting(std::chrono::seconds max_wait) {
   }
   locked->waiting_for_schedule_notifier.wait_for(
       locked, max_wait, [&locked] { return (locked->shut_down || locked->waiting_for_schedule); });
+}
+
+LocalShippingManager::LocalShippingManager(observation_store::ObservationStore* observation_store,
+                                           std::string output_file_path)
+    : ShippingManager(upload_scheduler_, observation_store),
+      upload_scheduler_(std::chrono::seconds(1), std::chrono::seconds(1)),
+      output_file_path_(std::move(output_file_path)) {}
+
+// Serialize a protocol buffer to an output stream, delimited by its length.
+bool WriteDelimitedTo(const google::protobuf::MessageLite& message,
+                      google::protobuf::io::ZeroCopyOutputStream* rawOutput) {
+  google::protobuf::io::CodedOutputStream output(rawOutput);
+
+  // Write the size so readers know where to delimit the serialized messages.
+  const int size = message.ByteSize();
+  output.WriteVarint32(size);
+
+  // Write the serialized protocol buffer message.
+  uint8_t* buffer = output.GetDirectBufferForNBytesAndAdvance(size);
+  if (buffer != nullptr) {
+    // Optimization:  The message fits in one buffer, so use the faster direct-to-array serialization path.
+    message.SerializeWithCachedSizesToArray(buffer);
+  } else {
+    // Slightly-slower path when the message is multiple buffers.
+    message.SerializeWithCachedSizes(&output);
+    if (output.HadError())
+      return false;
+  }
+
+  return true;
+}
+
+std::unique_ptr<EnvelopeHolder> LocalShippingManager::SendEnvelopeToBackend(
+    std::unique_ptr<EnvelopeHolder> envelope_to_send) {
+  const Envelope& envelope = envelope_to_send->GetEnvelope();
+
+  VLOG(5) << name() << " worker: Saving Envelope of size " << envelope_to_send->Size()
+          << " bytes to local file.";
+
+  util::Status status = util::Status::OK;
+
+  std::ofstream ofs;
+  ofs.open(output_file_path_, std::ofstream::out | std::ofstream::app);
+  {
+    google::protobuf::io::OstreamOutputStream proto_output_stream(&ofs);
+    WriteDelimitedTo(envelope, &proto_output_stream);
+  }
+  ofs.close();
+
+  {
+    auto locked = protected_fields_.lock();
+    locked->num_send_attempts++;
+    if (!status.ok()) {
+      locked->num_failed_attempts++;
+    }
+    locked->last_send_status = CobaltStatusToGrpcStatus(status);
+  }
+  if (status.ok()) {
+    VLOG(4) << name() << "::SendEnvelopeToBackend: OK";
+
+    return nullptr;
+  }
+
+  VLOG(4) << name() << ": Cobalt save to local file failed: (" << status.error_code() << ") "
+          << status.error_message() << ". Observations have been re-enqueued for later.";
+  return envelope_to_send;
 }
 
 }  // namespace cobalt::encoder
