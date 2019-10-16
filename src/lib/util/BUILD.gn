@@ -153,6 +153,31 @@ copy("file_util_test_files") {
   ]
 }
 
+static_library("log_file") {
+  sources = [
+    "log_file.cc",
+    "log_file.h",
+  ]
+  configs += [ "$cobalt_root:cobalt_config" ]
+  deps = [
+    ":proto_serialization",
+    "$cobalt_root/src:logging",
+  ]
+}
+
+source_set("log_file_test") {
+  testonly = true
+  sources = [
+    "log_file_test.cc",
+  ]
+  configs += [ "$cobalt_root:cobalt_config" ]
+  deps = [
+    ":log_file",
+    "$cobalt_root/src/pb",
+    "//third_party/googletest:gtest",
+  ]
+}
+
 static_library("pem_util") {
   sources = [
     "pem_util.cc",
@@ -269,6 +294,7 @@ group("tests") {
     ":datetime_util_test",
     ":encrypted_message_util_test",
     ":file_util_test",
+    ":log_file_test",
     ":protected_fields_test",
     ":sleeper_test",
   ]

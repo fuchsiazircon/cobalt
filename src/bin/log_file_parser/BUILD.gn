@@ -1,0 +1,26 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+executable("log_file_parser") {
+  testonly = true
+
+  sources = [
+    "log_file_parser.cc",
+  ]
+
+  configs += [ "$cobalt_root/src/registry:proto_config" ]
+
+  public_deps = [
+    "//third_party/gflags",
+  ]
+  deps = [
+    "$cobalt_root:registry",
+    "$cobalt_root/src:logging",
+    "$cobalt_root/src/lib/util:log_file",
+    "$cobalt_root/src/lib/util:posix_file_system",
+    "$cobalt_root/src/lib/util:proto_serialization",
+    "$cobalt_root/src/pb",
+    "//third_party/protobuf:protobuf_lite",
+  ]
+}
