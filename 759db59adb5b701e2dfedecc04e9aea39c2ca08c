@@ -48,6 +48,52 @@
     },
     {
       "key": {
+        "uuid": "78c9fbff_9b24ec59",
+        "filename": "src/lib/util/posix_file_system.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-10-16T21:35:33Z",
+      "side": 1,
+      "message": "Can the block size be made optional, as it is in the underlying proto streams?\n\n  // If a block_size is given, it specifies the size of the buffers\n  // that should be returned by Next().  Otherwise, a reasonable default\n  // is used.",
+      "range": {
+        "startLine": 89,
+        "startChar": 59,
+        "endLine": 89,
+        "endChar": 69
+      },
+      "revId": "759db59adb5b701e2dfedecc04e9aea39c2ca08c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3af1da28_969c1989",
+        "filename": "src/lib/util/posix_file_system.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-10-16T21:35:33Z",
+      "side": 1,
+      "message": "For my use case, I need to be able to open the stream/file for append. Currently I\u0027m doing this:\n\nstd::ofstream ofs;\nofs.open(output_file_path_, std::ofstream::out | std::ofstream::app);\n\nIs it possible to add that as a parameter?",
+      "range": {
+        "startLine": 90,
+        "startChar": 61,
+        "endLine": 90,
+        "endChar": 68
+      },
+      "revId": "759db59adb5b701e2dfedecc04e9aea39c2ca08c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f05ac26_a27b6bc9",
         "filename": "src/lib/util/posix_file_system.h",
         "patchSetId": 22
