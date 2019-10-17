@@ -22,6 +22,30 @@
       "revId": "bab2eb001777c50e24d77fa79e5472ad015e1ef6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee463980_98d05fba",
+        "filename": "src/lib/util/BUILD.gn",
+        "patchSetId": 23
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-17T20:32:09Z",
+      "side": 1,
+      "message": "At the moment there is no fuchsia specific implementation of file_system. Fuchsia has a posix compatibility layer, but FS access can also be done through FIDL, which I believe may be necessary to support the file system not being present at boot.",
+      "parentUuid": "a93bd3a3_efd9f321",
+      "range": {
+        "startLine": 178,
+        "startChar": 16,
+        "endLine": 178,
+        "endChar": 33
+      },
+      "revId": "bab2eb001777c50e24d77fa79e5472ad015e1ef6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
