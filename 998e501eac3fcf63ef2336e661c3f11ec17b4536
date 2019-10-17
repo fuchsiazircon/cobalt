@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e73d92f_fe0cd302",
+        "filename": "src/observation_store/file_observation_store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-17T18:39:54Z",
+      "side": 1,
+      "message": "\"pointer to\" maybe?\nMaybe a comment about whether or not it can be null. If it cannot be null a CHECK.\nIf it cannot be null maybe a comment about lifetime requirement?",
+      "range": {
+        "startLine": 49,
+        "startChar": 18,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "998e501eac3fcf63ef2336e661c3f11ec17b4536",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1738632_0d970b2f",
+        "filename": "src/observation_store/file_observation_store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-17T18:39:54Z",
+      "side": 1,
+      "message": "Since you are able to break backwards compatibility of this constructor, I wonder if this class should be private? wdyt?",
+      "range": {
+        "startLine": 56,
+        "startChar": 23,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "998e501eac3fcf63ef2336e661c3f11ec17b4536",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3213ed3_b59e5391",
+        "filename": "src/observation_store/file_observation_store_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-17T18:39:54Z",
+      "side": 1,
+      "message": "Could we add more to this test so we can include an EXPECT_TRUE(store_-\u003eEmpty())?",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 15
+      },
+      "revId": "998e501eac3fcf63ef2336e661c3f11ec17b4536",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
