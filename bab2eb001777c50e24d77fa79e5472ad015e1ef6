@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a93bd3a3_efd9f321",
+        "filename": "src/lib/util/BUILD.gn",
+        "patchSetId": 23
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-10-17T20:28:42Z",
+      "side": 1,
+      "message": "I know this predates this change, but I\u0027m curious why the file_system.h file is only included with the posix_file_system files? Shouldn\u0027t Fuchsia be able to depend on file_system.h without needing to depend on a Posix implementation that it doesn\u0027t support?\n\nLooking more at the use of this in Fuchsia, it seems that the Fuchsia Cobalt app uses posix_file_system, which I don\u0027t understand as I thought that Fuchsia\u0027s file system was not Posix. How are the file_system.h and posix_file_system.h supposed to be used, and can you expand their documentation to make that clear?",
+      "range": {
+        "startLine": 178,
+        "startChar": 16,
+        "endLine": 178,
+        "endChar": 33
+      },
+      "revId": "bab2eb001777c50e24d77fa79e5472ad015e1ef6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
