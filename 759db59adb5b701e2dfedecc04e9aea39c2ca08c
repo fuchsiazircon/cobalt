@@ -98,6 +98,30 @@
     },
     {
       "key": {
+        "uuid": "c88d2418_33ed080a",
+        "filename": "src/lib/util/file_system.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-17T20:39:08Z",
+      "side": 1,
+      "message": "No not all typedefs. Here we could do\n\nusing ProtoStreamPtr \u003d \u003cstd::unique_ptr\u003c::google::protobuf::io::ZeroCopyInputStream\u003e\u003e\nfor example.\n\n\nSee http://go/cstyle#Aliases",
+      "parentUuid": "1d20dadc_e40958be",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 69,
+        "endChar": 81
+      },
+      "revId": "759db59adb5b701e2dfedecc04e9aea39c2ca08c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78c9fbff_9b24ec59",
         "filename": "src/lib/util/posix_file_system.cc",
         "patchSetId": 22

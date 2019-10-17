@@ -46,6 +46,29 @@
       "revId": "bab2eb001777c50e24d77fa79e5472ad015e1ef6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a7d37cf_c5e1d8d9",
+        "filename": "src/lib/util/consistent_proto_store.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-17T20:39:08Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly about this but if you use the typedef suggestion I gave in file_system.h I wonder if this would look better as:\n\nfs_-\u003eNewProtoInputStream(overridefile_)\n\nJust a thought.",
+      "range": {
+        "startLine": 83,
+        "startChar": 27,
+        "endLine": 83,
+        "endChar": 41
+      },
+      "revId": "bab2eb001777c50e24d77fa79e5472ad015e1ef6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
