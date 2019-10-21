@@ -37,8 +37,8 @@ namespace cobalt {
 
 using config::PackEventCodes;
 
-using encoder::ClientSecret;
-using encoder::SystemDataInterface;
+using system_data::ClientSecret;
+using system_data::SystemDataInterface;
 
 using util::EncryptedMessageMaker;
 using util::IncrementingSystemClock;
