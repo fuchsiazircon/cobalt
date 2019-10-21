@@ -20,7 +20,7 @@
 #include "third_party/gflags/include/gflags/gflags.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
 
-namespace cobalt::encoder {
+namespace cobalt::uploader {
 
 using cobalt::clearcut_extensions::LogEventExtension;
 using lib::statusor::StatusOr;
@@ -493,4 +493,4 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
   EXPECT_TRUE(captured_success_arg);
 }
 
-}  // namespace cobalt::encoder
+}  // namespace cobalt::uploader

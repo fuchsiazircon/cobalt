@@ -12,7 +12,7 @@
 #include "src/logging.h"
 #include "src/pb/clearcut_extensions.pb.h"
 
-namespace cobalt::encoder {
+namespace cobalt::uploader {
 
 using observation_store::ObservationStore;
 using EnvelopeHolder = ObservationStore::EnvelopeHolder;
@@ -373,4 +373,4 @@ void ShippingManager::WaitUntilWorkerWaiting(std::chrono::seconds max_wait) {
       locked, max_wait, [&locked] { return (locked->shut_down || locked->waiting_for_schedule); });
 }
 
-}  // namespace cobalt::encoder
+}  // namespace cobalt::uploader
