@@ -23,10 +23,10 @@
 
 namespace cobalt {
 
-using encoder::ClientSecret;
-using encoder::FakeSystemData;
-using encoder::SystemDataInterface;
 using google::protobuf::RepeatedPtrField;
+using system_data::ClientSecret;
+using system_data::FakeSystemData;
+using system_data::SystemDataInterface;
 
 namespace logger {
 
@@ -393,9 +393,9 @@ TEST_F(EncoderTest, EncodePerDeviceNumericHistogramObservation) {
   google::protobuf::RepeatedField<uint32_t> event_codes;
   *event_codes.Add() = kEventCode;
 
-  auto result = encoder_->EncodePerDeviceHistogramObservation(project_context_->RefMetric(pair.first),
-                                                            pair.second, kDayIndex, kComponent,
-                                                            event_codes, kCount);
+  auto result = encoder_->EncodePerDeviceHistogramObservation(
+      project_context_->RefMetric(pair.first), pair.second, kDayIndex, kComponent, event_codes,
+      kCount);
   CheckResult(result, kExpectedMetricId, kConnectionFailuresPerDeviceHistogramReportId, kDayIndex);
   // In the SystemProfile only the OS and ARCH should be set.
   CheckSystemProfile(result, SystemProfile::FUCHSIA, SystemProfile::ARM_64, "", "");
