@@ -139,7 +139,7 @@ class ShippingManagerTest : public ::testing::Test {
  private:
   std::unique_ptr<EncryptedMessageMaker> encrypt_to_shuffler_;
   MemoryObservationStore observation_store_;
-  FakeSystemData system_data_;
+  system_data::FakeSystemData system_data_;
 
  protected:
   std::unique_ptr<ShippingManager> shipping_manager_;
