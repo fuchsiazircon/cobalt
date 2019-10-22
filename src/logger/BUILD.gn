@@ -68,9 +68,9 @@ source_set("project_context") {
   public_deps = [
     ":status",
     "$cobalt_root/src:logging",
+    "$cobalt_root/src/lib/statusor",
     "$cobalt_root/src/registry:cobalt_registry_proto",
     "$cobalt_root/src/registry:project_configs",
-    "$cobalt_root/third_party/statusor",
   ]
 }
 
@@ -291,8 +291,8 @@ source_set("testing_constants") {
   public_deps = [
     "test_registries:all_report_types_test_registry",
     "test_registries:mixed_time_zone_test_registry",
-    "test_registries:per_device_numeric_stats_test_registry",
     "test_registries:per_device_histogram_test_registry",
+    "test_registries:per_device_numeric_stats_test_registry",
     "test_registries:unique_actives_noise_free_test_registry",
     "test_registries:unique_actives_test_registry",
   ]
