@@ -13,13 +13,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
-#include "third_party/statusor/statusor.h"
+#include "src/lib/statusor/statusor.h"
 
 #include "glog/logging.h"
 #include "src/lib/util/status.h"
 
-namespace statusor {
-namespace internal_statusor {
+namespace cobalt::lib::statusor::internal_statusor {
 
 void Helper::HandleInvalidStatusCtorArg(Status* status) {
   const char* kMessage = "An OK status is not a valid constructor argument to StatusOr<T>";
@@ -32,5 +31,4 @@ void Helper::Crash(const Status& status) {
   LOG(FATAL) << "Attempting to fetch value instead of handling error " << status.error_message();
 }
 
-}  // namespace internal_statusor
-}  // namespace statusor
+}  // namespace cobalt::lib::statusor::internal_statusor

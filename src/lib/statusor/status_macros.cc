@@ -13,7 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
-#include "third_party/statusor/status_macros.h"
+#include "src/lib/statusor/status_macros.h"
 
 #include <algorithm>
 
@@ -22,8 +22,7 @@ limitations under the License.
 #include "glog/logging.h"
 #include "src/lib/util/status.h"
 
-namespace statusor {
-namespace status_macros {
+namespace cobalt::lib::statusor::status_macros {
 
 using cobalt::util::Status;
 
@@ -33,8 +32,8 @@ static Status MakeStatus(cobalt::util::StatusCode code, const std::string& messa
 
 // Log the error at the given severity, optionally with a stack trace.
 // If log_severity is NUM_SEVERITIES, nothing is logged.
-static void LogError(const Status& status, const char* filename, int line, int log_severity,
-                     bool should_log_stack_trace) {
+static void LogError(const Status& status, const char* /*filename*/, int /*line*/, int log_severity,
+                     bool /*should_log_stack_trace*/) {
   if (log_severity != google::NUM_SEVERITIES) {
     std::string stack_trace;
     switch (log_severity) {
@@ -142,9 +141,8 @@ Status MakeErrorStream::Impl::GetStatus() {
                      google::protobuf::StrCat(str, "Error without message at ", file_, ":", line_),
                      true /* should_log */, google::ERROR /* log_severity */,
                      should_log_stack_trace_);
-  } else {
-    return MakeError(file_, line_, code_, str, should_log_, log_severity_, should_log_stack_trace_);
   }
+  return MakeError(file_, line_, code_, str, should_log_, log_severity_, should_log_stack_trace_);
 }
 
 void MakeErrorStream::Impl::CheckNotDone() const {
@@ -154,5 +152,4 @@ void MakeErrorStream::Impl::CheckNotDone() const {
   }
 }
 
-}  // namespace status_macros
-}  // namespace statusor
+}  // namespace cobalt::lib::statusor::status_macros
