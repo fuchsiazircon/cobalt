@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c4e3a5f_8b8c28d6",
+        "filename": "src/lib/util/log_file.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-22T14:51:14Z",
+      "side": 1,
+      "message": "Why do we need these? Can\u0027t we just use google::protobuf::util::SerializeDelimitedToZeroCopyStream? (See: file_observation_store.cc where we already use it)",
+      "revId": "ad01e34f9963c24cdeb1ff9e9eb44ffb629a3268",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f384c206_7703b4db",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-22T14:51:14Z",
+      "side": 1,
+      "message": "This can just be: `google::protobuf::util::SerializeDelimitedToZeroCopyStream(envelope, proto_output_stream.get())`",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 64
+      },
+      "revId": "ad01e34f9963c24cdeb1ff9e9eb44ffb629a3268",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
