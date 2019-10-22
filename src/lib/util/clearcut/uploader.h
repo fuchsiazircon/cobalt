@@ -9,15 +9,15 @@
 #include <memory>
 #include <vector>
 
+#include "src/lib/util/clearcut/clearcut.pb.h"
+#include "src/lib/util/clearcut/http_client.h"
 #include "src/lib/util/clock.h"
 #include "src/lib/util/sleeper.h"
 #include "src/lib/util/status.h"
 #include "third_party/abseil-cpp/absl/strings/escaping.h"
-#include "third_party/clearcut/clearcut.pb.h"
-#include "third_party/clearcut/http_client.h"
 #include "third_party/statusor/statusor.h"
 
-namespace clearcut {
+namespace cobalt::util::clearcut {
 
 static const int32_t kFuchsiaClientType = 17;
 static const int32_t kMaxRetries = 8;  // Wait between tries: 0.25s 0.5.s 1s 2s 4s 8s 16s
@@ -73,6 +73,6 @@ class ClearcutUploader {
   std::chrono::steady_clock::time_point pause_uploads_until_;
 };
 
-}  // namespace clearcut
+}  // namespace cobalt::util::clearcut
 
 #endif  // COBALT_THIRD_PARTY_CLEARCUT_UPLOADER_H_

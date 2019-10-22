@@ -4,8 +4,6 @@
 
 import("//third_party/protobuf/proto_library.gni")
 
-#TODO(rudominer) Move this module out of //third_party. fxb/38558.
-
 proto_library("clearcut_proto") {
   sources = [
     "clearcut.proto",

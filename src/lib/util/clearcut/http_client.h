@@ -11,7 +11,7 @@
 #include "src/lib/util/status.h"
 #include "third_party/statusor/statusor.h"
 
-namespace clearcut {
+namespace cobalt::util::clearcut {
 
 using cobalt::util::Status;
 using statusor::StatusOr;
@@ -68,6 +68,6 @@ class HTTPClient {
   virtual ~HTTPClient() = default;
 };
 
-}  // namespace clearcut
+}  // namespace cobalt::util::clearcut
 
 #endif  // COBALT_THIRD_PARTY_CLEARCUT_HTTP_CLIENT_H_
