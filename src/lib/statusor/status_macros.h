@@ -23,10 +23,9 @@ limitations under the License.
 #include <utility>
 #include <vector>
 
-#include "third_party/statusor/statusor.h"
+#include "src/lib/statusor/statusor.h"
 
-namespace statusor {
-namespace status_macros {
+namespace cobalt::lib::statusor::status_macros {
 
 using cobalt::util::Status;
 
@@ -99,17 +98,17 @@ class MakeErrorStream {
 
   // Adds RET_CHECK failure text to error message.
   MakeErrorStreamWithOutput& add_ret_check_failure(const char* condition) {
-    return *this << "RET_CHECK failure (" << impl_->file_ << ":" << impl_->line_
-                 << ") " << condition << " ";
+    return *this << "RET_CHECK failure (" << impl_->file_ << ":" << impl_->line_ << ") "
+                 << condition << " ";
   }
 
  private:
   class Impl {
    public:
-    Impl(const char* file, int line, cobalt::util::StatusCode code,
-         MakeErrorStream* error_stream, bool is_logged_by_default = true);
-    Impl(const Status& status, PriorMessageHandling prior_message_handling,
-         const char* file, int line, MakeErrorStream* error_stream);
+    Impl(const char* file, int line, cobalt::util::StatusCode code, MakeErrorStream* error_stream,
+         bool is_logged_by_default = true);
+    Impl(const Status& status, PriorMessageHandling prior_message_handling, const char* file,
+         int line, MakeErrorStream* error_stream);
 
     ~Impl();
 
@@ -168,20 +167,17 @@ class StatusAdaptorForMacros {
   Status status_;
 };
 
-}  // namespace status_macros
-}  // namespace statusor
+}  // namespace cobalt::lib::statusor::status_macros
 
-#define CB_RET_CHECK(condition)                                            \
-  while (!(condition))                                                     \
-  return util::status_macros::MakeErrorStream(__FILE__, __LINE__,          \
-                                              tensorflow::error::INTERNAL) \
-      .with_log_stack_trace()                                              \
+#define CB_RET_CHECK(condition)                                                                \
+  while (!(condition))                                                                         \
+  return util::status_macros::MakeErrorStream(__FILE__, __LINE__, tensorflow::error::INTERNAL) \
+      .with_log_stack_trace()                                                                  \
       .add_ret_check_failure(#condition)
 
-#define CB_ASSERT_OK_AND_ASSIGN(lhs, rexpr)                             \
-  CB_ASSERT_OK_AND_ASSIGN_IMPL(                                         \
-      CB_STATUS_MACROS_CONCAT_NAME(_status_or_value, __COUNTER__), lhs, \
-      rexpr);
+#define CB_ASSERT_OK_AND_ASSIGN(lhs, rexpr)                                                      \
+  CB_ASSERT_OK_AND_ASSIGN_IMPL(CB_STATUS_MACROS_CONCAT_NAME(_status_or_value, __COUNTER__), lhs, \
+                               rexpr);
 
 #define CB_ASSERT_OK_AND_ASSIGN_IMPL(statusor, lhs, rexpr)  \
   auto statusor = (rexpr);                                  \
@@ -192,8 +188,7 @@ class StatusAdaptorForMacros {
 #define CB_STATUS_MACROS_CONCAT_IMPL(x, y) x##y
 
 #define CB_ASSIGN_OR_RETURN(lhs, rexpr) \
-  CB_ASSIGN_OR_RETURN_IMPL(             \
-      CB_STATUS_MACROS_CONCAT_NAME(_status_or_value, __COUNTER__), lhs, rexpr)
+  CB_ASSIGN_OR_RETURN_IMPL(CB_STATUS_MACROS_CONCAT_NAME(_status_or_value, __COUNTER__), lhs, rexpr)
 
 #define CB_ASSIGN_OR_RETURN_IMPL(statusor, lhs, rexpr) \
   auto statusor = (rexpr);                             \

@@ -13,7 +13,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
 
-#include "third_party/statusor/status_macros.h"
+#include "src/lib/statusor/status_macros.h"
 
 #include <algorithm>
 
@@ -22,8 +22,7 @@ limitations under the License.
 #include "glog/logging.h"
 #include "src/lib/util/status.h"
 
-namespace statusor {
-namespace status_macros {
+namespace cobalt::lib::statusor::status_macros {
 
 using cobalt::util::Status;
 
@@ -154,5 +153,4 @@ void MakeErrorStream::Impl::CheckNotDone() const {
   }
 }
 
-}  // namespace status_macros
-}  // namespace statusor
+}  // namespace cobalt::lib::statusor::status_macros
