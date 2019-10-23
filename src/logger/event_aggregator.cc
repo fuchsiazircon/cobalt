@@ -48,24 +48,11 @@ void ConvertWindowSizeToAggregationDaysLocked(LocalAggregateStore* store) {
   }
 }
 
-// Creates an AggregationConfig from a ProjectContext, MetricDefinition, and
-// ReportDefinition and populates the aggregation_config field of a specified
-// ReportAggregates. Also sets the type of the ReportAggregates based on the
-// ReportDefinition's type.
-//
-// Accepts ReportDefinitions with either at least one WindowSize, or at least one
-// OnDeviceAggregationWindow with units in days.
-bool PopulateReportAggregates(const ProjectContext& project_context, const MetricDefinition& metric,
-                              const ReportDefinition& report, ReportAggregates* report_aggregates) {
+bool GetAggregationWindows(const ReportDefinition& report, AggregationConfig* aggregation_config) {
   if (report.window_size_size() == 0 && report.aggregation_window_size() == 0) {
     LOG(ERROR) << "Report must have at least one window size or aggregation window.";
     return false;
   }
-  AggregationConfig* aggregation_config = report_aggregates->mutable_aggregation_config();
-  *aggregation_config->mutable_project() = project_context.project();
-  *aggregation_config->mutable_metric() = *project_context.GetMetric(metric.id());
-  *aggregation_config->mutable_report() = report;
-
   std::vector<uint32_t> aggregation_days;
   for (const uint32_t window_size : report.window_size()) {
     if (window_size == 0 || window_size > EventAggregator::kMaxAllowedAggregationDays) {
@@ -104,8 +91,29 @@ bool PopulateReportAggregates(const ProjectContext& project_context, const Metri
     return false;
   }
   std::sort(aggregation_days.begin(), aggregation_days.end());
-  for (const uint32_t num_days : aggregation_days) {
+  for (const auto& num_days : aggregation_days) {
     aggregation_config->add_aggregation_days(num_days);
+  }
+  return true;
+}
+
+// Creates an AggregationConfig from a ProjectContext, MetricDefinition, and
+// ReportDefinition and populates the aggregation_config field of a specified
+// ReportAggregates. Also sets the type of the ReportAggregates based on the
+// ReportDefinition's type.
+//
+// Accepts ReportDefinitions with either at least one WindowSize, or at least one
+// OnDeviceAggregationWindow with units in days.
+bool PopulateReportAggregates(const ProjectContext& project_context, const MetricDefinition& metric,
+                              const ReportDefinition& report, ReportAggregates* report_aggregates) {
+  if (report.window_size_size() == 0 && report.aggregation_window_size() == 0) {
+  }
+  AggregationConfig* aggregation_config = report_aggregates->mutable_aggregation_config();
+  *aggregation_config->mutable_project() = project_context.project();
+  *aggregation_config->mutable_metric() = *project_context.GetMetric(metric.id());
+  *aggregation_config->mutable_report() = report;
+  if (!GetAggregationWindows(report, aggregation_config)) {
+    return false;
   }
 
   switch (report.report_type()) {
@@ -300,16 +308,69 @@ Status EventAggregator::UpdateAggregationConfigs(const ProjectContext& project_c
   return kOK;
 }
 
+bool ValidateEventRecord(Event::TypeCase expected_event_type, const EventRecord& event_record) {
+  switch (expected_event_type) {
+    case Event::kOccurrenceEvent: {
+      if (!event_record.event()->has_occurrence_event()) {
+        LOG(ERROR) << "EventAggregator::LogUniqueActivesEvent can only "
+                      "accept OccurrenceEvents.";
+        return false;
+      }
+      break;
+    }
+    case Event::kCountEvent: {
+      if (event_record.event()->type_case() != Event::kCountEvent) {
+        LOG(ERROR) << "EventAggregator: LogCountEvent can only accept "
+                      "CountEvents.";
+        return false;
+      }
+      break;
+    }
+    case Event::kElapsedTimeEvent: {
+      if (event_record.event()->type_case() != Event::kElapsedTimeEvent) {
+        LOG(ERROR) << "EventAggregator: LogElapsedTimeEvent can only accept "
+                      "ElapsedTimeEvents.";
+        return false;
+      }
+      break;
+    }
+    case Event::kFrameRateEvent: {
+      if (event_record.event()->type_case() != Event::kFrameRateEvent) {
+        LOG(ERROR) << "EventAggregator: LogFrameRateEvent can only accept "
+                      "FrameRateEvents.";
+        return false;
+      }
+      break;
+    }
+    case Event::kMemoryUsageEvent: {
+      if (event_record.event()->type_case() != Event::kMemoryUsageEvent) {
+        LOG(ERROR) << "EventAggregator: LogMemoryUsageEvent can only accept MemoryUsageEvents.";
+        return false;
+      }
+      break;
+    }
+    default:
+      LOG(ERROR) << "Unsupported event type " << expected_event_type;
+      return false;
+  }
+  return true;
+}
+
+Status GetReportKey(uint32_t report_id, const EventRecord& event_record, std::string* key) {
+  if (!PopulateReportKey(event_record.metric()->customer_id(), event_record.metric()->project_id(),
+                         event_record.metric()->id(), report_id, key)) {
+    return kInvalidArguments;
+  }
+  return kOK;
+}
+
 Status EventAggregator::LogUniqueActivesEvent(uint32_t report_id, const EventRecord& event_record) {
-  if (!event_record.event()->has_occurrence_event()) {
-    LOG(ERROR) << "EventAggregator::LogUniqueActivesEvent can only "
-                  "accept OccurrenceEvents.";
+  if (!ValidateEventRecord(Event::kOccurrenceEvent, event_record)) {
     return kInvalidArguments;
   }
   std::string key;
-  if (!PopulateReportKey(event_record.metric()->customer_id(), event_record.metric()->project_id(),
-                         event_record.metric()->id(), report_id, &key)) {
-    return kInvalidArguments;
+  if (auto status = GetReportKey(report_id, event_record, &key); status != kOK) {
+    return status;
   }
   auto locked = protected_aggregate_store_.lock();
   auto aggregates = locked->local_aggregate_store.mutable_by_report_key()->find(key);
@@ -331,15 +392,13 @@ Status EventAggregator::LogUniqueActivesEvent(uint32_t report_id, const EventRec
 }
 
 Status EventAggregator::LogCountEvent(uint32_t report_id, const EventRecord& event_record) {
-  if (event_record.event()->type_case() != Event::kCountEvent) {
-    LOG(ERROR) << "EventAggregator: LogCountEvent can only accept "
-                  "CountEvents.";
+  if (!ValidateEventRecord(Event::kCountEvent, event_record)) {
     return kInvalidArguments;
   }
   std::string key;
-  if (!PopulateReportKey(event_record.metric()->customer_id(), event_record.metric()->project_id(),
-                         event_record.metric()->id(), report_id, &key)) {
-    return kInvalidArguments;
+  auto key_status = GetReportKey(report_id, event_record, &key);
+  if (key_status != kOK) {
+    return key_status;
   }
   const CountEvent& count_event = event_record.event()->count_event();
   return LogNumericEvent(key, event_record.event()->day_index(), count_event.component(),
@@ -347,15 +406,12 @@ Status EventAggregator::LogCountEvent(uint32_t report_id, const EventRecord& eve
 }
 
 Status EventAggregator::LogElapsedTimeEvent(uint32_t report_id, const EventRecord& event_record) {
-  if (event_record.event()->type_case() != Event::kElapsedTimeEvent) {
-    LOG(ERROR) << "EventAggregator: LogElapsedTimeEvent can only accept "
-                  "ElapsedTimeEvents.";
+  if (!ValidateEventRecord(Event::kElapsedTimeEvent, event_record)) {
     return kInvalidArguments;
   }
   std::string key;
-  if (!PopulateReportKey(event_record.metric()->customer_id(), event_record.metric()->project_id(),
-                         event_record.metric()->id(), report_id, &key)) {
-    return kInvalidArguments;
+  if (auto status = GetReportKey(report_id, event_record, &key); status != kOK) {
+    return status;
   }
   const ElapsedTimeEvent& elapsed_time_event = event_record.event()->elapsed_time_event();
   return LogNumericEvent(key, event_record.event()->day_index(), elapsed_time_event.component(),
@@ -364,15 +420,12 @@ Status EventAggregator::LogElapsedTimeEvent(uint32_t report_id, const EventRecor
 }
 
 Status EventAggregator::LogFrameRateEvent(uint32_t report_id, const EventRecord& event_record) {
-  if (event_record.event()->type_case() != Event::kFrameRateEvent) {
-    LOG(ERROR) << "EventAggregator: LogFrameRateEvent can only accept "
-                  "FrameRateEvents.";
+  if (!ValidateEventRecord(Event::kFrameRateEvent, event_record)) {
     return kInvalidArguments;
   }
   std::string key;
-  if (!PopulateReportKey(event_record.metric()->customer_id(), event_record.metric()->project_id(),
-                         event_record.metric()->id(), report_id, &key)) {
-    return kInvalidArguments;
+  if (auto status = GetReportKey(report_id, event_record, &key); status != kOK) {
+    return status;
   }
   const FrameRateEvent& frame_rate_event = event_record.event()->frame_rate_event();
   return LogNumericEvent(key, event_record.event()->day_index(), frame_rate_event.component(),
@@ -381,15 +434,12 @@ Status EventAggregator::LogFrameRateEvent(uint32_t report_id, const EventRecord&
 }
 
 Status EventAggregator::LogMemoryUsageEvent(uint32_t report_id, const EventRecord& event_record) {
-  if (event_record.event()->type_case() != Event::kMemoryUsageEvent) {
-    LOG(ERROR) << "EventAggregator: LogMemoryUsageEvent can only accept "
-                  "MemoryUsageEvents.";
+  if (!ValidateEventRecord(Event::kMemoryUsageEvent, event_record)) {
     return kInvalidArguments;
   }
   std::string key;
-  if (!PopulateReportKey(event_record.metric()->customer_id(), event_record.metric()->project_id(),
-                         event_record.metric()->id(), report_id, &key)) {
-    return kInvalidArguments;
+  if (auto status = GetReportKey(report_id, event_record, &key); status != kOK) {
+    return status;
   }
   const MemoryUsageEvent& memory_usage_event = event_record.event()->memory_usage_event();
   return LogNumericEvent(key, event_record.event()->day_index(), memory_usage_event.component(),
