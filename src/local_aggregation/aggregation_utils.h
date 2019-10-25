@@ -14,6 +14,10 @@ OnDeviceAggregationWindow MakeDayWindow(int num_days);
 // Creates and returns an OnDeviceAggregationWindow of |num_hours| hours.
 OnDeviceAggregationWindow MakeHourWindow(int num_hours);
 
-}  // namespace cobalt::local_aggregation
+// Returns a string of form "Nd" for an OnDeviceAggregationWindow of N days, or
+// of form "Nh" for an OnDeviceAggregationWindow of N hours.
+std::string AggregationWindowLabel(const OnDeviceAggregationWindow& window);
+
+} // namespace cobalt::local_aggregation
 
 #endif  // COBALT_SRC_LOCAL_AGGREGATION_AGGREGATION_UTILS_H_
