@@ -71,6 +71,33 @@ class EventAggregator {
   // this value.
   static const uint32_t kMaxAllowedAggregationWindowSize = 365;
 
+  // The current version number of the LocalAggregateStore.
+  static const uint32_t kCurrentLocalAggregateStoreVersion = 0;
+  // The previous version number of the LocalAggregateStore, or UINT32_MAX if there is no
+  // previous version.
+  static const uint32_t kPreviousLocalAggregateStoreVersion = UINT32_MAX;
+  // The current version number of the AggregatedObservationHistoryStore.
+  static const uint32_t kCurrentObservationHistoryStoreVersion = 0;
+  // The previous version number of the AggregatedObservationHistoryStore, or UINT32_MAX if there is
+  // no previous version.
+  static const uint32_t kPreviousObservationHistoryStoreVersion = UINT32_MAX;
+
+  // The LocalAggregateStore or AggregatedObservationHistoryStore may need to be changed in ways
+  // which are structurally but not semantically backwards-compatible. The MaybeUpgrade*Store
+  // methods allow the EventAggregator to update its stored protos from a specific previous version
+  // to the current version. These methods are called by the EventAggregator constructor immediately
+  // after reading in stored protos from disk in order to ensure that proto contents have the
+  // expected semantics.
+  //
+  // Checks the version number of the store. If the version number is equal to
+  // |kCurrentLocalAggregateStoreVersion| or |kCurrentObservationHistoryStoreVersion|
+  // (respectively), returns an OK status. If the version number is equal to
+  // |kPreviousLocalAggregateStoreVersion| or |kPreviousObservationHistoryStoreVersion| (resp.),
+  // upgrades the store, updates the version number, and returns an OK status. Otherwise, logs an
+  // error and returns kInvalidArguments.
+  logger::Status MaybeUpgradeLocalAggregateStore(LocalAggregateStore* store);
+  logger::Status MaybeUpgradeObservationHistoryStore(AggregatedObservationHistoryStore* store);
+
   // Constructs an EventAggregator.
   //
   // An EventAggregator maintains daily aggregates of Events in a
