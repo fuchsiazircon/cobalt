@@ -145,7 +145,58 @@ RepeatedField<uint32_t> UnpackEventCodesProto(uint64_t packed_event_codes) {
   return fields;
 }
 
+// Upgrades the LocalAggregateStore from version |kPreviousLocalAgggregateStoreVersion| to version
+// |kCurrentLocalAggregateStoreVersion|.
+Status UpgradeLocalAggregateStore(LocalAggregateStore* store) {
+  // Upgrade logic goes here.
+  store->set_version(EventAggregator::kCurrentLocalAggregateStoreVersion);
+  return kOK;
+}
+
+// Upgrades the AggregatedObservationHistoryStore from version
+// |kPreviousObservationHistoryStoreVersion| to version |kCurrentObservationHistoryStoreVersion|.
+Status UpgradeObservationHistoryStore(AggregatedObservationHistoryStore* store) {
+  // Upgrade logic goes here.
+  store->set_version(EventAggregator::kCurrentObservationHistoryStoreVersion);
+  return kOK;
+}
+
 }  // namespace
+
+Status EventAggregator::MaybeUpgradeLocalAggregateStore(LocalAggregateStore* store) {
+  uint32_t version = store->version();
+  switch (version) {
+    case kCurrentLocalAggregateStoreVersion: {
+      return kOK;
+    }
+    case kPreviousLocalAggregateStoreVersion: {
+      LOG(INFO) << "Upgrading LocalAggregateStore from version "
+                << kPreviousLocalAggregateStoreVersion;
+      return UpgradeLocalAggregateStore(store);
+    }
+    default:
+      LOG(ERROR) << "Cannot upgrade LocalAggregateStore from version " << version;
+      return kInvalidArguments;
+  }
+}
+
+Status EventAggregator::MaybeUpgradeObservationHistoryStore(
+    AggregatedObservationHistoryStore* store) {
+  uint32_t version = store->version();
+  switch (version) {
+    case kCurrentObservationHistoryStoreVersion: {
+      return kOK;
+    }
+    case kPreviousObservationHistoryStoreVersion: {
+      LOG(INFO) << "Upgrading AggregatedObservationHistoryStore from version "
+                << kPreviousObservationHistoryStoreVersion;
+      return UpgradeObservationHistoryStore(store);
+    }
+    default:
+      LOG(ERROR) << "Cannot upgrade AggregatedObservationHistoryStore from version " << version;
+      return kInvalidArguments;
+  }
+}
 
 EventAggregator::EventAggregator(const Encoder* encoder,
                                  const ObservationWriter* observation_writer,
@@ -194,6 +245,14 @@ EventAggregator::EventAggregator(const Encoder* encoder,
       locked->local_aggregate_store.Clear();
     }
   }
+  if (auto status = MaybeUpgradeLocalAggregateStore(&(locked->local_aggregate_store));
+      status != kOK) {
+    LOG(ERROR) << "Failed to upgrade LocalAggregateStore to current version with status " << status
+               << ".\nProceeding with empty "
+                  "LocalAggregateStore.";
+    locked->local_aggregate_store.Clear();
+  }
+
   auto restore_history_status = obs_history_proto_store_->Read(&obs_history_);
   switch (restore_history_status.error_code()) {
     case StatusCode::OK: {
@@ -203,8 +262,7 @@ EventAggregator::EventAggregator(const Encoder* encoder,
     case StatusCode::NOT_FOUND: {
       VLOG(4) << "No file found for obs_history_proto_store. Proceeding "
                  "with empty AggregatedObservationHistoryStore. File will be "
-                 "created on first snapshot of the "
-                 "AggregatedObservationHistoryStore.";
+                 "created on first snapshot of the AggregatedObservationHistoryStore.";
       break;
     }
     default: {
@@ -212,10 +270,17 @@ EventAggregator::EventAggregator(const Encoder* encoder,
                  << restore_history_status.error_code()
                  << "\nError message: " << restore_history_status.error_message()
                  << "\nError details: " << restore_history_status.error_details()
-                 << "\nProceeding with empty AggregatedObservationHistory.";
+                 << "\nProceeding with empty AggregatedObservationHistoryStore.";
       obs_history_ = AggregatedObservationHistoryStore();
     }
   }
+  if (auto status = MaybeUpgradeObservationHistoryStore(&obs_history_); status != kOK) {
+    LOG(ERROR)
+        << "Failed to upgrade AggregatedObservationHistoryStore to current version with status "
+        << status << ".\nProceeding with empty AggregatedObservationHistoryStore.";
+    obs_history_ = AggregatedObservationHistoryStore();
+  }
+
   steady_clock_ = std::make_unique<SteadyClock>();
 }
 
