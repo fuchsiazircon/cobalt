@@ -167,6 +167,9 @@ var cfgTests = []struct {
 	{"golden_for_testing.cb.h", CppOutputFactory("config", []string{}, true), false},
 	{"golden_for_testing.cb.rs", RustOutputFactory("config", []string{}, true), false},
 	{"golden_for_testing.cb.go", GoOutputFactory("config", "package", true), false},
+
+	{"golden.cb.json", JSONOutput, false},
+	{"golden.cb.json", JSONOutput, true},
 }
 
 func TestPrintConfig(t *testing.T) {
