@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f59e19e0_7f87f722",
+        "filename": "src/local_aggregation/event_aggregator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-10-29T19:54:24Z",
+      "side": 1,
+      "message": "No particularly good reason. Condensed into one empty namespace.",
+      "parentUuid": "5fefe6e8_ac6450d9",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 11
+      },
+      "revId": "4f13a4df097955892ed1e61571550434acc090b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d3ea652_d8a1c59c",
         "filename": "src/local_aggregation/event_aggregator.cc",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "4f13a4df097955892ed1e61571550434acc090b1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5254d7c_7c7fc922",
+        "filename": "src/local_aggregation/event_aggregator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-10-29T19:54:24Z",
+      "side": 1,
+      "message": "Changed to GetSortedWindowSizesFromReport.",
+      "parentUuid": "6d3ea652_d8a1c59c",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 29
+      },
+      "revId": "4f13a4df097955892ed1e61571550434acc090b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
