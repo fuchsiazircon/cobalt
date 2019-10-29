@@ -3584,6 +3584,8 @@ TEST_F(NoiseFreeMixedTimeZoneEventAggregatorTest, LocalAfterUTC) {
 // explicitly shutting down the worker thread. Checks that the shutdown flag
 // and worker thread are in the expected states before and after the thread is
 // started.
+//
+// TODO(ninai): remove duplicate test when the duplicate functions are removed.
 TEST_F(EventAggregatorWorkerTest, StartWorkerThread) {
   EXPECT_TRUE(in_shutdown_state());
   event_aggregator_->Start(std::move(test_clock_));
@@ -3593,6 +3595,8 @@ TEST_F(EventAggregatorWorkerTest, StartWorkerThread) {
 // Starts the worker thread, shuts down the worker thread, and destructs the
 // EventAggregator. Checks that the shutdown flag and worker thread are in the
 // expected states.
+//
+// TODO(ninai): remove duplicate test when the duplicate functions are removed.
 TEST_F(EventAggregatorWorkerTest, StartAndShutDownWorkerThread) {
   EXPECT_TRUE(in_shutdown_state());
   event_aggregator_->Start(std::move(test_clock_));
@@ -3603,6 +3607,8 @@ TEST_F(EventAggregatorWorkerTest, StartAndShutDownWorkerThread) {
 
 // Starts the worker thread and immediately shuts it down. Checks that the
 // LocalAggregateStore was backed up during shutdown.
+//
+// TODO(ninai): remove duplicate test when the duplicate functions are removed.
 TEST_F(EventAggregatorWorkerTest, BackUpBeforeShutdown) {
   event_aggregator_->Start(std::move(test_clock_));
   ShutDownWorkerThread();
@@ -3611,6 +3617,8 @@ TEST_F(EventAggregatorWorkerTest, BackUpBeforeShutdown) {
 
 // Starts the worker thread and calls
 // EventAggregator::UpdateAggregationConfigs() on the main thread.
+//
+// TODO(ninai): remove duplicate test when the duplicate functions are removed.
 TEST_F(EventAggregatorWorkerTest, UpdateAggregationConfigs) {
   event_aggregator_->Start(std::move(test_clock_));
   // Provide the EventAggregator with the all_report_types registry.
@@ -3626,6 +3634,8 @@ TEST_F(EventAggregatorWorkerTest, UpdateAggregationConfigs) {
 // Starts the worker thread, provides a ProjectContext, logs some events, and
 // shuts down the worker thread. Checks that the LocalAggregateStore was
 // backed up at least once during the lifetime of the worker thread.
+//
+// TODO(ninai): remove duplicate test when the duplicate functions are removed.
 TEST_F(EventAggregatorWorkerTest, LogEvents) {
   auto day_index = CurrentDayIndex();
   event_aggregator_->Start(std::move(test_clock_));
