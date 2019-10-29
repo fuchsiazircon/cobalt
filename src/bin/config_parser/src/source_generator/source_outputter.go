@@ -283,6 +283,8 @@ func getOutputFormatter(format, namespace, goPackageName, varName string, forTes
 		return BinaryOutput, nil
 	case "b64":
 		return Base64Output, nil
+	case "json":
+		return JSONOutput, nil
 	case "cpp":
 		return CppOutputFactory(varName, namespaceList, forTesting), nil
 	case "dart":
@@ -295,6 +297,6 @@ func getOutputFormatter(format, namespace, goPackageName, varName string, forTes
 	case "rust":
 		return RustOutputFactory(varName, namespaceList, forTesting), nil
 	default:
-		return nil, fmt.Errorf("'%v' is an invalid out_format parameter. 'bin', 'b64', 'cpp', 'dart', 'go', and 'rust' are the only valid values for out_format.", format)
+		return nil, fmt.Errorf("'%v' is an invalid out_format parameter. 'bin', 'b64', 'cpp', 'dart', 'go', 'rust', and 'json' are the only valid values for out_format.", format)
 	}
 }
