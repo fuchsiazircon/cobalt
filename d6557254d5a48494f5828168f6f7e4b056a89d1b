@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb1ed067_ddadad77",
+        "filename": "src/local_aggregation/aggregation_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-29T20:48:05Z",
+      "side": 1,
+      "message": "Good catch, thanks.",
+      "range": {
+        "startLine": 4,
+        "startChar": 19,
+        "endLine": 4,
+        "endChar": 42
+      },
+      "revId": "d6557254d5a48494f5828168f6f7e4b056a89d1b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
