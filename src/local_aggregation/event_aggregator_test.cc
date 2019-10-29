@@ -104,6 +104,12 @@ using LoggedValues =
 // aggregation configurations.
 class EventAggregatorTest : public ::testing::Test {
  protected:
+  const uint32_t kCurrentLocalAggregateStoreVersion =
+      EventAggregator::kCurrentLocalAggregateStoreVersion;
+
+  const uint32_t kCurrentObservationHistoryStoreVersion =
+      EventAggregator::kCurrentObservationHistoryStoreVersion;
+
   void SetUp() override {
     observation_store_ = std::make_unique<FakeObservationStore>();
     update_recipient_ = std::make_unique<TestUpdateRecipient>();
@@ -157,6 +163,24 @@ class EventAggregatorTest : public ::testing::Test {
   Status BackUpLocalAggregateStore() { return event_aggregator_->BackUpLocalAggregateStore(); }
 
   Status BackUpObservationHistory() { return event_aggregator_->BackUpObservationHistory(); }
+
+  LocalAggregateStore MakeNewLocalAggregateStore(
+      uint32_t version = EventAggregator::kCurrentLocalAggregateStoreVersion) {
+    return event_aggregator_->MakeNewLocalAggregateStore(version);
+  }
+
+  AggregatedObservationHistoryStore MakeNewObservationHistoryStore(
+      uint32_t version = EventAggregator::kCurrentObservationHistoryStoreVersion) {
+    return event_aggregator_->MakeNewObservationHistoryStore(version);
+  }
+
+  Status MaybeUpgradeLocalAggregateStore(LocalAggregateStore* store) {
+    return event_aggregator_->MaybeUpgradeLocalAggregateStore(store);
+  }
+
+  Status MaybeUpgradeObservationHistoryStore(AggregatedObservationHistoryStore* store) {
+    return event_aggregator_->MaybeUpgradeObservationHistoryStore(store);
+  }
 
   LocalAggregateStore CopyLocalAggregateStore() {
     return event_aggregator_->CopyLocalAggregateStore();
@@ -866,6 +890,46 @@ TEST_F(EventAggregatorTest, BackUpProtos) {
   EXPECT_EQ(kOK, BackUpObservationHistory());
   EXPECT_EQ(1, local_aggregate_proto_store_->write_count_);
   EXPECT_EQ(1, obs_history_proto_store_->write_count_);
+}
+
+TEST_F(EventAggregatorTest, MaybeUpgradeLocalAggregateStore) {
+  // Returns an OK status if the version is current.
+  auto store_current = MakeNewLocalAggregateStore();
+  ASSERT_EQ(kCurrentLocalAggregateStoreVersion, store_current.version());
+  EXPECT_EQ(kOK, MaybeUpgradeLocalAggregateStore(&store_current));
+
+  // It is possible to upgrade from v0. The version number should be updated.
+  const uint32_t kVersionZero = 0;
+  auto store_v0 = MakeNewLocalAggregateStore(kVersionZero);
+  ASSERT_EQ(kVersionZero, store_v0.version());
+  EXPECT_EQ(kOK, MaybeUpgradeLocalAggregateStore(&store_v0));
+  EXPECT_EQ(kCurrentLocalAggregateStoreVersion, store_v0.version());
+
+  // It is not possible to upgrade from an unsupported version.
+  const uint32_t kFutureVersion = kCurrentLocalAggregateStoreVersion + 1;
+  auto store_future = MakeNewLocalAggregateStore(kFutureVersion);
+  ASSERT_EQ(kFutureVersion, store_future.version());
+  EXPECT_EQ(kInvalidArguments, MaybeUpgradeLocalAggregateStore(&store_future));
+}
+
+TEST_F(EventAggregatorTest, UpgradeObservationHistoryStore) {
+  // Returns an OK status if the version is current.
+  auto store_current = MakeNewObservationHistoryStore();
+  ASSERT_EQ(kCurrentObservationHistoryStoreVersion, store_current.version());
+  EXPECT_EQ(kOK, MaybeUpgradeObservationHistoryStore(&store_current));
+
+  // It is possible to upgrade from v0. The version number should be updated.
+  const uint32_t kVersionZero = 0;
+  auto store_v0 = MakeNewObservationHistoryStore(kVersionZero);
+  ASSERT_EQ(0, store_v0.version());
+  EXPECT_EQ(kOK, MaybeUpgradeObservationHistoryStore(&store_v0));
+  EXPECT_EQ(kCurrentObservationHistoryStoreVersion, store_v0.version());
+
+  // It is not possible to upgrade from an unsupported version.
+  const uint32_t kFutureVersion = kCurrentObservationHistoryStoreVersion + 1;
+  auto store_future = MakeNewObservationHistoryStore(kFutureVersion);
+  ASSERT_EQ(kFutureVersion, store_future.version());
+  EXPECT_EQ(kInvalidArguments, MaybeUpgradeObservationHistoryStore(&store_future));
 }
 
 // Tests that an empty LocalAggregateStore is updated with
