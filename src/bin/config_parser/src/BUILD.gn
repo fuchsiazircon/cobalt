@@ -49,7 +49,7 @@ go_library("config_parser") {
     "filter_test.go",
     "id_test.go",
     "project_config_test.go",
-    "project_list_test.go",
+    "project_list_test.go"
   ]
 
   deps = [
@@ -103,6 +103,7 @@ go_library("source_generator") {
     "go.go",
     "ident.go",
     "rust.go",
+    "json.go",
     "simple.go",
     "source_outputter.go",
     "utils.go",
@@ -117,6 +118,7 @@ go_library("source_generator") {
     "source_generator_test_files",
     "source_outputter_test.go",
     "utils_test.go",
+    "json_test.go",
   ]
 
   deps = [
