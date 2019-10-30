@@ -45,6 +45,30 @@
       "revId": "c743fa96025c65e7212390c26e67be533095b219",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fdba2d0_88103816",
+        "filename": "src/local_aggregation/event_aggregator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-30T20:43:55Z",
+      "side": 1,
+      "message": "Also, can we do this at startup time? Or garbage collection? This way we can make sure everything is in the same format when we are using it.",
+      "parentUuid": "779f89b4_f34b1235",
+      "range": {
+        "startLine": 98,
+        "startChar": 17,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "c743fa96025c65e7212390c26e67be533095b219",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
