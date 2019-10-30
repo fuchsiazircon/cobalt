@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8838b8f8_b4ab58f6",
+        "filename": "src/observation_store/observation_store.h",
+        "patchSetId": 85
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-30T16:02:22Z",
+      "side": 1,
+      "message": "Fix name",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "f95b2ad985cbfa1244dd74c72759350d146a6f72",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "924714fb_4deda634",
+        "filename": "src/observation_store/observation_store.h",
+        "patchSetId": 85
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-30T16:02:22Z",
+      "side": 1,
+      "message": "What if we want to take a bunch of Observations out of the store and do two different things with them? Like send them\nto the dev pipeline and the prod pipeline. Or write them to a local file for debugging. In these cases we want to be\nable to take the observations from the store before we encrypt them (because we will want to encrypt them in two different ways or not at all.)\n\nMaybe you have this in mind for later CLs, but it seems to me what we want to do is to get the Observation Store out of the business of encryption entirely. So rather than returning Envelopes the Observation store would return something else. Maybe StoredEnvelopes? And StoredEnvelopes would hold StoredObservations. WDYT?",
+      "range": {
+        "startLine": 99,
+        "startChar": 69,
+        "endLine": 99,
+        "endChar": 78
+      },
+      "revId": "f95b2ad985cbfa1244dd74c72759350d146a6f72",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91d343d8_fb756495",
+        "filename": "src/observation_store/observation_store.h",
+        "patchSetId": 85
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-30T16:02:22Z",
+      "side": 1,
+      "message": "fix",
+      "range": {
+        "startLine": 138,
+        "startChar": 21,
+        "endLine": 138,
+        "endChar": 42
+      },
+      "revId": "f95b2ad985cbfa1244dd74c72759350d146a6f72",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
