@@ -67,12 +67,13 @@ class EventAggregator {
  public:
   // Maximum value of |backfill_days| allowed by the constructor.
   static const size_t kMaxAllowedBackfillDays = 1000;
-  // GenerateObservations() ignores all aggregation window sizes larger than
-  // this value.
-  static const uint32_t kMaxAllowedAggregationWindowSize = 365;
+  // All aggregation windows larger than this number of days are ignored.
+  static const uint32_t kMaxAllowedAggregationDays = 365;
+  // All hourly aggregation windows larger than this number of hours are ignored.
+  static const uint32_t kMaxAllowedAggregationHours = 23;
 
   // The current version number of the LocalAggregateStore.
-  static const uint32_t kCurrentLocalAggregateStoreVersion = 0;
+  static const uint32_t kCurrentLocalAggregateStoreVersion = 1;
   // The current version number of the AggregatedObservationHistoryStore.
   static const uint32_t kCurrentObservationHistoryStoreVersion = 0;
 
@@ -363,7 +364,7 @@ class EventAggregator {
   logger::Status GenerateSingleUniqueActivesObservation(logger::MetricRef metric_ref,
                                                         const ReportDefinition* report,
                                                         uint32_t obs_day_index, uint32_t event_code,
-                                                        uint32_t window_size,
+                                                        const OnDeviceAggregationWindow& window,
                                                         bool was_active) const;
 
   // For a fixed report of type PER_DEVICE_NUMERIC_STATS or PER_DEVICE_HISTOGRAM, generates a
@@ -394,13 +395,15 @@ class EventAggregator {
   // PER_DEVICE_NUMERIC_STATS or PER_DEVICE_HISTOGRAM respectively.
   logger::Status GenerateSinglePerDeviceNumericObservation(
       logger::MetricRef metric_ref, const ReportDefinition* report, uint32_t obs_day_index,
-      const std::string& component, uint32_t event_code, uint32_t window_size, int64_t value) const;
+      const std::string& component, uint32_t event_code, const OnDeviceAggregationWindow& window,
+      int64_t value) const;
 
   // Helper method called by GenerateObsFromNumericAggregates() to generate and write a single
   // Observation with value |value|.
   logger::Status GenerateSinglePerDeviceHistogramObservation(
       logger::MetricRef metric_ref, const ReportDefinition* report, uint32_t obs_day_index,
-      const std::string& component, uint32_t event_code, uint32_t window_size, int64_t value) const;
+      const std::string& component, uint32_t event_code, const OnDeviceAggregationWindow& window,
+      int64_t value) const;
 
   // Helper method called by GenerateObsFromNumericAggregates() to generate and write a single
   // ReportParticipationObservation.
