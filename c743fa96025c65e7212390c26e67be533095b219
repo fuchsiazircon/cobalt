@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "47c2daa3_63142d00",
+        "filename": "src/local_aggregation/event_aggregator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-10-30T22:24:49Z",
+      "side": 1,
+      "message": "I made the change you suggested. I do think that it might be simpler at some point to at least define a constant for the minimum supported version (or have some other way to discover this other than reading the definition of the upgrade method), but I agree it\u0027s not important now.",
+      "parentUuid": "ed324573_22330454",
+      "range": {
+        "startLine": 78,
+        "startChar": 24,
+        "endLine": 78,
+        "endChar": 60
+      },
+      "revId": "c743fa96025c65e7212390c26e67be533095b219",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "779f89b4_f34b1235",
         "filename": "src/local_aggregation/event_aggregator.h",
         "patchSetId": 3
@@ -69,6 +93,30 @@
       "revId": "c743fa96025c65e7212390c26e67be533095b219",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a516df_7e04213d",
+        "filename": "src/local_aggregation/event_aggregator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-10-30T22:24:49Z",
+      "side": 1,
+      "message": "Mitch:\n1. Made these methods private.\n2. I prefer the current name, but I can change it if you think it\u0027s misleading.\n3. If an error is returned, the caller should discard the store. Added this to the comment.\n\nNina:\nYes, we\u0027re calling this in the EventAggregator constructor, just after reading in the stored protos from disk.",
+      "parentUuid": "6fdba2d0_88103816",
+      "range": {
+        "startLine": 98,
+        "startChar": 17,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "c743fa96025c65e7212390c26e67be533095b219",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
