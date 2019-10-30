@@ -6,6 +6,7 @@ syntax = "proto3";
 
 package cobalt;
 
+import "src/registry/aggregation_window.proto";
 import "src/registry/metric_definition.proto";
 import "src/registry/report_definition.proto";
 import "src/registry/project.proto";
@@ -22,7 +23,7 @@ message ReportAggregationKey {
 // logged events.
 message LocalAggregateStore {
   // The version number of the LocalAggregateStore.
-  // Current version: 0
+  // Current version: 1
   uint32 version = 2;
   // Keyed by base64-encoded serializations of ReportAggregationKey messages.
   map<string, ReportAggregates> by_report_key = 1;
@@ -103,6 +104,8 @@ message AggregationConfig {
   ReportDefinition report = 3;
   // A list of window sizes for this report, sorted in increasing order.
   repeated uint32 window_size = 4;
+  // A list of aggregation window for this report, sorted in increasing order.
+  repeated OnDeviceAggregationWindow aggregation_window = 5;
 }
 
 // A container used by the EventAggregator to store the history of generated
