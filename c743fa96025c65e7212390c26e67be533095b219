@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed324573_22330454",
+        "filename": "src/local_aggregation/event_aggregator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-30T01:18:54Z",
+      "side": 1,
+      "message": "Consider not including this. Also consider not asserting that we only know how to upgrade from one previous version.\nConsider instead:\nThere is a current version and we know how to upgrade from some subset of earlier versions. When we see what version we read from disk we decide if we know how to upgrade from that version. If we do then good, if not then we return an error.",
+      "range": {
+        "startLine": 78,
+        "startChar": 24,
+        "endLine": 78,
+        "endChar": 60
+      },
+      "revId": "c743fa96025c65e7212390c26e67be533095b219",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "779f89b4_f34b1235",
+        "filename": "src/local_aggregation/event_aggregator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-30T01:18:54Z",
+      "side": 1,
+      "message": "(1) Do we want this as part of the public interface? Consider making this private.\n(2) Consider the name UpgradeIfNecessary().\n(3) What should the caller do if an error is returned?",
+      "range": {
+        "startLine": 98,
+        "startChar": 17,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "c743fa96025c65e7212390c26e67be533095b219",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
