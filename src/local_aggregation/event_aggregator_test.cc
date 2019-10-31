@@ -963,6 +963,55 @@ TEST_F(EventAggregatorTest, MaybeUpgradeObservationHistoryStoreUnsupported) {
   EXPECT_EQ(kInvalidArguments, MaybeUpgradeObservationHistoryStore(&store));
 }
 
+TEST_F(EventAggregatorTest, MaybeUpgradeObservationHistoryStoreFromV0) {
+  const uint32_t kVersionZero = 0;
+  const std::vector<uint32_t> kWindowSizes = {1, 7, 30};
+  const std::string kActivesKey = "actives_report_key";
+  const std::string kNumericKey = "numeric_report_key";
+  const std::string kComponent = "some_component";
+  const uint32_t kEventCode = 1;
+  const uint32_t kDayIndex = 1000;
+
+  // Make a v0 store with one actives report and one numeric report.
+  auto store = MakeNewObservationHistoryStore(kVersionZero);
+  HistoryByWindowSize window_size_history;
+  for (auto window_size : kWindowSizes) {
+    (*window_size_history.mutable_by_window_size())[window_size] = kDayIndex;
+  }
+  AggregatedObservationHistory actives_history;
+  (*actives_history.mutable_unique_actives_history()
+        ->mutable_by_event_code_deprecated())[kEventCode] = window_size_history;
+  AggregatedObservationHistory numeric_history;
+  (*(*numeric_history.mutable_per_device_numeric_history()->mutable_by_component())[kComponent]
+        .mutable_by_event_code_deprecated())[kEventCode] = window_size_history;
+  numeric_history.mutable_report_participation_history()->set_last_generated_day(kDayIndex);
+  (*store.mutable_by_report_key())[kActivesKey] = actives_history;
+  (*store.mutable_by_report_key())[kNumericKey] = numeric_history;
+
+  // Make the expected upgraded store.
+  auto expected_store =
+      MakeNewObservationHistoryStore(EventAggregator::kCurrentLocalAggregateStoreVersion);
+  HistoryByAggregationWindow aggregation_window_history;
+  for (auto window_size : kWindowSizes) {
+    (*aggregation_window_history.mutable_by_day_window())[window_size] = kDayIndex;
+  }
+  AggregatedObservationHistory expected_actives_history;
+  (*expected_actives_history.mutable_unique_actives_history()
+        ->mutable_by_event_code())[kEventCode] = aggregation_window_history;
+  AggregatedObservationHistory expected_numeric_history;
+  (*(*expected_numeric_history.mutable_per_device_numeric_history()
+          ->mutable_by_component())[kComponent]
+        .mutable_by_event_code())[kEventCode] = aggregation_window_history;
+  expected_numeric_history.mutable_report_participation_history()->set_last_generated_day(
+      kDayIndex);
+  (*expected_store.mutable_by_report_key())[kActivesKey] = expected_actives_history;
+  (*expected_store.mutable_by_report_key())[kNumericKey] = expected_numeric_history;
+
+  // Upgrade and check that the upgraded store is as expected.
+  EXPECT_EQ(kOK, MaybeUpgradeObservationHistoryStore(&store));
+  EXPECT_EQ(SerializeAsStringDeterministic(expected_store), SerializeAsStringDeterministic(store));
+}
+
 // Tests that an empty LocalAggregateStore is updated with
 // ReportAggregationKeys and AggregationConfigs as expected when
 // EventAggregator::UpdateAggregationConfigs is called with a ProjectContext
