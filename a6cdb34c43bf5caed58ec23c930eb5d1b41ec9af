@@ -22,6 +22,98 @@
       "revId": "a6cdb34c43bf5caed58ec23c930eb5d1b41ec9af",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c86847_0cfdbfe6",
+        "filename": "src/local_aggregation/event_aggregator_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-31T18:53:42Z",
+      "side": 1,
+      "message": "I personally prefer calling the method on the event_aggregator pointer rather than calling a helper method. This is because I want to know which method is being tested on which object. You can do that by either making the event_aggregator_ object public or by making a method called GetEventAggregator that returns a pointer to the unique ptr object.",
+      "range": {
+        "startLine": 899,
+        "startChar": 17,
+        "endLine": 899,
+        "endChar": 57
+      },
+      "revId": "a6cdb34c43bf5caed58ec23c930eb5d1b41ec9af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c27da526_28550358",
+        "filename": "src/local_aggregation/event_aggregator_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-31T18:53:42Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 908,
+        "startChar": 31,
+        "endLine": 908,
+        "endChar": 62
+      },
+      "revId": "a6cdb34c43bf5caed58ec23c930eb5d1b41ec9af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1327ea05_1994b04c",
+        "filename": "src/local_aggregation/event_aggregator_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-31T18:53:42Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 915,
+        "startChar": 17,
+        "endLine": 915,
+        "endChar": 52
+      },
+      "revId": "a6cdb34c43bf5caed58ec23c930eb5d1b41ec9af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a73b187_a2550ded",
+        "filename": "src/local_aggregation/event_aggregator_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-31T18:53:42Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 924,
+        "startChar": 31,
+        "endLine": 924,
+        "endChar": 66
+      },
+      "revId": "a6cdb34c43bf5caed58ec23c930eb5d1b41ec9af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
