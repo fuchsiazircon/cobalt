@@ -75,7 +75,7 @@ class EventAggregator {
   // The current version number of the LocalAggregateStore.
   static const uint32_t kCurrentLocalAggregateStoreVersion = 1;
   // The current version number of the AggregatedObservationHistoryStore.
-  static const uint32_t kCurrentObservationHistoryStoreVersion = 0;
+  static const uint32_t kCurrentObservationHistoryStoreVersion = 1;
 
   // Constructs an EventAggregator.
   //
