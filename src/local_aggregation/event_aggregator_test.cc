@@ -959,6 +959,73 @@ TEST_F(EventAggregatorTest, MaybeUpgradeObservationHistoryStoreUnsupported) {
   EXPECT_EQ(kInvalidArguments, MaybeUpgradeObservationHistoryStore(&store));
 }
 
+TEST_F(EventAggregatorTest, MaybeUpgradeObservationHistoryStoreFromV0) {
+  const uint32_t kVersionZero = 0;
+  const std::vector<uint32_t> kWindowSizes = {1, 7, 30};
+  const std::string kActivesKey = "actives_report_key";
+  const std::string kNumericKey = "numeric_report_key";
+  const std::string kComponent = "some_component";
+  const uint32_t kEventCode = 1;
+  const uint32_t kDayIndex = 1000;
+
+  auto store = MakeNewObservationHistoryStore(kVersionZero);
+
+  HistoryByWindowSize window_size_history;
+  for (auto window_size : kWindowSizes) {
+    (*window_size_history.mutable_by_window_size())[window_size] = kDayIndex;
+  }
+
+  AggregatedObservationHistory actives_history;
+  (*actives_history.mutable_unique_actives_history()
+        ->mutable_by_event_code_deprecated())[kEventCode] = window_size_history;
+
+  AggregatedObservationHistory numeric_history;
+  (*(*numeric_history.mutable_per_device_numeric_history()->mutable_by_component())[kComponent]
+        .mutable_by_event_code_deprecated())[kEventCode] = window_size_history;
+  numeric_history.mutable_report_participation_history()->set_last_generated_day(kDayIndex);
+
+  (*store.mutable_by_report_key())[kActivesKey] = actives_history;
+  (*store.mutable_by_report_key())[kNumericKey] = numeric_history;
+
+  EXPECT_EQ(kOK, MaybeUpgradeObservationHistoryStore(&store));
+
+  ASSERT_EQ(1, store.by_report_key().count(kActivesKey));
+  ASSERT_EQ(1, store.by_report_key().count(kNumericKey));
+  EXPECT_EQ(
+      kDayIndex,
+      store.by_report_key().at(kNumericKey).report_participation_history().last_generated_day());
+  ASSERT_TRUE(store.by_report_key().at(kActivesKey).has_unique_actives_history());
+  ASSERT_TRUE(store.by_report_key().at(kNumericKey).has_per_device_numeric_history());
+
+  const auto new_actives_history = store.by_report_key().at(kActivesKey).unique_actives_history();
+  const auto new_numeric_history =
+      store.by_report_key().at(kNumericKey).per_device_numeric_history();
+
+  EXPECT_EQ(0, new_actives_history.by_event_code_deprecated().size());
+  EXPECT_EQ(1, new_actives_history.by_event_code().size());
+  ASSERT_EQ(1, new_actives_history.by_event_code().count(kEventCode));
+  EXPECT_EQ(3, new_actives_history.by_event_code().at(kEventCode).by_day_window().size());
+  for (auto window_size : kWindowSizes) {
+    ASSERT_EQ(
+        1, new_actives_history.by_event_code().at(kEventCode).by_day_window().count(window_size));
+    EXPECT_EQ(kDayIndex,
+              new_actives_history.by_event_code().at(kEventCode).by_day_window().at(window_size));
+  }
+
+  ASSERT_EQ(1, new_numeric_history.by_component().count(kComponent));
+  const auto new_component_history = new_numeric_history.by_component().at(kComponent);
+  EXPECT_EQ(0, new_component_history.by_event_code_deprecated().size());
+  EXPECT_EQ(1, new_component_history.by_event_code().size());
+  ASSERT_EQ(1, new_component_history.by_event_code().count(kEventCode));
+  EXPECT_EQ(3, new_component_history.by_event_code().at(kEventCode).by_day_window().size());
+  for (auto window_size : kWindowSizes) {
+    ASSERT_EQ(
+        1, new_component_history.by_event_code().at(kEventCode).by_day_window().count(window_size));
+    EXPECT_EQ(kDayIndex,
+              new_component_history.by_event_code().at(kEventCode).by_day_window().at(window_size));
+  }
+}
+
 // Tests that an empty LocalAggregateStore is updated with
 // ReportAggregationKeys and AggregationConfigs as expected when
 // EventAggregator::UpdateAggregationConfigs is called with a ProjectContext
