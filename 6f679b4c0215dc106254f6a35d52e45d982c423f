@@ -22,6 +22,30 @@
       "revId": "6f679b4c0215dc106254f6a35d52e45d982c423f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93917e5e_a0f3dab2",
+        "filename": "src/observation_store/file_observation_store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-31T18:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a1687b1_2a2b99b2",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 56
+      },
+      "revId": "6f679b4c0215dc106254f6a35d52e45d982c423f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
