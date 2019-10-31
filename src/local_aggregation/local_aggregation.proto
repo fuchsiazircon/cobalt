@@ -137,7 +137,8 @@ message AggregatedObservationHistory {
 
 message UniqueActivesObservationHistory {
   // Keyed by single event code.
-  map<uint32, HistoryByWindowSize> by_event_code = 1;
+  map<uint32, HistoryByWindowSize> by_event_code_deprecated = 1;
+  map<uint32, HistoryByAggregationWindow> by_event_code = 2;
 }
 
 message PerDeviceNumericObservationHistory {
@@ -153,17 +154,33 @@ message ReportParticipationObservationHistory {
   // field in the future, consider changing this to a repeated field
   // where the k-th last_generated field holds the value for window
   // size k.
-  uint32 last_generated = 1;
+  uint32 last_generated_day = 1;
 }
 
 message HistoryByEventCode {
   // Keyed by packed multi-event code.
-  map<uint64, HistoryByWindowSize> by_event_code = 1;
+  map<uint64, HistoryByWindowSize> by_event_code_deprecated = 1;
+  // Keyed by packed multi-event code.
+  map<uint64, HistoryByAggregationWindow> by_event_code = 2;
 }
 
+// Deprecated. Use HistoryByAggregationWindow instead.
 message HistoryByWindowSize {
   // Keyed by window size. The value at a window size is the latest day index
   // for which an Observation has been generated for this report, event code,
   // and window size.
   map<uint32, uint32> by_window_size = 1;
+}
+
+message HistoryByAggregationWindow {
+  // Keyed by number of days in a day-based aggregation window. The value at a
+  // number of aggregation days is the latest day index for which an Observation
+  // has been generated for this report, event code, and number of aggregation
+  // days.
+  map<uint32, uint32> by_day_window = 1;
+  // Keyed by number of hours in an hour-based aggregation window. The value at a
+  // number of aggregation hours is the latest hour index for which an Observation
+  // has been generated for this report, event code, and number of aggregation
+  // hours.
+  map<uint32, uint32> by_hour_window = 2;
 }
