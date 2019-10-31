@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f5fd678_02a9d3ab",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-31T23:09:02Z",
+      "side": 1,
+      "message": "I like your idea here. Let\u0027s just keep in mind that this way of approximating doesn\u0027t include the cost of encrypting the envelope. So if it turns out that we send many small envelopes then we will be strongly under-counting. That said, I still think this metric/report will be very valuable to help us figure out which projects are uploading the most data.",
+      "range": {
+        "startLine": 333,
+        "startChar": 2,
+        "endLine": 333,
+        "endChar": 5
+      },
+      "revId": "3b8827c11c8a16056786491d2906b4a69bcdeebb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6145a92_92ffac0f",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-31T23:09:02Z",
+      "side": 1,
+      "message": "If you call GetCachedSize() here I think it will return the size that was computed the previous time you called ByteSizeLong().",
+      "range": {
+        "startLine": 367,
+        "startChar": 28,
+        "endLine": 367,
+        "endChar": 40
+      },
+      "revId": "3b8827c11c8a16056786491d2906b4a69bcdeebb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cdd4b6e_48c7ff92",
+        "filename": "src/uploader/shipping_manager_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-31T23:09:02Z",
+      "side": 1,
+      "message": "Will you please add a short comment giving an overview of what the strategy of this test case is, similarly to the way the other test cases in this file have that. (And above.)",
+      "range": {
+        "startLine": 248,
+        "startChar": 28,
+        "endLine": 248,
+        "endChar": 49
+      },
+      "revId": "3b8827c11c8a16056786491d2906b4a69bcdeebb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
