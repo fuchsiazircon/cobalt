@@ -186,7 +186,7 @@ RepeatedField<uint32_t> UnpackEventCodesProto(uint64_t packed_event_codes) {
 // an error and discard the contents of |aggregation_window| and replace them with the migrated
 // |window_size| values.
 void ConvertWindowSizesToAggregationDays(LocalAggregateStore* store) {
-  for (auto [key, aggregates] : store->by_report_key()) {
+  for (const auto& [key, aggregates] : store->by_report_key()) {
     auto config = (*store->mutable_by_report_key())[key].mutable_aggregation_config();
     if (config->window_size_size() > 0 && config->aggregation_window_size() > 0) {
       LOG(ERROR) << "Config has both a window_size and an aggregation_window; discarding all "
@@ -200,10 +200,66 @@ void ConvertWindowSizesToAggregationDays(LocalAggregateStore* store) {
   }
 }
 
+// Move all items from |by_event_code_deprecated| buckets to |by_event_code| buckets of the
+// AggregatedObservationHistoryStore. Pairs (|window_size|, |day_index|) which were previously
+// stored in the |by_window_size| map in a HistoryByWindowSize are now stored in the |by_day_window|
+// field of a HistoryByAggregationWindow.
+//
+// ReportParticipationObservationHistory is not affected by this change.
+void ConvertHistoryFromWindowSizeToAggregationWindow(AggregatedObservationHistoryStore* store) {
+  for (const auto& [key, report_history] : store->by_report_key()) {
+    HistoryByAggregationWindow aggregation_window_history;
+    switch (report_history.type_case()) {
+      case AggregatedObservationHistory::kUniqueActivesHistory: {
+        auto actives_history =
+            (*store->mutable_by_report_key())[key].mutable_unique_actives_history();
+        for (const auto& [event_code, event_code_history] :
+             report_history.unique_actives_history().by_event_code_deprecated()) {
+          for (const auto& [window_size, day_index] : event_code_history.by_window_size()) {
+            (*(*actives_history->mutable_by_event_code())[event_code]
+                  .mutable_by_day_window())[window_size] = day_index;
+          }
+        }
+        actives_history->mutable_by_event_code_deprecated()->clear();
+        break;
+      }
+      case AggregatedObservationHistory::kPerDeviceNumericHistory: {
+        auto numeric_history =
+            (*store->mutable_by_report_key())[key].mutable_per_device_numeric_history();
+        for (const auto& [component, component_history] : numeric_history->by_component()) {
+          for (const auto& [event_code, event_code_history] :
+               component_history.by_event_code_deprecated()) {
+            for (const auto& [window_size, day_index] : event_code_history.by_window_size()) {
+              (*(*(*numeric_history->mutable_by_component())[component]
+                      .mutable_by_event_code())[event_code]
+                    .mutable_by_day_window())[window_size] = day_index;
+            }
+          }
+          (*numeric_history->mutable_by_component())[component]
+              .mutable_by_event_code_deprecated()
+              ->clear();
+        }
+        break;
+      }
+      default:
+        LOG(ERROR) << "Found unexpected AggregatedObservationHistory type "
+                   << report_history.type_case();
+    }
+  }
+}
+
 // Upgrades the LocalAggregateStore from version 0 to |kCurrentLocalAggregateStoreVersion|.
 Status UpgradeLocalAggregateStoreFromVersion0(LocalAggregateStore* store) {
   ConvertWindowSizesToAggregationDays(store);
   store->set_version(EventAggregator::kCurrentLocalAggregateStoreVersion);
+  return kOK;
+}
+
+// Upgrades the AggregatedObservationHistoryStore from version 0 to
+// |kCurrentObservationHistoryStoreVersion|.
+Status UpgradeObservationHistoryStoreFromVersion0(AggregatedObservationHistoryStore* store) {
+  ConvertHistoryFromWindowSizeToAggregationWindow(store);
+  store->set_version(EventAggregator::kCurrentObservationHistoryStoreVersion);
   return kOK;
 }
 
@@ -238,15 +294,21 @@ Status EventAggregator::MaybeUpgradeLocalAggregateStore(LocalAggregateStore* sto
   }
 }
 
-// The current version is the earliest version, so no other versions are accepted.
+// We can upgrade from v0, but no other versions.
 Status EventAggregator::MaybeUpgradeObservationHistoryStore(
     AggregatedObservationHistoryStore* store) {
   uint32_t version = store->version();
   if (version == kCurrentObservationHistoryStoreVersion) {
     return kOK;
   }
-  LOG(ERROR) << "Cannot upgrade AggregatedObservationHistoryStore from version " << version;
-  return kInvalidArguments;
+  VLOG(4) << "Attempting to upgrade AggregatedObservationHistoryStore from version " << version;
+  switch (version) {
+    case 0u:
+      return UpgradeObservationHistoryStoreFromVersion0(store);
+    default:
+      LOG(ERROR) << "Cannot upgrade AggregatedObservationHistoryStore from version " << version;
+      return kInvalidArguments;
+  }
 }
 
 EventAggregator::EventAggregator(const Encoder* encoder,
@@ -937,8 +999,9 @@ uint32_t EventAggregator::UniqueActivesLastGeneratedDayIndex(const std::string& 
     return 0u;
   }
   auto event_code_history =
-      report_history->second.unique_actives_history().by_event_code().find(event_code);
-  if (event_code_history == report_history->second.unique_actives_history().by_event_code().end()) {
+      report_history->second.unique_actives_history().by_event_code_deprecated().find(event_code);
+  if (event_code_history ==
+      report_history->second.unique_actives_history().by_event_code_deprecated().end()) {
     return 0u;
   }
   auto window_history = event_code_history->second.by_window_size().find(aggregation_days);
@@ -1040,7 +1103,7 @@ Status EventAggregator::GenerateUniqueActivesObservations(const MetricRef metric
         // generation for this report, event code, and window size.
         (*(*(*obs_history_.mutable_by_report_key())[report_key]
                 .mutable_unique_actives_history()
-                ->mutable_by_event_code())[event_code]
+                ->mutable_by_event_code_deprecated())[event_code]
               .mutable_by_window_size())[window.days()] = obs_day_index;
       }
     }
@@ -1067,8 +1130,9 @@ uint32_t EventAggregator::PerDeviceNumericLastGeneratedDayIndex(const std::strin
       report_history->second.per_device_numeric_history().by_component().end()) {
     return 0u;
   }
-  const auto& event_code_history = component_history->second.by_event_code().find(event_code);
-  if (event_code_history == component_history->second.by_event_code().end()) {
+  const auto& event_code_history =
+      component_history->second.by_event_code_deprecated().find(event_code);
+  if (event_code_history == component_history->second.by_event_code_deprecated().end()) {
     return 0u;
   }
   const auto& window_history = event_code_history->second.by_window_size().find(aggregation_days);
@@ -1084,7 +1148,7 @@ uint32_t EventAggregator::ReportParticipationLastGeneratedDayIndex(
   if (report_history == obs_history_.by_report_key().end()) {
     return 0u;
   }
-  return report_history->second.report_participation_history().last_generated();
+  return report_history->second.report_participation_history().last_generated_day();
 }
 
 Status EventAggregator::GenerateSinglePerDeviceNumericObservation(
@@ -1276,7 +1340,7 @@ Status EventAggregator::GenerateObsFromNumericAggregates(const MetricRef metric_
           (*(*(*(*obs_history_.mutable_by_report_key())[report_key]
                     .mutable_per_device_numeric_history()
                     ->mutable_by_component())[component]
-                  .mutable_by_event_code())[event_code]
+                  .mutable_by_event_code_deprecated())[event_code]
                 .mutable_by_window_size())[window.days()] = obs_day_index;
         }
       }
@@ -1291,7 +1355,7 @@ Status EventAggregator::GenerateObsFromNumericAggregates(const MetricRef metric_
         metric_ref, &report_aggregates.aggregation_config().report(), obs_day_index);
     (*obs_history_.mutable_by_report_key())[report_key]
         .mutable_report_participation_history()
-        ->set_last_generated(obs_day_index);
+        ->set_last_generated_day(obs_day_index);
   }
   return kOK;
 }
