@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a1687b1_2a2b99b2",
+        "filename": "src/observation_store/file_observation_store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-31T17:47:57Z",
+      "side": 1,
+      "message": "Add a comment explaining why we do this, since it\u0027s not immediately clear.",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 56
+      },
+      "revId": "6f679b4c0215dc106254f6a35d52e45d982c423f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
