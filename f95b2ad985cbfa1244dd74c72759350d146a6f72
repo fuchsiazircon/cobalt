@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "3a2373cc_d9f87a31",
+        "filename": "src/observation_store/observation_store.h",
+        "patchSetId": 85
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-31T18:34:47Z",
+      "side": 1,
+      "message": "I think we need some documentation somewhere in this file that explains why there are these different versions of StoreObservation(), i.e. explains that the ObservationStore can store Observations that are encrypted or not.",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "f95b2ad985cbfa1244dd74c72759350d146a6f72",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "924714fb_4deda634",
         "filename": "src/observation_store/observation_store.h",
         "patchSetId": 85
@@ -41,6 +64,29 @@
         "startChar": 69,
         "endLine": 99,
         "endChar": 78
+      },
+      "revId": "f95b2ad985cbfa1244dd74c72759350d146a6f72",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e51a997_115ea404",
+        "filename": "src/observation_store/observation_store.h",
+        "patchSetId": 85
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-31T18:34:47Z",
+      "side": 1,
+      "message": "I think we probably want to move to a world where we only store unencrypted Observations in the Observation store. The world where the Observation Store stores a mixture of encrypted and unencrypted Observation seems very risky to me--that is very likely for us to introduce bugs. But I see it as a necessary intermediate stage since devices currently contain on-disk data for Observation Stores with encrypted observations. Can we make thie intermediate nature of this clear with comments?\n\nPlease add a comment about the |encrypter| parameter. Can it be null? What is it used for? In particular please mention that, in the current state of the world, if the Observation Store contains Observations that have been pre-encrypted (possibly using a different EncryptedMessageMaker) then this method may return an Envelope in which",
+      "range": {
+        "startLine": 99,
+        "startChar": 28,
+        "endLine": 99,
+        "endChar": 39
       },
       "revId": "f95b2ad985cbfa1244dd74c72759350d146a6f72",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
