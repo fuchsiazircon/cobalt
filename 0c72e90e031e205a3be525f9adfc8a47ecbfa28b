@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d14c2472_058c2a3e",
+        "filename": "src/local_aggregation/event_aggregator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-31T01:20:02Z",
+      "side": 1,
+      "message": "I would add an \"in other words...\" here. I\u0027m not 100% sure what this phrase means. Perhaps an example might clarify.",
+      "range": {
+        "startLine": 222,
+        "startChar": 15,
+        "endLine": 222,
+        "endChar": 69
+      },
+      "revId": "0c72e90e031e205a3be525f9adfc8a47ecbfa28b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
