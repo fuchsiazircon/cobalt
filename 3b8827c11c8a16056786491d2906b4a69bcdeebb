@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d5d3173d_049dac45",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-31T23:18:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1f5fd678_02a9d3ab",
+      "range": {
+        "startLine": 333,
+        "startChar": 2,
+        "endLine": 333,
+        "endChar": 5
+      },
+      "revId": "3b8827c11c8a16056786491d2906b4a69bcdeebb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6145a92_92ffac0f",
         "filename": "src/uploader/shipping_manager.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "00f6e204_e015460a",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-31T23:18:55Z",
+      "side": 1,
+      "message": "Good catch. I thought it automatically did it but the code suggests otherwise.",
+      "parentUuid": "e6145a92_92ffac0f",
+      "range": {
+        "startLine": 367,
+        "startChar": 28,
+        "endLine": 367,
+        "endChar": 40
+      },
+      "revId": "3b8827c11c8a16056786491d2906b4a69bcdeebb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cdd4b6e_48c7ff92",
         "filename": "src/uploader/shipping_manager_test.cc",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "3b8827c11c8a16056786491d2906b4a69bcdeebb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3526ab5b_5ba6721a",
+        "filename": "src/uploader/shipping_manager_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-10-31T23:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cdd4b6e_48c7ff92",
+      "range": {
+        "startLine": 248,
+        "startChar": 28,
+        "endLine": 248,
+        "endChar": 49
+      },
+      "revId": "3b8827c11c8a16056786491d2906b4a69bcdeebb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
