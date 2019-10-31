@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "599dadc2_0f7d0720",
+        "filename": "src/lib/util/datetime_util.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-31T17:45:29Z",
+      "side": 1,
+      "message": "nit: I might want to put this expression in parentheses. For some reason I misread the expression as (time + hoursPerDay) * days.",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 84
+      },
+      "revId": "248a1538ca5d6e22125b76e416a1743d20b351c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86991b91_08bcd4b2",
+        "filename": "src/lib/util/datetime_util_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-10-31T17:45:29Z",
+      "side": 1,
+      "message": "nit: I feel like I would prefer to have these constants grouped with the timestamp constants. So you would have: comment, timestamp, UTC hour index, Pacific hour index. Then it would be clear that these are grouped.",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 57
+      },
+      "revId": "248a1538ca5d6e22125b76e416a1743d20b351c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
