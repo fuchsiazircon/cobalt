@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b212df92_04dca683",
+        "filename": "src/local_aggregation/event_aggregator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-10-31T18:32:36Z",
+      "side": 1,
+      "message": "As discussed offline, this is probably not the best example.",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 98
+      },
+      "revId": "a6cdb34c43bf5caed58ec23c930eb5d1b41ec9af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
