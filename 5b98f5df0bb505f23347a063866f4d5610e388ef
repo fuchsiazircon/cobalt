@@ -46,6 +46,30 @@
       "revId": "5b98f5df0bb505f23347a063866f4d5610e388ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46e32f66_6aed3f55",
+        "filename": "src/local_aggregation/event_aggregator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-01T19:49:34Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "342a25fe_b41b9d9a",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "5b98f5df0bb505f23347a063866f4d5610e388ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
