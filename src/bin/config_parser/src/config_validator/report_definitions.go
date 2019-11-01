@@ -10,7 +10,7 @@ import (
 	"fmt"
 )
 
-// This file contains logic to validate list of ReportDefinition protos in MetricDefinition protos.
+// This file contains logic to validate lists of ReportDefinition protos in MetricDefinition protos.
 
 // Maps MetricTypes to valid ReportTypes.
 var allowedReportTypes = map[config.MetricDefinition_MetricType]map[config.ReportDefinition_ReportType]bool{
@@ -161,7 +161,7 @@ func validateHighFrequencyStringCountsReportDef(r config.ReportDefinition) error
 }
 
 func validateUniqueActivesReportDef(r config.ReportDefinition) error {
-	if err := validateWindowSize(r); err != nil {
+	if err := validateWindowSizeAndAggregationWindow(r); err != nil {
 		return err
 	}
 	if err := validateLocalPrivacyNoiseLevel(r); err != nil {
@@ -172,7 +172,7 @@ func validateUniqueActivesReportDef(r config.ReportDefinition) error {
 }
 
 func validatePerDeviceNumericStatsReportDef(r config.ReportDefinition) error {
-	if err := validateWindowSize(r); err != nil {
+	if err := validateWindowSizeAndAggregationWindow(r); err != nil {
 		return err
 	}
 
@@ -184,7 +184,7 @@ func validatePerDeviceHistogramReportDef(r config.ReportDefinition) error {
 		return fmt.Errorf("No int_buckets specified for report of type %s.", r.ReportType)
 	}
 
-	if err := validateWindowSize(r); err != nil {
+	if err := validateWindowSizeAndAggregationWindow(r); err != nil {
 		return err
 	}
 
@@ -206,18 +206,53 @@ func validateNumericAggregationReportDef(r config.ReportDefinition) error {
 // only be called with reports for which that field is required.
 /////////////////////////////////////////////////////////////////
 
-// Check that the report definition has a nonempty window_size field, and that none of the window sizes
-// are UNSET.
+// Check that none of the window sizes of |r| are UNSET.
 func validateWindowSize(r config.ReportDefinition) error {
-	if len(r.WindowSize) == 0 {
-		return fmt.Errorf("No window_size specified for report of type %s.", r.ReportType)
-	}
 	for _, ws := range r.WindowSize {
 		if ws == config.WindowSize_UNSET {
 			return fmt.Errorf("Unset window size found for report of type %s.", r.ReportType)
 		}
 	}
 
+	return nil
+}
+
+// Check that none of the aggregation windows of |r| are UNSET.
+func validateAggregationWindow(r config.ReportDefinition) error {
+	for _, window := range r.AggregationWindow {
+		switch w := window.Units.(type) {
+		case *config.OnDeviceAggregationWindow_Days:
+			if w.Days == config.AggregationDays_DAYS_UNSET {
+				return fmt.Errorf("Unset daily aggregation window found for report of type %s.", r.ReportType)
+			}
+		case *config.OnDeviceAggregationWindow_Hours:
+			if w.Hours == config.AggregationHours_HOURS_UNSET {
+				return fmt.Errorf("Unset hourly aggregation window found for report of type %s", r.ReportType)
+			}
+		default:
+			return fmt.Errorf("Aggregation window of unsupported type found for report of type %s", r.ReportType)
+		}
+	}
+	return nil
+}
+
+// Check that a ReportDefinition has at least one valid WindowSize, or at least one valid AggregationWindow, but not both.
+func validateWindowSizeAndAggregationWindow(r config.ReportDefinition) error {
+	if len(r.WindowSize) == 0 {
+		if len(r.AggregationWindow) == 0 {
+			return fmt.Errorf("No window_size or aggregation_window specified for report of type %s.", r.ReportType)
+		}
+		if err := validateAggregationWindow(r); err != nil {
+			return err
+		}
+	} else {
+		if len(r.AggregationWindow) != 0 {
+			return fmt.Errorf("Report of type %s should not have both a window_size and aggregation_window", r.ReportType)
+		}
+		if err := validateWindowSize(r); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 

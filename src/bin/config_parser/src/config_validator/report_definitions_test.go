@@ -77,22 +77,51 @@ func TestValidateLocalPrivacyNoiseLevel(t *testing.T) {
 	}
 }
 
-// Test that validateWindowSize rejects a ReportDefinition with no window_size field, and a ReportDefinition with a
-// window_size field where one of the window sizes is UNSET.
-func TestValidateWindowSize(t *testing.T) {
+// Test that validateWindowSizeAndAggregationWindow rejects a ReportDefinition with neither a window_size nor an aggregation_window
+// field, a ReportDefinition with both fields, and a ReportDefinition where either field contains an UNSET window.
+func TestValidateWindowSizeAndAggregationWindow(t *testing.T) {
+	kSevenDayWindow := &config.OnDeviceAggregationWindow{
+		Units: &config.OnDeviceAggregationWindow_Days{Days: config.AggregationDays_DAYS_7},
+	}
+	kOneHourWindow := &config.OnDeviceAggregationWindow{
+		Units: &config.OnDeviceAggregationWindow_Hours{Hours: config.AggregationHours_HOURS_1},
+	}
+	kUnsetHourWindow := &config.OnDeviceAggregationWindow{
+		Units: &config.OnDeviceAggregationWindow_Hours{Hours: config.AggregationHours_HOURS_UNSET},
+	}
+
 	r := makeValidReport()
 
-	if err := validateWindowSize(r); err == nil {
-		t.Error("Accepted report definition without window_size field.")
+	if err := validateWindowSizeAndAggregationWindow(r); err == nil {
+		t.Error("Accepted report definition without window_size or aggregation_window field.")
 	}
 
 	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY, config.WindowSize_UNSET}
-	if err := validateWindowSize(r); err == nil {
+	if err := validateWindowSizeAndAggregationWindow(r); err == nil {
 		t.Error("Accepted report definition with an UNSET window size.")
 	}
 
+	r.WindowSize = []config.WindowSize{}
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{kSevenDayWindow, kUnsetHourWindow}
+	if err := validateWindowSizeAndAggregationWindow(r); err == nil {
+		t.Error("Accepted report definition with an UNSET aggregation window.")
+	}
+
 	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY, config.WindowSize_WINDOW_7_DAYS}
-	if err := validateWindowSize(r); err != nil {
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{kSevenDayWindow, kOneHourWindow}
+	if err := validateWindowSizeAndAggregationWindow(r); err == nil {
+		t.Error("Accepted report definition with both a window_size and an aggregation_window.")
+	}
+
+	r.WindowSize = []config.WindowSize{}
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{kSevenDayWindow, kOneHourWindow}
+	if err := validateWindowSizeAndAggregationWindow(r); err != nil {
+		t.Errorf("Rejected report definition with valid aggregation window: %v", err)
+	}
+
+	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY, config.WindowSize_WINDOW_7_DAYS}
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{}
+	if err := validateWindowSizeAndAggregationWindow(r); err != nil {
 		t.Errorf("Rejected report definition with valid window_size field: %v", err)
 	}
 }
@@ -117,49 +146,112 @@ func TestValidateReportDefinitionForHighFrequencyStringCounts(t *testing.T) {
 	}
 }
 
-// Test that local_privacy_noise_level and window_size must be set if the report type is UNIQUE_N_DAY_ACTIVES.
+// Test that local_privacy_noise_level, and exactly one of window_size or aggregation_window, must be set if the report type is UNIQUE_N_DAY_ACTIVES.
 func TestValidateReportDefinitionForUniqueActives(t *testing.T) {
+	kSevenDayWindow := &config.OnDeviceAggregationWindow{
+		Units: &config.OnDeviceAggregationWindow_Days{Days: config.AggregationDays_DAYS_7},
+	}
+	kUnsetHourWindow := &config.OnDeviceAggregationWindow{
+		Units: &config.OnDeviceAggregationWindow_Hours{Hours: config.AggregationHours_HOURS_UNSET},
+	}
+
 	r := makeValidReport()
 	r.ReportType = config.ReportDefinition_UNIQUE_N_DAY_ACTIVES
 
-	// Add a valid window_size, but not a local_privacy_noise_level.
-	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY}
+	// Add a valid aggregation_window, but not a local_privacy_noise_level.
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{kSevenDayWindow}
 	if err := validateReportDefinition(r); err == nil {
 		t.Error("Accepted report definition of type UNIQUE_N_DAY_ACTIVES with local_privacy_noise_level unset.")
 	}
 
-	// Remove window_size and add a local_privacy_noise_level.
-	r.WindowSize = []config.WindowSize{}
+	// Remove aggregation_window and add a local_privacy_noise_level.
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{}
 	r.LocalPrivacyNoiseLevel = config.ReportDefinition_SMALL
 	if err := validateReportDefinition(r); err == nil {
-		t.Error("Accepted report definition of type UNIQUE_N_DAY_ACTIVES without window_size field.")
+		t.Error("Accepted report definition of type UNIQUE_N_DAY_ACTIVES without window_size or aggregation_window field.")
 	}
 
-	// Add a valid window size to window_size, but also add an UNSET window size.
-	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY, config.WindowSize_UNSET}
+	// Add a valid aggregation_window, but also add an UNSET aggregation_window.
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{kSevenDayWindow, kUnsetHourWindow}
 	if err := validateReportDefinition(r); err == nil {
 		t.Error("Accepted report definition of type UNIQUE_N_DAY_ACTIVES with window_size field containing an UNSET window size.")
 	}
+
+	// Remove the UNSET aggregation_window and add a valid window_size.
+	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY}
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{kSevenDayWindow}
+	if err := validateReportDefinition(r); err == nil {
+		t.Errorf("Accepted report definition of type UNIQUE_N_DAY_ACTIVES with both window_size and aggregation_window fields.")
+	}
+
+	// A report with a valid window_size and no aggregation_window should be accepted.
+	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY}
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{}
+	if err := validateReportDefinition(r); err != nil {
+		t.Errorf("Rejected report definition of type UNIQUE_N_DAY_ACTIVES with valid window_size and no aggregation_window.")
+	}
+
+	// A report with a valid aggregation_window and no window_size should be accepted.
+	r.WindowSize = []config.WindowSize{}
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{kSevenDayWindow}
+	if err := validateReportDefinition(r); err != nil {
+		t.Errorf("Rejected report definition of type UNIQUE_N_DAY_ACTIVES with valid aggregation_window and no window_size.")
+	}
 }
 
-// Test that window_size must be set if the report type is PER_DEVICE_NUMERIC_STATS.
+// Test that exactly one of window_size or aggregation_window must be set if the report type is PER_DEVICE_NUMERIC_STATS.
 func TestValidateReportDefinitionForPerDeviceNumericStats(t *testing.T) {
+	kSevenDayWindow := &config.OnDeviceAggregationWindow{
+		Units: &config.OnDeviceAggregationWindow_Days{Days: config.AggregationDays_DAYS_7},
+	}
+	kUnsetHourWindow := &config.OnDeviceAggregationWindow{
+		Units: &config.OnDeviceAggregationWindow_Hours{Hours: config.AggregationHours_HOURS_UNSET},
+	}
+
 	r := makeValidReport()
 	r.ReportType = config.ReportDefinition_PER_DEVICE_NUMERIC_STATS
 
 	if err := validateReportDefinition(r); err == nil {
-		t.Error("Accepted report definition of type PER_DEVICE_NUMERIC_STATS without window_size field.")
+		t.Error("Accepted report definition of type PER_DEVICE_NUMERIC_STATS without window_size or aggregation_window field.")
 	}
 
-	// Add a valid window size to window_size, but also add an UNSET window size.
-	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY, config.WindowSize_UNSET}
+	// Add a valid window to aggregation_window but also add an UNSET aggregation window.
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{kSevenDayWindow, kUnsetHourWindow}
 	if err := validateReportDefinition(r); err == nil {
-		t.Error("Accepted report definition of type PER_DEVICE_NUMERIC_STATS with window_size field containing an UNSET window size.")
+		t.Error("Accepted report definition of type PER_DEVICE_NUMERIC_STATS with aggregation_window field containing an UNSET aggregation window.")
+	}
+
+	// Remove the UNSET aggregation_window and add a valid window_size.
+	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY}
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{kSevenDayWindow}
+	if err := validateReportDefinition(r); err == nil {
+		t.Errorf("Accepted report definition of type PER_DEVICE_NUMERIC_STATS with both window_size and aggregation_window fields")
+	}
+
+	// A report with a valid window_size and no aggregation_window should be accepted.
+	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY}
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{}
+	if err := validateReportDefinition(r); err != nil {
+		t.Errorf("Rejected report definition of type PER_DEVICE_NUMERIC_STATS with valid window_size and no aggregation_window.")
+	}
+
+	// A report with a valid aggregation_window and no window_size should be accepted.
+	r.WindowSize = []config.WindowSize{}
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{kSevenDayWindow}
+	if err := validateReportDefinition(r); err != nil {
+		t.Errorf("Rejected report definition of type PER_DEVICE_NUMERIC_STATS with valid aggregation_window and no window_size.")
 	}
 }
 
-// Test that window_size must be set if the report type is PER_DEVICE_HISTOGRAM.
+// Test that exactly one of window_size or aggregation_window must be set if the report type is PER_DEVICE_HISTOGRAM.
 func TestValidateReportDefinitionForPerDeviceHistogram(t *testing.T) {
+	kSevenDayWindow := &config.OnDeviceAggregationWindow{
+		Units: &config.OnDeviceAggregationWindow_Days{Days: config.AggregationDays_DAYS_7},
+	}
+	kUnsetHourWindow := &config.OnDeviceAggregationWindow{
+		Units: &config.OnDeviceAggregationWindow_Hours{Hours: config.AggregationHours_HOURS_UNSET},
+	}
+
 	r := makeValidReport()
 	r.ReportType = config.ReportDefinition_PER_DEVICE_HISTOGRAM
 
@@ -172,10 +264,31 @@ func TestValidateReportDefinitionForPerDeviceHistogram(t *testing.T) {
 		t.Error("Accepted report definition of type PER_DEVICE_HISTOGRAM without window_size field.")
 	}
 
-	// Add a valid window size to window_size, but also add an UNSET window size.
-	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY, config.WindowSize_UNSET}
+	// Add a valid window to aggregation_window but also add an UNSET aggregation window.
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{kSevenDayWindow, kUnsetHourWindow}
 	if err := validateReportDefinition(r); err == nil {
-		t.Error("Accepted report definition of type PER_DEVICE_HISTOGRAM with window_size field containing an UNSET window size.")
+		t.Error("Accepted report definition of type PER_DEVICE_HISTOGRAM with aggregation_window field containing an UNSET aggregation window.")
+	}
+
+	// Remove the UNSET aggregation_window and add a valid window_size.
+	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY}
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{kSevenDayWindow}
+	if err := validateReportDefinition(r); err == nil {
+		t.Errorf("Accepted report definition of type PER_DEVICE_HISTOGRAM with both window_size and aggregation_window fields")
+	}
+
+	// A report with a valid window_size and no aggregation_window should be accepted.
+	r.WindowSize = []config.WindowSize{config.WindowSize_WINDOW_1_DAY}
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{}
+	if err := validateReportDefinition(r); err != nil {
+		t.Errorf("Rejected report definition of type PER_DEVICE_HISTOGRAM with valid window_size and no aggregation_window.")
+	}
+
+	// A report with a valid aggregation_window and no window_size should be accepted.
+	r.WindowSize = []config.WindowSize{}
+	r.AggregationWindow = []*config.OnDeviceAggregationWindow{kSevenDayWindow}
+	if err := validateReportDefinition(r); err != nil {
+		t.Errorf("Rejected report definition of type PER_DEVICE_HISTOGRAM with valid aggregation_window and no window_size.")
 	}
 }
 
