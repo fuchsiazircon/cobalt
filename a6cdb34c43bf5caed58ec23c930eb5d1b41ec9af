@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "f23424a8_d26262d0",
+        "filename": "src/local_aggregation/event_aggregator_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-01T00:53:04Z",
+      "side": 1,
+      "message": "Oh cool. I don\u0027t think we can use FRIEND_TEST but I could just use the test class name. Do we want this right now though? Almost every test in this file uses a helper method to call a private method of EventAggregator. I could list them all as friend classes, but then we\u0027d have a ton of friend declarations. Should I just declare the tests I\u0027m adding in this file as friends, and think about how to address the general problem in a better way? (Breaking this class up will help a lot.)",
+      "parentUuid": "0f32239d_f762ce69",
+      "range": {
+        "startLine": 899,
+        "startChar": 17,
+        "endLine": 899,
+        "endChar": 57
+      },
+      "revId": "a6cdb34c43bf5caed58ec23c930eb5d1b41ec9af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c27da526_28550358",
         "filename": "src/local_aggregation/event_aggregator_test.cc",
         "patchSetId": 10
