@@ -22,6 +22,30 @@
       "revId": "5b98f5df0bb505f23347a063866f4d5610e388ef",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "342a25fe_b41b9d9a",
+        "filename": "src/local_aggregation/event_aggregator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-01T19:07:13Z",
+      "side": 1,
+      "message": "I agree I should reconsider this, since a lot of the complexity in the GenerateObservations methods comes from the fact that reports have multiple windows, and I\u0027m not sure how convenient users actually find the multi-window option. In general think it\u0027s almost always worth it if we can move complexity from the user-facing parts of Cobalt into the non-user-facing parts, but if users are fine with (or would prefer) separate reports then we should go with that. How about I survey some users of locally aggregated reports and get feedback.",
+      "parentUuid": "30df34ca_72446ef7",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "5b98f5df0bb505f23347a063866f4d5610e388ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
