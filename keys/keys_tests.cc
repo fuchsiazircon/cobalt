@@ -27,41 +27,45 @@ void ReadKey(const std::string& filename, std::string* key_bytes) {
   *key_bytes = key_bytes_result.ValueOrDie();
 }
 
-// Encrypt some non-empty proto using the supplied EncryptedMessageMaker.
-void EncryptSomething(cobalt::util::EncryptedMessageMaker* maker,
-                      cobalt::EncryptedMessage* encrypted_message) {
+enum Purpose { SHUFFLER, ANALYZER };
+
+void TestKey(const std::string& filename, Purpose expected_key_purpose,
+             uint32_t expected_key_index) {
+  std::string key_bytes;
+  ReadKey(filename, &key_bytes);
+
+  // Create the appropriate EncryptedMessageMaker.
+  std::unique_ptr<cobalt::util::EncryptedMessageMaker> maker;
+  switch (expected_key_purpose) {
+    case SHUFFLER: {
+      auto maker_result = cobalt::util::EncryptedMessageMaker::MakeForEnvelopes(key_bytes);
+      ASSERT_TRUE(maker_result.ok()) << filename;
+      maker = std::move(maker_result.ValueOrDie());
+      break;
+    }
+    case ANALYZER: {
+      auto maker_result = cobalt::util::EncryptedMessageMaker::MakeForObservations(key_bytes);
+      ASSERT_TRUE(maker_result.ok()) << filename;
+      maker = std::move(maker_result.ValueOrDie());
+      break;
+    }
+  }
+
+  // Encrypt some non-empty proto.
   cobalt::Observation2 observation;
   observation.set_random_id("random id");
 
-  ASSERT_TRUE(maker->Encrypt(observation, encrypted_message));
+  cobalt::EncryptedMessage encrypted_message;
+  ASSERT_TRUE(maker->Encrypt(observation, &encrypted_message)) << filename;
+
+  EXPECT_EQ(encrypted_message.key_index(), expected_key_index);
 }
 
-TEST(KeysTests, TestAnalyzerCobaltEncryptionKey) {
-  std::string key_bytes;
-  ReadKey("analyzer_public.cobalt_key", &key_bytes);
-
-  auto maker_result = cobalt::util::EncryptedMessageMaker::MakeForObservations(key_bytes);
-  ASSERT_TRUE(maker_result.ok());
-
-  cobalt::EncryptedMessage encrypted_message;
-  EncryptSomething(maker_result.ValueOrDie().get(), &encrypted_message);
-
-  EXPECT_EQ(cobalt::EncryptedMessage::NONE, encrypted_message.scheme());
-  EXPECT_GT(encrypted_message.key_index(), 0u);
-}
-
-TEST(KeysTests, TestShufflerCobaltEncryptionKey) {
-  std::string key_bytes;
-  ReadKey("shuffler_public.cobalt_key", &key_bytes);
-
-  auto maker_result = cobalt::util::EncryptedMessageMaker::MakeForEnvelopes(key_bytes);
-  ASSERT_TRUE(maker_result.ok());
-
-  cobalt::EncryptedMessage encrypted_message;
-  EncryptSomething(maker_result.ValueOrDie().get(), &encrypted_message);
-
-  EXPECT_EQ(cobalt::EncryptedMessage::NONE, encrypted_message.scheme());
-  EXPECT_GT(encrypted_message.key_index(), 0u);
+TEST(KeysTests, BasicTest) {
+  TestKey("shuffler_public.cobalt_key", SHUFFLER, 5);
+  TestKey("analyzer_public.cobalt_key", ANALYZER, 6);
+  TestKey("shuffler_prod_public.cobalt_key", SHUFFLER, 3);
+  TestKey("analyzer_prod_public.cobalt_key", ANALYZER, 4);
 }
 
 }  // namespace

@@ -137,7 +137,10 @@ bool HybridTinkEncryptedMessageMaker::Encrypt(const google::protobuf::MessageLit
 
   VLOG(5) << "EncryptedMessage: encryption_scheme=HYBRID_TINK.";
 
+  TRACE_DURATION_BEGIN("cobalt_core", "HybridTinkEncryptedMessageMaker::Encrypt:Encryption",
+                       "key_index", key_index_);
   auto encrypted_result = encrypter_->Encrypt(serialized_message, context_info_);
+  TRACE_DURATION_END("cobalt_core", "HybridTinkEncryptedMessageMaker::Encrypt:Encryption");
   if (!encrypted_result.ok()) {
     VLOG(5) << "EncryptedMessage: Tink could not encrypt message: "
             << encrypted_result.status().error_message();
