@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf356692_87b84382",
+        "filename": "src/local_aggregation/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-01T23:09:11Z",
+      "side": 0,
+      "message": "I\u0027m not sure why you would remove this comma.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "9bbffdf7f95491de70277ff61bdb3db3fd568ad0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

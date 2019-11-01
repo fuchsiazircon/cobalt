@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "884027ad_3caf9155",
+        "filename": "src/local_aggregation/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-01T23:09:11Z",
+      "side": 1,
+      "message": "Remove empty line?",
+      "revId": "4da9c5dddb62cd676648799830e719c2dd45f04d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5e83bef_c9cbda2a",
+        "filename": "src/local_aggregation/event_aggregator_mgr.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-01T23:09:11Z",
+      "side": 1,
+      "message": "In the EventAggregator, Run() is only called by Start(). As you aren\u0027t calling Run() from Start() in the EventAggregatorManager, why is this method needed?",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 10
+      },
+      "revId": "4da9c5dddb62cd676648799830e719c2dd45f04d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c1f8b9c_0cec20b4",
+        "filename": "src/local_aggregation/event_aggregator_mgr.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-01T23:09:11Z",
+      "side": 1,
+      "message": "Truncated comment? I\u0027m also not sure who in the EventAggregatorManager will be calling this.",
+      "range": {
+        "startLine": 105,
+        "startChar": 45,
+        "endLine": 105,
+        "endChar": 50
+      },
+      "revId": "4da9c5dddb62cd676648799830e719c2dd45f04d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e0d0562_b01054f6",
+        "filename": "src/local_aggregation/event_aggregator_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-01T23:09:11Z",
+      "side": 1,
+      "message": "You might also want a test like this in your new EventAggregatorManager tests. This is the only test that covers the integration with the worker thread that runs the scheduled tasks, and verifies that it is correctly processing observations.",
+      "range": {
+        "startLine": 2067,
+        "startChar": 50,
+        "endLine": 2067,
+        "endChar": 53
+      },
+      "revId": "4da9c5dddb62cd676648799830e719c2dd45f04d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
