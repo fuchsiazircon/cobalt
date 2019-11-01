@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30df34ca_72446ef7",
+        "filename": "src/local_aggregation/event_aggregator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-01T18:12:58Z",
+      "side": 1,
+      "message": "I know we have talked about this before, but are you still sure that we should support multiple aggregation windows per report?  It seems like it would make things simpler if there were a single one per report and people can always make a second report if they want more than one.\n\nAt any rate, that is just an aside. I don\u0027t expect you to do anything about it in this CL.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "5b98f5df0bb505f23347a063866f4d5610e388ef",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
