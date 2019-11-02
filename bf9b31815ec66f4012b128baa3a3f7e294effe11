@@ -22,6 +22,30 @@
       "revId": "bf9b31815ec66f4012b128baa3a3f7e294effe11",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b762a75_40ed803e",
+        "filename": "src/local_aggregation/local_aggregation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-02T00:58:48Z",
+      "side": 1,
+      "message": "Sorry, yes, that was unclear. Updated.\n\nBy \"day-based\" I mean \"is an OnDeviceAggregationWindow of type Days\", and likewise for hours. I can look for another way to phrase this if it sounds weird.\n\nBTW, the motivation for treating the two window types differently is that a day-based rolling window should \"roll\" once per day, while an hour-based rolling window should roll once per hour.",
+      "parentUuid": "38fddd2d_e66e39dc",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 83
+      },
+      "revId": "bf9b31815ec66f4012b128baa3a3f7e294effe11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
