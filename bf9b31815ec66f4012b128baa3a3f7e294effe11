@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38fddd2d_e66e39dc",
+        "filename": "src/local_aggregation/local_aggregation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-02T00:41:54Z",
+      "side": 1,
+      "message": "I\u0027m having trouble understanding the meaning of this map. Could you please more specifically say what the meaning of the keys and values of the map are? For example you say \"Value is a day index\" but I don\u0027t know which day index it should be.",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 83
+      },
+      "revId": "bf9b31815ec66f4012b128baa3a3f7e294effe11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
