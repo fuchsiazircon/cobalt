@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21ae96cc_41a519dd",
+        "filename": "src/local_aggregation/event_aggregator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-02T01:30:42Z",
+      "side": 1,
+      "message": "Rather than looking up the value of the key a second time, would this work?\n\nfor (auto\u0026 [key, report_history] : (*store-\u003emutable_by_report_key()) {\n  ...\n  auto actives_history \u003d report_history.mutable_unique_actives_history();\n}",
+      "range": {
+        "startLine": 217,
+        "startChar": 13,
+        "endLine": 217,
+        "endChar": 50
+      },
+      "revId": "4d442347384f1716cffb575dcf49314094b6fd92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84fa2cb1_34b1fc66",
+        "filename": "src/local_aggregation/local_aggregation.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-02T01:30:42Z",
+      "side": 1,
+      "message": "Of course this would be a lot simpler if each report only had one window size. :)",
+      "range": {
+        "startLine": 176,
+        "startChar": 5,
+        "endLine": 176,
+        "endChar": 13
+      },
+      "revId": "4d442347384f1716cffb575dcf49314094b6fd92",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
