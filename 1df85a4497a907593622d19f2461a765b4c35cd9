@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "410e0c84_c76bdf1b",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-11-04T20:52:52Z",
+      "side": 1,
+      "message": "nit: period",
+      "range": {
+        "startLine": 5,
+        "startChar": 43,
+        "endLine": 5,
+        "endChar": 47
+      },
+      "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc76b736_dee6f621",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-11-04T20:52:52Z",
+      "side": 1,
+      "message": "Can you add a comment explaining what the go tags do?",
+      "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed0ab745_23f81c0e",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-11-04T20:52:52Z",
+      "side": 1,
+      "message": "I don\u0027t believe these structs are needed outside the package, so let\u0027s rename them to\njsonRegistry, jsonCustomer, etc...",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960c5d06_512555e3",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-11-04T20:52:52Z",
+      "side": 1,
+      "message": "This will be a bit easier to test if you have makeReport that makes a single jsonReport and loop in the caller.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 58
+      },
+      "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dba70d1_00e1b74d",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-11-04T20:52:52Z",
+      "side": 1,
+      "message": "This doesn\u0027t quite format the report. Since those are effectively constructors, how about \"makeJsonReport\"\nSame for the other ones.",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74a1f42d_35f4df46",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-11-04T20:52:52Z",
+      "side": 1,
+      "message": "Can you add unit tests for these functions?",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 19
+      },
+      "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2828ef18_4ff6e5e2",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-11-04T20:52:52Z",
+      "side": 1,
+      "message": "I think this could also be made package-private.",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
