@@ -42,6 +42,46 @@
     },
     {
       "key": {
+        "uuid": "aac760d7_2d4c0c63",
+        "filename": "src/local_aggregation/event_aggregator_mgr.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-04T18:14:21Z",
+      "side": 1,
+      "message": "Would it make sense to just have this class provide Start() and GetEventAggregator() as public methods, and maybe SetSteadyClock() as a private method for testing? i.e. just the methods that the Fuchsia app will need to call directly.",
+      "revId": "4da9c5dddb62cd676648799830e719c2dd45f04d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5787fe6e_7a2bcb41",
+        "filename": "src/local_aggregation/event_aggregator_mgr.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-04T18:14:21Z",
+      "side": 1,
+      "message": "(nit) EventAggregator",
+      "range": {
+        "startLine": 80,
+        "startChar": 29,
+        "endLine": 80,
+        "endChar": 45
+      },
+      "revId": "4da9c5dddb62cd676648799830e719c2dd45f04d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5e83bef_c9cbda2a",
         "filename": "src/local_aggregation/event_aggregator_mgr.h",
         "patchSetId": 6
