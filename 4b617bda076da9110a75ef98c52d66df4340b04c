@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2631ebde_204e2447",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 87
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-04T17:17:59Z",
+      "side": 1,
+      "message": "not used?",
+      "range": {
+        "startLine": 316,
+        "startChar": 7,
+        "endLine": 316,
+        "endChar": 20
+      },
+      "revId": "4b617bda076da9110a75ef98c52d66df4340b04c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d96f4782_be3ce463",
+        "filename": "src/uploader/shipping_manager.h",
+        "patchSetId": 87
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-04T17:17:59Z",
+      "side": 1,
+      "message": "Comment, can this be null? If not CHECK fail. What will it be used for?",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 66,
+        "endChar": 66
+      },
+      "revId": "4b617bda076da9110a75ef98c52d66df4340b04c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
