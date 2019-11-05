@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f816d803_401ca7be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-11-05T23:04:05Z",
+      "side": 1,
+      "message": "nit: Add bug and test fields to the commit message.  For example:\n\nBug: 38308\nTest: Unit tests pass\nTest: \u003cmanual test summaries, if any\u003e",
+      "revId": "2c4d52d7d6bc7ebc1f6788f735e5a73593788fad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b9cf7f9_f6559b11",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-11-05T23:04:05Z",
+      "side": 1,
+      "message": "nit: 2019.  Date only matters for new files, though, so no need to update other pre-existing files.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "2c4d52d7d6bc7ebc1f6788f735e5a73593788fad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b973488f_10635fdf",
+        "filename": "src/bin/config_parser/src/source_generator/json_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-11-05T23:04:05Z",
+      "side": 1,
+      "message": "nit: Move to below copyright notice",
+      "revId": "2c4d52d7d6bc7ebc1f6788f735e5a73593788fad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f516f4de_1284a1a5",
+        "filename": "src/bin/config_parser/src/source_generator/json_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-11-05T23:04:05Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 3,
+        "startChar": 13,
+        "endLine": 3,
+        "endChar": 17
+      },
+      "revId": "2c4d52d7d6bc7ebc1f6788f735e5a73593788fad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b80c9efb_9009f3fa",
+        "filename": "src/bin/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-11-05T23:04:05Z",
+      "side": 1,
+      "message": "nit: Swap json and rust, to keep the list in alphabetical order",
+      "revId": "2c4d52d7d6bc7ebc1f6788f735e5a73593788fad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b674c6e_94041265",
+        "filename": "src/bin/config_parser/src/source_generator/writer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2019-11-05T23:04:05Z",
+      "side": 1,
+      "message": "nit: Also swap order of json and rust to keep in alphabetical order",
+      "revId": "2c4d52d7d6bc7ebc1f6788f735e5a73593788fad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
