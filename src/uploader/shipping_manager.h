@@ -257,6 +257,13 @@ class ClearcutV1ShippingManager : public ShippingManager {
                             size_t max_attempts_per_upload = lib::clearcut::kMaxRetries,
                             std::string api_key = "cobalt-default-api-key");
 
+  ClearcutV1ShippingManager(const UploadScheduler& upload_scheduler,
+                            observation_store::ObservationStore* observation_store,
+                            std::unique_ptr<lib::clearcut::ClearcutUploader> clearcut,
+                            logger::LoggerInterface* internal_logger = nullptr,
+                            size_t max_attempts_per_upload = lib::clearcut::kMaxRetries,
+                            std::string api_key = "cobalt-default-api-key");
+
   // The destructor will stop the worker thread and wait for it to stop
   // before exiting.
   ~ClearcutV1ShippingManager() override = default;
