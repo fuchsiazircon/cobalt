@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "342ef164_7e9b9304",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2019-11-05T22:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "410e0c84_c76bdf1b",
+      "range": {
+        "startLine": 5,
+        "startChar": 43,
+        "endLine": 5,
+        "endChar": 47
+      },
+      "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc76b736_dee6f621",
         "filename": "src/bin/config_parser/src/source_generator/json.go",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6dd8f8c_6ebf4556",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2019-11-05T22:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc76b736_dee6f621",
+      "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3241b15e_7bb2eca2",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2019-11-05T22:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed0ab745_23f81c0e",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +177,54 @@
     },
     {
       "key": {
+        "uuid": "d143c173_d45b33c1",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2019-11-05T22:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "960c5d06_512555e3",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 58
+      },
+      "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "372a346e_8b9fbf02",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2019-11-05T22:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dba70d1_00e1b74d",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74a1f42d_35f4df46",
         "filename": "src/bin/config_parser/src/source_generator/json.go",
         "patchSetId": 5
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "4f44f254_53000ae9",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2019-11-05T22:48:34Z",
+      "side": 1,
+      "message": "Added to json_test.go",
+      "parentUuid": "74a1f42d_35f4df46",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 19
+      },
+      "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2828ef18_4ff6e5e2",
         "filename": "src/bin/config_parser/src/source_generator/json.go",
         "patchSetId": 5
@@ -154,6 +292,30 @@
       "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82c3b494_b24dfb4d",
+        "filename": "src/bin/config_parser/src/source_generator/json.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2019-11-05T22:48:34Z",
+      "side": 1,
+      "message": "As discussed this needs to be public. No change.",
+      "parentUuid": "2828ef18_4ff6e5e2",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "1df85a4497a907593622d19f2461a765b4c35cd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
