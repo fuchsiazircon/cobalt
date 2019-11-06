@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea231b98_bdc05414",
+        "filename": "src/local_aggregation/event_aggregator_mgr.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-06T01:46:12Z",
+      "side": 1,
+      "message": "How about moving the ShutDown() call into here once the implementation of ShutDown() is moved from EventAggregator? As is this isn\u0027t needed since the EventAggregator destructor will have called it first.",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 41
+      },
+      "revId": "714217cb75862669078eeac4da8843cbc3df4d20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45082619_12596b1e",
+        "filename": "src/local_aggregation/event_aggregator_mgr.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-06T01:46:12Z",
+      "side": 1,
+      "message": "I\u0027d vote for leaving this method in EventAggregator for now and moving it into the ObservationGenerator class when that exists. In this CL you\u0027re testing observation generation via DoScheduledTasks instead, which makes sense to me since that method is called by the worker thread which will be managed by this class. But I think you probably don\u0027t want to test the plain GenerateObservations method in this class, rather in ObservationGenerator -- is that right?\n\nI\u0027m guessing the reason you gave this method to EventAggregatorManager is that it needs to check the status of the worker thread. I think it would actually be OK to remove that check once you move this to ObservationGenerator, since this would be a test-only method on a class whose tests won\u0027t have a way of starting the worker thread.",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 83
+      },
+      "revId": "714217cb75862669078eeac4da8843cbc3df4d20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "747269d7_2a4e6936",
+        "filename": "src/local_aggregation/event_aggregator_mgr_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-06T01:46:12Z",
+      "side": 1,
+      "message": "(nit) update comment since we\u0027re not using LoggedActivity here",
+      "range": {
+        "startLine": 133,
+        "startChar": 45,
+        "endLine": 134,
+        "endChar": 71
+      },
+      "revId": "71ee6b9694ac0ba9a289b854f2be4710cc5db77d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
