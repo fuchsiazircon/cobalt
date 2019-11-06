@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "65f9d24a_54e29ba9",
+        "filename": "src/local_aggregation/event_aggregator_mgr.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-06T22:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea231b98_bdc05414",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 41
+      },
+      "revId": "714217cb75862669078eeac4da8843cbc3df4d20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45082619_12596b1e",
         "filename": "src/local_aggregation/event_aggregator_mgr.h",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "714217cb75862669078eeac4da8843cbc3df4d20",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d4923c3_dcea6c8e",
+        "filename": "src/local_aggregation/event_aggregator_mgr.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-06T22:10:25Z",
+      "side": 1,
+      "message": "That makes a lot of sense to me. I am removing it from the manager and will remove it from the codebase in future CLs.",
+      "parentUuid": "45082619_12596b1e",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 83
+      },
+      "revId": "714217cb75862669078eeac4da8843cbc3df4d20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
