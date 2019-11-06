@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "816650f9_3c326c56",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-11-06T19:30:17Z",
+      "side": 1,
+      "message": "These filenames should be different.",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 38
+      },
+      "revId": "63884c95193216fea7a569e5d76eb7f430ef6dc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
