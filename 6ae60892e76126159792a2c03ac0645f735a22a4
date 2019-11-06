@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ee6ed29_9363d184",
+        "filename": "src/uploader/shipping_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-06T18:46:52Z",
+      "side": 1,
+      "message": "Quick comment please regarding whether or not this is temporary and its relation to the other constructors.",
+      "range": {
+        "startLine": 260,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 27
+      },
+      "revId": "6ae60892e76126159792a2c03ac0645f735a22a4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
