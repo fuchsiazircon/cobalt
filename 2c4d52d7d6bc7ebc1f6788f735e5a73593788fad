@@ -148,6 +148,29 @@
     },
     {
       "key": {
+        "uuid": "8b1d9004_cbe45c13",
+        "filename": "src/bin/config_parser/src/source_generator/json_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-11-06T00:34:04Z",
+      "side": 1,
+      "message": "Do you need DeepEqual for those? I would expect equality is enough since you want both to be empty.",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 66
+      },
+      "revId": "2c4d52d7d6bc7ebc1f6788f735e5a73593788fad",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b80c9efb_9009f3fa",
         "filename": "src/bin/config_parser/src/source_generator/source_outputter.go",
         "patchSetId": 8
