@@ -186,7 +186,7 @@ func populateProjectConfig(p map[string]interface{}, c *ProjectConfig) (err erro
       // TODO(zmbush): Remove once config is updated to use project_id
       v, ok = p["id"]
       if !ok {
-        c.ProjectId = IdFromName(c.ProjectName)
+        return fmt.Errorf("Missing project_id for project %v.", c.ProjectName)
       }
     }
     if ok {
