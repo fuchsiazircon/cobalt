@@ -10,6 +10,7 @@ metric_definitions:
       max_event_code: 100
   reports:
     - report_name: "ErrorCountsByType"
+      id: 1
       id: 123
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: SMALL
@@ -21,6 +22,7 @@ metric_definitions:
   id: 2
   reports:
     - report_name: "CacheMissCounts"
+      id: 2
       id: 111
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
 
@@ -31,6 +33,7 @@ metric_definitions:
   id: 3
   reports:
     - report_name: "update_duration_report"
+      id: 3
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         exponential:
@@ -46,6 +49,7 @@ metric_definitions:
   id: 4
   reports:
     - report_name: "game_frame_rate_histograms"
+      id: 4
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         exponential:
@@ -61,6 +65,7 @@ metric_definitions:
   id: 5
   reports:
     - report_name: "application_memory_histograms"
+      id: 5
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         exponential:
@@ -81,6 +86,7 @@ metric_definitions:
       step_size: 2
   reports:
     - report_name: "power_usage_histograms"
+      id: 6
       report_type: INT_RANGE_HISTOGRAM
 
 - metric_name: "FeaturesActive"
@@ -93,6 +99,7 @@ metric_definitions:
       max_event_code: 9
   reports:
     - report_name: "FeaturesActiveUniqueDevices"
+      id: 7
       id: 301
       report_type: UNIQUE_N_DAY_ACTIVES
       local_privacy_noise_level: SMALL
