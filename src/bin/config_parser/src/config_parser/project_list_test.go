@@ -352,8 +352,8 @@ contact: ben
 cobalt_version: 1
 `
 	c = ProjectConfig{}
-	if err := parseProjectConfigForTest(y, &c); err != nil {
-		t.Errorf("Rejected a project with Cobalt version 1: %v", err)
+	if err := parseProjectConfigForTest(y, &c); err == nil {
+		t.Errorf("Accepted a project without an ID")
 	}
 
 	// Checks that an error is returned if the Cobalt version is an unexpected value.
@@ -391,8 +391,8 @@ contact: ben
 cobalt_version: 1
 `
 	c = ProjectConfig{}
-	if err := parseProjectConfigForTest(y, &c); err != nil {
-		t.Errorf("Rejected a Cobalt version 1 project without id.: %v", err)
+	if err := parseProjectConfigForTest(y, &c); err == nil {
+		t.Errorf("Accepted a project without an ID")
 	}
 
 	// Checks that Cobalt version 1 projects with an id are rejected.
