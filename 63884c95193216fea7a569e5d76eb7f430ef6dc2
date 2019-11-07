@@ -22,6 +22,30 @@
       "revId": "63884c95193216fea7a569e5d76eb7f430ef6dc2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "663c18be_1b61be79",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2019-11-07T01:32:16Z",
+      "side": 1,
+      "message": "I check against the same file because hideOnClient should not impact the JSONOutput. I\u0027m going to leave this unchanged unless you think I should duplicate and rename the golden file.",
+      "parentUuid": "816650f9_3c326c56",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 38
+      },
+      "revId": "63884c95193216fea7a569e5d76eb7f430ef6dc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
