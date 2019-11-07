@@ -188,7 +188,7 @@ func populateProjectConfig(p map[string]interface{}, c *ProjectConfig) (err erro
 		if !ok {
 			v, ok = p["project_id"]
 			if !ok {
-				projectId = int(IdFromName(c.ProjectName))
+				return fmt.Errorf("Missing project_id for project %v.", c.ProjectName)
 			} else {
 				projectId, ok = v.(int)
 				if !ok {
