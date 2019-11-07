@@ -178,18 +178,17 @@ func populateProjectConfig(p map[string]interface{}, c *ProjectConfig) (err erro
 			return fmt.Errorf("Project %v is using version 1.0. Version 1.0 projects may not specify an id.", c.ProjectName)
 		}
 		v, ok = p["project_id"]
-		if ok {
-			projectId, ok := v.(int)
-			if !ok {
-				return fmt.Errorf("project_id '%v' for project %v is not an integer.", v, c.ProjectName)
-			}
-			if projectId <= 0 {
-				return fmt.Errorf("project_id for project %v is not a positive integer.", c.ProjectName)
-			}
-			c.ProjectId = uint32(projectId)
-		} else {
-			c.ProjectId = IdFromName(c.ProjectName)
+		if !ok {
+			return fmt.Errorf("Missing project_id for project %v.", c.ProjectName)
 		}
+		projectId, ok := v.(int)
+		if !ok {
+			return fmt.Errorf("project_id '%v' for project %v is not an integer.", v, c.ProjectName)
+		}
+		if projectId <= 0 {
+			return fmt.Errorf("project_id for project %v is not a positive integer.", c.ProjectName)
+		}
+		c.ProjectId = uint32(projectId)
 	} else {
 		v, ok = p["id"]
 		if !ok {
