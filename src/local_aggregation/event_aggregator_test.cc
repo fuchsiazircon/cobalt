@@ -105,12 +105,6 @@ using LoggedValues =
 // aggregation configurations.
 class EventAggregatorTest : public ::testing::Test {
  protected:
-  const uint32_t kCurrentLocalAggregateStoreVersion =
-      EventAggregator::kCurrentLocalAggregateStoreVersion;
-
-  const uint32_t kCurrentObservationHistoryStoreVersion =
-      EventAggregator::kCurrentObservationHistoryStoreVersion;
-
   void SetUp() override {
     observation_store_ = std::make_unique<FakeObservationStore>();
     update_recipient_ = std::make_unique<TestUpdateRecipient>();
@@ -157,34 +151,40 @@ class EventAggregatorTest : public ::testing::Test {
                           time_zone);
   }
 
-  size_t GetBackfillDays() { return event_aggregator_->backfill_days_; }
+  size_t GetBackfillDays() { return event_aggregator_->aggregate_store_->backfill_days_; }
 
-  void SetBackfillDays(size_t num_days) { event_aggregator_->backfill_days_ = num_days; }
+  void SetBackfillDays(size_t num_days) {
+    event_aggregator_->aggregate_store_->backfill_days_ = num_days;
+  }
 
-  Status BackUpLocalAggregateStore() { return event_aggregator_->BackUpLocalAggregateStore(); }
+  Status BackUpLocalAggregateStore() {
+    return event_aggregator_->aggregate_store_->BackUpLocalAggregateStore();
+  }
 
-  Status BackUpObservationHistory() { return event_aggregator_->BackUpObservationHistory(); }
+  Status BackUpObservationHistory() {
+    return event_aggregator_->aggregate_store_->BackUpObservationHistory();
+  }
 
   LocalAggregateStore MakeNewLocalAggregateStore(
-      uint32_t version = EventAggregator::kCurrentLocalAggregateStoreVersion) {
-    return event_aggregator_->MakeNewLocalAggregateStore(version);
+      uint32_t version = kCurrentLocalAggregateStoreVersion) {
+    return event_aggregator_->aggregate_store_->MakeNewLocalAggregateStore(version);
   }
 
   AggregatedObservationHistoryStore MakeNewObservationHistoryStore(
-      uint32_t version = EventAggregator::kCurrentObservationHistoryStoreVersion) {
-    return event_aggregator_->MakeNewObservationHistoryStore(version);
+      uint32_t version = kCurrentObservationHistoryStoreVersion) {
+    return event_aggregator_->aggregate_store_->MakeNewObservationHistoryStore(version);
   }
 
   Status MaybeUpgradeLocalAggregateStore(LocalAggregateStore* store) {
-    return event_aggregator_->MaybeUpgradeLocalAggregateStore(store);
+    return event_aggregator_->aggregate_store_->MaybeUpgradeLocalAggregateStore(store);
   }
 
   Status MaybeUpgradeObservationHistoryStore(AggregatedObservationHistoryStore* store) {
-    return event_aggregator_->MaybeUpgradeObservationHistoryStore(store);
+    return event_aggregator_->aggregate_store_->MaybeUpgradeObservationHistoryStore(store);
   }
 
   LocalAggregateStore CopyLocalAggregateStore() {
-    return event_aggregator_->CopyLocalAggregateStore();
+    return event_aggregator_->aggregate_store_->CopyLocalAggregateStore();
   }
 
   Status GenerateObservations(uint32_t final_day_index_utc, uint32_t final_day_index_local = 0u) {
@@ -193,7 +193,7 @@ class EventAggregatorTest : public ::testing::Test {
   }
 
   Status GarbageCollect(uint32_t day_index_utc, uint32_t day_index_local = 0u) {
-    return event_aggregator_->GarbageCollect(day_index_utc, day_index_local);
+    return event_aggregator_->aggregate_store_->GarbageCollect(day_index_utc, day_index_local);
   }
 
   void TriggerAndWaitForDoScheduledTasks() {
@@ -388,7 +388,7 @@ class EventAggregatorTest : public ::testing::Test {
   // of reference.
   bool CheckUniqueActivesAggregates(const LoggedActivity& logged_activity,
                                     uint32_t /*current_day_index*/) {
-    auto local_aggregate_store = event_aggregator_->CopyLocalAggregateStore();
+    auto local_aggregate_store = event_aggregator_->aggregate_store_->CopyLocalAggregateStore();
     // Check that the LocalAggregateStore contains no more UniqueActives
     // aggregates than |logged_activity| and |day_last_garbage_collected_|
     // should imply.
@@ -503,7 +503,7 @@ class EventAggregatorTest : public ::testing::Test {
 
   bool CheckPerDeviceNumericAggregates(const LoggedValues& logged_values,
                                        uint32_t /*current_day_index*/) {
-    auto local_aggregate_store = event_aggregator_->CopyLocalAggregateStore();
+    auto local_aggregate_store = event_aggregator_->aggregate_store_->CopyLocalAggregateStore();
     // Check that the LocalAggregateStore contains no more PerDeviceNumeric
     // aggregates than |logged_values| and |day_last_garbage_collected_| should
     // imply.
@@ -876,83 +876,6 @@ class EventAggregatorWorkerTest : public EventAggregatorTest {
 
   bool worker_joinable() { return event_aggregator_->worker_thread_.joinable(); }
 };
-
-// Tests that the Read() method of each ConsistentProtoStore is called once
-// during construction of the EventAggregator.
-TEST_F(EventAggregatorTest, ReadProtosFromFiles) {
-  EXPECT_EQ(1, local_aggregate_proto_store_->read_count_);
-  EXPECT_EQ(1, obs_history_proto_store_->read_count_);
-}
-
-// Tests that the BackUp*() methods return a positive status, and checks that
-// the Write() method of a ConsistentProtoStore is called once when its
-// respective BackUp*() method is called.
-TEST_F(EventAggregatorTest, BackUpProtos) {
-  EXPECT_EQ(kOK, BackUpLocalAggregateStore());
-  EXPECT_EQ(kOK, BackUpObservationHistory());
-  EXPECT_EQ(1, local_aggregate_proto_store_->write_count_);
-  EXPECT_EQ(1, obs_history_proto_store_->write_count_);
-}
-
-// MaybeUpgradeLocalAggregateStore should return an OK status if the version is current. The store
-// should not change.
-TEST_F(EventAggregatorTest, MaybeUpgradeLocalAggregateStoreCurrent) {
-  auto store = MakeNewLocalAggregateStore();
-  std::string store_before = SerializeAsStringDeterministic(store);
-  ASSERT_EQ(kCurrentLocalAggregateStoreVersion, store.version());
-  EXPECT_EQ(kOK, MaybeUpgradeLocalAggregateStore(&store));
-  EXPECT_EQ(store_before, SerializeAsStringDeterministic(store));
-}
-
-// MaybeUpgradeLocalAggregateStore should return kInvalidArguments if it is not possible to upgrade
-// to the current version.
-TEST_F(EventAggregatorTest, MaybeUpgradeLocalAggregateStoreUnsupported) {
-  const uint32_t kFutureVersion = kCurrentLocalAggregateStoreVersion + 1;
-  auto store = MakeNewLocalAggregateStore(kFutureVersion);
-  ASSERT_EQ(kFutureVersion, store.version());
-  EXPECT_EQ(kInvalidArguments, MaybeUpgradeLocalAggregateStore(&store));
-}
-
-// It should be possible to upgrade the LocalAggregateStore from v0 to the current version. The
-// version number should be updated and the contents of window_size in each AggregationConfigs
-// should be moved to aggregation_window, preserving their order.
-TEST_F(EventAggregatorTest, MaybeUpgradeLocalAggregateStoreFromV0) {
-  const uint32_t kVersionZero = 0;
-  const std::vector<uint32_t> kWindowSizes = {1, 7, 30};
-  const std::string kKey = "some_report_key";
-
-  // Make a v0 LocalAggregateStore with one report.
-  auto store = MakeNewLocalAggregateStore(kVersionZero);
-  ReportAggregates report_aggregates;
-  for (auto window_size : kWindowSizes) {
-    report_aggregates.mutable_aggregation_config()->add_window_size(window_size);
-  }
-  (*store.mutable_by_report_key())[kKey] = report_aggregates;
-
-  // Make the expected upgraded store.
-  auto expected_store =
-      MakeNewLocalAggregateStore(EventAggregator::kCurrentLocalAggregateStoreVersion);
-  ReportAggregates expected_report_aggregates;
-  for (auto window_size : kWindowSizes) {
-    *expected_report_aggregates.mutable_aggregation_config()->add_aggregation_window() =
-        MakeDayWindow(window_size);
-  }
-  (*expected_store.mutable_by_report_key())[kKey] = expected_report_aggregates;
-
-  // Upgrade and check that the upgraded store is as expected.
-  EXPECT_EQ(kOK, MaybeUpgradeLocalAggregateStore(&store));
-  EXPECT_EQ(SerializeAsStringDeterministic(expected_store), SerializeAsStringDeterministic(store));
-}
-
-// MaybeUpgradeObservationHistoryStore should return an OK status if the version is current. The
-// store should not change.
-TEST_F(EventAggregatorTest, MaybeUpgradeObservationHistoryStoreCurrent) {
-  auto store = MakeNewObservationHistoryStore();
-  std::string store_before = SerializeAsStringDeterministic(store);
-  ASSERT_EQ(kCurrentObservationHistoryStoreVersion, store.version());
-  EXPECT_EQ(kOK, MaybeUpgradeObservationHistoryStore(&store));
-  EXPECT_EQ(store_before, SerializeAsStringDeterministic(store));
-}
 
 // MaybeUpgradeObservationHistoryStore should return kInvalidArguments if it is not possible to
 // upgrade to the current version.
