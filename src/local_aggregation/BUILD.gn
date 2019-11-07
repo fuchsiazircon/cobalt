@@ -71,6 +71,38 @@ source_set("event_aggregator") {
   ]
 
   public_deps = [
+    ":aggregate_store",
+    ":aggregation_utils",
+    ":cobalt_local_aggregation_proto",
+    "$cobalt_root/src:logging",
+    "$cobalt_root/src/algorithms/rappor:rappor_encoder",
+    "$cobalt_root/src/lib/util:clock",
+    "$cobalt_root/src/lib/util:consistent_proto_store",
+    "$cobalt_root/src/lib/util:datetime_util",
+    "$cobalt_root/src/lib/util:protected_fields",
+    "$cobalt_root/src/lib/util:proto_util",
+    "$cobalt_root/src/logger:encoder",
+    "$cobalt_root/src/logger:event_record",
+    "$cobalt_root/src/logger:observation_writer",
+    "$cobalt_root/src/logger:status",
+    "$cobalt_root/src/pb",
+    "$cobalt_root/src/registry:cobalt_registry_proto",
+    "$cobalt_root/src/registry:packed_event_codes",
+  ]
+}
+
+source_set("aggregate_store") {
+  sources = [
+    "aggregate_store.cc",
+    "aggregate_store.h",
+  ]
+
+  public_configs = [
+    "$cobalt_root:cobalt_config",
+    "$cobalt_root/src/registry:proto_config",
+  ]
+
+  public_deps = [
     ":aggregation_utils",
     ":cobalt_local_aggregation_proto",
     "$cobalt_root/src:logging",
