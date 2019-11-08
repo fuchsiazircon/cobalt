@@ -36,18 +36,12 @@ const uint32_t kTheOtherMetricNameMetricId = 200;
 const uint32_t kEventGroupstheReportReportId = 2384646843;
 // exponential bucketsreport
 const uint32_t kExponentialBucketsreportReportId = 2422801083;
-// report
-const uint32_t kReportReportId = 2422801083;
 // the_metric_namethe_other_report
 const uint32_t kTheMetricNametheOtherReportReportId = 492006986;
 // the_metric_namethe_report
 const uint32_t kTheMetricNametheReportReportId = 2384646843;
 // the_other_metric_namethe_report
 const uint32_t kTheOtherMetricNametheReportReportId = 2384646843;
-// the_other_report
-const uint32_t kTheOtherReportReportId = 492006986;
-// the_report
-const uint32_t kTheReportReportId = 2384646843;
 
 // Enum for the_other_metric_name (Metric Dimension 0)
 namespace the_other_metric_name_metric_dimension_0_scope {

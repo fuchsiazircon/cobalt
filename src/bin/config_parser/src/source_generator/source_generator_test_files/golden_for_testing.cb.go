@@ -32,18 +32,12 @@ const TheOtherMetricNameMetricId uint32 = 200;
 const EventGroupstheReportReportId uint32 = 2384646843;
 // exponential bucketsreport
 const ExponentialBucketsreportReportId uint32 = 2422801083;
-// report
-const ReportReportId uint32 = 2422801083;
 // the_metric_namethe_other_report
 const TheMetricNametheOtherReportReportId uint32 = 492006986;
 // the_metric_namethe_report
 const TheMetricNametheReportReportId uint32 = 2384646843;
 // the_other_metric_namethe_report
 const TheOtherMetricNametheReportReportId uint32 = 2384646843;
-// the_other_report
-const TheOtherReportReportId uint32 = 492006986;
-// the_report
-const TheReportReportId uint32 = 2384646843;
 
 // Enum for the_other_metric_name (Metric Dimension 0)
 type TheOtherMetricNameMetricDimension0 uint32

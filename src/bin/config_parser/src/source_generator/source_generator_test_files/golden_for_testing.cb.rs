@@ -31,18 +31,12 @@ pub const THE_OTHER_METRIC_NAME_METRIC_ID: u32 = 200;
 pub const EVENT_GROUPSTHE_REPORT_REPORT_ID: u32 = 2384646843;
 // exponential bucketsreport
 pub const EXPONENTIAL_BUCKETSREPORT_REPORT_ID: u32 = 2422801083;
-// report
-pub const REPORT_REPORT_ID: u32 = 2422801083;
 // the_metric_namethe_other_report
 pub const THE_METRIC_NAMETHE_OTHER_REPORT_REPORT_ID: u32 = 492006986;
 // the_metric_namethe_report
 pub const THE_METRIC_NAMETHE_REPORT_REPORT_ID: u32 = 2384646843;
 // the_other_metric_namethe_report
 pub const THE_OTHER_METRIC_NAMETHE_REPORT_REPORT_ID: u32 = 2384646843;
-// the_other_report
-pub const THE_OTHER_REPORT_REPORT_ID: u32 = 492006986;
-// the_report
-pub const THE_REPORT_REPORT_ID: u32 = 2384646843;
 
 // Enum for the_other_metric_name (Metric Dimension 0)
 #[derive(Clone, Copy, PartialEq, PartialOrd, Eq, Ord, Debug, Hash)]
