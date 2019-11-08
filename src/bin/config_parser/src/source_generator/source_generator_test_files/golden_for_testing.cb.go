@@ -28,10 +28,20 @@ const LinearBucketsMetricId uint32 = 400;
 const ExponentialBucketsMetricId uint32 = 500;
 
 // Report ID Constants
+// the_metric_name_the_other_report
+const TheMetricNameTheOtherReportReportId uint32 = 492006986;
 // the_other_report
 const TheOtherReportReportId uint32 = 492006986;
+// event groups_the_report
+const EventGroupsTheReportReportId uint32 = 2384646843;
+// the_metric_name_the_report
+const TheMetricNameTheReportReportId uint32 = 2384646843;
+// the_other_metric_name_the_report
+const TheOtherMetricNameTheReportReportId uint32 = 2384646843;
 // the_report
 const TheReportReportId uint32 = 2384646843;
+// exponential buckets_report
+const ExponentialBucketsReportReportId uint32 = 2422801083;
 // report
 const ReportReportId uint32 = 2422801083;
 
