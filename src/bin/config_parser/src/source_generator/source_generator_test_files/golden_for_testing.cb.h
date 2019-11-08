@@ -34,12 +34,12 @@ const uint32_t kExponentialBucketsMetricId = 500;
 // Report ID Constants
 // the_metric_name_the_other_report
 const uint32_t kTheMetricNameTheOtherReportReportId = 492006986;
-// the_other_metric_name_the_report
-const uint32_t kTheOtherMetricNameTheReportReportId = 2384646843;
 // event groups_the_report
 const uint32_t kEventGroupsTheReportReportId = 2384646843;
 // the_metric_name_the_report
 const uint32_t kTheMetricNameTheReportReportId = 2384646843;
+// the_other_metric_name_the_report
+const uint32_t kTheOtherMetricNameTheReportReportId = 2384646843;
 // exponential buckets_report
 const uint32_t kExponentialBucketsReportReportId = 2422801083;
 
