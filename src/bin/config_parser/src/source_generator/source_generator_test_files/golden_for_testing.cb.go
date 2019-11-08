@@ -16,24 +16,34 @@ const ExponentialBucketsReportIntBucketsInitialStep uint32 = 2;
 const ExponentialBucketsReportIntBucketsStepMultiplier uint32 = 2;
 
 // Metric ID Constants
+// event groups
+const EventGroupsMetricId uint32 = 300;
+// exponential buckets
+const ExponentialBucketsMetricId uint32 = 500;
+// linear buckets
+const LinearBucketsMetricId uint32 = 400;
 // the_metric_name
 const TheMetricNameMetricId uint32 = 100;
 // the_other_metric_name
 const TheOtherMetricNameMetricId uint32 = 200;
-// event groups
-const EventGroupsMetricId uint32 = 300;
-// linear buckets
-const LinearBucketsMetricId uint32 = 400;
-// exponential buckets
-const ExponentialBucketsMetricId uint32 = 500;
 
 // Report ID Constants
+// event groupsthe_report
+const EventGroupstheReportReportId uint32 = 2384646843;
+// exponential bucketsreport
+const ExponentialBucketsreportReportId uint32 = 2422801083;
+// report
+const ReportReportId uint32 = 2422801083;
+// the_metric_namethe_other_report
+const TheMetricNametheOtherReportReportId uint32 = 492006986;
+// the_metric_namethe_report
+const TheMetricNametheReportReportId uint32 = 2384646843;
+// the_other_metric_namethe_report
+const TheOtherMetricNametheReportReportId uint32 = 2384646843;
 // the_other_report
 const TheOtherReportReportId uint32 = 492006986;
 // the_report
 const TheReportReportId uint32 = 2384646843;
-// report
-const ReportReportId uint32 = 2422801083;
 
 // Enum for the_other_metric_name (Metric Dimension 0)
 type TheOtherMetricNameMetricDimension0 uint32

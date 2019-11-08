@@ -21,16 +21,16 @@ const uint32_t kExponentialBucketsReportIntBucketsInitialStep = 2;
 const uint32_t kExponentialBucketsReportIntBucketsStepMultiplier = 2;
 
 // Metric ID Constants
+// event groups
+const uint32_t kEventGroupsMetricId = 300;
+// exponential buckets
+const uint32_t kExponentialBucketsMetricId = 500;
+// linear buckets
+const uint32_t kLinearBucketsMetricId = 400;
 // the_metric_name
 const uint32_t kTheMetricNameMetricId = 100;
 // the_other_metric_name
 const uint32_t kTheOtherMetricNameMetricId = 200;
-// event groups
-const uint32_t kEventGroupsMetricId = 300;
-// linear buckets
-const uint32_t kLinearBucketsMetricId = 400;
-// exponential buckets
-const uint32_t kExponentialBucketsMetricId = 500;
 
 // Enum for the_other_metric_name (Metric Dimension 0)
 namespace the_other_metric_name_metric_dimension_0_scope {

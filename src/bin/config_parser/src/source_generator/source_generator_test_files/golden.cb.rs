@@ -15,16 +15,16 @@ pub const EXPONENTIAL_BUCKETS_REPORT_INT_BUCKETS_INITIAL_STEP: u32 = 2;
 pub const EXPONENTIAL_BUCKETS_REPORT_INT_BUCKETS_STEP_MULTIPLIER: u32 = 2;
 
 // Metric ID Constants
+// event groups
+pub const EVENT_GROUPS_METRIC_ID: u32 = 300;
+// exponential buckets
+pub const EXPONENTIAL_BUCKETS_METRIC_ID: u32 = 500;
+// linear buckets
+pub const LINEAR_BUCKETS_METRIC_ID: u32 = 400;
 // the_metric_name
 pub const THE_METRIC_NAME_METRIC_ID: u32 = 100;
 // the_other_metric_name
 pub const THE_OTHER_METRIC_NAME_METRIC_ID: u32 = 200;
-// event groups
-pub const EVENT_GROUPS_METRIC_ID: u32 = 300;
-// linear buckets
-pub const LINEAR_BUCKETS_METRIC_ID: u32 = 400;
-// exponential buckets
-pub const EXPONENTIAL_BUCKETS_METRIC_ID: u32 = 500;
 
 // Enum for the_other_metric_name (Metric Dimension 0)
 #[derive(Clone, Copy, PartialEq, PartialOrd, Eq, Ord, Debug, Hash)]

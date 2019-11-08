@@ -22,32 +22,47 @@ const int exponentialBucketsReportIntBucketsInitialStep = 2;
 const int exponentialBucketsReportIntBucketsStepMultiplier = 2;
 
 // Metric ID Constants
+// event groups
+// ignore: constant_identifier_names
+const int eventGroupsMetricId = 300;
+// exponential buckets
+// ignore: constant_identifier_names
+const int exponentialBucketsMetricId = 500;
+// linear buckets
+// ignore: constant_identifier_names
+const int linearBucketsMetricId = 400;
 // the_metric_name
 // ignore: constant_identifier_names
 const int theMetricNameMetricId = 100;
 // the_other_metric_name
 // ignore: constant_identifier_names
 const int theOtherMetricNameMetricId = 200;
-// event groups
-// ignore: constant_identifier_names
-const int eventGroupsMetricId = 300;
-// linear buckets
-// ignore: constant_identifier_names
-const int linearBucketsMetricId = 400;
-// exponential buckets
-// ignore: constant_identifier_names
-const int exponentialBucketsMetricId = 500;
 
 // Report ID Constants
+// event groupsthe_report
+// ignore: constant_identifier_names
+const int eventGroupstheReportReportId = 2384646843;
+// exponential bucketsreport
+// ignore: constant_identifier_names
+const int exponentialBucketsreportReportId = 2422801083;
+// report
+// ignore: constant_identifier_names
+const int reportReportId = 2422801083;
+// the_metric_namethe_other_report
+// ignore: constant_identifier_names
+const int theMetricNametheOtherReportReportId = 492006986;
+// the_metric_namethe_report
+// ignore: constant_identifier_names
+const int theMetricNametheReportReportId = 2384646843;
+// the_other_metric_namethe_report
+// ignore: constant_identifier_names
+const int theOtherMetricNametheReportReportId = 2384646843;
 // the_other_report
 // ignore: constant_identifier_names
 const int theOtherReportReportId = 492006986;
 // the_report
 // ignore: constant_identifier_names
 const int theReportReportId = 2384646843;
-// report
-// ignore: constant_identifier_names
-const int reportReportId = 2422801083;
 
 // Enum for the_other_metric_name (Metric Dimension 0)
 class TheOtherMetricNameMetricDimension0 {
