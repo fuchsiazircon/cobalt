@@ -39,15 +39,21 @@ const int linearBucketsMetricId = 400;
 const int exponentialBucketsMetricId = 500;
 
 // Report ID Constants
-// the_other_report
+// the_metric_name_the_other_report
 // ignore: constant_identifier_names
-const int theOtherReportReportId = 492006986;
-// the_report
+const int theMetricNameTheOtherReportReportId = 492006986;
+// the_metric_name_the_report
 // ignore: constant_identifier_names
-const int theReportReportId = 2384646843;
-// report
+const int theMetricNameTheReportReportId = 2384646843;
+// the_other_metric_name_the_report
 // ignore: constant_identifier_names
-const int reportReportId = 2422801083;
+const int theOtherMetricNameTheReportReportId = 2384646843;
+// event groups_the_report
+// ignore: constant_identifier_names
+const int eventGroupsTheReportReportId = 2384646843;
+// exponential buckets_report
+// ignore: constant_identifier_names
+const int exponentialBucketsReportReportId = 2422801083;
 
 // Enum for the_other_metric_name (Metric Dimension 0)
 class TheOtherMetricNameMetricDimension0 {
