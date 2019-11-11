@@ -46,6 +46,30 @@
       "revId": "63884c95193216fea7a569e5d76eb7f430ef6dc2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "022d1ca7_e0d3cd5b",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-11-11T15:42:24Z",
+      "side": 1,
+      "message": "I see. In that case, I\u0027d say either:\n\n1) have only one test, and add a comment about how hideOnClient is ignored\n2) leave the two tests, but add a comment about why (and explain that the duplicated name is intended)",
+      "parentUuid": "663c18be_1b61be79",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 38
+      },
+      "revId": "63884c95193216fea7a569e5d76eb7f430ef6dc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
