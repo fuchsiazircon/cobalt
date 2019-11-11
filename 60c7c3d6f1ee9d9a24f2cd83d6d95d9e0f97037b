@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f76e0e9_4f100b32",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-11-11T15:35:21Z",
+      "side": 1,
+      "message": "Couldn\u0027t you just get rid of the `if c.CobaltVersion \u003d\u003d CobaltVersion1` here, and just use the else case? Also, why are you using \u0027project_id\u0027 here instead of \u0027id\u0027?",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 0
+      },
+      "revId": "60c7c3d6f1ee9d9a24f2cd83d6d95d9e0f97037b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
