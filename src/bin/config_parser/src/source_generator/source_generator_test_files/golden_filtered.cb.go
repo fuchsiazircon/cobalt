@@ -36,14 +36,8 @@ _ TheOtherMetricNameMetricDimension0 = iota
   AThirdEvent = 2
 )
 
-// Enum for event groups (Metric Dimension The First Group)
-type EventGroupsMetricDimensionTheFirstGroup uint32
-const (
-_ EventGroupsMetricDimensionTheFirstGroup = iota
-  AnEvent = 0
-  AnotherEvent = 1
-  AThirdEvent = 2
-)
+// Alias for event groups (Metric Dimension The First Group) which has the same event codes
+type EventGroupsMetricDimensionTheFirstGroup = TheOtherMetricNameMetricDimension0
 
 // Enum for event groups (Metric Dimension A second group)
 type EventGroupsMetricDimensionASecondGroup uint32
