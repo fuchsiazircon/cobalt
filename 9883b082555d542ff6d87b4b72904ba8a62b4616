@@ -22,6 +22,30 @@
       "revId": "9883b082555d542ff6d87b4b72904ba8a62b4616",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "731ed571_b6c4be92",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test_files/golden_filtered.cb.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-11-11T20:09:00Z",
+      "side": 1,
+      "message": "I originally made these enum classes, but it was awkward to use them in the API which expects uint32s. Enum classes require explicit coercion to uint32. See: https://fuchsia-review.googlesource.com/c/cobalt/+/244472 when I made the change.",
+      "parentUuid": "dcba1810_eb030fc4",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 0
+      },
+      "revId": "9883b082555d542ff6d87b4b72904ba8a62b4616",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
