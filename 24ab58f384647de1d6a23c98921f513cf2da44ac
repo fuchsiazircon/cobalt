@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c36fdfd1_2dfd7c44",
+        "filename": "src/bin/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-11-11T15:17:59Z",
+      "side": 1,
+      "message": "I usually use spaces. It gets normalized for whatever language you are using.",
+      "range": {
+        "startLine": 199,
+        "startChar": 28,
+        "endLine": 199,
+        "endChar": 29
+      },
+      "revId": "24ab58f384647de1d6a23c98921f513cf2da44ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
