@@ -41,19 +41,11 @@ enum Enum {
 };
 }  // the_other_metric_name_metric_dimension_0_scope
 using TheOtherMetricNameMetricDimension0 = the_other_metric_name_metric_dimension_0_scope::Enum;
+// Alias for event groups (Metric Dimension The First Group) which has the same event codes
+using EventGroupsMetricDimensionTheFirstGroup = TheOtherMetricNameMetricDimension0;
 const TheOtherMetricNameMetricDimension0 TheOtherMetricNameMetricDimension0_AnEvent = TheOtherMetricNameMetricDimension0::AnEvent;
 const TheOtherMetricNameMetricDimension0 TheOtherMetricNameMetricDimension0_AnotherEvent = TheOtherMetricNameMetricDimension0::AnotherEvent;
 const TheOtherMetricNameMetricDimension0 TheOtherMetricNameMetricDimension0_AThirdEvent = TheOtherMetricNameMetricDimension0::AThirdEvent;
-
-// Enum for event groups (Metric Dimension The First Group)
-namespace event_groups_metric_dimension_the_first_group_scope {
-enum Enum {
-  AnEvent = 0,
-  AnotherEvent = 1,
-  AThirdEvent = 2,
-};
-}  // event_groups_metric_dimension_the_first_group_scope
-using EventGroupsMetricDimensionTheFirstGroup = event_groups_metric_dimension_the_first_group_scope::Enum;
 const EventGroupsMetricDimensionTheFirstGroup EventGroupsMetricDimensionTheFirstGroup_AnEvent = EventGroupsMetricDimensionTheFirstGroup::AnEvent;
 const EventGroupsMetricDimensionTheFirstGroup EventGroupsMetricDimensionTheFirstGroup_AnotherEvent = EventGroupsMetricDimensionTheFirstGroup::AnotherEvent;
 const EventGroupsMetricDimensionTheFirstGroup EventGroupsMetricDimensionTheFirstGroup_AThirdEvent = EventGroupsMetricDimensionTheFirstGroup::AThirdEvent;

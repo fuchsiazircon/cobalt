@@ -44,16 +44,11 @@ class TheOtherMetricNameMetricDimension0 {
   static const int AnotherEvent = 1;
   static const int AThirdEvent = 2;
 }
+// Alias for event groups (Metric Dimension The First Group) which has the same event codes
+class EventGroupsMetricDimensionTheFirstGroup extends TheOtherMetricNameMetricDimension0 {}
 const int TheOtherMetricNameMetricDimension0_AnEvent = TheOtherMetricNameMetricDimension0::AnEvent;
 const int TheOtherMetricNameMetricDimension0_AnotherEvent = TheOtherMetricNameMetricDimension0::AnotherEvent;
 const int TheOtherMetricNameMetricDimension0_AThirdEvent = TheOtherMetricNameMetricDimension0::AThirdEvent;
-
-// Enum for event groups (Metric Dimension The First Group)
-class EventGroupsMetricDimensionTheFirstGroup {
-  static const int AnEvent = 0;
-  static const int AnotherEvent = 1;
-  static const int AThirdEvent = 2;
-}
 const int EventGroupsMetricDimensionTheFirstGroup_AnEvent = EventGroupsMetricDimensionTheFirstGroup::AnEvent;
 const int EventGroupsMetricDimensionTheFirstGroup_AnotherEvent = EventGroupsMetricDimensionTheFirstGroup::AnotherEvent;
 const int EventGroupsMetricDimensionTheFirstGroup_AThirdEvent = EventGroupsMetricDimensionTheFirstGroup::AThirdEvent;

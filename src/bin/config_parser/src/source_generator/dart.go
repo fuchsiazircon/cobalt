@@ -39,6 +39,10 @@ func (_ Dart) writeEnumExport(so *sourceOutputter, enumName, name []string) {
 	so.writeLineFmt("const int %s_%s = %s::%s;", enum, variant, enum, variant)
 }
 
+func (_ Dart) writeTypeAlias(so *sourceOutputter, from, to []string) {
+	so.writeLineFmt("class %s extends %s {}", toPascalCase(to...), toPascalCase(from...))
+}
+
 func (_ Dart) writeNamespacesBegin(so *sourceOutputter, namespaces []string) {}
 func (_ Dart) writeNamespacesEnd(so *sourceOutputter, namespaces []string)   {}
 

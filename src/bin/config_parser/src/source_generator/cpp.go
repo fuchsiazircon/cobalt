@@ -79,6 +79,10 @@ func (_ CPP) writeEnumExport(so *sourceOutputter, enumName, name []string) {
 	so.writeLineFmt("const %s %s_%s = %s::%s;", enum, enum, variant, enum, variant)
 }
 
+func (_ CPP) writeTypeAlias(so *sourceOutputter, from, to []string) {
+	so.writeLineFmt("using %s = %s;", toPascalCase(to...), toPascalCase(from...))
+}
+
 func getNamespaces(namespaces []string) string {
 	ns := make([]string, len(namespaces))
 	for i, v := range namespaces {

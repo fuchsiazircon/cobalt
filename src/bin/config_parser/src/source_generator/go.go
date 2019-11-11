@@ -38,6 +38,10 @@ func (_ Go) writeEnumEnd(so *sourceOutputter, name ...string) {
 
 func (_ Go) writeEnumExport(so *sourceOutputter, enumName, name []string) {}
 
+func (_ Go) writeTypeAlias(so *sourceOutputter, from, to []string) {
+	so.writeLineFmt("type %s = %s", toPascalCase(to...), toPascalCase(from...))
+}
+
 func (_ Go) writeNamespacesBegin(so *sourceOutputter, namespaces []string) {}
 
 func (_ Go) writeNamespacesEnd(so *sourceOutputter, namespaces []string) {}
