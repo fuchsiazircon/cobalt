@@ -41,14 +41,8 @@ pub enum TheOtherMetricNameMetricDimension0 {
   AnotherEvent = 1,
   AThirdEvent = 2,
 }
-
-// Enum for event groups (Metric Dimension The First Group)
-#[derive(Clone, Copy, PartialEq, PartialOrd, Eq, Ord, Debug, Hash)]
-pub enum EventGroupsMetricDimensionTheFirstGroup {
-  AnEvent = 0,
-  AnotherEvent = 1,
-  AThirdEvent = 2,
-}
+// Alias for event groups (Metric Dimension The First Group) which has the same event codes
+type EventGroupsMetricDimensionTheFirstGroup = TheOtherMetricNameMetricDimension0;
 
 // Enum for event groups (Metric Dimension A second group)
 #[derive(Clone, Copy, PartialEq, PartialOrd, Eq, Ord, Debug, Hash)]
