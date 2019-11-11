@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcba1810_eb030fc4",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test_files/golden_filtered.cb.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-11-11T20:04:55Z",
+      "side": 1,
+      "message": "I know this is a bit orthogonal to this CL, but why do we do this instead of using enum class?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 0
+      },
+      "revId": "9883b082555d542ff6d87b4b72904ba8a62b4616",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
