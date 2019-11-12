@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63724ed3_ff84aa04",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-12T21:15:53Z",
+      "side": 1,
+      "message": "What if someone sets \"cobalt_version: 2\"? Perhaps add an error for that?",
+      "range": {
+        "startLine": 183,
+        "startChar": 23,
+        "endLine": 183,
+        "endChar": 37
+      },
+      "revId": "a9bd5317ef6a900a794db40f9f6c2e5aaa2ce7e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e5bb7d2_ca24d8f9",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-12T21:15:53Z",
+      "side": 1,
+      "message": "project_id, not project_contact",
+      "range": {
+        "startLine": 184,
+        "startChar": 56,
+        "endLine": 184,
+        "endChar": 71
+      },
+      "revId": "a9bd5317ef6a900a794db40f9f6c2e5aaa2ce7e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e57520b_85f3e024",
+        "filename": "src/bin/config_parser/src/config_parser/project_list_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-12T21:15:53Z",
+      "side": 1,
+      "message": "These tests would also get errors for specifying the \"id\", wouldn\u0027t they?",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 2
+      },
+      "revId": "a9bd5317ef6a900a794db40f9f6c2e5aaa2ce7e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
