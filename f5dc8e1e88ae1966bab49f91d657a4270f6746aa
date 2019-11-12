@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3098c763_345f1e70",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-11-12T15:59:24Z",
+      "side": 1,
+      "message": "We should use \u0027id\u0027 instead of \u0027project_id\u0027 (see my comments on your previous CL). With that, this block could be:\n\n```\nv, ok \u003d p[\"id\"]\nif !ok {\n  if c.CobaltVersion \u003d\u003d CobaltVersion1 {\n    c.ProjectId \u003d IdFromName(c.ProjectName)\n  } else {\n    return fmt.Errorf(\"Missing id for project %v.\", c.ProjectName)\n  }\n} else {\n  projectId, ok :\u003d v.(int)\n  if !ok {\n    return fmt.Errorf(\"Id \u0027%v\u0027 for project %v is not an integer.\", v, c.ProjectName)\n  }\n  if projectId \u003c\u003d 0 {\n    return fmt.Errorf(\"Id for project %v is not a positive integer.\", c.ProjectName)\n  }\n  c.ProjectId \u003d ProjectId\n}\n```",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 2
+      },
+      "revId": "f5dc8e1e88ae1966bab49f91d657a4270f6746aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
