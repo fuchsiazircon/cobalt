@@ -22,6 +22,30 @@
       "revId": "60c7c3d6f1ee9d9a24f2cd83d6d95d9e0f97037b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2841fa27_13198e37",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-12T01:29:59Z",
+      "side": 1,
+      "message": "I thought the YAML files were supposed to match the protos. In the case of projects, the ProjectConfig has a field named \"project_id\", not \"id\":\n\nhttps://cs.corp.google.com/piper///depot/google3/third_party/tq_cobalt/src/registry/cobalt_registry.proto?rcl\u003d272890495\u0026l\u003d32\n\nIn the case of reports, the ReportDefinition has a field named \"id\":\n\nhttps://cs.corp.google.com/piper///depot/google3/third_party/tq_cobalt/src/registry/report_definition.proto?rcl\u003d272890495\u0026l\u003d54",
+      "parentUuid": "9f76e0e9_4f100b32",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 0
+      },
+      "revId": "60c7c3d6f1ee9d9a24f2cd83d6d95d9e0f97037b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
