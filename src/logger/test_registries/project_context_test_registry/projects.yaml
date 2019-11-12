@@ -3,10 +3,8 @@
 
   projects:
     - project_name: ProjectA1
-      cobalt_version: 1
       project_contact: nobody@example.com
     - project_name: ProjectA2
-      cobalt_version: 1
       project_contact: nobody@example.com
 
 - customer_name: CustomerB
@@ -14,5 +12,4 @@
 
   projects:
     - project_name: ProjectB1
-      cobalt_version: 1
       project_contact: nobody@example.com
