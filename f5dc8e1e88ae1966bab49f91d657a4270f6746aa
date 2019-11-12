@@ -70,6 +70,30 @@
       "revId": "f5dc8e1e88ae1966bab49f91d657a4270f6746aa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6753056_32948dd8",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-12T19:23:22Z",
+      "side": 1,
+      "message": "Do we have any v0.1 configs left? The current projects.yaml has \"cobalt_version: 1\" on every project. Should we just remove this support for non-v1 Cobalt versions?\n\nMy concern with your suggestion is that you\u0027re asking me to diverge further from the protos that back this YAML data. I think the better long term solution is for all the fields to match the protos exactly (also, I think the mapping/parsing should be automated). And a step in that direction is to use the correct project_id name in this new code and fields that I am adding in my registry change.",
+      "parentUuid": "4412ea59_c9f4d7ed",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 2
+      },
+      "revId": "f5dc8e1e88ae1966bab49f91d657a4270f6746aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
