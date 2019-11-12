@@ -28,30 +28,32 @@ func TestParseCustomerList(t *testing.T) {
   customer_id: 20
   projects:
   - name: ledger
-    id: 1
     contact: ben
+    cobalt_version: 1
 - customer_name: test_project
   customer_id: 25
   projects:
   - name: ledger
-    id: 1
     contact: ben
+    cobalt_version: 1
 `
 
 	e := []ProjectConfig{
 		ProjectConfig{
-			CustomerName: "fuchsia",
-			CustomerId:   20,
-			ProjectName:  "ledger",
-			ProjectId:    1,
-			Contact:      "ben",
+			CustomerName:  "fuchsia",
+			CustomerId:    20,
+			ProjectName:   "ledger",
+			ProjectId:     IdFromName("ledger"),
+			Contact:       "ben",
+			CobaltVersion: CobaltVersion1,
 		},
 		ProjectConfig{
-			CustomerName: "test_project",
-			CustomerId:   25,
-			ProjectName:  "ledger",
-			ProjectId:    1,
-			Contact:      "ben",
+			CustomerName:  "test_project",
+			CustomerId:    25,
+			ProjectName:   "ledger",
+			ProjectId:     IdFromName("ledger"),
+			Contact:       "ben",
+			CobaltVersion: CobaltVersion1,
 		},
 	}
 
@@ -76,14 +78,14 @@ func TestParseCustomerListDuplicateValues(t *testing.T) {
   customer_id: 10
   projects:
   - name: ledger
-    id: 1
     contact: ben
+    cobalt_version: 1
 - customer_name: fuchsia
   customer_id: 11
   projects:
   - name: ledger
-    id: 1
     contact: ben
+    cobalt_version: 1
 `
 
 	if err := parseCustomerList(y, &l); err == nil {
@@ -96,14 +98,14 @@ func TestParseCustomerListDuplicateValues(t *testing.T) {
   customer_id: 10
   projects:
   - name: ledger
-    id: 1
     contact: ben
+    cobalt_version: 1
 - customer_name: test_project
   customer_id: 10
   projects:
   - name: ledger
-    id: 1
     contact: ben
+    cobalt_version: 1
 `
 
 	if err := parseCustomerList(y, &l); err == nil {
@@ -121,7 +123,7 @@ func TestParseCustomerListNameValidation(t *testing.T) {
 - customer_id: 20
   projects:
   - name: ledger
-    id: 1
+    cobalt_version: 1
     contact: ben
 `
 
@@ -135,7 +137,7 @@ func TestParseCustomerListNameValidation(t *testing.T) {
   customer_id: 10
   projects:
   - name: ledger
-    id: 1
+    cobalt_version: 1
     contact: ben
 `
 
@@ -149,7 +151,7 @@ func TestParseCustomerListNameValidation(t *testing.T) {
   customer_id: 10
   projects:
   - name: ledger
-    id: 1
+    cobalt_version: 1
     contact: ben
 `
 
@@ -168,7 +170,7 @@ func TestParseCustomerListIdValidation(t *testing.T) {
 - customer_name: fuchsia
   projects:
   - name: ledger
-    id: 1
+    cobalt_version: 1
     contact: ben
 `
 
@@ -182,7 +184,7 @@ func TestParseCustomerListIdValidation(t *testing.T) {
   customer_name: fuchsia
   projects:
   - name: ledger
-    id: 1
+    cobalt_version: 1
     contact: ben
 `
 
@@ -196,7 +198,7 @@ func TestParseCustomerListIdValidation(t *testing.T) {
   customer_name: fuchsia
   projects:
   - name: ledger
-    id: 1
+    cobalt_version: 1
     contact: ben
 `
 
@@ -219,11 +221,11 @@ func parseProjectListForTest(content string, l *[]ProjectConfig) (err error) {
 func TestPopulateProjectList(t *testing.T) {
 	y := `
 - name: ledger
-  id: 1
   contact: ben,etienne
+  cobalt_version: 1
 - name: zircon
-  id: 2
   contact: yvonne
+  cobalt_version: 1
 `
 
 	l := []ProjectConfig{}
@@ -233,14 +235,16 @@ func TestPopulateProjectList(t *testing.T) {
 
 	e := []ProjectConfig{
 		ProjectConfig{
-			ProjectName: "ledger",
-			ProjectId:   1,
-			Contact:     "ben,etienne",
+			ProjectName:   "ledger",
+			ProjectId:     IdFromName("ledger"),
+			Contact:       "ben,etienne",
+			CobaltVersion: CobaltVersion1,
 		},
 		ProjectConfig{
-			ProjectName: "zircon",
-			ProjectId:   2,
-			Contact:     "yvonne",
+			ProjectName:   "zircon",
+			ProjectId:     IdFromName("zircon"),
+			Contact:       "yvonne",
+			CobaltVersion: CobaltVersion1,
 		},
 	}
 	if !reflect.DeepEqual(e, l) {
@@ -255,31 +259,16 @@ func TestDuplicateProjectValuesValidation(t *testing.T) {
 	// Checks that an error is returned if a name is duplicated.
 	y = `
 - name: ledger
-  id: 1
+  cobalt_version: 1
   contact: ben
 - name: ledger
-  id: 2
+  cobalt_version: 1
   contact: yvonne
 `
 
 	l = []ProjectConfig{}
 	if err := parseProjectListForTest(y, &l); err == nil {
 		t.Errorf("Accepted list with duplicate project name.")
-	}
-
-	// Checks that an error is returned if the id duplicated.
-	y = `
-- name: ledger
-  id: 1
-  contact: ben
-- name: zircon
-  id: 1
-  contact: yvonne
-`
-
-	l = []ProjectConfig{}
-	if err := parseProjectListForTest(y, &l); err == nil {
-		t.Errorf("Accepted list with duplicate project id.")
 	}
 }
 
@@ -342,8 +331,8 @@ contact: ben
 cobalt_version: 0
 `
 	c = ProjectConfig{}
-	if err := parseProjectConfigForTest(y, &c); err != nil {
-		t.Errorf("Rejected a project with Cobalt version 0: %v", err)
+	if err := parseProjectConfigForTest(y, &c); err == nil {
+		t.Errorf("Accepted a project with Cobalt version 0: %v", err)
 	}
 
 	y = `

@@ -3,6 +3,5 @@
 
   projects:
     - name: Cobalt
-      project_id: 1
       cobalt_version: 1
       contact: nobody@example.com
