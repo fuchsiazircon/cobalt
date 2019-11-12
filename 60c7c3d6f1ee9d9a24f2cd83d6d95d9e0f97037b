@@ -46,6 +46,30 @@
       "revId": "60c7c3d6f1ee9d9a24f2cd83d6d95d9e0f97037b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c70bfafe_0fa3a5ad",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-11-12T15:58:30Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s the case. If you look at the current projects.yaml file, we use name, not project_name, and contact instead of project_contact. So I think we should continue that pattern and use id.",
+      "parentUuid": "2841fa27_13198e37",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 0
+      },
+      "revId": "60c7c3d6f1ee9d9a24f2cd83d6d95d9e0f97037b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
