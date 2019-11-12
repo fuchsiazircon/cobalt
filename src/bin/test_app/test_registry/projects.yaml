@@ -3,5 +3,4 @@
 
   projects:
     - project_name: Cobalt
-      cobalt_version: 1
       project_contact: nobody@example.com

@@ -49,16 +49,13 @@ const customersYaml = `
   projects:
     - project_name: ledger
       project_contact: bob
-      cobalt_version: 1
     - project_name: module_usage_tracking
       project_contact: bob
-      cobalt_version: 1
 - customer_name: test_customer
   customer_id: 100
   projects:
     - project_name: test_project
       project_contact: bob
-      cobalt_version: 1
 `
 
 const invalidCustomersYaml = `
@@ -67,16 +64,13 @@ const invalidCustomersYaml = `
   projects:
     - naINVALIDme: ledger
       project_contact: bob
-      cobalt_version: 1
     - project_name: module_usage_tracking
       project_contact: bob
-      cobalt_version: 1
 - customer_name: test_customer
   customer_id: 100
   projects:
     - project_name: test_project
       project_contact: bob
-      cobalt_version: 1
 `
 
 const projectConfigYaml = `
