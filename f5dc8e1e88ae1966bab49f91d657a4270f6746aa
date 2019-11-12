@@ -46,6 +46,30 @@
       "revId": "f5dc8e1e88ae1966bab49f91d657a4270f6746aa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4412ea59_c9f4d7ed",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-11-12T19:03:59Z",
+      "side": 1,
+      "message": "This doesn\u0027t change the format of the projects.yaml file at all. This doesn\u0027t move us further away from anything, If you look at the beginning of the parsing code here, it uses \"id\", as does the parsing code for v0.1 configs. If we want to change the projects.yaml file to prefix everything with projects_, we should do that in a separate CL, not this one.",
+      "parentUuid": "15fee3ac_af3fb9f0",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 2
+      },
+      "revId": "f5dc8e1e88ae1966bab49f91d657a4270f6746aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
