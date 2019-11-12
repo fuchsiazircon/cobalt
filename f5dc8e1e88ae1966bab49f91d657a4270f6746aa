@@ -22,6 +22,30 @@
       "revId": "f5dc8e1e88ae1966bab49f91d657a4270f6746aa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15fee3ac_af3fb9f0",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-12T18:53:33Z",
+      "side": 1,
+      "message": "It really seems from our documentation that we should be using the protos as the basis for the fields in these YAML files. Even if this is not true of all the fields today, I think we should move to get closer to this, rather than further away.\n\nHere\u0027s a quote:\n\nBut if you have a question about the correct format of the YAML file, it may be useful to know that Cobalt translates the YAML files into a protocol buffer message. It is sometimes useful to look at the .proto files defining those messages.",
+      "parentUuid": "3098c763_345f1e70",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 2
+      },
+      "revId": "f5dc8e1e88ae1966bab49f91d657a4270f6746aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
