@@ -94,6 +94,30 @@
       "revId": "f5dc8e1e88ae1966bab49f91d657a4270f6746aa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "081b7760_eecce7b7",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-11-12T19:26:52Z",
+      "side": 1,
+      "message": "No, we don\u0027t have any v0.1 configs left (and in fact, I think most of the validation logic has been ripped out)\n\nI am not asking you to diverge at all. The current parsing logic for v1.0 configs uses \"id\", and I\u0027m asking that you keep things consistent. I understand your desire to make the projects.yaml file match the protos, but I don\u0027t agree that doing it piecemeal is the solution. If you would like to make this change now, I would appreciate it if you could change all 3 fields (id, name, contact) and do it in a separate CL.",
+      "parentUuid": "f6753056_32948dd8",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 2
+      },
+      "revId": "f5dc8e1e88ae1966bab49f91d657a4270f6746aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
