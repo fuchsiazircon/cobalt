@@ -118,6 +118,30 @@
       "revId": "f5dc8e1e88ae1966bab49f91d657a4270f6746aa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3fbc0d6_ba779b84",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-13T23:40:02Z",
+      "side": 1,
+      "message": "I think this is resolved now that the projects.yaml file is supposed to conform to the proto.",
+      "parentUuid": "081b7760_eecce7b7",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 2
+      },
+      "revId": "f5dc8e1e88ae1966bab49f91d657a4270f6746aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
