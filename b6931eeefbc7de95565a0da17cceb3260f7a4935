@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "b12f28fa_460dc755",
+        "filename": "src/local_aggregation/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-13T01:40:28Z",
+      "side": 1,
+      "message": "Same comment here as in the .h file. I think this list should be reduced to just those that are needed.",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 13
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b6cdd10_c2c1963c",
+        "filename": "src/local_aggregation/aggregate_store.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-13T01:40:28Z",
+      "side": 1,
+      "message": "If this is needed here as well as in the EventAggregator, it should be moved to a util library.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9af35ab4_5ce70478",
         "filename": "src/local_aggregation/aggregate_store.h",
         "patchSetId": 12
@@ -110,6 +156,29 @@
         "startChar": 59,
         "endLine": 293,
         "endChar": 73
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f524bdd_01a30e3e",
+        "filename": "src/local_aggregation/event_aggregator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-13T01:40:28Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem right that the AggregateStore\u0027s private ProtectedFields are being used by a different class. I think that makes it much more likely that a deadlock will occur.\n\nInstead, should the EventAggregator hold the AggregateStore in its own ProtectedFields?",
+      "range": {
+        "startLine": 89,
+        "startChar": 34,
+        "endLine": 89,
+        "endChar": 60
       },
       "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
