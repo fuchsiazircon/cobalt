@@ -99,4 +99,11 @@ class SystemData : public SystemDataInterface {
 
 }  // namespace cobalt::system_data
 
+namespace cobalt::encoder {
+
+using system_data::SystemData;
+using system_data::SystemDataInterface;
+
+}  // namespace cobalt::encoder
+
 #endif  // COBALT_SRC_SYSTEM_DATA_SYSTEM_DATA_H_
