@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9af35ab4_5ce70478",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-13T00:54:57Z",
+      "side": 1,
+      "message": "Can you clean these up? I think it\u0027s possible to use clang-tidy to check which imports are unused.",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "513cdb9e_312eeb5e",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-13T00:54:57Z",
+      "side": 1,
+      "message": "There is no kEventAggregatorMaxAllowedBackfillDays.",
+      "range": {
+        "startLine": 83,
+        "startChar": 24,
+        "endLine": 83,
+        "endChar": 62
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aabf231_8a0807ad",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-13T00:54:57Z",
+      "side": 1,
+      "message": "This and the method below are public now? Is that needed long-term or only during the transition?\n\nSame question about many of the public methods below.",
+      "range": {
+        "startLine": 90,
+        "startChar": 22,
+        "endLine": 90,
+        "endChar": 48
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cde4957f_1b971a4e",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-13T00:54:57Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 185,
+        "startChar": 15,
+        "endLine": 185,
+        "endChar": 30
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efd7ae1a_d41500ca",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-13T00:54:57Z",
+      "side": 1,
+      "message": "Where is the worker_thread? What protects the obs_history_ now that this could be called from different threads?",
+      "range": {
+        "startLine": 293,
+        "startChar": 59,
+        "endLine": 293,
+        "endChar": 73
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b727312c_2226d9e0",
+        "filename": "src/local_aggregation/event_aggregator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-13T00:54:57Z",
+      "side": 1,
+      "message": "AggregateStore",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

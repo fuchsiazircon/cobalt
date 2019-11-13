@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4657a7b_7a069628",
+        "filename": "src/local_aggregation/event_aggregator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-13T00:54:57Z",
+      "side": 0,
+      "message": "This comment about the worker thread seems to be lost.",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 11
+      },
+      "revId": "24eba265d46e02cd52a81b7d58f4ca724a4115fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
