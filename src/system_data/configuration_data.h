@@ -52,4 +52,13 @@ static const ConfigurationData defaultConfigurationData(Environment::DEVEL);
 
 }  // namespace cobalt::system_data
 
+namespace cobalt::config {
+
+using system_data::ConfigurationData;
+using system_data::DEVEL;
+using system_data::Environment;
+using system_data::PROD;
+
+}  // namespace cobalt::config
+
 #endif  // COBALT_SRC_SYSTEM_DATA_CONFIGURATION_DATA_H_

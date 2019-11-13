@@ -84,4 +84,10 @@ class ClientSecret {
 
 }  // namespace cobalt::system_data
 
+namespace cobalt::encoder {
+
+using ClientSecret = system_data::ClientSecret;
+
+}
+
 #endif  // COBALT_SRC_SYSTEM_DATA_CLIENT_SECRET_H_
