@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c45d8b27_7503d266",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-11-14T17:21:27Z",
+      "side": 1,
+      "message": "I think this could be simpler as:\n\n```\nv, ok :\u003d p[\"project_id\"]\nif !ok {\n  // TODO(zmbush): Remove once config is updated to use project_id\n  v, ok \u003d p[\"id\"]\n  if !ok {\n    c.ProjectId \u003d IdFromName(c.ProjectName)\n  }\n}\n\nif ok {\n  projectId, ok :\u003d v.(int)\n  if !ok {\n    return fmt.Errorf(\"project_id \u0027%v\u0027 for project %v is not an integer.\", v, c.ProjectName)\n  }\n  if projectId \u003c\u003d 0 {\n    return fmt.Errorf(\"Id for project %v is not a positive integer.\",c.ProjectName)\n  }\n  c.ProjectId \u003d uint32(projectId)\n}\n```",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 2
+      },
+      "revId": "dc72ba593b1109e1ca5f794651ae3ac4be1d3ed1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
