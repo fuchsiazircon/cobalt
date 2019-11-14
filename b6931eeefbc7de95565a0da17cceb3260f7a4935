@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a42be1f3_c781a368",
+        "filename": "src/local_aggregation/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-14T00:21:58Z",
+      "side": 1,
+      "message": "Done. Also did the EventAggregator.",
+      "parentUuid": "b12f28fa_460dc755",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 13
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b6cdd10_c2c1963c",
         "filename": "src/local_aggregation/aggregate_store.cc",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3631bd_95a9db8d",
+        "filename": "src/local_aggregation/aggregate_store.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-14T00:21:58Z",
+      "side": 1,
+      "message": "I am planning on making this a private method and passing the ids instead of the key. This will be fixed in a subsequent CL.",
+      "parentUuid": "7b6cdd10_c2c1963c",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "584d33d8_b7684722",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-14T00:21:58Z",
+      "side": 1,
+      "message": "Done. Also did the EventAggregator.",
+      "parentUuid": "9af35ab4_5ce70478",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "513cdb9e_312eeb5e",
         "filename": "src/local_aggregation/aggregate_store.h",
         "patchSetId": 12
@@ -91,6 +163,30 @@
       "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "699fc4fe_ba8bc436",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-14T00:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "513cdb9e_312eeb5e",
+      "range": {
+        "startLine": 83,
+        "startChar": 24,
+        "endLine": 83,
+        "endChar": 62
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "67d08cd5_f2d908ef",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-14T00:21:58Z",
+      "side": 1,
+      "message": "Fair point. They were public until now but I am moving them to private:\n- MakeNewLocalAggregateStore\n- MakeNewObservationHistoryStore\n- MaybeUpgradeLocalAggregateStore\n- MaybeUpgradeObservationHistoryStore",
+      "parentUuid": "8aabf231_8a0807ad",
+      "range": {
+        "startLine": 90,
+        "startChar": 22,
+        "endLine": 90,
+        "endChar": 48
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cde4957f_1b971a4e",
         "filename": "src/local_aggregation/aggregate_store.h",
         "patchSetId": 12
@@ -137,6 +257,30 @@
       "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "185d9da8_ca7ea29d",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-14T00:21:58Z",
+      "side": 1,
+      "message": "This is mostly needed for accessing the protected fields temporarily. Currently (as you pointed out) the EventAggregator accesses the protected fields of the Aggregate store directly but the plan is to add methods do do that from the AggregateStore instead of the EventAggregator. See the other comment for how that change will happen",
+      "parentUuid": "cde4957f_1b971a4e",
+      "range": {
+        "startLine": 185,
+        "startChar": 15,
+        "endLine": 185,
+        "endChar": 30
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "7480301e_7035aa36",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-14T00:21:58Z",
+      "side": 1,
+      "message": "Nothing formally does. This is another thing I wanted to change in a following CL. It historically has not been protected because only the worker thread accesses it. This is still true since all the backup* and generate* methods are only called by that thread. I do think that it should be protected for safety reasons but did not want to introduce that change with this CL.",
+      "parentUuid": "efd7ae1a_d41500ca",
+      "range": {
+        "startLine": 293,
+        "startChar": 59,
+        "endLine": 293,
+        "endChar": 73
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f524bdd_01a30e3e",
         "filename": "src/local_aggregation/event_aggregator.cc",
         "patchSetId": 12
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "803b3685_ece7ba18",
+        "filename": "src/local_aggregation/event_aggregator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-14T00:21:58Z",
+      "side": 1,
+      "message": "I am definitely moving this to use public methods instead of accessing these fields. The intention was to not add that functionality right now so that this CL is just moving code and thus easier to review. You can see in the link below what the planned methods to add are:\nhttps://fuchsia-review.googlesource.com/c/cobalt/+/328271/8/src/local_aggregation/aggregate_store.h",
+      "parentUuid": "4f524bdd_01a30e3e",
+      "range": {
+        "startLine": 89,
+        "startChar": 34,
+        "endLine": 89,
+        "endChar": 60
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b727312c_2226d9e0",
         "filename": "src/local_aggregation/event_aggregator.h",
         "patchSetId": 12
@@ -206,6 +398,30 @@
       "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af67cfec_451bda3a",
+        "filename": "src/local_aggregation/event_aggregator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-14T00:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b727312c_2226d9e0",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "b6931eeefbc7de95565a0da17cceb3260f7a4935",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

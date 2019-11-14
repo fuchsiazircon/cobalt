@@ -22,6 +22,30 @@
       "revId": "24eba265d46e02cd52a81b7d58f4ca724a4115fd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c9789d7_246326e2",
+        "filename": "src/local_aggregation/event_aggregator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-14T00:21:58Z",
+      "side": 0,
+      "message": "The EventAggregator will not do these things in the future even though it currently does. I removed it to describe the role of the class. Since it looks like that is confusing, I will put it back now and move it in the CL which moves these functions to the EventAggregatorManager.",
+      "parentUuid": "b4657a7b_7a069628",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 11
+      },
+      "revId": "24eba265d46e02cd52a81b7d58f4ca724a4115fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
