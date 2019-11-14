@@ -45,8 +45,8 @@ func (_ CPP) writeExtraFooter(so *sourceOutputter, projectName, customerName str
 }
 
 func enumNamespace(name ...string) string {
-	name = append(name, "internal scope do not use")
-	return "__" + toSnakeCase(name...) + "__"
+	name = append(name, "scope")
+	return toSnakeCase(name...)
 }
 
 func (_ CPP) writeEnumBegin(so *sourceOutputter, name ...string) {
