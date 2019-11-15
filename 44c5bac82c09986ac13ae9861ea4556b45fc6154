@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1fcd811a_b7befc5b",
+        "filename": "src/local_aggregation/aggregate_store.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-15T20:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9d45201_3d91e75d",
+      "range": {
+        "startLine": 899,
+        "startChar": 0,
+        "endLine": 899,
+        "endChar": 11
+      },
+      "revId": "44c5bac82c09986ac13ae9861ea4556b45fc6154",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2738da1_330924e5",
         "filename": "src/local_aggregation/aggregate_store.h",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "44c5bac82c09986ac13ae9861ea4556b45fc6154",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a41676c_74030281",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-15T20:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2738da1_330924e5",
+      "range": {
+        "startLine": 53,
+        "startChar": 19,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "44c5bac82c09986ac13ae9861ea4556b45fc6154",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "29c3ecb5_ba144b25",
+        "filename": "src/local_aggregation/aggregate_store_test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-15T20:09:55Z",
+      "side": 1,
+      "message": "That sounds great! I wanted to rework the tests in a following CL. This is because this move is complex and I wanted to decrease the delta of the change as much as possible. This CL would just change their location and remove unused methods.",
+      "parentUuid": "995d4e19_56c91209",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "revId": "44c5bac82c09986ac13ae9861ea4556b45fc6154",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "926f66c5_86ca220e",
         "filename": "src/local_aggregation/aggregate_store_test.cc",
         "patchSetId": 14
@@ -115,6 +187,30 @@
       "revId": "44c5bac82c09986ac13ae9861ea4556b45fc6154",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7b79dea_2ec7bc37",
+        "filename": "src/local_aggregation/aggregate_store_test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-15T20:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "926f66c5_86ca220e",
+      "range": {
+        "startLine": 724,
+        "startChar": 4,
+        "endLine": 724,
+        "endChar": 23
+      },
+      "revId": "44c5bac82c09986ac13ae9861ea4556b45fc6154",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
