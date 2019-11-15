@@ -22,6 +22,30 @@
       "revId": "ce6bfdb3e05f87c0c502b55c846adea4e792b984",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "876cfa82_0c3339ac",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-15T19:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7943b03_79bc6f42",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 11
+      },
+      "revId": "ce6bfdb3e05f87c0c502b55c846adea4e792b984",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

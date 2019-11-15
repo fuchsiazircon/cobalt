@@ -34,6 +34,24 @@
       "revId": "5b4f50c9363b71998f6490bce232a66658612e1f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dad633d_298691f1",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-15T19:45:27Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a0a1925d_47ab4916",
+      "revId": "5b4f50c9363b71998f6490bce232a66658612e1f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
