@@ -22,6 +22,30 @@
       "revId": "fc46d42a8915432e8f77c5e2f845f4125857a5e7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e383a18_c5091ac7",
+        "filename": "src/observation_store/file_observation_store.cc",
+        "patchSetId": 85
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-11-15T18:04:48Z",
+      "side": 1,
+      "message": "It can, but I wasn\u0027t sure what to do about that, since if I understand correctly, a failure here is a problem with the encrypter itself. I\u0027ve added a LOG_FIRST_N.",
+      "parentUuid": "916e2ff0_f35eb5ef",
+      "range": {
+        "startLine": 390,
+        "startChar": 19,
+        "endLine": 390,
+        "endChar": 26
+      },
+      "revId": "fc46d42a8915432e8f77c5e2f845f4125857a5e7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
