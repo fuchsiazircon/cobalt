@@ -16,6 +16,24 @@
       "revId": "5b4f50c9363b71998f6490bce232a66658612e1f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a1925d_47ab4916",
+        "filename": "src/bin/config_parser/src/config_parser/project_list.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-11-15T17:50:31Z",
+      "side": 0,
+      "message": "I\u0027ve created https://fuchsia-review.googlesource.com/c/cobalt/+/340192 which should fix the goling script.",
+      "parentUuid": "b2abebef_b0e83f57",
+      "revId": "5b4f50c9363b71998f6490bce232a66658612e1f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
