@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0091a2ea_cdf54e10",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-20T04:45:56Z",
+      "side": 1,
+      "message": "(nit) update this comment to refer to the EventAggregator\u0027s worker thread",
+      "range": {
+        "startLine": 287,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 75
+      },
+      "revId": "45612139b7bf4b194e5c4f7df4a935bf6cdcbfc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "958dd6b4_2a338a41",
+        "filename": "src/local_aggregation/event_aggregator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-20T04:45:56Z",
+      "side": 1,
+      "message": "I think some of this functionality is getting moved to AggregateStore, maybe update this comment?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "45612139b7bf4b194e5c4f7df4a935bf6cdcbfc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
