@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce1c07e7_1c1f5622",
+        "filename": "src/local_aggregation/aggregate_store_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-21T23:28:19Z",
+      "side": 1,
+      "message": "(nit) Something like IsReportInStore() sounds a little more natural to me, but up to you",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 29
+      },
+      "revId": "b53fe06dfa291ec14043ca7270493262e7faa1da",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42853170_811a59d9",
+        "filename": "src/local_aggregation/aggregate_store_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-21T23:28:19Z",
+      "side": 1,
+      "message": "For this test and the other 2, could you get the metric and report using an ID rather than an index? That would make it clearer when the insertion should/shouldn\u0027t succeed, and make the test outcome independent of the specific order of the test configs.",
+      "range": {
+        "startLine": 968,
+        "startChar": 2,
+        "endLine": 969,
+        "endChar": 55
+      },
+      "revId": "b53fe06dfa291ec14043ca7270493262e7faa1da",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
