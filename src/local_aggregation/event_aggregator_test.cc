@@ -18,6 +18,7 @@
 #include "src/lib/util/datetime_util.h"
 #include "src/lib/util/proto_util.h"
 #include "src/local_aggregation/aggregation_utils.h"
+#include "src/local_aggregation/event_aggregator_mgr.h"
 #include "src/logger/logger_test_utils.h"
 #include "src/logger/testing_constants.h"
 #include "src/pb/event.pb.h"
@@ -112,9 +113,9 @@ class EventAggregatorTest : public ::testing::Test {
   }
 
   void ResetEventAggregator() {
-    event_aggregator_ = std::make_unique<EventAggregator>(encoder_.get(), observation_writer_.get(),
-                                                          local_aggregate_proto_store_.get(),
-                                                          obs_history_proto_store_.get());
+    event_aggregator_mgr_ = std::make_unique<EventAggregatorManager>(
+        encoder_.get(), observation_writer_.get(), local_aggregate_proto_store_.get(),
+        obs_history_proto_store_.get());
     // Pass this clock to the EventAggregator::Start method, if it is called.
     test_clock_ = std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
     // Initilize it to 10 years after the beginning of time.
@@ -123,13 +124,13 @@ class EventAggregatorTest : public ::testing::Test {
     unowned_test_clock_ = test_clock_.get();
     day_store_created_ = CurrentDayIndex();
     test_steady_clock_ = new IncrementingSteadyClock(std::chrono::system_clock::duration(0));
-    event_aggregator_->SetSteadyClock(test_steady_clock_);
+    event_aggregator_mgr_->SetSteadyClock(test_steady_clock_);
   }
 
   // Destruct the EventAggregator (thus calling EventAggregator::ShutDown())
   // before destructing the objects which the EventAggregator points to but does
   // not own.
-  void TearDown() override { event_aggregator_.reset(); }
+  void TearDown() override { event_aggregator_mgr_.reset(); }
 
   // Advances |test_clock_| by |num_seconds| seconds.
   void AdvanceClock(int num_seconds) {
@@ -144,22 +145,22 @@ class EventAggregatorTest : public ::testing::Test {
                           time_zone);
   }
 
-  size_t GetBackfillDays() { return event_aggregator_->aggregate_store_->backfill_days_; }
+  size_t GetBackfillDays() { return event_aggregator_mgr_->aggregate_store_->backfill_days_; }
 
   LocalAggregateStore CopyLocalAggregateStore() {
-    return event_aggregator_->aggregate_store_->CopyLocalAggregateStore();
+    return event_aggregator_mgr_->aggregate_store_->CopyLocalAggregateStore();
   }
 
   void TriggerAndWaitForDoScheduledTasks() {
     {
       // Acquire the lock to manually trigger the scheduled tasks.
-      auto locked = event_aggregator_->protected_worker_thread_controller_.lock();
+      auto locked = event_aggregator_mgr_->protected_worker_thread_controller_.lock();
       locked->immediate_run_trigger = true;
       locked->shutdown_notifier.notify_all();
     }
     while (true) {
       // Reacquire the lock to make sure that the scheduled tasks have completed.
-      auto locked = event_aggregator_->protected_worker_thread_controller_.lock();
+      auto locked = event_aggregator_mgr_->protected_worker_thread_controller_.lock();
       if (!locked->immediate_run_trigger) {
         break;
       }
@@ -187,7 +188,8 @@ class EventAggregatorTest : public ::testing::Test {
     EventRecord event_record(std::move(project_context), metric_report_id.first);
     event_record.event()->set_day_index(day_index);
     event_record.event()->mutable_occurrence_event()->set_event_code(event_code);
-    auto status = event_aggregator_->AddUniqueActivesEvent(metric_report_id.second, event_record);
+    auto status = event_aggregator_mgr_->GetEventAggregator()->AddUniqueActivesEvent(
+        metric_report_id.second, event_record);
     if (logged_activity == nullptr) {
       return status;
     }
@@ -216,7 +218,8 @@ class EventAggregatorTest : public ::testing::Test {
     count_event->set_component(component);
     count_event->add_event_code(event_code);
     count_event->set_count(count);
-    auto status = event_aggregator_->AddCountEvent(metric_report_id.second, event_record);
+    auto status = event_aggregator_mgr_->GetEventAggregator()->AddCountEvent(
+        metric_report_id.second, event_record);
     if (logged_values == nullptr) {
       return status;
     }
@@ -245,7 +248,8 @@ class EventAggregatorTest : public ::testing::Test {
     elapsed_time_event->set_component(component);
     elapsed_time_event->add_event_code(event_code);
     elapsed_time_event->set_elapsed_micros(micros);
-    auto status = event_aggregator_->AddElapsedTimeEvent(metric_report_id.second, event_record);
+    auto status = event_aggregator_mgr_->GetEventAggregator()->AddElapsedTimeEvent(
+        metric_report_id.second, event_record);
     if (logged_values == nullptr) {
       return status;
     }
@@ -275,7 +279,8 @@ class EventAggregatorTest : public ::testing::Test {
     frame_rate_event->add_event_code(event_code);
     int64_t frames_per_1000_seconds = std::round(fps * 1000.0);
     frame_rate_event->set_frames_per_1000_seconds(frames_per_1000_seconds);
-    auto status = event_aggregator_->AddFrameRateEvent(metric_report_id.second, event_record);
+    auto status = event_aggregator_mgr_->GetEventAggregator()->AddFrameRateEvent(
+        metric_report_id.second, event_record);
     if (logged_values == nullptr) {
       return status;
     }
@@ -307,7 +312,8 @@ class EventAggregatorTest : public ::testing::Test {
       memory_usage_event->add_event_code(event_code);
     }
     memory_usage_event->set_bytes(bytes);
-    auto status = event_aggregator_->AddMemoryUsageEvent(metric_report_id.second, event_record);
+    auto status = event_aggregator_mgr_->GetEventAggregator()->AddMemoryUsageEvent(
+        metric_report_id.second, event_record);
     if (logged_values == nullptr) {
       return status;
     }
@@ -334,7 +340,7 @@ class EventAggregatorTest : public ::testing::Test {
   // of reference.
   bool CheckUniqueActivesAggregates(const LoggedActivity& logged_activity,
                                     uint32_t /*current_day_index*/) {
-    auto local_aggregate_store = event_aggregator_->aggregate_store_->CopyLocalAggregateStore();
+    auto local_aggregate_store = event_aggregator_mgr_->aggregate_store_->CopyLocalAggregateStore();
     // Check that the LocalAggregateStore contains no more UniqueActives
     // aggregates than |logged_activity| and |day_last_garbage_collected_|
     // should imply.
@@ -449,7 +455,7 @@ class EventAggregatorTest : public ::testing::Test {
 
   bool CheckPerDeviceNumericAggregates(const LoggedValues& logged_values,
                                        uint32_t /*current_day_index*/) {
-    auto local_aggregate_store = event_aggregator_->aggregate_store_->CopyLocalAggregateStore();
+    auto local_aggregate_store = event_aggregator_mgr_->aggregate_store_->CopyLocalAggregateStore();
     // Check that the LocalAggregateStore contains no more PerDeviceNumeric
     // aggregates than |logged_values| and |day_last_garbage_collected_| should
     // imply.
@@ -664,7 +670,7 @@ class EventAggregatorTest : public ::testing::Test {
                : day_store_created_ - backfill_days;
   }
 
-  std::unique_ptr<EventAggregator> event_aggregator_;
+  std::unique_ptr<EventAggregatorManager> event_aggregator_mgr_;
   std::unique_ptr<MockConsistentProtoStore> local_aggregate_proto_store_;
   std::unique_ptr<MockConsistentProtoStore> obs_history_proto_store_;
   std::unique_ptr<ObservationWriter> observation_writer_;
@@ -696,7 +702,7 @@ class EventAggregatorTestWithProjectContext : public EventAggregatorTest {
 
   void SetUp() override {
     EventAggregatorTest::SetUp();
-    event_aggregator_->UpdateAggregationConfigs(*project_context_);
+    event_aggregator_mgr_->GetEventAggregator()->UpdateAggregationConfigs(*project_context_);
   }
 
   // Adds an OccurrenceEvent to the local aggregations for the MetricReportId of a locally
@@ -799,17 +805,17 @@ class EventAggregatorWorkerTest : public EventAggregatorTest {
  protected:
   void SetUp() override { EventAggregatorTest::SetUp(); }
 
-  void ShutDownWorkerThread() { event_aggregator_->ShutDown(); }
+  void ShutDownWorkerThread() { event_aggregator_mgr_->ShutDown(); }
 
   bool in_shutdown_state() { return (shutdown_flag_set() && !worker_joinable()); }
 
   bool in_run_state() { return (!shutdown_flag_set() && worker_joinable()); }
 
   bool shutdown_flag_set() {
-    return event_aggregator_->protected_worker_thread_controller_.const_lock()->shut_down;
+    return event_aggregator_mgr_->protected_worker_thread_controller_.const_lock()->shut_down;
   }
 
-  bool worker_joinable() { return event_aggregator_->worker_thread_.joinable(); }
+  bool worker_joinable() { return event_aggregator_mgr_->worker_thread_.joinable(); }
 };
 
 // Tests that an empty LocalAggregateStore is updated with
@@ -822,7 +828,8 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigs) {
   // Provide the unique_actives test registry to the EventAggregator.
   auto unique_actives_project_context =
       GetTestProject(logger::testing::unique_actives::kCobaltRegistryBase64);
-  EXPECT_EQ(kOK, event_aggregator_->UpdateAggregationConfigs(*unique_actives_project_context));
+  EXPECT_EQ(kOK, event_aggregator_mgr_->GetEventAggregator()->UpdateAggregationConfigs(
+                     *unique_actives_project_context));
   // Check that the number of key-value pairs in the LocalAggregateStore is
   // now equal to the number of locally aggregated reports in the unique_actives
   // test registry.
@@ -859,7 +866,8 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigsWithSameKey) {
   // Provide the unique_actives test registry to the EventAggregator.
   auto unique_actives_project_context =
       GetTestProject(logger::testing::unique_actives::kCobaltRegistryBase64);
-  EXPECT_EQ(kOK, event_aggregator_->UpdateAggregationConfigs(*unique_actives_project_context));
+  EXPECT_EQ(kOK, event_aggregator_mgr_->GetEventAggregator()->UpdateAggregationConfigs(
+                     *unique_actives_project_context));
   // Check that the number of key-value pairs in the LocalAggregateStore is
   // now equal to the number of locally aggregated reports in the unique_actives
   // test registry.
@@ -868,8 +876,8 @@ TEST_F(EventAggregatorTest, UpdateAggregationConfigsWithSameKey) {
   // Provide the unique_actives_noise_free test registry to the EventAggregator.
   auto unique_actives_noise_free_project_context =
       GetTestProject(logger::testing::unique_actives_noise_free::kCobaltRegistryBase64);
-  EXPECT_EQ(
-      kOK, event_aggregator_->UpdateAggregationConfigs(*unique_actives_noise_free_project_context));
+  EXPECT_EQ(kOK, event_aggregator_mgr_->GetEventAggregator()->UpdateAggregationConfigs(
+                     *unique_actives_noise_free_project_context));
   // Check that the number of key-value pairs in the LocalAggregateStore is
   // now equal to the number of distinct MetricReportIds of locally
   // aggregated reports in the union of the unique_actives and
@@ -912,7 +920,8 @@ TEST_F(EventAggregatorTest, LogBadEvents) {
   // Provide the unique_actives test registry to the EventAggregator.
   std::shared_ptr<ProjectContext> unique_actives_project_context =
       GetTestProject(logger::testing::unique_actives::kCobaltRegistryBase64);
-  EXPECT_EQ(kOK, event_aggregator_->UpdateAggregationConfigs(*unique_actives_project_context));
+  EXPECT_EQ(kOK, event_aggregator_mgr_->GetEventAggregator()->UpdateAggregationConfigs(
+                     *unique_actives_project_context));
   // Attempt to log a UniqueActivesEvent for
   // |kEventsOccurredMetricReportId|, which is not in the unique_actives
   // registry. Check that the result is |kInvalidArguments|.
@@ -922,7 +931,7 @@ TEST_F(EventAggregatorTest, LogBadEvents) {
                                logger::testing::unique_actives_noise_free::kEventsOccurredMetricId);
   bad_event_record.event()->set_day_index(CurrentDayIndex());
   bad_event_record.event()->mutable_occurrence_event()->set_event_code(0u);
-  EXPECT_EQ(kInvalidArguments, event_aggregator_->AddUniqueActivesEvent(
+  EXPECT_EQ(kInvalidArguments, event_aggregator_mgr_->GetEventAggregator()->AddUniqueActivesEvent(
                                    logger::testing::unique_actives_noise_free::
                                        kEventsOccurredEventsOccurredUniqueDevicesReportId,
                                    bad_event_record));
@@ -933,7 +942,7 @@ TEST_F(EventAggregatorTest, LogBadEvents) {
                                 logger::testing::unique_actives::kFeaturesActiveMetricId);
   bad_event_record2.event()->mutable_count_event();
   EXPECT_EQ(kInvalidArguments,
-            event_aggregator_->AddUniqueActivesEvent(
+            event_aggregator_mgr_->GetEventAggregator()->AddUniqueActivesEvent(
                 logger::testing::unique_actives::kFeaturesActiveFeaturesActiveUniqueDevicesReportId,
                 bad_event_record2));
   // Attempt to call AddPerDeviceCountEvent() with a valid metric and report
@@ -943,7 +952,7 @@ TEST_F(EventAggregatorTest, LogBadEvents) {
       noise_free_project_context,
       logger::testing::per_device_numeric_stats::kConnectionFailuresMetricReportId.first);
   bad_event_record3.event()->mutable_occurrence_event();
-  EXPECT_EQ(kInvalidArguments, event_aggregator_->AddCountEvent(
+  EXPECT_EQ(kInvalidArguments, event_aggregator_mgr_->GetEventAggregator()->AddCountEvent(
                                    logger::testing::per_device_numeric_stats::
                                        kConnectionFailuresConnectionFailuresPerDeviceCountReportId,
                                    bad_event_record3));
@@ -992,66 +1001,6 @@ TEST_F(UniqueActivesEventAggregatorTest, LogEvents) {
     EXPECT_TRUE(CheckUniqueActivesAggregates(logged_activity, day_index));
     AdvanceClock(kDay);
   }
-}
-
-// Checks that UniqueActivesObservations with the expected values are
-// generated by the the scheduled Observation generation when some events
-// have been logged for a UNIQUE_N_DAY_ACTIVES.
-// (based on UniqueActivesNoiseFreeEventAggregatorTest::CheckObservationValuesMultiDay)
-//
-// Logging pattern:
-// Logs events for the EventsOccurred_UniqueDevices report (whose parent
-// metric has max_event_code = 4) for event codes 1 through 4.
-//
-// Expected number of Observations:
-// The call to GenerateObservations should generate a number of Observations
-// equal to the daily_num_obs field of
-// |logger::testing::unique_actives_noise_free::kExpectedAggregationParams|.
-//
-// Expected Observation values:
-// The EventsOccurred_UniqueDevices report has window sizes 1 and 7, and
-// the expected activity indicators of Observations for that report are:
-//
-// (window size)            active for event codes
-// ------------------------------------------------------
-// (1)                           1, 2, 3, 4
-// (7)                           1, 2, 3, 4
-//
-// TODO(ninai): remove duplicate test when the duplicate functions are removed.
-TEST_F(UniqueActivesNoiseFreeEventAggregatorTest, Run) {
-  auto day_index = CurrentDayIndex();
-
-  // Form expected Observations for the 1 day of logging.
-  ExpectedUniqueActivesObservations expected_obs = MakeNullExpectedUniqueActivesObservations(
-      logger::testing::unique_actives_noise_free::kExpectedAggregationParams, day_index);
-  const auto& expected_id =
-      logger::testing::unique_actives_noise_free::kEventsOccurredMetricReportId;
-  expected_obs[{expected_id, day_index}] = {{1, {false, true, true, true, true}},
-                                            {7, {false, true, true, true, true}}};
-
-  event_aggregator_->Start(std::move(test_clock_));
-  // Trigger the initial call to DoScheduledTasks and wait for it to have completed.
-  TriggerAndWaitForDoScheduledTasks();
-
-  // Generate some events.
-  for (uint32_t event_code = 1;
-       event_code <
-       logger::testing::unique_actives_noise_free::kExpectedAggregationParams.num_event_codes.at(
-           expected_id);
-       event_code++) {
-    EXPECT_EQ(kOK, AddUniqueActivesEvent(expected_id, day_index, event_code));
-  }
-  // Advance |test_clock_| by 1 day.
-  AdvanceClock(kDay);
-  // Clear the FakeObservationStore.
-  ResetObservationStore();
-
-  // Trigger another iteration of the call to DoScheduledTasks and wait for it to have completed.
-  TriggerAndWaitForDoScheduledTasks();
-
-  // Check the generated Observations against the expectation.
-  EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs, observation_store_.get(),
-                                             update_recipient_.get()));
 }
 
 // Tests that the LocalAggregateStore is updated as expected when
@@ -1191,86 +1140,4 @@ TEST_F(PerDeviceHistogramEventAggregatorTest, LogEvents) {
     AdvanceClock(kDay);
   }
 }
-
-// Starts the worker thread, and destructs the EventAggregator without
-// explicitly shutting down the worker thread. Checks that the shutdown flag
-// and worker thread are in the expected states before and after the thread is
-// started.
-//
-// TODO(ninai): remove duplicate test when the duplicate functions are removed.
-TEST_F(EventAggregatorWorkerTest, StartWorkerThread) {
-  EXPECT_TRUE(in_shutdown_state());
-  event_aggregator_->Start(std::move(test_clock_));
-  EXPECT_TRUE(in_run_state());
-}
-
-// Starts the worker thread, shuts down the worker thread, and destructs the
-// EventAggregator. Checks that the shutdown flag and worker thread are in the
-// expected states.
-//
-// TODO(ninai): remove duplicate test when the duplicate functions are removed.
-TEST_F(EventAggregatorWorkerTest, StartAndShutDownWorkerThread) {
-  EXPECT_TRUE(in_shutdown_state());
-  event_aggregator_->Start(std::move(test_clock_));
-  EXPECT_TRUE(in_run_state());
-  ShutDownWorkerThread();
-  EXPECT_TRUE(in_shutdown_state());
-}
-
-// Starts the worker thread and immediately shuts it down. Checks that the
-// LocalAggregateStore was backed up during shutdown.
-//
-// TODO(ninai): remove duplicate test when the duplicate functions are removed.
-TEST_F(EventAggregatorWorkerTest, BackUpBeforeShutdown) {
-  event_aggregator_->Start(std::move(test_clock_));
-  ShutDownWorkerThread();
-  EXPECT_EQ(1, local_aggregate_proto_store_->write_count_);
-}
-
-// Starts the worker thread and calls
-// EventAggregator::UpdateAggregationConfigs() on the main thread.
-//
-// TODO(ninai): remove duplicate test when the duplicate functions are removed.
-TEST_F(EventAggregatorWorkerTest, UpdateAggregationConfigs) {
-  event_aggregator_->Start(std::move(test_clock_));
-  // Provide the EventAggregator with the all_report_types registry.
-  auto project_context = GetTestProject(logger::testing::all_report_types::kCobaltRegistryBase64);
-  EXPECT_EQ(kOK, event_aggregator_->UpdateAggregationConfigs(*project_context));
-  // Check that the number of key-value pairs in the LocalAggregateStore is
-  // now equal to the number of locally aggregated reports in the
-  // all_report_types registry.
-  EXPECT_EQ(logger::testing::all_report_types::kExpectedAggregationParams.metric_report_ids.size(),
-            CopyLocalAggregateStore().by_report_key().size());
-}
-
-// Starts the worker thread, provides a ProjectContext, logs some events, and
-// shuts down the worker thread. Checks that the LocalAggregateStore was
-// backed up at least once during the lifetime of the worker thread.
-//
-// TODO(ninai): remove duplicate test when the duplicate functions are removed.
-TEST_F(EventAggregatorWorkerTest, LogEvents) {
-  auto day_index = CurrentDayIndex();
-  event_aggregator_->Start(std::move(test_clock_));
-  // Provide the EventAggregator with the all_report_types registry.
-  std::shared_ptr<ProjectContext> project_context =
-      GetTestProject(logger::testing::all_report_types::kCobaltRegistryBase64);
-  EXPECT_EQ(kOK, event_aggregator_->UpdateAggregationConfigs(*project_context));
-  // // Adds some events to the local aggregations.
-  LoggedActivity logged_activity;
-  EXPECT_EQ(kOK, AddUniqueActivesEvent(
-                     project_context, logger::testing::all_report_types::kDeviceBootsMetricReportId,
-                     day_index, 0u, &logged_activity));
-  EXPECT_EQ(kOK,
-            AddUniqueActivesEvent(project_context,
-                                  logger::testing::all_report_types::kFeaturesActiveMetricReportId,
-                                  day_index, 4u, &logged_activity));
-  EXPECT_EQ(kOK,
-            AddUniqueActivesEvent(project_context,
-                                  logger::testing::all_report_types::kEventsOccurredMetricReportId,
-                                  day_index, 1u, &logged_activity));
-  EXPECT_TRUE(CheckUniqueActivesAggregates(logged_activity, day_index));
-  ShutDownWorkerThread();
-  EXPECT_GE(local_aggregate_proto_store_->write_count_, 1);
-}
-
 }  // namespace cobalt::local_aggregation

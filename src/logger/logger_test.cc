@@ -34,8 +34,8 @@ using ::google::protobuf::util::MessageDifferencer;
 
 namespace cobalt::logger {
 
+using local_aggregation::EventAggregator;
 using local_aggregation::EventAggregatorManager;
-using local_aggregation::TestEventAggregatorManager;
 using system_data::ClientSecret;
 using system_data::SystemDataInterface;
 using testing::CheckNumericEventObservations;
