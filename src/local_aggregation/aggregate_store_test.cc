@@ -192,6 +192,22 @@ class AggregateStoreTest : public ::testing::Test {
                                                            final_day_index_local);
   }
 
+  bool IsReportInStore(uint32_t customer_id, uint32_t project_id, uint32_t metric_id,
+                       uint32_t report_id) {
+    std::string key;
+    ReportAggregationKey key_data;
+    key_data.set_customer_id(customer_id);
+    key_data.set_project_id(project_id);
+    key_data.set_metric_id(metric_id);
+    key_data.set_report_id(report_id);
+    SerializeToBase64(key_data, &key);
+
+    auto locked = event_aggregator_->aggregate_store_->protected_aggregate_store_.lock();
+    return locked->local_aggregate_store.by_report_key().count(key) > 0;
+  }
+
+  AggregateStore* GetAggregateStore() { return event_aggregator_->aggregate_store_.get(); }
+
   Status GarbageCollect(uint32_t day_index_utc, uint32_t day_index_local = 0u) {
     return event_aggregator_->aggregate_store_->GarbageCollect(day_index_utc, day_index_local);
   }
@@ -943,6 +959,48 @@ TEST_F(AggregateStoreTest, MaybeUpgradeObservationHistoryStoreUnsupported) {
   auto store = MakeNewObservationHistoryStore(kFutureVersion);
   ASSERT_EQ(kFutureVersion, store.version());
   EXPECT_EQ(kInvalidArguments, MaybeUpgradeObservationHistoryStore(&store));
+}
+
+// MaybeInsertReportConfig successfully updates the store.
+TEST_F(AggregateStoreTest, MaybeInsertReportConfig) {
+  auto project_context = GetTestProject(logger::testing::unique_actives::kCobaltRegistryBase64);
+  auto project = project_context->project();
+  const MetricDefinition& metric = project_context->metrics()[0];
+  const ReportDefinition& report = metric.reports()[0];
+
+  EXPECT_FALSE(
+      IsReportInStore(project.customer_id(), project.project_id(), metric.id(), report.id()));
+  ASSERT_EQ(kOK, GetAggregateStore()->MaybeInsertReportConfig(*project_context, metric, report));
+  EXPECT_TRUE(
+      IsReportInStore(project.customer_id(), project.project_id(), metric.id(), report.id()));
+}
+
+// MaybeInsertReportConfig returns kOK when the same config is inserted twice.
+TEST_F(AggregateStoreTest, MaybeInsertReportConfigTwice) {
+  auto project_context = GetTestProject(logger::testing::unique_actives::kCobaltRegistryBase64);
+  auto project = project_context->project();
+  const MetricDefinition& metric = project_context->metrics()[0];
+  const ReportDefinition& report = metric.reports()[0];
+
+  EXPECT_FALSE(
+      IsReportInStore(project.customer_id(), project.project_id(), metric.id(), report.id()));
+  ASSERT_EQ(kOK, GetAggregateStore()->MaybeInsertReportConfig(*project_context, metric, report));
+  ASSERT_EQ(kOK, GetAggregateStore()->MaybeInsertReportConfig(*project_context, metric, report));
+  EXPECT_TRUE(
+      IsReportInStore(project.customer_id(), project.project_id(), metric.id(), report.id()));
+}
+
+// MaybeInsertReportConfig fails due to the fact that the given report does not have a aggregation.
+TEST_F(AggregateStoreTest, MaybeInsertReportConfigFail) {
+  auto project_context = GetTestProject(logger::testing::all_report_types::kCobaltRegistryBase64);
+  auto project = project_context->project();
+  const MetricDefinition& metric = project_context->metrics()[0];
+  const ReportDefinition& report = metric.reports()[0];
+
+  EXPECT_FALSE(
+      IsReportInStore(project.customer_id(), project.project_id(), metric.id(), report.id()));
+  ASSERT_EQ(kInvalidArguments,
+            GetAggregateStore()->MaybeInsertReportConfig(*project_context, metric, report));
 }
 
 // Tests that EventAggregator::GenerateObservations() returns a positive
