@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bc8b9cb0_61207c07",
+        "filename": "src/local_aggregation/aggregate_store_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-21T23:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce1c07e7_1c1f5622",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 29
+      },
+      "revId": "b53fe06dfa291ec14043ca7270493262e7faa1da",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42853170_811a59d9",
         "filename": "src/local_aggregation/aggregate_store_test.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "b53fe06dfa291ec14043ca7270493262e7faa1da",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb31982_7740969b",
+        "filename": "src/local_aggregation/aggregate_store_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-21T23:48:28Z",
+      "side": 1,
+      "message": "This works with any metric, so it does not matter which metric/report we use. Ideally I would want to move away from using the registries for the very small unit tests (like this one) but wanted to be consistent with the rest of the file for now.",
+      "parentUuid": "42853170_811a59d9",
+      "range": {
+        "startLine": 968,
+        "startChar": 2,
+        "endLine": 969,
+        "endChar": 55
+      },
+      "revId": "b53fe06dfa291ec14043ca7270493262e7faa1da",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
