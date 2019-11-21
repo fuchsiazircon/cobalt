@@ -17,6 +17,7 @@
 #include "src/lib/util/datetime_util.h"
 #include "src/lib/util/encrypted_message_util.h"
 #include "src/local_aggregation/event_aggregator.h"
+#include "src/local_aggregation/event_aggregator_mgr.h"
 #include "src/logger/encoder.h"
 #include "src/logger/logger_test_utils.h"
 #include "src/logger/project_context.h"
@@ -33,19 +34,14 @@ using ::google::protobuf::RepeatedField;
 using ::google::protobuf::util::MessageDifferencer;
 #endif
 
-namespace cobalt {
+namespace cobalt::logger {
 
 using config::PackEventCodes;
+using internal::EventLogger;
 using local_aggregation::EventAggregator;
+using local_aggregation::EventAggregatorManager;
 using system_data::ClientSecret;
 using system_data::SystemDataInterface;
-using util::EncryptedMessageMaker;
-using util::IncrementingSystemClock;
-using util::TimeToDayIndex;
-
-namespace logger {
-
-using internal::EventLogger;
 using testing::CheckNumericEventObservations;
 using testing::CheckUniqueActivesObservations;
 using testing::ExpectedAggregationParams;
@@ -59,6 +55,9 @@ using testing::GetTestProject;
 using testing::MakeNullExpectedUniqueActivesObservations;
 using testing::MockConsistentProtoStore;
 using testing::TestUpdateRecipient;
+using util::EncryptedMessageMaker;
+using util::IncrementingSystemClock;
+using util::TimeToDayIndex;
 
 namespace {
 // Number of seconds in a day
@@ -96,22 +95,23 @@ class EventLoggersTest : public ::testing::Test {
     local_aggregate_proto_store_ =
         std::make_unique<MockConsistentProtoStore>(kAggregateStoreFilename);
     obs_history_proto_store_ = std::make_unique<MockConsistentProtoStore>(kObsHistoryFilename);
-    event_aggregator_ = std::make_unique<EventAggregator>(encoder_.get(), observation_writer_.get(),
-                                                          local_aggregate_proto_store_.get(),
-                                                          obs_history_proto_store_.get());
+    event_aggregator_mgr_ = std::make_unique<EventAggregatorManager>(
+        encoder_.get(), observation_writer_.get(), local_aggregate_proto_store_.get(),
+        obs_history_proto_store_.get());
     // Create a mock clock which does not increment by default when called.
     // Set the time to 1 year after the start of Unix time so that the start
     // date of any aggregation window falls after the start of time.
     mock_clock_ = std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
     mock_clock_->set_time(std::chrono::system_clock::time_point(std::chrono::seconds(kYear)));
     project_context_ = GetTestProject(registry_base64);
-    event_aggregator_->UpdateAggregationConfigs(*project_context_);
-    logger_ = std::make_unique<EventLoggerClass>(encoder_.get(), event_aggregator_.get(),
+    event_aggregator_mgr_->GetEventAggregator()->UpdateAggregationConfigs(*project_context_);
+    logger_ = std::make_unique<EventLoggerClass>(encoder_.get(),
+                                                 event_aggregator_mgr_->GetEventAggregator(),
                                                  observation_writer_.get(), system_data_.get());
   }
 
   void TearDown() override {
-    event_aggregator_.reset();
+    event_aggregator_mgr_.reset();
     logger_.reset();
   }
 
@@ -136,7 +136,7 @@ class EventLoggersTest : public ::testing::Test {
   }
 
   Status GenerateAggregatedObservations(uint32_t day_index) {
-    return event_aggregator_->GenerateObservationsNoWorker(day_index);
+    return event_aggregator_mgr_->aggregate_store_->GenerateObservations(day_index);
   }
 
   Status LogEvent(uint32_t metric_id, uint32_t event_code) {
@@ -259,7 +259,7 @@ class EventLoggersTest : public ::testing::Test {
   }
 
   std::unique_ptr<internal::EventLogger> logger_;
-  std::unique_ptr<EventAggregator> event_aggregator_;
+  std::unique_ptr<EventAggregatorManager> event_aggregator_mgr_;
   std::unique_ptr<ObservationWriter> observation_writer_;
   std::unique_ptr<FakeObservationStore> observation_store_;
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
@@ -303,7 +303,7 @@ class UniqueActivesLoggerTest : public OccurrenceEventLoggerTest {
   }
 
   Status GarbageCollectAggregateStore(uint32_t day_index) {
-    return event_aggregator_->aggregate_store_->GarbageCollect(day_index);
+    return event_aggregator_mgr_->aggregate_store_->GarbageCollect(day_index);
   }
 };
 
@@ -1613,5 +1613,4 @@ TEST_F(EventLoggersAddEventTest, MemoryUsagePerDeviceHistogramAddToEventAggregat
 }
 
 }  // namespace internal
-}  // namespace logger
-}  // namespace cobalt
+}  // namespace cobalt::logger
