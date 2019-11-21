@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb49f990_ccc5031d",
+        "filename": "src/observation_store/observation_store.cc",
+        "patchSetId": 92
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-21T19:09:19Z",
+      "side": 1,
+      "message": "I have a few problems with this function:\n\n(1) It doesn\u0027t need to be a static member function. Why not just make it a top-level utility function?\n(2) There is no comment in the .h file saying why one would invoke this rather than just observation.ByteSizeLong();\n(a) Is it supposed to be more efficient or more accurate?\n(3) There is no comment in the .h file indicating that this will return max size_t with other variants.\n(4) Do we really need this function? Could callers just invoke observation.ByteSizeLong()\n(5) Is this method supposed to be efficient? If so we should be using GetCachedSize() maybe. But maybe its better for callers to just invoke GetCachedSize().",
+      "range": {
+        "startLine": 72,
+        "startChar": 41,
+        "endLine": 72,
+        "endChar": 62
+      },
+      "revId": "8fbe454755c425ff865c3c66d88ff6da2847147b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5dd1b64_c71bbb4f",
+        "filename": "src/observation_store/observation_store.h",
+        "patchSetId": 92
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-21T19:09:19Z",
+      "side": 1,
+      "message": "Comment please. Why would I use this rather than the protocol buffer API?",
+      "range": {
+        "startLine": 118,
+        "startChar": 18,
+        "endLine": 118,
+        "endChar": 40
+      },
+      "revId": "8fbe454755c425ff865c3c66d88ff6da2847147b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
