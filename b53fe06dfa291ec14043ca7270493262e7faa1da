@@ -117,6 +117,30 @@
       "revId": "b53fe06dfa291ec14043ca7270493262e7faa1da",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b98eccca_6efe600b",
+        "filename": "src/local_aggregation/aggregate_store_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-11-22T00:31:35Z",
+      "side": 1,
+      "message": "The difference is the registry. This is why I have the comment. I would usually want to add methods GetUniqueActivesMetric() and GetNonLocallyAggregatedMetric(). Would that be helpful?",
+      "parentUuid": "75feda76_a339530f",
+      "range": {
+        "startLine": 968,
+        "startChar": 2,
+        "endLine": 969,
+        "endChar": 55
+      },
+      "revId": "b53fe06dfa291ec14043ca7270493262e7faa1da",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
