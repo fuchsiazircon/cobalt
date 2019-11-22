@@ -141,6 +141,30 @@
       "revId": "b53fe06dfa291ec14043ca7270493262e7faa1da",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed042e84_5dde6f50",
+        "filename": "src/local_aggregation/aggregate_store_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-22T00:35:58Z",
+      "side": 1,
+      "message": "Yes, that would make these tests easier to understand. \n\nWhen you implement those methods, though, I again think it\u0027s better to use the name of the metric/report than its index, because the index is more likely to change if someone modifies the test registry. (Or avoid using the test registry and define a proto inline instead)",
+      "parentUuid": "b98eccca_6efe600b",
+      "range": {
+        "startLine": 968,
+        "startChar": 2,
+        "endLine": 969,
+        "endChar": 55
+      },
+      "revId": "b53fe06dfa291ec14043ca7270493262e7faa1da",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
