@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b689957_eb42cf76",
+        "filename": "src/core/cobalt_core.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-25T22:30:43Z",
+      "side": 1,
+      "message": "It will make the name \"Cobalt Core\" ambiguous if this is called CobaltCore. (\"Cobalt Core\" is also the name of a code repo.) I\u0027d like us to think a bit about other names. Are you aware of what other methods this might have in the future? Similarly, if you had to give a two sentence description about the future goals of this object, what would you say?",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "ad4aae40067019a45811e1ab5f1140e36faa0cca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d99e446e_106019bd",
+        "filename": "src/core/cobalt_core.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-25T22:30:43Z",
+      "side": 1,
+      "message": "The convention that I have always used with Cobalt code is that \"MakeFoo\" returns a Foo and \"NewFoo\" returns a pointer to a Foo on the heap. So I would call this NewLogger().",
+      "range": {
+        "startLine": 39,
+        "startChar": 34,
+        "endLine": 39,
+        "endChar": 39
+      },
+      "revId": "ad4aae40067019a45811e1ab5f1140e36faa0cca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
