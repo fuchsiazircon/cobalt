@@ -29,6 +29,8 @@ source_set("aggregation_utils") {
   ]
 
   public_deps = [
+    "$cobalt_root/src:logging",
+    "$cobalt_root/src/logger:status",
     "$cobalt_root/src/registry:cobalt_registry_proto",
   ]
 
@@ -138,6 +140,7 @@ source_set("event_aggregator_test") {
   public_deps = [
     ":aggregation_utils",
     ":event_aggregator",
+    ":event_aggregator_mgr",
     "$cobalt_root/src/logger:logger_test_utils",
     "$cobalt_root/src/logger:testing_constants",
     "//third_party/googletest:gtest",
@@ -152,7 +155,7 @@ source_set("aggregate_store_test") {
   public_deps = [
     ":aggregate_store",
     ":aggregation_utils",
-    ":event_aggregator",
+    ":event_aggregator_mgr",
     "$cobalt_root/src/logger:logger_test_utils",
     "$cobalt_root/src/logger:testing_constants",
     "//third_party/googletest:gtest",
