@@ -39,7 +39,7 @@ TEST(Base64Test, RegexEncode) {
   // Encode
   std::vector<byte> data = {0, 1, 2, 3, 4, 5, 6, 255, 254, 253, 252, 251, 250};
   std::string data_str(data.begin(), data.end());
-  std::string encoded;
+  std::string encoded = "";
   EXPECT_TRUE(RegexEncode(data_str, &encoded));
 
   EXPECT_EQ(std::string("AAECAwQFBv/_/fz7_g=="), encoded);
