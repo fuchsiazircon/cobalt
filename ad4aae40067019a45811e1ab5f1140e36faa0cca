@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "afbd8e28_a4c8066f",
+        "filename": "src/core/cobalt_core.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-26T21:45:59Z",
+      "side": 1,
+      "message": "My favorites of the ones we have listed are CobaltService and CobaltSystem.",
+      "parentUuid": "c6136d16_63059454",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "ad4aae40067019a45811e1ab5f1140e36faa0cca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d99e446e_106019bd",
         "filename": "src/core/cobalt_core.h",
         "patchSetId": 58
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "This convention always confuses me, because make_unique returns a unique_ptr. But, yeah, I can change it.",
       "parentUuid": "d99e446e_106019bd",
+      "range": {
+        "startLine": 39,
+        "startChar": 34,
+        "endLine": 39,
+        "endChar": 39
+      },
+      "revId": "ad4aae40067019a45811e1ab5f1140e36faa0cca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbd4dce7_affd25a3",
+        "filename": "src/core/cobalt_core.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-26T21:45:59Z",
+      "side": 1,
+      "message": "\u003e This convention always confuses me,\n\nOh OK, well I don\u0027t mind if we change the convention. Do you like the idea of having *some* convention that distinguishes between those two cases?\n\n\u003e because make_unique returns a unique_ptr. \n\nBut make_unique returns a uniqe_ptr by value, not a pointer to a unique_ptr on the heap. (OK that argument is a little weak.)\n\nBut, yeah, I can change it.",
+      "parentUuid": "372cda45_21d4de3a",
       "range": {
         "startLine": 39,
         "startChar": 34,
