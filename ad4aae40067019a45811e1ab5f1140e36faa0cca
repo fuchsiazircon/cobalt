@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eeadc94a_6c86d8f5",
+        "filename": "src/core/cobalt_core.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-11-26T15:21:11Z",
+      "side": 1,
+      "message": "Here are some possible names:\n\nCobaltSystem\nCobaltChassis\nCobaltCabinet\nCobaltMotherBoard (Not really)",
+      "parentUuid": "0b689957_eb42cf76",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "ad4aae40067019a45811e1ab5f1140e36faa0cca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d99e446e_106019bd",
         "filename": "src/core/cobalt_core.h",
         "patchSetId": 58
