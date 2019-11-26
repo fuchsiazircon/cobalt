@@ -192,6 +192,7 @@ func (so *sourceOutputter) writeIntBuckets(buckets *config.IntegerBuckets, name 
 		so.writeLine("")
 	}
 
+
 	exponential := buckets.GetExponential()
 	if exponential != nil {
 		so.writeCommentFmt("Exponential bucket constants for %s", strings.Join(name, " "))

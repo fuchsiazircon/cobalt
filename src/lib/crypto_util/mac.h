@@ -12,9 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#ifndef COBALT_SRC_LIB_CRYPTO_UTIL_MAC_H_
-#define COBALT_SRC_LIB_CRYPTO_UTIL_MAC_H_
-
 #include <cstddef>
 
 #include "src/lib/crypto_util/types.h"
@@ -39,5 +36,3 @@ bool HMAC(const byte *key, size_t key_len, const byte *data, size_t data_len, by
 }  // namespace crypto
 
 }  // namespace cobalt
-
-#endif  // COBALT_SRC_LIB_CRYPTO_UTIL_MAC_H_
