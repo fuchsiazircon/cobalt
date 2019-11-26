@@ -29,17 +29,8 @@ class RealLoggerFactory;
 
 }  // namespace internal
 
-// Forward declaration used for friend tests. These will be removed once the
-// tests are moved to using mocks rather than private methods.
-// TODO(ninai): remove these
-namespace logger {
-
-class UniqueActivesLoggerTest;
-class TestEventAggregator;
-
-}  // namespace logger
-
 namespace local_aggregation {
+
 
 // The EventAggregator manages the Loggers' interactions with the local aggregation.
 //
