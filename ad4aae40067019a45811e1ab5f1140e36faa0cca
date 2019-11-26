@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c6136d16_63059454",
+        "filename": "src/core/cobalt_core.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-11-26T21:32:32Z",
+      "side": 1,
+      "message": "A few other names that come to mind:\n\nCobaltClient\nCobaltService\nCobaltManager",
+      "parentUuid": "eeadc94a_6c86d8f5",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "ad4aae40067019a45811e1ab5f1140e36faa0cca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d99e446e_106019bd",
         "filename": "src/core/cobalt_core.h",
         "patchSetId": 58
@@ -60,6 +84,30 @@
       "writtenOn": "2019-11-25T22:30:43Z",
       "side": 1,
       "message": "The convention that I have always used with Cobalt code is that \"MakeFoo\" returns a Foo and \"NewFoo\" returns a pointer to a Foo on the heap. So I would call this NewLogger().",
+      "range": {
+        "startLine": 39,
+        "startChar": 34,
+        "endLine": 39,
+        "endChar": 39
+      },
+      "revId": "ad4aae40067019a45811e1ab5f1140e36faa0cca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "372cda45_21d4de3a",
+        "filename": "src/core/cobalt_core.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-11-26T21:32:32Z",
+      "side": 1,
+      "message": "This convention always confuses me, because make_unique returns a unique_ptr. But, yeah, I can change it.",
+      "parentUuid": "d99e446e_106019bd",
       "range": {
         "startLine": 39,
         "startChar": 34,
