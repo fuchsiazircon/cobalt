@@ -3,9 +3,9 @@
 # found in the LICENSE file.
 
 static_library("crypto_util") {
-  sources = [
-    "base64.cc",
-    "base64.h",
+sources = [
+"base64.cc",
+"base64.h",
     "cipher.cc",
     "cipher.h",
     "errors.cc",
