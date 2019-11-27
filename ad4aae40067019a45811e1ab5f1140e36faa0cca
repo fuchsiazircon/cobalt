@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "96e7c104_377ba52d",
+        "filename": "src/core/cobalt_core.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-27T20:31:02Z",
+      "side": 1,
+      "message": "Of the ones listed, my vote would be for something like CobaltService or CobaltSystem, with a slight preference for the former. But I\u0027m also fine with calling this CobaltCore. I think the repo is technically just called Cobalt, we just colloquially refer to it as the Cobalt Core repo. But I also don\u0027t have a problem with the repo and this object sharing the same name, as I consider this class to be the primary class that any user of this repo will need to use.",
+      "parentUuid": "afbd8e28_a4c8066f",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "ad4aae40067019a45811e1ab5f1140e36faa0cca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d99e446e_106019bd",
         "filename": "src/core/cobalt_core.h",
         "patchSetId": 58
@@ -161,6 +185,53 @@
         "startChar": 34,
         "endLine": 39,
         "endChar": 39
+      },
+      "revId": "ad4aae40067019a45811e1ab5f1140e36faa0cca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72e46917_3aa6ca0e",
+        "filename": "src/core/cobalt_core.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-27T20:31:02Z",
+      "side": 1,
+      "message": "I think make_unique fits the convention perfectly. It returns an object to be used directly by the caller, just like when MakeFoo returns Foo. The fact that this object is wrapped in a unique_ptr is irrelevant. But I don\u0027t have concerns either way with this, just adding my experience.",
+      "parentUuid": "cbd4dce7_affd25a3",
+      "range": {
+        "startLine": 39,
+        "startChar": 34,
+        "endLine": 39,
+        "endChar": 39
+      },
+      "revId": "ad4aae40067019a45811e1ab5f1140e36faa0cca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37815f58_6325c7df",
+        "filename": "src/core/cobalt_core.h",
+        "patchSetId": 58
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-27T20:31:02Z",
+      "side": 1,
+      "message": "Should this instead return a LoggerInterface? Then we can control access to the Logger, only making the LoggerInterface visible outside of the Cobalt Core repo. And testing could be easier too, as we can create a FakeLogger that implements the LoggerInterface.",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 32
       },
       "revId": "ad4aae40067019a45811e1ab5f1140e36faa0cca",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",

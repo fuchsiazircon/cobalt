@@ -98,6 +98,30 @@
     },
     {
       "key": {
+        "uuid": "6a651552_8496c5a9",
+        "filename": "src/core/cobalt_config.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-27T20:31:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "971f2b6c_2fa1d73f",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "ac84a1eee0b904c172324f126600c884215f9191",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35cdf111_26277790",
         "filename": "src/core/cobalt_config.h",
         "patchSetId": 53
@@ -143,6 +167,30 @@
       "revId": "ac84a1eee0b904c172324f126600c884215f9191",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "523e6a2d_3307918f",
+        "filename": "src/core/cobalt_config.h",
+        "patchSetId": 53
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-11-27T20:31:02Z",
+      "side": 1,
+      "message": "Everything in this file still needs comments.",
+      "parentUuid": "b7b5062b_0d1614ab",
+      "range": {
+        "startLine": 26,
+        "startChar": 53,
+        "endLine": 26,
+        "endChar": 69
+      },
+      "revId": "ac84a1eee0b904c172324f126600c884215f9191",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     },
     {
       "key": {
