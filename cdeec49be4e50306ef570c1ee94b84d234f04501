@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30b08aae_edac673f",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-28T02:15:24Z",
+      "side": 1,
+      "message": "Yet another nit: \"UpdateAggregate\" sounds like a better fit to me, or \"UpdateNumericAggregate\" (since the implementation returns an error status if the bucket doesn\u0027t have a numeric aggregate)",
+      "range": {
+        "startLine": 102,
+        "startChar": 17,
+        "endLine": 102,
+        "endChar": 34
+      },
+      "revId": "cdeec49be4e50306ef570c1ee94b84d234f04501",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7985afd7_496627cb",
+        "filename": "src/local_aggregation/aggregate_store_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-28T02:15:24Z",
+      "side": 1,
+      "message": "-\u003e test_per_device_numeric_stats_report",
+      "range": {
+        "startLine": 160,
+        "startChar": 37,
+        "endLine": 160,
+        "endChar": 69
+      },
+      "revId": "cdeec49be4e50306ef570c1ee94b84d234f04501",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c5e4a81_2b920115",
+        "filename": "src/local_aggregation/aggregate_store_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-28T02:15:24Z",
+      "side": 1,
+      "message": "Here I also wonder if you might want to use std::optional\u003cint64_t\u003e as the return type, since \"0 was logged\" has a different meaning from \"nothing was logged\" (at least for the MIN aggregation type). It looks like all your current tests are fine, but this would be useful for a wider set of possible tests if those two cases gave different return values.\n\n(If you decide not to do this, you probably want to change the return type to int64_t to match the type of the aggregates)",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 327,
+        "endChar": 39
+      },
+      "revId": "cdeec49be4e50306ef570c1ee94b84d234f04501",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bec1e351_1c17f76f",
+        "filename": "src/local_aggregation/aggregation_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-11-28T02:15:24Z",
+      "side": 1,
+      "message": "Another possibility is to combine these two arguments into a std::optional\u003cint64_t\u003e: https://en.cppreference.com/w/cpp/utility/optional.",
+      "range": {
+        "startLine": 30,
+        "startChar": 64,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "cdeec49be4e50306ef570c1ee94b84d234f04501",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
