@@ -36,9 +36,9 @@ SKIP_LINT_DIRS = [
 # passed an encoding type to return a string, otherwise it returns a bytes type.
 def _run_command(*command):
   if sys.version_info >= (3, 6):
-    return subprocess.check_output(command, stderr=DEVNULL, encoding="UTF-8")
+    return subprocess.check_output(command, stderr=DEVNULL, encoding="UTF-8").strip()
   else:
-    return subprocess.check_output(command, stderr=DEVNULL)
+    return subprocess.check_output(command, stderr=DEVNULL).strip()
 
 
 # Given a directory's parent path and name, returns a boolean indicating whether
