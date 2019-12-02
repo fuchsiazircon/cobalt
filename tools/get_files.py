@@ -62,10 +62,10 @@ def _get_diff_base():
   except subprocess.CalledProcessError:
     upstream = 'origin/master'
   local_commit = _run_command(
-      'git', 'rev-list', 'HEAD', '^' + upstream).split('\n')[-1]
+      'git', 'rev-list', 'HEAD', '^' + upstream).strip().split('\n')[-1]
   if not local_commit:
     return 'HEAD'
-  return _run_command('git', 'rev-parse', local_commit + '^')
+  return _run_command('git', 'rev-parse', local_commit + '^').strip()
 
 
 # Get the source files that have been modified in this branch. By default this
