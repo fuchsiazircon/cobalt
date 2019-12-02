@@ -67,7 +67,8 @@ class EventAggregatorManager {
       std::chrono::seconds generate_obs_interval = kDefaultGenerateObsInterval,
       std::chrono::seconds gc_interval = kDefaultGCInterval);
 
-  EventAggregatorManager(const CobaltConfig& cfg, const logger::Encoder* encoder,
+  EventAggregatorManager(const CobaltConfig& cfg, util::FileSystem* fs,
+                         const logger::Encoder* encoder,
                          const logger::ObservationWriter* observation_writer);
 
   // Starts the worker thread.

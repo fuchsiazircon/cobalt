@@ -32,16 +32,16 @@ EventAggregatorManager::EventAggregatorManager(const logger::Encoder* encoder,
       backfill_days, aggregate_backup_interval, generate_obs_interval, gc_interval);
 }
 
-EventAggregatorManager::EventAggregatorManager(const CobaltConfig& cfg,
+EventAggregatorManager::EventAggregatorManager(const CobaltConfig& cfg, util::FileSystem* fs,
                                                const logger::Encoder* encoder,
                                                const logger::ObservationWriter* observation_writer)
     : encoder_(encoder),
       observation_writer_(observation_writer),
       backfill_days_(cfg.local_aggregation_backfill_days),
       owned_local_aggregate_proto_store_(
-          new ConsistentProtoStore(cfg.local_aggregate_proto_store_path, cfg.make_file_system())),
+          new ConsistentProtoStore(cfg.local_aggregate_proto_store_path, fs)),
       owned_obs_history_proto_store_(
-          new ConsistentProtoStore(cfg.obs_history_proto_store_path, cfg.make_file_system())) {
+          new ConsistentProtoStore(cfg.obs_history_proto_store_path, fs)) {
   Reset();
 }
 

@@ -24,7 +24,7 @@ class ConsistentProtoStore {
   //
   // |filename| the fully qualified path of the file to store data in.
   // |fs| is used for detecting the presence of, renaming, and deleting files.
-  explicit ConsistentProtoStore(std::string filename, std::unique_ptr<FileSystem> fs);
+  explicit ConsistentProtoStore(std::string filename, FileSystem *fs);
 
   virtual ~ConsistentProtoStore() = default;
 
@@ -59,7 +59,7 @@ class ConsistentProtoStore {
   // read instead of primary_file_.
   const std::string override_file_;
 
-  std::unique_ptr<FileSystem> fs_;
+  FileSystem *fs_;
 };
 
 }  // namespace util
