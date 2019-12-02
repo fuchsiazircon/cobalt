@@ -8,6 +8,7 @@
 
 #include "src/lib/util/consistent_proto_store_test.pb.h"
 #include "src/lib/util/posix_file_system.h"
+#include "third_party/cobalt/src/lib/util/posix_file_system.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
 
 namespace cobalt::util {
@@ -30,7 +31,7 @@ std::string GetTestDirName(const std::string &base) {
 class TestConsistentProtoStore : public ConsistentProtoStore {
  public:
   explicit TestConsistentProtoStore(const std::string &filename)
-      : ConsistentProtoStore(filename, std::make_unique<PosixFileSystem>()),
+      : ConsistentProtoStore(filename, &fs_),
         fail_write_tmp_(false),
         fail_move_tmp_(false),
         fail_delete_primary_(false),
@@ -76,6 +77,7 @@ class TestConsistentProtoStore : public ConsistentProtoStore {
     return ConsistentProtoStore::MoveOverrideToPrimary();
   }
 
+  PosixFileSystem fs_;
   bool fail_write_tmp_;
   bool fail_move_tmp_;
   bool fail_delete_primary_;
