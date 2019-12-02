@@ -46,6 +46,30 @@
       "revId": "e37eb1c518da12610715e84aa3d8b0476aead6b3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2fb7634_c62c8297",
+        "filename": "tools/get_files.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-12-02T21:39:12Z",
+      "side": 1,
+      "message": "Actually. I\u0027ve decided to move the strips to the callsites, to keep the _run_command consistent.",
+      "parentUuid": "9056e2ee_197c05ca",
+      "range": {
+        "startLine": 41,
+        "startChar": 22,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "e37eb1c518da12610715e84aa3d8b0476aead6b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
