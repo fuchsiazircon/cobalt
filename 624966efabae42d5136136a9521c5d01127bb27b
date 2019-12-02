@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f984d00d_64c32740",
+        "filename": "src/local_aggregation/aggregation_utils_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-12-02T20:54:53Z",
+      "side": 1,
+      "message": "I was trying to mimic the enum capitalization but am happy to change it.",
+      "parentUuid": "d4950a36_fb7bc029",
+      "range": {
+        "startLine": 30,
+        "startChar": 27,
+        "endLine": 30,
+        "endChar": 61
+      },
+      "revId": "624966efabae42d5136136a9521c5d01127bb27b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "710816a5_534c85d3",
         "filename": "src/local_aggregation/aggregation_utils_test.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "976a858c_e030230b",
+        "filename": "src/local_aggregation/aggregation_utils_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-12-02T20:54:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "710816a5_534c85d3",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "624966efabae42d5136136a9521c5d01127bb27b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f279531_8fce76e0",
         "filename": "src/local_aggregation/aggregation_utils_test.cc",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "624966efabae42d5136136a9521c5d01127bb27b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c6d0bd_d928ce80",
+        "filename": "src/local_aggregation/aggregation_utils_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-12-02T20:54:53Z",
+      "side": 1,
+      "message": "I removed the BadValue tests because of the optional argument.",
+      "parentUuid": "2f279531_8fce76e0",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 83
+      },
+      "revId": "624966efabae42d5136136a9521c5d01127bb27b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
