@@ -43,50 +43,58 @@ pub enum TheOtherMetricNameMetricDimension0 {
 // Alias for event groups (Metric Dimension The First Group) which has the same event codes
 pub type EventGroupsMetricDimensionTheFirstGroup = TheOtherMetricNameMetricDimension0;
 
-// Enum for event groups (Metric Dimension A second group)
+// Enum for global (Metric Dimension A second group)
 #[derive(Clone, Copy, PartialEq, PartialOrd, Eq, Ord, Debug, Hash)]
-pub enum EventGroupsMetricDimensionASecondGroup {
+pub enum GlobalMetricDimensionASecondGroup {
   This = 1,
   Is = 2,
   Another = 3,
   Test = 4,
 }
+// Alias for event groups (Metric Dimension A second group) which has the same event codes
+pub type EventGroupsMetricDimensionASecondGroup = GlobalMetricDimensionASecondGroup;
 
-// Enum for event groups (Metric Dimension 2)
+// Enum for global (Metric Dimension 2)
 #[derive(Clone, Copy, PartialEq, PartialOrd, Eq, Ord, Debug, Hash)]
-pub enum EventGroupsMetricDimension2 {
+pub enum GlobalMetricDimension2 {
   ThisMetric = 0,
   HasNo = 2,
   Name = 4,
 }
-impl EventGroupsMetricDimension2 {
+impl GlobalMetricDimension2 {
   #[allow(non_upper_case_globals)]
-  pub const Alias: EventGroupsMetricDimension2 = EventGroupsMetricDimension2::HasNo;
+  pub const Alias: GlobalMetricDimension2 = GlobalMetricDimension2::HasNo;
 }
+// Alias for event groups (Metric Dimension 2) which has the same event codes
+pub type EventGroupsMetricDimension2 = GlobalMetricDimension2;
 
-// Enum for metric (Metric Dimension First)
+// Enum for global (Metric Dimension First)
 #[derive(Clone, Copy, PartialEq, PartialOrd, Eq, Ord, Debug, Hash)]
-pub enum MetricMetricDimensionFirst {
+pub enum GlobalMetricDimensionFirst {
   A = 1,
   Set = 2,
   OfEvent = 3,
   Codes = 4,
 }
+// Alias for metric (Metric Dimension First) which has the same event codes
+pub type MetricMetricDimensionFirst = GlobalMetricDimensionFirst;
 
 // Alias for second metric (Metric Dimension First) which has the same event codes
-pub type SecondMetricMetricDimensionFirst = MetricMetricDimensionFirst;
+pub type SecondMetricMetricDimensionFirst = GlobalMetricDimensionFirst;
 
-// Enum for metric (Metric Dimension Second)
+// Enum for global (Metric Dimension Second)
 #[derive(Clone, Copy, PartialEq, PartialOrd, Eq, Ord, Debug, Hash)]
-pub enum MetricMetricDimensionSecond {
+pub enum GlobalMetricDimensionSecond {
   Some = 0,
   More = 4,
   Event = 8,
   Codes = 16,
 }
+// Alias for metric (Metric Dimension Second) which has the same event codes
+pub type MetricMetricDimensionSecond = GlobalMetricDimensionSecond;
 
 // Alias for second metric (Metric Dimension Second) which has the same event codes
-pub type SecondMetricMetricDimensionSecond = MetricMetricDimensionSecond;
+pub type SecondMetricMetricDimensionSecond = GlobalMetricDimensionSecond;
 
 // The base64 encoding of the bytes of a serialized CobaltRegistry proto message.
 pub const CONFIG: &str = "KoMGCghjdXN0b21lchAKGvQFCgdwcm9qZWN0EAUaQgoPdGhlX21ldHJpY19uYW1lEAoYBSBkYhEKCnRoZV9yZXBvcnQQChiPTmIWChB0aGVfb3RoZXJfcmVwb3J0EBQYAxpsChV0aGVfb3RoZXJfbWV0cmljX25hbWUQChgFIMgBKAFQAWIQCgp0aGVfcmVwb3J0EAoYB4IBNRILCAASB0FuRXZlbnQSEAgBEgxBbm90aGVyRXZlbnQSEQgCEg1BIHRoaXJkIGV2ZW50GMgBGucBCgxldmVudCBncm91cHMQChgFIKwCKAFQAWIQCgp0aGVfcmVwb3J0EB4YB4IBRQoPVGhlIEZpcnN0IEdyb3VwEgsIABIHQW5FdmVudBIQCAESDEFub3RoZXJFdmVudBIRCAISDUEgdGhpcmQgZXZlbnQYAoIBOQoOQSBzZWNvbmQgZ3JvdXASCAgBEgRUaGlzEgYIAhICSXMSCwgDEgdhbm90aGVyEggIBBIEVGVzdIIBNRIOCAASClRoaXNNZXRyaWMSCQgCEgVIYXNObxIICAQSBE5hbWUqDgoFSGFzTm8SBUFsaWFzGiAKDmxpbmVhciBidWNrZXRzEAoYBSCQA0IHEgUQjAEYBRoyChNleHBvbmVudGlhbCBidWNrZXRzEAoYBSD0A2IUCgZyZXBvcnQQKFIICgYQAxgCIAIadgoGbWV0cmljEAoYBSDYBIIBLwoFRmlyc3QSBQgBEgFBEgcIAhIDU2V0EgsIAxIHT2ZFdmVudBIJCAQSBUNvZGVzggEyCgZTZWNvbmQSCAgAEgRTb21lEggIBBIETW9yZRIJCAgSBUV2ZW50EgkIEBIFQ29kZXMafQoNc2Vjb25kIG1ldHJpYxAKGAUg2QSCAS8KBUZpcnN0EgUIARIBQRIHCAISA1NldBILCAMSB09mRXZlbnQSCQgEEgVDb2Rlc4IBMgoGU2Vjb25kEggIABIEU29tZRIICAQSBE1vcmUSCQgIEgVFdmVudBIJCBASBUNvZGVz";
