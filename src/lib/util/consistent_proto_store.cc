@@ -18,7 +18,7 @@ using google::protobuf::MessageLite;
 constexpr char kTmpSuffix[] = ".tmp";
 constexpr char kOverrideSuffix[] = ".override";
 
-ConsistentProtoStore::ConsistentProtoStore(std::string filename, std::unique_ptr<FileSystem> fs)
+ConsistentProtoStore::ConsistentProtoStore(std::string filename, FileSystem *fs)
     : primary_file_(std::move(filename)),
       tmp_file_(primary_file_ + kTmpSuffix),
       override_file_(primary_file_ + kOverrideSuffix),

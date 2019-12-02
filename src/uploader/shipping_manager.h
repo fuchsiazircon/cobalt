@@ -295,11 +295,11 @@ class ClearcutV1ShippingManager : public ShippingManager {
 class LocalShippingManager : public ShippingManager {
  public:
   explicit LocalShippingManager(observation_store::ObservationStore* observation_store,
-                                std::string output_file_path, std::unique_ptr<util::FileSystem> fs);
+                                std::string output_file_path, util::FileSystem* fs);
 
   explicit LocalShippingManager(observation_store::ObservationStore* observation_store,
                                 util::EncryptedMessageMaker* encrypt_to_analyzer,
-                                std::string output_file_path, std::unique_ptr<util::FileSystem> fs);
+                                std::string output_file_path, util::FileSystem* fs);
 
   // The destructor will stop the worker thread and wait for it to stop
   // before exiting.
@@ -316,7 +316,7 @@ class LocalShippingManager : public ShippingManager {
   [[nodiscard]] std::string name() const override { return "LocalShippingManager"; }
 
   std::string output_file_path_;
-  const std::unique_ptr<util::FileSystem> fs_;
+  util::FileSystem* fs_;
 };
 
 }  // namespace cobalt::uploader
