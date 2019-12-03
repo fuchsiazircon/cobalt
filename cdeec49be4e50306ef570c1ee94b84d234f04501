@@ -187,6 +187,30 @@
       "revId": "cdeec49be4e50306ef570c1ee94b84d234f04501",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1448dd8_9c3dcc74",
+        "filename": "src/local_aggregation/aggregation_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-12-03T01:32:29Z",
+      "side": 1,
+      "message": "👍 just a reminder to add #include\u003coptional\u003e in the files where you use this.\n\nAlso, this is just a style difference, but it feels a bit overly complicated to me to have both a Status and an optional in the return value. I\u0027d vote for making the return type std::tuple\u003clogger::Status, int64_t\u003e, returning (kInvalidArguments, 0) if something is wrong, and having callers ignore the second item of the tuple if the status is not OK.",
+      "parentUuid": "4a5db077_18e6e99c",
+      "range": {
+        "startLine": 30,
+        "startChar": 64,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "cdeec49be4e50306ef570c1ee94b84d234f04501",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
