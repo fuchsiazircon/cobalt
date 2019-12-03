@@ -20,6 +20,15 @@
 
 namespace cobalt {
 
+// Forward declaration used for friend tests. These will be removed once a better solution is
+// designed.
+// TODO(ninai): remove this
+namespace internal {
+
+class RealLoggerFactory;
+
+}  // namespace internal
+
 // Forward declaration used for friend tests. These will be removed once the
 // tests are moved to using mocks rather than private methods.
 // TODO(ninai): remove these
@@ -185,6 +194,7 @@ class EventAggregator {
   friend class EventAggregatorWorkerTest;
   friend class logger::TestEventAggregator;
   friend class logger::UniqueActivesLoggerTest;
+  friend class internal::RealLoggerFactory;
 
   // Request that the worker thread shut down and wait for it to exit. The
   // worker thread backs up the LocalAggregateStore before exiting.
