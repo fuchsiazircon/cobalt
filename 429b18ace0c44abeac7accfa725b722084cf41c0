@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e28c58a_2d34454d",
+        "filename": "src/local_aggregation/test_utils/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-12-03T02:08:57Z",
+      "side": 1,
+      "message": "I think this should be marked as testonly.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 10
+      },
+      "revId": "429b18ace0c44abeac7accfa725b722084cf41c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ef4192b_98cdc28f",
+        "filename": "src/local_aggregation/test_utils/test_event_aggregator_mgr.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-12-03T02:08:57Z",
+      "side": 1,
+      "message": "This name suggests this class is a test, but I think it is closer to a Fake. Perhaps FakeEventAggregatorManager. Alternatively, since it looks like it might just proxy calls through to a real EventAggregatorManager, perhaps it is a proxy, in which case perhaps EventAggregatorManagerTestProxy?",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "429b18ace0c44abeac7accfa725b722084cf41c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ea178a_7f043e57",
+        "filename": "src/logger/logger_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-12-03T02:08:57Z",
+      "side": 1,
+      "message": "I think you\u0027re already in a protected block here, so this is not needed.",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 132,
+        "endChar": 10
+      },
+      "revId": "429b18ace0c44abeac7accfa725b722084cf41c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
