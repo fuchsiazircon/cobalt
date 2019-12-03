@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6f5b6b2_51a60676",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 66
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-12-03T20:13:59Z",
+      "side": 1,
+      "message": "There is already a class named ConfigurationData in src/system_data. What is the relationship between that class and this one? It is confusing that there are two classes with similar names. Should we eliminate the other one?\n\nDo you want to create a move constructor for this since it is passed by value to the CobaltService constructor?",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "e4390f2a746b333be3939cc5da40ce28261005c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd61fb3_7d2c710c",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 66
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-12-03T20:13:59Z",
+      "side": 1,
+      "message": "That phrase is a bit vague. How about something like:\nThe FilleSystem implementation to be used for all file system operations in Cobalt.",
+      "range": {
+        "startLine": 40,
+        "startChar": 50,
+        "endLine": 40,
+        "endChar": 71
+      },
+      "revId": "e4390f2a746b333be3939cc5da40ce28261005c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96de89a4_ced4db20",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 66
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-12-03T20:13:59Z",
+      "side": 1,
+      "message": "Do we still need this? It seems like we no longer want a static ahead-of-time determiniation of whether or not to use a MemoryStore. Is that right?",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 35
+      },
+      "revId": "e4390f2a746b333be3939cc5da40ce28261005c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85266dcb_b26c4f96",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 66
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-12-03T20:13:59Z",
+      "side": 1,
+      "message": "Absolute?",
+      "range": {
+        "startLine": 72,
+        "startChar": 45,
+        "endLine": 72,
+        "endChar": 49
+      },
+      "revId": "e4390f2a746b333be3939cc5da40ce28261005c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "958c274a_636b2a5a",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 66
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-12-03T20:13:59Z",
+      "side": 1,
+      "message": "encrypt_to_shuffler is not used to determine this.",
+      "range": {
+        "startLine": 93,
+        "startChar": 43,
+        "endLine": 93,
+        "endChar": 49
+      },
+      "revId": "e4390f2a746b333be3939cc5da40ce28261005c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1346550d_da30e63d",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 66
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-12-03T20:13:59Z",
+      "side": 1,
+      "message": "We are mixing metaphors. \"environments\" determine which \"backends\" to use. Also the comment in configuration_data.h\non Environment says \"The environment that the Cobalt system should talk to\" which seems like not quite an\naccurate description.\n\nHow about this language? \"Target processing pipeline\". We generate Observations and Envelopes etc to be processed by one \nor more processing pipelines?\n\nSo maybe change \"Environment\" to \"TargetPipeline\" or \"TargetProcessingPipeline\" or \"ProcessingPipeline\" or \"Target\"?",
+      "range": {
+        "startLine": 95,
+        "startChar": 63,
+        "endLine": 95,
+        "endChar": 78
+      },
+      "revId": "e4390f2a746b333be3939cc5da40ce28261005c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f630490_2ea36b81",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 66
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-12-03T20:13:59Z",
+      "side": 1,
+      "message": "Isn\u0027t it just a temporary accident that we use the same encryption keys for dev and prod? In general I would think that encryption to the analyzer and shuffler should be handled the same way.\n\nAlso, could we do something nicer than have two parallel vectors? Couldn\u0027t an |Environment| or |TargetProcessingPipeline| include the EncryptedMessageMakers?",
+      "range": {
+        "startLine": 103,
+        "startChar": 47,
+        "endLine": 103,
+        "endChar": 66
+      },
+      "revId": "e4390f2a746b333be3939cc5da40ce28261005c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "458399b2_432730c1",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 66
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-12-03T20:13:59Z",
+      "side": 1,
+      "message": "It seems awkward that this is a struct with public members and it has just this one accessor. Also,why *Is* Local if local is only one of the environments? Also why *switch to* use a LocalShippingManager if local is only one of the environments?",
+      "range": {
+        "startLine": 141,
+        "startChar": 21,
+        "endLine": 141,
+        "endChar": 29
+      },
+      "revId": "e4390f2a746b333be3939cc5da40ce28261005c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d258a0_9563e9e7",
+        "filename": "src/public/cobalt_service.h",
+        "patchSetId": 66
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-12-03T20:13:59Z",
+      "side": 1,
+      "message": "An expanded top-level comment describing the expected usage pattern would be good.",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 19
+      },
+      "revId": "e4390f2a746b333be3939cc5da40ce28261005c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15090790_26883db3",
+        "filename": "src/public/cobalt_service.h",
+        "patchSetId": 66
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-12-03T20:13:59Z",
+      "side": 1,
+      "message": "comment on the meaning of this parameter and how to use it and its expected lifetime.",
+      "range": {
+        "startLine": 46,
+        "startChar": 57,
+        "endLine": 46,
+        "endChar": 69
+      },
+      "revId": "e4390f2a746b333be3939cc5da40ce28261005c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ea814f_64639e64",
+        "filename": "src/public/cobalt_service.h",
+        "patchSetId": 66
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2019-12-03T20:13:59Z",
+      "side": 1,
+      "message": "explain this more?\n\nWhen should this method be used?",
+      "range": {
+        "startLine": 48,
+        "startChar": 84,
+        "endLine": 48,
+        "endChar": 96
+      },
+      "revId": "e4390f2a746b333be3939cc5da40ce28261005c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
