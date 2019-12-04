@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de619a52_1043c135",
+        "filename": "src/bin/test_app/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-12-04T01:28:58Z",
+      "side": 1,
+      "message": "Can this be removed?",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 56
+      },
+      "revId": "d11c8d1369cd141152afd51c816e94ee7560b4bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ade7964_01657b38",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-12-04T01:28:58Z",
+      "side": 1,
+      "message": "Can this be removed?",
+      "range": {
+        "startLine": 26,
+        "startChar": 32,
+        "endLine": 26,
+        "endChar": 48
+      },
+      "revId": "d11c8d1369cd141152afd51c816e94ee7560b4bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de267352_a00013d8",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-12-04T01:28:58Z",
+      "side": 1,
+      "message": "Why is this different?",
+      "range": {
+        "startLine": 422,
+        "startChar": 61,
+        "endLine": 422,
+        "endChar": 77
+      },
+      "revId": "d11c8d1369cd141152afd51c816e94ee7560b4bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
