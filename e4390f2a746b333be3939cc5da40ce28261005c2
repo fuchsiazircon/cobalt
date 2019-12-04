@@ -338,6 +338,30 @@
     },
     {
       "key": {
+        "uuid": "14d02d25_c3b561e6",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 66
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-12-04T02:05:08Z",
+      "side": 1,
+      "message": "Yes, this is temporary. The long term plan is that there is only one environment, one encrypt_to_shuffler and one encrypt_to_analyzer. There were parallel vectors in the cobalt_app implementation too, though it was less bad as the two vectors were never used together as they are now by the CobaltService (they were just stored in vectors so that they would not be deleted). But I think this temporary tradeoff is appropriate to use until we can switch off the DEVEL_AND_PROD transitional state we are in. (You can add a TODO for me above, or wherever else is appropriate, if you like.)\n\nBut see my other comment. I think the real solution is eliminating the need for Cobalt customers to specify the keys to use at all. That should be the job of the Cobalt core/service, based on the customer\u0027s selection of the environment.",
+      "parentUuid": "ff0ab71d_3eede6f0",
+      "range": {
+        "startLine": 103,
+        "startChar": 47,
+        "endLine": 103,
+        "endChar": 66
+      },
+      "revId": "e4390f2a746b333be3939cc5da40ce28261005c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "458399b2_432730c1",
         "filename": "src/public/cobalt_config.h",
         "patchSetId": 66

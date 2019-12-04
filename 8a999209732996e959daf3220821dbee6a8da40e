@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0341752e_a9d61eb5",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 67
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-12-04T02:05:08Z",
+      "side": 1,
+      "message": "I don\u0027t think a user of Cobalt should need to know about EncryptedMessageMakers. Can they instead pass in just a PEM file string? For here and the the encrypt_to_shufflers above. Having our interface be based on well known objects like PEM files seems better than exposing internal constructs like EncryptedMessage and EncryptedMessageMakers.\n\nAlso, what does the caller provide here if the LOCAL environment is being used? I guess the same question applies if a PEM string/file is passed.\n\nPerhaps we need to rethink how this is done. I\u0027m not sure we should store the public keys in the Cobalt core repo, load them in the Fuchsia code, and then pass them to the Cobalt core code. Now that we don\u0027t need them in the Fuchsia repo at all, can we just keep these in the Cobalt core repo and load them from Cobalt core repo code based on the environment(s)?",
+      "range": {
+        "startLine": 107,
+        "startChar": 47,
+        "endLine": 107,
+        "endChar": 66
+      },
+      "revId": "8a999209732996e959daf3220821dbee6a8da40e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
