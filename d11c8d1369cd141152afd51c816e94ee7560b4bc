@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6b935cd3_5397e1d3",
+        "filename": "src/bin/test_app/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-12-04T01:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de619a52_1043c135",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 56
+      },
+      "revId": "d11c8d1369cd141152afd51c816e94ee7560b4bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ade7964_01657b38",
         "filename": "src/bin/test_app/test_app.cc",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bfbb4135_9a779888",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-12-04T01:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ade7964_01657b38",
+      "range": {
+        "startLine": 26,
+        "startChar": 32,
+        "endLine": 26,
+        "endChar": 48
+      },
+      "revId": "d11c8d1369cd141152afd51c816e94ee7560b4bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de267352_a00013d8",
         "filename": "src/bin/test_app/test_app.cc",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "d11c8d1369cd141152afd51c816e94ee7560b4bc",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f28b9efb_17d1fdaa",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-12-04T01:44:21Z",
+      "side": 1,
+      "message": "Because currently GenerateObservations() is a private method of the AggregateStore. This will change in the future as it will probably not be part of the AggregateStore. The AggregateStore should not be part of the external api since it has direct access to the aggregations.\n\n(This is the case we spoke about at lunch where the TestApp needs to trigger observation generation out of schedule)",
+      "parentUuid": "de267352_a00013d8",
+      "range": {
+        "startLine": 422,
+        "startChar": 61,
+        "endLine": 422,
+        "endChar": 77
+      },
+      "revId": "d11c8d1369cd141152afd51c816e94ee7560b4bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
