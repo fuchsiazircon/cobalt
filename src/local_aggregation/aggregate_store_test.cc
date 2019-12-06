@@ -188,7 +188,7 @@ std::tuple<MetricDefinition, ReportDefinition> GetNotLocallyAggregatedMetricAndR
 // LocalAggregationTest creates an EventAggregator which sends its Observations
 // to a FakeObservationStore. The EventAggregator is not pre-populated with
 // aggregation configurations.
-class AggregateStoreTest : public ::testing::Test {
+class LocalAggregationTest : public ::testing::Test {
  protected:
   void SetUp() override {
     observation_store_ = std::make_unique<FakeObservationStore>();
@@ -898,65 +898,65 @@ class AggregateStoreTest : public ::testing::Test {
 
 // Creates an EventAggregator and provides it with a ProjectContext generated
 // from a registry.
-class AggregateStoreTestWithProjectContext : public AggregateStoreTest {
+class LocalAggregationTestWithProjectContext : public LocalAggregationTest {
  protected:
-  explicit AggregateStoreTestWithProjectContext(const std::string& registry_var_name) {
+  explicit LocalAggregationTestWithProjectContext(const std::string& registry_var_name) {
     project_context_ = GetTestProject(registry_var_name);
   }
 
   void SetUp() override {
-    AggregateStoreTest::SetUp();
+    LocalAggregationTest::SetUp();
     event_aggregator_mgr_->GetEventAggregator()->UpdateAggregationConfigs(*project_context_);
   }
 
   // Adds an OccurrenceEvent to the local aggregations for the MetricReportId of a locally
   // aggregated report of the ProjectContext. Overrides the method
-  // AggregateStoreTest::AddUniqueActivesEvent.
+  // LocalAggregationTest::AddUniqueActivesEvent.
   Status AddUniqueActivesEvent(const MetricReportId& metric_report_id, uint32_t day_index,
                                uint32_t event_code, LoggedActivity* logged_activity = nullptr) {
-    return AggregateStoreTest::AddUniqueActivesEvent(project_context_, metric_report_id, day_index,
+    return LocalAggregationTest::AddUniqueActivesEvent(project_context_, metric_report_id, day_index,
                                                      event_code, logged_activity);
   }
 
   // Logs a CountEvent for the MetricReportId of a locally
   // aggregated report of the ProjectContext. Overrides the method
-  // AggregateStoreTest::AddPerDeviceCountEvent.
+  // LocalAggregationTest::AddPerDeviceCountEvent.
   Status AddPerDeviceCountEvent(const MetricReportId& metric_report_id, uint32_t day_index,
                                 const std::string& component, uint32_t event_code, int64_t count,
                                 LoggedValues* logged_values = nullptr) {
-    return AggregateStoreTest::AddPerDeviceCountEvent(project_context_, metric_report_id, day_index,
+    return LocalAggregationTest::AddPerDeviceCountEvent(project_context_, metric_report_id, day_index,
                                                       component, event_code, count, logged_values);
   }
 
   // Adds an ElapsedTimeEvent to the local aggregations for the MetricReportId of a locally
   // aggregated report of the ProjectContext. Overrides the method
-  // AggregateStoreTest::AddPerDeviceElapsedTimeEvent.
+  // LocalAggregationTest::AddPerDeviceElapsedTimeEvent.
   Status AddPerDeviceElapsedTimeEvent(const MetricReportId& metric_report_id, uint32_t day_index,
                                       const std::string& component, uint32_t event_code,
                                       int64_t micros, LoggedValues* logged_values = nullptr) {
-    return AggregateStoreTest::AddPerDeviceElapsedTimeEvent(project_context_, metric_report_id,
+    return LocalAggregationTest::AddPerDeviceElapsedTimeEvent(project_context_, metric_report_id,
                                                             day_index, component, event_code,
                                                             micros, logged_values);
   }
 
   // Logs a FrameRateEvent for the MetricReportId of a locally
   // aggregated report of the ProjectContext. Overrides the method
-  // AggregateStoreTest::AddPerDeviceFrameRateEvent.
+  // LocalAggregationTest::AddPerDeviceFrameRateEvent.
   Status AddPerDeviceFrameRateEvent(const MetricReportId& metric_report_id, uint32_t day_index,
                                     const std::string& component, uint32_t event_code, float fps,
                                     LoggedValues* logged_values = nullptr) {
-    return AggregateStoreTest::AddPerDeviceFrameRateEvent(
+    return LocalAggregationTest::AddPerDeviceFrameRateEvent(
         project_context_, metric_report_id, day_index, component, event_code, fps, logged_values);
   }
 
   // Adds a MemoryUsageEvent to the local aggregations for the MetricReportId of a locally
   // aggregated report of the ProjectContext. Overrides the method
-  // AggregateStoreTest::AddPerDeviceMemoryUsageEvent.
+  // LocalAggregationTest::AddPerDeviceMemoryUsageEvent.
   Status AddPerDeviceMemoryUsageEvent(const MetricReportId& metric_report_id, uint32_t day_index,
                                       const std::string& component,
                                       const std::vector<uint32_t>& event_codes, int64_t bytes,
                                       LoggedValues* logged_values = nullptr) {
-    return AggregateStoreTest::AddPerDeviceMemoryUsageEvent(project_context_, metric_report_id,
+    return LocalAggregationTest::AddPerDeviceMemoryUsageEvent(project_context_, metric_report_id,
                                                             day_index, component, event_codes,
                                                             bytes, logged_values);
   }
@@ -970,10 +970,10 @@ class AggregateStoreTestWithProjectContext : public AggregateStoreTest {
 // Creates an EventAggregator and provides it with a ProjectContext generated
 // from test_registries/unique_actives_test_registry.yaml. All metrics in this
 // registry are of type EVENT_OCCURRED and have a UNIQUE_N_DAY_ACTIVES report.
-class UniqueActivesAggregateStoreTest : public AggregateStoreTestWithProjectContext {
+class UniqueActivesLocalAggregationTest : public LocalAggregationTestWithProjectContext {
  protected:
-  UniqueActivesAggregateStoreTest()
-      : AggregateStoreTestWithProjectContext(
+  UniqueActivesLocalAggregationTest()
+      : LocalAggregationTestWithProjectContext(
             logger::testing::unique_actives::kCobaltRegistryBase64) {}
 };
 
@@ -981,10 +981,10 @@ class UniqueActivesAggregateStoreTest : public AggregateStoreTestWithProjectCont
 // from test_registries/unique_actives_noise_free_test_registry.yaml. All
 // metrics in this registry are of type EVENT_OCCURRED and have a
 // UNIQUE_N_DAY_ACTIVES report with local_privacy_noise_level NONE.
-class UniqueActivesNoiseFreeAggregateStoreTest : public AggregateStoreTestWithProjectContext {
+class UniqueActivesNoiseFreeLocalAggregationTest : public LocalAggregationTestWithProjectContext {
  protected:
-  UniqueActivesNoiseFreeAggregateStoreTest()
-      : AggregateStoreTestWithProjectContext(
+  UniqueActivesNoiseFreeLocalAggregationTest()
+      : LocalAggregationTestWithProjectContext(
             logger::testing::unique_actives_noise_free::kCobaltRegistryBase64) {}
 };
 
@@ -992,33 +992,33 @@ class UniqueActivesNoiseFreeAggregateStoreTest : public AggregateStoreTestWithPr
 // from test_registries/per_device_numeric_stats_test_registry.yaml. All metrics
 // in this registry are of type EVENT_COUNT and have a PER_DEVICE_NUMERIC_STATS
 // report.
-class PerDeviceNumericAggregateStoreTest : public AggregateStoreTestWithProjectContext {
+class PerDeviceNumericLocalAggregationTest : public LocalAggregationTestWithProjectContext {
  protected:
-  PerDeviceNumericAggregateStoreTest()
-      : AggregateStoreTestWithProjectContext(
+  PerDeviceNumericLocalAggregationTest()
+      : LocalAggregationTestWithProjectContext(
             logger::testing::per_device_numeric_stats::kCobaltRegistryBase64) {}
 };
 
 // Creates an EventAggregator and provides it with a ProjectContext generated
 // from test_registries/mixed_time_zone_test_registry.yaml. This registry
 // contains multiple MetricDefinitions with different time zone policies.
-class NoiseFreeMixedTimeZoneAggregateStoreTest : public AggregateStoreTestWithProjectContext {
+class NoiseFreeMixedTimeZoneLocalAggregationTest : public LocalAggregationTestWithProjectContext {
  protected:
-  NoiseFreeMixedTimeZoneAggregateStoreTest()
-      : AggregateStoreTestWithProjectContext(
+  NoiseFreeMixedTimeZoneLocalAggregationTest()
+      : LocalAggregationTestWithProjectContext(
             logger::testing::mixed_time_zone::kCobaltRegistryBase64) {}
 };
 
-class PerDeviceHistogramAggregateStoreTest : public AggregateStoreTestWithProjectContext {
+class PerDeviceHistogramLocalAggregationTest : public LocalAggregationTestWithProjectContext {
  protected:
-  PerDeviceHistogramAggregateStoreTest()
-      : AggregateStoreTestWithProjectContext(
+  PerDeviceHistogramLocalAggregationTest()
+      : LocalAggregationTestWithProjectContext(
             logger::testing::per_device_histogram::kCobaltRegistryBase64) {}
 };
 
-class AggregateStoreWorkerTest : public AggregateStoreTest {
+class AggregateStoreWorkerTest : public LocalAggregationTest {
  protected:
-  void SetUp() override { AggregateStoreTest::SetUp(); }
+  void SetUp() override { LocalAggregationTest::SetUp(); }
 
   void ShutDownWorkerThread() { event_aggregator_mgr_->ShutDown(); }
 
@@ -1035,7 +1035,7 @@ class AggregateStoreWorkerTest : public AggregateStoreTest {
 
 // Tests that the Read() method of each ConsistentProtoStore is called once
 // during construction of the EventAggregator.
-TEST_F(AggregateStoreTest, ReadProtosFromFiles) {
+TEST_F(LocalAggregationTest, ReadProtosFromFiles) {
   EXPECT_EQ(1, local_aggregate_proto_store_->read_count_);
   EXPECT_EQ(1, obs_history_proto_store_->read_count_);
 }
@@ -1043,7 +1043,7 @@ TEST_F(AggregateStoreTest, ReadProtosFromFiles) {
 // Tests that the BackUp*() methods return a positive status, and checks that
 // the Write() method of a ConsistentProtoStore is called once when its
 // respective BackUp*() method is called.
-TEST_F(AggregateStoreTest, BackUpProtos) {
+TEST_F(LocalAggregationTest, BackUpProtos) {
   EXPECT_EQ(kOK, BackUpLocalAggregateStore());
   EXPECT_EQ(kOK, BackUpObservationHistory());
   EXPECT_EQ(1, local_aggregate_proto_store_->write_count_);
@@ -1052,7 +1052,7 @@ TEST_F(AggregateStoreTest, BackUpProtos) {
 
 // MaybeUpgradeLocalAggregateStore should return an OK status if the version is current. The store
 // should not change.
-TEST_F(AggregateStoreTest, MaybeUpgradeLocalAggregateStoreCurrent) {
+TEST_F(LocalAggregationTest, MaybeUpgradeLocalAggregateStoreCurrent) {
   auto store = MakeNewLocalAggregateStore();
   std::string store_before = SerializeAsStringDeterministic(store);
   ASSERT_EQ(kCurrentLocalAggregateStoreVersion, store.version());
@@ -1062,7 +1062,7 @@ TEST_F(AggregateStoreTest, MaybeUpgradeLocalAggregateStoreCurrent) {
 
 // MaybeUpgradeLocalAggregateStore should return kInvalidArguments if it is not possible to upgrade
 // to the current version.
-TEST_F(AggregateStoreTest, MaybeUpgradeLocalAggregateStoreUnsupported) {
+TEST_F(LocalAggregationTest, MaybeUpgradeLocalAggregateStoreUnsupported) {
   const uint32_t kFutureVersion = kCurrentLocalAggregateStoreVersion + 1;
   auto store = MakeNewLocalAggregateStore(kFutureVersion);
   ASSERT_EQ(kFutureVersion, store.version());
@@ -1072,7 +1072,7 @@ TEST_F(AggregateStoreTest, MaybeUpgradeLocalAggregateStoreUnsupported) {
 // It should be possible to upgrade the LocalAggregateStore from v0 to the current version. The
 // version number should be updated and the contents of window_size in each AggregationConfigs
 // should be moved to aggregation_window, preserving their order.
-TEST_F(AggregateStoreTest, MaybeUpgradeLocalAggregateStoreFromV0) {
+TEST_F(LocalAggregationTest, MaybeUpgradeLocalAggregateStoreFromV0) {
   const uint32_t kVersionZero = 0;
   const std::vector<uint32_t> kWindowSizes = {1, 7, 30};
   const std::string kKey = "some_report_key";
@@ -1101,7 +1101,7 @@ TEST_F(AggregateStoreTest, MaybeUpgradeLocalAggregateStoreFromV0) {
 
 // MaybeUpgradeObservationHistoryStore should return an OK status if the version is current. The
 // store should not change.
-TEST_F(AggregateStoreTest, MaybeUpgradeObservationHistoryStoreCurrent) {
+TEST_F(LocalAggregationTest, MaybeUpgradeObservationHistoryStoreCurrent) {
   auto store = MakeNewObservationHistoryStore();
   std::string store_before = SerializeAsStringDeterministic(store);
   ASSERT_EQ(kCurrentObservationHistoryStoreVersion, store.version());
@@ -1111,7 +1111,7 @@ TEST_F(AggregateStoreTest, MaybeUpgradeObservationHistoryStoreCurrent) {
 
 // MaybeUpgradeObservationHistoryStore should return kInvalidArguments if it is not possible to
 // upgrade to the current version.
-TEST_F(AggregateStoreTest, MaybeUpgradeObservationHistoryStoreUnsupported) {
+TEST_F(LocalAggregationTest, MaybeUpgradeObservationHistoryStoreUnsupported) {
   const uint32_t kFutureVersion = kCurrentObservationHistoryStoreVersion + 1;
   auto store = MakeNewObservationHistoryStore(kFutureVersion);
   ASSERT_EQ(kFutureVersion, store.version());
@@ -1119,7 +1119,7 @@ TEST_F(AggregateStoreTest, MaybeUpgradeObservationHistoryStoreUnsupported) {
 }
 
 // MaybeInsertReportConfig successfully updates the store.
-TEST_F(AggregateStoreTest, MaybeInsertReportConfig) {
+TEST_F(LocalAggregationTest, MaybeInsertReportConfig) {
   auto [metric, report] = GetUniqueActivesMetricAndReport(kTestCustomerId, kTestProjectId,
                                                           kTestMetricId, kTestReportId);
   auto project_context = GetProjectContextFor(metric);
@@ -1130,7 +1130,7 @@ TEST_F(AggregateStoreTest, MaybeInsertReportConfig) {
 }
 
 // MaybeInsertReportConfig returns kOK when the same config is inserted twice.
-TEST_F(AggregateStoreTest, MaybeInsertReportConfigTwice) {
+TEST_F(LocalAggregationTest, MaybeInsertReportConfigTwice) {
   auto [metric, report] = GetUniqueActivesMetricAndReport(kTestCustomerId, kTestProjectId,
                                                           kTestMetricId, kTestReportId);
   auto project_context = GetProjectContextFor(metric);
@@ -1143,7 +1143,7 @@ TEST_F(AggregateStoreTest, MaybeInsertReportConfigTwice) {
 
 // MaybeInsertReportConfig fails due to the fact that the given report does not have an aggregation
 // window.
-TEST_F(AggregateStoreTest, MaybeInsertReportConfigFail) {
+TEST_F(LocalAggregationTest, MaybeInsertReportConfigFail) {
   auto [metric, report] = GetNotLocallyAggregatedMetricAndReport(kTestCustomerId, kTestProjectId,
                                                                  kTestMetricId, kTestReportId);
   auto project_context = GetProjectContextFor(metric);
@@ -1154,7 +1154,7 @@ TEST_F(AggregateStoreTest, MaybeInsertReportConfigFail) {
 }
 
 // The Aggregate store sets the record for an event to active using SetActive.
-TEST_F(AggregateStoreTest, SetActive) {
+TEST_F(LocalAggregationTest, SetActive) {
   auto [metric, report] = GetUniqueActivesMetricAndReport(kTestCustomerId, kTestProjectId,
                                                           kTestMetricId, kTestReportId);
   auto project_context = GetProjectContextFor(metric);
@@ -1171,7 +1171,7 @@ TEST_F(AggregateStoreTest, SetActive) {
 }
 
 // SetActive returns kOK when the same config is inserted twice.
-TEST_F(AggregateStoreTest, SetActiveTwice) {
+TEST_F(LocalAggregationTest, SetActiveTwice) {
   auto [metric, report] = GetUniqueActivesMetricAndReport(kTestCustomerId, kTestProjectId,
                                                           kTestMetricId, kTestReportId);
   auto project_context = GetProjectContextFor(metric);
@@ -1191,7 +1191,7 @@ TEST_F(AggregateStoreTest, SetActiveTwice) {
 
 // SetActive fails due to the fact that UpdateAggregationConfigs was not called for the given report
 // does not have an aggregation.
-TEST_F(AggregateStoreTest, SetActiveFail) {
+TEST_F(LocalAggregationTest, SetActiveFail) {
   auto [metric, report] = GetNotLocallyAggregatedMetricAndReport(kTestCustomerId, kTestProjectId,
                                                                  kTestMetricId, kTestReportId);
   auto project_context = GetProjectContextFor(metric);
@@ -1205,7 +1205,7 @@ TEST_F(AggregateStoreTest, SetActiveFail) {
 
 // The Aggregate store updates the local store with the sum of two values when the aggregation is of
 // type SUM.
-TEST_F(AggregateStoreTest, UpdateAggregationSUM) {
+TEST_F(LocalAggregationTest, UpdateAggregationSUM) {
   auto [metric, report] = GetPerDeviceNumericStatsMetricAndReport(
       kTestCustomerId, kTestProjectId, kTestMetricId, kTestReportId, ReportDefinition::SUM);
   auto project_context = GetProjectContextFor(metric);
@@ -1230,7 +1230,7 @@ TEST_F(AggregateStoreTest, UpdateAggregationSUM) {
 
 // The Aggregate store updates the local store with the sum of two values when the aggregation is of
 // type MAX.
-TEST_F(AggregateStoreTest, UpdateAggregationMAX) {
+TEST_F(LocalAggregationTest, UpdateAggregationMAX) {
   auto [metric, report] = GetPerDeviceNumericStatsMetricAndReport(
       kTestCustomerId, kTestProjectId, kTestMetricId, kTestReportId, ReportDefinition::MAX);
   auto project_context = GetProjectContextFor(metric);
@@ -1254,7 +1254,7 @@ TEST_F(AggregateStoreTest, UpdateAggregationMAX) {
 }
 // The Aggregate store updates the local store with the sum of two values when the aggregation is of
 // type MIN.
-TEST_F(AggregateStoreTest, UpdateAggregationMIN) {
+TEST_F(LocalAggregationTest, UpdateAggregationMIN) {
   auto [metric, report] = GetPerDeviceNumericStatsMetricAndReport(
       kTestCustomerId, kTestProjectId, kTestMetricId, kTestReportId, ReportDefinition::MIN);
   auto project_context = GetProjectContextFor(metric);
@@ -1279,7 +1279,7 @@ TEST_F(AggregateStoreTest, UpdateAggregationMIN) {
 
 // UpdateAggregationConfigs fails due to the fact that UpdateAggregationConfigs was not called for
 // the given report.
-TEST_F(AggregateStoreTest, UpdateAggregationFail) {
+TEST_F(LocalAggregationTest, UpdateAggregationFail) {
   auto [metric, report] = GetPerDeviceNumericStatsMetricAndReport(
       kTestCustomerId, kTestProjectId, kTestMetricId, kTestReportId, ReportDefinition::SUM);
   auto project_context = GetProjectContextFor(metric);
@@ -1292,7 +1292,7 @@ TEST_F(AggregateStoreTest, UpdateAggregationFail) {
 // Tests that EventAggregator::GenerateObservations() returns a positive
 // status and that the expected number of Observations is generated when no
 // Events have been logged to the EventAggregator.
-TEST_F(AggregateStoreTest, GenerateObservationsNoEvents) {
+TEST_F(LocalAggregationTest, GenerateObservationsNoEvents) {
   // Provide the all_report_types test registry to the EventAggregator.
   auto project_context = GetTestProject(logger::testing::all_report_types::kCobaltRegistryBase64);
   EXPECT_EQ(
@@ -1307,7 +1307,7 @@ TEST_F(AggregateStoreTest, GenerateObservationsNoEvents) {
 
 // Tests that EventAggregator::GenerateObservations() only generates
 // Observations the first time it is called for a given day index.
-TEST_F(AggregateStoreTest, GenerateObservationsTwice) {
+TEST_F(LocalAggregationTest, GenerateObservationsTwice) {
   // Provide the all_report_types test registry to the EventAggregator.
   auto project_context = GetTestProject(logger::testing::all_report_types::kCobaltRegistryBase64);
   EXPECT_EQ(
@@ -1330,7 +1330,7 @@ TEST_F(AggregateStoreTest, GenerateObservationsTwice) {
 // When the LocalAggregateStore contains one ReportAggregates proto and that
 // proto is empty, GenerateObservations should return success but generate no
 // observations.
-TEST_F(AggregateStoreTest, GenerateObservationsFromBadStore) {
+TEST_F(LocalAggregationTest, GenerateObservationsFromBadStore) {
   auto bad_store = std::make_unique<LocalAggregateStore>();
   (*bad_store->mutable_by_report_key())["some_key"] = ReportAggregates();
   local_aggregate_proto_store_->set_stored_proto(std::move(bad_store));
@@ -1343,7 +1343,7 @@ TEST_F(AggregateStoreTest, GenerateObservationsFromBadStore) {
 // When the LocalAggregateStore contains one empty ReportAggregates proto and
 // some valid ReportAggregates, GenerateObservations should produce observations
 // for the valid ReportAggregates.
-TEST_F(AggregateStoreTest, GenerateObservationsFromBadStoreMultiReport) {
+TEST_F(LocalAggregationTest, GenerateObservationsFromBadStoreMultiReport) {
   auto bad_store = std::make_unique<LocalAggregateStore>();
   (*bad_store->mutable_by_report_key())["some_key"] = ReportAggregates();
   local_aggregate_proto_store_->set_stored_proto(std::move(bad_store));
@@ -1362,7 +1362,7 @@ TEST_F(AggregateStoreTest, GenerateObservationsFromBadStoreMultiReport) {
 
 // When the LocalAggregateStore contains one ReportAggregates proto and that
 // proto is empty, GarbageCollect should return success.
-TEST_F(AggregateStoreTest, GarbageCollectBadStore) {
+TEST_F(LocalAggregationTest, GarbageCollectBadStore) {
   auto bad_store = std::make_unique<LocalAggregateStore>();
   (*bad_store->mutable_by_report_key())["some_key"] = ReportAggregates();
   local_aggregate_proto_store_->set_stored_proto(std::move(bad_store));
@@ -1377,7 +1377,7 @@ TEST_F(AggregateStoreTest, GarbageCollectBadStore) {
 // each day for N consecutive days and then garbage-collects the
 // LocalAggregateStore. After garbage collection, verifies the contents of
 // the LocalAggregateStore.
-TEST_F(UniqueActivesAggregateStoreTest, GarbageCollect) {
+TEST_F(UniqueActivesLocalAggregationTest, GarbageCollect) {
   uint32_t max_days_before_gc = 35;
   for (uint32_t days_before_gc = 0; days_before_gc < max_days_before_gc; days_before_gc++) {
     SetUp();
@@ -1418,7 +1418,7 @@ TEST_F(UniqueActivesAggregateStoreTest, GarbageCollect) {
 // day. Checks that a positive status is returned and that the
 // FakeObservationStore has received the expected number of new observations
 // for each locally aggregated report ID in the unique_actives registry.
-TEST_F(UniqueActivesAggregateStoreTest, GenerateObservations) {
+TEST_F(UniqueActivesLocalAggregationTest, GenerateObservations) {
   int num_days = 35;
   std::vector<Observation2> observations(0);
   for (int offset = 0; offset < num_days; offset++) {
@@ -1465,7 +1465,7 @@ TEST_F(UniqueActivesAggregateStoreTest, GenerateObservations) {
 // positive statuses are returned and that the FakeObservationStore has
 // received the expected number of new observations for each locally
 // aggregated report ID in the unique_actives registry.
-TEST_F(UniqueActivesAggregateStoreTest, GenerateObservationsWithGc) {
+TEST_F(UniqueActivesLocalAggregationTest, GenerateObservationsWithGc) {
   int num_days = 35;
   std::vector<Observation2> observations(0);
   for (int offset = 0; offset < num_days; offset++) {
@@ -1525,7 +1525,7 @@ TEST_F(UniqueActivesAggregateStoreTest, GenerateObservationsWithGc) {
 // worth of Observations are generated on the 7th day of every 10 (the
 // day index for which GenerateObservations() was called, plus 1 day of
 // backfill), and that no Observations are generated on the remaining days.
-TEST_F(UniqueActivesAggregateStoreTest, GenerateObservationsWithBackfill) {
+TEST_F(UniqueActivesLocalAggregationTest, GenerateObservationsWithBackfill) {
   // Set |backfill_days_| to 3.
   size_t backfill_days = 3;
   SetBackfillDays(backfill_days);
@@ -1602,7 +1602,7 @@ TEST_F(UniqueActivesAggregateStoreTest, GenerateObservationsWithBackfill) {
 // worth of Observations are generated on the 7th day of every 10 (the
 // day index for which GenerateObservations() was called, plus 1 day of
 // backfill), and that no Observations are generated on the remaining days.
-TEST_F(UniqueActivesAggregateStoreTest, GenerateObservationsWithBackfillAndGc) {
+TEST_F(UniqueActivesLocalAggregationTest, GenerateObservationsWithBackfillAndGc) {
   int num_days = 35;
   // Set |backfill_days_| to 3.
   size_t backfill_days = 3;
@@ -1662,7 +1662,7 @@ TEST_F(UniqueActivesAggregateStoreTest, GenerateObservationsWithBackfillAndGc) {
 // non-active for all UNIQUE_N_DAY_ACTIVES reports, for all window sizes and
 // event codes) are generated when no Events have been logged to the
 // EventAggregator.
-TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesNoEvents) {
+TEST_F(UniqueActivesNoiseFreeLocalAggregationTest, CheckObservationValuesNoEvents) {
   auto current_day_index = CurrentDayIndex();
   EXPECT_EQ(kOK, GenerateObservations(current_day_index));
   auto expected_obs = MakeNullExpectedUniqueActivesObservations(
@@ -1707,7 +1707,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesNoEvents)
 // 7                           1
 //
 // All other Observations should be of inactivity.
-TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesSingleDay) {
+TEST_F(UniqueActivesNoiseFreeLocalAggregationTest, CheckObservationValuesSingleDay) {
   auto day_index = CurrentDayIndex();
   // Adds several events to the local aggregations on |day_index|.
   EXPECT_EQ(kOK, AddUniqueActivesEvent(
@@ -1791,7 +1791,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesSingleDay
 //
 // All Observations for all other locally aggregated reports should be
 // observations of non-occurrence.
-TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesMultiDay) {
+TEST_F(UniqueActivesNoiseFreeLocalAggregationTest, CheckObservationValuesMultiDay) {
   auto start_day_index = CurrentDayIndex();
   // Form expected Obsevations for the 10 days of logging.
   uint32_t num_days = 10;
@@ -1900,7 +1900,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesMultiDay)
 //
 // All Observations for all other locally aggregated reports should be
 // observations of non-occurrence.
-TEST_F(UniqueActivesNoiseFreeAggregateStoreTest,
+TEST_F(UniqueActivesNoiseFreeLocalAggregationTest,
        CheckObservationValuesMultiDayWithGarbageCollection) {
   auto start_day_index = CurrentDayIndex();
   // Form expected Observations for the 10 days of logging.
@@ -2016,7 +2016,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest,
 // (8, 7)                           1, 2, 3, 4
 //
 // All other Observations should be of non-activity.
-TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackfill) {
+TEST_F(UniqueActivesNoiseFreeLocalAggregationTest, CheckObservationValuesWithBackfill) {
   auto start_day_index = CurrentDayIndex();
   // Set |backfill_days_| to 3.
   size_t backfill_days = 3;
@@ -2184,7 +2184,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
 // (8, 7)                           1, 2, 3, 4
 //
 // All other Observations should be of non-activity.
-TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackfillAndGc) {
+TEST_F(UniqueActivesNoiseFreeLocalAggregationTest, CheckObservationValuesWithBackfillAndGc) {
   auto start_day_index = CurrentDayIndex();
   // Set |backfill_days_| to 3.
   size_t backfill_days = 3;
@@ -2309,7 +2309,7 @@ TEST_F(UniqueActivesNoiseFreeAggregateStoreTest, CheckObservationValuesWithBackf
 // PerDeviceNumeric reports each day for N consecutive days, and then
 // garbage-collects the LocalAggregateStore. After garbage collection, verifies
 // the contents of the LocalAggregateStore.
-TEST_F(PerDeviceNumericAggregateStoreTest, GarbageCollect) {
+TEST_F(PerDeviceNumericLocalAggregationTest, GarbageCollect) {
   uint32_t max_days_before_gc = 35;
   for (uint32_t days_before_gc = 0; days_before_gc < max_days_before_gc; days_before_gc++) {
     SetUp();
@@ -2393,7 +2393,7 @@ TEST_F(PerDeviceNumericAggregateStoreTest, GarbageCollect) {
 // FakeObservationStore has received the expected number of new observations
 // for each locally aggregated report ID in the per_device_numeric_stats test
 // registry.
-TEST_F(PerDeviceNumericAggregateStoreTest, GenerateObservations) {
+TEST_F(PerDeviceNumericLocalAggregationTest, GenerateObservations) {
   int num_days = 1;
   std::vector<Observation2> observations(0);
   ExpectedAggregationParams expected_params =
@@ -2461,7 +2461,7 @@ TEST_F(PerDeviceNumericAggregateStoreTest, GenerateObservations) {
 // FakeObservationStore has received the expected number of new observations
 // for each locally aggregated report ID in the per_device_numeric_stats test
 // registry.
-TEST_F(PerDeviceNumericAggregateStoreTest, GenerateObservationsWithGc) {
+TEST_F(PerDeviceNumericLocalAggregationTest, GenerateObservationsWithGc) {
   int num_days = 35;
   std::vector<Observation2> observations(0);
   ExpectedAggregationParams expected_params =
@@ -2541,7 +2541,7 @@ TEST_F(PerDeviceNumericAggregateStoreTest, GenerateObservationsWithGc) {
 // worth of Observations are generated on the 7th day of every 10 (the
 // day index for which GenerateObservations() was called, plus 1 day of
 // backfill), and that no Observations are generated on the remaining days.
-TEST_F(PerDeviceNumericAggregateStoreTest, GenerateObservationsWithBackfill) {
+TEST_F(PerDeviceNumericLocalAggregationTest, GenerateObservationsWithBackfill) {
   const auto& expected_params =
       logger::testing::per_device_numeric_stats::kExpectedAggregationParams;
   // Set |backfill_days_| to 3.
@@ -2637,7 +2637,7 @@ TEST_F(PerDeviceNumericAggregateStoreTest, GenerateObservationsWithBackfill) {
 // worth of Observations are generated on the 7th day of every 10 (the
 // day index for which GenerateObservations() was called, plus 1 day of
 // backfill), and that no Observations are generated on the remaining days.
-TEST_F(PerDeviceNumericAggregateStoreTest, GenerateObservationsWithBackfillAndGc) {
+TEST_F(PerDeviceNumericLocalAggregationTest, GenerateObservationsWithBackfillAndGc) {
   int num_days = 35;
   const auto& expected_params =
       logger::testing::per_device_numeric_stats::kExpectedAggregationParams;
@@ -2708,7 +2708,7 @@ TEST_F(PerDeviceNumericAggregateStoreTest, GenerateObservationsWithBackfillAndGc
 // resulting Observations are as expected: 1 ReportParticipationObservation for
 // each PER_DEVICE_NUMERIC_STATS report in the config, and no
 // PerDeviceNumericObservations.
-TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesNoEvents) {
+TEST_F(PerDeviceNumericLocalAggregationTest, CheckObservationValuesNoEvents) {
   const auto current_day_index = CurrentDayIndex();
   EXPECT_EQ(kOK, GenerateObservations(current_day_index));
   const auto& expected_report_participation_obs = MakeExpectedReportParticipationObservations(
@@ -2721,7 +2721,7 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesNoEvents) {
 // ReportParticipationObservations are generated when GenerateObservations() is
 // called after logging some CountEvents and ElapsedTimeEvents for
 // PER_DEVICE_NUMERIC_STATS reports over a single day index.
-TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesSingleDay) {
+TEST_F(PerDeviceNumericLocalAggregationTest, CheckObservationValuesSingleDay) {
   const auto day_index = CurrentDayIndex();
   // Add several events to the local aggregations on |day_index|.
   EXPECT_EQ(kOK, AddPerDeviceCountEvent(
@@ -2859,7 +2859,7 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesSingleDay) {
 //
 // In addition, expect 1 ReportParticipationObservation each day for each of
 // the reports in the registry.
-TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesMultiDay) {
+TEST_F(PerDeviceNumericLocalAggregationTest, CheckObservationValuesMultiDay) {
   auto start_day_index = CurrentDayIndex();
   const auto& expected_id =
       logger::testing::per_device_numeric_stats::kSettingsChangedAggregationWindowMetricReportId;
@@ -2927,9 +2927,9 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesMultiDay) {
 // GarbageCollect() after each call to GenerateObservations.
 //
 // The logging pattern and set of Observations for each day index is the same
-// as in PerDeviceNumericAggregateStoreTest::CheckObservationValuesMultiDay.
+// as in PerDeviceNumericLocalAggregationTest::CheckObservationValuesMultiDay.
 // See that test for documentation.
-TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesMultiDayWithGarbageCollection) {
+TEST_F(PerDeviceNumericLocalAggregationTest, CheckObservationValuesMultiDayWithGarbageCollection) {
   auto start_day_index = CurrentDayIndex();
   const auto& expected_id =
       logger::testing::per_device_numeric_stats::kSettingsChangedAggregationWindowMetricReportId;
@@ -3003,9 +3003,9 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesMultiDayWithGar
 // of the LocalAggregateStore.
 //
 // The logging pattern and set of Observations for each day index is the same
-// as in PerDeviceNumericAggregateStoreTest::CheckObservationValuesMultiDay.
+// as in PerDeviceNumericLocalAggregationTest::CheckObservationValuesMultiDay.
 // See that test for documentation.
-TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesWithBackfill) {
+TEST_F(PerDeviceNumericLocalAggregationTest, CheckObservationValuesWithBackfill) {
   auto start_day_index = CurrentDayIndex();
   const auto& expected_id =
       logger::testing::per_device_numeric_stats::kSettingsChangedAggregationWindowMetricReportId;
@@ -3143,9 +3143,9 @@ TEST_F(PerDeviceNumericAggregateStoreTest, CheckObservationValuesWithBackfill) {
 // GenerateObservations().
 //
 // The logging pattern and set of Observations for each day index is the same
-// as in PerDeviceNumericAggregateStoreTest::CheckObservationValuesMultiDay.
+// as in PerDeviceNumericLocalAggregationTest::CheckObservationValuesMultiDay.
 // See that test for documentation.
-TEST_F(PerDeviceNumericAggregateStoreTest, EventCountCheckObservationValuesWithBackfillAndGc) {
+TEST_F(PerDeviceNumericLocalAggregationTest, EventCountCheckObservationValuesWithBackfillAndGc) {
   auto start_day_index = CurrentDayIndex();
   const auto& expected_id =
       logger::testing::per_device_numeric_stats::kSettingsChangedAggregationWindowMetricReportId;
@@ -3375,7 +3375,7 @@ TEST_F(PerDeviceNumericAggregateStoreTest, EventCountCheckObservationValuesWithB
 //
 // In addition, expect 1 ReportParticipationObservation each day for each
 // report in the registry.
-TEST_F(PerDeviceNumericAggregateStoreTest, ElapsedTimeCheckObservationValuesWithBackfillAndGc) {
+TEST_F(PerDeviceNumericLocalAggregationTest, ElapsedTimeCheckObservationValuesWithBackfillAndGc) {
   auto start_day_index = CurrentDayIndex();
   const auto& total_report_id =
       logger::testing::per_device_numeric_stats::kStreamingTimeTotalMetricReportId;
@@ -3560,7 +3560,7 @@ TEST_F(PerDeviceNumericAggregateStoreTest, ElapsedTimeCheckObservationValuesWith
 
 // Check that GenerateObservations returns an OK status after some events have been logged for a
 // PerDeviceHistogram report.
-TEST_F(PerDeviceHistogramAggregateStoreTest, GenerateObservations) {
+TEST_F(PerDeviceHistogramLocalAggregationTest, GenerateObservations) {
   const auto day_index = CurrentDayIndex();
   // Add several events to the local aggregations on |day_index|.
   EXPECT_EQ(kOK, AddPerDeviceCountEvent(
@@ -3578,7 +3578,7 @@ TEST_F(PerDeviceHistogramAggregateStoreTest, GenerateObservations) {
 // LocalAggregateStore contains aggregates for metrics with both UTC and LOCAL
 // time zone policies, and where the day index in local time may be less than
 // the day index in UTC.
-TEST_F(NoiseFreeMixedTimeZoneAggregateStoreTest, LocalBeforeUTC) {
+TEST_F(NoiseFreeMixedTimeZoneLocalAggregationTest, LocalBeforeUTC) {
   std::vector<ExpectedUniqueActivesObservations> expected_obs(3);
   // Begin at a time when the current day index is the same in both UTC and local time. Add 1
   // event to the local aggregations for event code 0 for each of the 2 reports, then generate
@@ -3640,7 +3640,7 @@ TEST_F(NoiseFreeMixedTimeZoneAggregateStoreTest, LocalBeforeUTC) {
 // LocalAggregateStore contains aggregates for metrics with both UTC and LOCAL
 // time zone policies, and where the day index in UTC may be less than
 // the day index in local time.
-TEST_F(NoiseFreeMixedTimeZoneAggregateStoreTest, LocalAfterUTC) {
+TEST_F(NoiseFreeMixedTimeZoneLocalAggregationTest, LocalAfterUTC) {
   std::vector<ExpectedUniqueActivesObservations> expected_obs(3);
   // Begin at a time when the current day index is the same in both UTC and local time. Add 1
   // event to the local aggregations for event code 0 for each of the 2 reports, then generate
