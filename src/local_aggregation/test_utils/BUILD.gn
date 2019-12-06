@@ -16,6 +16,7 @@ source_set("test_classes") {
 
   public_deps = [
     ":event_aggregator_mgr",
+    "$cobalt_root/src/logger:logger_test_utils",
   ]
 
   configs += [ "$cobalt_root:cobalt_config" ]

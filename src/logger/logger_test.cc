@@ -77,18 +77,7 @@ class LoggerTest : public ::testing::Test {
   void SetUpFromMetrics(const std::string& registry_base64,
                         const ExpectedAggregationParams& expected_aggregation_params) {
     expected_aggregation_params_ = expected_aggregation_params;
-    observation_store_ = std::make_unique<FakeObservationStore>();
-    update_recipient_ = std::make_unique<TestUpdateRecipient>();
-    observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
-    observation_writer_ = std::make_unique<ObservationWriter>(
-        observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
-    encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), system_data_.get());
-    local_aggregate_proto_store_ =
-        std::make_unique<MockConsistentProtoStore>(kAggregateStoreFilename);
-    obs_history_proto_store_ = std::make_unique<MockConsistentProtoStore>(kObsHistoryFilename);
-    event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(
-        encoder_.get(), observation_writer_.get(), local_aggregate_proto_store_.get(),
-        obs_history_proto_store_.get());
+    event_aggregator_mgr_ = TestEventAggregatorManager::GetTestEventAggregatorManager();
     internal_logger_ = std::make_unique<testing::FakeLogger>();
 
     // Create a mock clock which does not increment by default when called.
@@ -120,30 +109,11 @@ class LoggerTest : public ::testing::Test {
     return TimeToDayIndex(std::chrono::system_clock::to_time_t(mock_clock_->peek_now()), time_zone);
   }
 
-  // Clears the FakeObservationStore and resets counts of Observations received
-  // by the FakeObservationStore and the TestUpdateRecipient.
-  void ResetObservationStore() {
-    observation_store_->messages_received.clear();
-    observation_store_->metadata_received.clear();
-    observation_store_->ResetObservationCounter();
-    update_recipient_->invocation_count = 0;
-  }
-
+ protected:
   std::unique_ptr<Logger> logger_;
   std::unique_ptr<testing::FakeLogger> internal_logger_;
-  std::unique_ptr<ObservationWriter> observation_writer_;
-  std::unique_ptr<FakeObservationStore> observation_store_;
-  std::unique_ptr<FakeValidatedClock> validated_clock_;
-  std::shared_ptr<UndatedEventManager> undated_event_manager_;
-  std::unique_ptr<TestUpdateRecipient> update_recipient_;
   ExpectedAggregationParams expected_aggregation_params_;
-
-  std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<TestEventAggregatorManager> event_aggregator_mgr_;
-  std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
-  std::unique_ptr<SystemDataInterface> system_data_;
-  std::unique_ptr<MockConsistentProtoStore> local_aggregate_proto_store_;
-  std::unique_ptr<MockConsistentProtoStore> obs_history_proto_store_;
   std::unique_ptr<IncrementingSystemClock> mock_clock_;
 };
 
@@ -567,18 +537,7 @@ TEST_F(LoggerTest, ClockBecomesAccurateRaceCondition) {
 class NoValidatedClockLoggerTest : public ::testing::Test {
  protected:
   void SetUp() override {
-    observation_store_ = std::make_unique<FakeObservationStore>();
-    update_recipient_ = std::make_unique<TestUpdateRecipient>();
-    observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
-    observation_writer_ = std::make_unique<ObservationWriter>(
-        observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
-    encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), system_data_.get());
-    local_aggregate_proto_store_ =
-        std::make_unique<MockConsistentProtoStore>(kAggregateStoreFilename);
-    obs_history_proto_store_ = std::make_unique<MockConsistentProtoStore>(kObsHistoryFilename);
-    event_aggregator_mgr_ = std::make_unique<EventAggregatorManager>(
-        encoder_.get(), observation_writer_.get(), local_aggregate_proto_store_.get(),
-        obs_history_proto_store_.get());
+    event_aggregator_mgr_ = GetTestEventAggregatorManager();
     internal_logger_ = std::make_unique<testing::FakeLogger>();
 
     logger_ = std::make_unique<Logger>(
@@ -592,19 +551,10 @@ class NoValidatedClockLoggerTest : public ::testing::Test {
     logger_.reset();
   }
 
+ protected:
+  std::unique_ptr<EventAggregatorManager> event_aggregator_mgr_;
   std::unique_ptr<Logger> logger_;
   std::unique_ptr<testing::FakeLogger> internal_logger_;
-  std::unique_ptr<ObservationWriter> observation_writer_;
-  std::unique_ptr<FakeObservationStore> observation_store_;
-  std::unique_ptr<TestUpdateRecipient> update_recipient_;
-
- private:
-  std::unique_ptr<Encoder> encoder_;
-  std::unique_ptr<EventAggregatorManager> event_aggregator_mgr_;
-  std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
-  std::unique_ptr<SystemDataInterface> system_data_;
-  std::unique_ptr<MockConsistentProtoStore> local_aggregate_proto_store_;
-  std::unique_ptr<MockConsistentProtoStore> obs_history_proto_store_;
 };
 
 // Tests the events are logged to the event loggers.

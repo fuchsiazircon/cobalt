@@ -54,10 +54,6 @@ using util::SerializeToBase64;
 using util::TimeToDayIndex;
 
 namespace {
-// Number of seconds in a day
-constexpr int kDay = 60 * 60 * 24;
-// Number of seconds in an ideal year
-constexpr int kYear = kDay * 365;
 
 template <typename T>
 std::string SerializeAsStringDeterministic(const T& message) {
@@ -70,10 +66,6 @@ std::string SerializeAsStringDeterministic(const T& message) {
   }
   return s;
 }
-
-// Filenames for constructors of ConsistentProtoStores
-constexpr char kAggregateStoreFilename[] = "local_aggregate_store_backup";
-constexpr char kObsHistoryFilename[] = "obs_history_backup";
 
 // A map keyed by base64-encoded, serialized ReportAggregationKeys. The value at
 // a key is a map of event codes to sets of day indices. Used in tests as
@@ -98,37 +90,9 @@ using LoggedValues =
 class EventAggregatorTest : public ::testing::Test {
  protected:
   void SetUp() override {
-    observation_store_ = std::make_unique<FakeObservationStore>();
-    update_recipient_ = std::make_unique<TestUpdateRecipient>();
-    observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
-    observation_writer_ = std::make_unique<ObservationWriter>(
-        observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
-    encoder_ = std::make_unique<Encoder>(system_data::ClientSecret::GenerateNewSecret(),
-                                         system_data_.get());
-    local_aggregate_proto_store_ =
-        std::make_unique<MockConsistentProtoStore>(kAggregateStoreFilename);
-    obs_history_proto_store_ = std::make_unique<MockConsistentProtoStore>(kObsHistoryFilename);
-    ResetEventAggregator();
+    event_aggregator_mgr_ = TestEventAggregatorManager::GetTestEventAggregatorManager();
   }
 
-  void ResetEventAggregator() {
-    event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(
-        encoder_.get(), observation_writer_.get(), local_aggregate_proto_store_.get(),
-        obs_history_proto_store_.get());
-    // Pass this clock to the EventAggregator::Start method, if it is called.
-    test_clock_ = std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
-    // Initilize it to 10 years after the beginning of time.
-    test_clock_->set_time(std::chrono::system_clock::time_point(std::chrono::seconds(10 * kYear)));
-    // Use this to advance the clock in the tests.
-    unowned_test_clock_ = test_clock_.get();
-    day_store_created_ = CurrentDayIndex();
-    test_steady_clock_ = new IncrementingSteadyClock(std::chrono::system_clock::duration(0));
-    event_aggregator_mgr_->SetSteadyClock(test_steady_clock_);
-  }
-
-  // Destruct the EventAggregator (thus calling EventAggregator::ShutDown())
-  // before destructing the objects which the EventAggregator points to but does
-  // not own.
   void TearDown() override { event_aggregator_mgr_.reset(); }
 
   // Advances |test_clock_| by |num_seconds| seconds.

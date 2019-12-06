@@ -80,10 +80,6 @@ std::string SerializeAsStringDeterministic(const T& message) {
   return s;
 }
 
-// Filenames for constructors of ConsistentProtoStores
-constexpr char kAggregateStoreFilename[] = "local_aggregate_store_backup";
-constexpr char kObsHistoryFilename[] = "obs_history_backup";
-
 constexpr uint32_t kTestCustomerId = 34;
 constexpr uint32_t kTestProjectId = 123;
 constexpr uint32_t kTestMetricId = 1;
@@ -192,43 +188,14 @@ std::tuple<MetricDefinition, ReportDefinition> GetNotLocallyAggregatedMetricAndR
 class AggregateStoreTest : public ::testing::Test {
  protected:
   void SetUp() override {
-    observation_store_ = std::make_unique<FakeObservationStore>();
-    update_recipient_ = std::make_unique<TestUpdateRecipient>();
-    observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
-    observation_writer_ = std::make_unique<ObservationWriter>(
-        observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
-    encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), system_data_.get());
-    local_aggregate_proto_store_ =
-        std::make_unique<MockConsistentProtoStore>(kAggregateStoreFilename);
-    obs_history_proto_store_ = std::make_unique<MockConsistentProtoStore>(kObsHistoryFilename);
-    ResetEventAggregator();
-  }
-
-  void ResetEventAggregator() {
-    event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(
-        encoder_.get(), observation_writer_.get(), local_aggregate_proto_store_.get(),
-        obs_history_proto_store_.get());
-    // Pass this clock to the EventAggregator::Start method, if it is called.
-    test_clock_ = std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
-    // Initilize it to 10 years after the beginning of time.
-    test_clock_->set_time(std::chrono::system_clock::time_point(std::chrono::seconds(10 * kYear)));
-    // Use this to advance the clock in the tests.
-    unowned_test_clock_ = test_clock_.get();
+    event_aggregator_mgr_ = GetTestEventAggregatorManager();
     day_store_created_ = CurrentDayIndex();
-    test_steady_clock_ = new IncrementingSteadyClock(std::chrono::system_clock::duration(0));
-    event_aggregator_mgr_->SetSteadyClock(test_steady_clock_);
   }
 
   // Destruct the EventAggregator (thus calling EventAggregator::ShutDown())
   // before destructing the objects which the EventAggregator points to but does
   // not own.
   void TearDown() override { event_aggregator_mgr_.reset(); }
-
-  // Advances |test_clock_| by |num_seconds| seconds.
-  void AdvanceClock(int num_seconds) {
-    unowned_test_clock_->increment_by(std::chrono::seconds(num_seconds));
-    test_steady_clock_->increment_by(std::chrono::seconds(num_seconds));
-  }
 
   // Returns the day index of the current day according to |test_clock_|, in
   // |time_zone|, without incrementing the clock.
@@ -371,15 +338,6 @@ class AggregateStoreTest : public ::testing::Test {
     event_aggregator_mgr_->next_generate_obs_ = steady_time;
     event_aggregator_mgr_->next_gc_ = steady_time;
     event_aggregator_mgr_->DoScheduledTasks(unowned_test_clock_->now(), steady_time);
-  }
-
-  // Clears the FakeObservationStore and resets the counts of Observations
-  // received by the FakeObservationStore and the TestUpdateRecipient.
-  void ResetObservationStore() {
-    observation_store_->messages_received.clear();
-    observation_store_->metadata_received.clear();
-    observation_store_->ResetObservationCounter();
-    update_recipient_->invocation_count = 0;
   }
 
   // Given a ProjectContext |project_context| and the MetricReportId of a
@@ -876,25 +834,12 @@ class AggregateStoreTest : public ::testing::Test {
   }
 
   std::unique_ptr<TestEventAggregatorManager> event_aggregator_mgr_;
-  std::unique_ptr<MockConsistentProtoStore> local_aggregate_proto_store_;
-  std::unique_ptr<MockConsistentProtoStore> obs_history_proto_store_;
-  std::unique_ptr<ObservationWriter> observation_writer_;
-  std::unique_ptr<Encoder> encoder_;
-  std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
-  std::unique_ptr<TestUpdateRecipient> update_recipient_;
-  std::unique_ptr<FakeObservationStore> observation_store_;
-  std::unique_ptr<IncrementingSystemClock> test_clock_;
-  IncrementingSystemClock* unowned_test_clock_;
-  IncrementingSteadyClock* test_steady_clock_;
   // The day index on which the LocalAggregateStore was last
   // garbage-collected. A value of 0 indicates that the store has never been
   // garbage-collected.
   uint32_t day_last_garbage_collected_ = 0u;
   // The day index on which the LocalAggregateStore was created.
   uint32_t day_store_created_ = 0u;
-
- private:
-  std::unique_ptr<SystemDataInterface> system_data_;
 };
 
 // Creates an EventAggregator and provides it with a ProjectContext generated
