@@ -45,68 +45,21 @@ using util::IncrementingSystemClock;
 using util::SerializeToBase64;
 using util::TimeToDayIndex;
 
-// Number of seconds in a day
-constexpr int kSecondsInOneDay = 60 * 60 * 24;
-// Number of seconds in an ideal year
-constexpr int kYear = kSecondsInOneDay * 365;
-
-// Filenames for constructors of ConsistentProtoStores
-constexpr char kAggregateStoreFilename[] = "local_aggregate_store_backup";
-constexpr char kObsHistoryFilename[] = "obs_history_backup";
-
 class EventAggregatorManagerTest : public ::testing::Test {
  protected:
-  void SetUp() override {
-    observation_store_ = std::make_unique<FakeObservationStore>();
-    update_recipient_ = std::make_unique<TestUpdateRecipient>();
-    observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
-    observation_writer_ = std::make_unique<ObservationWriter>(
-        observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
-    encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), system_data_.get());
-    local_aggregate_proto_store_ =
-        std::make_unique<MockConsistentProtoStore>(kAggregateStoreFilename);
-    obs_history_proto_store_ = std::make_unique<MockConsistentProtoStore>(kObsHistoryFilename);
+  void SetUp() override { event_aggregator_mgr_ = GetTestEventAggregatorManager(); }
+
+  void TearDown() override { event_aggregator_mgr_.reset(); }
+
+  bool IsInShutdownState() { return (IsShutdownFlagSet() && !IsWorkerJoinable()); }
+
+  bool IsInRunState() { return (!IsShutdownFlagSet() && IsWorkerJoinable()); }
+
+  bool IsShutdownFlagSet() {
+    return event_aggregator_mgr_->protected_worker_thread_controller_.const_lock()->shut_down;
   }
 
-  std::unique_ptr<IncrementingSystemClock> GetTestSystemClock() {
-    auto test_clock =
-        std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
-    test_clock->set_time(std::chrono::system_clock::time_point(std::chrono::seconds(10 * kYear)));
-    test_system_clock_ptr_ = test_clock.get();
-    return test_clock;
-  }
-
-  IncrementingSteadyClock* GetTestSteadyClock() {
-    test_steady_clock_ptr_ = new IncrementingSteadyClock(std::chrono::system_clock::duration(0));
-    return test_steady_clock_ptr_;
-  }
-
-  std::unique_ptr<TestEventAggregatorManager> GetEventAggregatorManager(
-      IncrementingSteadyClock* steady_clock) {
-    auto event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(
-        encoder_.get(), observation_writer_.get(), local_aggregate_proto_store_.get(),
-        obs_history_proto_store_.get());
-    event_aggregator_mgr_->SetSteadyClock(steady_clock);
-    return event_aggregator_mgr_;
-  }
-
-  void ShutDown(EventAggregatorManager* event_aggregator_mgr) { event_aggregator_mgr->ShutDown(); }
-
-  bool IsInShutdownState(EventAggregatorManager* event_aggregator_mgr) {
-    return (IsShutdownFlagSet(event_aggregator_mgr) && !IsWorkerJoinable(event_aggregator_mgr));
-  }
-
-  bool IsInRunState(EventAggregatorManager* event_aggregator_mgr) {
-    return (!IsShutdownFlagSet(event_aggregator_mgr) && IsWorkerJoinable(event_aggregator_mgr));
-  }
-
-  bool IsShutdownFlagSet(EventAggregatorManager* event_aggregator_mgr) {
-    return event_aggregator_mgr->protected_worker_thread_controller_.const_lock()->shut_down;
-  }
-
-  bool IsWorkerJoinable(EventAggregatorManager* event_aggregator_mgr) {
-    return event_aggregator_mgr->worker_thread_.joinable();
-  }
+  bool IsWorkerJoinable() { return event_aggregator_mgr_->worker_thread_.joinable(); }
 
   // Returns the day index of the current day according to |test_clock_|, in
   // |time_zone|, without incrementing the clock.
@@ -117,8 +70,10 @@ class EventAggregatorManagerTest : public ::testing::Test {
 
   bool BackUpHappened() { return local_aggregate_proto_store_->write_count_ >= 1; }
 
-  uint32_t NumberOfKVPairsInStore(EventAggregatorManager* event_aggregator_mgr) {
-    return event_aggregator_mgr->aggregate_store_->CopyLocalAggregateStore().by_report_key().size();
+  uint32_t NumberOfKVPairsInStore() {
+    return event_aggregator_mgr_->aggregate_store_->CopyLocalAggregateStore()
+        .by_report_key()
+        .size();
   }
 
   // Given a ProjectContext |project_context| and the MetricReportId of a UNIQUE_N_DAY_ACTIVES
@@ -126,19 +81,18 @@ class EventAggregatorManagerTest : public ::testing::Test {
   // to the EventAggregator's AggregateStore for that report, day index, and event code. If a
   // non-null LoggedActivity map is provided, updates the map with information about the logged
   // Event.
-  Status AddUniqueActivesEvent(EventAggregatorManager* event_aggregator_mgr,
-                               std::shared_ptr<const ProjectContext> project_context,
+  Status AddUniqueActivesEvent(std::shared_ptr<const ProjectContext> project_context,
                                const MetricReportId& metric_report_id, uint32_t day_index,
                                uint32_t event_code) {
     EventRecord event_record(std::move(project_context), metric_report_id.first);
     event_record.event()->set_day_index(day_index);
     event_record.event()->mutable_occurrence_event()->set_event_code(event_code);
-    return event_aggregator_mgr->GetEventAggregator()->AddUniqueActivesEvent(
+    return event_aggregator_mgr_->GetEventAggregator()->AddUniqueActivesEvent(
         metric_report_id.second, event_record);
   }
 
-  uint32_t GetNumberOfUniqueActivesAggregates(EventAggregatorManager* event_aggregator_mgr) {
-    auto local_aggregate_store = event_aggregator_mgr->aggregate_store_->CopyLocalAggregateStore();
+  uint32_t GetNumberOfUniqueActivesAggregates() {
+    auto local_aggregate_store = event_aggregator_mgr_->aggregate_store_->CopyLocalAggregateStore();
     uint32_t num_aggregates = 0;
     for (const auto& [report_key, aggregates] : local_aggregate_store.by_report_key()) {
       if (aggregates.type_case() != ReportAggregates::kUniqueActivesAggregates) {
@@ -154,10 +108,9 @@ class EventAggregatorManagerTest : public ::testing::Test {
   }
 
   AssertionResult ContainsValidUniqueActivesAggregate(
-      EventAggregatorManager* event_aggregator_mgr,
       const std::shared_ptr<const ProjectContext>& project_context,
       const MetricReportId& metric_report_id, uint32_t day_index, uint32_t event_code) {
-    auto local_aggregate_store = event_aggregator_mgr->aggregate_store_->CopyLocalAggregateStore();
+    auto local_aggregate_store = event_aggregator_mgr_->aggregate_store_->CopyLocalAggregateStore();
     std::string key;
     if (!SerializeToBase64(MakeAggregationKey(*project_context, metric_report_id), &key)) {
       return AssertionFailure() << "Could not serialize key with metric id  "
@@ -198,16 +151,16 @@ class EventAggregatorManagerTest : public ::testing::Test {
     return AssertionSuccess();
   }
 
-  void TriggerAndWaitForDoScheduledTasks(EventAggregatorManager* event_aggregator_mgr) {
+  void TriggerAndWaitForDoScheduledTasks() {
     {
       // Acquire the lock to manually trigger the scheduled tasks.
-      auto locked = event_aggregator_mgr->protected_worker_thread_controller_.lock();
+      auto locked = event_aggregator_mgr_->protected_worker_thread_controller_.lock();
       locked->immediate_run_trigger = true;
       locked->shutdown_notifier.notify_all();
     }
     while (true) {
       // Reacquire the lock to make sure that the scheduled tasks have completed.
-      auto locked = event_aggregator_mgr->protected_worker_thread_controller_.lock();
+      auto locked = event_aggregator_mgr_->protected_worker_thread_controller_.lock();
       if (!locked->immediate_run_trigger) {
         break;
       }
@@ -230,17 +183,7 @@ class EventAggregatorManagerTest : public ::testing::Test {
   }
 
  protected:
-  IncrementingSystemClock* test_system_clock_ptr_;  // used for determing CurrentDayIndex
-  IncrementingSteadyClock* test_steady_clock_ptr_;  // used for scheduling events.
-
-  std::unique_ptr<MockConsistentProtoStore> local_aggregate_proto_store_;
-  std::unique_ptr<MockConsistentProtoStore> obs_history_proto_store_;
-  std::unique_ptr<ObservationWriter> observation_writer_;
-  std::unique_ptr<Encoder> encoder_;
-  std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
-  std::unique_ptr<TestUpdateRecipient> update_recipient_;
-  std::unique_ptr<FakeObservationStore> observation_store_;
-  std::unique_ptr<SystemDataInterface> system_data_;
+  std::unique_ptr<TestEventAggregatorManager> event_aggregator_mgr_;
 };
 
 TEST_F(EventAggregatorManagerTest, StartWorkerThread) {
