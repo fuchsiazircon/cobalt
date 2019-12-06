@@ -9,6 +9,7 @@
 #include <google/protobuf/stubs/strutil.h>
 
 #include "glog/logging.h"
+#include "glog/log_severity.h"
 #include "src/lib/util/status.h"
 
 namespace cobalt::lib::statusor::status_macros {
