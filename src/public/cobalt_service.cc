@@ -97,8 +97,7 @@ CobaltService::CobaltService(CobaltConfig cfg)
       shipping_manager_(NewShippingManager(&cfg, fs_.get(), observation_store_.get(),
                                            encrypt_to_analyzer_.get(), encrypt_to_shufflers_)),
       logger_encoder_(cfg.client_secret, &system_data_),
-      observation_writer_(observation_store_.get(), shipping_manager_.get(),
-                          encrypt_to_analyzer_.get()),
+      observation_writer_(observation_store_.get(), shipping_manager_.get()),
       event_aggregator_manager_(cfg, fs_.get(), &logger_encoder_, &observation_writer_),
       undated_event_manager_(new logger::UndatedEventManager(
           &logger_encoder_, event_aggregator_manager_.GetEventAggregator(), &observation_writer_,

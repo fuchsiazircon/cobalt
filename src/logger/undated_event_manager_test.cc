@@ -68,8 +68,8 @@ class UndatedEventManagerTest : public ::testing::Test {
     observation_store_ = std::make_unique<FakeObservationStore>();
     update_recipient_ = std::make_unique<TestUpdateRecipient>();
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
-    observation_writer_ = std::make_unique<ObservationWriter>(
-        observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
+    observation_writer_ =
+        std::make_unique<ObservationWriter>(observation_store_.get(), update_recipient_.get());
     encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), system_data_.get());
     local_aggregate_proto_store_ =
         std::make_unique<MockConsistentProtoStore>(kAggregateStoreFilename);
