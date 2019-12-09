@@ -95,6 +95,30 @@
       "revId": "8a999209732996e959daf3220821dbee6a8da40e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eff23eb_b50c048b",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 67
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-12-09T21:59:30Z",
+      "side": 1,
+      "message": "We actually use a serialized CobaltEncryptionKey proto:\nhttps://fuchsia.googlesource.com/cobalt/+/refs/heads/master/src/pb/key.proto\n\nWhile it makes some assumptions about the key, we could easily update it in the future.",
+      "parentUuid": "273c0eb2_cc864883",
+      "range": {
+        "startLine": 107,
+        "startChar": 47,
+        "endLine": 107,
+        "endChar": 66
+      },
+      "revId": "8a999209732996e959daf3220821dbee6a8da40e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
