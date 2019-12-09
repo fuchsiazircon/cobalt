@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c19b9af4_8948de83",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 72
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-12-09T22:12:04Z",
+      "side": 1,
+      "message": "A few higher level comments:\n\nI would really like to make it very hard to accidentally send unencrypted observations. So I\u0027d like to propose the following:\n\n- Group all encryption and destination information under an abstract base class \"TargetPipeline\":\n\nsystem_data::Environment environment()\nstd::string shuffler_encryption_key()\nstd::string analyzer_encryption_key()\nstd::string clearcut_endpoint()\nstd::unique_ptr\u003clib::clearcut::HTTPClient\u003e http_client()\nsize_t clearcut_max_retries()\n\n- Create LocalTargetEnvironment which returns an appropriate null or zero value for all of the above, except environment() which returns LOCAL.\n\n- Create a RemoteTargetEnvironment which can be constructed with all the above values set.",
+      "revId": "4436216faf5922a376f8767344ec37677994eade",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "802e26a5_53090537",
         "filename": "src/public/cobalt_config.h",
         "patchSetId": 72
