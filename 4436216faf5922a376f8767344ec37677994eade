@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "802e26a5_53090537",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 72
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-12-09T21:57:04Z",
+      "side": 1,
+      "message": "I don\u0027t like this approach because it makes inadvertently disabling encryption too easy. If you want to pass in a string instead of an EncryptedMessageMaker, then I would rather we have a boolean variable called \"disable_encryption_to_shuffler\" default to false.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 62
+      },
+      "revId": "4436216faf5922a376f8767344ec37677994eade",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2213e866_5a8f212a",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 72
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2019-12-09T21:57:04Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 53
+      },
+      "revId": "4436216faf5922a376f8767344ec37677994eade",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
