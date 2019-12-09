@@ -37,11 +37,8 @@ class ObservationWriter {
   // then Observations will not be encrypted before being added to the Observation Store. Otherwise,
   // this must remain valid as long as the ObservationWriter is being used.
   ObservationWriter(observation_store::ObservationStoreWriterInterface* observation_store,
-                    observation_store::ObservationStoreUpdateRecipient* update_recipient,
-                    util::EncryptedMessageMaker* observation_encrypter = nullptr)
-      : observation_store_(observation_store),
-        update_recipient_(update_recipient),
-        observation_encrypter_(observation_encrypter) {}
+                    observation_store::ObservationStoreUpdateRecipient* update_recipient)
+      : observation_store_(observation_store), update_recipient_(update_recipient) {}
 
   // Given an Observation |observation| and an ObservationMetadata |metadata|,
   // writes an encryption of the Observation together with the unencrypted
@@ -53,7 +50,6 @@ class ObservationWriter {
  private:
   observation_store::ObservationStoreWriterInterface* observation_store_;
   observation_store::ObservationStoreUpdateRecipient* update_recipient_;
-  util::EncryptedMessageMaker* observation_encrypter_;
 };
 
 }  // namespace logger
