@@ -71,6 +71,30 @@
       "revId": "8a999209732996e959daf3220821dbee6a8da40e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "273c0eb2_cc864883",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 67
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2019-12-09T21:49:51Z",
+      "side": 1,
+      "message": "I guess an alternative middle ground would be an \"EncryptionKey\" struct that has a variant for PEM, or any future encryption schemes. This would keep EncryptedMessageMaker out of the public interface without sacrificing our ability to add/change encryption encryption schemes.",
+      "parentUuid": "ccde7bb5_7a998655",
+      "range": {
+        "startLine": 107,
+        "startChar": 47,
+        "endLine": 107,
+        "endChar": 66
+      },
+      "revId": "8a999209732996e959daf3220821dbee6a8da40e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
