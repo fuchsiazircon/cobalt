@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1ca953b9_6889ebf6",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-12-10T19:00:05Z",
+      "side": 1,
+      "message": "This is currently called by GenerateObservations(), which will become a separate class in charge of the generation logic. The details of what that will look like are not yet fleshed out.",
+      "parentUuid": "8612ffff_891c8fce",
+      "range": {
+        "startLine": 153,
+        "startChar": 11,
+        "endLine": 153,
+        "endChar": 48
+      },
+      "revId": "4eed0efc651b9f0331baf01483cf239e26f77a20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9cd5fec_60437c57",
         "filename": "src/local_aggregation/aggregate_store.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "4eed0efc651b9f0331baf01483cf239e26f77a20",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b08a073_b2994031",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2019-12-10T19:00:05Z",
+      "side": 1,
+      "message": "As I mentioned in the other comment, the observation generation logic will be moved outside this class and the get/set methods will be how the day indexes are accessed.",
+      "parentUuid": "c9cd5fec_60437c57",
+      "range": {
+        "startLine": 186,
+        "startChar": 7,
+        "endLine": 186,
+        "endChar": 50
+      },
+      "revId": "4eed0efc651b9f0331baf01483cf239e26f77a20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
