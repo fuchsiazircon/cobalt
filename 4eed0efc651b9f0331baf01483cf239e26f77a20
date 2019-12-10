@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8612ffff_891c8fce",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-12-10T02:14:04Z",
+      "side": 1,
+      "message": "I\u0027m not sure why any of these methods needs to be public. Who will call them?",
+      "range": {
+        "startLine": 153,
+        "startChar": 11,
+        "endLine": 153,
+        "endChar": 48
+      },
+      "revId": "4eed0efc651b9f0331baf01483cf239e26f77a20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9cd5fec_60437c57",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2019-12-10T02:14:04Z",
+      "side": 1,
+      "message": "Why are these setter methods needed? Can\u0027t you inline the setting, as was done before?",
+      "range": {
+        "startLine": 186,
+        "startChar": 7,
+        "endLine": 186,
+        "endChar": 50
+      },
+      "revId": "4eed0efc651b9f0331baf01483cf239e26f77a20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
