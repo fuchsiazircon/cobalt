@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9e1a524_465aa2ae",
+        "filename": "src/local_aggregation/aggregate_store_test.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-12-11T00:14:37Z",
+      "side": 1,
+      "message": "(nit) Match comment to test class name?",
+      "range": {
+        "startLine": 188,
+        "startChar": 3,
+        "endLine": 188,
+        "endChar": 23
+      },
+      "revId": "fc69c11943f211c9f5948d2cb81cf6743cecf4d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e409c5b_54e10d7f",
+        "filename": "src/local_aggregation/event_aggregator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-12-11T00:14:37Z",
+      "side": 1,
+      "message": "(nit) aggregates",
+      "range": {
+        "startLine": 35,
+        "startChar": 74,
+        "endLine": 35,
+        "endChar": 86
+      },
+      "revId": "fc69c11943f211c9f5948d2cb81cf6743cecf4d0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
