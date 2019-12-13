@@ -1,0 +1,6 @@
+- customer_name: test
+  customer_id: 1
+  projects:
+    - project_name: test
+      project_id: 1
+      project_contact: nobody@example.com
