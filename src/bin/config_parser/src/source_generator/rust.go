@@ -37,7 +37,14 @@ func (_ Rust) writeEnumAlias(so *sourceOutputter, name, from, to []string) {
 }
 
 func (_ Rust) writeEnumEnd(so *sourceOutputter, name ...string) {
-	so.writeLineFmt("}")
+	so.writeLine("}")
+	so.writeLine("")
+	so.writeLineFmt("impl Into<u32> for %s {", toPascalCase(name...))
+	so.writeLine("  fn into(self) -> u32 {")
+	so.writeLine("    self as u32")
+	so.writeLine("  }")
+	so.writeLine("}")
+
 }
 
 // We don't alias Enums in rust, since this can easily be accomplished with a
