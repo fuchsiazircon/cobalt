@@ -1,4 +1,20 @@
 import("//build/rust/rustc_library.gni")
+import("//build/rust/rustc_test.gni")
+import("$cobalt_root/metrics_registry.gni")
+
+metrics_registry("rustc_registry") {
+  project_id = 657579885
+  generate_rust = true
+}
+
+rustc_test("source_generator_interop_test") {
+  edition = "2018"
+  source_root = "tests/source_generator_interop_test.rs"
+
+  deps = [
+    ":rustc_registry_rustlib",
+  ]
+}
 
 rustc_library("cobalt-client") {
   name = "cobalt_client"
@@ -12,5 +28,6 @@ group("tests") {
   testonly = true
   deps = [
     ":cobalt-client_test_build",
+    ":source_generator_interop_test",
   ]
 }
