@@ -279,7 +279,7 @@ def _lint(args):
 
 
 # Specifiers of subsets of tests to run
-TEST_FILTERS = ['all', 'cpp', 'nocpp', 'go', 'nogo', 'perf', 'perf', 'other']
+TEST_FILTERS = ['all', 'cpp', 'nocpp', 'go', 'nogo', 'perf', 'perf', 'rust', 'other']
 
 
 # Returns 0 if all tests pass, otherwise returns 1. Prints a failure or success
@@ -289,11 +289,12 @@ def _test(args):
   # it represents. Note that 'cloud_bt' and 'perf' tests are special. They are
   # not included in 'all'. They are only run if asked for explicitly.
   FILTER_MAP = {
-      'all': ['cpp', 'go', 'other'],
+      'all': ['cpp', 'go', 'other', 'rust'],
       'cpp': ['cpp'],
       'go': ['go'],
       'perf': ['perf'],
       'other': ['other'],
+      'rust': ['rust'],
   }
 
   # By default try each test just once.
