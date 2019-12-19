@@ -65,11 +65,35 @@ test("count_min_test") {
   configs += [ "$cobalt_root:cobalt_config" ]
 }
 
+source_set("random") {
+  sources = [
+    "random.h"
+  ]
+
+  configs += [ "$cobalt_root:cobalt_config" ]
+}
+
+test("random_test") {
+  sources = [
+    "random_test.cc",
+  ]
+
+  deps = [
+    ":random",
+    "//third_party/gflags",
+    "//third_party/googletest:gtest",
+    "//third_party/googletest:gtest_main",
+  ]
+
+  configs += [ "$cobalt_root:cobalt_config" ]
+}
+
 group("tests") {
   testonly = true
   deps = [
     ":count_min_test",
     ":hash_test",
+    ":random_test",
   ]
 
   # Allow src/algorithms:tests to depend on this group.
