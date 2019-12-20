@@ -29,7 +29,7 @@ class DiscreteUniformDistribution {
 class BernoulliDistribution {
  public:
   BernoulliDistribution(BitGeneratorInterface<uint32_t>* gen, double p);
-  DiscreteUniformDistribution() = default;
+  BernoulliDistribution() = default;
   bool Sample();
 
  private:

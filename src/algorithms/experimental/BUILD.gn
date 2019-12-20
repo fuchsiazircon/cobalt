@@ -116,6 +116,35 @@ test("distributions_test") {
   configs += [ "$cobalt_root:cobalt_config" ]
 }
 
+source_set("randomized_response") {
+  sources = [
+    "randomized_response.h",
+    "randomized_response.cc",
+  ]
+
+  deps = [
+    ":distributions",
+    ":random",
+  ]
+
+  configs += [ "$cobalt_root:cobalt_config" ]
+}
+
+test("randomized_response_test") {
+  sources = [
+    "randomized_response_test.cc",
+  ]
+
+  deps = [
+    ":randomized_response",
+    "//third_party/gflags",
+    "//third_party/googletest:gtest",
+    "//third_party/googletest:gtest_main",
+  ]
+
+  configs += [ "$cobalt_root:cobalt_config" ]
+}
+
 group("tests") {
   testonly = true
   deps = [
@@ -123,6 +152,7 @@ group("tests") {
     ":distributions_test",
     ":hash_test",
     ":random_test",
+    ":randomized_response_test",
   ]
 
   # Allow src/algorithms:tests to depend on this group.
