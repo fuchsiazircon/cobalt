@@ -7,7 +7,7 @@ namespace cobalt {
 
 class DistributionsTest : public ::testing::Test {
  protected:
-  void SetUp() override { gen_.reset(new RandomNumberGenerator()); }
+  void SetUp() override { gen_ = std::make_unique<RandomNumberGenerator>(); }
   RandomNumberGenerator* GetGenerator() { return gen_.get(); }
 
  private:
