@@ -88,10 +88,39 @@ test("random_test") {
   configs += [ "$cobalt_root:cobalt_config" ]
 }
 
+source_set("distributions") {
+  sources = [
+    "distributions.h",
+    "distributions.cc",
+  ]
+
+  deps = [
+    ":random",
+  ]
+
+  configs += [ "$cobalt_root:cobalt_config" ]
+}
+
+test("distributions_test") {
+  sources = [
+    "distributions_test.cc",
+  ]
+
+  deps = [
+    ":distributions",
+    "//third_party/gflags",
+    "//third_party/googletest:gtest",
+    "//third_party/googletest:gtest_main",
+  ]
+
+  configs += [ "$cobalt_root:cobalt_config" ]
+}
+
 group("tests") {
   testonly = true
   deps = [
     ":count_min_test",
+    ":distributions_test",
     ":hash_test",
     ":random_test",
   ]
