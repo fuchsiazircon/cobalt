@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1dab3a6_0078036f",
+        "filename": "src/algorithms/experimental/count_min.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-12-23T20:52:44Z",
+      "side": 1,
+      "message": "General comment: The implementation looks good, but I\u0027d find it hard to understand how to use this class by reading the interface. I made some small suggestions that I think would make that easier.\n\nOne general nit is that, in comments, |variable| is more readable than variable for me.",
+      "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c09280c8_d1269840",
+        "filename": "src/algorithms/experimental/count_min.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-12-23T20:52:44Z",
+      "side": 1,
+      "message": "How about num_bits_ and num_hashes_? (Maybe there\u0027s a better choice for the first one. I think width_ would also be OK as long as it is clear that the other dimension is the number of hash functions.)",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "273c4efd_ed455812",
+        "filename": "src/algorithms/experimental/count_min.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-12-23T20:52:44Z",
+      "side": 1,
+      "message": "Maybe GetSketch() or GetSketchCells() instead?",
+      "range": {
+        "startLine": 40,
+        "startChar": 45,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b53e40ef_748fef80",
+        "filename": "src/algorithms/experimental/count_min.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-12-23T20:52:44Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure what this method did before reading the code. How about saying what |len| should be, and maybe also briefly describe the layout of the sketch in a class-level comment?",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 69
+      },
+      "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2037d51e_e08f9bcc",
+        "filename": "src/algorithms/experimental/hash.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-12-23T20:52:44Z",
+      "side": 1,
+      "message": "Could you truncate to a specific number of bits instead?",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 54
+      },
+      "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0b9622f_3cbd7958",
+        "filename": "src/algorithms/experimental/hash.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2019-12-23T20:52:44Z",
+      "side": 1,
+      "message": "Just curious, is it possible to get stable hashes if we use FarmHash (looking at the note in the cc file)?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 73
+      },
+      "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
