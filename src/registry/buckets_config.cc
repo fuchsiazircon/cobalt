@@ -43,6 +43,16 @@ std::unique_ptr<IntegerBucketConfig> IntegerBucketConfig::CreateFromProto(
   }
 }
 
+int64_t IntegerBucketConfig::BucketFloor(uint32_t index) const {
+  if (index == this->UnderflowBucket()) {
+    return INT64_MIN;
+  } else if (index <= this->OverflowBucket()) {
+    return floors_[index - 1];
+  } else {
+    return 0;
+  }
+}
+
 std::unique_ptr<IntegerBucketConfig> IntegerBucketConfig::CreateLinear(int64_t floor,
                                                                        uint32_t num_buckets,
                                                                        uint32_t step_size) {
