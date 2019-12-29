@@ -168,9 +168,41 @@ test("integer_encoder_test") {
   ]
 
   deps = [
+    ":integer_encoder",
     ":random",
     ":randomized_response",
+    "$cobalt_root/src/registry:buckets_config",
+    "//third_party/gflags",
+    "//third_party/googletest:gtest",
+    "//third_party/googletest:gtest_main",
+  ]
+
+  configs += [ "$cobalt_root:cobalt_config" ]
+}
+
+source_set("histogram_encoder") {
+  sources = [
+    "histogram_encoder.cc",
+    "histogram_encoder.h",
+  ]
+
+  deps = [
     ":integer_encoder",
+    ":random",
+    "$cobalt_root/src/registry:buckets_config",
+  ]
+
+  configs += [ "$cobalt_root:cobalt_config" ]
+}
+
+test("histogram_encoder_test") {
+  sources = [
+    "histogram_encoder_test.cc",
+  ]
+
+  deps = [
+    ":histogram_encoder",
+    ":random",
     "$cobalt_root/src/registry:buckets_config",
     "//third_party/gflags",
     "//third_party/googletest:gtest",
@@ -186,6 +218,7 @@ group("tests") {
     ":count_min_test",
     ":distributions_test",
     ":hash_test",
+    ":histogram_encoder_test",
     ":integer_encoder_test",
     ":random_test",
     ":randomized_response_test",
