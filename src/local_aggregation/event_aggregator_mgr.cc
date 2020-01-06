@@ -37,11 +37,7 @@ EventAggregatorManager::EventAggregatorManager(const logger::Encoder* encoder,
       aggregate_backup_interval_(aggregate_backup_interval),
       generate_obs_interval_(generate_obs_interval),
       gc_interval_(gc_interval) {
-  aggregate_store_ =
-      std::make_unique<AggregateStore>(encoder, observation_writer, local_aggregate_proto_store,
-                                       obs_history_proto_store, backfill_days);
-  event_aggregator_ = std::make_unique<EventAggregator>(aggregate_store_.get());
-  steady_clock_ = std::make_unique<SteadyClock>();
+  Reset();
 }
 
 EventAggregatorManager::EventAggregatorManager(const CobaltConfig& cfg, util::FileSystem* fs,
@@ -174,6 +170,8 @@ void EventAggregatorManager::Reset() {
       owned_obs_history_proto_store_.get(), backfill_days_);
 
   event_aggregator_ = std::make_unique<EventAggregator>(aggregate_store_.get());
+
+  steady_clock_ = std::make_unique<SteadyClock>();
 }
 
 }  // namespace cobalt::local_aggregation
