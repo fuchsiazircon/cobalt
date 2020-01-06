@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "63958bd3_15559b14",
+        "filename": "src/algorithms/experimental/count_min.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-01-06T23:49:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1dab3a6_0078036f",
+      "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c09280c8_d1269840",
         "filename": "src/algorithms/experimental/count_min.h",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45520f04_69396ae0",
+        "filename": "src/algorithms/experimental/count_min.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-01-06T23:49:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c09280c8_d1269840",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "b3f55bc5_d8294c20",
+        "filename": "src/algorithms/experimental/count_min.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-01-06T23:49:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "273c4efd_ed455812",
+      "range": {
+        "startLine": 40,
+        "startChar": 45,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b53e40ef_748fef80",
         "filename": "src/algorithms/experimental/count_min.h",
         "patchSetId": 4
@@ -85,6 +151,30 @@
       "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8af1a0c_eb8951fe",
+        "filename": "src/algorithms/experimental/count_min.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-01-06T23:49:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b53e40ef_748fef80",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 69
+      },
+      "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "d2a6050c_5b7f58a6",
+        "filename": "src/algorithms/experimental/hash.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-01-06T23:49:51Z",
+      "side": 1,
+      "message": "That only works if the max size is a power of 2. That would mean the width of count-min for instance could only ever be a power of 2 which doesn\u0027t seem like a restriction we want to take on.",
+      "parentUuid": "2037d51e_e08f9bcc",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 54
+      },
+      "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0b9622f_3cbd7958",
         "filename": "src/algorithms/experimental/hash.h",
         "patchSetId": 4
@@ -131,6 +245,30 @@
       "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a345e7c_f8833506",
+        "filename": "src/algorithms/experimental/hash.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-01-06T23:49:51Z",
+      "side": 1,
+      "message": "Yes. FarmHash is a stable hash function.",
+      "parentUuid": "a0b9622f_3cbd7958",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 73
+      },
+      "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
