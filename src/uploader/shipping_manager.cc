@@ -151,6 +151,16 @@ grpc::Status ShippingManager::last_send_status() const {
   return protected_fields_.const_lock()->last_send_status;
 }
 
+void ShippingManager::Disable(bool is_disabled) {
+  LOG(INFO) << name() << "::Disable(" << is_disabled << ")";
+  auto locked = protected_fields_.lock();
+  // Set idle false to make sure that the worker thread wakes up and runs through another loop,
+  // even if there are no observations to send.
+  locked->idle = false;
+  locked->is_disabled = is_disabled;
+  locked->add_observation_notifier.notify_all();
+}
+
 void ShippingManager::Run() {
   while (true) {
     auto locked = protected_fields_.lock();
@@ -174,7 +184,7 @@ void ShippingManager::Run() {
       return;
     }
 
-    if (locked->observation_store->Empty()) {
+    if (locked->observation_store->Empty() || locked->is_disabled) {
       // There are no Observations at all in the observation_store_. Wait
       // forever until notified that one arrived or shut down.
       VLOG(5) << name()
@@ -186,8 +196,10 @@ void ShippingManager::Run() {
       InvokeSendCallbacksLockHeld(&locked, true);
       locked->idle = true;
       locked->idle_notifier.notify_all();
-      locked->add_observation_notifier.wait(
-          locked, [&locked] { return (locked->shut_down || !locked->observation_store->Empty()); });
+      locked->add_observation_notifier.wait(locked, [&locked] {
+        return (locked->shut_down || !(locked->observation_store->Empty() || locked->is_disabled) ||
+                !locked->idle);
+      });
       VLOG(5) << name()
               << " worker: Waking up because an Observation was "
                  "added.";
@@ -221,6 +233,10 @@ void ShippingManager::Run() {
 }
 
 void ShippingManager::SendAllEnvelopes() {
+  if (protected_fields_.const_lock()->is_disabled) {
+    return;
+  }
+
   VLOG(5) << name() << ": SendAllEnvelopes().";
   bool success = true;
   size_t failures_without_success = 0;
