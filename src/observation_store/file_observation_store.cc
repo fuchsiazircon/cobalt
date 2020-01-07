@@ -77,6 +77,10 @@ FileObservationStore::FileObservationStore(size_t max_bytes_per_observation,
 
 ObservationStore::StoreStatus FileObservationStore::StoreObservation(
     std::unique_ptr<StoredObservation> observation, std::unique_ptr<ObservationMetadata> metadata) {
+  if (IsDisabled()) {
+    return kOk;
+  }
+
   TRACE_DURATION("cobalt_core", "FileObservationStore::StoreObservation");
   auto fields = protected_fields_.lock();
 
@@ -418,6 +422,24 @@ size_t FileObservationStore::FileEnvelopeHolder::Size() {
     cached_file_size_ += fs_->FileSize(FullPath(file_name)).ConsumeValueOr(0);
   }
   return cached_file_size_;
+}
+
+void FileObservationStore::DeleteData() {
+  LOG(INFO) << "FileObservationStore: Deleting stored data";
+
+  auto fields = protected_fields_.lock();
+
+  FinalizeActiveFile(&fields);
+
+  fields->metadata_written = false;
+  fields->last_written_metadata = "";
+  fields->active_file = nullptr;
+  fields->files_taken = {};
+  fields->finalized_bytes = 0;
+
+  Delete();
+
+  fs_->MakeDirectory(root_directory_);
 }
 
 }  // namespace cobalt::observation_store
