@@ -143,6 +143,8 @@ class FileObservationStore : public ObservationStore {
   size_t Size() const override;
   bool Empty() const override;
 
+  virtual void DeleteData() override;
+
   void ResetInternalMetrics(logger::LoggerInterface *internal_logger) override {
     internal_metrics_ = logger::InternalMetrics::NewWithLogger(internal_logger);
   }

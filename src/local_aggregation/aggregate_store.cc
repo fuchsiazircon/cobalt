@@ -248,6 +248,9 @@ AggregateStore::AggregateStore(const Encoder* encoder, const ObservationWriter* 
 Status AggregateStore::MaybeInsertReportConfig(const ProjectContext& project_context,
                                                const MetricDefinition& metric,
                                                const ReportDefinition& report) {
+  if (!accept_events_) {
+    return kOK;
+  }
   auto locked = protected_aggregate_store_.lock();
   std::string key;
   if (!PopulateReportKey(project_context.project().customer_id(),
@@ -266,6 +269,9 @@ Status AggregateStore::MaybeInsertReportConfig(const ProjectContext& project_con
 
 Status AggregateStore::SetActive(uint32_t customer_id, uint32_t project_id, uint32_t metric_id,
                                  uint32_t report_id, uint64_t event_code, uint32_t day_index) {
+  if (!accept_events_) {
+    return kOK;
+  }
   std::string key;
   if (!PopulateReportKey(customer_id, project_id, metric_id, report_id, &key)) {
     return kInvalidArguments;
@@ -293,6 +299,9 @@ Status AggregateStore::UpdateNumericAggregate(uint32_t customer_id, uint32_t pro
                                               uint32_t metric_id, uint32_t report_id,
                                               const std::string& component, uint64_t event_code,
                                               uint32_t day_index, int64_t value) {
+  if (!accept_events_) {
+    return kOK;
+  }
   std::string report_key;
   if (!PopulateReportKey(customer_id, project_id, metric_id, report_id, &report_key)) {
     return kInvalidArguments;
@@ -804,6 +813,16 @@ void AggregateStore::SetReportParticipationLastGeneratedDayIndex(const std::stri
   (*locked->obs_history.mutable_by_report_key())[report_key]
       .mutable_report_participation_history()
       ->set_last_generated(value);
+}
+
+void AggregateStore::DeleteData() {
+  LOG(INFO) << "AggregateStore: Deleting stored data";
+
+  protected_aggregate_store_.lock()->local_aggregate_store.Clear();
+  BackUpLocalAggregateStore();
+
+  protected_obs_history_.lock()->obs_history.Clear();
+  BackUpObservationHistory();
 }
 
 Status AggregateStore::GenerateSinglePerDeviceNumericObservation(
