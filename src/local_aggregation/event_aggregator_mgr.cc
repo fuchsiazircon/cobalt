@@ -177,4 +177,8 @@ void EventAggregatorManager::Reset() {
   steady_clock_ = std::make_unique<SteadyClock>();
 }
 
+void EventAggregatorManager::AcceptEvents() { aggregate_store_->AcceptEvents(); }
+void EventAggregatorManager::IgnoreEvents() { aggregate_store_->IgnoreEvents(); }
+void EventAggregatorManager::DeleteData() { aggregate_store_->DeleteData(); }
+
 }  // namespace cobalt::local_aggregation

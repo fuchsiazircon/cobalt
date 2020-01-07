@@ -185,6 +185,11 @@ class AggregateStore {
   // given report to |value|, according to |protected_obs_history|
   void SetReportParticipationLastGeneratedDayIndex(const std::string& report_key, uint32_t value);
 
+  void DeleteData();
+
+  void AcceptEvents() { accept_events_ = true; }
+  void IgnoreEvents() { accept_events_ = false; }
+
  private:
   friend class AggregateStoreTest;
   friend class EventAggregatorTest;
@@ -302,6 +307,8 @@ class AggregateStore {
   struct AggregatedObservationHistoryStoreFields {
     AggregatedObservationHistoryStore obs_history;
   };
+
+  bool accept_events_ = true;
 
   // The number of past days for which the AggregateStore generates and sends Observations, in
   // addition to a requested day index.

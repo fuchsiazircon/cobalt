@@ -154,4 +154,5 @@ Status EventAggregator::AddMemoryUsageEvent(uint32_t report_id, const EventRecor
       memory_usage_event.component(), config::PackEventCodes(memory_usage_event.event_code()),
       event->day_index(), memory_usage_event.bytes());
 }
+
 }  // namespace cobalt::local_aggregation

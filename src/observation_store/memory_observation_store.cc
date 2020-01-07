@@ -133,4 +133,9 @@ bool MemoryObservationStore::Empty() const {
   return current_envelope_->Empty() && finalized_envelopes_.empty();
 }
 
+void MemoryObservationStore::DeleteData() {
+  current_envelope_ = NewEnvelopeMaker();
+  finalized_envelopes_.clear();
+}
+
 }  // namespace cobalt::observation_store

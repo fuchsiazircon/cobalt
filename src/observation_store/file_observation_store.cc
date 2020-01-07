@@ -420,4 +420,6 @@ size_t FileObservationStore::FileEnvelopeHolder::Size() {
   return cached_file_size_;
 }
 
+void FileObservationStore::DeleteData() { Delete(); }
+
 }  // namespace cobalt::observation_store
