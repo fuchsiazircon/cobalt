@@ -13,6 +13,7 @@
 
 #include "src/lib/util/encrypted_message_util.h"
 #include "src/logger/logger_interface.h"
+#include "src/logging.h"
 #include "src/observation_store/observation_store_internal.pb.h"
 #include "src/pb/envelope.pb.h"
 #include "src/pb/observation.pb.h"
@@ -189,6 +190,16 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // ObservationStore.
   void ResetObservationCounter();
 
+  // Disable allows enabling/disabling the ObservationStore. When the store is disabled, all
+  // incoming observations will be ignored.
+  void Disable(bool is_disabled);
+
+  // IsDisabled returns true if the ObservationStore is disabled and should ignore incoming
+  // observations.
+  bool IsDisabled() { return is_disabled_; }
+
+  virtual void DeleteData() = 0;
+
  protected:
   // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
   const size_t max_bytes_per_observation_;
@@ -200,6 +211,9 @@ class ObservationStore : public ObservationStoreWriterInterface {
   const size_t almost_full_threshold_;
   // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
   std::map<uint32_t, uint64_t> num_obs_per_report_;
+
+ private:
+  bool is_disabled_ = false;
 };
 
 }  // namespace observation_store
