@@ -185,6 +185,18 @@ class AggregateStore {
   // given report to |value|, according to |protected_obs_history|
   void SetReportParticipationLastGeneratedDayIndex(const std::string& report_key, uint32_t value);
 
+  void DeleteData();
+
+  void AcceptEvents() {
+    LOG(INFO) << "AggregateStore: Now accepting events";
+    accept_events_ = true;
+  }
+
+  void IgnoreEvents() {
+    LOG(INFO) << "AggregateStore: Now ignoring events";
+    accept_events_ = false;
+  }
+
  private:
   friend class AggregateStoreTest;
   friend class EventAggregatorTest;
@@ -303,6 +315,8 @@ class AggregateStore {
     AggregatedObservationHistoryStore obs_history;
   };
 
+  bool accept_events_ = true;
+
   // The number of past days for which the AggregateStore generates and sends Observations, in
   // addition to a requested day index.
   size_t backfill_days_ = 0;
@@ -317,6 +331,7 @@ class AggregateStore {
 
   // In memory store of local aggregations and data needed to derive them.
   util::ProtectedFields<AggregateStoreFields> protected_aggregate_store_;
+  util::ProtectedFields<AggregateStoreFields> empty_aggregate_store_;
   util::ProtectedFields<AggregatedObservationHistoryStoreFields> protected_obs_history_;
 };
 

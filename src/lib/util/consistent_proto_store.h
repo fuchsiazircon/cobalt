@@ -69,6 +69,9 @@ class ConsistentProtoStore {
 
   std::unique_ptr<FileSystem> owned_fs_;
   FileSystem *fs_;
+
+  // Ensures that two write operations do not overlap.
+  std::mutex write_mutex_;
 };
 
 }  // namespace util

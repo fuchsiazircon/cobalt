@@ -156,4 +156,31 @@ void CobaltService::SystemClockIsAccurate(std::unique_ptr<util::SystemClockInter
   }
 }
 
+void CobaltService::SetDataCollectionPolicy(CobaltService::DataCollectionPolicy policy) {
+  switch (policy) {
+    case CobaltService::DataCollectionPolicy::COLLECT_AND_UPLOAD:
+      LOG(INFO) << "CobaltService: Switch to DataCollectionPolicy COLLECT_AND_UPLOAD";
+      observation_store_->AcceptObservations();
+      event_aggregator_manager_.AcceptEvents();
+      shipping_manager_->AllowUploading();
+      break;
+    case CobaltService::DataCollectionPolicy::DO_NOT_UPLOAD:
+      LOG(INFO) << "CobaltService: Switch to DataCollectionPolicy DO_NOT_UPLOAD";
+      observation_store_->AcceptObservations();
+      event_aggregator_manager_.AcceptEvents();
+      shipping_manager_->DisallowUploading();
+      break;
+    case CobaltService::DataCollectionPolicy::DO_NOT_COLLECT:
+      LOG(INFO) << "CobaltService: Switch to DataCollectionPolicy DO_NOT_COLLECT";
+      observation_store_->IgnoreObservations();
+      event_aggregator_manager_.IgnoreEvents();
+
+      observation_store_->DeleteData();
+      event_aggregator_manager_.DeleteData();
+
+      shipping_manager_->DisallowUploading();
+      break;
+  }
+}
+
 }  // namespace cobalt

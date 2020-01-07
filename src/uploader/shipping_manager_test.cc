@@ -192,6 +192,43 @@ TEST_F(ShippingManagerTest, SendOne) {
   CheckCallCount(1, 1);
 }
 
+TEST_F(ShippingManagerTest, DisallowUploading) {
+  // Init with a very long time for the regular schedule interval but
+  // zero for the minimum interval so the test doesn't have to wait.
+  Init(kMaxSeconds, std::chrono::seconds::zero());
+
+  shipping_manager_->DisallowUploading();
+
+  // Add one Observation().
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+
+  // Confirm it has not been sent yet.
+  CheckCallCount(0, 0);
+
+  // Invoke RequestSendSoon.
+  shipping_manager_->RequestSendSoon();
+
+  // Wait for it to be sent.
+  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+
+  // Confirm it has still not been sent.
+  CheckCallCount(0, 0);
+
+  shipping_manager_->AllowUploading();
+
+  // Invoke RequestSendSoon.
+  shipping_manager_->RequestSendSoon();
+
+  // Wait for it to be sent.
+  shipping_manager_->WaitUntilIdle(kMaxSeconds);
+
+  // Confirm it has been sent.
+  EXPECT_EQ(1u, shipping_manager_->num_send_attempts());
+  EXPECT_EQ(0u, shipping_manager_->num_failed_attempts());
+  EXPECT_EQ(grpc::OK, shipping_manager_->last_send_status().error_code());
+  CheckCallCount(1, 1);
+}
+
 // Performs the same thest as SendOne but makes sure the right values were logged to the internal
 // metrics object.
 TEST_F(ShippingManagerTest, SendOneLoggedMetrics) {

@@ -288,6 +288,106 @@ TEST_F(EventAggregatorManagerTest, UpdateAggregationConfigs) {
             NumberOfKVPairsInStore(event_aggregator_mgr.get()));
 }
 
+TEST_F(EventAggregatorManagerTest, LogEventsAfterDelete) {
+  auto event_aggregator_mgr = GetEventAggregatorManager(GetTestSteadyClock());
+  event_aggregator_mgr->Start(GetTestSystemClock());
+
+  auto day_index = CurrentDayIndex();
+  // Provide the EventAggregator with the all_report_types registry.
+  std::shared_ptr<ProjectContext> project_context = GetTestProject(kCobaltRegistryBase64);
+  EXPECT_EQ(kOK,
+            event_aggregator_mgr->GetEventAggregator()->UpdateAggregationConfigs(*project_context));
+
+  EXPECT_EQ(kOK, AddUniqueActivesEvent(event_aggregator_mgr.get(), project_context,
+                                       kDeviceBootsMetricReportId, day_index, /*event_code*/ 0u));
+
+  event_aggregator_mgr->DeleteData();
+
+  EXPECT_EQ(kOK,
+            AddUniqueActivesEvent(event_aggregator_mgr.get(), project_context,
+                                  kFeaturesActiveMetricReportId, day_index, /*event_code*/ 4u));
+  EXPECT_EQ(kOK,
+            AddUniqueActivesEvent(event_aggregator_mgr.get(), project_context,
+                                  kEventsOccurredMetricReportId, day_index, /*event_code*/ 1u));
+
+  EXPECT_EQ(2, GetNumberOfUniqueActivesAggregates(event_aggregator_mgr.get()));
+  EXPECT_FALSE(ContainsValidUniqueActivesAggregate(event_aggregator_mgr.get(), project_context,
+                                                   kDeviceBootsMetricReportId, day_index,
+                                                   /*event_code*/ 0u));
+  EXPECT_TRUE(ContainsValidUniqueActivesAggregate(event_aggregator_mgr.get(), project_context,
+                                                  kFeaturesActiveMetricReportId, day_index,
+                                                  /*event_code*/ 4u));
+  EXPECT_TRUE(ContainsValidUniqueActivesAggregate(event_aggregator_mgr.get(), project_context,
+                                                  kEventsOccurredMetricReportId, day_index,
+                                                  /*event_code*/ 1u));
+
+  ShutDown(event_aggregator_mgr.get());
+  EXPECT_TRUE(BackUpHappened());
+}
+
+TEST_F(EventAggregatorManagerTest, DeleteData) {
+  auto event_aggregator_mgr = GetEventAggregatorManager(GetTestSteadyClock());
+  event_aggregator_mgr->Start(GetTestSystemClock());
+
+  auto day_index = CurrentDayIndex();
+  // Provide the EventAggregator with the all_report_types registry.
+  std::shared_ptr<ProjectContext> project_context = GetTestProject(kCobaltRegistryBase64);
+  EXPECT_EQ(kOK,
+            event_aggregator_mgr->GetEventAggregator()->UpdateAggregationConfigs(*project_context));
+
+  EXPECT_EQ(kOK, AddUniqueActivesEvent(event_aggregator_mgr.get(), project_context,
+                                       kDeviceBootsMetricReportId, day_index, /*event_code*/ 0u));
+
+  EXPECT_EQ(kOK,
+            AddUniqueActivesEvent(event_aggregator_mgr.get(), project_context,
+                                  kFeaturesActiveMetricReportId, day_index, /*event_code*/ 4u));
+  EXPECT_EQ(kOK,
+            AddUniqueActivesEvent(event_aggregator_mgr.get(), project_context,
+                                  kEventsOccurredMetricReportId, day_index, /*event_code*/ 1u));
+
+  EXPECT_EQ(3, GetNumberOfUniqueActivesAggregates(event_aggregator_mgr.get()));
+  event_aggregator_mgr->DeleteData();
+  EXPECT_EQ(0, GetNumberOfUniqueActivesAggregates(event_aggregator_mgr.get()));
+}
+
+TEST_F(EventAggregatorManagerTest, IgnoreEvents) {
+  auto event_aggregator_mgr = GetEventAggregatorManager(GetTestSteadyClock());
+  event_aggregator_mgr->Start(GetTestSystemClock());
+
+  auto day_index = CurrentDayIndex();
+  // Provide the EventAggregator with the all_report_types registry.
+  std::shared_ptr<ProjectContext> project_context = GetTestProject(kCobaltRegistryBase64);
+  EXPECT_EQ(kOK,
+            event_aggregator_mgr->GetEventAggregator()->UpdateAggregationConfigs(*project_context));
+
+  event_aggregator_mgr->IgnoreEvents();
+
+  EXPECT_EQ(kOK, AddUniqueActivesEvent(event_aggregator_mgr.get(), project_context,
+                                       kDeviceBootsMetricReportId, day_index, /*event_code*/ 0u));
+
+  EXPECT_EQ(kOK,
+            AddUniqueActivesEvent(event_aggregator_mgr.get(), project_context,
+                                  kFeaturesActiveMetricReportId, day_index, /*event_code*/ 4u));
+  EXPECT_EQ(kOK,
+            AddUniqueActivesEvent(event_aggregator_mgr.get(), project_context,
+                                  kEventsOccurredMetricReportId, day_index, /*event_code*/ 1u));
+
+  EXPECT_EQ(0, GetNumberOfUniqueActivesAggregates(event_aggregator_mgr.get()));
+
+  event_aggregator_mgr->AcceptEvents();
+
+  EXPECT_EQ(kOK, AddUniqueActivesEvent(event_aggregator_mgr.get(), project_context,
+                                       kDeviceBootsMetricReportId, day_index, /*event_code*/ 0u));
+
+  EXPECT_EQ(kOK,
+            AddUniqueActivesEvent(event_aggregator_mgr.get(), project_context,
+                                  kFeaturesActiveMetricReportId, day_index, /*event_code*/ 4u));
+  EXPECT_EQ(kOK,
+            AddUniqueActivesEvent(event_aggregator_mgr.get(), project_context,
+                                  kEventsOccurredMetricReportId, day_index, /*event_code*/ 1u));
+  EXPECT_EQ(3, GetNumberOfUniqueActivesAggregates(event_aggregator_mgr.get()));
+}
+
 TEST_F(EventAggregatorManagerTest, LogEvents) {
   auto event_aggregator_mgr = GetEventAggregatorManager(GetTestSteadyClock());
   event_aggregator_mgr->Start(GetTestSystemClock());
