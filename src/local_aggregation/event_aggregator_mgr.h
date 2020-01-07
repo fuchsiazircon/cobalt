@@ -125,6 +125,10 @@ class EventAggregatorManager {
   logger::Status GenerateObservationsNoWorker(uint32_t final_day_index_utc,
                                               uint32_t final_day_index_local = 0u);
 
+  void AcceptEvents() { aggregate_store_->AcceptEvents(); }
+  void IgnoreEvents() { aggregate_store_->IgnoreEvents(); }
+  void DeleteData() { aggregate_store_->DeleteData(); }
+
  private:
   friend class TestEventAggregatorManager;
   friend class EventAggregatorManagerTest;
