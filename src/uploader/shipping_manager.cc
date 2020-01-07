@@ -221,6 +221,10 @@ void ShippingManager::Run() {
 }
 
 void ShippingManager::SendAllEnvelopes() {
+  if (!allow_uploading_) {
+    return;
+  }
+
   VLOG(5) << name() << ": SendAllEnvelopes().";
   bool success = true;
   size_t failures_without_success = 0;
