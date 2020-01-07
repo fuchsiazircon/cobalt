@@ -225,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "55621a78_eef28d55",
+        "filename": "src/algorithms/experimental/hash.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-01-07T22:31:17Z",
+      "side": 1,
+      "message": "Hmm, yeah, I didn\u0027t think through that |max| is the number of cells per hash. I\u0027m actually not sure it would be so bad to restrict to powers of 2? But we can think about that later.\n\nFWIW, it looks like the implementation of count sketch in TF uses the modulo operator to truncate hashes. Maybe someone there estimated the effect of the possible non-uniformity and decided it wasn\u0027t a problem.",
+      "parentUuid": "d2a6050c_5b7f58a6",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 54
+      },
+      "revId": "40045006521a4f5f32519fd3d4da93fd4546f883",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0b9622f_3cbd7958",
         "filename": "src/algorithms/experimental/hash.h",
         "patchSetId": 4
