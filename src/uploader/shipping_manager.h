@@ -119,6 +119,9 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   size_t num_failed_attempts() const;
   grpc::Status last_send_status() const;
 
+  void AllowUploading();
+  void DisallowUploading();
+
   // Resets the internal metrics for the ShippingManager and the ClearcutUploader to use the
   // provided logger.
   virtual void ResetInternalMetrics(logger::LoggerInterface* internal_logger) = 0;
@@ -197,6 +200,7 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
     size_t num_failed_attempts = 0;
     grpc::Status last_send_status;
 
+    bool allow_uploading = true;
     observation_store::ObservationStore* observation_store;
 
     std::condition_variable_any add_observation_notifier;
