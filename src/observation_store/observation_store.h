@@ -189,6 +189,12 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // ObservationStore.
   void ResetObservationCounter();
 
+  virtual void AcceptObservations() { accept_observations_ = true; }
+  virtual void IgnoreObservations() { accept_observations_ = false; }
+  bool IsAcceptingObservations() { return accept_observations_; }
+
+  virtual void DeleteData() = 0;
+
  protected:
   // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
   const size_t max_bytes_per_observation_;
@@ -200,6 +206,9 @@ class ObservationStore : public ObservationStoreWriterInterface {
   const size_t almost_full_threshold_;
   // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
   std::map<uint32_t, uint64_t> num_obs_per_report_;
+
+ private:
+  bool accept_observations_ = true;
 };
 
 }  // namespace observation_store

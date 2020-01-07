@@ -123,9 +123,14 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   // provided logger.
   virtual void ResetInternalMetrics(logger::LoggerInterface* internal_logger) = 0;
 
+  void AllowUploading() { allow_uploading_ = true; }
+  void DisallowUploading() { allow_uploading_ = false; }
+
  private:
   friend class ClearcutV1ShippingManager;
   friend class LocalShippingManager;
+
+  bool allow_uploading_ = true;
 
   util::EncryptedMessageMaker* encrypt_to_analyzer_;
 
