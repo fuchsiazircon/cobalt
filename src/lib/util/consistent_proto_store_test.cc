@@ -5,6 +5,7 @@
 #include "src/lib/util/consistent_proto_store.h"
 
 #include <fstream>
+#include <thread>
 
 #include "src/lib/util/consistent_proto_store_test.pb.h"
 #include "src/lib/util/posix_file_system.h"
