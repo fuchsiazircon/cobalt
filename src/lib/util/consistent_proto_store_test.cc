@@ -5,6 +5,7 @@
 #include "src/lib/util/consistent_proto_store.h"
 
 #include <fstream>
+#include <thread>
 
 #include "src/lib/util/consistent_proto_store_test.pb.h"
 #include "src/lib/util/posix_file_system.h"
@@ -201,6 +202,29 @@ TEST_F(ConsistentProtoStoreTest, ReadCorrupt) {
   EXPECT_FALSE(stat.ok());
   EXPECT_EQ(stat.error_message(), "Unable to parse the protobuf from the store. Data is corrupt.");
   EXPECT_EQ(stat.error_details(), "");
+}
+
+TEST_F(ConsistentProtoStoreTest, WriteConcurrent) {
+  Mkdir();
+
+  TestProto p;
+  p.set_b(true);
+  p.set_i(10000);
+  p.set_s("testing123");
+
+  // Try writing repeatedly on multiple threads.
+  auto write_repeatedly = [=]() {
+    for (int i = 0; i < 100; i++) {
+      auto ans = store_.Write(p);
+      ASSERT_TRUE(ans.ok()) << ans.error_message();
+    }
+  };
+
+  std::thread t1(write_repeatedly);
+  std::thread t2(write_repeatedly);
+
+  t1.join();
+  t2.join();
 }
 
 TEST_F(ConsistentProtoStoreTest, TestFailures) {

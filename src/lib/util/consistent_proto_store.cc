@@ -64,6 +64,8 @@ ConsistentProtoStore::ConsistentProtoStore(std::string filename, FileSystem *fs)
 //      should continue reading it successfully.
 //
 Status ConsistentProtoStore::Write(const MessageLite &proto) {
+  const std::lock_guard<std::mutex> lock(write_mutex_);
+
   // Check if override_file_ exists
   {
     if (fs_->FileExists(override_file_)) {
