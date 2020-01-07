@@ -185,6 +185,16 @@ class AggregateStore {
   // given report to |value|, according to |protected_obs_history|
   void SetReportParticipationLastGeneratedDayIndex(const std::string& report_key, uint32_t value);
 
+  // DeleteData removes all device-specific information from the LocalAggregateStore and the
+  // AggregatedObservationHistoryStore. The only data that remains is the data derived from the
+  // Metrics Registry in `MaybeInsertReportConfig`.
+  void DeleteData();
+
+  // Disable allows enabling/disabling the AggregateStore. When the store is disabled, all incoming
+  // events will be ignored, and the only data that will be added to the LocalAggregateStore is the
+  // information derived from the Metrics Registry in `MaybeInsertReportConfig`.
+  void Disable(bool is_disabled);
+
  private:
   friend class AggregateStoreTest;
   friend class EventAggregatorTest;
@@ -297,11 +307,14 @@ class AggregateStore {
 
   struct AggregateStoreFields {
     LocalAggregateStore local_aggregate_store;
+    LocalAggregateStore empty_local_aggregate_store;
   };
 
   struct AggregatedObservationHistoryStoreFields {
     AggregatedObservationHistoryStore obs_history;
   };
+
+  bool is_disabled_ = false;
 
   // The number of past days for which the AggregateStore generates and sends Observations, in
   // addition to a requested day index.
