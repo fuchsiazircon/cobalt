@@ -114,6 +114,42 @@ TEST_F(FileObservationStoreTest, AddRetrieveSingleObservation) {
   EXPECT_NE(envelope, nullptr);
 }
 
+TEST_F(FileObservationStoreTest, IgnoreObservations) {
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(50));
+  store_->IgnoreObservations();
+  auto envelope = store_->TakeNextEnvelopeHolder();
+  // The observation that was added before the store started ignoring, should still be returned.
+  EXPECT_NE(envelope, nullptr);
+
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(50));
+  envelope = store_->TakeNextEnvelopeHolder();
+  // Since the observation was ignored, there should be no envelope to return.
+  EXPECT_EQ(envelope, nullptr);
+
+  store_->AcceptObservations();
+  // This should still be null, even though the observation store accepts data again.
+  EXPECT_EQ(envelope, nullptr);
+
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(50));
+
+  envelope = store_->TakeNextEnvelopeHolder();
+  // There should now be data stored.
+  EXPECT_NE(envelope, nullptr);
+}
+
+TEST_F(FileObservationStoreTest, DeleteData) {
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(50));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(50));
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(50));
+
+  EXPECT_NE(store_->Size(), 0);
+
+  store_->DeleteData();
+
+  EXPECT_EQ(store_->Size(), 0);
+  EXPECT_EQ(store_->TakeNextEnvelopeHolder(), nullptr);
+}
+
 TEST_F(FileObservationStoreTest, AddRetrieveFullEnvelope) {
   // Note that kMaxBytesPerObservation = 100 and kMaxBytesPerEnvelope = 400.
   for (int i = 0; i < 4; i++) {
