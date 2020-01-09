@@ -6,7 +6,9 @@
 
 #include <dirent.h>
 #include <fcntl.h>
+#include <sys/file.h>
 #include <sys/stat.h>
+#include <unistd.h>
 
 #include <map>
 #include <memory>
@@ -100,6 +102,29 @@ lib::statusor::StatusOr<FileSystem::ProtoOutputStreamPtr> PosixFileSystem::NewPr
   auto stream = std::make_unique<google::protobuf::io::FileOutputStream>(fs, block_size);
   stream->SetCloseOnDelete(true);
   return StatusOr(std::move(stream));
+}
+
+lib::statusor::StatusOr<std::unique_ptr<PosixFileSystem::PosixFileLock>>
+PosixFileSystem::PosixFileLock::TakeLock(const std::string &file) {
+  auto fd = open(file.c_str(), O_CREAT, S_IRUSR | S_IWUSR);
+  if (fd == -1) {
+    std::stringstream ss;
+    ss << "Unable to open lock file [" << file << "].";
+    return Status(StatusCode::DATA_LOSS, ss.str(), std::strerror(errno));
+  }
+  return std::unique_ptr<PosixFileLock>(new PosixFileLock(fd));
+}
+
+PosixFileSystem::PosixFileLock::PosixFileLock(int fd) : fd_(fd) { flock(fd, LOCK_EX); }
+
+PosixFileSystem::PosixFileLock::~PosixFileLock() {
+  flock(fd_, LOCK_UN);
+  close(fd_);
+}
+
+lib::statusor::StatusOr<std::unique_ptr<FileSystem::FileLock>> PosixFileSystem::LockFile(
+    const std::string &file) {
+  return PosixFileLock::TakeLock(file);
 }
 
 }  // namespace cobalt::util

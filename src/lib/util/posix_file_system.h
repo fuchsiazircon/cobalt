@@ -32,6 +32,20 @@ class PosixFileSystem : public FileSystem {
   lib::statusor::StatusOr<ProtoOutputStreamPtr> NewProtoOutputStream(const std::string &file,
                                                                      bool append,
                                                                      int block_size) override;
+
+  class PosixFileLock : public FileSystem::FileLock {
+   public:
+    static lib::statusor::StatusOr<std::unique_ptr<PosixFileLock>> TakeLock(
+        const std::string &file);
+    ~PosixFileLock() override;
+
+   private:
+    PosixFileLock(int fd);
+
+    int fd_;
+  };
+
+  lib::statusor::StatusOr<std::unique_ptr<FileLock>> LockFile(const std::string &file) override;
 };
 
 }  // namespace cobalt::util

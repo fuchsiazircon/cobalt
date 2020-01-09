@@ -108,6 +108,12 @@ class FileSystem {
   virtual lib::statusor::StatusOr<ProtoOutputStreamPtr> NewProtoOutputStream(
       const std::string &file, bool append, int block_size) = 0;
 
+  class FileLock {
+   public:
+    virtual ~FileLock() = default;
+  };
+  virtual lib::statusor::StatusOr<std::unique_ptr<FileLock>> LockFile(const std::string &file) = 0;
+
   virtual ~FileSystem() = default;
 };
 

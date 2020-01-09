@@ -17,12 +17,14 @@ using google::protobuf::MessageLite;
 
 constexpr char kTmpSuffix[] = ".tmp";
 constexpr char kOverrideSuffix[] = ".override";
+constexpr char kWriteLockSuffix[] = ".write_lock";
 
 ConsistentProtoStore::ConsistentProtoStore(std::string filename,
                                            std::unique_ptr<FileSystem> owned_fs)
     : primary_file_(std::move(filename)),
       tmp_file_(primary_file_ + kTmpSuffix),
       override_file_(primary_file_ + kOverrideSuffix),
+      write_lock_file_(primary_file_ + kWriteLockSuffix),
       owned_fs_(std::move(owned_fs)),
       fs_(owned_fs_.get()) {}
 
@@ -30,6 +32,7 @@ ConsistentProtoStore::ConsistentProtoStore(std::string filename, FileSystem *fs)
     : primary_file_(std::move(filename)),
       tmp_file_(primary_file_ + kTmpSuffix),
       override_file_(primary_file_ + kOverrideSuffix),
+      write_lock_file_(primary_file_ + kWriteLockSuffix),
       fs_(fs) {}
 
 // Write uses a series of operations to write new data. The goal of each of
@@ -64,7 +67,7 @@ ConsistentProtoStore::ConsistentProtoStore(std::string filename, FileSystem *fs)
 //      should continue reading it successfully.
 //
 Status ConsistentProtoStore::Write(const MessageLite &proto) {
-  const std::lock_guard<std::mutex> lock(write_mutex_);
+  auto write_lock = fs_->LockFile(write_lock_file_);
 
   // Check if override_file_ exists
   {

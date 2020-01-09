@@ -67,11 +67,11 @@ class ConsistentProtoStore {
   // read instead of primary_file_.
   const std::string override_file_;
 
-  std::unique_ptr<FileSystem> owned_fs_;
-  FileSystem *fs_;
+  // Lock file to ensure that only one instance of Write runs at once.
+  const std::string write_lock_file_;
 
-  // Ensures that two write operations do not overlap.
-  std::mutex write_mutex_;
+  const std::unique_ptr<FileSystem> owned_fs_;
+  FileSystem *fs_;
 };
 
 }  // namespace util
