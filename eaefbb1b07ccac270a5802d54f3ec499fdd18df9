@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5285a89c_bf0d92d5",
+        "filename": "src/lib/util/consistent_proto_store.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-09T16:54:39Z",
+      "side": 1,
+      "message": "can these two variables also be const?",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "revId": "eaefbb1b07ccac270a5802d54f3ec499fdd18df9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f6e902_f5e4062a",
+        "filename": "src/lib/util/consistent_proto_store.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-09T16:54:39Z",
+      "side": 1,
+      "message": "In general I worry about attempts to use a mutex to try to protect non-memory resources because it is only a partial solution and gives a false sense of security. For example code might make a second copy of this class pointing at the same file. In order for this mutex to be a good idea, I think we would want some comments at the top of this file discussing the global role of an instance of this class in the process. For example do we want to say that there should always be a singleton instance of this class? Should we introduce a factory method to enforce that? If so we should also say that no other process should touch the files owned by this class.\n\nShort of doing this I don\u0027t think this mutex is a good idea.\n\nAlso, maybe this file is part of a separate CL? Seems unrelated.",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 13
+      },
+      "revId": "eaefbb1b07ccac270a5802d54f3ec499fdd18df9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3432f6ce_af102dc3",
+        "filename": "src/lib/util/consistent_proto_store_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-09T16:54:39Z",
+      "side": 1,
+      "message": "But what are we actually testing for? What would constitute a failure? should we also read the file at the end?",
+      "range": {
+        "startLine": 215,
+        "startChar": 5,
+        "endLine": 215,
+        "endChar": 27
+      },
+      "revId": "eaefbb1b07ccac270a5802d54f3ec499fdd18df9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
