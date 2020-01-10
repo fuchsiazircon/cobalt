@@ -7,11 +7,177 @@ package cobalt;
 
 import "src/pb/observation_batch.proto";
 
+
+// A row of output for reports that utilize the OCCURRENCE_COUNTS
+// global aggregation procedure.
+//
+// This is part of Cobalt 1.1.
+message OccurrenceCountReportRow {
+  // The date on which the logged events occurred, as measured on the device.
+  // This is a string in yyyy-mm-dd format.
+  string date = 1;
+
+  // A profile of the system from which the events were logged. This will be
+  // populated with only the fields that are specified in the
+  // |system_profile_field| entry in the ReportDefinition for this report.
+  SystemProfile system_profile = 2;
+
+  // The label for the event code associated with the events that occurred. If
+  // the event_code has not been assigned a label (in the event_codes field of
+  // the MetricDefinition) then this will be a string of the form
+  // "<event-code-42>".
+  repeated string event_code = 3;
+
+  // The total count of the event occurrence on the |date|, over all reporting
+  // devices with the |system_profile|. Unless |local_privacy_noise_level| in
+  // the Reportdefintion is set to NONE, this value is an estimate.
+  float count = 4;
+
+  // An estimate of the standard error in the value of the |count|. This will
+  // be zero if |local_privacy_noise_level| in the Reportdefintion is NONE.
+  // Multiply this value by z_{alpha/2} to obtain the radius of an approximate
+  // 100(1 - alpha)% confidence interval. For example an approximate 95%
+  // confidence interval for the count is given by
+  // (count_estimate - 1.96*std_error, count_estimate + 1.96 * std_error)
+  // because 1.96 ~= z_{.025} meaning that P(Z > 1.96) ~= 0.025 where
+  // Z ~ Normal(0, 1).
+  float std_err = 5;
+
+  // The number of unique "device-sends" with the |system_profile| 
+  // that were used in order to produce the Observations used for this report. 
+  // For reports in which each device sends a single Observation per day, 
+  // this value will be the number of unique devices with the system_profile 
+  // that participated in the report. In other words the number of unique 
+  // devices with the system profile that were online at some point within 
+  // a couple of days of the end of the aggregation period. For reports 
+  // in which each devices sends n times per day, this value will be 
+  // multiplied by n.
+  int64 participation_count = 6;
+}
+
+// A row of output for reports that utilize the NUMERIC_STATS
+// global aggregation procedure.
+//
+// This is part of Cobalt 1.1.
+message NumericStatsReportRow {
+  // The date on which the logged events occurred, as measured on the device.
+  // This is a string in yyyy-mm-dd format.
+  string date = 1;
+
+  // A profile of the system from which the events were logged. This will be
+  // populated with only the fields that are specified in the
+  // |system_profile_field| entry in the ReportDefinition for this report.
+  SystemProfile system_profile = 2;
+
+  // The labels for the event codes associated with the events that occurred.
+  // There is one label for each metric_dimension in the metric definition. If
+  // an event code has not been assigned a label this will be a string of the
+  // form "<event-code-0-42>" where 0 is the dimension index, and 42 is the
+  // event code.
+  repeated string event_code = 3;
+
+  // The mean value of the collected Observation values for events with the
+  // |event_code| and |component|, on the |date|, over all reporting devices
+  // with the |system_profile|.
+  float mean = 4;
+
+  // The median value of the collected Observation values for events with the
+  // |event_code| and |component|, on the |date|, over all reporting devices
+  // with the |system_profile|.
+  int64 median = 5;
+
+  // The minimum value of the collected Observation values for events with the
+  // |event_code| and |component|, on the |date|, over all reporting devices
+  // with the |system_profile|.
+  int64 min = 6;
+
+  // The maximum value of the collected Observation values for events with the
+  // |event_code| and |component|, on the |date|, over all reporting devices
+  // with the |system_profile|.
+  int64 max = 7;
+
+  // The total sum of the collected Observation values for events with the
+  // |event_code| and |component|, on the |date|, over all reporting devices
+  // with the |system_profile|.
+  int64 sum = 8;
+
+  // A mapping of percentiles of the collected Observation values for events
+  // with the |event_code| and |component|, on the |date|, over all reporting
+  // devices with the |system_profile|.  The key is a percentile between 0 and
+  // 100, and the value is the fleet-wide observed value at that percentile.
+  map<uint32, int64> percentiles = 9;
+
+  // The number of unique "device-sends" with the |system_profile| 
+  // that were used in order to produce the Observations used for this report. 
+  // For reports in which each device sends a single Observation per day, 
+  // this value will be the number of unique devices with the system_profile 
+  // that participated in the report. In other words the number of unique 
+  // devices with the system profile that were online at some point within 
+  // a couple of days of the end of the aggregation period. For reports 
+  // in which each devices sends n times per day, this value will be 
+  // multiplied by n.
+  int64 participation_count = 10;
+}
+
+// A row of output for a report of type INT_RANGE_HISTOGRAMS.
+//
+// Gives the value for one bucket of an integer range histogram, aggregated
+// over the fleet, for a particular event code, a particular component, on a
+// particular day with a particular aggregation_window, considering only devices
+// matching a particular system profile.
+//
+// This is part of Cobalt 1.1.
+message IntHistogramReportRow {
+  // The date on which the logged events occurred, as measured on the device.
+  // This is a string in yyyy-mm-dd format.
+  string date = 1;
+
+  // A profile of the system from which the events were logged. This will be
+  // populated with only the fields that are specified in the
+  // |system_profile_field| entry in the ReportDefinition for this report.
+  SystemProfile system_profile = 2;
+
+  // The labels for the event codes associated with the events that occurred.
+  // There is one label for each metric_dimension in the metric definition. If
+  // an event code has not been assigned a label this will be a string of the
+  // form "<event-code-0-42>" where 0 is the dimension index, and 42 is the
+  // event code.
+  repeated string event_code = 3;
+
+  // String describing the interval of integers for this bucket, such as
+  // "10-15".
+  string bucket_name = 4;
+
+  // The count for this bucket.
+  int64 bucket_count = 5;
+
+  // The bucket index, which is useful for sorting the data in visualizations.
+  int32 bucket_index = 6;
+
+  // A string describing the aggregation window, with units in hours or days.
+  // The format is Nh (for a window of N hours) or Nd (for a window of N days).
+  string aggregation_window = 8;
+
+  // The number of unique "device-sends" with the |system_profile| 
+  // that were used in order to produce the Observations used for this report. 
+  // For reports in which each device sends a single Observation per day, 
+  // this value will be the number of unique devices with the system_profile 
+  // that participated in the report. In other words the number of unique 
+  // devices with the system profile that were online at some point within 
+  // a couple of days of the end of the aggregation period. For reports 
+  // in which each devices sends n times per day, this value will be 
+  // multiplied by n.
+  int64 participation_count = 10;
+}
+
+
 // A row of output for a report of type SIMPLE_OCCURRENCE_COUNT.
 //
 // Gives the total daily, fleet-wide count of the number of occurrences of an
 // event with a particular event code, on a particular day, considering only
 // devices matching a particular system profile.
+//
+// This report row type will be deleted in Cobalt 1.1.
 message SimpleOccurrenceCountReportRow {
   // The date on which the logged events occurred, as measured on the device.
   // This is a string in yyyy-mm-dd format.
@@ -50,6 +216,8 @@ message SimpleOccurrenceCountReportRow {
 // event with a particular event code, for a particular component, on a
 // particular day, considering only devices matching a particular system
 // profile.
+//
+// This report row type will be deleted in Cobalt 1.1
 message EventComponentOccurrenceCountReportRow {
   // The date on which the logged events occurred, as measured on the device.
   // This is a string in yyyy-mm-dd format.
@@ -93,6 +261,8 @@ message EventComponentOccurrenceCountReportRow {
 // considering only devices matching a particular system profile.  The
 // statistics include the number of observations, the mean, median, minimum,
 // maximum, and sum.
+//
+// This report row type will be deleted in Cobalt 1.1
 message NumericAggregationReportRow {
   // The date on which the logged events occurred, as measured on the device.
   // This is a string in yyyy-mm-dd format.
@@ -161,6 +331,8 @@ message NumericAggregationReportRow {
 // over the fleet, for a particular event code, a particular component, on a
 // particular day, considering only devices matching a particular system
 // profile.
+//
+// This report row type will be deleted in Cobalt 1.1
 message IntRangeHistogramReportRow {
   // The date on which the logged events occurred, as measured on the device.
   // This is a string in yyyy-mm-dd format.
@@ -204,6 +376,8 @@ message IntRangeHistogramReportRow {
 // Gives an estimate of the number of devices with a particular system profile
 // which experienced at least one event with a particular event code, during a
 // particular time window.
+//
+// This report row type will be deleted in Cobalt 1.1
 message UniqueActivesReportRow {
   // The date of the last day of the aggregation window, as measured on the
   // device. This is a string in yyyy-mm-dd format.
@@ -265,6 +439,8 @@ message UniqueActivesReportRow {
 // devices of the number of occurrences of an event on each device during the
 // window. If used with an ELAPSED_TIME metric, reports statistics over all
 // devices of the total amount of time logged on each device during the window.
+//
+// This report row type will be deleted in Cobalt 1.1
 message PerDeviceNumericStatsReportRow {
   // The date of the last day of the on-device aggregation window, as measured
   // on the device, using the time zone policy of the report's parent metric.
@@ -348,6 +524,8 @@ message PerDeviceNumericStatsReportRow {
 // over the fleet, for a particular event code, a particular component, on a
 // particular day with a particular aggregation_window, considering only devices
 // matching a particular system profile.
+//
+// This report row type will be deleted in Cobalt 1.1
 message PerDeviceHistogramReportRow {
   // The date on which the logged events occurred, as measured on the device.
   // This is a string in yyyy-mm-dd format.
