@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a07c431d_3143a7bc",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-10T15:55:40Z",
+      "side": 1,
+      "message": "Even though it seems obvious its still worth one sentence of documentation on precisely what this does.",
+      "range": {
+        "startLine": 188,
+        "startChar": 7,
+        "endLine": 188,
+        "endChar": 17
+      },
+      "revId": "8ae181c3f56a98b2664f6f248fd3796bacfd0598",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1db0767_6f67d5a6",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-10T15:55:40Z",
+      "side": 1,
+      "message": "Please add documentation for these two methods. It is not clear from the name that they permanently change state. \nI would change the naming to be something simpler and more direct. Maybe:\nset_disabled(bool disabled);\n\nAlso what exactly happens after this object is disabled? What should I expect if I continue to use it after it is disabled?",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 19
+      },
+      "revId": "8ae181c3f56a98b2664f6f248fd3796bacfd0598",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
