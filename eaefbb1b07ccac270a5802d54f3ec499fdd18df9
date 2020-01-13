@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "098b203a_4543fb5d",
+        "filename": "src/lib/util/consistent_proto_store.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-13T17:15:31Z",
+      "side": 1,
+      "message": "Obsolete.",
+      "parentUuid": "5285a89c_bf0d92d5",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "revId": "eaefbb1b07ccac270a5802d54f3ec499fdd18df9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90f6e902_f5e4062a",
         "filename": "src/lib/util/consistent_proto_store.h",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "eaefbb1b07ccac270a5802d54f3ec499fdd18df9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e4c6187_4ee570ae",
+        "filename": "src/lib/util/consistent_proto_store.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-13T17:15:31Z",
+      "side": 1,
+      "message": "Good point, I\u0027ve added better synchronization in EventAggregatorManager.",
+      "parentUuid": "90f6e902_f5e4062a",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 13
+      },
+      "revId": "eaefbb1b07ccac270a5802d54f3ec499fdd18df9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
