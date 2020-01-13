@@ -384,6 +384,7 @@ source_set("project_context_test") {
     ":project_context",
     "$cobalt_root/src/pb",
     "test_registries:project_context_test_registry",
+    "test_registries:multiple_project_context_test_registry_directories",
     "//third_party/abseil-cpp/absl/strings",
     "//third_party/googletest:gtest",
   ]
