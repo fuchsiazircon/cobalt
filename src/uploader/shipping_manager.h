@@ -119,6 +119,10 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   size_t num_failed_attempts() const;
   grpc::Status last_send_status() const;
 
+  // Disable allows enabling/disabling the ShippingManager. When the ShippingManager is disabled, no
+  // data will be uploaded.
+  void Disable(bool is_disabled);
+
   // Resets the internal metrics for the ShippingManager and the ClearcutUploader to use the
   // provided logger.
   virtual void ResetInternalMetrics(logger::LoggerInterface* internal_logger) = 0;
@@ -142,6 +146,9 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   void Run();
 
   // Helper method used by Run(). Does not assume mutex_ lock is held.
+  //
+  // N.B. If the ShippingManager has been disabled (protected_fields_.is_disabled == true), this
+  // method will do nothing, and will return immediately.
   void SendAllEnvelopes();
 
   // Invoked by SendAllEnvelopes() to actually perform the send..
@@ -197,6 +204,7 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
     size_t num_failed_attempts = 0;
     grpc::Status last_send_status;
 
+    bool is_disabled = false;
     observation_store::ObservationStore* observation_store;
 
     std::condition_variable_any add_observation_notifier;
