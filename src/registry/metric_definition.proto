@@ -30,7 +30,7 @@ option go_package = "config";
 //
 // A MetricDefinition is used to define a Metric.
 //
-// Next ID: 17
+// Next ID: 18
 message MetricDefinition {
   reserved 6, 7;
   reserved "event_codes", "max_event_code";
@@ -40,13 +40,13 @@ message MetricDefinition {
   // at most 64.
   string metric_name = 1;
 
-  // The Cobalt config YAML parser will automatically set the values of
+  // The Cobalt registry YAML parser will automatically set the values of
   // customer_name and project_name based on the context of the YAML file.
   string customer_name = 14 [(cobalt_options).hide_on_client = true];
   string project_name = 15 [(cobalt_options).hide_on_client = true];
 
   // These three numbers form this Metric's unique numerical ID in Cobalt. The
-  // Cobalt config YAML parser will automatically set the value of
+  // Cobalt registry YAML parser will automatically set the value of
   // customer_id and project_id based on the context of the YAML file.
   // The user must manually set the |id| field to  a number uniquely identifying
   // this Metric within its project.
@@ -55,7 +55,7 @@ message MetricDefinition {
   uint32 id = 4;
 
   // A Metric has one of the following types.
-  // Next ID: 8
+  // Next ID: 9
   enum MetricType {
     reserved 7;
     reserved "STRING_USED";
@@ -78,6 +78,8 @@ message MetricDefinition {
     // Compatible report types:
     // - SIMPLE_OCCURRENCE_COUNT
     // - UNIQUE_N_DAY_ACTIVES
+    //
+    // This metric type will be deleted in Cobalt 1.1.
     EVENT_OCCURRED = 1;
 
     // Records that an event occurred a number of times.
@@ -103,6 +105,8 @@ message MetricDefinition {
     // - NUMERIC_AGGREGATION
     // - PER_DEVICE_NUMERIC_STATS
     // - PER_DEVICE_HISTOGRAM
+    //
+    // This metric type will be deleted in Cobalt 1.1.
     EVENT_COUNT = 2;
 
     // Records an elapsed time.
@@ -127,6 +131,8 @@ message MetricDefinition {
     // - NUMERIC_PERF_RAW_DUMP
     // - PER_DEVICE_NUMERIC_STATS
     // - PER_DEVICE_HISTOGRAM
+    //
+    // This metric type will be deleted in Cobalt 1.1.
     ELAPSED_TIME = 3;
 
     // Records a frame-rate.
@@ -151,6 +157,8 @@ message MetricDefinition {
     // - NUMERIC_PERF_RAW_DUMP
     // - PER_DEVICE_NUMERIC_STATS
     // - PER_DEVICE_HISTOGRAM
+    //
+    // This metric type will be deleted in Cobalt 1.1.
     FRAME_RATE = 4;
 
     // Records a memory-usage.
@@ -175,6 +183,8 @@ message MetricDefinition {
     // - NUMERIC_PERF_RAW_DUMP
     // - PER_DEVICE_NUMERIC_STATS
     // - PER_DEVICE_HISTOGRAM
+    //
+    // This metric type will be deleted in Cobalt 1.1.
     MEMORY_USAGE = 5;
 
     // Records a histogram over a set of integer buckets. The semantics of the
@@ -203,7 +213,18 @@ message MetricDefinition {
     //
     // Compatible report types:
     // - INT_RANGE_HISTOGRAM
+    //
+    // This metric type will be deleted in Cobalt 1.1.
     INT_HISTOGRAM = 6;
+
+    // Records that an event has occurred one or many times.
+    //
+    // MetricDefinition fields:
+    // - metric_dimensions
+    // - event_code_buffer_max
+    //
+    // This metric type is part of Cobalt 1.1. Do not use it yet.
+    OCCURRENCE = 8;
 
     // Allows users of Cobalt to define custom Metrics with custom semantics and
     // multiple parts, each with their own data type. A metric of this type is
@@ -289,6 +310,35 @@ message MetricDefinition {
   //
   // This field is used in most Metric types.
   repeated MetricDimension metric_dimensions = 16;
+
+  // The maximum number of distinct event code combinations that Cobalt should
+  // buffer before discarding logged events.
+  // During local aggregation, Cobalt will keep track of this many distinct
+  // combinations per aggregation period. The metric's project will be charged
+  // against a resource budget for this value so project owners are encouraged
+  // to set this as small as possible. For example, the metric may include a
+  // metric dimension with thousands of event codes, but it is expected
+  // that any one device will log only a few of these event_codes per day. We
+  // may set event_code_buffer_max to a relatively small number, say 20.
+  //
+  // This field is part of Cobalt 1.1. Do not use it yet.
+  // It is a required field for all standard metric types in Cobalt 1.1
+  uint32 event_code_buffer_max = 17;
+
+  // The maximum number of distinct strings that Cobalt should
+  // buffer before discarding logged events of type STRING.
+  // During local aggregation for metrics of type STRING, Cobalt will keep track
+  // of this many distinct strings per aggregation period. The metric's project
+  // will be charged against a resource budget for this value so project owners
+  // are encouraged to set this as small as possible. A STRING metric
+  // includes a file of candidate strings that may contain many thousands
+  // of strings. But it is expected that any one device will log only a few of
+  // these strings per day. We may set string_buffer_max to a relatively
+  // small number, say 20.
+  //
+  // This field is part of Cobalt 1.1. Do not use it yet.
+  // It is a required field for metrics of type STRING.
+  uint32 string_buffer_max = 18;
 
   // The set of buckets for the histograms for this metric. This field is used
   // only with metrics of type INT_HISTOGRAM
