@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "c4291cf0_6dff15f3",
+        "filename": "src/bin/config_parser/src/config_parser/config_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-15T02:08:51Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m looking at your other CL that changes the gni file, and it\u0027d be kind of annoying to construct the comma delimited list there. This is fine, I guess.",
+      "parentUuid": "25300188_37766ad9",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "71ef4505555ec86790dd90f1d44ecc9c4a8e58d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc3b9900_ea9b38de",
         "filename": "src/bin/config_parser/src/config_parser/config_parser.go",
         "patchSetId": 1
