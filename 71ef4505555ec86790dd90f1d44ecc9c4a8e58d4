@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dd59e6b_fc549a78",
+        "filename": "src/bin/config_parser/src/config_parser/config_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-15T02:04:54Z",
+      "side": 1,
+      "message": "If it\u0027s not too much work, it\u0027d be nice if we supported multiple repo_urls as well, for consistency\u0027s sake.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 168
+      },
+      "revId": "71ef4505555ec86790dd90f1d44ecc9c4a8e58d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25300188_37766ad9",
+        "filename": "src/bin/config_parser/src/config_parser/config_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-15T02:04:54Z",
+      "side": 1,
+      "message": "This feels hacky, it seems like the flag library has intentionally made it not ergonomic to support repeated flags. Why not just have the flag be a comma delimited list instead?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "71ef4505555ec86790dd90f1d44ecc9c4a8e58d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3b9900_ea9b38de",
+        "filename": "src/bin/config_parser/src/config_parser/config_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-15T02:04:54Z",
+      "side": 1,
+      "message": "This is the first time I\u0027ve seen an init() function in go, I assume it gets called automagically? If so, it\u0027d be nice to have a comment here making that clear.",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "71ef4505555ec86790dd90f1d44ecc9c4a8e58d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
