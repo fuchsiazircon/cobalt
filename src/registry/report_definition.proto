@@ -74,7 +74,7 @@ message ReportDefinition {
     // ReportDefinition fields particular to this type:
     //   - local_privacy_noise_level # Gives Basic RAPPOR parameters
     //
-    // Report row type: SimpleOccurrenceCountReportRow. (See report_row.proto)
+    // Report row type: SimpleOccurrenceCountReportRow.
     SIMPLE_OCCURRENCE_COUNT = 1;
 
     // Gives the total, daily, fleet-wide count of the number of occurrences of
@@ -91,7 +91,6 @@ message ReportDefinition {
     //   - candidate_file # File with all known component names
     //
     // Report row type: EventComponentOccurrenceCountReportRow.
-    // (See report_row.proto)
     EVENT_COMPONENT_OCCURRENCE_COUNT = 2;
 
     // Gives daily, fleet-wide aggregate statistics of a numerical metric of one
@@ -111,7 +110,6 @@ message ReportDefinition {
     //         report
     //
     // Report row type: NumericAggregationReportRow.
-    // (See report_row.proto)
     NUMERIC_AGGREGATION = 3;
 
     // Gives daily, fleet-wide histograms of an integer-valued metric of one or
@@ -133,7 +131,6 @@ message ReportDefinition {
     //                 # Metric already contains this field.
     //
     // Report row type: IntRangeHistogramReportRow
-    // (See report_row.proto)
     INT_RANGE_HISTOGRAM = 4;
 
     // Gives a raw dump of the Observations for a day of one of the numeric
@@ -199,7 +196,6 @@ message ReportDefinition {
     //   - window_size # A list of window sizes in days.
     //
     // Report row type: UniqueActivesReportRow.
-    // (see report_row.proto)
     UNIQUE_N_DAY_ACTIVES = 8;
 
     // For each of a set of events, for each of a set of component labels, for
@@ -219,7 +215,6 @@ message ReportDefinition {
     //    - aggregation_type # How numeric values should be aggregated on-device
     //
     // Report row type: PerDeviceNumericStatsReportRow.
-    // (See report_row.proto)
     PER_DEVICE_NUMERIC_STATS = 9;
 
     // For each of a set of events, for each of a set of component labels, for
@@ -241,7 +236,6 @@ message ReportDefinition {
     //    - int_buckets # Definition of integer-range buckets for histogram
     //
     // Report row type: PerDeviceNumericStatsReportRow.
-    // (See report_row.proto)
     PER_DEVICE_HISTOGRAM = 10;
 
     /////////////////////// Custom Raw Dump Report /////////////////////////////
