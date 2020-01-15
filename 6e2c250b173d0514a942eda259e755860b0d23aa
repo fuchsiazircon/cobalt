@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22b13d61_40c220e2",
+        "filename": "metrics_registry.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-15T02:10:27Z",
+      "side": 1,
+      "message": "[ //third_party/cobalt_config ]",
+      "range": {
+        "startLine": 20,
+        "startChar": 27,
+        "endLine": 20,
+        "endChar": 54
+      },
+      "revId": "6e2c250b173d0514a942eda259e755860b0d23aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8722c4c_0d0f07ef",
+        "filename": "src/logger/test_registries/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-15T02:10:27Z",
+      "side": 1,
+      "message": "Could we add another metrics_registry in this file that actually uses multiple directories?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 51
+      },
+      "revId": "6e2c250b173d0514a942eda259e755860b0d23aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
