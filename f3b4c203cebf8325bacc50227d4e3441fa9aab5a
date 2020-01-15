@@ -22,6 +22,30 @@
       "revId": "f3b4c203cebf8325bacc50227d4e3441fa9aab5a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78e562ac_52fc79da",
+        "filename": "src/bin/config_parser/src/config_parser/config_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-01-15T18:52:02Z",
+      "side": 1,
+      "message": "I agree it seems wrong. But I don\u0027t think it is worth addressing in this CL.",
+      "parentUuid": "2485b84d_71fa6503",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 75
+      },
+      "revId": "f3b4c203cebf8325bacc50227d4e3441fa9aab5a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
