@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2485b84d_71fa6503",
+        "filename": "src/bin/config_parser/src/config_parser/config_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-15T04:48:39Z",
+      "side": 1,
+      "message": "I know your change doesn\u0027t affect the logic here, but looking at it now, it seems like it\u0027s not making the check the error suggests it is.",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 75
+      },
+      "revId": "f3b4c203cebf8325bacc50227d4e3441fa9aab5a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
