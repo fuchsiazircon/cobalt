@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ccd820d_f83cf5a9",
+        "filename": "src/local_aggregation/aggregate_store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-16T16:16:46Z",
+      "side": 1,
+      "message": "Please add a comment somewhere explaining your strategy for adding a second \"empty\" store.",
+      "range": {
+        "startLine": 266,
+        "startChar": 25,
+        "endLine": 266,
+        "endChar": 30
+      },
+      "revId": "6fa23e92d348a2267fd7f420fd9d9435f9e87d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a23e5fc9_6e2bffe3",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-16T16:16:46Z",
+      "side": 1,
+      "message": "Please say explicitly what will happen. Also please add comments on the methods that are affected by being disabled.",
+      "range": {
+        "startLine": 194,
+        "startChar": 12,
+        "endLine": 194,
+        "endChar": 27
+      },
+      "revId": "6fa23e92d348a2267fd7f420fd9d9435f9e87d89",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
