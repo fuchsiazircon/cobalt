@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "382cc4fb_f01b4e2c",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-16T21:34:42Z",
+      "side": 1,
+      "message": "I don\u0027t understand why we want this here.",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 48
+      },
+      "revId": "013d6b41ca5da836b09e0fe6f36b1ebbc3aeed9d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2abe035a_63bdb967",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-16T21:34:42Z",
+      "side": 1,
+      "message": "I don\u0027t understand this clause. Are we about to leave idle? We are about to set idle \u003d true?",
+      "range": {
+        "startLine": 202,
+        "startChar": 9,
+        "endLine": 202,
+        "endChar": 38
+      },
+      "revId": "013d6b41ca5da836b09e0fe6f36b1ebbc3aeed9d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
