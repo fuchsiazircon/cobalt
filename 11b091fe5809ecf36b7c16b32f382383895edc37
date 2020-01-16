@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a1ab0193_a0a329ca",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-16T18:20:32Z",
+      "side": 1,
+      "message": "This is only necessary when we are setting is_disabled to false. I\u0027ve fixed this and updated the comment.",
+      "parentUuid": "c7238232_728f2ae8",
+      "range": {
+        "startLine": 158,
+        "startChar": 56,
+        "endLine": 158,
+        "endChar": 64
+      },
+      "revId": "11b091fe5809ecf36b7c16b32f382383895edc37",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e5f09ce_acd61661",
         "filename": "src/uploader/shipping_manager.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "11b091fe5809ecf36b7c16b32f382383895edc37",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30f38df9_5bd51bc3",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-16T18:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e5f09ce_acd61661",
+      "range": {
+        "startLine": 205,
+        "startChar": 19,
+        "endLine": 205,
+        "endChar": 33
+      },
+      "revId": "11b091fe5809ecf36b7c16b32f382383895edc37",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
