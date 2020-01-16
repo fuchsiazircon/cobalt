@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3431a53c_a9368bb8",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-16T17:38:11Z",
+      "side": 1,
+      "message": "So I suppose this will become unnecessary when we refactor local aggregation so that it uses a static global registry?",
+      "range": {
+        "startLine": 320,
+        "startChar": 7,
+        "endLine": 320,
+        "endChar": 11
+      },
+      "revId": "fbc06c754f649b847d094d60413151db9bbe84b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26af0861_f6f83b8c",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-16T17:38:11Z",
+      "side": 1,
+      "message": "Is this an optimization? Would it also work to instead walk through the AggregateStore deleting all of the data when DeleteData() is invoked? I\u0027d rather make DeleteData() (which will likely never be invoked) more complicated and less efficient than introduce complexity everywhere elsewhere.",
+      "range": {
+        "startLine": 326,
+        "startChar": 54,
+        "endLine": 326,
+        "endChar": 74
+      },
+      "revId": "fbc06c754f649b847d094d60413151db9bbe84b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
