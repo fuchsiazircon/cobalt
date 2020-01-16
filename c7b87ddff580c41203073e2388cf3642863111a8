@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7ee0ba4_89b11d31",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-16T17:18:37Z",
+      "side": 1,
+      "message": "Please update comment",
+      "range": {
+        "startLine": 189,
+        "startChar": 9,
+        "endLine": 189,
+        "endChar": 34
+      },
+      "revId": "c7b87ddff580c41203073e2388cf3642863111a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9b08ace_2eef83ce",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-16T17:18:37Z",
+      "side": 1,
+      "message": "Please create a local boolean variable with a name for this expression and add a comment explaining the logic behind it.",
+      "range": {
+        "startLine": 201,
+        "startChar": 37,
+        "endLine": 202,
+        "endChar": 31
+      },
+      "revId": "c7b87ddff580c41203073e2388cf3642863111a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
