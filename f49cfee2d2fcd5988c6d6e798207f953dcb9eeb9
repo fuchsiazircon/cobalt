@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5037d118_9e4701f6",
+        "filename": "src/observation_store/file_observation_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-16T16:13:39Z",
+      "side": 1,
+      "message": "Please make sure that you have comments in the appropriate place that make it clear that when the observation store is in the disabled state that invoking StoreObservation() will return kOK rather than failing. This is a fine situation but its not obvious.",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "f49cfee2d2fcd5988c6d6e798207f953dcb9eeb9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f94f5b3_51d2b464",
+        "filename": "src/observation_store/observation_store.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-16T16:13:39Z",
+      "side": 1,
+      "message": "I think we should say this more explicitly: StoreObservation() will return kOK but the given Observation will not be stored. (If there is an affect on other methods say that too. Also add those comments on the StoreObservation() method and any other method affected by being disabled.",
+      "range": {
+        "startLine": 192,
+        "startChar": 90,
+        "endLine": 193,
+        "endChar": 43
+      },
+      "revId": "f49cfee2d2fcd5988c6d6e798207f953dcb9eeb9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
