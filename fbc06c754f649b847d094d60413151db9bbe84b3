@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7fd2451e_cc0001ae",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-16T17:47:55Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "3431a53c_a9368bb8",
+      "range": {
+        "startLine": 320,
+        "startChar": 7,
+        "endLine": 320,
+        "endChar": 11
+      },
+      "revId": "fbc06c754f649b847d094d60413151db9bbe84b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26af0861_f6f83b8c",
         "filename": "src/local_aggregation/aggregate_store.h",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-16T17:38:11Z",
       "side": 1,
       "message": "Is this an optimization? Would it also work to instead walk through the AggregateStore deleting all of the data when DeleteData() is invoked? I\u0027d rather make DeleteData() (which will likely never be invoked) more complicated and less efficient than introduce complexity everywhere elsewhere.",
+      "range": {
+        "startLine": 326,
+        "startChar": 54,
+        "endLine": 326,
+        "endChar": 74
+      },
+      "revId": "fbc06c754f649b847d094d60413151db9bbe84b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "150b1706_ce14aa0e",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-16T17:47:55Z",
+      "side": 1,
+      "message": "I wouldn\u0027t call it an optimization. From my standpoint, it\u0027s easier to reason about a LocalAggregateStore that has *never* contained user data than ensure that I\u0027ve written a DeleteData function that properly expunges all device-specific data. As a note, it only adds complexity in the MaybeInsertReportConfig method.",
+      "parentUuid": "26af0861_f6f83b8c",
       "range": {
         "startLine": 326,
         "startChar": 54,
