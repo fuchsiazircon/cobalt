@@ -69,6 +69,30 @@
       "revId": "137b0ab0106cfdc8b5f2ab4bb9000ff97e408c5e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "793047a2_28f794bf",
+        "filename": "src/observation_store/observation_store.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-16T17:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d08655af_56e1ef23",
+      "range": {
+        "startLine": 204,
+        "startChar": 43,
+        "endLine": 204,
+        "endChar": 49
+      },
+      "revId": "137b0ab0106cfdc8b5f2ab4bb9000ff97e408c5e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
