@@ -151,6 +151,17 @@ grpc::Status ShippingManager::last_send_status() const {
   return protected_fields_.const_lock()->last_send_status;
 }
 
+void ShippingManager::Disable(bool is_disabled) {
+  LOG(INFO) << name() << ": " << (is_disabled ? "Disabling" : "Enabling")
+            << " observation uploading.";
+  auto locked = protected_fields_.lock();
+  // Set idle false to make sure that the worker thread wakes up and runs through another loop,
+  // even if there are no observations to send.
+  locked->idle = false;
+  locked->is_disabled = is_disabled;
+  locked->add_observation_notifier.notify_all();
+}
+
 void ShippingManager::Run() {
   while (true) {
     auto locked = protected_fields_.lock();
@@ -174,9 +185,13 @@ void ShippingManager::Run() {
       return;
     }
 
-    if (locked->observation_store->Empty()) {
-      // There are no Observations at all in the observation_store_. Wait
-      // forever until notified that one arrived or shut down.
+    if (locked->observation_store->Empty() || locked->is_disabled) {
+      // There are no Observations at all in the observation_store_, or the ShippingManager is
+      // disabled. Wait forever until one of the following occurs:
+      //
+      // 1. An observation is added.
+      // 2. The value of is_disabled changes.
+      // 3. The ShippingManager shuts down.
       VLOG(5) << name()
               << " worker: waiting for an Observation to "
                  "be added.";
@@ -186,8 +201,16 @@ void ShippingManager::Run() {
       InvokeSendCallbacksLockHeld(&locked, true);
       locked->idle = true;
       locked->idle_notifier.notify_all();
-      locked->add_observation_notifier.wait(
-          locked, [&locked] { return (locked->shut_down || !locked->observation_store->Empty()); });
+      locked->add_observation_notifier.wait(locked, [&locked] {
+        // This is the same check as the if statement above. If this is true, we should remain in
+        // the waiting state.
+        auto should_go_idle = locked->observation_store->Empty() || locked->is_disabled;
+
+        return (locked->shut_down || !should_go_idle ||
+                // The ObservationStore has manually been set to non-idle by either Disable or
+                // NotifyObservationAdded. We should leave the wait state and run another loop.
+                !locked->idle);
+      });
       VLOG(5) << name()
               << " worker: Waking up because an Observation was "
                  "added.";
@@ -221,6 +244,10 @@ void ShippingManager::Run() {
 }
 
 void ShippingManager::SendAllEnvelopes() {
+  if (protected_fields_.const_lock()->is_disabled) {
+    return;
+  }
+
   VLOG(5) << name() << ": SendAllEnvelopes().";
   bool success = true;
   size_t failures_without_success = 0;
