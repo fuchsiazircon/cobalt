@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a98309ea_d3bf3fb9",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-17T18:26:23Z",
+      "side": 1,
+      "message": "I\u0027ve moved it into the !is_disabled clause. When we re-enable the shipping manager, we want to make sure that it wakes up in case there are observations to send.",
+      "parentUuid": "382cc4fb_f01b4e2c",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 48
+      },
+      "revId": "013d6b41ca5da836b09e0fe6f36b1ebbc3aeed9d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2abe035a_63bdb967",
         "filename": "src/uploader/shipping_manager.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "013d6b41ca5da836b09e0fe6f36b1ebbc3aeed9d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdae8099_2b7fcd50",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-17T18:26:23Z",
+      "side": 1,
+      "message": "I\u0027m not sure why this was phrased this way. I\u0027ve updated the comment.",
+      "parentUuid": "2abe035a_63bdb967",
+      "range": {
+        "startLine": 202,
+        "startChar": 9,
+        "endLine": 202,
+        "endChar": 38
+      },
+      "revId": "013d6b41ca5da836b09e0fe6f36b1ebbc3aeed9d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
