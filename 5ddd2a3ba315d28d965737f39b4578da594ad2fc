@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61a586f5_d6a1b0f7",
+        "filename": "src/uploader/shipping_manager.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-17T19:14:17Z",
+      "side": 1,
+      "message": "The variable is named |idle| now. Would you please fix all references to |idle_|.",
+      "range": {
+        "startLine": 194,
+        "startChar": 21,
+        "endLine": 194,
+        "endChar": 26
+      },
+      "revId": "5ddd2a3ba315d28d965737f39b4578da594ad2fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
