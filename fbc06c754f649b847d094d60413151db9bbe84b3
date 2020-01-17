@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "8300cfaf_095c577f",
+        "filename": "src/local_aggregation/event_aggregator_mgr.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-17T18:26:23Z",
+      "side": 1,
+      "message": "It is not necessary. I was concerned about the TriggerBackup method having side-effects, but the more I think about it, the more I\u0027m not sure if it matters.",
+      "parentUuid": "8446c153_35d07e8d",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 15
+      },
+      "revId": "fbc06c754f649b847d094d60413151db9bbe84b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6af84342_19c2b7cf",
         "filename": "src/local_aggregation/event_aggregator_mgr.h",
         "patchSetId": 4
@@ -186,6 +210,54 @@
       "revId": "fbc06c754f649b847d094d60413151db9bbe84b3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "954d0d9f_8d1f40a8",
+        "filename": "src/local_aggregation/event_aggregator_mgr.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-17T18:26:23Z",
+      "side": 1,
+      "message": "Nope.",
+      "parentUuid": "34de766c_19d95d98",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 14
+      },
+      "revId": "fbc06c754f649b847d094d60413151db9bbe84b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7e8fc2e_d6d13ed4",
+        "filename": "src/local_aggregation/event_aggregator_mgr.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-01-17T18:26:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6af84342_19c2b7cf",
+      "range": {
+        "startLine": 130,
+        "startChar": 14,
+        "endLine": 130,
+        "endChar": 21
+      },
+      "revId": "fbc06c754f649b847d094d60413151db9bbe84b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
