@@ -93,6 +93,99 @@
       "revId": "fbc06c754f649b847d094d60413151db9bbe84b3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b55eccba_bcee7581",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-17T02:33:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "150b1706_ce14aa0e",
+      "range": {
+        "startLine": 326,
+        "startChar": 54,
+        "endLine": 326,
+        "endChar": 74
+      },
+      "revId": "fbc06c754f649b847d094d60413151db9bbe84b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8446c153_35d07e8d",
+        "filename": "src/local_aggregation/event_aggregator_mgr.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-17T02:33:30Z",
+      "side": 1,
+      "message": "This logic seems very error prone. What if, for example, a back-up request and a shut-down request have both occurred? Or what if a back-up request occurred and the aggregate_backup_interval_ has passed?\n\nWhat happens if this continue is not here? Does that work?",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 15
+      },
+      "revId": "fbc06c754f649b847d094d60413151db9bbe84b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af84342_19c2b7cf",
+        "filename": "src/local_aggregation/event_aggregator_mgr.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-17T02:33:30Z",
+      "side": 1,
+      "message": "You don\u0027t have to do that in this CL but I think the word \"backup\" is not descriptive of what we do. I think \"checkpoint\" is a better word.",
+      "range": {
+        "startLine": 130,
+        "startChar": 14,
+        "endLine": 130,
+        "endChar": 21
+      },
+      "revId": "fbc06c754f649b847d094d60413151db9bbe84b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34de766c_19d95d98",
+        "filename": "src/local_aggregation/event_aggregator_mgr.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-17T02:33:30Z",
+      "side": 1,
+      "message": "Does this method need to be public?",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 14
+      },
+      "revId": "fbc06c754f649b847d094d60413151db9bbe84b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
