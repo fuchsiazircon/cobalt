@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f4d4c66_1449c119",
+        "filename": "src/algorithms/experimental/randomized_response_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-01-18T00:43:03Z",
+      "side": 1,
+      "message": "Is this correct?\n\nhttp://go/gunitadvanced#temporarily-disabling-tests",
+      "range": {
+        "startLine": 45,
+        "startChar": 31,
+        "endLine": 45,
+        "endChar": 53
+      },
+      "revId": "663202f884380790392fa972f7b80421726a4cb0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
