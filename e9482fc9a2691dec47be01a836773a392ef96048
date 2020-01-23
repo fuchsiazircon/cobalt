@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb5ab4d7_82834cff",
+        "filename": "src/pb/observation_batch.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-01-23T21:24:25Z",
+      "side": 0,
+      "message": "Not sure what the right thing to do is. We could look at how the protobuf project handles this. I think there is a way to add the copyright in Copybara.",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e9482fc9a2691dec47be01a836773a392ef96048",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
