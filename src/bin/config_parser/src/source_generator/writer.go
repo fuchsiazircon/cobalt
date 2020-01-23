@@ -94,11 +94,6 @@ func WriteConfigFromFlags(c, filtered *config.CobaltRegistry) error {
 			return err
 		}
 
-		// Check that the output file is not empty.
-		if len(configBytes) == 0 {
-			return fmt.Errorf("Output file is empty.")
-		}
-
 		// If no errors have occured yet and checkOnly was set, we don't need to write anything.
 		if *checkOnly {
 			continue
