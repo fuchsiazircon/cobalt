@@ -5,6 +5,10 @@
 #ifndef COBALT_SRC_LIB_UTIL_STATUS_CODES_H_
 #define COBALT_SRC_LIB_UTIL_STATUS_CODES_H_
 
+#include <errno.h>
+
+#include <optional>
+
 namespace cobalt {
 namespace util {
 
@@ -29,6 +33,19 @@ enum StatusCode {
 
   DO_NOT_USE = -1,
 };
+
+inline std::optional<StatusCode> ErrnoToStatusCode() {
+  switch (errno) {
+    case ENOENT:
+      return NOT_FOUND;
+    case EEXIST:
+      return ALREADY_EXISTS;
+    case EINVAL:
+      return INVALID_ARGUMENT;
+    default:
+      return std::nullopt;
+  }
+}
 
 }  // namespace util
 }  // namespace cobalt
