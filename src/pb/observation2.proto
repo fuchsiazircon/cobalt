@@ -49,6 +49,10 @@ message Observation2 {
     UniqueActivesObservation unique_actives = 6;
     PerDeviceNumericObservation per_device_numeric = 7;
     PerDeviceHistogramObservation per_device_histogram = 8;
+    SumAndCountObservation = 9;
+    IntegersObservation = 10;
+    IndexHistogramObservation = 11;
+    StringHistogramObservation = 12;
     CustomObservation custom = 1000;
     ReportParticipationObservation report_participation = 10000;
   }
@@ -59,6 +63,53 @@ message Observation2 {
   // server to be idempotent: If the same Observation is transmitted twice then
   // the server will store the observation only once.
   bytes random_id = 1001;
+}
+
+// Cobalt 1.1
+message SumAndCountObservation {
+  message SumAndCount {
+    repeated uint32 event_codes = 1;
+
+    sint64 sum = 2;
+
+    uint64 count = 3;
+  }
+
+  repeated SumAndCount sums_and_counts = 1;
+}
+
+// Cobalt 1.1
+message IntegersObservation {
+  message Integer {
+    repeated uint32 event_codes = 1;
+
+    sint64 value = 2;
+  }
+
+  repeated Integer integers = 1;
+}
+
+// IndexHistogram represents a list of counts for each bucket of a histogram
+// associated with a particular event vector.
+message IndexHistogram {
+  repeated uint32 event_codes = 1;
+
+  // |bucket_counts[i]| is the count of the ith index in the histogram.
+  map<uint32, sint64> bucket_counts = 2;
+}
+
+// Cobalt 1.1
+message IndexHistogramObservation {
+  repeated IndexHistogram index_histograms = 1;
+}
+
+// Cobalt 1.1
+message StringHistogramObservation {
+  // Maps hashes of strings (hash function TBD) to indices. The indices are
+  // used in the |string_histogram|s to report the count for each string.
+  map<bytes, uint32> string_indices = 1;
+
+  repeated IndexHistogram string_histogram = 2;
 }
 
 // Observations of type IntegerEventObservation contain an event type specified
