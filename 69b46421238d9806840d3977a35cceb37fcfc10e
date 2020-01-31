@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1a9c35d_22a5d472",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-01-31T23:25:46Z",
+      "side": 1,
+      "message": "Perhaps in these comments, indicate which of the fields are required or optional?",
+      "range": {
+        "startLine": 222,
+        "startChar": 7,
+        "endLine": 222,
+        "endChar": 23
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2c1ed41_de6d4c62",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-01-31T23:25:46Z",
+      "side": 1,
+      "message": "I think it would be better if the values we want people to use are listed first in this enum, and those that are deprecated are at the end (perhaps below a multi-line comment explaining why the below are not to be used).",
+      "range": {
+        "startLine": 228,
+        "startChar": 4,
+        "endLine": 228,
+        "endChar": 14
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "656c25dc_8fd03404",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-01-31T23:25:46Z",
+      "side": 1,
+      "message": "No metric_semantics?",
+      "range": {
+        "startLine": 261,
+        "startChar": 9,
+        "endLine": 261,
+        "endChar": 26
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb309d9_ccba6360",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-01-31T23:25:46Z",
+      "side": 1,
+      "message": "Also for INTEGER_HISTOGRAM?",
+      "range": {
+        "startLine": 365,
+        "startChar": 25,
+        "endLine": 365,
+        "endChar": 32
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0e2bec0_2e889af4",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-01-31T23:25:46Z",
+      "side": 1,
+      "message": "What is the use case for knowing these values?",
+      "range": {
+        "startLine": 375,
+        "startChar": 27,
+        "endLine": 375,
+        "endChar": 43
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc803395_86af48c1",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-01-31T23:25:46Z",
+      "side": 1,
+      "message": "Also INTEGER_HISTOGRAM.",
+      "range": {
+        "startLine": 399,
+        "startChar": 31,
+        "endLine": 399,
+        "endChar": 44
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22b63026_80dee79e",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-01-31T23:25:46Z",
+      "side": 1,
+      "message": "Since we are removing a metric type specifically for frames, should there be a frames unit in here?",
+      "range": {
+        "startLine": 467,
+        "startChar": 5,
+        "endLine": 467,
+        "endChar": 16
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8af8318e_f4d32438",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-01-31T23:25:46Z",
+      "side": 1,
+      "message": "Perhaps this should be NONE, and we should have an explicit (non-default) value for OTHER.",
+      "range": {
+        "startLine": 468,
+        "startChar": 2,
+        "endLine": 468,
+        "endChar": 20
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e654224_a8d03440",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-01-31T23:25:46Z",
+      "side": 1,
+      "message": "Indicate in a comment that these are multiples of 1000 (not 1024).",
+      "range": {
+        "startLine": 479,
+        "startChar": 2,
+        "endLine": 479,
+        "endChar": 11
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7bed45a_a389e7a7",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-01-31T23:25:46Z",
+      "side": 1,
+      "message": "All the lines within this should be indented two spaces (currently one).",
+      "range": {
+        "startLine": 482,
+        "startChar": 5,
+        "endLine": 482,
+        "endChar": 20
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d25a728_fb7e7343",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-01-31T23:25:46Z",
+      "side": 1,
+      "message": "Nit: add an empty line below this.",
+      "range": {
+        "startLine": 483,
+        "startChar": 1,
+        "endLine": 483,
+        "endChar": 29
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99473c41_b89c8760",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-01-31T23:25:46Z",
+      "side": 1,
+      "message": "Missing a space before the \"4\".",
+      "range": {
+        "startLine": 495,
+        "startChar": 24,
+        "endLine": 495,
+        "endChar": 25
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
