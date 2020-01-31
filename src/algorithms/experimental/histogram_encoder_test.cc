@@ -13,7 +13,7 @@ using testing::Pointwise;
 
 namespace cobalt {
 
-class HistogramEncoderTest : public ::testing::Test {
+class BucketWiseHistogramEncoderTest : public ::testing::Test {
  protected:
   void SetUp() override { gen_ = std::make_unique<RandomNumberGenerator>(); }
 
@@ -39,26 +39,27 @@ class HistogramEncoderTest : public ::testing::Test {
   std::unique_ptr<RandomNumberGenerator> gen_;
 };
 
-TEST_F(HistogramEncoderTest, Encode) {
+TEST_F(BucketWiseHistogramEncoderTest, Encode) {
   // Parameters for encoding bucket counts
   int64_t max_count = 5;
   auto integer_encoder = MakeDeterministicIntegerEncoder(max_count);
   // Number of buckets in the top-level histogram
   uint32_t num_buckets = 10;
-  auto histogram_encoder = HistogramEncoder(num_buckets, integer_encoder.get());
+  auto histogram_encoder = BucketWiseHistogramEncoder(num_buckets, integer_encoder.get());
 
   std::vector<int64_t> histogram = {-1, 0, 1, 2, 3, 4, 5, 6, 0, 1};
   std::vector<uint32_t> encoded = histogram_encoder.Encode(histogram);
   EXPECT_THAT(encoded, ElementsAre(0, 0, 1, 2, 3, 4, 5, 5, 0, 1));
 }
 
-TEST_F(HistogramEncoderTest, EstimateSum) {
+TEST_F(BucketWiseHistogramEncoderTest, EstimateSum) {
   // Parameters for encoding bucket counts
   int64_t max_count = 5;
   auto integer_sum_estimator = MakeIntegerSumEstimator(max_count);
   // Number of buckets in the top-level histogram
   uint32_t num_buckets = 10;
-  auto histogram_sum_estimator = HistogramSumEstimator(num_buckets, integer_sum_estimator.get());
+  auto histogram_sum_estimator =
+      BucketWiseHistogramSumEstimator(num_buckets, integer_sum_estimator.get());
 
   // Since |partitions| is 5, the elements of the encoded histograms have values between 0 and 5
   // inclusive.

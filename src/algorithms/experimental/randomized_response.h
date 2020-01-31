@@ -56,12 +56,12 @@ class FrequencyEstimator {
   // estimate of the total count for the k-th bucket index across all of the input histograms. If an
   // element of |indices| is greater than |max_index|, it is disregarded.
   std::vector<double> GetFrequenciesFromHistograms(
-      const std::vector<std::vector<uint64_t>> histograms);
+      const std::vector<std::vector<uint64_t>>& histograms);
 
  private:
   // Given the frequency of each bucket index in the input encoded values, compute an unbiased
   // estimate of the true frequency of each bucket index.
-  std::vector<double> GetDebiasedFrequencies(std::vector<uint64_t> raw_frequencies,
+  std::vector<double> GetDebiasedFrequencies(const std::vector<uint64_t>& raw_frequencies,
                                              uint64_t input_size);
 
   uint32_t max_index_;
