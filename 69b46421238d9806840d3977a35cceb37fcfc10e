@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66f10684_d4636db2",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-01T00:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1a9c35d_22a5d472",
+      "range": {
+        "startLine": 222,
+        "startChar": 7,
+        "endLine": 222,
+        "endChar": 23
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2c1ed41_de6d4c62",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-31T23:25:46Z",
       "side": 1,
       "message": "I think it would be better if the values we want people to use are listed first in this enum, and those that are deprecated are at the end (perhaps below a multi-line comment explaining why the below are not to be used).",
+      "range": {
+        "startLine": 228,
+        "startChar": 4,
+        "endLine": 228,
+        "endChar": 14
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2e5092a_e0c62d4d",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-01T00:36:32Z",
+      "side": 1,
+      "message": "But we don\u0027t want people to use this metric type yet because we haven\u0027t built Cobalt 1.1. yet,\nand for the same reason the Cobalt 1.0 metric types are not yet deprecated.\n\nMaybe I\u0027m not understanding what you want me to do. Do you want me to put all of the Cobalt 1.1.\nmetric types after CUSTOM?",
+      "parentUuid": "f2c1ed41_de6d4c62",
       "range": {
         "startLine": 228,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7778bd03_9990eae2",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-01T00:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "656c25dc_8fd03404",
+      "range": {
+        "startLine": 261,
+        "startChar": 9,
+        "endLine": 261,
+        "endChar": 26
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbb309d9_ccba6360",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a37110d3_ba96c36e",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-01T00:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbb309d9_ccba6360",
+      "range": {
+        "startLine": 365,
+        "startChar": 25,
+        "endLine": 365,
+        "endChar": 32
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0e2bec0_2e889af4",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2020-01-31T23:25:46Z",
       "side": 1,
       "message": "What is the use case for knowing these values?",
+      "range": {
+        "startLine": 375,
+        "startChar": 27,
+        "endLine": 375,
+        "endChar": 43
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed84eef4_18c36102",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-01T00:36:32Z",
+      "side": 1,
+      "message": "I\u0027d like to consider this experimental. I have a hunch that it might be useful for privacy reviews to encourage our users to structure their descriptions of the semantics of their metrics this way. I\u0027m also motivated by the fact that in Cobalt 1.0 we had semantic metric types and we are removing them so this is sort of a move to not totally lose that aspect of\nCobalt. I know I may very well be wrong about this. But I don\u0027t think there is that much of a cost to including this for a little while and then possibly ripping it out later. We may even rip this out before release if we are convinced it is not useful. But unless the field is here we won\u0027t be able to play with it in the registry to get a sense of whether or not it is useful.",
+      "parentUuid": "e0e2bec0_2e889af4",
       "range": {
         "startLine": 375,
         "startChar": 27,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "24b17935_519ff93e",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-01T00:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc803395_86af48c1",
+      "range": {
+        "startLine": 399,
+        "startChar": 31,
+        "endLine": 399,
+        "endChar": 44
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22b63026_80dee79e",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 3
@@ -151,6 +295,30 @@
       "writtenOn": "2020-01-31T23:25:46Z",
       "side": 1,
       "message": "Since we are removing a metric type specifically for frames, should there be a frames unit in here?",
+      "range": {
+        "startLine": 467,
+        "startChar": 5,
+        "endLine": 467,
+        "endChar": 16
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f042274e_f4623167",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-01T00:36:32Z",
+      "side": 1,
+      "message": "I definitely do not intend this to be an exhaustive list of metric units. I think we will have many more. I just put a couple I could think of for now to indicate my vision for this.\n\nRegarding frame rendering: In response to your suggestion I added a new SEMANTIC_TYPE for that. I am hesitant to\nadd FPS as a unit because I\u0027m not sure people use that anymore. I\u0027d like to wait and see what unit people actually\nwould like to use.",
+      "parentUuid": "22b63026_80dee79e",
       "range": {
         "startLine": 467,
         "startChar": 5,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "084b885a_6e53d7aa",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-01T00:36:32Z",
+      "side": 1,
+      "message": "I considered that. But I thought that we should make it so that if in the yaml file you specify metric_units_other then you don\u0027t need to bother to specify metric_units at all.",
+      "parentUuid": "8af8318e_f4d32438",
+      "range": {
+        "startLine": 468,
+        "startChar": 2,
+        "endLine": 468,
+        "endChar": 20
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e654224_a8d03440",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 3
@@ -206,6 +398,30 @@
       "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f92d2b6f_7665e7e7",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-01T00:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e654224_a8d03440",
+      "range": {
+        "startLine": 479,
+        "startChar": 2,
+        "endLine": 479,
+        "endChar": 11
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "aa2dbc9b_ab08867c",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-01T00:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7bed45a_a389e7a7",
+      "range": {
+        "startLine": 482,
+        "startChar": 5,
+        "endLine": 482,
+        "endChar": 20
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d25a728_fb7e7343",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 3
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "a04d44e4_27947a9a",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-01T00:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d25a728_fb7e7343",
+      "range": {
+        "startLine": 483,
+        "startChar": 1,
+        "endLine": 483,
+        "endChar": 29
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99473c41_b89c8760",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 3
@@ -275,6 +539,30 @@
       "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ed4467_8ca07b52",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-01T00:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99473c41_b89c8760",
+      "range": {
+        "startLine": 495,
+        "startChar": 24,
+        "endLine": 495,
+        "endChar": 25
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
