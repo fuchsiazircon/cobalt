@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f20528bc_8503a429",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-01T00:51:00Z",
+      "side": 1,
+      "message": "The reason I didn\u0027t want to take a lot of time to write a long description of each report type in this CL is that this CL is part of a bigger proposal that involves multiple CLs and design docs and that larger proposal is still being tweaked. Anything I write here would be a copy of text from the design doc and is likely to need to be changed. Also, a full and comprehensible description of a report type takes a fair amount of space. Do you really think this space here is the right place for a reader to understand what the UNIQUE_DEVICE_COUNTS report type does? I\u0027m not sure.\n\nIf it is OK with you I would like to let the Cobalt 1.1. proposal settle and then decide how much detail to write in this space vs linking to a more comprehensive documentation.",
+      "parentUuid": "195371b0_55a9884a",
+      "range": {
+        "startLine": 262,
+        "startChar": 23,
+        "endLine": 262,
+        "endChar": 27
+      },
+      "revId": "34501bd75d9b027fd752963d5ea53a647641fdc5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "851d9c09_a3a560e2",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-01T00:20:16Z",
       "side": 1,
       "message": "Some of the old report types were singular. Is there a reason you chose to make all of these new report types plural?",
+      "range": {
+        "startLine": 305,
+        "startChar": 4,
+        "endLine": 305,
+        "endChar": 21
+      },
+      "revId": "34501bd75d9b027fd752963d5ea53a647641fdc5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd7ecbd8_e9e1d604",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-01T00:51:00Z",
+      "side": 1,
+      "message": "I think it is just that I took the time to try to be consistent about it in this proposal whereas the existing names from Cobalt 1.0 grew organically. I am fine removing all of the \"s\"\u0027s. Do you think I should?",
+      "parentUuid": "851d9c09_a3a560e2",
       "range": {
         "startLine": 305,
         "startChar": 4,
