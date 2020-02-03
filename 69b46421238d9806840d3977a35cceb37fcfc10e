@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "8225691d_9bf6cb98",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-02-03T23:44:08Z",
+      "side": 1,
+      "message": "I was suggesting that these be moved to the top, along with CUSTOM, above the old Cobalt 1.0 types. Perhaps it can wait though.",
+      "parentUuid": "d2e5092a_e0c62d4d",
+      "range": {
+        "startLine": 228,
+        "startChar": 4,
+        "endLine": 228,
+        "endChar": 14
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "656c25dc_8fd03404",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 3
@@ -237,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "b7303de5_9b48d152",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-02-03T23:44:08Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "ed84eef4_18c36102",
+      "range": {
+        "startLine": 375,
+        "startChar": 27,
+        "endLine": 375,
+        "endChar": 43
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc803395_86af48c1",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 3
@@ -331,6 +379,30 @@
     },
     {
       "key": {
+        "uuid": "f56aea15_f30fff0b",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-02-03T23:44:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f042274e_f4623167",
+      "range": {
+        "startLine": 467,
+        "startChar": 5,
+        "endLine": 467,
+        "endChar": 16
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8af8318e_f4d32438",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 3
@@ -375,6 +447,30 @@
       "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4276a08b_812c9e30",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-02-03T23:44:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "084b885a_6e53d7aa",
+      "range": {
+        "startLine": 468,
+        "startChar": 2,
+        "endLine": 468,
+        "endChar": 20
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {

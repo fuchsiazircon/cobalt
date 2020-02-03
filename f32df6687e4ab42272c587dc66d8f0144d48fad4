@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "7ab9e171_f17bb5c3",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-02-03T23:44:08Z",
+      "side": 1,
+      "message": "Some of these are not documented as required or optional. These two in particular are the ones that I think need highlighting as they have complex requirements.",
+      "range": {
+        "startLine": 249,
+        "startChar": 9,
+        "endLine": 249,
+        "endChar": 27
+      },
+      "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9b44b775_7b9bcdba",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 4
