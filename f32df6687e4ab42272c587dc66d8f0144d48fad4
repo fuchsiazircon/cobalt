@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2571367_453d4d9d",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-03T19:48:18Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 51,
+        "startChar": 50,
+        "endLine": 51,
+        "endChar": 51
+      },
+      "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cb66270_573b095f",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-03T19:48:18Z",
+      "side": 1,
+      "message": "Let\u0027s create a bug to delete Cobalt 1.0 metric types and mention it here and below.",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 54
+      },
+      "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b44b775_7b9bcdba",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-03T19:48:18Z",
+      "side": 1,
+      "message": "The maximum number of distinct event code combinations that Cobalt will keep track of on a single device. These are not guaranteed to be the first event codes seen.",
+      "range": {
+        "startLine": 352,
+        "startChar": 5,
+        "endLine": 353,
+        "endChar": 44
+      },
+      "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f191383_52f4f967",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-03T19:48:18Z",
+      "side": 1,
+      "message": "The maximum number of distinct strings that Cobalt will keep track of on a single device. These are not guaranteed to be the first strings seen.",
+      "range": {
+        "startLine": 379,
+        "startChar": 5,
+        "endLine": 380,
+        "endChar": 59
+      },
+      "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81a86e40_52bd030d",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-03T19:48:18Z",
+      "side": 1,
+      "message": "I think enumerating metric semantics is premature at this point. I propose that we decide what we intend to do in response to the different values before requiring them. Right now, I\u0027m not sure I would do anything differently when reviewing a metric with semantic \"LATENCY\" vs \"FRAME_RENDERING\" for instance.\n\nMandating a clear description is probably more helpful right now.",
+      "range": {
+        "startLine": 487,
+        "startChar": 5,
+        "endLine": 487,
+        "endChar": 20
+      },
+      "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a788af0_61c80811",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-03T19:48:18Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what you mean by this. Do you mean a property of the real world outside the device? Or do you mean a property of the device as an environment where stuff runs?",
+      "range": {
+        "startLine": 490,
+        "startChar": 70,
+        "endLine": 491,
+        "endChar": 17
+      },
+      "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
