@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d122fce_53a554a9",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-02-03T23:36:29Z",
+      "side": 1,
+      "message": "Perhaps this should be after the init? I can\u0027t tell for sure from the documentation. Have you tried running this on a fresh checkout of Cobalt to see if it works then?",
+      "range": {
+        "startLine": 89,
+        "startChar": 13,
+        "endLine": 89,
+        "endChar": 23
+      },
+      "revId": "3bd815c927314d8bf670393f760f51cc71b05c50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
