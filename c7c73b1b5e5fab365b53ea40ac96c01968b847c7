@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d8d37fa_6f996624",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-03T23:01:33Z",
+      "side": 1,
+      "message": "Cool, I did not know about this.",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "c7c73b1b5e5fab365b53ea40ac96c01968b847c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e38d8ba3_c5239a83",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-03T23:01:33Z",
+      "side": 1,
+      "message": "I think that Observations should be self-describing with respect to a difference this fundamental. I can see two ways we might go with this:\n\nIdea 1: Add an additional small (one byte?) field to Observation2 called |encoding_scheme| or |encoding_version| or |encoding|. We can use this to allow us to upgrade encoding schemes. encoding scheme 0 could be no privacy encoding.\n\nIdea 2: Observation2 is already a OneOf. So you could have an IntegersObservation and an EncodedIntegersObservation.",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 28
+      },
+      "revId": "c7c73b1b5e5fab365b53ea40ac96c01968b847c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
