@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2b360588_6f133878",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-03T19:52:00Z",
+      "side": 1,
+      "message": "nit: Let\u0027s create a bug to delete all the pre-Cobalt 1.1 fields and enum values and reference it in these comments.",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "34501bd75d9b027fd752963d5ea53a647641fdc5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "195371b0_55a9884a",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 8
