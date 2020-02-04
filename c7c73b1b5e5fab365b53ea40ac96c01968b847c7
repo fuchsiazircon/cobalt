@@ -45,6 +45,76 @@
       "revId": "c7c73b1b5e5fab365b53ea40ac96c01968b847c7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c2ec3c_3d7bf315",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-02-04T00:14:01Z",
+      "side": 1,
+      "message": "I agree, I think it should be possible to understand how to interpret this value based only on definitions in this file. Same comment for SumAndCountObservation and IndexHistogramObservation.",
+      "parentUuid": "e38d8ba3_c5239a83",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 28
+      },
+      "revId": "c7c73b1b5e5fab365b53ea40ac96c01968b847c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b9aea4f_b93d7932",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-02-04T00:14:01Z",
+      "side": 1,
+      "message": "typo: one or more",
+      "range": {
+        "startLine": 125,
+        "startChar": 58,
+        "endLine": 125,
+        "endChar": 69
+      },
+      "revId": "c7c73b1b5e5fab365b53ea40ac96c01968b847c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e2656e5_76cc916c",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-02-04T00:14:01Z",
+      "side": 1,
+      "message": "I would prefer to define another observation type called EncodedStringHistogram (or something like that) which has the same definition. I\u0027m worried that if too much of the semantics is implicit or dependent on external data, then it\u0027ll be hard to read ReportGenerator code or debug issues without deeply understanding the encoding schemes.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 55
+      },
+      "revId": "c7c73b1b5e5fab365b53ea40ac96c01968b847c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
