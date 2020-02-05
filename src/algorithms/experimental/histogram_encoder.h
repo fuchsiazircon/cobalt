@@ -8,6 +8,7 @@
 #include <tuple>
 
 #include "src/algorithms/experimental/integer_encoder.h"
+#include "src/algorithms/experimental/random.h"
 #include "src/algorithms/experimental/randomized_response.h"
 
 namespace cobalt {
@@ -72,8 +73,43 @@ class OccurrenceWiseHistogramEncoder {
   std::unique_ptr<ResponseRandomizer> randomizer_;
 };
 
+// An encoder which approximates the output of an OccurrenceWiseHistogramEncoder and requires
+// fewer random samples.
+class BinomialOccurrenceWiseHistogramEncoder {
+ public:
+  // |num_buckets| is the number of buckets in each input histogram, |max_count| is the maximum
+  // count that should be reported for any bucket, and |p| is the noise parameter each instance
+  // of randomized response.
+  BinomialOccurrenceWiseHistogramEncoder(BitGeneratorInterface<uint32_t>* gen, uint32_t num_buckets,
+                                         uint64_t max_count, double p);
+
+  // |histogram| is a vector of length |num_buckets|, where the n-th element is the count for that
+  // bucket. Counts should be in the range [0, |max_count|] inclusive; larger bucket counts are
+  // clipped to |max_count| before encoding.
+  //
+  // For each bucket of |histogram|, the value in that position of the output encoded
+  // histogram is the sum of two samples from different binomial distributions. Let C_i be the true
+  // count in the i-th bucket.
+  // (1) First, we iterate over all buckets, drawing a sample X_i from Binom(C_i, 1 - |p|) for each
+  // i in the range 0 <= i < |num_buckets|.
+  // (2) Next, we compute S, the sum of the X_i. This is the number of occurrences which are
+  // reported randomly.
+  // (3) For each bucket, we draw an independent sample Y_i from Binom(S, |p| /
+  // |num_buckets|). This is the number of the randomly reported occurrences which are allocated to
+  // the i-th bucket.
+  //
+  // The value in the i-th place of the return value is X_i + Y_i.
+  std::vector<uint64_t> Encode(const std::vector<uint64_t>& histogram);
+
+ private:
+  BitGeneratorInterface<uint32_t>* gen_;
+  uint32_t num_buckets_;
+  uint64_t max_count_;
+  double p_;
+};
+
 // Estimates the true sum of a collection of histograms, each of which was encoded with an
-// OccurrenceWiseHistogramSumEstimator.
+// OccurrenceWiseHistogramEncoder or BinomialOccurrenceWiseHistogramEncoder.
 class OccurrenceWiseHistogramSumEstimator {
  public:
   // |num_buckets| is the number of histogram buckets, and |p| is a noise parameter. These should be

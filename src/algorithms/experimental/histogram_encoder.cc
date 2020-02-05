@@ -56,6 +56,27 @@ std::vector<uint64_t> OccurrenceWiseHistogramEncoder::Encode(
   return encoded_histogram;
 }
 
+BinomialOccurrenceWiseHistogramEncoder::BinomialOccurrenceWiseHistogramEncoder(
+    BitGeneratorInterface<uint32_t>* gen, uint32_t num_buckets, uint64_t max_count, double p)
+    : gen_(gen), num_buckets_(num_buckets), max_count_(max_count), p_(p) {}
+
+std::vector<uint64_t> BinomialOccurrenceWiseHistogramEncoder::Encode(
+    const std::vector<uint64_t>& histogram) {
+  std::vector<uint64_t> encoded_histogram(num_buckets_, 0ul);
+  uint64_t num_random_counts = 0u;
+  for (uint32_t i = 0u; i < num_buckets_; i++) {
+    uint64_t clipped_count = std::min(histogram[i], max_count_);
+    encoded_histogram[i] = BinomialDistribution(gen_, clipped_count, (1 - p_)).Sample();
+    num_random_counts += clipped_count - encoded_histogram[i];
+  }
+  auto random_count_dist =
+      BinomialDistribution(gen_, num_random_counts, (p_ / static_cast<double>(num_buckets_)));
+  for (uint32_t i = 0u; i < num_buckets_; i++) {
+    encoded_histogram[i] += random_count_dist.Sample();
+  }
+  return encoded_histogram;
+}
+
 OccurrenceWiseHistogramSumEstimator::OccurrenceWiseHistogramSumEstimator(uint32_t num_buckets,
                                                                          double p) {
   frequency_estimator_ = std::make_unique<FrequencyEstimator>(num_buckets - 1, p);
