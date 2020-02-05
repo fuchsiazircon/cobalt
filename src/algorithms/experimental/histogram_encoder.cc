@@ -56,6 +56,37 @@ std::vector<uint64_t> OccurrenceWiseHistogramEncoder::Encode(
   return encoded_histogram;
 }
 
+BinomialOccurrenceWiseHistogramEncoder::BinomialOccurrenceWiseHistogramEncoder(
+    BitGeneratorInterface<uint32_t>* gen, uint32_t num_buckets, uint64_t max_count, double p)
+    : gen_(gen), num_buckets_(num_buckets), max_count_(max_count), p_(p) {}
+
+std::vector<uint64_t> BinomialOccurrenceWiseHistogramEncoder::Encode(
+    const std::vector<uint64_t>& histogram) {
+  uint64_t total_mass = 0u;
+  std::vector<uint64_t> clipped_histogram(num_buckets_);
+  for (uint32_t i = 0; i < num_buckets_; i++) {
+    clipped_histogram[i] = std::min(histogram[i], max_count_);
+    total_mass += clipped_histogram[i];
+  }
+  std::vector<uint64_t> encoded_histogram(num_buckets_);
+  // The probability that an occurrence for Bucket A is taken to Bucket B by randomized response, in
+  // two cases:
+  //
+  // Case A != B:
+  double other_bucket_prob = (p_ / static_cast<double>(num_buckets_));
+  // Case A == B:
+  double same_bucket_prob = (1.0 - p_) + other_bucket_prob;
+  for (uint32_t i = 0; i < num_buckets_; i++) {
+    auto other_bucket_dist =
+        BinomialDistribution(gen_, /*num_trials=*/total_mass - clipped_histogram[i],
+                             /*p=*/other_bucket_prob);
+    auto same_bucket_dist =
+        BinomialDistribution(gen_, /*num_trials=*/clipped_histogram[i], /*p=*/same_bucket_prob);
+    encoded_histogram[i] = other_bucket_dist.Sample() + same_bucket_dist.Sample();
+  }
+  return encoded_histogram;
+}
+
 OccurrenceWiseHistogramSumEstimator::OccurrenceWiseHistogramSumEstimator(uint32_t num_buckets,
                                                                          double p) {
   frequency_estimator_ = std::make_unique<FrequencyEstimator>(num_buckets - 1, p);
