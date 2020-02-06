@@ -164,6 +164,30 @@
       "revId": "34501bd75d9b027fd752963d5ea53a647641fdc5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9f45719_9eb86d3d",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-02-06T23:20:22Z",
+      "side": 1,
+      "message": "My 2c: all-plural or all-singular is preferable to a mix (hard to remember otherwise) but either is fine with me.",
+      "parentUuid": "50ac1efc_b5591108",
+      "range": {
+        "startLine": 305,
+        "startChar": 4,
+        "endLine": 305,
+        "endChar": 21
+      },
+      "revId": "34501bd75d9b027fd752963d5ea53a647641fdc5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
