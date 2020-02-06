@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "044d8ddf_36be906a",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-02-06T09:41:37Z",
+      "side": 1,
+      "message": "missing underscore (\"metric_units_other\")",
+      "range": {
+        "startLine": 235,
+        "startChar": 44,
+        "endLine": 235,
+        "endChar": 62
+      },
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46a0debd_cbbadb1d",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-02-06T09:41:37Z",
+      "side": 1,
+      "message": "If only one of these should be used at any time, should this be enclosed in a oneof?  If so, you could then remove the METRIC_UNITS_OTHER\u003d0 enum value.",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 373,
+        "endChar": 33
+      },
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71408174_2ca569ed",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-02-06T09:41:37Z",
+      "side": 1,
+      "message": "nit: period at end of comment",
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2d7ffe4_4157c020",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-02-06T09:41:37Z",
+      "side": 1,
+      "message": "I\u0027d consider also adding MINUTES to the list.  connectivity_wlan and fuchsia_aystem_metrics for instance track time connected and uptime respectively using a minutes granularity (although they currently do it in an enum, they could switch in the future, especially the connectivity_wlan which is using an event_count metric with the enum)",
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e5a6b8_ac917f78",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-02-06T09:41:37Z",
+      "side": 1,
+      "message": "nit: period at end of comment",
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f057e7e_e67463ec",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-02-06T09:41:37Z",
+      "side": 1,
+      "message": "might just be me, but as a developer, this name still seems confusing to me.  If just reading a metric registry yaml file (not this definition proto), I still might think that a metric with DEVICE_ENVIRONMENT might be referring to the device\u0027s runtime OS environment, not the outside real world environment.  Perhaps this could be renamed to REAL_WORLD_ENVIRONMENT, OUTSIDE_ENVIRONMENT,  PHYSICAL_ENVIRONMENT, or just ENVIRONMENT?",
+      "range": {
+        "startLine": 492,
+        "startChar": 2,
+        "endLine": 492,
+        "endChar": 20
+      },
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a69f82d2_d3f90d00",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-02-06T09:41:37Z",
+      "side": 1,
+      "message": "Should we also add something like data size?  Or some other kind of general term that would be used with disk and memory size metrics?  It just seems a bit weird to have all the *BYTES enums in the MetricUnits, but no MetricSemantics that would clearly use them.  Also think it would be good to have semantics enums that cover all our main system metrics (memory, cpu, actives, etc), so that those metrics lead by example.",
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
