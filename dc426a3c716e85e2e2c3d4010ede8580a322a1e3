@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "0ce3692f_6b9c288c",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-02-06T20:38:41Z",
+      "side": 1,
+      "message": "K.  I thought that fields could be explicitly added programatically to the registry parser (thats what I had to do for the project contact here http://fxr/305608), so the extra indentation layer wouldn\u0027t be necessary.  But maybe thats just for the projects.yaml parsing, not the metrics definitions.",
+      "parentUuid": "e21e09e1_965d8beb",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 373,
+        "endChar": 33
+      },
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71408174_2ca569ed",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 5
@@ -125,6 +149,24 @@
       "side": 1,
       "message": "But this isn\u0027t a sentence because there is no verb.\nThis brings up a perennial question: Should one use a period at the end of a one line comment that is not grammatically a sentence? I tried to find some definitive guidance on this. I found\nhttp://go/swift-style#single-sentence-summary\nwhich implies the answer is yes for Swift. \"In any case, however, they are still terminated with a period.\".\n\nI couldn\u0027t find any other guidance at Google. Do you know of any?",
       "parentUuid": "71408174_2ca569ed",
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e10eb494_2ed77673",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-02-06T20:38:41Z",
+      "side": 1,
+      "message": "I don\u0027t see any explicit style guidance for Protos here.  But for the SQL style guide (http://go/sqlguide#comments) it suggests that there should be a period at the end (and even goes further to say all comments should be a complete sentence). The Python style also says single line module comments should end in a period (http://go/pystyle#module-docs).  And the ChromeOS noogler training I went through when I started, they also hammered in us that all comments regardless of length should end in periods.\n\nThat being said, its not super important, so if you don\u0027t want to add periods to sentence fragment comments, thats fine with me",
+      "parentUuid": "b840f6f3_9743acd9",
       "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
@@ -277,6 +319,24 @@
       "side": 1,
       "message": "OK, I added a few more. My plan was for this to grow organically and I was going to do the exercise of trying to translate many of our existing projects into Cobalt 1.1 at which time I thought we would add a bunch more.\n\nBy the way Steve, from the point of view of the Plx Asset generator, do you find this feature useful at all? There is a lot of skepticism by other members of the Cobalt team as to whether this feature has any value. I consider it experimental and would like to keep the feature for a little while so we can play with it. (I also plan to ask people from various privacy orgs if they think this is valuable.)",
       "parentUuid": "a69f82d2_d3f90d00",
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d26a2b1_95d0187d",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-02-06T20:38:41Z",
+      "side": 1,
+      "message": "Initially, I don\u0027t really have a lot of use for this.  All the charts I\u0027ve created so far are general enough that I think they can apply to all of our reports regardless of semantic type.  However I could theoretically see in the future potentially designing some charts that would be more tailored to specific semantic use cases (for instance, a CPU metric who\u0027s observation value logs CPU percentage could have a specific chart thats normalized to 100% instead of showing decimals)",
+      "parentUuid": "84fd51bc_4c3deaac",
       "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
