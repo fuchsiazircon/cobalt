@@ -188,6 +188,30 @@
       "revId": "34501bd75d9b027fd752963d5ea53a647641fdc5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7375be8d_6ba3cc0a",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T23:40:16Z",
+      "side": 1,
+      "message": "Currently we are using plural for the names of the report types and (I believe) singular for the names of the local aggregation procedure.",
+      "parentUuid": "b9f45719_9eb86d3d",
+      "range": {
+        "startLine": 305,
+        "startChar": 4,
+        "endLine": 305,
+        "endChar": 21
+      },
+      "revId": "34501bd75d9b027fd752963d5ea53a647641fdc5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
