@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5e543f20_b738be6e",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T17:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "044d8ddf_36be906a",
+      "range": {
+        "startLine": 235,
+        "startChar": 44,
+        "endLine": 235,
+        "endChar": 62
+      },
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46a0debd_cbbadb1d",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-06T09:41:37Z",
       "side": 1,
       "message": "If only one of these should be used at any time, should this be enclosed in a oneof?  If so, you could then remove the METRIC_UNITS_OTHER\u003d0 enum value.",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 373,
+        "endChar": 33
+      },
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e21e09e1_965d8beb",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T17:36:39Z",
+      "side": 1,
+      "message": "I agree that from the point of view of a protocol buffer API that is the right thing to do. But there are many things about the design of this file that do not follow that philosophy. metric_definition.proto and report_definition.proto are both designed around optimizing the ergonomics of the yaml file. We think of the yaml file as the main interface with developers and the fact that the yaml file gets compiled to proto is an implementation detail. If I were to add a OneOf here, that would (I think) mean we would need an additional indentation layer in the yaml file. Something like:\n\nmetric_units_specifier:\n  metric_units: KILO_BYTES\n\n(I haven\u0027t actually confirmed this is true, so correct me if you think I\u0027m wrong.)\n\nThis extra layer is, I believe, quite a bit worse from the point of view of the yaml file.\n\nThis is why metric_definition.proto and report_definition.proto is designed with a very \"flat\" structure with  lots of comments saying what is required and optional in what cases. We rely on the  registry parser to enforce these rules.\n\nThere are some obvious disadvantages to our approach and maybe in the future we will invent a better one. But as long \nas this is our approach I think leaving this flat is the right solution here.",
+      "parentUuid": "46a0debd_cbbadb1d",
       "range": {
         "startLine": 372,
         "startChar": 2,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "b840f6f3_9743acd9",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T17:36:39Z",
+      "side": 1,
+      "message": "But this isn\u0027t a sentence because there is no verb.\nThis brings up a perennial question: Should one use a period at the end of a one line comment that is not grammatically a sentence? I tried to find some definitive guidance on this. I found\nhttp://go/swift-style#single-sentence-summary\nwhich implies the answer is yes for Swift. \"In any case, however, they are still terminated with a period.\".\n\nI couldn\u0027t find any other guidance at Google. Do you know of any?",
+      "parentUuid": "71408174_2ca569ed",
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a2d7ffe4_4157c020",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 5
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "88590631_1132cc41",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T17:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d7ffe4_4157c020",
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02e5a6b8_ac917f78",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 5
@@ -93,6 +177,24 @@
       "writtenOn": "2020-02-06T09:41:37Z",
       "side": 1,
       "message": "nit: period at end of comment",
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e21dd12b_cde82547",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T17:36:39Z",
+      "side": 1,
+      "message": "Let\u0027s try to find some definitive guidance on this question.",
+      "parentUuid": "02e5a6b8_ac917f78",
       "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "e7db7e39_8c6d7582",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T17:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f057e7e_e67463ec",
+      "range": {
+        "startLine": 492,
+        "startChar": 2,
+        "endLine": 492,
+        "endChar": 20
+      },
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a69f82d2_d3f90d00",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 5
@@ -133,6 +259,24 @@
       "writtenOn": "2020-02-06T09:41:37Z",
       "side": 1,
       "message": "Should we also add something like data size?  Or some other kind of general term that would be used with disk and memory size metrics?  It just seems a bit weird to have all the *BYTES enums in the MetricUnits, but no MetricSemantics that would clearly use them.  Also think it would be good to have semantics enums that cover all our main system metrics (memory, cpu, actives, etc), so that those metrics lead by example.",
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84fd51bc_4c3deaac",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T17:36:39Z",
+      "side": 1,
+      "message": "OK, I added a few more. My plan was for this to grow organically and I was going to do the exercise of trying to translate many of our existing projects into Cobalt 1.1 at which time I thought we would add a bunch more.\n\nBy the way Steve, from the point of view of the Plx Asset generator, do you find this feature useful at all? There is a lot of skepticism by other members of the Cobalt team as to whether this feature has any value. I consider it experimental and would like to keep the feature for a little while so we can play with it. (I also plan to ask people from various privacy orgs if they think this is valuable.)",
+      "parentUuid": "a69f82d2_d3f90d00",
       "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
