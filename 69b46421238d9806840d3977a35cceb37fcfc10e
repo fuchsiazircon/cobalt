@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "e304979f_16dc4db5",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T02:51:51Z",
+      "side": 1,
+      "message": "Yes, let\u0027s wait until we actually want people to use these.",
+      "parentUuid": "8225691d_9bf6cb98",
+      "range": {
+        "startLine": 228,
+        "startChar": 4,
+        "endLine": 228,
+        "endChar": 14
+      },
+      "revId": "69b46421238d9806840d3977a35cceb37fcfc10e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "656c25dc_8fd03404",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 3
