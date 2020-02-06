@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c2602eb_b54c1341",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T02:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2571367_453d4d9d",
+      "range": {
+        "startLine": 51,
+        "startChar": 50,
+        "endLine": 51,
+        "endChar": 51
+      },
+      "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cb66270_573b095f",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ef2277_f3cd106d",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T02:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cb66270_573b095f",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 54
+      },
+      "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bdbf7c75_7c3ee08c",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T02:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ab9e171_f17bb5c3",
+      "range": {
+        "startLine": 249,
+        "startChar": 9,
+        "endLine": 249,
+        "endChar": 27
+      },
+      "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b44b775_7b9bcdba",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2020-02-03T19:48:18Z",
       "side": 1,
       "message": "The maximum number of distinct event code combinations that Cobalt will keep track of on a single device. These are not guaranteed to be the first event codes seen.",
+      "range": {
+        "startLine": 352,
+        "startChar": 5,
+        "endLine": 353,
+        "endChar": 44
+      },
+      "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "381c9201_cfe8503e",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T02:45:32Z",
+      "side": 1,
+      "message": "I changed the words to try to address some of your concern, but I didn\u0027t use your suggested words exactly. One thing is that there are more\nsentences in this paragraph following this sentence that flesh out the idea so I don\u0027t want to repeat myself in this first sentence. ptal.",
+      "parentUuid": "9b44b775_7b9bcdba",
       "range": {
         "startLine": 352,
         "startChar": 5,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "dbe085b1_afcef129",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T02:45:32Z",
+      "side": 1,
+      "message": "I made a parallel change of wording here.",
+      "parentUuid": "6f191383_52f4f967",
+      "range": {
+        "startLine": 379,
+        "startChar": 5,
+        "endLine": 380,
+        "endChar": 59
+      },
+      "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81a86e40_52bd030d",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 4
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "963e92b2_a567ffeb",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T02:45:32Z",
+      "side": 1,
+      "message": "I seem to be defending this idea against everyone. So I\u0027m probably wrong. I ask that you humor me and we leave it in for a while. I\u0027d like to prototype translating some of our user\u0027s projects into Cobalt 1.1 and play around with these MetricSemantics values. I think it will be easy to remove this later if I turn out to be wrong.\n\nOne argument I have made several times in defense of this: In Cobalt 1.0 we had semantics in our metric types and we\nare removing that. There were people I have spoken to who really liked the semantics in the metric type. Since we\nare removing it, this is a move to try to not completely lose that aspect of Cobalt in the transition to 1.1.",
+      "parentUuid": "81a86e40_52bd030d",
+      "range": {
+        "startLine": 487,
+        "startChar": 5,
+        "endLine": 487,
+        "endChar": 20
+      },
+      "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a788af0_61c80811",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 4
@@ -151,6 +295,30 @@
       "writtenOn": "2020-02-03T19:48:18Z",
       "side": 1,
       "message": "I\u0027m not sure I understand what you mean by this. Do you mean a property of the real world outside the device? Or do you mean a property of the device as an environment where stuff runs?",
+      "range": {
+        "startLine": 490,
+        "startChar": 70,
+        "endLine": 491,
+        "endChar": 17
+      },
+      "revId": "f32df6687e4ab42272c587dc66d8f0144d48fad4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec2ee5e5_987e2ddd",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T02:45:32Z",
+      "side": 1,
+      "message": "Changed the wording to try to clarify.",
+      "parentUuid": "0a788af0_61c80811",
       "range": {
         "startLine": 490,
         "startChar": 70,
