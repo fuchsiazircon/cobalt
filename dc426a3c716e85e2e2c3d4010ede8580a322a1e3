@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "3f91343b_715667f8",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T21:48:22Z",
+      "side": 1,
+      "message": "Yeah the registry parser at its base uses an automatic YAML --\u003e proto converter.",
+      "parentUuid": "0ce3692f_6b9c288c",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 373,
+        "endChar": 33
+      },
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71408174_2ca569ed",
         "filename": "src/registry/metric_definition.proto",
         "patchSetId": 5
@@ -167,6 +191,24 @@
       "side": 1,
       "message": "I don\u0027t see any explicit style guidance for Protos here.  But for the SQL style guide (http://go/sqlguide#comments) it suggests that there should be a period at the end (and even goes further to say all comments should be a complete sentence). The Python style also says single line module comments should end in a period (http://go/pystyle#module-docs).  And the ChromeOS noogler training I went through when I started, they also hammered in us that all comments regardless of length should end in periods.\n\nThat being said, its not super important, so if you don\u0027t want to add periods to sentence fragment comments, thats fine with me",
       "parentUuid": "b840f6f3_9743acd9",
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4180ac68_f5479535",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T21:48:22Z",
+      "side": 1,
+      "message": "Interesting. I\u0027d be open to making that the advice for Cobalt code going forward. At the moment though the current file has many instances of comments that are not complete sentences and do not end in periods so I\u0027d say it would be more consistent to not put periods here.",
+      "parentUuid": "e10eb494_2ed77673",
       "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
@@ -340,6 +382,24 @@
       "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "009b7192_b8c9c7f2",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-06T21:48:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1d26a2b1_95d0187d",
+      "revId": "dc426a3c716e85e2e2c3d4010ede8580a322a1e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
