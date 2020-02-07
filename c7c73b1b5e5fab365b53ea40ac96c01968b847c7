@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f82f6bc_b98a5c14",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-07T01:11:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1d8d37fa_6f996624",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "c7c73b1b5e5fab365b53ea40ac96c01968b847c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e38d8ba3_c5239a83",
         "filename": "src/pb/observation2.proto",
         "patchSetId": 3
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "6b335c0a_faa62e8e",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-07T01:11:18Z",
+      "side": 1,
+      "message": "As I discussed offline with Laura, I\u0027m updating this CL to only deal with no-DP observations. We\u0027ll add new types when we implement the DP algorithms.",
+      "parentUuid": "33c2ec3c_3d7bf315",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 28
+      },
+      "revId": "c7c73b1b5e5fab365b53ea40ac96c01968b847c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b9aea4f_b93d7932",
         "filename": "src/pb/observation2.proto",
         "patchSetId": 3
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "3d2d6914_b94d0df1",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-07T01:11:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b9aea4f_b93d7932",
+      "range": {
+        "startLine": 125,
+        "startChar": 58,
+        "endLine": 125,
+        "endChar": 69
+      },
+      "revId": "c7c73b1b5e5fab365b53ea40ac96c01968b847c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e2656e5_76cc916c",
         "filename": "src/pb/observation2.proto",
         "patchSetId": 3
@@ -115,6 +187,30 @@
       "revId": "c7c73b1b5e5fab365b53ea40ac96c01968b847c7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf42aa28_90ad4975",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-07T01:11:18Z",
+      "side": 1,
+      "message": "As discussed offline, we\u0027ll add observation types later when we implement the local-DP algorithms.",
+      "parentUuid": "1e2656e5_76cc916c",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 55
+      },
+      "revId": "c7c73b1b5e5fab365b53ea40ac96c01968b847c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
