@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06e10e85_64477ff1",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-02-07T02:02:00Z",
+      "side": 1,
+      "message": "Smallest of nits: can we call this IntegerObservation? All the other multiplexed observations have singular names.",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "a8ca577716e109aef564ac93088cdf84a36e79c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61e0a473_1874e438",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-02-07T02:02:00Z",
+      "side": 1,
+      "message": "How about either of these two options instead?\n- use a single map\u003cuint32, sint64\u003e field mapping indices to counts\n- remove the bucket_index field from this proto, and add another proto called SparseIndexHistogram which has the map field\n\nI think either option would make it easier to understand what the fields represent. Was there a particular use for the bucket_index field that I\u0027m not accounting for?",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 28
+      },
+      "revId": "a8ca577716e109aef564ac93088cdf84a36e79c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
