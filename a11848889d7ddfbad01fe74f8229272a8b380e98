@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44ae5aaf_bcbcd96d",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-07T02:02:23Z",
+      "side": 1,
+      "message": "All of the FLEETWIDE_* report types use hour aggregation also. The only UNIQUE_DEVICE_* report types use non-hourly aggregation.",
+      "parentUuid": "ee1d7714_822dda08",
+      "range": {
+        "startLine": 277,
+        "startChar": 35,
+        "endLine": 277,
+        "endChar": 39
+      },
+      "revId": "a11848889d7ddfbad01fe74f8229272a8b380e98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1ca8963_28f561b1",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "06e52164_6a62b2ff",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-07T02:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1ca8963_28f561b1",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 6
+      },
+      "revId": "a11848889d7ddfbad01fe74f8229272a8b380e98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04409604_256e4ee0",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 13
@@ -68,6 +116,30 @@
       "revId": "a11848889d7ddfbad01fe74f8229272a8b380e98",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9052901_1a03bd26",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-07T02:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04409604_256e4ee0",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 6
+      },
+      "revId": "a11848889d7ddfbad01fe74f8229272a8b380e98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
