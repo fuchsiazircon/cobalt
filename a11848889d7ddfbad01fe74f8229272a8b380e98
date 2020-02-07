@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee1d7714_822dda08",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-02-07T01:55:45Z",
+      "side": 1,
+      "message": "I\u0027m surprised to see this only supports hourly. Why is that? Is there a reason this enum value is not prefixed with \"HOURLY_\" like the other hourly aggregations are?",
+      "range": {
+        "startLine": 277,
+        "startChar": 35,
+        "endLine": 277,
+        "endChar": 39
+      },
+      "revId": "a11848889d7ddfbad01fe74f8229272a8b380e98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1ca8963_28f561b1",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-02-07T01:55:45Z",
+      "side": 1,
+      "message": "Double empty line. Intentional?",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 6
+      },
+      "revId": "a11848889d7ddfbad01fe74f8229272a8b380e98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04409604_256e4ee0",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-02-07T01:55:45Z",
+      "side": 1,
+      "message": "Double empty line. Intentional?",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 6
+      },
+      "revId": "a11848889d7ddfbad01fe74f8229272a8b380e98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
