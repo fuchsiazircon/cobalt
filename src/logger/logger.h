@@ -106,6 +106,9 @@ class Logger : public LoggerInterface {
 
   ~Logger() override = default;
 
+  Status LogOccurrence(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+                             uint32_t count);
+
   Status LogEvent(uint32_t metric_id, uint32_t event_code) override;
 
   // In order to import the LogEventCount method that doesn't take a vector of

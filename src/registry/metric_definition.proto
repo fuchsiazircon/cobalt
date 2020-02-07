@@ -30,7 +30,7 @@ option go_package = "config";
 //
 // A MetricDefinition is used to define a Metric.
 //
-// Next ID: 23
+// Next ID: 24
 message MetricDefinition {
   reserved 6, 7;
   reserved "event_codes", "max_event_code";
@@ -53,6 +53,10 @@ message MetricDefinition {
   uint32 customer_id = 2;
   uint32 project_id = 3;
   uint32 id = 4;
+
+  // The ID of another metric in this project that corresponds to this one for
+  // the purposes of the migration to Cobalt 1.1.
+  uint32 migration_metric_id = 23;
 
   // A Metric has one of the following types.
   // Next ID: 12

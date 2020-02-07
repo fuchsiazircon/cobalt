@@ -211,6 +211,8 @@ func validateMetricDimensions(m config.MetricDefinition) error {
 
 func validateMetricDefinitionForType(m config.MetricDefinition) error {
 	switch m.MetricType {
+	case config.MetricDefinition_OCCURRENCE:
+		return validateMetricDimensions(m)
 	case config.MetricDefinition_EVENT_OCCURRED:
 		return validateEventOccurred(m)
 	case config.MetricDefinition_EVENT_COUNT:

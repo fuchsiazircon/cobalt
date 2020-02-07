@@ -72,6 +72,11 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
   }
 }
 
+Status Logger::LogOccurrence(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+                             uint32_t count) {
+  return Status::kOther;
+}
+
 Status Logger::LogEvent(uint32_t metric_id, uint32_t event_code) {
   VLOG(4) << "Logger::LogEvent(" << metric_id << ", " << event_code
           << ") project=" << project_context_->FullyQualifiedName();

@@ -13,6 +13,10 @@ import (
 
 // Maps MetricTypes to valid ReportTypes.
 var allowedReportTypes = map[config.MetricDefinition_MetricType]map[config.ReportDefinition_ReportType]bool{
+	config.MetricDefinition_OCCURRENCE: map[config.ReportDefinition_ReportType]bool{
+		config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS: true,
+		config.ReportDefinition_UNIQUE_DEVICE_COUNTS :    true,
+	},
 	config.MetricDefinition_EVENT_OCCURRED: map[config.ReportDefinition_ReportType]bool{
 		config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT: true,
 		config.ReportDefinition_UNIQUE_N_DAY_ACTIVES:    true,
