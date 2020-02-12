@@ -16,6 +16,24 @@
       "revId": "58bf6cfbfa991def768d8c27b80f4a666cb2b534",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be84259e_888804e7",
+        "filename": "src/lib/clearcut/uploader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-02-12T04:28:12Z",
+      "side": 1,
+      "message": "Definitely don\u0027t want to wait on a metric for this. TODO added.",
+      "parentUuid": "d5cc9937_9cbfe3d7",
+      "revId": "58bf6cfbfa991def768d8c27b80f4a666cb2b534",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
