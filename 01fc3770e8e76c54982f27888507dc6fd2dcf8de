@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c8d0ba0_d89089f4",
+        "filename": "src/lib/clearcut/uploader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-12T06:31:24Z",
+      "side": 1,
+      "message": "If we think this will happen a lot then we will end up spamming the logs.\nIt would be better to use either a VLOG or a LOG_FIRST_N.\n\nAlso, maybe put a comment referring to a bug about actually parsing the chunked encoding response.",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 14
+      },
+      "revId": "01fc3770e8e76c54982f27888507dc6fd2dcf8de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
