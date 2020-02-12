@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5cc9937_9cbfe3d7",
+        "filename": "src/lib/clearcut/uploader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-02-12T03:11:25Z",
+      "side": 1,
+      "message": "We should add an internal_metrics log of how often this occurs.  If we want this CL to land faster, though, perhaps just add a TODO for that?",
+      "revId": "58bf6cfbfa991def768d8c27b80f4a666cb2b534",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
