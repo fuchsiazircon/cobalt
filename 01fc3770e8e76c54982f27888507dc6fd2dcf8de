@@ -22,6 +22,30 @@
       "revId": "01fc3770e8e76c54982f27888507dc6fd2dcf8de",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5fd21d9_4ce60204",
+        "filename": "src/lib/clearcut/uploader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-02-12T06:33:34Z",
+      "side": 1,
+      "message": "I considered the spammy logs, but as this is actually pointing out a deficiency in the Fuchsia system, I thought it was warranted to do so, to encourage it to eventually be fixed.",
+      "parentUuid": "2c8d0ba0_d89089f4",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 14
+      },
+      "revId": "01fc3770e8e76c54982f27888507dc6fd2dcf8de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
