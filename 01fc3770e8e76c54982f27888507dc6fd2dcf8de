@@ -46,6 +46,30 @@
       "revId": "01fc3770e8e76c54982f27888507dc6fd2dcf8de",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08db8d8a_95745ee9",
+        "filename": "src/lib/clearcut/uploader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-12T06:41:56Z",
+      "side": 1,
+      "message": "I sympathize with your point of view. But I think in practice what will happen is that some person unrelated to the HTTP client will be trying to debug something on a dogfood device and will end up getting annoyed with our log spam and file a bug against us. I think we should use different techniques to agitate for getting this fixed.",
+      "parentUuid": "e5fd21d9_4ce60204",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 14
+      },
+      "revId": "01fc3770e8e76c54982f27888507dc6fd2dcf8de",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
