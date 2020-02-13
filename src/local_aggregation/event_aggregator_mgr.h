@@ -83,14 +83,6 @@ class EventAggregatorManager {
   // and |gc_interval|, since each of Observation generation and garbage collection will be done at
   // the smallest multiple of |aggregate_backup_interval| which is greater than or equal to its
   // specified interval.
-  EventAggregatorManager(
-      const logger::Encoder* encoder, const logger::ObservationWriter* observation_writer,
-      util::ConsistentProtoStore* local_aggregate_proto_store,
-      util::ConsistentProtoStore* obs_history_proto_store, size_t backfill_days = 0,
-      std::chrono::seconds aggregate_backup_interval = kDefaultAggregateBackupInterval,
-      std::chrono::seconds generate_obs_interval = kDefaultGenerateObsInterval,
-      std::chrono::seconds gc_interval = kDefaultGCInterval);
-
   EventAggregatorManager(const CobaltConfig& cfg, util::FileSystem* fs,
                          const logger::Encoder* encoder,
                          const logger::ObservationWriter* observation_writer);

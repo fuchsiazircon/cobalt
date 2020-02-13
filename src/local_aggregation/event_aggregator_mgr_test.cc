@@ -70,8 +70,7 @@ std::string MakeTestFolder(util::FileSystem* fs) {
 }
 }  // namespace
 
-class EventAggregatorManagerTest : public ::testing::Test,
-                                   public ::testing::WithParamInterface<bool> {
+class EventAggregatorManagerTest : public ::testing::Test {
  protected:
   void SetUp() override {
     test_folder_ = MakeTestFolder(&fs_);
@@ -111,20 +110,14 @@ class EventAggregatorManagerTest : public ::testing::Test,
   std::unique_ptr<TestEventAggregatorManager> GetEventAggregatorManager(
       IncrementingSteadyClock* steady_clock) {
     std::unique_ptr<TestEventAggregatorManager> event_aggregator_mgr;
-    if (GetParam()) {
-      CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
+    CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
-      cfg.local_aggregation_backfill_days = 0;
-      cfg.local_aggregate_proto_store_path = aggregate_store_path();
-      cfg.obs_history_proto_store_path = obs_history_path();
+    cfg.local_aggregation_backfill_days = 0;
+    cfg.local_aggregate_proto_store_path = aggregate_store_path();
+    cfg.obs_history_proto_store_path = obs_history_path();
 
-      event_aggregator_mgr = std::make_unique<TestEventAggregatorManager>(
-          cfg, &fs_, encoder_.get(), observation_writer_.get());
-    } else {
-      event_aggregator_mgr = std::make_unique<TestEventAggregatorManager>(
-          encoder_.get(), observation_writer_.get(), local_aggregate_proto_store_.get(),
-          obs_history_proto_store_.get());
-    }
+    event_aggregator_mgr = std::make_unique<TestEventAggregatorManager>(cfg, &fs_, encoder_.get(),
+                                                                        observation_writer_.get());
     event_aggregator_mgr->SetSteadyClock(steady_clock);
     return event_aggregator_mgr;
   }
@@ -154,13 +147,7 @@ class EventAggregatorManagerTest : public ::testing::Test,
                           time_zone);
   }
 
-  bool BackUpHappened() {
-    if (GetParam()) {
-      return fs_.FileExists(aggregate_store_path());
-    }
-
-    return local_aggregate_proto_store_->write_count_ >= 1;
-  }
+  bool BackUpHappened() { return fs_.FileExists(aggregate_store_path()); }
 
   uint32_t NumberOfKVPairsInStore(EventAggregatorManager* event_aggregator_mgr) {
     return event_aggregator_mgr->aggregate_store_->CopyLocalAggregateStore().by_report_key().size();
@@ -290,12 +277,7 @@ class EventAggregatorManagerTest : public ::testing::Test,
   std::unique_ptr<SystemDataInterface> system_data_;
 };
 
-INSTANTIATE_TEST_SUITE_P(ByConstructor, EventAggregatorManagerTest, ::testing::Values(false, true),
-                         [](const ::testing::TestParamInfo<bool>& info) {
-                           return info.param ? "New" : "Old";
-                         });
-
-TEST_P(EventAggregatorManagerTest, StartWorkerThread) {
+TEST_F(EventAggregatorManagerTest, StartWorkerThread) {
   auto event_aggregator_mgr = GetEventAggregatorManager(GetTestSteadyClock());
   EXPECT_TRUE(IsInShutdownState(event_aggregator_mgr.get()));
 
@@ -303,7 +285,7 @@ TEST_P(EventAggregatorManagerTest, StartWorkerThread) {
   EXPECT_TRUE(IsInRunState(event_aggregator_mgr.get()));
 }
 
-TEST_P(EventAggregatorManagerTest, StartAndShutDownWorkerThread) {
+TEST_F(EventAggregatorManagerTest, StartAndShutDownWorkerThread) {
   auto event_aggregator_mgr = GetEventAggregatorManager(GetTestSteadyClock());
 
   EXPECT_TRUE(IsInShutdownState(event_aggregator_mgr.get()));
@@ -315,7 +297,7 @@ TEST_P(EventAggregatorManagerTest, StartAndShutDownWorkerThread) {
   EXPECT_TRUE(IsInShutdownState(event_aggregator_mgr.get()));
 }
 
-TEST_P(EventAggregatorManagerTest, BackUpBeforeShutdown) {
+TEST_F(EventAggregatorManagerTest, BackUpBeforeShutdown) {
   auto event_aggregator_mgr = GetEventAggregatorManager(GetTestSteadyClock());
   event_aggregator_mgr->Start(GetTestSystemClock());
 
@@ -325,7 +307,7 @@ TEST_P(EventAggregatorManagerTest, BackUpBeforeShutdown) {
 
 // Starts the worker thread and calls
 // EventAggregator::UpdateAggregationConfigs() on the main thread.
-TEST_P(EventAggregatorManagerTest, UpdateAggregationConfigs) {
+TEST_F(EventAggregatorManagerTest, UpdateAggregationConfigs) {
   auto event_aggregator_mgr = GetEventAggregatorManager(GetTestSteadyClock());
   event_aggregator_mgr->Start(GetTestSystemClock());
 
@@ -340,7 +322,7 @@ TEST_P(EventAggregatorManagerTest, UpdateAggregationConfigs) {
             NumberOfKVPairsInStore(event_aggregator_mgr.get()));
 }
 
-TEST_P(EventAggregatorManagerTest, LogEventsAfterDelete) {
+TEST_F(EventAggregatorManagerTest, LogEventsAfterDelete) {
   auto event_aggregator_mgr = GetEventAggregatorManager(GetTestSteadyClock());
   event_aggregator_mgr->Start(GetTestSystemClock());
 
@@ -377,7 +359,7 @@ TEST_P(EventAggregatorManagerTest, LogEventsAfterDelete) {
   EXPECT_TRUE(BackUpHappened());
 }
 
-TEST_P(EventAggregatorManagerTest, DeleteData) {
+TEST_F(EventAggregatorManagerTest, DeleteData) {
   auto event_aggregator_mgr = GetEventAggregatorManager(GetTestSteadyClock());
   event_aggregator_mgr->Start(GetTestSystemClock());
 
@@ -402,7 +384,7 @@ TEST_P(EventAggregatorManagerTest, DeleteData) {
   EXPECT_EQ(0, GetNumberOfUniqueActivesAggregates(event_aggregator_mgr.get()));
 }
 
-TEST_P(EventAggregatorManagerTest, Disable) {
+TEST_F(EventAggregatorManagerTest, Disable) {
   auto event_aggregator_mgr = GetEventAggregatorManager(GetTestSteadyClock());
   event_aggregator_mgr->Start(GetTestSystemClock());
 
@@ -440,7 +422,7 @@ TEST_P(EventAggregatorManagerTest, Disable) {
   EXPECT_EQ(3, GetNumberOfUniqueActivesAggregates(event_aggregator_mgr.get()));
 }
 
-TEST_P(EventAggregatorManagerTest, LogEvents) {
+TEST_F(EventAggregatorManagerTest, LogEvents) {
   auto event_aggregator_mgr = GetEventAggregatorManager(GetTestSteadyClock());
   event_aggregator_mgr->Start(GetTestSystemClock());
 
@@ -496,7 +478,7 @@ TEST_P(EventAggregatorManagerTest, LogEvents) {
 // ------------------------------------------------------
 // (1)                           1, 2, 3, 4
 // (7)                           1, 2, 3, 4
-TEST_P(EventAggregatorManagerTest, Run) {
+TEST_F(EventAggregatorManagerTest, Run) {
   auto event_aggregator_mgr = GetEventAggregatorManager(GetTestSteadyClock());
   event_aggregator_mgr->Start(GetTestSystemClock());
 

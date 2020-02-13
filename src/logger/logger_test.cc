@@ -64,14 +64,32 @@ constexpr int kYear = kDay * 365;
 constexpr char kAggregateStoreFilename[] = "local_aggregate_store_backup";
 constexpr char kObsHistoryFilename[] = "obs_history_backup";
 
+std::string MakeTestFolder(util::FileSystem* fs) {
+  std::stringstream fname;
+  fname << "/tmp/eamt_"
+        << std::chrono::duration_cast<std::chrono::milliseconds>(
+               std::chrono::system_clock::now().time_since_epoch())
+               .count();
+
+  auto ret = fname.str();
+
+  fs->MakeDirectory(ret);
+
+  return ret;
+}
+
 }  // namespace
 
 class LoggerTest : public ::testing::Test {
  protected:
   void SetUp() override {
+    test_folder_ = MakeTestFolder(&fs_);
     SetUpFromMetrics(testing::all_report_types::kCobaltRegistryBase64,
                      testing::all_report_types::kExpectedAggregationParams);
   }
+
+  std::string aggregate_store_path() { return test_folder_ + "/" + kAggregateStoreFilename; }
+  std::string obs_history_path() { return test_folder_ + "/" + kObsHistoryFilename; }
 
   // Set up LoggerTest using a base64-encoded registry.
   void SetUpFromMetrics(const std::string& registry_base64,
@@ -86,9 +104,14 @@ class LoggerTest : public ::testing::Test {
     local_aggregate_proto_store_ =
         std::make_unique<MockConsistentProtoStore>(kAggregateStoreFilename);
     obs_history_proto_store_ = std::make_unique<MockConsistentProtoStore>(kObsHistoryFilename);
-    event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(
-        encoder_.get(), observation_writer_.get(), local_aggregate_proto_store_.get(),
-        obs_history_proto_store_.get());
+    CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
+
+    cfg.local_aggregation_backfill_days = 0;
+    cfg.local_aggregate_proto_store_path = aggregate_store_path();
+    cfg.obs_history_proto_store_path = obs_history_path();
+
+    event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(cfg, &fs_, encoder_.get(),
+                                                                         observation_writer_.get());
     internal_logger_ = std::make_unique<testing::FakeLogger>();
 
     // Create a mock clock which does not increment by default when called.
@@ -112,6 +135,9 @@ class LoggerTest : public ::testing::Test {
   void TearDown() override {
     event_aggregator_mgr_.reset();
     logger_.reset();
+    fs_.Delete(aggregate_store_path());
+    fs_.Delete(obs_history_path());
+    fs_.Delete(test_folder_);
   }
 
   // Returns the day index of the current day according to |mock_clock_|, in
@@ -129,6 +155,8 @@ class LoggerTest : public ::testing::Test {
     update_recipient_->invocation_count = 0;
   }
 
+  std::string test_folder_;
+  util::PosixFileSystem fs_;
   std::unique_ptr<Logger> logger_;
   std::unique_ptr<testing::FakeLogger> internal_logger_;
   std::unique_ptr<ObservationWriter> observation_writer_;
@@ -551,6 +579,9 @@ TEST_F(LoggerTest, ClockBecomesAccurateRaceCondition) {
 
 class NoValidatedClockLoggerTest : public ::testing::Test {
  protected:
+  std::string aggregate_store_path() { return test_folder_ + "/" + kAggregateStoreFilename; }
+  std::string obs_history_path() { return test_folder_ + "/" + kObsHistoryFilename; }
+
   void SetUp() override {
     observation_store_ = std::make_unique<FakeObservationStore>();
     update_recipient_ = std::make_unique<TestUpdateRecipient>();
@@ -561,9 +592,14 @@ class NoValidatedClockLoggerTest : public ::testing::Test {
     local_aggregate_proto_store_ =
         std::make_unique<MockConsistentProtoStore>(kAggregateStoreFilename);
     obs_history_proto_store_ = std::make_unique<MockConsistentProtoStore>(kObsHistoryFilename);
-    event_aggregator_mgr_ = std::make_unique<EventAggregatorManager>(
-        encoder_.get(), observation_writer_.get(), local_aggregate_proto_store_.get(),
-        obs_history_proto_store_.get());
+    CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
+
+    cfg.local_aggregation_backfill_days = 0;
+    cfg.local_aggregate_proto_store_path = aggregate_store_path();
+    cfg.obs_history_proto_store_path = obs_history_path();
+
+    event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(cfg, &fs_, encoder_.get(),
+                                                                         observation_writer_.get());
     internal_logger_ = std::make_unique<testing::FakeLogger>();
 
     logger_ = std::make_unique<Logger>(
@@ -575,8 +611,13 @@ class NoValidatedClockLoggerTest : public ::testing::Test {
   void TearDown() override {
     event_aggregator_mgr_.reset();
     logger_.reset();
+    fs_.Delete(aggregate_store_path());
+    fs_.Delete(obs_history_path());
+    fs_.Delete(test_folder_);
   }
 
+  std::string test_folder_;
+  util::PosixFileSystem fs_;
   std::unique_ptr<Logger> logger_;
   std::unique_ptr<testing::FakeLogger> internal_logger_;
   std::unique_ptr<ObservationWriter> observation_writer_;

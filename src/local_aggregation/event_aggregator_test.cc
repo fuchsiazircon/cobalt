@@ -90,6 +90,20 @@ using LoggedValues =
     std::map<std::string,
              std::map<std::string, std::map<uint32_t, std::map<uint32_t, std::vector<int64_t>>>>>;
 
+std::string MakeTestFolder(util::FileSystem* fs) {
+  std::stringstream fname;
+  fname << "/tmp/eamt_"
+        << std::chrono::duration_cast<std::chrono::milliseconds>(
+               std::chrono::system_clock::now().time_since_epoch())
+               .count();
+
+  auto ret = fname.str();
+
+  fs->MakeDirectory(ret);
+
+  return ret;
+}
+
 }  // namespace
 
 // EventAggregatorTest creates an EventAggregator which sends its Observations
@@ -98,6 +112,7 @@ using LoggedValues =
 class EventAggregatorTest : public ::testing::Test {
  protected:
   void SetUp() override {
+    test_folder_ = MakeTestFolder(&fs_);
     observation_store_ = std::make_unique<FakeObservationStore>();
     update_recipient_ = std::make_unique<TestUpdateRecipient>();
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
@@ -111,10 +126,18 @@ class EventAggregatorTest : public ::testing::Test {
     ResetEventAggregator();
   }
 
+  std::string aggregate_store_path() { return test_folder_ + "/" + kAggregateStoreFilename; }
+  std::string obs_history_path() { return test_folder_ + "/" + kObsHistoryFilename; }
+
   void ResetEventAggregator() {
-    event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(
-        encoder_.get(), observation_writer_.get(), local_aggregate_proto_store_.get(),
-        obs_history_proto_store_.get());
+    CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
+
+    cfg.local_aggregation_backfill_days = 0;
+    cfg.local_aggregate_proto_store_path = aggregate_store_path();
+    cfg.obs_history_proto_store_path = obs_history_path();
+
+    event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(cfg, &fs_, encoder_.get(),
+                                                                         observation_writer_.get());
     // Pass this clock to the EventAggregator::Start method, if it is called.
     test_clock_ = std::make_unique<IncrementingSystemClock>(std::chrono::system_clock::duration(0));
     // Initilize it to 10 years after the beginning of time.
@@ -129,7 +152,12 @@ class EventAggregatorTest : public ::testing::Test {
   // Destruct the EventAggregator (thus calling EventAggregator::ShutDown())
   // before destructing the objects which the EventAggregator points to but does
   // not own.
-  void TearDown() override { event_aggregator_mgr_.reset(); }
+  void TearDown() override {
+    event_aggregator_mgr_.reset();
+    fs_.Delete(aggregate_store_path());
+    fs_.Delete(obs_history_path());
+    fs_.Delete(test_folder_);
+  }
 
   // Advances |test_clock_| by |num_seconds| seconds.
   void AdvanceClock(int num_seconds) {
@@ -669,6 +697,8 @@ class EventAggregatorTest : public ::testing::Test {
                : day_store_created_ - backfill_days;
   }
 
+  std::string test_folder_;
+  util::PosixFileSystem fs_;
   std::unique_ptr<TestEventAggregatorManager> event_aggregator_mgr_;
   std::unique_ptr<MockConsistentProtoStore> local_aggregate_proto_store_;
   std::unique_ptr<MockConsistentProtoStore> obs_history_proto_store_;
