@@ -133,7 +133,8 @@ class CobaltService : public CobaltServiceInterface {
   local_aggregation::EventAggregatorManager event_aggregator_manager_;
   std::shared_ptr<logger::UndatedEventManager> undated_event_manager_;
   util::ValidatedClockInterface *validated_clock_;
-  std::unique_ptr<logger::LoggerInterface> internal_logger_;
+  std::unique_ptr<logger::LoggerInterface> owned_internal_logger_;
+  logger::LoggerInterface *internal_logger_;
 };
 
 }  // namespace cobalt
