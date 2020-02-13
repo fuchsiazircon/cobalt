@@ -95,7 +95,10 @@ CobaltService::CobaltService(CobaltConfig cfg)
           &logger_encoder_, event_aggregator_manager_.GetEventAggregator(), &observation_writer_,
           &system_data_)),
       validated_clock_(cfg.validated_clock),
-      internal_logger_(NewLogger(std::move(cfg.internal_logger_project_context), false)) {
+      owned_internal_logger_(
+          cfg.internal_logger ? nullptr
+                              : NewLogger(std::move(cfg.internal_logger_project_context), false)),
+      internal_logger_(cfg.internal_logger ? cfg.internal_logger : owned_internal_logger_.get()) {
   shipping_manager_->Start();
 }
 
@@ -110,7 +113,7 @@ std::unique_ptr<logger::Logger> CobaltService::NewLogger(
     return nullptr;
   }
 
-  auto logger = include_internal_logger ? internal_logger_.get() : nullptr;
+  auto logger = include_internal_logger ? internal_logger_ : nullptr;
   if (undated_event_manager_) {
     return std::make_unique<logger::Logger>(std::move(project_context), &logger_encoder_,
                                             event_aggregator_manager_.GetEventAggregator(),
@@ -125,7 +128,7 @@ std::unique_ptr<logger::Logger> CobaltService::NewLogger(
 void CobaltService::SystemClockIsAccurate(std::unique_ptr<util::SystemClockInterface> system_clock,
                                           bool start_event_aggregator_worker) {
   if (undated_event_manager_) {
-    undated_event_manager_->Flush(system_clock.get(), internal_logger_.get());
+    undated_event_manager_->Flush(system_clock.get(), internal_logger_);
     undated_event_manager_.reset();
   }
 
