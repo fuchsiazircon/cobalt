@@ -11,6 +11,7 @@
 #include "src/lib/util/clock.h"
 #include "src/lib/util/encrypted_message_util.h"
 #include "src/lib/util/file_system.h"
+#include "src/logger/logger_interface.h"
 #include "src/logger/project_context.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/system_data/client_secret.h"
@@ -191,6 +192,11 @@ struct CobaltConfig {
   // |internal_logger_project_context|: A ProjectContext that can be used to construct the internal
   // Logger.
   std::unique_ptr<logger::ProjectContext> internal_logger_project_context;
+
+  // |internal_logger|: Can be provided instead of internal_logger_project_context, which provides
+  // an already instantiated object that implements LoggerInterface. The caller should maintain
+  // ownership of the object.
+  logger::LoggerInterface* internal_logger;
 
   // |local_aggregation_backfill_days|: The number of past days for which the AggregateStore
   // generates and sends Observations, in addition to a requested day index.
