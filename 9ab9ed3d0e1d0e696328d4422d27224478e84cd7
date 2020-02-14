@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07d6367c_8ec22e73",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 25482
+      },
+      "writtenOn": "2020-02-14T21:08:39Z",
+      "side": 1,
+      "message": "Do we have a generated constant for this? If not can you add a comment for where the constant comes from?",
+      "range": {
+        "startLine": 65,
+        "startChar": 26,
+        "endLine": 65,
+        "endChar": 35
+      },
+      "revId": "9ab9ed3d0e1d0e696328d4422d27224478e84cd7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
