@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f267a2e7_6a4454b8",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-14T00:11:20Z",
+      "side": 1,
+      "message": "If the repeated field is empty, there is no data in the observation. Is there a use case for sending empty observations?",
+      "parentUuid": "0be82118_33a0450a",
+      "range": {
+        "startLine": 69,
+        "startChar": 55,
+        "endLine": 69,
+        "endChar": 77
+      },
+      "revId": "a8ca577716e109aef564ac93088cdf84a36e79c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e411346d_edc7c99b",
         "filename": "src/pb/observation2.proto",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "a8ca577716e109aef564ac93088cdf84a36e79c7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2daf2e0b_26749cf5",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-14T00:11:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e411346d_edc7c99b",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "a8ca577716e109aef564ac93088cdf84a36e79c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "72d5885b_04f3c9bc",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-14T00:11:20Z",
+      "side": 1,
+      "message": "Updated the singulars to plurals. I don\u0027t have a strong opinion on which way to go. Let me know if you disagree.",
+      "parentUuid": "bedee40b_42802485",
+      "range": {
+        "startLine": 76,
+        "startChar": 29,
+        "endLine": 76,
+        "endChar": 31
+      },
+      "revId": "a8ca577716e109aef564ac93088cdf84a36e79c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3aa73629_b336dc2d",
         "filename": "src/pb/observation2.proto",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "a8ca577716e109aef564ac93088cdf84a36e79c7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47fc0966_fc833115",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-14T00:11:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aa73629_b336dc2d",
+      "range": {
+        "startLine": 92,
+        "startChar": 44,
+        "endLine": 92,
+        "endChar": 66
+      },
+      "revId": "a8ca577716e109aef564ac93088cdf84a36e79c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d7bf86ee_3998afd6",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-14T00:11:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06e10e85_64477ff1",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "a8ca577716e109aef564ac93088cdf84a36e79c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c04b4d5f_b2baf3ec",
         "filename": "src/pb/observation2.proto",
         "patchSetId": 5
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "ef406830_58e5947f",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-14T00:11:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c04b4d5f_b2baf3ec",
+      "range": {
+        "startLine": 100,
+        "startChar": 10,
+        "endLine": 100,
+        "endChar": 17
+      },
+      "revId": "a8ca577716e109aef564ac93088cdf84a36e79c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61e0a473_1874e438",
         "filename": "src/pb/observation2.proto",
         "patchSetId": 5
@@ -151,6 +295,30 @@
       "writtenOn": "2020-02-07T02:02:00Z",
       "side": 1,
       "message": "How about either of these two options instead?\n- use a single map\u003cuint32, sint64\u003e field mapping indices to counts\n- remove the bucket_index field from this proto, and add another proto called SparseIndexHistogram which has the map field\n\nI think either option would make it easier to understand what the fields represent. Was there a particular use for the bucket_index field that I\u0027m not accounting for?",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 28
+      },
+      "revId": "a8ca577716e109aef564ac93088cdf84a36e79c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d12e7c6_5ea84337",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-14T00:11:20Z",
+      "side": 1,
+      "message": "protobuf maps are encoded much less efficiently than parallel arrays. The encoding for a proto map is equivalent to\n\nmessage MapEntry {\n  KeyType key \u003d 1;\n  ValueType value \u003d 2;\n}\nrepeated MapEntry map \u003d 1;\n\nEach MapEntry has a 2 bytes overhead for the field ids.",
+      "parentUuid": "61e0a473_1874e438",
       "range": {
         "startLine": 114,
         "startChar": 1,
