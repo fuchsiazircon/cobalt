@@ -90,6 +90,34 @@ class OccurrenceWiseHistogramSumEstimator {
   std::unique_ptr<FrequencyEstimator> frequency_estimator_;
 };
 
+class TwoDimRapporHistogramEncoder {
+ public:
+  TwoDimRapporHistogramEncoder(BitGeneratorInterface<uint32_t>* gen, uint32_t num_buckets,
+                               uint64_t max_count, double p);
+
+  std::vector<std::pair<uint32_t, uint64_t>> Encode(const std::vector<uint64_t>& histogram);
+
+ private:
+  BitGeneratorInterface<uint32_t>* gen_;
+  uint32_t num_buckets_;
+  uint64_t max_count_;
+  double p_;
+};
+
+class TwoDimRapporHistogramSumEstimator {
+ public:
+  TwoDimRapporHistogramSumEstimator(uint32_t num_buckets, uint64_t max_count, double p);
+
+  std::vector<double> ComputeSum(
+      const std::vector<std::vector<std::pair<uint32_t, uint64_t>>>& encoded_histograms,
+      uint64_t num_participants);
+
+ private:
+  uint32_t num_buckets_;
+  uint64_t max_count_;
+  double p_;
+};
+
 }  // namespace cobalt
 
 #endif  // COBALT_SRC_ALGORITHMS_EXPERIMENTAL_HISTOGRAM_ENCODER_H_
