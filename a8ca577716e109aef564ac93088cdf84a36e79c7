@@ -328,6 +328,30 @@
       "revId": "a8ca577716e109aef564ac93088cdf84a36e79c7",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0afd5df7_896de8b1",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-02-19T22:10:27Z",
+      "side": 1,
+      "message": "OK, that makes sense. Thanks for explaining.",
+      "parentUuid": "7d12e7c6_5ea84337",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 28
+      },
+      "revId": "a8ca577716e109aef564ac93088cdf84a36e79c7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
