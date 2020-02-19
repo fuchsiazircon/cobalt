@@ -1,5 +1,7 @@
 #include "src/algorithms/experimental/histogram_encoder.h"
 
+#include <iostream>
+
 #include "src/algorithms/experimental/integer_encoder.h"
 #include "src/algorithms/experimental/random.h"
 #include "src/algorithms/experimental/randomized_response.h"
@@ -8,6 +10,7 @@
 
 using testing::ElementsAre;
 using testing::FloatNear;
+using testing::Pair;
 using testing::Pointwise;
 
 namespace cobalt {
@@ -182,6 +185,21 @@ TEST_F(HistogramEncoderTest, OccurrenceWiseEstimateSumNonzeroP) {
   std::vector<double> expected_sums = {4.500,  6.722,  8.944,  11.166, 13.388,
                                        14.500, 12.277, 10.055, 7.833,  5.611};
   EXPECT_THAT(estimate, Pointwise(FloatNear(0.001), expected_sums));
+}
+
+TEST_F(HistogramEncoderTest, TwoDimRapporHistogramEncoderAllZero) {
+  auto encoder = TwoDimRapporHistogramEncoder(GetGenerator(), 20, 50, 0.0002);
+  std::vector<uint64_t> histogram(20, 0);
+  auto encoded = encoder.Encode(histogram);
+  EXPECT_THAT(encoded, ElementsAre(Pair(17, 39)));
+}
+
+TEST_F(HistogramEncoderTest, TwoDimRapporHistogramEncoder) {
+  auto encoder = TwoDimRapporHistogramEncoder(GetGenerator(), 20, 50, 0.0002);
+  std::vector<uint64_t> histogram = {0, 0, 1, 0, 0, 10, 60, 1, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0};
+  auto encoded = encoder.Encode(histogram);
+  EXPECT_THAT(encoded, ElementsAre(Pair(2, 1), Pair(5, 10), Pair(6, 50), Pair(7, 1), Pair(15, 3),
+                                   Pair(17, 34)));
 }
 
 }  // namespace cobalt

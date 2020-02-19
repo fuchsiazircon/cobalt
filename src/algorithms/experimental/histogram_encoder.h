@@ -5,6 +5,8 @@
 #ifndef COBALT_SRC_ALGORITHMS_EXPERIMENTAL_HISTOGRAM_ENCODER_H_
 #define COBALT_SRC_ALGORITHMS_EXPERIMENTAL_HISTOGRAM_ENCODER_H_
 
+#include <map>
+
 #include "src/algorithms/experimental/integer_encoder.h"
 #include "src/algorithms/experimental/random.h"
 #include "src/algorithms/experimental/randomized_response.h"
@@ -88,6 +90,20 @@ class OccurrenceWiseHistogramSumEstimator {
 
  private:
   std::unique_ptr<FrequencyEstimator> frequency_estimator_;
+};
+
+class TwoDimRapporHistogramEncoder {
+ public:
+  TwoDimRapporHistogramEncoder(BitGeneratorInterface<uint32_t>* gen, uint32_t num_buckets,
+                               uint64_t max_count, double p);
+
+  std::vector<std::pair<uint32_t, uint64_t>> Encode(const std::vector<uint64_t>& histogram);
+
+ private:
+  BitGeneratorInterface<uint32_t>* gen_;
+  uint32_t num_buckets_;
+  uint64_t max_count_;
+  double p_;
 };
 
 }  // namespace cobalt
