@@ -21,12 +21,6 @@
 
 namespace cobalt {
 
-namespace internal {
-
-class RealLoggerFactory;
-
-}  // namespace internal
-
 namespace logger {
 
 // Concrete implementation of LoggerInterface.
@@ -150,7 +144,6 @@ class Logger : public LoggerInterface {
 
  private:
   friend class LoggerTest;
-  friend class cobalt::internal::RealLoggerFactory;
 
   // Constructs an appropriate event logger and sends it an |event_record| to log.
   // All experiment IDs are added to the event_logger.
