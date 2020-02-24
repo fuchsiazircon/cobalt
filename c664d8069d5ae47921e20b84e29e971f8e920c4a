@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "606ce259_9af9f225",
+        "filename": "src/public/testing/cobalt_service_fake.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-02-24T21:44:59Z",
+      "side": 1,
+      "message": "I think our standard for fake classes has been to prefix them with fake (See FakeSystemData, FakeLogger, etc), so this should probably be FakeCobaltService for consistency.",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "c664d8069d5ae47921e20b84e29e971f8e920c4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
