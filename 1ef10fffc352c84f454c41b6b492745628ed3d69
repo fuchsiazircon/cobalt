@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23ef1885_c756a25c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-02-24T21:40:04Z",
+      "side": 1,
+      "message": "I don\u0027t see where you use these interfaces more in this CL.",
+      "range": {
+        "startLine": 7,
+        "startChar": 49,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "1ef10fffc352c84f454c41b6b492745628ed3d69",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
