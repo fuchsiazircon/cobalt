@@ -22,6 +22,30 @@
       "revId": "c664d8069d5ae47921e20b84e29e971f8e920c4a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3863f8a_dfbe94d7",
+        "filename": "src/public/testing/cobalt_service_fake.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-02-24T23:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606ce259_9af9f225",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "c664d8069d5ae47921e20b84e29e971f8e920c4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
