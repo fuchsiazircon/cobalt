@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4099127e_01faf08d",
+        "filename": "src/pb/observation2.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-02-25T01:12:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22ecd6a0_19fdd71e",
+      "range": {
+        "startLine": 108,
+        "startChar": 20,
+        "endLine": 108,
+        "endChar": 25
+      },
+      "revId": "0da61e70521adb51a53e3dd9db7c4598f9bdb99d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "028f1c83_82ed62c8",
         "filename": "src/pb/observation2.proto",
         "patchSetId": 6
