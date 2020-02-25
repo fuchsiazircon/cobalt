@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e30fcb4c_690618dd",
+        "filename": "src/lib/clearcut/http_client.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-25T21:41:32Z",
+      "side": 1,
+      "message": "An implementation of HTTPClient should override...\n\nThis is not that big of a deal but, do you know any C++ tricks that will enforce that one or the other of the two are overriden? If neither are overriden we will get a stack overflow.",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "f878da652ef6d15cfbd21c65a1ec4da676b180be",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
