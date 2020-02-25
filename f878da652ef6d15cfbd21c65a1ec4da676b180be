@@ -22,6 +22,30 @@
       "revId": "f878da652ef6d15cfbd21c65a1ec4da676b180be",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47d01aac_c2bc28ff",
+        "filename": "src/lib/clearcut/http_client.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-02-25T21:44:49Z",
+      "side": 1,
+      "message": "I\u0027m not aware of any way to do that. This is intended to be a temporary stop-gap while I update the implementation in Fuchsia.",
+      "parentUuid": "e30fcb4c_690618dd",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "f878da652ef6d15cfbd21c65a1ec4da676b180be",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
