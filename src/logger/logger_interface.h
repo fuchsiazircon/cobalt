@@ -15,8 +15,7 @@
 #include "src/logger/types.h"
 #include "src/pb/observation2.pb.h"
 
-namespace cobalt {
-namespace logger {
+namespace cobalt::logger {
 
 // Logger is the client-facing interface to Cobalt.
 //
@@ -169,6 +168,86 @@ class LoggerInterface {
                            std::move(histogram));
   }
 
+  // Logs that an event has occurred a given number of times.
+  //
+  // |metric_id| ID of the Metric the logged Event will belong to. It must
+  // be one of the Metrics from the ProjectContext passed to the constructor,
+  // and it must be of type EVENT_COUNT.
+  //
+  // |event_codes| The event codes for the event that occurred. There must be
+  // one for each metric dimension specified in the MetricDefinition. Use the
+  // empty vector if no metric dimensions have been defined.
+  //
+  // |component| Optionally, a component associated with the event may also be
+  // logged. Use the empty string if there is no natural notion of component.
+  //
+  // |period_duration_micros| Optionally, the period of time over which
+  // the |count| events occurred may be logged. If this is not relevant the
+  // value may be set to 0. Otherwise specify the period duration as a number
+  // of microseconds.
+  //
+  // |count| The number of times the event occurred. One may choose to
+  // always set this value to 1 and always set |period_duration_micros| to 0
+  // in order to achieve a semantics similar to the LogEventOccurred() method,
+  // but with a |component|.
+  virtual Status LogOccurrence(uint32_t metric_id, uint64_t count,
+                               const std::vector<uint32_t>& event_codes) = 0;
+
+  // Logs a measured memory usage.
+  //
+  // |metric_id| ID of the Metric the logged Event will belong to. It must
+  // be one of the Metrics from the ProjectContext passed to the constructor,
+  // and it must be of type MEMORY_USAGE.
+  //
+  // |event_codes| The event codes for the event that occurred. There must be
+  // one for each metric dimension specified in the MetricDefinition. Use the
+  // empty vector if no metric dimensions have been defined.
+  //
+  // |component| Optionally, a component associated with the event may also be
+  // logged. Use the empty string if there is no natural notion of component.
+  //
+  // |bytes| The memory used, in bytes.
+  virtual Status LogInteger(uint32_t metric_id, int64_t value,
+                            const std::vector<uint32_t>& event_codes) = 0;
+
+  // Logs a histogram over a set of integer buckets. The meaning of the
+  // Metric and the buckets is specified in the Metric definition.
+  //
+  // |metric_id| ID of the Metric the logged Event will belong to. It must
+  // be one of the Metrics from the ProjectContext passed to the constructor,
+  // and it must be of type INT_HISTOGRAM.
+  //
+  // |event_codes| The event codes for the event that occurred. There must be
+  // one for each metric dimension specified in the MetricDefinition. Use the
+  // empty vector if no metric dimensions have been defined.
+  //
+  // |component| Optionally, a component associated with the event may also be
+  // logged. Use the empty string if there is no natural notion of component.
+  //
+  // |histogram| The histogram to log. Each HistogramBucket gives the count
+  //  for one bucket of the histogram. The definitions of the buckets is
+  //  given in the Metric definition.
+  virtual Status LogIntegerHistogram(uint32_t metric_id, HistogramPtr histogram,
+                                     const std::vector<uint32_t>& event_codes) = 0;
+
+  // Logs that an event lasted a given amount of time.
+  //
+  // |metric_id| ID of the Metric the logged Event will belong to. It must
+  // be one of the Metrics from the ProjectContext passed to the constructor,
+  // and it must be of type ELAPSED_TIME.
+  //
+  // |event_codes| The event codes for the event that occurred. There must be
+  // one for each metric dimension specified in the MetricDefinition. Use the
+  // empty vector if no metric dimensions have been defined.
+  //
+  // |component| Optionally, a component associated with the event may also be
+  // logged. Use the empty string if there is no natural notion of component.
+  //
+  // |elapsed_micros| The elapsed time of the event, specified as a number
+  // of microseconds.
+  virtual Status LogString(uint32_t metric_id, const std::string& string_value,
+                           const std::vector<uint32_t>& event_codes) = 0;
+
   // Logs a custom event. The structure of the event is defined in a proto file
   // in the project's config folder.
   //
@@ -196,7 +275,6 @@ class LoggerInterface {
   virtual void ResumeInternalLogging() = 0;
 };
 
-}  // namespace logger
-}  // namespace cobalt
+}  // namespace cobalt::logger
 
 #endif  // COBALT_SRC_LOGGER_LOGGER_INTERFACE_H_
