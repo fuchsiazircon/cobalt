@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b05c36b7_c311a212",
+        "filename": "src/pb/observation.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-02-27T22:02:27Z",
+      "side": 0,
+      "message": "I removed this reservation of the field name because it shouldn\u0027t be necessary, unless there is a place where we store and later parse ascii versions of this proto.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 22
+      },
+      "revId": "323b681f42dbbe047f2ad4515d93fb5a57d65df7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
