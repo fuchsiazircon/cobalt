@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78bfe142_364d0d7e",
+        "filename": "src/logger/fake_logger.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-02-28T02:46:04Z",
+      "side": 1,
+      "message": "Use comments to demarcate Cobalt 1.1? And elsewhere in this CL?",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "f4339c150a51c5eff2e9ebe8cbfd75ee2d3e7b2f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
