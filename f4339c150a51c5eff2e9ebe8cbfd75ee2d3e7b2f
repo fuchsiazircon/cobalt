@@ -22,6 +22,30 @@
       "revId": "f4339c150a51c5eff2e9ebe8cbfd75ee2d3e7b2f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c12415d_182359a5",
+        "filename": "src/logger/fake_logger.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-02-28T18:40:08Z",
+      "side": 1,
+      "message": "I added comments in the interface this implements and in the proto, but I don\u0027t think they\u0027re needed here.",
+      "parentUuid": "78bfe142_364d0d7e",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "f4339c150a51c5eff2e9ebe8cbfd75ee2d3e7b2f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
