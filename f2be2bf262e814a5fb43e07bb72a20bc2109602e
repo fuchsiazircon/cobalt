@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fde0130_ef6862fc",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-03T23:49:45Z",
+      "side": 1,
+      "message": "Technically I think CUSTOM is also a Cobalt 1.1 metric (and a Cobalt 1.0 metric). Perhaps it should be subject to the same requirements? If that causes the validation to fail on the current registry, either you can fix the registry first, or file a bug and add a TODO here against the bug to add Custom.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "f2be2bf262e814a5fb43e07bb72a20bc2109602e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9e271cf_f03cc96e",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-03T23:49:45Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct. As noted above, Cobalt 1.0 and Cobalt 1.1 metric types are not exclusive sets (because of CUSTOM). Alternatively, if you want to keep the sets separate, I think you will need to treat CUSTOM as a Cobalt 1.1 type and not Cobalt 1.0.",
+      "range": {
+        "startLine": 167,
+        "startChar": 25,
+        "endLine": 167,
+        "endChar": 47
+      },
+      "revId": "f2be2bf262e814a5fb43e07bb72a20bc2109602e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e093ebab_61dd3392",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-03T23:49:45Z",
+      "side": 1,
+      "message": "\"concerning concerning\"",
+      "range": {
+        "startLine": 101,
+        "startChar": 20,
+        "endLine": 101,
+        "endChar": 30
+      },
+      "revId": "f2be2bf262e814a5fb43e07bb72a20bc2109602e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "253fbf1f_7fcaf3b7",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-03T23:49:45Z",
+      "side": 1,
+      "message": "\"concerning concerning\"",
+      "range": {
+        "startLine": 169,
+        "startChar": 20,
+        "endLine": 169,
+        "endChar": 30
+      },
+      "revId": "f2be2bf262e814a5fb43e07bb72a20bc2109602e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f47e871_df395d9d",
+        "filename": "src/bin/config_parser/src/config_validator/validator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-03T23:49:45Z",
+      "side": 1,
+      "message": "Remove this?",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 3
+      },
+      "revId": "f2be2bf262e814a5fb43e07bb72a20bc2109602e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
