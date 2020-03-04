@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eca0d12f_c8fa481e",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-03-04T00:35:34Z",
+      "side": 1,
+      "message": "I\u0027ve added a comment. Those are metrics introduced in Cobalt 1.1, not the set of metrics available in Cobalt 1.1. CUSTOM predates them and has different validation rules.",
+      "parentUuid": "1fde0130_ef6862fc",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "f2be2bf262e814a5fb43e07bb72a20bc2109602e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9e271cf_f03cc96e",
         "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "f2be2bf262e814a5fb43e07bb72a20bc2109602e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb93c85c_d97ef6ce",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-03-04T00:35:34Z",
+      "side": 1,
+      "message": "validateMetricDimensions is not invoked if the metric is of type CUSTOM since CUSTOM metrics don\u0027t have dimensions. They just have a proto.",
+      "parentUuid": "b9e271cf_f03cc96e",
+      "range": {
+        "startLine": 167,
+        "startChar": 25,
+        "endLine": 167,
+        "endChar": 47
+      },
+      "revId": "f2be2bf262e814a5fb43e07bb72a20bc2109602e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "13b99201_faad4385",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-03-04T00:35:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e093ebab_61dd3392",
+      "range": {
+        "startLine": 101,
+        "startChar": 20,
+        "endLine": 101,
+        "endChar": 30
+      },
+      "revId": "f2be2bf262e814a5fb43e07bb72a20bc2109602e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "253fbf1f_7fcaf3b7",
         "filename": "src/bin/config_parser/src/config_validator/metric_definitions_test.go",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "babe784a_560b984b",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-03-04T00:35:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "253fbf1f_7fcaf3b7",
+      "range": {
+        "startLine": 169,
+        "startChar": 20,
+        "endLine": 169,
+        "endChar": 30
+      },
+      "revId": "f2be2bf262e814a5fb43e07bb72a20bc2109602e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f47e871_df395d9d",
         "filename": "src/bin/config_parser/src/config_validator/validator.go",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "f2be2bf262e814a5fb43e07bb72a20bc2109602e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99fab9ec_e6de6f78",
+        "filename": "src/bin/config_parser/src/config_validator/validator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-03-04T00:35:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f47e871_df395d9d",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 3
+      },
+      "revId": "f2be2bf262e814a5fb43e07bb72a20bc2109602e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
