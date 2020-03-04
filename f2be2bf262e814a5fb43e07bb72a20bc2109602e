@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "d23544ba_86162d5c",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-04T07:01:47Z",
+      "side": 1,
+      "message": "Add a comment to that effect.",
+      "parentUuid": "fb93c85c_d97ef6ce",
+      "range": {
+        "startLine": 167,
+        "startChar": 25,
+        "endLine": 167,
+        "endChar": 47
+      },
+      "revId": "f2be2bf262e814a5fb43e07bb72a20bc2109602e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e093ebab_61dd3392",
         "filename": "src/bin/config_parser/src/config_validator/metric_definitions_test.go",
         "patchSetId": 4
