@@ -34,7 +34,9 @@ IntegerEncoder::IntegerEncoder(BitGeneratorInterface<uint32_t>* gen, int64_t min
   randomizer_ = std::make_unique<ResponseRandomizer>(gen_, partitions + 1, p);
 }
 
-uint32_t IntegerEncoder::Encode(int64_t val) { return RandomRound(val, GetLeftIndex(val)); }
+uint32_t IntegerEncoder::Encode(int64_t val) {
+  return randomizer_->Encode(RandomRound(val, GetLeftIndex(val)));
+}
 
 uint32_t IntegerEncoder::GetLeftIndex(int64_t val) {
   uint32_t left = 0;
