@@ -103,8 +103,24 @@ func validateReportDefinitionForMetric(m config.MetricDefinition, r config.Repor
 		return err
 	}
 
+	if err := validateReportDefinitionWithMetricDefinition(r, m); err != nil {
+		return err
+	}
+
 	if err := validateReportDefinition(r); err != nil {
 		return err
+	}
+
+	return nil
+}
+
+// Validate a single instance of a ReportDefinition against a MetricDefinition.
+func validateReportDefinitionWithMetricDefinition(r config.ReportDefinition, m config.MetricDefinition) error {
+	switch r.ReportType {
+	case config.ReportDefinition_PER_DEVICE_HISTOGRAM:
+		return validateHistogramBucket(r, m)
+	case config.ReportDefinition_INT_RANGE_HISTOGRAM:
+		return validateHistogramBucket(r, m)
 	}
 
 	return nil
@@ -253,6 +269,43 @@ func validatePercentiles(r config.ReportDefinition) error {
 				"Percentiles must be in the range 0-100.  Received value %d for report of type %s.",
 				percentage, r.ReportType)
 		}
+	}
+
+	return nil
+}
+
+// Check that an int_buckets was defined in either the report or metric.
+func validateHistogramBucket(r config.ReportDefinition, m config.MetricDefinition) error {
+	if r.IntBuckets == nil && m.IntBuckets == nil {
+		return fmt.Errorf("Histogram reports must define an int_buckets in either the report or metric definition.")
+	}
+
+	bucket := &config.IntegerBuckets{}
+	if r.IntBuckets != nil {
+		bucket = r.IntBuckets
+	} else if m.IntBuckets != nil {
+		bucket = m.IntBuckets
+	}
+
+	if bucket_value := bucket.GetLinear(); bucket_value != nil {
+		if bucket_value.NumBuckets < 1 {
+			return fmt.Errorf("Linear bucket must set a num_buckets greater than 1.")
+		}
+		if bucket_value.StepSize < 1 {
+			return fmt.Errorf("Linear bucket must set a step_size greater than 1.")
+		}
+	} else if bucket_value := bucket.GetExponential(); bucket_value != nil {
+		if bucket_value.NumBuckets < 1 {
+			return fmt.Errorf("Exponential bucket must set a num_buckets greater than 1.")
+		}
+		if bucket_value.InitialStep < 1 {
+			return fmt.Errorf("Exponential bucket must set an InitialStep greater than 1.")
+		}
+		if bucket_value.StepMultiplier < 1 {
+			return fmt.Errorf("Exponential bucket must set a step_multiplier greater than 1.")
+		}
+	} else {
+		return fmt.Errorf("int_config must define either a linear or exponential bucket definition.")
 	}
 
 	return nil

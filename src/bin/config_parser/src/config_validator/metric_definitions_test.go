@@ -618,24 +618,6 @@ func cobalt10MetricTypes() []config.MetricDefinition_MetricType {
 	return metricTypesExceptList(cobalt11MetricTypes())
 }
 
-func makeValidMetadata() config.MetricDefinition_Metadata {
-	return config.MetricDefinition_Metadata{
-		ExpirationDate:  time.Now().AddDate(1, 0, 0).Format(dateFormat),
-		Owner:           []string{"google@example.com"},
-		MaxReleaseStage: config.ReleaseStage_DEBUG,
-	}
-}
-
-func makeValidCobalt10BaseMetric(t config.MetricDefinition_MetricType) config.MetricDefinition {
-	metadata := makeValidMetadata()
-	return config.MetricDefinition{
-		Id:         1,
-		MetricName: "the_metric_name",
-		MetaData:   &metadata,
-		MetricType: t,
-	}
-}
-
 func addDimensions(m *config.MetricDefinition, numDim int) {
 	for i := 0; i < numDim; i++ {
 		m.MetricDimensions = append(m.MetricDimensions, &config.MetricDefinition_MetricDimension{
