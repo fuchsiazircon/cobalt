@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bcfdaef_f75b24d9",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-06T19:00:24Z",
+      "side": 1,
+      "message": "There\u0027s already validation for these fields in the metric validations:\n\nhttps://cs.corp.google.com/fuchsia/third_party/cobalt/src/bin/config_parser/src/config_validator/metric_definitions.go?rcl\u003d4f1c82ba7e6cfd02276fe68120590422ae8c1452\u0026l\u003d312\n\nPerhaps this new validation belongs there? I think then you wouldn\u0027t need to move the testing methods to a test_utils class.",
+      "range": {
+        "startLine": 289,
+        "startChar": 6,
+        "endLine": 289,
+        "endChar": 16
+      },
+      "revId": "9484f686e4b66c3c410c3060132b7b45fea8365c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
