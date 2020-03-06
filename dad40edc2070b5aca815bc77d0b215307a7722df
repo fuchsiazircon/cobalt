@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea30c4fd_1d662f4a",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-03-06T19:11:35Z",
+      "side": 1,
+      "message": "This is a pretty obviously correct change, but it would be nice to have a test for it if its not too much work.",
+      "revId": "dad40edc2070b5aca815bc77d0b215307a7722df",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
