@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "89af40fe_7e57da87",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-03-09T19:03:01Z",
+      "side": 1,
+      "message": "I think you should separate validating that int_buckets is set in the correct cases from validating its contents. Maybe write a new \"integer_buckets.go\" file with a validateIntegerBuckets function which just takes an IntegerBuckets object and validates it.",
+      "range": {
+        "startLine": 288,
+        "startChar": 5,
+        "endLine": 288,
+        "endChar": 28
+      },
+      "revId": "9484f686e4b66c3c410c3060132b7b45fea8365c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2bcfdaef_f75b24d9",
         "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
         "patchSetId": 6
