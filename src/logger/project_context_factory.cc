@@ -40,9 +40,12 @@ ProjectContextFactory::ProjectContextFactory(const std::string& cobalt_registry_
     : ProjectContextFactory(ParseRegistryBytes(cobalt_registry_bytes)) {}
 
 ProjectContextFactory::ProjectContextFactory(std::unique_ptr<CobaltRegistry> cobalt_registry) {
-  CHECK(cobalt_registry);
-  project_configs_ =
-      config::ProjectConfigs::CreateFromCobaltRegistryProto(std::move(cobalt_registry));
+  if (cobalt_registry) {
+    project_configs_ =
+        config::ProjectConfigs::CreateFromCobaltRegistryProto(std::move(cobalt_registry));
+  } else {
+    project_configs_ = config::ProjectConfigs::CreateFromCobaltRegistryBase64("");
+  }
 }
 
 std::unique_ptr<ProjectContext> ProjectContextFactory::NewProjectContext(uint32_t customer_id,
