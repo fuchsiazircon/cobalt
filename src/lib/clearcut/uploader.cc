@@ -65,13 +65,13 @@ Status ClearcutUploader::UploadEvents(LogRequest* log_request, int32_t max_retri
     // Exponential backoff.
     auto time_until_pause_end = pause_uploads_until_ - steady_clock_->now();
     if (time_until_pause_end > backoff) {
-      VLOG(5) << "ClearcutUploader: Sleeping for time requested by server: "
-              << std::chrono::duration<double>(time_until_pause_end).count() << "s";
+      LOG(INFO) << "ClearcutUploader: Sleeping for time requested by server: "
+                << std::chrono::duration<double>(time_until_pause_end).count() << "s";
       sleeper_->sleep_for(
           std::chrono::duration_cast<std::chrono::milliseconds>(time_until_pause_end));
     } else {
-      VLOG(5) << "ClearcutUploader: Sleeping for backoff time: "
-              << std::chrono::duration<double>(backoff).count() << "s";
+      LOG(INFO) << "ClearcutUploader: Sleeping for backoff time: "
+                << std::chrono::duration<double>(backoff).count() << "s";
       sleeper_->sleep_for(backoff);
     }
     backoff *= 2;
@@ -105,12 +105,12 @@ Status ClearcutUploader::TryUploadEvents(LogRequest* log_request,
     internal_metrics_->BytesUploaded(logger::PerDeviceBytesUploadedMetricDimensionStatus::Attempted,
                                      request_body_size);
 
-    VLOG(5) << "ClearcutUploader: Sending POST request to " << url_ << ".";
+    LOG(INFO) << "ClearcutUploader: Sending POST request to " << url_ << ".";
     auto response_or = client_->PostSync(std::move(request), deadline);
     if (!response_or.ok()) {
       const Status& status = response_or.status();
-      VLOG(5) << "ClearcutUploader: Failed to send POST request: (" << status.error_code() << ") "
-              << status.error_message();
+      LOG(INFO) << "ClearcutUploader: Failed to send POST request: (" << status.error_code() << ") "
+                << status.error_message();
       return status;
     }
 
@@ -124,7 +124,7 @@ Status ClearcutUploader::TryUploadEvents(LogRequest* log_request,
   constexpr auto kHttpFNotFound = 404;
   constexpr auto kHttpServiceUnavailable = 503;
 
-  VLOG(5) << "ClearcutUploader: Received POST response: " << response.http_code << ".";
+  LOG(INFO) << "ClearcutUploader: Received POST response: " << response.http_code << ".";
   if (response.http_code != kHttpOk) {
     std::ostringstream s;
     std::string escaped_response_body = absl::CEscape(response.response);
@@ -139,7 +139,7 @@ Status ClearcutUploader::TryUploadEvents(LogRequest* log_request,
     s << "</headers>";
     s << " request <body>" << escaped_request_body << "</body>.";
     s << " response <body>" << escaped_response_body << "</body>.";
-    VLOG(1) << s.str();
+    LOG(INFO) << s.str();
 
     std::ostringstream stauts_string_stream;
     stauts_string_stream << response.http_code << ": ";

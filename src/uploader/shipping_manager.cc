@@ -50,7 +50,7 @@ ShippingManager::~ShippingManager() {
     return;
   }
   ShutDown();
-  VLOG(4) << "ShippingManager destructor: waiting for worker thread to exit...";
+  LOG(INFO) << "ShippingManager destructor: waiting for worker thread to exit...";
   worker_thread_.join();
 }
 
@@ -72,9 +72,9 @@ void ShippingManager::NotifyObservationsAdded() {
   auto locked = protected_fields_.lock();
 
   if (locked->observation_store->IsAlmostFull()) {
-    VLOG(4) << name()
-            << ": NotifyObservationsAdded(): observation_store "
-               "IsAlmostFull.";
+    LOG(INFO) << name()
+              << ": NotifyObservationsAdded(): observation_store "
+                 "IsAlmostFull.";
     RequestSendSoonLockHeld(&locked);
   }
 
@@ -90,7 +90,7 @@ void ShippingManager::NotifyObservationsAdded() {
 void ShippingManager::RequestSendSoonLockHeld(ShippingManager::Fields::LockedFieldsPtr* fields) {
   auto& f = *fields;
 
-  VLOG(5) << name() << ":RequestSendSoonLockHeld()";
+  LOG(INFO) << name() << ":RequestSendSoonLockHeld()";
   f->expedited_send_requested = true;
   f->expedited_send_notifier.notify_all();
   // We set waiting_for_schedule_ false here so that if the calling thread
@@ -103,7 +103,7 @@ void ShippingManager::RequestSendSoonLockHeld(ShippingManager::Fields::LockedFie
 void ShippingManager::RequestSendSoon() { RequestSendSoon(SendCallback()); }
 
 void ShippingManager::RequestSendSoon(const SendCallback& send_callback) {
-  VLOG(4) << name() << ": Expedited send requested.";
+  LOG(INFO) << name() << ": Expedited send requested.";
   auto locked = protected_fields_.lock();
   RequestSendSoonLockHeld(&locked);
 
@@ -113,9 +113,9 @@ void ShippingManager::RequestSendSoon(const SendCallback& send_callback) {
       // If the ObservationStore is empty and the ShippingManager is idle. Then
       // we can safely invoke the SendCallback immediately.
       locked->expedited_send_requested = false;
-      VLOG(5) << name()
-              << "::RequestSendSoon. Not waiting because there are no "
-                 "observations. Invoking callback(true) now.";
+      LOG(INFO) << name()
+                << "::RequestSendSoon. Not waiting because there are no "
+                   "observations. Invoking callback(true) now.";
       send_callback(true);
     } else {
       // Otherwise, we should put the callback into the send callback queue.
@@ -136,7 +136,7 @@ void ShippingManager::ShutDown() {
     locked->idle_notifier.notify_all();
     locked->waiting_for_schedule_notifier.notify_all();
   }
-  VLOG(4) << name() << ": shut-down requested.";
+  LOG(INFO) << name() << ": shut-down requested.";
 }
 
 size_t ShippingManager::num_send_attempts() const {
@@ -179,12 +179,12 @@ void ShippingManager::Run() {
     // upload_scheduler_.MinInterval() period.
 
     // Sleep for upload_scheduler_.MinInterval() or until shut_down_.
-    VLOG(4) << name() << " worker: sleeping for " << upload_scheduler_.MinInterval().count()
-            << " seconds.";
+    LOG(INFO) << name() << " worker: sleeping for " << upload_scheduler_.MinInterval().count()
+              << " seconds.";
     locked->shutdown_notifier.wait_for(locked, upload_scheduler_.MinInterval(),
                                        [&locked] { return (locked->shut_down); });
 
-    VLOG(4) << name() << " worker: waking up from sleep. shut_down_=" << locked->shut_down;
+    LOG(INFO) << name() << " worker: waking up from sleep. shut_down_=" << locked->shut_down;
     if (locked->shut_down) {
       return;
     }
@@ -196,9 +196,9 @@ void ShippingManager::Run() {
       // 1. An observation is added.
       // 2. The value of is_disabled changes.
       // 3. The ShippingManager shuts down.
-      VLOG(5) << name()
-              << " worker: waiting for an Observation to "
-                 "be added.";
+      LOG(INFO) << name()
+                << " worker: waiting for an Observation to "
+                   "be added.";
       // If we are about to enter idle, we should make sure that we invoke all of the SendCallbacks
       // so they don't have to wait until the next time observations are added.
       InvokeSendCallbacksLockHeld(&locked, true);
@@ -213,16 +213,16 @@ void ShippingManager::Run() {
             // NotifyObservationAdded. We should leave the wait state and run another loop.
             !locked->idle);
       });
-      VLOG(5) << name()
-              << " worker: Waking up because an Observation was "
-                 "added.";
+      LOG(INFO) << name()
+                << " worker: Waking up because an Observation was "
+                   "added.";
       locked->idle = false;
     } else {
       auto now = std::chrono::system_clock::now();
-      VLOG(4) << name() << ": now: " << ToString(now)
-              << " next_scheduled_send_time_: " << ToString(next_scheduled_send_time_);
+      LOG(INFO) << name() << ": now: " << ToString(now)
+                << " next_scheduled_send_time_: " << ToString(next_scheduled_send_time_);
       if (next_scheduled_send_time_ <= now || locked->expedited_send_requested) {
-        VLOG(4) << name() << " worker: time to send now.";
+        LOG(INFO) << name() << " worker: time to send now.";
         locked->expedited_send_requested = false;
         locked.unlock();
         SendAllEnvelopes();
@@ -232,8 +232,8 @@ void ShippingManager::Run() {
         // Wait until the next scheduled send time or until notified of
         // a new request for an expedited send or we are shut down.
         auto time = std::chrono::system_clock::to_time_t(next_scheduled_send_time_);
-        VLOG(4) << name() << " worker: waiting until " << std::ctime(&time)
-                << " for next scheduled send.";
+        LOG(INFO) << name() << " worker: waiting until " << std::ctime(&time)
+                  << " for next scheduled send.";
         locked->waiting_for_schedule = true;
         locked->waiting_for_schedule_notifier.notify_all();
         locked->expedited_send_notifier.wait_until(locked, next_scheduled_send_time_, [&locked] {
@@ -247,10 +247,11 @@ void ShippingManager::Run() {
 
 void ShippingManager::SendAllEnvelopes() {
   if (protected_fields_.const_lock()->is_disabled) {
+    LOG(INFO) << "Exiting SendAllEnvelopes early because uploading is disabled.";
     return;
   }
 
-  VLOG(5) << name() << ": SendAllEnvelopes().";
+  LOG(INFO) << name() << ": SendAllEnvelopes().";
   bool success = true;
   size_t failures_without_success = 0;
   // Loop through all envelopes in the ObservationStore.
@@ -273,8 +274,8 @@ void ShippingManager::SendAllEnvelopes() {
     }
 
     if (failures_without_success >= kMaxFailuresWithoutSuccess) {
-      VLOG(4) << name() << "::SendAllEnvelopes(): failed too many times ("
-              << failures_without_success << "). Stopping uploads.";
+      LOG(INFO) << name() << "::SendAllEnvelopes(): failed too many times ("
+                << failures_without_success << "). Stopping uploads.";
       break;
     }
   }
@@ -293,7 +294,7 @@ void ShippingManager::InvokeSendCallbacksLockHeld(ShippingManager::Fields::Locke
   std::vector<SendCallback> callbacks_to_invoke;
   callbacks_to_invoke.swap(f->send_callback_queue);
   for (SendCallback& callback : callbacks_to_invoke) {
-    VLOG(5) << name() << ": Invoking send callback(" << success << ") now.";
+    LOG(INFO) << name() << ": Invoking send callback(" << success << ") now.";
     callback(success);
   }
 }
@@ -324,8 +325,8 @@ std::unique_ptr<EnvelopeHolder> ClearcutV1ShippingManager::SendEnvelopeToBackend
 
   util::Status status = SendEnvelopeToClearcutDestination(envelope, envelope_to_send->Size());
   if (!status.ok()) {
-    VLOG(4) << name() << ": Cobalt send to Shuffler failed: (" << status.error_code() << ") "
-            << status.error_message() << ". Observations have been re-enqueued for later.";
+    LOG(INFO) << name() << ": Cobalt send to Shuffler failed: (" << status.error_code() << ") "
+              << status.error_message() << ". Observations have been re-enqueued for later.";
     return envelope_to_send;
   }
   return nullptr;
@@ -349,8 +350,8 @@ util::Status ClearcutV1ShippingManager::SendEnvelopeToClearcutDestination(const 
         observation_batch.ByteSizeLong(), metadata.customer_id(), metadata.project_id());
   }
 
-  VLOG(5) << name() << " worker: Sending Envelope of size " << envelope_size
-          << " bytes to clearcut.";
+  LOG(INFO) << name() << " worker: Sending Envelope of size " << envelope_size
+            << " bytes to clearcut.";
 
   lib::clearcut::LogRequest request;
   request.set_log_source(log_source_id_);
@@ -370,7 +371,7 @@ util::Status ClearcutV1ShippingManager::SendEnvelopeToClearcutDestination(const 
     locked->last_send_status = CobaltStatusToGrpcStatus(status);
   }
   if (status.ok()) {
-    VLOG(4) << name() << "::SendEnvelopeToBackend: OK";
+    LOG(INFO) << name() << "::SendEnvelopeToBackend: OK";
 
     for (const auto& observation_batch : envelope.batch()) {
       const auto& metadata = observation_batch.meta_data();
@@ -418,8 +419,8 @@ std::unique_ptr<EnvelopeHolder> LocalShippingManager::SendEnvelopeToBackend(
     std::unique_ptr<EnvelopeHolder> envelope_to_send) {
   const Envelope& envelope = envelope_to_send->GetEnvelope(encrypt_to_analyzer_);
 
-  VLOG(5) << name() << " worker: Saving Envelope of size " << envelope_to_send->Size()
-          << " bytes to local file.";
+  LOG(INFO) << name() << " worker: Saving Envelope of size " << envelope_to_send->Size()
+            << " bytes to local file.";
 
   util::Status status = util::Status::OK;
 
@@ -428,7 +429,7 @@ std::unique_ptr<EnvelopeHolder> LocalShippingManager::SendEnvelopeToBackend(
     auto proto_output_stream = std::move(ofs.ValueOrDie());
     if (!google::protobuf::util::SerializeDelimitedToZeroCopyStream(envelope,
                                                                     proto_output_stream.get())) {
-      VLOG(4) << name() << ": Unable to write Envelope to local file: " << output_file_path_;
+      LOG(INFO) << name() << ": Unable to write Envelope to local file: " << output_file_path_;
     }
   }
 
@@ -441,12 +442,12 @@ std::unique_ptr<EnvelopeHolder> LocalShippingManager::SendEnvelopeToBackend(
     locked->last_send_status = CobaltStatusToGrpcStatus(status);
   }
   if (status.ok()) {
-    VLOG(4) << name() << "::SendEnvelopeToBackend: OK";
+    LOG(INFO) << name() << "::SendEnvelopeToBackend: OK";
     return nullptr;
   }
 
-  VLOG(4) << name() << ": Cobalt save to local file failed: (" << status.error_code() << ") "
-          << status.error_message() << ". Observations have been re-enqueued for later.";
+  LOG(INFO) << name() << ": Cobalt save to local file failed: (" << status.error_code() << ") "
+            << status.error_message() << ". Observations have been re-enqueued for later.";
   return envelope_to_send;
 }
 
