@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "91f1d5d4_e59361c2",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-03-14T20:32:43Z",
+      "side": 1,
+      "message": "Done.  I separated the two checks out to individual functions to make it more readable and testable, but I didn\u0027t want to put too much logic into the main checking location about whether to check the metric or the report for the int_buckets object, so both get called from the same validateIntBucketsForReport(m, r) call.",
+      "parentUuid": "89af40fe_7e57da87",
+      "range": {
+        "startLine": 288,
+        "startChar": 5,
+        "endLine": 288,
+        "endChar": 28
+      },
+      "revId": "9484f686e4b66c3c410c3060132b7b45fea8365c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bcfdaef_f75b24d9",
         "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "9484f686e4b66c3c410c3060132b7b45fea8365c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9ebdd0d_ab0c2deb",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-03-14T20:32:43Z",
+      "side": 1,
+      "message": "So my Go knowledge is limited, I didn\u0027t understand that since all these Go files are in the same build rule and are in the same package namespace, they don\u0027t technically need utility functions to be in a common utility library file.  So I moved everything back to where they were, and added any new metric-based test helpers to metric_definitions_test.go and reprot-based test helpers to report_definitions_test.go.  If this goes against any style guides, however, let me know and I\u0027ll reformat the test helpers into its own utility library file.",
+      "parentUuid": "2bcfdaef_f75b24d9",
+      "range": {
+        "startLine": 289,
+        "startChar": 6,
+        "endLine": 289,
+        "endChar": 16
+      },
+      "revId": "9484f686e4b66c3c410c3060132b7b45fea8365c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
