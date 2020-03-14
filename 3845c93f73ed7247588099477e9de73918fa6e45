@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a38c5b98_511e20cb",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-03-14T00:28:41Z",
+      "side": 1,
+      "message": "Let\u0027s see if/when this ever appears on a device running a userdebug build with metrics enabled.",
+      "revId": "3845c93f73ed7247588099477e9de73918fa6e45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
