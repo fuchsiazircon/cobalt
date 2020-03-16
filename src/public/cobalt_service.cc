@@ -98,11 +98,7 @@ CobaltService::CobaltService(CobaltConfig cfg)
           &logger_encoder_, event_aggregator_manager_.GetEventAggregator(), &observation_writer_,
           &system_data_)),
       validated_clock_(cfg.validated_clock),
-      internal_logger_(
-          // TODO(zmbush): Clean up once internal_logger_project_context is no longer used.
-          (cfg.internal_logger_project_context != nullptr)
-              ? NewLogger(std::move(cfg.internal_logger_project_context), false)
-              : NewLogger(cobalt::logger::kCustomerId, cobalt::logger::kProjectId, false)) {
+      internal_logger_(NewLogger(cobalt::logger::kCustomerId, cobalt::logger::kProjectId, false)) {
   shipping_manager_->Start();
 }
 
