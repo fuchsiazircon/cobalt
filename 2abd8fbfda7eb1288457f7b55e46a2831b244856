@@ -22,6 +22,30 @@
       "revId": "2abd8fbfda7eb1288457f7b55e46a2831b244856",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e9190ad_c95a598f",
+        "filename": "src/bin/config_parser/src/config_validator/int_buckets.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-03-17T19:44:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "303c8923_a24b1015",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 28
+      },
+      "revId": "2abd8fbfda7eb1288457f7b55e46a2831b244856",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

@@ -117,6 +117,30 @@
       "revId": "9484f686e4b66c3c410c3060132b7b45fea8365c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf31206_140c8de4",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-03-17T19:44:36Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t actually add any helpers to the metric definition test, but I did use some existing ones.",
+      "parentUuid": "fdb821fe_a65e42dc",
+      "range": {
+        "startLine": 289,
+        "startChar": 6,
+        "endLine": 289,
+        "endChar": 16
+      },
+      "revId": "9484f686e4b66c3c410c3060132b7b45fea8365c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
