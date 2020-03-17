@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79f29c72_47d243e3",
+        "filename": "src/logger/project_context_factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-17T19:02:51Z",
+      "side": 1,
+      "message": "I don\u0027t understand. What does this accomplish?",
+      "range": {
+        "startLine": 47,
+        "startChar": 47,
+        "endLine": 47,
+        "endChar": 77
+      },
+      "revId": "6c601641c3ad34a0db36e349e2672759c3184223",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b1a4ec_fa7290ee",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-17T19:02:51Z",
+      "side": 1,
+      "message": "There\u0027s logging in Fuchsia for this failing:\nhttps://cs.corp.google.com/fuchsia/fuchsia-mirror/src/cobalt/bin/app/cobalt_app.cc?rcl\u003d4a363ab2cc8de50233f045fa28e7139c492d166e\u0026l\u003d77\n\nI think we should maintain that logging.",
+      "range": {
+        "startLine": 105,
+        "startChar": 16,
+        "endLine": 105,
+        "endChar": 25
+      },
+      "revId": "6c601641c3ad34a0db36e349e2672759c3184223",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5f31124_cb81ec85",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-17T19:02:51Z",
+      "side": 1,
+      "message": "Should it instead crash if there is no registry? Seems it should be an error to call this if a registry was not provided.",
+      "range": {
+        "startLine": 25,
+        "startChar": 91,
+        "endLine": 25,
+        "endChar": 98
+      },
+      "revId": "6c601641c3ad34a0db36e349e2672759c3184223",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f601707_b1c0ad49",
+        "filename": "src/public/cobalt_service_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-17T19:02:51Z",
+      "side": 1,
+      "message": "These blocks seems like they should all be separate tests. Is there a reason they aren\u0027t?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 3
+      },
+      "revId": "6c601641c3ad34a0db36e349e2672759c3184223",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "830bb42a_ae3b7e37",
+        "filename": "src/public/testing/fake_cobalt_service.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-17T19:02:51Z",
+      "side": 1,
+      "message": "Instead of this, how about having special customer or project IDs that will cause the error to be returned?",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 50
+      },
+      "revId": "6c601641c3ad34a0db36e349e2672759c3184223",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
