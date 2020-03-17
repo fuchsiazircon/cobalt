@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "303c8923_a24b1015",
+        "filename": "src/bin/config_parser/src/config_validator/int_buckets.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-17T18:42:02Z",
+      "side": 1,
+      "message": "This isn\u0027t used?",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 28
+      },
+      "revId": "2abd8fbfda7eb1288457f7b55e46a2831b244856",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}

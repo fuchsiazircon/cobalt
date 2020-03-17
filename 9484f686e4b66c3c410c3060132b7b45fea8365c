@@ -93,6 +93,30 @@
       "revId": "9484f686e4b66c3c410c3060132b7b45fea8365c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdb821fe_a65e42dc",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-17T18:42:02Z",
+      "side": 1,
+      "message": "You mention the metric definitions files (at least the test one), but I don\u0027t see those files in this change. Is something missing?",
+      "parentUuid": "f9ebdd0d_ab0c2deb",
+      "range": {
+        "startLine": 289,
+        "startChar": 6,
+        "endLine": 289,
+        "endChar": 16
+      },
+      "revId": "9484f686e4b66c3c410c3060132b7b45fea8365c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
