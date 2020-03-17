@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3c5a0310_b090f7de",
+        "filename": "src/logger/project_context_factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-03-17T19:34:48Z",
+      "side": 1,
+      "message": "This was intended to allow us to construct a ProjectContextFactory if no global_registry was provided, but I removed that logic, so this is no longer necessary.",
+      "parentUuid": "79f29c72_47d243e3",
+      "range": {
+        "startLine": 47,
+        "startChar": 47,
+        "endLine": 47,
+        "endChar": 77
+      },
+      "revId": "6c601641c3ad34a0db36e349e2672759c3184223",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13b1a4ec_fa7290ee",
         "filename": "src/public/cobalt_service.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "75f80767_2d3bab39",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-03-17T19:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13b1a4ec_fa7290ee",
+      "range": {
+        "startLine": 105,
+        "startChar": 16,
+        "endLine": 105,
+        "endChar": 25
+      },
+      "revId": "6c601641c3ad34a0db36e349e2672759c3184223",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5f31124_cb81ec85",
         "filename": "src/public/cobalt_service_interface.h",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "6c601641c3ad34a0db36e349e2672759c3184223",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9348c5fa_b86e7817",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-03-17T19:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5f31124_cb81ec85",
+      "range": {
+        "startLine": 25,
+        "startChar": 91,
+        "endLine": 25,
+        "endChar": 98
+      },
+      "revId": "6c601641c3ad34a0db36e349e2672759c3184223",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +177,30 @@
       "writtenOn": "2020-03-17T19:02:51Z",
       "side": 1,
       "message": "Instead of this, how about having special customer or project IDs that will cause the error to be returned?",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 50
+      },
+      "revId": "6c601641c3ad34a0db36e349e2672759c3184223",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c34ee79_51dcc47d",
+        "filename": "src/public/testing/fake_cobalt_service.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-03-17T19:34:48Z",
+      "side": 1,
+      "message": "I think this makes the tests clearer. Rather than calling NewLogger with a magical project id that causes it to fail, you can see from the test that the next NewLogger call will fail no matter what is provided.",
+      "parentUuid": "830bb42a_ae3b7e37",
       "range": {
         "startLine": 64,
         "startChar": 29,
