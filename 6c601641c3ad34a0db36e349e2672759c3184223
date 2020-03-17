@@ -234,6 +234,30 @@
       "revId": "6c601641c3ad34a0db36e349e2672759c3184223",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5854f2c0_8db9127d",
+        "filename": "src/public/testing/fake_cobalt_service.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-03-17T19:36:25Z",
+      "side": 1,
+      "message": "See how it\u0027s used in https://fuchsia-review.googlesource.com/c/fuchsia/+/372437/2/src/cobalt/bin/app/cobalt_app_test.cc",
+      "parentUuid": "4c34ee79_51dcc47d",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 50
+      },
+      "revId": "6c601641c3ad34a0db36e349e2672759c3184223",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
