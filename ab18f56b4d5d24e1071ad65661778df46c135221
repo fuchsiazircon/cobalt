@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2c345add_594e7907",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-03-18T17:50:14Z",
+      "side": 1,
+      "message": "I generally agree with you, however in this particular case, the ternary operator checking internal_logger_project_context is going to be removed in the next CL: https://fuchsia-review.googlesource.com/c/cobalt/+/372973, so I feel like it\u0027s fine. If you still want me to change it, I can though.",
+      "parentUuid": "86412557_1d26bf44",
+      "range": {
+        "startLine": 109,
+        "startChar": 22,
+        "endLine": 109,
+        "endChar": 29
+      },
+      "revId": "ab18f56b4d5d24e1071ad65661778df46c135221",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42c649d7_5ae18451",
         "filename": "src/public/testing/fake_cobalt_service.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-18T17:36:59Z",
       "side": 1,
       "message": "I think this should also crash if the registry was not provided to the service, as described in the new docs for this method.",
+      "range": {
+        "startLine": 47,
+        "startChar": 43,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "ab18f56b4d5d24e1071ad65661778df46c135221",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1216c8f0_45083388",
+        "filename": "src/public/testing/fake_cobalt_service.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-03-18T17:50:14Z",
+      "side": 1,
+      "message": "I\u0027m confused, this is the fake service, so the registry is never provided. Do you want me to add a mechanism like \"SimulateNoRegistryProvided()\" that would make this method crash?",
+      "parentUuid": "42c649d7_5ae18451",
       "range": {
         "startLine": 47,
         "startChar": 43,
