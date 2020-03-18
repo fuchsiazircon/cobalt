@@ -258,6 +258,30 @@
       "revId": "6c601641c3ad34a0db36e349e2672759c3184223",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c9907e3_f87cc685",
+        "filename": "src/public/testing/fake_cobalt_service.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-18T17:36:59Z",
+      "side": 1,
+      "message": "It\u0027s fine to keep this, but I think you could also make the special project ID non-magical and more readable. For example, defining a constant in the fake_cobalt_service.h. Something like kFailNewLoggerProjectId.",
+      "parentUuid": "5854f2c0_8db9127d",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 50
+      },
+      "revId": "6c601641c3ad34a0db36e349e2672759c3184223",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
