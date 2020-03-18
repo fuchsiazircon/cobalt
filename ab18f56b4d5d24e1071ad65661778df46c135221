@@ -93,6 +93,30 @@
       "revId": "ab18f56b4d5d24e1071ad65661778df46c135221",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61f07822_427b2f63",
+        "filename": "src/public/testing/fake_cobalt_service.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-03-18T18:33:46Z",
+      "side": 1,
+      "message": "Sorry, I thought this was initialized from a CobaltConfig but it is not.",
+      "parentUuid": "1216c8f0_45083388",
+      "range": {
+        "startLine": 47,
+        "startChar": 43,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "ab18f56b4d5d24e1071ad65661778df46c135221",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
