@@ -151,13 +151,13 @@ class TwoDimRapporHistogramSumEstimator {
 // i.e., each bit is flipped with probability |p|. The encoder then returns
 // the set of pairs (bucket_index, bucket_count) corresponding to the "1" bits
 // in the encoded vector. Pairs of the form (bucket_index, 0) are not included in the result.
-class WholeTwoDimRapporHistogramEncoder {
+class SinglePassTwoDimRapporHistogramEncoder {
  public:
   // |num_buckets| is the number of buckets in each input histogram, |max_count| is the maximum
   // count that should be reported for any bucket, and |p| is the probability of a bit flip during
   // Basic RAPPOR encoding.
-  WholeTwoDimRapporHistogramEncoder(BitGeneratorInterface<uint32_t>* gen, uint32_t num_buckets,
-                                    uint64_t max_count, double p);
+  SinglePassTwoDimRapporHistogramEncoder(BitGeneratorInterface<uint32_t>* gen, uint32_t num_buckets,
+                                         uint64_t max_count, double p);
 
   // |histogram| is a vector of length |num_buckets|, where the n-th element is the count for that
   // bucket. Counts should be in the range [0, |max_count|] inclusive; larger bucket counts are
@@ -172,14 +172,14 @@ class WholeTwoDimRapporHistogramEncoder {
 };
 
 // Estimates the true sum of a collection of histograms, each of which was encoded with a
-// WholeTwoDimRapporHistogramEncoder.
-class WholeTwoDimRapporHistogramSumEstimator {
+// SinglePassTwoDimRapporHistogramEncoder.
+class SinglePassTwoDimRapporHistogramSumEstimator {
  public:
   // |num_buckets| is the number of histogram buckets, |max_count| is the maximum contribution of an
   // individual user to each bucket count, and |p| is a noise parameter. These should be equal to
   // the arguments that were used to construct the OccurrenceWiseHistogramEncoder which produced the
   // encoded histograms.
-  WholeTwoDimRapporHistogramSumEstimator(uint32_t num_buckets, uint64_t max_count, double p);
+  SinglePassTwoDimRapporHistogramSumEstimator(uint32_t num_buckets, uint64_t max_count, double p);
 
   // |encoded_histograms| is a vector of encoded histograms produced by an
   // OccurrenceWiseHistogramEncoder, and |num_participants| is the number of users contributing to
