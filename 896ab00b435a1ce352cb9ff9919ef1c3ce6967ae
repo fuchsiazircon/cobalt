@@ -22,6 +22,30 @@
       "revId": "896ab00b435a1ce352cb9ff9919ef1c3ce6967ae",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c849599_870bb85c",
+        "filename": "src/algorithms/experimental/histogram_encoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-03-24T18:56:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c06a63c_a8a9a398",
+      "range": {
+        "startLine": 180,
+        "startChar": 51,
+        "endLine": 180,
+        "endChar": 81
+      },
+      "revId": "896ab00b435a1ce352cb9ff9919ef1c3ce6967ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
