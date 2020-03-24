@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c06a63c_a8a9a398",
+        "filename": "src/algorithms/experimental/histogram_encoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-03-24T00:30:58Z",
+      "side": 1,
+      "message": "nit: SinglePassTwoDimRapporHistogramEncoder\n\n(if you don\u0027t mind fixing this in TwoDimRapporHistogramSumEstimator too, that would be great)",
+      "range": {
+        "startLine": 180,
+        "startChar": 51,
+        "endLine": 180,
+        "endChar": 81
+      },
+      "revId": "896ab00b435a1ce352cb9ff9919ef1c3ce6967ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
