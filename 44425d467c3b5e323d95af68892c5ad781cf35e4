@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b506b48b_37d506b3",
+        "filename": "src/lib/util/testing/test_with_files.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-02T16:57:04Z",
+      "side": 1,
+      "message": "Please document this class. What is it for? How do people use it?\n\noptional: I\u0027ll leave this to you but do you think it is worth this being a separate CL? It seems significant to me. On the other hand maybe there wouldn\u0027t be a good way to use it without the main change of the current CL and so isolating this is not worth it?",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "44425d467c3b5e323d95af68892c5ad781cf35e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
