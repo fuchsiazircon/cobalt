@@ -35,6 +35,23 @@ source_set("event_record") {
   ]
 }
 
+source_set("histogram") {
+  sources = [
+    "histogram.cc",
+    "histogram.h",
+  ]
+
+  public_configs = [
+    "$cobalt_root:cobalt_config",
+    "$cobalt_root/src/registry:proto_config",
+  ]
+
+  public_deps = [
+    "$cobalt_root/src/lib/statusor",
+    "$cobalt_root/src/registry:cobalt_registry_proto",
+  ]
+}
+
 source_set("project_context") {
   sources = [
     "project_context.cc",
@@ -400,12 +417,24 @@ source_set("internal_metrics_test") {
   ]
 }
 
+source_set("histogram_test") {
+  testonly = true
+
+  sources = [ "histogram_test.cc" ]
+
+  public_deps = [
+    ":histogram",
+    "//third_party/googletest:gtest",
+  ]
+}
+
 group("tests") {
   testonly = true
 
   deps = [
     ":encoder_test",
     ":event_loggers_test",
+    ":histogram_test",
     ":internal_metrics_test",
     ":logger_test",
     ":project_context_factory_test",
