@@ -1,0 +1,38 @@
+// Copyright 2020 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/local_aggregation_1.1/local_aggregation.h"
+
+#include "src/local_aggregation_1.1/report_aggregator.h"
+#include "src/logger/project_context_factory.h"
+#include "src/pb/observation_batch.pb.h"
+
+namespace cobalt::local_aggregation {
+
+LocalAggregation::LocalAggregation(const CobaltConfig &cfg,
+                                   logger::ProjectContextFactory *global_project_context_factory,
+                                   util::FileSystem *fs, const logger::Encoder *encoder,
+                                   const logger::ObservationWriter *observation_writer)
+    : aggregate_storage_(cfg.local_aggregate_store_dir, fs, global_project_context_factory),
+      observation_generator_(&aggregate_storage_, encoder, global_project_context_factory,
+                             observation_writer) {}
+
+void LocalAggregation::AddEvent(const logger::EventRecord &event_record) {
+  auto aggregate = aggregate_storage_.GetMetricAggregate(
+      event_record.project_context()->project().customer_id(),
+      event_record.project_context()->project().project_id(), event_record.metric()->id());
+
+  for (auto &report : event_record.metric()->reports()) {
+    auto aggregator = ReportAggregator::Get(*event_record.metric(), report);
+    if (aggregator) {
+      aggregator->AggregateEvent(&aggregate->mutable_by_report_id()->at(report.id()), event_record);
+    }
+  }
+
+  aggregate_storage_.SnapshotMetricAggregate(
+      event_record.project_context()->project().customer_id(),
+      event_record.project_context()->project().project_id(), event_record.metric()->id());
+}
+
+}  // namespace cobalt::local_aggregation
