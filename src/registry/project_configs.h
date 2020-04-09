@@ -116,6 +116,8 @@ class ProjectConfigs {
   // empty. Otherwise returns nullptr.
   std::unique_ptr<ProjectConfig> TakeSingleProjectConfig();
 
+  std::vector<std::tuple<uint32_t, uint32_t>> ListProjects();
+
  private:
   std::unique_ptr<CobaltRegistry> cobalt_registry_;
 
