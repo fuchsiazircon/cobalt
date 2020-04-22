@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "df4f3c51_69b550ab",
+        "filename": "src/lib/util/consistent_proto_store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-22T22:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5fa245f_8c8f3440",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "4365743999287650008de971fc98830afb79da71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc3a9ce1_fa7ef050",
         "filename": "src/lib/util/consistent_proto_store_test.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "4365743999287650008de971fc98830afb79da71",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c09a3c7f_1c24e7bd",
+        "filename": "src/lib/util/consistent_proto_store_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-22T22:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc3a9ce1_fa7ef050",
+      "range": {
+        "startLine": 79,
+        "startChar": 55,
+        "endLine": 79,
+        "endChar": 72
+      },
+      "revId": "4365743999287650008de971fc98830afb79da71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aa843c7f_3be33a3c",
+        "filename": "src/logger/project_context_factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-22T22:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be68f05c_6da4e7d8",
+      "range": {
+        "startLine": 86,
+        "startChar": 60,
+        "endLine": 86,
+        "endChar": 72
+      },
+      "revId": "4365743999287650008de971fc98830afb79da71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c14d4f5_9765f9b7",
         "filename": "src/public/cobalt_config.h",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "4365743999287650008de971fc98830afb79da71",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34eb9c01_e439839a",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-22T22:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c14d4f5_9765f9b7",
+      "range": {
+        "startLine": 164,
+        "startChar": 47,
+        "endLine": 164,
+        "endChar": 57
+      },
+      "revId": "4365743999287650008de971fc98830afb79da71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "63605a5d_9ac23ae6",
+        "filename": "src/registry/project_configs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-22T22:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "249a9992_eb83e6f8",
+      "range": {
+        "startLine": 23,
+        "startChar": 37,
+        "endLine": 23,
+        "endChar": 49
+      },
+      "revId": "4365743999287650008de971fc98830afb79da71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fee98e7_c07f10ce",
         "filename": "src/registry/project_configs.h",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "4365743999287650008de971fc98830afb79da71",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8682cf5c_5d7a8947",
+        "filename": "src/registry/project_configs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-22T22:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fee98e7_c07f10ce",
+      "range": {
+        "startLine": 119,
+        "startChar": 46,
+        "endLine": 119,
+        "endChar": 59
+      },
+      "revId": "4365743999287650008de971fc98830afb79da71",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
