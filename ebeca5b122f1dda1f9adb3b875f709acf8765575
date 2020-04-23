@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8228e224_874ce40b",
+        "filename": "src/local_aggregation_1.1/local_aggregation.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-23T23:00:33Z",
+      "side": 1,
+      "message": "This should probably return a Status",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 6
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
