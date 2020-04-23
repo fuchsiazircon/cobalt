@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "868f52f9_41606482",
+        "filename": "src/pb/observation.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-04-23T18:36:08Z",
+      "side": 0,
+      "message": "We reference this file in at least 3 places in google3, so we won\u0027t be able to roll this CL in google3. I\u0027d suggest we do this in 3 parts.\n1. Remove the contents of the file (to the extent possible)\n2. Remove references to it in google3\n3. Delete the file itself.",
+      "revId": "c171726d9160bc2102f110c78e7877983938bdd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
