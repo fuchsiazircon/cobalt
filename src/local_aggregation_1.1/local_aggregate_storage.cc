@@ -72,6 +72,11 @@ void LocalAggregateStorage::LoadData() {
 }
 
 void LocalAggregateStorage::InitializePersistentStore() {
+  if (!global_project_context_factory_) {
+    LOG(WARNING) << "No global_project_context_factory_ provided. Cannot initialize store";
+    return;
+  }
+
   for (const auto &project : global_project_context_factory_->ListProjects()) {
     auto customer_id = std::get<0>(project);
     auto project_id = std::get<1>(project);

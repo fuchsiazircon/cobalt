@@ -16,10 +16,12 @@ CobaltConfig MinConfigForTesting() {
   CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
   cfg.file_system = std::make_unique<util::PosixFileSystem>();
+  cfg.target_pipeline = std::make_unique<LocalPipeline>();
+
   cfg.observation_store_directory = "/tmp/a";
   cfg.local_aggregate_proto_store_path = "/tmp/b";
   cfg.obs_history_proto_store_path = "/tmp/c";
-  cfg.target_pipeline = std::make_unique<LocalPipeline>();
+  cfg.local_aggregate_store_dir = "/tmp/d";
 
   return cfg;
 }
