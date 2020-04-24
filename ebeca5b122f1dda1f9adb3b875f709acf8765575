@@ -2,6 +2,236 @@
   "comments": [
     {
       "key": {
+        "uuid": "d84e745b_2f28417a",
+        "filename": "src/lib/util/consistent_proto_store_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-24T18:26:19Z",
+      "side": 1,
+      "message": "Thanks for the new test. All the changes to consistent proto store are an example of what I was thinking might be a good separate CL.",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 6
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffa327c5_1b241219",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-24T18:26:19Z",
+      "side": 1,
+      "message": "a pointer to the live, mutable MetricAggregate that was requested.\n(i.e. It\u0027s not the pointer that is mutable.)",
+      "range": {
+        "startLine": 30,
+        "startChar": 32,
+        "endLine": 30,
+        "endChar": 82
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de9e51cb_6903e2b2",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-24T18:26:19Z",
+      "side": 1,
+      "message": "Consider \"Save\" instead?",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a021b0_74423338",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-24T18:26:19Z",
+      "side": 1,
+      "message": "Consider \"checkpoint\" instead of \"snapshot\".",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29099ef6_1a9629af",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-24T18:26:19Z",
+      "side": 1,
+      "message": "Consider: LoadData() or LoadPersistentData().\n\nConsider lazy loading. Don\u0027t load a MetricAggregate() until the first time it is needed.\nThis would also allow us to support removing a MetricAggregate from memory if it were not used recently.",
+      "range": {
+        "startLine": 51,
+        "startChar": 7,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960cc880_87d8a790",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-24T18:26:19Z",
+      "side": 1,
+      "message": "Consider InitializePersistentStore() or InitializeCheckpointStore() or InitializePersistentData().",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b6e3dd9_19cad5a5",
+        "filename": "src/local_aggregation_1.1/local_aggregation.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-24T18:26:19Z",
+      "side": 1,
+      "message": "This comment should be on the class or at the top of the file. Probably on the class in this case.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34118818_ff8872c2",
+        "filename": "src/local_aggregation_1.1/local_aggregation.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-24T18:26:19Z",
+      "side": 1,
+      "message": "Why not pointer to const?",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a8e9697_8cb39bf3",
+        "filename": "src/local_aggregation_1.1/local_aggregation.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-24T18:26:19Z",
+      "side": 1,
+      "message": "Could this be const?",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b049ed5d_042a767a",
+        "filename": "src/local_aggregation_1.1/local_aggregation.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-24T18:26:19Z",
+      "side": 1,
+      "message": "background thread?",
+      "range": {
+        "startLine": 35,
+        "startChar": 81,
+        "endLine": 35,
+        "endChar": 99
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8228e224_874ce40b",
         "filename": "src/local_aggregation_1.1/local_aggregation.h",
         "patchSetId": 7
@@ -18,6 +248,98 @@
         "startChar": 2,
         "endLine": 47,
         "endChar": 6
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b449b2d4_a4854f4b",
+        "filename": "src/local_aggregation_1.1/observation_generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-24T18:26:19Z",
+      "side": 1,
+      "message": "This comment should be on the class.\nAlso ObservationGenerator is an object so perhaps it \"manages the task\" rather than \"is\" the task?",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3680152_2fb93419",
+        "filename": "src/local_aggregation_1.1/report_aggregator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-24T18:26:19Z",
+      "side": 1,
+      "message": "in the design doc we call this a \"procedure\".",
+      "range": {
+        "startLine": 24,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fa336e3_42da15a8",
+        "filename": "src/local_aggregation_1.1/report_aggregator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-24T18:26:19Z",
+      "side": 1,
+      "message": "except?\n\nConsider rewording:\nA ReportAggregator should not have any of its own state. It\u0027s role is to update the state within the instance of ReportAggregate is it passed in AggregateEvent() and MaybeGenerateObservation().\n\nQuestion: Where is the coordinator? Who invokes the methods on ReportAggregator?",
+      "range": {
+        "startLine": 26,
+        "startChar": 50,
+        "endLine": 26,
+        "endChar": 56
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bcd7593_ac3b6300",
+        "filename": "src/local_aggregation_1.1/report_aggregator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-24T18:26:19Z",
+      "side": 1,
+      "message": "Consider ConsumeEvent() or UpdateAggregate()",
+      "range": {
+        "startLine": 46,
+        "startChar": 15,
+        "endLine": 46,
+        "endChar": 29
       },
       "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
