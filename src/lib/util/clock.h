@@ -23,6 +23,15 @@ class SystemClockInterface {
   virtual std::chrono::system_clock::time_point now() = 0;
 };
 
+class BorrowedSystemClock : public SystemClockInterface {
+ public:
+  explicit BorrowedSystemClock(SystemClockInterface* borrowed) : borrowed_(borrowed) {}
+  std::chrono::system_clock::time_point now() override { return borrowed_->now(); }
+
+ private:
+  SystemClockInterface* borrowed_;
+};
+
 // A clock that returns the real system time.
 class SystemClock : public SystemClockInterface {
  public:
