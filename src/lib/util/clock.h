@@ -23,6 +23,21 @@ class SystemClockInterface {
   virtual std::chrono::system_clock::time_point now() = 0;
 };
 
+// A wrapper around another SystemClockInterface.
+//
+// The SystemClockInterface used in the constructor must remain valid for the entire lifetime of
+// this class.
+//
+// TODO(zmbush): Remove this once it is no longer used.
+class BorrowedSystemClock : public SystemClockInterface {
+ public:
+  explicit BorrowedSystemClock(SystemClockInterface* borrowed) : borrowed_(borrowed) {}
+  std::chrono::system_clock::time_point now() override { return borrowed_->now(); }
+
+ private:
+  SystemClockInterface* borrowed_;
+};
+
 // A clock that returns the real system time.
 class SystemClock : public SystemClockInterface {
  public:
