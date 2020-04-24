@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ccddb8f_a742c3a2",
+        "filename": "src/local_aggregation_1.1/testing/test_registry/CustomerA/ProjectA1/metrics.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-24T17:50:54Z",
+      "side": 1,
+      "message": "This isn\u0027t nice when writing the registry. rudominer@ what do you think about removing the \u0027LOCAL_AGGREGATION_PROCEDURE_\u0027 prefix from all of these enum values?",
+      "range": {
+        "startLine": 14,
+        "startChar": 37,
+        "endLine": 14,
+        "endChar": 78
+      },
+      "revId": "c457212469d8c3a8a7be57c73b0bb64808d117ee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
