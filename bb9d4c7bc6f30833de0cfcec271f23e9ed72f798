@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e284986_f741ed2f",
+        "filename": "src/local_aggregation_1.1/observation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-04-27T20:36:54Z",
+      "side": 1,
+      "message": "Out of date comment? Looks like we just exit, which makes sense since the writes to disk are not this class\u0027s responsibility",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 80
+      },
+      "revId": "bb9d4c7bc6f30833de0cfcec271f23e9ed72f798",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de108b29_ca82a808",
+        "filename": "src/local_aggregation_1.1/observation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-04-27T20:36:54Z",
+      "side": 1,
+      "message": "AFAICT we still want at least the first of these two lines, and either the current system time or some function of it (e.g. an hour index) should be passed to the ReportAggregator.",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 87
+      },
+      "revId": "bb9d4c7bc6f30833de0cfcec271f23e9ed72f798",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f7e765e_34a664ae",
+        "filename": "src/local_aggregation_1.1/observation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-04-27T20:36:54Z",
+      "side": 1,
+      "message": "stray comment",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "bb9d4c7bc6f30833de0cfcec271f23e9ed72f798",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
