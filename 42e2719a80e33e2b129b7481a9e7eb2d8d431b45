@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b6425a31_d786d99b",
+        "filename": "src/local_aggregation_1.1/report_aggregator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-27T20:28:37Z",
+      "side": 1,
+      "message": "That\u0027s not a bad idea. I wrote it this way because there are only enough variants in the LocalAggregationProcedure enum to distinguish the ambiguous cases, so we\u0027d need to extend the enum to include things like COUNT, COUNT_AS_INTEGER, INTEGER_HISTOGRAM, etc. \n\nrudominer@: What do you think?",
+      "parentUuid": "2861ccc0_ed6b5251",
+      "revId": "42e2719a80e33e2b129b7481a9e7eb2d8d431b45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abdee964_be19347b",
         "filename": "src/local_aggregation_1.1/report_aggregator.h",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2020-04-27T20:10:56Z",
       "side": 1,
       "message": "Just curious, have you thought about separating out the task of writing the updated aggregate to disk, and handing it off to another thread? It would be nice if we could avoid blocking the main thread for longer than necessary, and it seems like the new sharded storage could make that pretty straightforward. It would certainly add complexity, though, and I\u0027m not sure if latency due to writing to disk is worth worrying about here.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "42e2719a80e33e2b129b7481a9e7eb2d8d431b45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59a4ed9a_021ff1d5",
+        "filename": "src/local_aggregation_1.1/report_aggregator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-27T20:28:37Z",
+      "side": 1,
+      "message": "I\u0027ve thought about it. I\u0027m not planning on doing that in the initial design (and I\u0027m not sure if I want to ever). The big downside is that we can\u0027t guarantee to the user that a successful log means that the data was written to disk, which is unfortunate. \n\nThe nice thing about this design though is that it shouldn\u0027t matter to this interface if we change that in future, since it doesn\u0027t do any reading or writing on its own.",
+      "parentUuid": "abdee964_be19347b",
       "range": {
         "startLine": 47,
         "startChar": 0,
