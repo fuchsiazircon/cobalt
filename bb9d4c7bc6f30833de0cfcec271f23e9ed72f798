@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "a978c8df_b66c8c65",
+        "filename": "src/local_aggregation_1.1/observation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-27T21:38:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3315a060_0b3429a4",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 87
+      },
+      "revId": "bb9d4c7bc6f30833de0cfcec271f23e9ed72f798",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f7e765e_34a664ae",
         "filename": "src/local_aggregation_1.1/observation_generator.cc",
         "patchSetId": 4
