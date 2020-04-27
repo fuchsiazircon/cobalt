@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2861ccc0_ed6b5251",
+        "filename": "src/local_aggregation_1.1/report_aggregator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-04-27T20:10:56Z",
+      "side": 1,
+      "message": "Just a thought (no action required here) -- I wonder if we should populate a local_aggregation_procedure field for each report when building the registry, using either the user-specified value or the default for that report type. Then I think we could get away with just a switch on local_aggregation_procedure, which would make this class more readable in the future.",
+      "revId": "42e2719a80e33e2b129b7481a9e7eb2d8d431b45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abdee964_be19347b",
+        "filename": "src/local_aggregation_1.1/report_aggregator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-04-27T20:10:56Z",
+      "side": 1,
+      "message": "Just curious, have you thought about separating out the task of writing the updated aggregate to disk, and handing it off to another thread? It would be nice if we could avoid blocking the main thread for longer than necessary, and it seems like the new sharded storage could make that pretty straightforward. It would certainly add complexity, though, and I\u0027m not sure if latency due to writing to disk is worth worrying about here.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "42e2719a80e33e2b129b7481a9e7eb2d8d431b45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
