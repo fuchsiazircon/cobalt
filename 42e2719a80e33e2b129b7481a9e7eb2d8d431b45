@@ -126,6 +126,30 @@
     },
     {
       "key": {
+        "uuid": "3b9d8f6c_bea45a5d",
+        "filename": "src/local_aggregation_1.1/report_aggregator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-27T21:38:25Z",
+      "side": 1,
+      "message": "I\u0027ve updated the comment to be clearer.",
+      "parentUuid": "c826e6d7_a376754e",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "42e2719a80e33e2b129b7481a9e7eb2d8d431b45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d086eef_54fcf188",
         "filename": "src/local_aggregation_1.1/report_aggregator.h",
         "patchSetId": 3
@@ -146,6 +170,30 @@
       "revId": "42e2719a80e33e2b129b7481a9e7eb2d8d431b45",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23cc2400_3555068e",
+        "filename": "src/local_aggregation_1.1/report_aggregator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-27T21:38:25Z",
+      "side": 1,
+      "message": "I have updated this to add a \u0027TimeInfo\u0027 struct with the day/hour indices.",
+      "parentUuid": "7d086eef_54fcf188",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 70
+      },
+      "revId": "42e2719a80e33e2b129b7481a9e7eb2d8d431b45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
