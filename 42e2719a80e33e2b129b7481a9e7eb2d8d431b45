@@ -81,6 +81,29 @@
       "revId": "42e2719a80e33e2b129b7481a9e7eb2d8d431b45",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d086eef_54fcf188",
+        "filename": "src/local_aggregation_1.1/report_aggregator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-04-27T20:29:29Z",
+      "side": 1,
+      "message": "One more comment here after looking at ObservationGenerator: how does this method know which day index / hour index to generate an observation for? Should this method take another argument to specify the time window of the observation?",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 70
+      },
+      "revId": "42e2719a80e33e2b129b7481a9e7eb2d8d431b45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
