@@ -102,6 +102,30 @@
     },
     {
       "key": {
+        "uuid": "c826e6d7_a376754e",
+        "filename": "src/local_aggregation_1.1/report_aggregator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-04-27T20:53:30Z",
+      "side": 1,
+      "message": "One more thing about this -- would it be accurate to change the second sentence of the comment to \"This object *should* be written to disk *after* this function returns? Now that I look at the LocalAggregation class, I see that LocalAggregateStorage::SaveMetricAggregates() is being called after this function rather than inside it.",
+      "parentUuid": "59a4ed9a_021ff1d5",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "42e2719a80e33e2b129b7481a9e7eb2d8d431b45",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d086eef_54fcf188",
         "filename": "src/local_aggregation_1.1/report_aggregator.h",
         "patchSetId": 3
