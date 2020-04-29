@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a19d616_0bf0c3fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-29T18:54:08Z",
+      "side": 1,
+      "message": "You might want to fix your .gitconfig. (https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup#_your_identity)",
+      "range": {
+        "startLine": 4,
+        "startChar": 11,
+        "endLine": 4,
+        "endChar": 31
+      },
+      "revId": "34b2c342d2b21cd01add5d9ac5a9a6778af03612",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
