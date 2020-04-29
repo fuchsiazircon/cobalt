@@ -52,6 +52,7 @@ go_library("config_parser") {
     ":yamlpb",
     "$cobalt_root/src/registry:cobalt_registry_proto_go",
     "//garnet/public/go/third_party:github.com/golang/glog",
+    "//garnet/public/go/third_party:github.com/google/go-cmp",
   ]
 }
 
