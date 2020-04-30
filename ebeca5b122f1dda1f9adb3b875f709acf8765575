@@ -495,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "5f6fe4e2_066da9e9",
+        "filename": "src/local_aggregation_1.1/local_aggregation.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-04-30T18:57:10Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this. Can the caller do anything useful if the status is not OK? (Sometimes the caller will be the UndatedEventManager, so the event will already be out of a customer\u0027s hands.)",
+      "parentUuid": "8228e224_874ce40b",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 6
+      },
+      "revId": "ebeca5b122f1dda1f9adb3b875f709acf8765575",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b449b2d4_a4854f4b",
         "filename": "src/local_aggregation_1.1/observation_generator.h",
         "patchSetId": 7
