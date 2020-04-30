@@ -22,6 +22,30 @@
       "revId": "6d06a9c57140c3ca720764c457fc5e46064c74aa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31abb557_d817aee4",
+        "filename": "src/local_aggregation_1.1/observation_generator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-30T19:25:14Z",
+      "side": 1,
+      "message": "ObservationGenerator calls Write as well. (Since generating an observation can modify the aggregate object)",
+      "parentUuid": "b6c2bc05_881c25ef",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 49
+      },
+      "revId": "6d06a9c57140c3ca720764c457fc5e46064c74aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
