@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6c2bc05_881c25ef",
+        "filename": "src/local_aggregation_1.1/observation_generator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-30T19:08:54Z",
+      "side": 1,
+      "message": "file-backed is not relevent here, is it? This thing will only ever invoke get() which doesn\u0027t actually use persistent storage. I wonder if it is worth introducing an abstract interface like LocalAggregateProvider? Not sure, just musing....",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 49
+      },
+      "revId": "6d06a9c57140c3ca720764c457fc5e46064c74aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
