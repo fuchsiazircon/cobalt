@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69a56a9b_a5eaea95",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-30T16:28:48Z",
+      "side": 1,
+      "message": "\"Found bad customer folder name: \", maybe? And similarly with project and metric below.",
+      "range": {
+        "startLine": 33,
+        "startChar": 29,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "a2cd5f0d8223a82f6b7585a88f083af8c233384d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
