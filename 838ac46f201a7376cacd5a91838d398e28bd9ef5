@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "540042b9_e023318a",
+        "filename": "src/local_aggregation_1.1/aggregation_procedure.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-30T18:57:38Z",
+      "side": 1,
+      "message": "s/A/An/",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 4
+      },
+      "revId": "838ac46f201a7376cacd5a91838d398e28bd9ef5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88db3b57_4be1b2c3",
+        "filename": "src/local_aggregation_1.1/aggregation_procedure.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-30T18:57:38Z",
+      "side": 1,
+      "message": "Not \"given\" and \"procedure\". so maybe:\n\n\"according the the aggregation procedure implemented by this instance of AggregationProcedure\".\n\nI wonder if AggregationProcedure should implement a Procedure() getter that returns an enum indicating which procedure it is implementing? Maybe that would never get used?",
+      "range": {
+        "startLine": 59,
+        "startChar": 89,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "838ac46f201a7376cacd5a91838d398e28bd9ef5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "312b70d3_d1732cff",
+        "filename": "src/local_aggregation_1.1/aggregation_procedure.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-30T18:57:38Z",
+      "side": 1,
+      "message": "This comment seems out of place. You are making a promise about how the system will use this object not describing anything about this object. And why should such a promise need to remain true or need to be known by somebody using this interface?",
+      "range": {
+        "startLine": 63,
+        "startChar": 52,
+        "endLine": 65,
+        "endChar": 37
+      },
+      "revId": "838ac46f201a7376cacd5a91838d398e28bd9ef5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
