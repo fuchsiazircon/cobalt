@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da7a04a9_df6ce14d",
+        "filename": "src/local_aggregation_1.1/aggregation_procedure.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-30T19:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "540042b9_e023318a",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 4
+      },
+      "revId": "838ac46f201a7376cacd5a91838d398e28bd9ef5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88db3b57_4be1b2c3",
         "filename": "src/local_aggregation_1.1/aggregation_procedure.h",
         "patchSetId": 15
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c1a5314b_e8e802bb",
+        "filename": "src/local_aggregation_1.1/aggregation_procedure.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-30T19:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88db3b57_4be1b2c3",
+      "range": {
+        "startLine": 59,
+        "startChar": 89,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "838ac46f201a7376cacd5a91838d398e28bd9ef5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "312b70d3_d1732cff",
         "filename": "src/local_aggregation_1.1/aggregation_procedure.h",
         "patchSetId": 15
@@ -68,6 +116,30 @@
       "revId": "838ac46f201a7376cacd5a91838d398e28bd9ef5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96284f6b_5fde9233",
+        "filename": "src/local_aggregation_1.1/aggregation_procedure.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-04-30T19:01:02Z",
+      "side": 1,
+      "message": "Good point. Removed.",
+      "parentUuid": "312b70d3_d1732cff",
+      "range": {
+        "startLine": 63,
+        "startChar": 52,
+        "endLine": 65,
+        "endChar": 37
+      },
+      "revId": "838ac46f201a7376cacd5a91838d398e28bd9ef5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
