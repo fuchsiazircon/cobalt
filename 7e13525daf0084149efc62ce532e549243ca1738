@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cba9c5af_9d81ee1c",
+        "filename": "src/local_aggregation_1.1/observation_generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-04-30T18:54:31Z",
+      "side": 1,
+      "message": "nit: probably-unnecessary comment",
+      "range": {
+        "startLine": 96,
+        "startChar": 12,
+        "endLine": 96,
+        "endChar": 75
+      },
+      "revId": "7e13525daf0084149efc62ce532e549243ca1738",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
