@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "c2cd48dc_4875e642",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-04-30T18:24:59Z",
+      "side": 1,
+      "message": "OK. (Maybe update the comment to reflect that though?) I realized this is less urgent than I thought, since the ObservationGenerator uses the registry as an index so this won\u0027t cause us to generate observations for deleted metrics in the new version.",
+      "parentUuid": "16de9d4b_736b1596",
+      "range": {
+        "startLine": 46,
+        "startChar": 69,
+        "endLine": 47,
+        "endChar": 58
+      },
+      "revId": "07c0d3d52d5f1fac31d9973a02ea11e6be290f1f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "addf0357_a0cc2ffc",
         "filename": "src/registry/project_configs.h",
         "patchSetId": 2
@@ -140,6 +164,30 @@
       "revId": "07c0d3d52d5f1fac31d9973a02ea11e6be290f1f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ba029a3_cec8cadb",
+        "filename": "src/registry/project_configs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-04-30T18:24:59Z",
+      "side": 1,
+      "message": "That sounds right; the testapp project contains both 1.0 and 1.1 metrics. I guess \"1.0\" could be \"v1\" or \"1.0+\" in these comments now.",
+      "parentUuid": "f83195d0_37ca9a45",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 56
+      },
+      "revId": "07c0d3d52d5f1fac31d9973a02ea11e6be290f1f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
