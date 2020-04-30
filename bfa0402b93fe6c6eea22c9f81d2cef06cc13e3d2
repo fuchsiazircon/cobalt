@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0c2f2d9_568b971d",
+        "filename": "src/local_aggregation_1.1/local_aggregation.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-04-30T16:11:01Z",
+      "side": 1,
+      "message": "IMHO this whole part of the comment is unnecessary and not that accurate or helpful.\n\n\"AddEvent adds an EventRecord to local aggregation.\" I think that says it all.\n\n\n\"will be batch uploaded at most once an hour\" is really not accurate (they won\u0027t exactly be batch uploaded)\nand overly specific (once an hour is an implementation detail.)",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "bfa0402b93fe6c6eea22c9f81d2cef06cc13e3d2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
