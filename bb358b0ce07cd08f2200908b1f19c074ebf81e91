@@ -22,6 +22,30 @@
       "revId": "bb358b0ce07cd08f2200908b1f19c074ebf81e91",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d21248ff_4c19cef9",
+        "filename": "src/logger/encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-04T20:15:46Z",
+      "side": 1,
+      "message": "Looks like you\u0027ve done this. Thanks :)",
+      "parentUuid": "fb376690_c7c22b11",
+      "range": {
+        "startLine": 296,
+        "startChar": 33,
+        "endLine": 296,
+        "endChar": 38
+      },
+      "revId": "bb358b0ce07cd08f2200908b1f19c074ebf81e91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
