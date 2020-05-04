@@ -34,6 +34,24 @@
       "revId": "e355058bb036c661a35a0dece6a651f1a9b50587",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be8913d5_b40e22e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-04T18:13:48Z",
+      "side": 1,
+      "message": "I suppose there\u0027s no need for it to be in this CL. I\u0027ll +2 this change now, but please make the follow up change soon.",
+      "parentUuid": "7fd202c7_84df6ece",
+      "revId": "e355058bb036c661a35a0dece6a651f1a9b50587",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
