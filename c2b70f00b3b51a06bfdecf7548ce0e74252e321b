@@ -22,6 +22,30 @@
       "revId": "c2b70f00b3b51a06bfdecf7548ce0e74252e321b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34066a06_daaa619d",
+        "filename": "src/local_aggregation_1.1/observation_generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-04T15:50:57Z",
+      "side": 1,
+      "message": "Thank you 😊",
+      "parentUuid": "9a1640e8_2a8fb38f",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 69,
+        "endChar": 57
+      },
+      "revId": "c2b70f00b3b51a06bfdecf7548ce0e74252e321b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
