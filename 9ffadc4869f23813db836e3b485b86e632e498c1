@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b087ef71_c79708f6",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-04T15:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c92a5736_7e640c4c",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "9ffadc4869f23813db836e3b485b86e632e498c1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e09883dd_2afe6c07",
         "filename": "src/local_aggregation_1.1/local_aggregate_storage.cc",
         "patchSetId": 27
@@ -45,6 +69,30 @@
       "revId": "9ffadc4869f23813db836e3b485b86e632e498c1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb147271_0db68a67",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-04T15:56:11Z",
+      "side": 1,
+      "message": "Yeah, that seems like a reasonable place to put this check.",
+      "parentUuid": "e09883dd_2afe6c07",
+      "range": {
+        "startLine": 75,
+        "startChar": 7,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "9ffadc4869f23813db836e3b485b86e632e498c1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
