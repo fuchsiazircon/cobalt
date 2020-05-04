@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb376690_c7c22b11",
+        "filename": "src/logger/encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-04T19:46:22Z",
+      "side": 1,
+      "message": "Don\u0027t you need to add this to the enum in src/registry/report_definition.proto?",
+      "range": {
+        "startLine": 296,
+        "startChar": 33,
+        "endLine": 296,
+        "endChar": 38
+      },
+      "revId": "bb358b0ce07cd08f2200908b1f19c074ebf81e91",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
