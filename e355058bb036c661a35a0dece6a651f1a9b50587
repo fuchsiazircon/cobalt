@@ -16,6 +16,24 @@
       "revId": "e355058bb036c661a35a0dece6a651f1a9b50587",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fd202c7_84df6ece",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-05-04T18:07:43Z",
+      "side": 1,
+      "message": "Yes! Unless this needs to be included with this change, I\u0027ll update the encoder in a follow up CL.",
+      "parentUuid": "364f101e_d2abf0d7",
+      "revId": "e355058bb036c661a35a0dece6a651f1a9b50587",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
