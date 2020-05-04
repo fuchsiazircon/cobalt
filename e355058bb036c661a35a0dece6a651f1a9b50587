@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "364f101e_d2abf0d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-04T17:22:38Z",
+      "side": 1,
+      "message": "Can you make sure to add a new case to the switch statement in encoder.cc: https://fuchsia.googlesource.com/cobalt/+/master/src/logger/encoder.cc#277",
+      "revId": "e355058bb036c661a35a0dece6a651f1a9b50587",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
