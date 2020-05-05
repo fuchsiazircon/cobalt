@@ -165,11 +165,12 @@ static_library("status") {
 }
 
 source_set("file_system") {
-  sources = [ "file_system.h" ]
+  sources = [ "file_system.h","file_system.cc" ]
   configs += [ "$cobalt_root:cobalt_config" ]
   public_deps = [
     ":proto_serialization",
     "$cobalt_root/src/lib/statusor",
+    "//third_party/abseil-cpp/absl/strings",
   ]
 }
 
