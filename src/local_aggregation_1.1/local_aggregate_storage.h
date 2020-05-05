@@ -48,7 +48,7 @@ class LocalAggregateStorage {
   //
   // TODO(zmbush): In the future non-present metrics will also be ignored.
   // TODO(zmbush): In future these ignored files/directories will be deleted.
-  void LoadData();
+  void DeleteOutdatedMetrics();
 
   // InitializePersistentStore iterates through the registry and creates the customer/project
   // directories for all of the metrics in the registry (if they don't already exist). Additionally,
