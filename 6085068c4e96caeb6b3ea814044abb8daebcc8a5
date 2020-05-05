@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "62b07cee_3cde0af3",
+        "filename": "src/lib/util/clock.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-05T17:46:41Z",
+      "side": 1,
+      "message": "I renamed this to SystemClockRef.",
+      "parentUuid": "e0278bf4_d727c73d",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "6085068c4e96caeb6b3ea814044abb8daebcc8a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "854c1640_5212612d",
         "filename": "src/local_aggregation_1.1/local_aggregation.h",
         "patchSetId": 30
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7efe41c1_2ad2cd7c",
+        "filename": "src/local_aggregation_1.1/local_aggregation.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-05T17:46:41Z",
+      "side": 1,
+      "message": "I think I clarified the comment, and removed the confusing \"now accurate\" phrasing, and just specify that the caller should ensure that the clock is accurate before calling Start().",
+      "parentUuid": "9502432a_c7ea1cd1",
+      "range": {
+        "startLine": 40,
+        "startChar": 77,
+        "endLine": 40,
+        "endChar": 89
+      },
+      "revId": "6085068c4e96caeb6b3ea814044abb8daebcc8a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "193aec78_5189655b",
         "filename": "src/local_aggregation_1.1/local_aggregation.h",
         "patchSetId": 30
@@ -92,6 +140,30 @@
       "revId": "6085068c4e96caeb6b3ea814044abb8daebcc8a5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7578332_e83cd040",
+        "filename": "src/local_aggregation_1.1/local_aggregation.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-05T17:46:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "193aec78_5189655b",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "6085068c4e96caeb6b3ea814044abb8daebcc8a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
