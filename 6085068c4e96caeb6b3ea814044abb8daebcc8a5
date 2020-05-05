@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "9502432a_c7ea1cd1",
+        "filename": "src/local_aggregation_1.1/local_aggregation.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-05T00:56:04Z",
+      "side": 1,
+      "message": "That\u0027s right, we\u0027re just passing in the clock interface in order to facilitate testing. I do think it\u0027s a good idea for the comment to emphasize that the clock should be accurate before this method is called, since the following code relies on that assumption. FWIW I think the comment is clear as is, but maybe something like \"The caller should ensure that |clock| is backed by an accurate system clock\" could replace the details?",
+      "parentUuid": "854c1640_5212612d",
+      "range": {
+        "startLine": 40,
+        "startChar": 77,
+        "endLine": 40,
+        "endChar": 89
+      },
+      "revId": "6085068c4e96caeb6b3ea814044abb8daebcc8a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "193aec78_5189655b",
         "filename": "src/local_aggregation_1.1/local_aggregation.h",
         "patchSetId": 30
