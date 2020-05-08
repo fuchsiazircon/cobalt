@@ -25,6 +25,98 @@
     },
     {
       "key": {
+        "uuid": "8c337e14_f75f9699",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-08T00:45:31Z",
+      "side": 1,
+      "message": "What would you think about documenting the specific mapping between epsilon values and PrivacyLevels in a separate place (probably not right now)? Partly because I think these values are pretty likely to change as we think more about the mapping, and partly because anyone making decisions based on epsilon values will want more context than is really possible to give in this file.",
+      "range": {
+        "startLine": 628,
+        "startChar": 4,
+        "endLine": 628,
+        "endChar": 19
+      },
+      "revId": "659dac635ae28fb00490cd5bbf326f72767e7a46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d6a0372_72f12beb",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-08T00:45:31Z",
+      "side": 1,
+      "message": "How about LOW (or change HIGH to LARGE, but I prefer LOW/HIGH)?",
+      "range": {
+        "startLine": 629,
+        "startChar": 4,
+        "endLine": 629,
+        "endChar": 9
+      },
+      "revId": "659dac635ae28fb00490cd5bbf326f72767e7a46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9df68262_61cba459",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-08T00:45:31Z",
+      "side": 1,
+      "message": "nit: -\u003e \"report\"",
+      "range": {
+        "startLine": 638,
+        "startChar": 70,
+        "endLine": 638,
+        "endChar": 77
+      },
+      "revId": "659dac635ae28fb00490cd5bbf326f72767e7a46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11707b9d_a4bc03ca",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-08T00:45:31Z",
+      "side": 1,
+      "message": "nit: -\u003e \"report types\"",
+      "range": {
+        "startLine": 639,
+        "startChar": 20,
+        "endLine": 639,
+        "endChar": 27
+      },
+      "revId": "659dac635ae28fb00490cd5bbf326f72767e7a46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "914c6723_d0ab755d",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 1
@@ -94,6 +186,30 @@
     },
     {
       "key": {
+        "uuid": "eedc40ec_37f20ba1",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-08T00:45:31Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "687f899c_a249937f",
+      "range": {
+        "startLine": 648,
+        "startChar": 9,
+        "endLine": 648,
+        "endChar": 21
+      },
+      "revId": "659dac635ae28fb00490cd5bbf326f72767e7a46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5155dffc_599b022c",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 1
@@ -110,6 +226,53 @@
         "startChar": 32,
         "endLine": 653,
         "endChar": 40
+      },
+      "revId": "659dac635ae28fb00490cd5bbf326f72767e7a46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f41726de_3ff0ab10",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-08T00:45:31Z",
+      "side": 1,
+      "message": "+ some other user-specified fields (e.g. max_count) depending on the report type.",
+      "parentUuid": "5155dffc_599b022c",
+      "range": {
+        "startLine": 653,
+        "startChar": 32,
+        "endLine": 653,
+        "endChar": 40
+      },
+      "revId": "659dac635ae28fb00490cd5bbf326f72767e7a46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bf03b6f_29cadd61",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-08T00:45:31Z",
+      "side": 1,
+      "message": "Consider adding: \"...in its specified local_aggregation_period.\" (Likewise for the comment above min_value.)",
+      "range": {
+        "startLine": 673,
+        "startChar": 5,
+        "endLine": 673,
+        "endChar": 70
       },
       "revId": "659dac635ae28fb00490cd5bbf326f72767e7a46",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
