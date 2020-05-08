@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84cba3ef_8d13c2fb",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-08T00:05:29Z",
+      "side": 1,
+      "message": "Would it work to swap the order and do DeleteOutdatedMetrics() first? InitializePersistentStore() may create some files, but they\u0027re all based on the current registry so DeleteOutdatedMetrics() shouldn\u0027t need to check them.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "c279bb1710281e536a815ac4965994c2496c2687",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
