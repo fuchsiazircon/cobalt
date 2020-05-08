@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d555ae37_4fc36e2b",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-08T00:14:35Z",
+      "side": 1,
+      "message": "grammatically either\n\"epsilon \u003d infinity\"\nor\n\"epsilon is infinite\"",
+      "range": {
+        "startLine": 625,
+        "startChar": 17,
+        "endLine": 625,
+        "endChar": 25
+      },
+      "revId": "659dac635ae28fb00490cd5bbf326f72767e7a46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "914c6723_d0ab755d",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-08T00:14:35Z",
+      "side": 1,
+      "message": "Is this not also the probability of a 0-bit being flipped?",
+      "range": {
+        "startLine": 643,
+        "startChar": 26,
+        "endLine": 643,
+        "endChar": 31
+      },
+      "revId": "659dac635ae28fb00490cd5bbf326f72767e7a46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "046fa8e9_42e58df2",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-08T00:14:35Z",
+      "side": 1,
+      "message": "\"as a function of the other privacy-related fields\" maybe\n\nDoes an estimate of user population size somehow come into it?",
+      "range": {
+        "startLine": 646,
+        "startChar": 32,
+        "endLine": 646,
+        "endChar": 40
+      },
+      "revId": "659dac635ae28fb00490cd5bbf326f72767e7a46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "687f899c_a249937f",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-08T00:14:35Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly about this but I would consider calling this something more direct like rappor_prob_bit_flip.",
+      "range": {
+        "startLine": 648,
+        "startChar": 9,
+        "endLine": 648,
+        "endChar": 21
+      },
+      "revId": "659dac635ae28fb00490cd5bbf326f72767e7a46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5155dffc_599b022c",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-08T00:14:35Z",
+      "side": 1,
+      "message": "as a function of privacy_level?",
+      "range": {
+        "startLine": 653,
+        "startChar": 32,
+        "endLine": 653,
+        "endChar": 40
+      },
+      "revId": "659dac635ae28fb00490cd5bbf326f72767e7a46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd2f695c_47a8f001",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-08T00:14:35Z",
+      "side": 1,
+      "message": "Can you phrase this as which fields are required and optional for the different report types?\n\nAlso, as a service to readers could you include the decimal and hexadecimal values of the maximum values for each field.",
+      "range": {
+        "startLine": 677,
+        "startChar": 16,
+        "endLine": 677,
+        "endChar": 23
+      },
+      "revId": "659dac635ae28fb00490cd5bbf326f72767e7a46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
