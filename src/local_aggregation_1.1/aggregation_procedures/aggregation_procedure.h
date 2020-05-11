@@ -56,6 +56,17 @@ class AggregationProcedure {
   static std::unique_ptr<AggregationProcedure> Get(const MetricDefinition &metric,
                                                    const ReportDefinition &report);
 
+  // MaybeGenerateObservation attempts to generate an observation for the given report. If the
+  // report should not generate an observation at this time (for example a daily metric that has
+  // generated an observation within the last day), nullptr should be returned.
+  //
+  // |time_info|: Time period for which this observation should be generated.
+  // |encoder|: An instance of logger::Encoder that should be used to encode the observations.
+  // |aggregate|: A mutable ReportAggregate object.
+  //
+  // Note: This function should maintain only the minimum amount of data required to generate future
+  // observations. If the ReportAggregate contains data points that cannot be useful for any future
+  // observations, they should be deleted.
   // UpdateAggregate takes an |event_record| and adds it to the given |aggregate| object according
   // to the aggregation procedure implemented by this instance of AggregationProcedure.
   //
