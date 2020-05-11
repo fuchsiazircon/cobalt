@@ -9,6 +9,6 @@ metric_definitions:
 
     reports:
       - id: 1
-        report_name: "ReportA1repA"
-        report_type: UNIQUE_DEVICE_COUNTS
+        report_name: "CountReport"
+        report_type: FLEETWIDE_OCCURRENCE_COUNTS
         local_aggregation_procedure: AT_LEAST_ONCE

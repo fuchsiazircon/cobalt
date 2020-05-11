@@ -10,6 +10,8 @@
 #include <utility>
 
 #include "src/logging.h"
+#include "src/pb/observation_batch.pb.h"
+#include "src/registry/report_definition.pb.h"
 
 namespace cobalt::system_data {
 
