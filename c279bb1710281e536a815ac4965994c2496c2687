@@ -22,6 +22,30 @@
       "revId": "c279bb1710281e536a815ac4965994c2496c2687",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6095fc71_ccab09e0",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-11T17:25:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "84cba3ef_8d13c2fb",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "c279bb1710281e536a815ac4965994c2496c2687",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
