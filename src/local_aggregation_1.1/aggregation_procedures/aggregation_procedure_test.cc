@@ -1,0 +1,69 @@
+// Copyright 2020 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
+
+#include "src/local_aggregation_1.1/testing/test_registry.cb.h"
+#include "src/logger/event_record.h"
+#include "src/logger/project_context_factory.h"
+#include "src/registry/packed_event_codes.h"
+#include "src/system_data/client_secret.h"
+#include "src/system_data/system_data.h"
+#include "third_party/googletest/googletest/include/gtest/gtest.h"
+
+namespace cobalt::local_aggregation {
+
+TEST(AggregationProcedure, GetWorks) {
+  auto global_project_context_factory =
+      logger::ProjectContextFactory::CreateFromCobaltRegistryBase64(kCobaltRegistryBase64);
+
+  auto project = global_project_context_factory->NewProjectContext(kCustomerId, 1);
+  const auto* metric = project->GetMetric(1);
+  const auto& report = metric->reports(0);
+
+  ASSERT_NE(AggregationProcedure::Get(*metric, report), nullptr);
+}
+
+TEST(CountAggregationProcedure, Works) {
+  auto global_project_context_factory =
+      logger::ProjectContextFactory::CreateFromCobaltRegistryBase64(kCobaltRegistryBase64);
+
+  auto project = global_project_context_factory->NewProjectContext(kCustomerId, 1);
+  const auto* metric = project->GetMetric(1);
+  const auto& report = metric->reports(0);
+
+  auto procedure = AggregationProcedure::Get(*metric, report);
+  logger::EventRecord record(std::move(project), metric->id());
+  auto* event = record.event()->mutable_occurrence_event();
+  event->add_event_code(0);
+
+  ReportAggregate aggregate;
+  const uint32_t kNumEventCodes = 100;
+
+  for (uint32_t i = 1; i <= kNumEventCodes; i++) {
+    event->set_event_code(0, i);
+    for (uint32_t j = 0; j < i; j++) {
+      procedure->UpdateAggregate(record, &aggregate);
+    }
+
+    ASSERT_EQ(aggregate.by_event_code().at(i).current_hour().count(), i);
+  }
+
+  AggregationProcedure::TimeInfo info;
+  auto secret = system_data::ClientSecret::GenerateNewSecret();
+  system_data::SystemData system_data("", "", ReleaseStage::GA);
+  logger::Encoder encoder(secret, &system_data);
+  auto observation = procedure->MaybeGenerateObservation(info, &encoder, &aggregate);
+  ASSERT_TRUE(observation);
+
+  ASSERT_EQ(observation->observation->integer().values_size(), kNumEventCodes);
+  ASSERT_EQ(observation->status, logger::kOK);
+
+  for (const auto& value : observation->observation->integer().values()) {
+    ASSERT_EQ(value.event_codes(0), value.value());
+  }
+  ASSERT_EQ(aggregate.by_event_code_size(), 0);
+}
+
+}  // namespace cobalt::local_aggregation
