@@ -307,6 +307,31 @@ class Encoder {
   // day_index: The day index associated with the Observation being encoded.
   Result EncodeReportParticipationObservation(MetricRef metric, const ReportDefinition* report,
                                               uint32_t day_index) const;
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+  //
+  // Cobalt 1.1
+  //
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+
+  // Encodes an Observation of type IntegerObservation.
+  //
+  // metric: Provides access to the names and IDs of the customer, project and metric associated
+  // with the Observation being encoded.
+  //
+  // report: The definition of the Report associated with the Observation being encoded.
+  //
+  // day_index: The day index associated with the Observation being encoded.
+  // This is the last day (inclusive) of the rolling window associated with this
+  // Observation.
+  //
+  // event_codes: This will be used to populate the bits of the Obseravtion's
+  // |event_code|.
+  //
+  // value: This is the raw value of the aggregation. This will be used to populate HistogramBuckets
+  // field wrapped by the HistogramObservation in PerDeviceNumericObservation.
+  Result EncodeIntegerObservation(MetricRef metric, const ReportDefinition* report,
+                                  uint32_t day_index, const std::vector<uint32_t>& event_codes,
+                                  int64_t value) const;
 
  private:
   // Encodes a BasicRapporObservation for a given |metric|, |report|, and

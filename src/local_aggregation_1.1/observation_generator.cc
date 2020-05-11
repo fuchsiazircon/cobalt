@@ -8,7 +8,7 @@
 
 #include "src/lib/util/clock.h"
 #include "src/lib/util/datetime_util.h"
-#include "src/local_aggregation_1.1/aggregation_procedure.h"
+#include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
 #include "src/local_aggregation_1.1/local_aggregate_storage.h"
 #include "src/logger/observation_writer.h"
 
@@ -88,18 +88,20 @@ logger::Status ObservationGenerator::GenerateObservations(
         auto metric = project->GetMetric(metric_id);
         auto aggregate = aggregate_storage_->GetMetricAggregate(
             project->project().customer_id(), project->project().project_id(), metric->id());
+        auto metric_ref = project->RefMetric(metric);
 
         for (auto& report : metric->reports()) {
           auto procedure = AggregationProcedure::Get(*metric, report);
 
           if (procedure && aggregate->mutable_by_report_id()->count(report.id())) {
             // Current time needs to be passed to MaybeGenerateObservation.
-            auto encoded_observation = procedure->MaybeGenerateObservation(
-                time_info, encoder_, &aggregate->mutable_by_report_id()->at(report.id()));
+            auto encoded_observations = procedure->MaybeGenerateObservations(
+                metric_ref, &report, time_info, encoder_,
+                &aggregate->mutable_by_report_id()->at(report.id()));
 
-            if (encoded_observation) {
-              auto status = observation_writer_->WriteObservation(
-                  *encoded_observation->observation, std::move(encoded_observation->metadata));
+            for (auto& result : encoded_observations) {
+              auto status = observation_writer_->WriteObservation(*result.observation,
+                                                                  std::move(result.metadata));
               if (status != logger::kOK) {
                 return status;
               }

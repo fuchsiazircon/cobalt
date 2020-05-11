@@ -225,6 +225,24 @@ Encoder::Result Encoder::EncodeReportParticipationObservation(MetricRef metric,
   return result;
 }
 
+Encoder::Result Encoder::EncodeIntegerObservation(MetricRef metric, const ReportDefinition* report,
+                                                  uint32_t day_index,
+                                                  const std::vector<uint32_t>& event_codes,
+                                                  int64_t value) const {
+  auto result = MakeObservation(metric, report, day_index);
+
+  auto* observation = result.observation.get();
+  auto* integer_observation = observation->mutable_integer();
+
+  auto* value_proto = integer_observation->add_values();
+  for (auto& code : event_codes) {
+    value_proto->add_event_codes(code);
+  }
+  value_proto->set_value(value);
+
+  return result;
+}
+
 Encoder::Result Encoder::EncodeNullBasicRapporObservation(MetricRef metric,
                                                           const ReportDefinition* report,
                                                           uint32_t day_index,
