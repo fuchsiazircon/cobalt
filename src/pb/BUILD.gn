@@ -31,3 +31,15 @@ proto_library("pb") {
   ]
   extra_configs = [ "$cobalt_root:cobalt_config" ]
 }
+
+source_set("metadata_builder") {
+  sources = [
+    "metadata_builder.cc",
+    "metadata_builder.h",
+  ]
+  deps = [
+    ":pb",
+    "$cobalt_root/src/logger:project_context",
+    "$cobalt_root/src/system_data",
+  ]
+}

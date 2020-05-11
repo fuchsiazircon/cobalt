@@ -2,10 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURE_H_
-#define COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURE_H_
+#ifndef COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURES_AGGREGATION_PROCEDURE_H_
+#define COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURES_AGGREGATION_PROCEDURE_H_
 
 #include <cstdint>
+#include <optional>
 #include <string>
 
 #include "src/local_aggregation_1.1/local_aggregation.pb.h"
@@ -74,8 +75,8 @@ class AggregationProcedure {
   //
   // Note: This function should maintain only the minimum amount of data required to generate future
   // observations. If the ReportAggregate contains data points that cannot be useful for any future
-  // observations, they should be deleted.
-  virtual std::unique_ptr<logger::Encoder::Result> MaybeGenerateObservation(
+  // observations, they should bedeleted.
+  virtual std::optional<logger::Encoder::SimpleResult> MaybeGenerateObservation(
       const TimeInfo &time_info, const logger::Encoder *encoder, ReportAggregate *aggregate) = 0;
 };
 
@@ -89,12 +90,12 @@ class UnimplementedAggregationProcedure : public AggregationProcedure {
     LOG(ERROR) << "UpdateAggregate is UNIMPLEMENTED for " << name_;
   }
 
-  std::unique_ptr<logger::Encoder::Result> MaybeGenerateObservation(
+  std::optional<logger::Encoder::SimpleResult> MaybeGenerateObservation(
       const TimeInfo & /* time_info */, const logger::Encoder * /* encoder */,
       ReportAggregate * /* aggregate */) override {
     LOG(ERROR) << "MaybeGenerateObservation is UNIMPLEMENTED for " << name_;
 
-    return nullptr;
+    return std::nullopt;
   }
 
  private:
@@ -103,4 +104,4 @@ class UnimplementedAggregationProcedure : public AggregationProcedure {
 
 }  // namespace cobalt::local_aggregation
 
-#endif  // COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURE_H_
+#endif  // COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURES_AGGREGATION_PROCEDURE_H_
