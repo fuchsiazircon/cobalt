@@ -35,6 +35,7 @@ class ObservationGenerator {
   // |observation_writer|: Used for writing generated observations to observation storage.
   ObservationGenerator(LocalAggregateStorage* aggregate_storage, const logger::Encoder* encoder,
                        const logger::ProjectContextFactory* global_project_context_factory,
+                       const system_data::SystemDataInterface* system_data,
                        const logger::ObservationWriter* observation_writer);
 
   // Start begins the background thread to generate observations on a fixed schedule. This method
@@ -56,6 +57,7 @@ class ObservationGenerator {
   LocalAggregateStorage* aggregate_storage_;
   const logger::Encoder* encoder_;
   const logger::ProjectContextFactory* global_project_context_factory_;
+  const system_data::SystemDataInterface* system_data_;
   const logger::ObservationWriter* observation_writer_;
   std::unique_ptr<util::SteadyClockInterface> steady_clock_;
   std::chrono::steady_clock::time_point next_generate_obs_;

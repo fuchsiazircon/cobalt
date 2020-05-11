@@ -119,6 +119,13 @@ class Encoder {
     std::unique_ptr<ObservationMetadata> metadata;
   };
 
+  // The output of cobalt 1.1 Encode*() methods is a tuple consisting of a status and, if the status
+  // is kOK, a new observation.
+  struct SimpleResult {
+    Status status;
+    std::unique_ptr<Observation2> observation;
+  };
+
   // Encodes an Observation of type BasicRapporObservation.
   //
   // metric: Provides access to the names and IDs of the customer, project and
@@ -307,6 +314,21 @@ class Encoder {
   // day_index: The day index associated with the Observation being encoded.
   Result EncodeReportParticipationObservation(MetricRef metric, const ReportDefinition* report,
                                               uint32_t day_index) const;
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+  //
+  // Cobalt 1.1
+  //
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+
+  // Encodes an Observation of type IntegerObservation.
+  //
+  // event_codes: This will be used to populate the bits of the Obseravtion's
+  // |event_code|.
+  //
+  // value: This is the raw value of the aggregation. This will be used to populate HistogramBuckets
+  // field wrapped by the HistogramObservation in PerDeviceNumericObservation.
+  SimpleResult EncodeIntegerObservation(const std::vector<uint32_t>& event_codes,
+                                        int64_t value) const;
 
  private:
   // Encodes a BasicRapporObservation for a given |metric|, |report|, and
@@ -319,6 +341,8 @@ class Encoder {
   // is independent of which Encode*() method is being invoked.
   Result MakeObservation(MetricRef metric, const ReportDefinition* report,
                          uint32_t day_index) const;
+
+  SimpleResult MakeSimpleObservation() const;
 
   const system_data::ClientSecret client_secret_;
   const system_data::SystemDataInterface* system_data_;

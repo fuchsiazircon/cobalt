@@ -10,6 +10,8 @@
 #include <utility>
 
 #include "src/logging.h"
+#include "src/pb/observation_batch.pb.h"
+#include "src/registry/report_definition.pb.h"
 
 namespace cobalt::system_data {
 
@@ -139,4 +141,33 @@ void SystemData::PopulateSystemProfile() {
   PopulateBoardName(&system_profile_);
 }
 
+void SystemDataInterface::AddToMetadata(const ReportDefinition& report,
+                                        ObservationMetadata* metadata) const {
+  const auto& profile = system_profile();
+  for (const auto& field : report.system_profile_field()) {
+    switch (field) {
+      case SystemProfileField::OS:
+        metadata->mutable_system_profile()->set_os(profile.os());
+        break;
+      case SystemProfileField::ARCH:
+        metadata->mutable_system_profile()->set_arch(profile.arch());
+        break;
+      case SystemProfileField::BOARD_NAME:
+        metadata->mutable_system_profile()->set_board_name(profile.board_name());
+        break;
+      case SystemProfileField::PRODUCT_NAME:
+        metadata->mutable_system_profile()->set_product_name(profile.product_name());
+        break;
+      case SystemProfileField::SYSTEM_VERSION:
+        metadata->mutable_system_profile()->set_system_version(profile.system_version());
+        break;
+      case SystemProfileField::CHANNEL:
+        metadata->mutable_system_profile()->set_channel(profile.channel());
+        break;
+      case SystemProfileField::REALM:
+        metadata->mutable_system_profile()->set_realm(profile.realm());
+        break;
+    }
+  }
+}
 }  // namespace cobalt::system_data

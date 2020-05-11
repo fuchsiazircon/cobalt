@@ -225,6 +225,22 @@ Encoder::Result Encoder::EncodeReportParticipationObservation(MetricRef metric,
   return result;
 }
 
+Encoder::SimpleResult Encoder::EncodeIntegerObservation(const std::vector<uint32_t>& event_codes,
+                                                        int64_t value) const {
+  auto result = MakeSimpleObservation();
+
+  auto* observation = result.observation.get();
+  auto* integer_observation = observation->mutable_integer();
+
+  auto* value_proto = integer_observation->add_values();
+  for (auto& code : event_codes) {
+    value_proto->add_event_codes(code);
+  }
+  value_proto->set_value(value);
+
+  return result;
+}
+
 Encoder::Result Encoder::EncodeNullBasicRapporObservation(MetricRef metric,
                                                           const ReportDefinition* report,
                                                           uint32_t day_index,
@@ -250,20 +266,14 @@ Encoder::Result Encoder::EncodeNullBasicRapporObservation(MetricRef metric,
 
 Encoder::Result Encoder::MakeObservation(MetricRef metric, const ReportDefinition* report,
                                          uint32_t day_index) const {
+  auto simple_result = MakeSimpleObservation();
+
   Result result;
-  result.status = kOK;
-  result.observation = std::make_unique<Observation2>();
-  auto* observation = result.observation.get();
+  result.status = simple_result.status;
+  result.observation = std::move(simple_result.observation);
+
   result.metadata = std::make_unique<ObservationMetadata>();
   auto* metadata = result.metadata.get();
-
-  // Generate the random_id field. Currently we use 8 bytes but our
-  // infrastructure allows us to change that in the future if we wish to. The
-  // random_id is used by the Analyzer Service as part of a unique row key
-  // for the observation in the Observation Store.
-  static const size_t kNumRandomBytes = 8;
-  observation->set_allocated_random_id(new std::string(kNumRandomBytes, 0));
-  random_.RandomString(observation->mutable_random_id());
 
   metadata->set_customer_id(metric.project().customer_id());
   metadata->set_project_id(metric.project().project_id());
@@ -272,33 +282,25 @@ Encoder::Result Encoder::MakeObservation(MetricRef metric, const ReportDefinitio
   metadata->set_day_index(day_index);
 
   if (system_data_) {
-    const auto& profile = system_data_->system_profile();
-    for (const auto& field : report->system_profile_field()) {
-      switch (field) {
-        case SystemProfileField::OS:
-          metadata->mutable_system_profile()->set_os(profile.os());
-          break;
-        case SystemProfileField::ARCH:
-          metadata->mutable_system_profile()->set_arch(profile.arch());
-          break;
-        case SystemProfileField::BOARD_NAME:
-          metadata->mutable_system_profile()->set_board_name(profile.board_name());
-          break;
-        case SystemProfileField::PRODUCT_NAME:
-          metadata->mutable_system_profile()->set_product_name(profile.product_name());
-          break;
-        case SystemProfileField::SYSTEM_VERSION:
-          metadata->mutable_system_profile()->set_system_version(profile.system_version());
-          break;
-        case SystemProfileField::CHANNEL:
-          metadata->mutable_system_profile()->set_channel(profile.channel());
-          break;
-        case SystemProfileField::REALM:
-          metadata->mutable_system_profile()->set_realm(profile.channel());
-          break;
-      }
-    }
+    system_data_->AddToMetadata(*report, metadata);
   }
+
+  return result;
+}
+
+Encoder::SimpleResult Encoder::MakeSimpleObservation() const {
+  SimpleResult result;
+  result.status = kOK;
+  result.observation = std::make_unique<Observation2>();
+  auto* observation = result.observation.get();
+
+  // Generate the random_id field. Currently we use 8 bytes but our
+  // infrastructure allows us to change that in the future if we wish to. The
+  // random_id is used by the Analyzer Service as part of a unique row key
+  // for the observation in the Observation Store.
+  static const size_t kNumRandomBytes = 8;
+  observation->set_allocated_random_id(new std::string(kNumRandomBytes, 0));
+  random_.RandomString(observation->mutable_random_id());
 
   return result;
 }

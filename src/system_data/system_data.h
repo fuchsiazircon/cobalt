@@ -46,6 +46,8 @@ class SystemDataInterface {
 
   // Returns the current ReleaseStage.
   [[nodiscard]] virtual const ReleaseStage& release_stage() const = 0;
+
+  void AddToMetadata(const ReportDefinition& report, ObservationMetadata* metadata) const;
 };
 
 // The embedding client creates a singleton instance of SystemData at start-up
