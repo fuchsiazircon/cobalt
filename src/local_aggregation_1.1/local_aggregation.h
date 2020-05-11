@@ -30,7 +30,8 @@ class LocalAggregation {
   // |observation_writer|: An implementation of the ObservationWriter interface.
   LocalAggregation(const CobaltConfig &cfg,
                    const logger::ProjectContextFactory *global_project_context_factory,
-                   util::FileSystem *fs, const logger::Encoder *encoder,
+                   const system_data::SystemDataInterface *system_data, util::FileSystem *fs,
+                   const logger::Encoder *encoder,
                    const logger::ObservationWriter *observation_writer);
 
   // Start should be called when the system is ready to start the background process for generating

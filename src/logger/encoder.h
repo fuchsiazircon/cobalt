@@ -17,6 +17,7 @@
 #include "src/logger/status.h"
 #include "src/logger/types.h"
 #include "src/pb/event.pb.h"
+#include "src/pb/metadata_builder.h"
 #include "src/pb/observation2.pb.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
@@ -117,6 +118,13 @@ class Encoder {
     Status status;
     std::unique_ptr<Observation2> observation;
     std::unique_ptr<ObservationMetadata> metadata;
+  };
+
+  // The output of cobalt 1.1 Encode*() methods is a tuple consisting of a status and, if the status
+  // is kOK, a new observation.
+  struct SimpleResult {
+    Status status;
+    std::unique_ptr<Observation2> observation;
   };
 
   // Encodes an Observation of type BasicRapporObservation.
@@ -307,6 +315,21 @@ class Encoder {
   // day_index: The day index associated with the Observation being encoded.
   Result EncodeReportParticipationObservation(MetricRef metric, const ReportDefinition* report,
                                               uint32_t day_index) const;
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+  //
+  // Cobalt 1.1
+  //
+  //////////////////////////////////////////////////////////////////////////////////////////////////
+
+  // Encodes an Observation of type IntegerObservation.
+  //
+  // event_codes: This will be used to populate the bits of the Obseravtion's
+  // |event_code|.
+  //
+  // value: This is the raw value of the aggregation. This will be used to populate HistogramBuckets
+  // field wrapped by the HistogramObservation in PerDeviceNumericObservation.
+  SimpleResult EncodeIntegerObservation(
+      const std::vector<std::tuple<std::vector<uint32_t>, int64_t>>& data) const;
 
  private:
   // Encodes a BasicRapporObservation for a given |metric|, |report|, and
@@ -320,8 +343,10 @@ class Encoder {
   Result MakeObservation(MetricRef metric, const ReportDefinition* report,
                          uint32_t day_index) const;
 
+  SimpleResult MakeSimpleObservation() const;
+
   const system_data::ClientSecret client_secret_;
-  const system_data::SystemDataInterface* system_data_;
+  MetadataBuilder metadata_builder_;
   mutable crypto::Random random_;
 };
 
