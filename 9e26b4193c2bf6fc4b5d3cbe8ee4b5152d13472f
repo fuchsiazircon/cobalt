@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0997724_2892feec",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-05-12T23:20:11Z",
+      "side": 1,
+      "message": "This should be the UNKNOWN value. If you need to know that a client didn\u0027t set the privacy level, it should be a non-default value. If the client sends a value that the server doesn\u0027t know about, you will get this default value, so it can\u0027t actually mean unset.",
+      "range": {
+        "startLine": 623,
+        "startChar": 4,
+        "endLine": 623,
+        "endChar": 23
+      },
+      "revId": "9e26b4193c2bf6fc4b5d3cbe8ee4b5152d13472f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdd997aa_cd819fc6",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-05-12T23:20:11Z",
+      "side": 1,
+      "message": "By \"it should not be set manually\" I think you mean that the Cobalt registry YAML entries should not contain these values? Can that be made more clear? Perhaps also move these fields somewhere below where they aren\u0027t so prominent to our end users? (Perhaps also file a bug for adding validation to the parser about that?)",
+      "range": {
+        "startLine": 656,
+        "startChar": 34,
+        "endLine": 656,
+        "endChar": 35
+      },
+      "revId": "9e26b4193c2bf6fc4b5d3cbe8ee4b5152d13472f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94576b85_86ed01bc",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-05-12T23:20:11Z",
+      "side": 1,
+      "message": "These are the min/max of int64? So no need to mention it here, as its implicit in the field type?",
+      "range": {
+        "startLine": 683,
+        "startChar": 0,
+        "endLine": 683,
+        "endChar": 46
+      },
+      "revId": "9e26b4193c2bf6fc4b5d3cbe8ee4b5152d13472f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78426d82_40d45252",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-05-12T23:20:11Z",
+      "side": 1,
+      "message": "Same here, I think this is implicit and doesn\u0027t need to be mentioned. (Seeing it mentioned makes me think these are not the actual int64 range boundaries, and I need to take additional steps to make sure I respect them.)",
+      "range": {
+        "startLine": 699,
+        "startChar": 12,
+        "endLine": 699,
+        "endChar": 30
+      },
+      "revId": "9e26b4193c2bf6fc4b5d3cbe8ee4b5152d13472f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
