@@ -173,6 +173,10 @@ struct CobaltConfig {
   // directory must already exist.
   std::string local_aggregate_store_dir;
 
+  // |system_data_cache_path|: The absolute path where the MetadataBuilder will cache its previously
+  // seen SystemData.
+  std::string system_data_cache_path;
+
   // These three values are provided to the UploadScheduler of the shipping manager.
   //
   // |target_interval|: How frequently should ShippingManager perform regular periodic sends to the
