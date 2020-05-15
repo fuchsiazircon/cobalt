@@ -51,9 +51,10 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
     MakeTestFolder();
     global_project_context_factory_ =
         std::make_unique<logger::ProjectContextFactory>(GetRegistry());
-    metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_);
+    metadata_builder_ =
+        std::make_unique<MetadataBuilder>(&system_data_, system_data_cache_path(), fs());
     encoder_ = std::make_unique<logger::Encoder>(system_data::ClientSecret::GenerateNewSecret(),
-                                                 &system_data_);
+                                                 metadata_builder_.get());
   }
 
  public:
@@ -63,7 +64,7 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
                         .client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
     return std::make_unique<LocalAggregation>(cfg, global_project_context_factory_.get(),
-                                              &system_data_, fs(), encoder_.get(),
+                                              metadata_builder_.get(), fs(), encoder_.get(),
                                               observation_writer);
   }
 
