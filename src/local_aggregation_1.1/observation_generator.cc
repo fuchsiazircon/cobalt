@@ -20,21 +20,19 @@ const std::chrono::seconds kDefaultGenerateObsInterval = std::chrono::hours(1);
 ObservationGenerator::ObservationGenerator(
     LocalAggregateStorage* aggregate_storage, const logger::Encoder* encoder,
     const logger::ProjectContextFactory* global_project_context_factory,
-    const system_data::SystemDataInterface* system_data,
-    const logger::ObservationWriter* observation_writer)
+    MetadataBuilder* metadata_builder, const logger::ObservationWriter* observation_writer)
     : aggregate_storage_(aggregate_storage),
       encoder_(encoder),
       global_project_context_factory_(global_project_context_factory),
-      metadata_builder_(system_data),
+      metadata_builder_(metadata_builder),
       observation_writer_(observation_writer),
       steady_clock_(new util::SteadyClock()),
       generate_obs_interval_(kDefaultGenerateObsInterval) {}
 
-void ObservationGenerator::Start(std::unique_ptr<util::SystemClockInterface> clock) {
+void ObservationGenerator::Start(util::SystemClockInterface* clock) {
   auto locked = protected_fields_.lock();
   locked->shut_down = false;
-  worker_thread_ =
-      std::thread([this, clock = std::move(clock)]() mutable { this->Run(std::move(clock)); });
+  worker_thread_ = std::thread([this, clock]() mutable { this->Run(clock); });
 }
 
 void ObservationGenerator::ShutDown() {
@@ -50,7 +48,7 @@ void ObservationGenerator::ShutDown() {
   }
 }
 
-void ObservationGenerator::Run(std::unique_ptr<util::SystemClockInterface> clock) {
+void ObservationGenerator::Run(util::SystemClockInterface* clock) {
   auto start_time = steady_clock_->now();
   // Schedule Observation generation to happen now.
   next_generate_obs_ = start_time;
@@ -109,7 +107,7 @@ logger::Status ObservationGenerator::GenerateObservations(
               }
               auto status = observation_writer_->WriteObservation(
                   *observation->observation,
-                  metadata_builder_.Build(metric_ref, report, day_index));
+                  metadata_builder_->Build(metric_ref, report, day_index));
               if (status != logger::kOK) {
                 return status;
               }
