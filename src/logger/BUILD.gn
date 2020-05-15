@@ -307,6 +307,7 @@ source_set("event_loggers_test") {
     ":testing_constants",
     "$cobalt_root/src/lib/util/testing:test_with_files",
     "$cobalt_root/src/local_aggregation:event_aggregator_mgr",
+    "$cobalt_root/src/pb:metadata_builder",
     "//third_party/googletest:gtest",
     "//third_party/protobuf:protobuf_lite",
   ]
@@ -328,6 +329,7 @@ source_set("logger_test") {
     ":testing_constants",
     "$cobalt_root/src/lib/util/testing:test_with_files",
     "$cobalt_root/src/local_aggregation:event_aggregator_mgr",
+    "$cobalt_root/src/pb:metadata_builder",
     "//third_party/googletest:gtest",
   ]
 }
@@ -348,6 +350,7 @@ source_set("undated_event_manager_test") {
     ":testing_constants",
     ":undated_event_manager",
     "$cobalt_root/src/lib/util/testing:test_with_files",
+    "$cobalt_root/src/pb:metadata_builder",
     "//third_party/googletest:gtest",
   ]
 }
@@ -358,6 +361,7 @@ source_set("encoder_test") {
   deps = [ "$cobalt_root/src/logger:project_context_factory" ]
   public_deps = [
     ":encoder",
+    "$cobalt_root/src/lib/util/testing:test_with_files",
     "$cobalt_root/src/local_aggregation:aggregation_utils",
     "$cobalt_root/src/system_data:fake_system_data",
     "test_registries:encoder_test_registry",
