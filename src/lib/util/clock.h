@@ -12,12 +12,16 @@
 #include <sstream>
 #include <string>
 
-namespace cobalt {
-namespace util {
+namespace cobalt::util {
 
 // Allows us to mock out a clock for tests.
 class SystemClockInterface {
  public:
+  struct TimeIndices {
+    uint32_t day_index;
+    uint32_t hour_index;
+  };
+
   virtual ~SystemClockInterface() = default;
 
   virtual std::chrono::system_clock::time_point now() = 0;
@@ -225,7 +229,6 @@ class FakeValidatedClock : public util::ValidatedClockInterface {
   std::deque<bool> accurate_sequence_{false};
 };
 
-}  // namespace util
-}  // namespace cobalt
+}  // namespace cobalt::util
 
 #endif  // COBALT_SRC_LIB_UTIL_CLOCK_H_
