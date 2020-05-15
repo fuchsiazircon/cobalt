@@ -1,0 +1,23 @@
+// Copyright 2020 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package cobalt;
+
+import "src/pb/common.proto";
+
+message SystemProfileHistory {
+  // A map from day indices to SeenProfiles
+  map<uint32, SeenProfiles> daily_utc = 1;
+  map<uint32, SeenProfiles> daily_local = 2;
+
+  // A map from hour ids to SeenProfiles
+  map<uint32, SeenProfiles> hourly_utc = 3;
+  map<uint32, SeenProfiles> hourly_local = 4;
+}
+
+message SeenProfiles {
+  SystemProfile first = 1;
+}
