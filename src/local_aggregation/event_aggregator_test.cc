@@ -24,6 +24,7 @@
 #include "src/logger/logger_test_utils.h"
 #include "src/logger/testing_constants.h"
 #include "src/pb/event.pb.h"
+#include "src/pb/metadata_builder.h"
 #include "src/registry/packed_event_codes.h"
 #include "src/registry/project_configs.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
@@ -100,8 +101,10 @@ class EventAggregatorTest : public util::testing::TestWithFiles {
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
+    metadata_builder_ =
+        std::make_unique<MetadataBuilder>(system_data_.get(), system_data_cache_path(), fs());
     encoder_ = std::make_unique<Encoder>(system_data::ClientSecret::GenerateNewSecret(),
-                                         system_data_.get());
+                                         metadata_builder_.get());
     ResetEventAggregator();
   }
 
@@ -670,6 +673,7 @@ class EventAggregatorTest : public util::testing::TestWithFiles {
 
   std::unique_ptr<TestEventAggregatorManager> event_aggregator_mgr_;
   std::unique_ptr<ObservationWriter> observation_writer_;
+  std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
