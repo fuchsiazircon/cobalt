@@ -31,9 +31,11 @@ class FakeSystemData : public SystemDataInterface {
 
   const std::vector<Experiment>& experiments() const override { return experiments_; }
 
-  void SetChannel(const std::string& channel) override { system_profile_.set_channel(channel); };
+  void SetVersion(const std::string& version) { system_profile_.set_system_version(version); }
 
-  void SetRealm(const std::string& channel) override { system_profile_.set_realm(channel); };
+  void SetChannel(const std::string& channel) override { system_profile_.set_channel(channel); }
+
+  void SetRealm(const std::string& channel) override { system_profile_.set_realm(channel); }
 
   const std::string& channel() const override { return system_profile_.channel(); }
 

@@ -8,6 +8,7 @@ group("tests") {
     "algorithms:tests",
     "bin:tests",
     "lib:tests",
+    "pb:tests",
     "local_aggregation:tests",
     "local_aggregation_1.1:tests",
     "logger:tests",
