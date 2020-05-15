@@ -60,7 +60,7 @@ class TestAggregationProcedure : public ::testing::Test {
       ReportAggregate* aggregate) {
     auto secret = system_data::ClientSecret::GenerateNewSecret();
     system_data::SystemData system_data("", "", ReleaseStage::GA);
-    MetadataBuilder metadata_builder(&system_data);
+    MetadataBuilder metadata_builder(&system_data, "", nullptr);
     logger::Encoder encoder(secret, &metadata_builder);
 
     return procedure->GenerateObservations(info, &encoder, aggregate);
