@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "src/lib/util/clock.h"
+#include "src/lib/util/datetime_util.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
 #include "src/logger/project_context_factory.h"
 #include "src/pb/metadata_builder.h"
@@ -20,8 +21,9 @@ LocalAggregation::LocalAggregation(
     MetadataBuilder *metadata_builder, util::FileSystem *fs, const logger::Encoder *encoder,
     const logger::ObservationWriter *observation_writer)
     : aggregate_storage_(cfg.local_aggregate_store_dir, fs, global_project_context_factory),
+      metadata_builder_(metadata_builder),
       observation_generator_(&aggregate_storage_, encoder, global_project_context_factory,
-                             metadata_builder, observation_writer) {}
+                             metadata_builder_, observation_writer) {}
 
 util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record) {
   auto aggregate = aggregate_storage_.GetMetricAggregate(
@@ -32,8 +34,21 @@ util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record)
     return util::Status(util::StatusCode::NOT_FOUND, "Unable to get MetricAggregate");
   }
 
+  if (!system_clock_) {
+    return util::Status(util::StatusCode::INTERNAL, "No system clock. Cannot store event");
+  }
+
+  auto current_time_t = std::chrono::system_clock::to_time_t(system_clock_->now());
+
   AggregationProcedure::TimeInfo time_info;
+  time_info.day_index =
+      util::TimeToDayIndex(current_time_t, event_record.metric()->time_zone_policy());
+  time_info.hour_index =
+      util::TimeToHourIndex(current_time_t, event_record.metric()->time_zone_policy());
+
   for (auto &report : event_record.metric()->reports()) {
+    metadata_builder_->SnapshotSystemData(*event_record.metric(), report);
+
     auto procedure = AggregationProcedure::Get(*event_record.metric(), report);
     if (procedure) {
       procedure->UpdateAggregate(time_info, event_record,
@@ -48,6 +63,8 @@ util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record)
 
 void LocalAggregation::Start(std::unique_ptr<util::SystemClockInterface> clock) {
   system_clock_ = std::move(clock);
+
+  metadata_builder_->SetClock(system_clock_.get());
   observation_generator_.Start(system_clock_.get());
 }
 
