@@ -25,8 +25,9 @@ LocalAggregation::LocalAggregation(
     const logger::ObservationWriter *observation_writer)
     : aggregate_storage_(std::make_unique<ImmediateLocalAggregateStorage>(
           cfg.local_aggregate_store_dir, fs, global_project_context_factory)),
+      metadata_builder_(metadata_builder),
       observation_generator_(aggregate_storage_.get(), encoder, global_project_context_factory,
-                             metadata_builder, observation_writer) {}
+                             metadata_builder_, observation_writer) {}
 
 util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record) {
   CB_ASSIGN_OR_RETURN(
@@ -36,6 +37,10 @@ util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record)
           event_record.project_context()->project().project_id(), event_record.metric()->id()));
 
   for (const auto &report : event_record.metric()->reports()) {
+    metadata_builder_->SnapshotSystemData(event_record.metric()->time_zone_policy(),
+                                          event_record.event()->day_index(),
+                                          event_record.event()->hour_id());
+
     auto procedure = AggregationProcedure::Get(*event_record.metric(), report);
     if (procedure) {
       google::protobuf::Map<uint32_t, ReportAggregate> *by_report_id =
@@ -50,6 +55,7 @@ util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record)
 
 void LocalAggregation::Start(std::unique_ptr<util::SystemClockInterface> clock) {
   system_clock_ = std::move(clock);
+
   observation_generator_.Start(system_clock_.get());
 }
 
