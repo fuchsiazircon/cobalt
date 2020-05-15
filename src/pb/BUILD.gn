@@ -40,6 +40,8 @@ source_set("metadata_builder") {
   deps = [
     ":pb",
     "$cobalt_root/src/logger:project_context",
+    "$cobalt_root/src/lib/util:datetime_util",
+    "$cobalt_root/src/lib/util:clock",
     "$cobalt_root/src/system_data",
   ]
 }

@@ -787,6 +787,25 @@ message ReportDefinition {
   // This field is implementation-specific. If omitted Cobalt will use its
   // default settings to determine the location of the exported report.
   string export_location_override = 102;
+
+  // Declares the policy to be used for selecting the SystemProfile.
+  SystemProfileSelectionPolicy system_profile_selection = 103;
+}
+
+// A specification for SystemProfile selection policy.
+enum SystemProfileSelectionPolicy {
+  // The default implementation. May change without notice.
+  SELECT_DEFAULT = 0;
+
+  // Always use the first SystemProfile seen in the aggregation_window.
+  SELECT_FIRST = 1;
+
+  // Always use the last SystemProfile seen in the aggregation_window.
+  SELECT_LAST = 2;
+
+  // Use the most common SystemProfile (filtered by system_profile_field) seen in the
+  // aggregation_window.
+  SELECT_MOST_COMMON = 3;
 }
 
 message DifferentialPrivacyConfig {
