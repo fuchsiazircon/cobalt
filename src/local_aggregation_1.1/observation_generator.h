@@ -43,13 +43,13 @@ class ObservationGenerator {
 
   // Start begins the background thread to generate observations on a fixed schedule. This method
   // should only be called once when the system clock has become accurate.
-  void Start(std::unique_ptr<util::SystemClockInterface> clock);
+  void Start(util::SystemClockInterface* clock);
 
   // ShutDown halts the background thread, allowing the ObservationGenerator to be destroyed.
   void ShutDown();
 
  private:
-  void Run(std::unique_ptr<util::SystemClockInterface> clock);
+  void Run(util::SystemClockInterface* clock);
 
   // GenerateObservations iterates through all of the metrics/reports in the global registry and
   // attempts to generate observations for them. Any generated observations will be written to the
