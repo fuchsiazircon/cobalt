@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "src/lib/util/datetime_util.h"
+#include "src/lib/util/testing/test_with_files.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
 #include "src/local_aggregation_1.1/testing/test_registry.cb.h"
 #include "src/logger/project_context.h"
@@ -18,9 +19,11 @@
 namespace cobalt::local_aggregation {
 
 // TODO(fxbug.dev/53769): Merge with TestAggregationProcedure.
-class AtLeastOnceAggregationProcedureTest : public testing::Test {
+class AtLeastOnceAggregationProcedureTest : public util::testing::TestWithFiles {
  protected:
   void SetUp() override {
+    MakeTestFolder();
+
     project_context_factory_ =
         logger::ProjectContextFactory::CreateFromCobaltRegistryBase64(kCobaltRegistryBase64);
 
@@ -49,10 +52,10 @@ class AtLeastOnceAggregationProcedureTest : public testing::Test {
     return metric->reports(report_index);
   }
 
-  static logger::Encoder GetEncoder() {
+  logger::Encoder GetEncoder() {
     auto secret = system_data::ClientSecret::GenerateNewSecret();
     system_data::SystemData system_data("", "", ReleaseStage::GA);
-    MetadataBuilder metadata_builder(&system_data);
+    MetadataBuilder metadata_builder(&system_data, system_data_cache_path(), fs());
     return logger::Encoder(secret, &metadata_builder);
   }
 
