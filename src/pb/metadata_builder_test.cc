@@ -4,16 +4,28 @@
 
 #include "src/pb/metadata_builder.h"
 
+#include <chrono>
+
+#include "absl/strings/str_cat.h"
+#include "src/lib/util/clock.h"
+#include "src/lib/util/datetime_util.h"
+#include "src/lib/util/posix_file_system.h"
+#include "src/lib/util/testing/test_with_files.h"
 #include "src/logger/project_context.h"
+#include "src/logging.h"
 #include "src/registry/metric_definition.pb.h"
+#include "src/registry/report_definition.pb.h"
 #include "src/system_data/fake_system_data.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
 
 namespace cobalt {
 
-TEST(MetadataBuilder, FiltersAsExpected) {
+class MetadataBuilderTest : public util::testing::TestWithFiles {};
+
+TEST_F(MetadataBuilderTest, FiltersAsExpected) {
+  util::PosixFileSystem fs;
   system_data::FakeSystemData system_data;
-  MetadataBuilder builder(&system_data);
+  MetadataBuilder builder(&system_data, system_data_cache_path(), &fs);
 
   const auto kCustomerId = 12;
   const auto kProjectId = 34;
@@ -35,7 +47,7 @@ TEST(MetadataBuilder, FiltersAsExpected) {
   report.add_system_profile_field(SystemProfileField::CHANNEL);
 
   logger::MetricRef metric_ref(&proj, &metric);
-  auto metadata = builder.Build(metric_ref, report, 0);
+  auto metadata = builder.Build(metric_ref, report, 0, 0);
   ASSERT_EQ(metadata->customer_id(), kCustomerId);
   ASSERT_EQ(metadata->project_id(), kProjectId);
   ASSERT_EQ(metadata->metric_id(), kMetricId);
@@ -50,6 +62,38 @@ TEST(MetadataBuilder, FiltersAsExpected) {
   ASSERT_NE(metadata->system_profile().os(), system_data.system_profile().os());
   ASSERT_NE(metadata->system_profile().arch(), system_data.system_profile().arch());
   ASSERT_NE(metadata->system_profile().realm(), system_data.system_profile().realm());
+}
+
+TEST_F(MetadataBuilderTest, CollectsAsExpected) {
+  util::PosixFileSystem fs;
+  system_data::FakeSystemData system_data;
+  MetadataBuilder builder(&system_data, system_data_cache_path(), &fs);
+
+  Project proj;
+  MetricDefinition metric;
+  metric.set_time_zone_policy(MetricDefinition::UTC);
+  ReportDefinition report;
+  report.set_system_profile_selection(SystemProfileSelectionPolicy::SELECT_FIRST);
+  report.set_local_aggregation_period(WindowSize::WINDOW_1_DAY);
+  report.add_system_profile_field(SystemProfileField::SYSTEM_VERSION);
+  for (int i = 0; i < 24 * 7; i++) {
+    system_data.SetVersion(absl::StrCat("Version ", i + 1));
+    builder.SnapshotSystemData(MetricDefinition::UTC, i / 24, i * 2);
+  }
+
+  logger::MetricRef metric_ref(&proj, &metric);
+  auto metadata = builder.Build(metric_ref, report, 0, 0);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 1");
+
+  metadata = builder.Build(metric_ref, report, 1, 49);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 25");
+
+  metadata = builder.Build(metric_ref, report, 2, 97);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 49");
+
+  report.set_local_aggregation_period(WindowSize::WINDOW_7_DAYS);
+  metadata = builder.Build(metric_ref, report, 6, 289);
+  EXPECT_EQ(metadata->system_profile().system_version(), "Version 1");
 }
 
 }  // namespace cobalt
