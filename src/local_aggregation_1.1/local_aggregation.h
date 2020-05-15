@@ -15,6 +15,7 @@
 #include "src/logger/event_record.h"
 #include "src/logger/observation_writer.h"
 #include "src/logger/project_context_factory.h"
+#include "src/pb/metadata_builder.h"
 #include "src/public/cobalt_config.h"
 #include "src/system_data/system_data.h"
 
@@ -74,6 +75,7 @@ class LocalAggregation {
 
  private:
   std::unique_ptr<LocalAggregateStorage> aggregate_storage_;
+  MetadataBuilder *metadata_builder_;
   ObservationGenerator observation_generator_;
   std::unique_ptr<util::SystemClockInterface> system_clock_;
   bool is_disabled_ = false;
