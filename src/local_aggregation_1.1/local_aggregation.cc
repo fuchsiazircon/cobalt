@@ -26,8 +26,9 @@ LocalAggregation::LocalAggregation(
     : aggregate_storage_(LocalAggregateStorage::New(cfg.local_aggregate_store_strategy,
                                                     cfg.local_aggregate_store_dir, fs,
                                                     global_project_context_factory)),
+      metadata_builder_(metadata_builder),
       observation_generator_(aggregate_storage_.get(), encoder, global_project_context_factory,
-                             metadata_builder, observation_writer,
+                             metadata_builder_, observation_writer,
                              logger::PrivacyEncoder::MakeSecurePrivacyEncoder()) {}
 
 util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record) {
@@ -38,6 +39,10 @@ util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record)
           event_record.project_context()->project().project_id(), event_record.metric()->id()));
 
   for (const auto &report : event_record.metric()->reports()) {
+    metadata_builder_->SnapshotSystemData(event_record.metric()->time_zone_policy(),
+                                          event_record.event()->day_index(),
+                                          event_record.event()->hour_id());
+
     auto procedure = AggregationProcedure::Get(*event_record.metric(), report);
     if (procedure) {
       google::protobuf::Map<uint32_t, ReportAggregate> *by_report_id =
