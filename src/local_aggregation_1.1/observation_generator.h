@@ -38,18 +38,18 @@ class ObservationGenerator {
   // |observation_writer|: Used for writing generated observations to observation storage.
   ObservationGenerator(LocalAggregateStorage* aggregate_storage, const logger::Encoder* encoder,
                        const logger::ProjectContextFactory* global_project_context_factory,
-                       const system_data::SystemDataInterface* system_data,
+                       MetadataBuilder* metadata_builder,
                        const logger::ObservationWriter* observation_writer);
 
   // Start begins the background thread to generate observations on a fixed schedule. This method
   // should only be called once when the system clock has become accurate.
-  void Start(std::unique_ptr<util::SystemClockInterface> clock);
+  void Start(util::SystemClockInterface* clock);
 
   // ShutDown halts the background thread, allowing the ObservationGenerator to be destroyed.
   void ShutDown();
 
  private:
-  void Run(std::unique_ptr<util::SystemClockInterface> clock);
+  void Run(util::SystemClockInterface* clock);
 
   // GenerateObservations iterates through all of the metrics/reports in the global registry and
   // attempts to generate observations for them. Any generated observations will be written to the
@@ -60,7 +60,7 @@ class ObservationGenerator {
   LocalAggregateStorage* aggregate_storage_;
   const logger::Encoder* encoder_;
   const logger::ProjectContextFactory* global_project_context_factory_;
-  MetadataBuilder metadata_builder_;
+  MetadataBuilder* metadata_builder_;
   const logger::ObservationWriter* observation_writer_;
   std::unique_ptr<util::SteadyClockInterface> steady_clock_;
   std::chrono::steady_clock::time_point next_generate_obs_;
