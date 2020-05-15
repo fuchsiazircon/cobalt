@@ -87,7 +87,8 @@ class EventLoggersTest : public util::testing::TestWithFiles {
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
-    metadata_builder_ = std::make_unique<MetadataBuilder>(system_data_.get());
+    metadata_builder_ =
+        std::make_unique<MetadataBuilder>(system_data_.get(), system_data_cache_path(), fs());
     encoder_ =
         std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
     CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
@@ -1323,7 +1324,8 @@ class EventLoggersAddEventTest : public util::testing::TestWithFiles {
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
-    metadata_builder_ = std::make_unique<MetadataBuilder>(system_data_.get());
+    metadata_builder_ =
+        std::make_unique<MetadataBuilder>(system_data_.get(), system_data_cache_path(), fs());
     encoder_ =
         std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
     project_context_ = GetTestProject(testing::per_device_histogram::kCobaltRegistryBase64);
