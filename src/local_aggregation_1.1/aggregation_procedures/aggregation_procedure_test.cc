@@ -50,7 +50,7 @@ TEST(CountAggregationProcedure, Works) {
   AggregationProcedure::TimeInfo info;
   auto secret = system_data::ClientSecret::GenerateNewSecret();
   system_data::SystemData system_data("", "", ReleaseStage::GA);
-  MetadataBuilder metadata_builder(&system_data);
+  MetadataBuilder metadata_builder(&system_data, "", nullptr);
   logger::Encoder encoder(secret, &metadata_builder);
   auto observation_or = procedure->MaybeGenerateObservation(info, &encoder, &aggregate);
   ASSERT_TRUE(observation_or.ok());
