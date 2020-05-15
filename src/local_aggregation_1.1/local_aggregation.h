@@ -13,6 +13,7 @@
 #include "src/logger/event_record.h"
 #include "src/logger/observation_writer.h"
 #include "src/logger/project_context_factory.h"
+#include "src/pb/metadata_builder.h"
 #include "src/public/cobalt_config.h"
 #include "src/system_data/system_data.h"
 
@@ -32,7 +33,7 @@ class LocalAggregation {
   // |observation_writer|: An implementation of the ObservationWriter interface.
   LocalAggregation(const CobaltConfig &cfg,
                    const logger::ProjectContextFactory *global_project_context_factory,
-                   const system_data::SystemDataInterface *system_data, util::FileSystem *fs,
+                   MetadataBuilder *metadata_builder, util::FileSystem *fs,
                    const logger::Encoder *encoder,
                    const logger::ObservationWriter *observation_writer);
 
@@ -48,7 +49,9 @@ class LocalAggregation {
 
  private:
   LocalAggregateStorage aggregate_storage_;
+  MetadataBuilder *metadata_builder_;
   ObservationGenerator observation_generator_;
+  std::unique_ptr<util::SystemClockInterface> system_clock_;
 };
 
 }  // namespace cobalt::local_aggregation
