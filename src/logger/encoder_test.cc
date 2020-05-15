@@ -11,6 +11,7 @@
 
 #include <google/protobuf/repeated_field.h>
 
+#include "src/lib/util/testing/test_with_files.h"
 #include "src/local_aggregation/aggregation_utils.h"
 #include "src/logger/project_context.h"
 #include "src/logger/project_context_factory.h"
@@ -99,7 +100,7 @@ void CheckResult(const Encoder::Result& result, uint32_t expected_metric_id,
 
 }  // namespace
 
-class EncoderTest : public ::testing::Test {
+class EncoderTest : public util::testing::TestWithFiles {
  protected:
   void SetUp() override {
     auto cobalt_registry = std::make_unique<CobaltRegistry>();
@@ -108,7 +109,10 @@ class EncoderTest : public ::testing::Test {
     ASSERT_TRUE(project_context_factory.is_single_project());
     project_context_ = project_context_factory.TakeSingleProjectContext();
     system_data_ = std::make_unique<FakeSystemData>();
-    encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), system_data_.get());
+    metadata_builder_ =
+        std::make_unique<MetadataBuilder>(system_data_.get(), system_data_cache_path(), fs());
+    encoder_ =
+        std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
   }
 
   std::pair<const MetricDefinition*, const ReportDefinition*> GetMetricAndReport(
@@ -126,6 +130,7 @@ class EncoderTest : public ::testing::Test {
     return {metric, report};
   }
 
+  std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<ProjectContext> project_context_;
 
@@ -325,7 +330,8 @@ TEST_F(EncoderTest, EncodeUniqueActivesObservation) {
   CheckResult(result_inactive, kExpectedMetricId, kDeviceBootsDeviceBootsUniqueDevicesReportId,
               kDayIndex);
   // In the SystemProfile only the OS and ARCH should be set.
-  CheckSystemProfile(result_inactive, SystemProfile::FUCHSIA, SystemProfile::ARM_64, "", "", "", "");
+  CheckSystemProfile(result_inactive, SystemProfile::FUCHSIA, SystemProfile::ARM_64, "", "", "",
+                     "");
   ASSERT_TRUE(result_inactive.observation->has_unique_actives());
   auto inactive_obs = result_inactive.observation->unique_actives();
   ASSERT_EQ(OnDeviceAggregationWindow::kHours, inactive_obs.aggregation_window().units_case());
