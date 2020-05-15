@@ -4,11 +4,31 @@
 
 #include "src/pb/metadata_builder.h"
 
+#include <chrono>
+
+#include "src/lib/util/clock.h"
+#include "src/lib/util/datetime_util.h"
+#include "src/pb/system_data_history.pb.h"
+#include "src/registry/metric_definition.pb.h"
+#include "src/registry/report_definition.pb.h"
+#include "src/registry/window_size.pb.h"
+
 namespace cobalt {
+
+std::optional<const SystemProfile*> GetFirstProfile(
+    uint32_t index, const google::protobuf::Map<uint32_t, SeenProfiles>& seen_profiles) {
+  auto snapshot_map = seen_profiles.find(index);
+  if (snapshot_map != seen_profiles.end()) {
+    return &snapshot_map->second.first();
+  }
+
+  return std::nullopt;
+}
 
 std::unique_ptr<ObservationMetadata> MetadataBuilder::Build(const logger::MetricRef& metric,
                                                             const ReportDefinition& report,
-                                                            uint32_t day_index) const {
+                                                            uint32_t day_index,
+                                                            uint32_t hour_id) const {
   auto metadata = std::make_unique<ObservationMetadata>();
 
   metadata->set_customer_id(metric.project().customer_id());
@@ -17,36 +37,137 @@ std::unique_ptr<ObservationMetadata> MetadataBuilder::Build(const logger::Metric
   metadata->set_report_id(report.id());
   metadata->set_day_index(day_index);
 
-  if (system_data_) {
-    const auto& profile = system_data_->system_profile();
-    for (const auto& field : report.system_profile_field()) {
-      switch (field) {
-        case SystemProfileField::OS:
-          metadata->mutable_system_profile()->set_os(profile.os());
+  switch (report.system_profile_selection()) {
+    case SystemProfileSelectionPolicy::SELECT_FIRST: {
+      std::optional<const SystemProfile*> profile = std::nullopt;
+      switch (report.report_type()) {
+        case ReportDefinition::FLEETWIDE_OCCURRENCE_COUNTS:
+        case ReportDefinition::HOURLY_VALUE_NUMERIC_STATS:
+        case ReportDefinition::STRING_HISTOGRAMS:
+          // Hourly Metrics
+          switch (metric.metric_definition()->time_zone_policy()) {
+            case MetricDefinition::LOCAL:
+              profile = GetFirstProfile(hour_id, system_profile_history_.hourly_local());
+              break;
+            case MetricDefinition::UTC:
+            default:
+              profile = GetFirstProfile(hour_id, system_profile_history_.hourly_utc());
+              break;
+          }
           break;
-        case SystemProfileField::ARCH:
-          metadata->mutable_system_profile()->set_arch(profile.arch());
-          break;
-        case SystemProfileField::BOARD_NAME:
-          metadata->mutable_system_profile()->set_board_name(profile.board_name());
-          break;
-        case SystemProfileField::PRODUCT_NAME:
-          metadata->mutable_system_profile()->set_product_name(profile.product_name());
-          break;
-        case SystemProfileField::SYSTEM_VERSION:
-          metadata->mutable_system_profile()->set_system_version(profile.system_version());
-          break;
-        case SystemProfileField::CHANNEL:
-          metadata->mutable_system_profile()->set_channel(profile.channel());
-          break;
-        case SystemProfileField::REALM:
-          metadata->mutable_system_profile()->set_realm(profile.realm());
-          break;
+        default:
+          // Non-hourly
+          auto selected_day_index = day_index;
+          switch (report.local_aggregation_period()) {
+            case WindowSize::WINDOW_1_DAY:
+            case WindowSize::WINDOW_7_DAYS:
+            case WindowSize::WINDOW_30_DAYS:
+              selected_day_index -= report.local_aggregation_period() - 1;
+            default:
+              // Assume it's the same day
+              break;
+          }
+          switch (metric.metric_definition()->time_zone_policy()) {
+            case MetricDefinition::LOCAL:
+              profile = GetFirstProfile(selected_day_index, system_profile_history_.daily_local());
+              break;
+            case MetricDefinition::UTC:
+            default:
+              profile = GetFirstProfile(selected_day_index, system_profile_history_.daily_utc());
+              break;
+          }
       }
-    }
+      if (profile) {
+        FilteredSystemProfile(report, *profile.value(), metadata->mutable_system_profile());
+      } else {
+        // No snapshots made (problem?)
+        FilteredSystemProfile(report, metadata->mutable_system_profile());
+      }
+    } break;
+    case SystemProfileSelectionPolicy::SELECT_LAST:
+    case SystemProfileSelectionPolicy::SELECT_DEFAULT:
+    default:
+      FilteredSystemProfile(report, metadata->mutable_system_profile());
+      break;
   }
 
   return metadata;
+}  // namespace cobalt
+
+void MetadataBuilder::FilteredSystemProfile(const ReportDefinition& report,
+                                            SystemProfile* profile_out) const {
+  if (system_data_) {
+    FilteredSystemProfile(report, system_data_->system_profile(), profile_out);
+  }
 }
+
+void MetadataBuilder::FilteredSystemProfile(const ReportDefinition& report,
+                                            const SystemProfile& profile_in,
+                                            SystemProfile* profile_out) {
+  for (const auto& field : report.system_profile_field()) {
+    switch (field) {
+      case SystemProfileField::OS:
+        profile_out->set_os(profile_in.os());
+        break;
+      case SystemProfileField::ARCH:
+        profile_out->set_arch(profile_in.arch());
+        break;
+      case SystemProfileField::BOARD_NAME:
+        profile_out->set_board_name(profile_in.board_name());
+        break;
+      case SystemProfileField::PRODUCT_NAME:
+        profile_out->set_product_name(profile_in.product_name());
+        break;
+      case SystemProfileField::SYSTEM_VERSION:
+        profile_out->set_system_version(profile_in.system_version());
+        break;
+      case SystemProfileField::CHANNEL:
+        profile_out->set_channel(profile_in.channel());
+        break;
+      case SystemProfileField::REALM:
+        profile_out->set_realm(profile_in.realm());
+        break;
+    }
+  }
+}
+
+bool AddProfile(uint32_t index, google::protobuf::Map<uint32_t, SeenProfiles>* map,
+                const SystemProfile& profile) {
+  if (map->find(index) == map->end()) {
+    (*map)[index].mutable_first()->CopyFrom(profile);
+    return true;
+  }
+  return false;
+}
+
+void MetadataBuilder::SnapshotSystemData(MetricDefinition::TimeZonePolicy time_zone,
+                                         uint32_t day_index, uint32_t hour_id) {
+  SystemProfile profile;
+  if (system_data_) {
+    profile.CopyFrom(system_data_->system_profile());
+  }
+
+  bool history_changed = false;
+
+  switch (time_zone) {
+    case MetricDefinition::LOCAL:
+      history_changed =
+          AddProfile(day_index, system_profile_history_.mutable_daily_local(), profile) ||
+          AddProfile(hour_id, system_profile_history_.mutable_hourly_local(), profile);
+      break;
+    case MetricDefinition::UTC:
+    default:
+      history_changed =
+          AddProfile(day_index, system_profile_history_.mutable_daily_utc(), profile) ||
+          AddProfile(hour_id, system_profile_history_.mutable_hourly_utc(), profile);
+      break;
+  }
+
+  if (history_changed) {
+    WriteHistory();
+  }
+}
+
+void MetadataBuilder::WriteHistory() { history_store_.Write(system_profile_history_); }
 
 }  // namespace cobalt
