@@ -52,7 +52,8 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
  private:
   void SetUp() override {
     TestWithFiles::SetUp();
-    metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_);
+    metadata_builder_ =
+        std::make_unique<MetadataBuilder>(&system_data_, system_data_cache_path(), fs());
     encoder_ = std::make_unique<logger::Encoder>(system_data::ClientSecret::GenerateNewSecret(),
                                                  metadata_builder_.get());
   }
