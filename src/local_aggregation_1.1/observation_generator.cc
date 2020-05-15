@@ -128,7 +128,8 @@ util::Status ObservationGenerator::InnerGenerateObservations(AggregationProcedur
                                                       time_info, encoder_, report_aggregate));
 
             auto status = observation_writer_->WriteObservation(
-                *observation, metadata_builder_->Build(metric_ref, report, time_info.day_index));
+                *observation, metadata_builder_->Build(metric_ref, report, time_info.day_index,
+                                                       time_info.hour_id));
             if (status != logger::kOK) {
               return util::Status(util::StatusCode::INTERNAL,
                                   absl::StrCat("Unable to write observation: ", status));
