@@ -53,7 +53,7 @@ TEST(CountAggregationProcedure, Works) {
 
   auto secret = system_data::ClientSecret::GenerateNewSecret();
   system_data::SystemData system_data("", "", ReleaseStage::GA);
-  MetadataBuilder metadata_builder(&system_data);
+  MetadataBuilder metadata_builder(&system_data, "", nullptr);
   logger::Encoder encoder(secret, &metadata_builder);
   auto observations_by_day_or = procedure->GenerateObservations(info, &encoder, &aggregate);
   ASSERT_TRUE(observations_by_day_or.ok());
