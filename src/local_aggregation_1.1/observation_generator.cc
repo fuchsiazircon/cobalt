@@ -140,7 +140,8 @@ util::Status ObservationGenerator::GenerateObservationsOnce(AggregationProcedure
 
             for (const auto& observation : observations) {
               auto status = observation_writer_->WriteObservation(
-                  *observation, metadata_builder_->Build(metric_ref, report, time_info.day_index));
+                  *observation, metadata_builder_->Build(metric_ref, report, time_info.day_index,
+                                                         time_info.hour_id));
               if (status != logger::kOK) {
                 return util::Status(util::StatusCode::INTERNAL,
                                     absl::StrCat("Unable to write observation: ", status));
@@ -155,6 +156,9 @@ util::Status ObservationGenerator::GenerateObservationsOnce(AggregationProcedure
       aggregate.Save();
     }
   }
+
+  metadata_builder_->CleanupBefore(utc.day_index - WindowSize_MAX, local.day_index - WindowSize_MAX,
+                                   utc.hour_id, local.hour_id);
 
   return util::Status::OK;
 }
