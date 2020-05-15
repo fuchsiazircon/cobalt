@@ -32,11 +32,10 @@ ObservationGenerator::ObservationGenerator(
       steady_clock_(new util::SteadyClock()),
       generate_obs_interval_(kDefaultGenerateObsInterval) {}
 
-void ObservationGenerator::Start(std::unique_ptr<util::SystemClockInterface> clock) {
+void ObservationGenerator::Start(util::SystemClockInterface* clock) {
   auto locked = protected_fields_.lock();
   locked->shut_down = false;
-  worker_thread_ =
-      std::thread([this, clock = std::move(clock)]() mutable { this->Run(std::move(clock)); });
+  worker_thread_ = std::thread([this, clock]() mutable { this->Run(clock); });
 }
 
 void ObservationGenerator::ShutDown() {
@@ -52,7 +51,7 @@ void ObservationGenerator::ShutDown() {
   }
 }
 
-void ObservationGenerator::Run(std::unique_ptr<util::SystemClockInterface> clock) {
+void ObservationGenerator::Run(util::SystemClockInterface* clock) {
   auto start_time = steady_clock_->now();
   // Schedule Observation generation to happen now.
   next_generate_obs_ = start_time;
