@@ -21,8 +21,9 @@ LocalAggregation::LocalAggregation(
     MetadataBuilder *metadata_builder, util::FileSystem *fs, const logger::Encoder *encoder,
     const logger::ObservationWriter *observation_writer)
     : aggregate_storage_(cfg.local_aggregate_store_dir, fs, global_project_context_factory),
+      metadata_builder_(metadata_builder),
       observation_generator_(&aggregate_storage_, encoder, global_project_context_factory,
-                             metadata_builder, observation_writer) {}
+                             metadata_builder_, observation_writer) {}
 
 util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record) {
   auto *aggregate = aggregate_storage_.GetMetricAggregate(
@@ -34,6 +35,10 @@ util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record)
   }
 
   for (auto &report : event_record.metric()->reports()) {
+    metadata_builder_->SnapshotSystemData(event_record.metric()->time_zone_policy(),
+                                          event_record.event()->day_index(),
+                                          event_record.event()->hour_id());
+
     auto procedure = AggregationProcedure::Get(*event_record.metric(), report);
     if (procedure) {
       procedure->UpdateAggregate(event_record, &aggregate->mutable_by_report_id()->at(report.id()));
@@ -47,6 +52,7 @@ util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record)
 
 void LocalAggregation::Start(std::unique_ptr<util::SystemClockInterface> clock) {
   system_clock_ = std::move(clock);
+
   observation_generator_.Start(system_clock_.get());
 }
 
