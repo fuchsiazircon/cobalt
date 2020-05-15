@@ -37,9 +37,26 @@ source_set("metadata_builder") {
     "metadata_builder.cc",
     "metadata_builder.h",
   ]
+  public_deps = [ ":pb" ]
   deps = [
-    ":pb",
+    "$cobalt_root/src/lib/util:clock",
+    "$cobalt_root/src/lib/util:datetime_util",
     "$cobalt_root/src/logger:project_context",
     "$cobalt_root/src/system_data",
+  ]
+}
+
+source_set("tests") {
+  testonly = true
+  sources = [ "metadata_builder_test.cc" ]
+  deps = [
+    ":metadata_builder",
+    ":pb",
+    "$cobalt_root/src:logging",
+    "$cobalt_root/src/lib/util:clock",
+    "$cobalt_root/src/lib/util:datetime_util",
+    "$cobalt_root/src/system_data:fake_system_data",
+    "//third_party/abseil-cpp/absl/strings",
+    "//third_party/googletest:gtest",
   ]
 }
