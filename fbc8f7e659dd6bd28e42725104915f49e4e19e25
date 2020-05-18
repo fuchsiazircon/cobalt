@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a378455b_c0168309",
+        "filename": "src/logger/encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-18T19:32:11Z",
+      "side": 1,
+      "message": "Oops, good catch.",
+      "revId": "fbc8f7e659dd6bd28e42725104915f49e4e19e25",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05ff3c3b_9781fab2",
+        "filename": "src/logger/encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-18T19:32:11Z",
+      "side": 1,
+      "message": "I know this isn\u0027t your code, but perhaps this shouldn\u0027t be a standalone function since it\u0027s only called once. I feel like you should just delete this function and move this check to the one place it\u0027s actually used.",
+      "revId": "fbc8f7e659dd6bd28e42725104915f49e4e19e25",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
