@@ -20,20 +20,22 @@ class FakeSystemData : public SystemDataInterface {
     system_profile_.set_arch(SystemProfile::ARM_64);
     system_profile_.set_board_name("Testing Board");
     system_profile_.set_product_name("Testing Product");
-    system_profile_.set_channel("<unset>");
+    system_profile_.set_channel("Testing Channel");
+    system_profile_.set_realm("Testing Realm");
   }
 
   const SystemProfile& system_profile() const override { return system_profile_; }
 
   void SetExperimentState(std::vector<Experiment> experiments) override {
     experiments_ = std::move(experiments);
+          std::cout << "OS\n";
   }
 
   const std::vector<Experiment>& experiments() const override { return experiments_; }
 
   void SetChannel(const std::string& channel) override { system_profile_.set_channel(channel); };
 
-  void SetRealm(const std::string& channel) override { system_profile_.set_realm(channel); };
+  void SetRealm(const std::string& realm) override { system_profile_.set_realm(realm); };
 
   const std::string& channel() const override { return system_profile_.channel(); }
 
