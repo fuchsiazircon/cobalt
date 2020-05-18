@@ -276,25 +276,32 @@ Encoder::Result Encoder::MakeObservation(MetricRef metric, const ReportDefinitio
     for (const auto& field : report->system_profile_field()) {
       switch (field) {
         case SystemProfileField::OS:
+          std::cout << "OS\n";
           metadata->mutable_system_profile()->set_os(profile.os());
           break;
         case SystemProfileField::ARCH:
+          std::cout << "ARCH\n";
           metadata->mutable_system_profile()->set_arch(profile.arch());
           break;
         case SystemProfileField::BOARD_NAME:
+          std::cout << "BOARD\n";
           metadata->mutable_system_profile()->set_board_name(profile.board_name());
           break;
         case SystemProfileField::PRODUCT_NAME:
+          std::cout << "PRODUCT\n";
           metadata->mutable_system_profile()->set_product_name(profile.product_name());
           break;
         case SystemProfileField::SYSTEM_VERSION:
+          std::cout << "SYSTEM\n";
           metadata->mutable_system_profile()->set_system_version(profile.system_version());
           break;
         case SystemProfileField::CHANNEL:
+          std::cout << "CHANNEL\n";
           metadata->mutable_system_profile()->set_channel(profile.channel());
           break;
         case SystemProfileField::REALM:
-          metadata->mutable_system_profile()->set_realm(profile.channel());
+          std::cout << "REALM\n";
+          metadata->mutable_system_profile()->set_realm(profile.realm());
           break;
       }
     }
