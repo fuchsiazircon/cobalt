@@ -92,6 +92,10 @@ def _setup(args):
   subprocess.check_call(['./setup.sh'])
 
 
+def _unsetup(args):
+  subprocess.check_call(['git', 'submodule', 'deinit', '--all', '-f'])
+
+
 def _update_config(args):
   savedDir = os.getcwd()
   try:
@@ -607,6 +611,13 @@ def main():
   sub_parser = subparsers.add_parser(
       'setup', parents=[parent_parser], help='Sets up the build environment.')
   sub_parser.set_defaults(func=_setup)
+
+  ########################################################
+  # unsetup command
+  ########################################################
+  sub_parser = subparsers.add_parser(
+      'unsetup', parents=[parent_parser], help='Removes the build environment customization.')
+  sub_parser.set_defaults(func=_unsetup)
 
   ########################################################
   # update_config command
