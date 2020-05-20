@@ -479,3 +479,61 @@ func TestHistogramReportsHaveIntBuckets(t *testing.T) {
 		t.Errorf("Accepted INT_RANGE_HISTOGRAM report with an invalid exponential step_multiplier in the metric: %v", err)
 	}
 }
+
+func TestValidateHasNoCobalt11OnlyFields(t *testing.T) {
+	r := config.ReportDefinition{
+		PrivacyLevel: config.ReportDefinition_NO_ADDED_PRIVACY,
+	}
+
+	if err := validateHasNoCobalt11OnlyFields(r); err == nil {
+		t.Errorf("Accepted non-Cobalt 1.1 report with privacy_level set.")
+	}
+
+	r = config.ReportDefinition{
+		MinValue: 10,
+	}
+
+	if err := validateHasNoCobalt11OnlyFields(r); err == nil {
+		t.Errorf("Accepted non-Cobalt 1.1 report with min_value set.")
+	}
+
+	r = config.ReportDefinition{
+		MaxValue: 10,
+	}
+
+	if err := validateHasNoCobalt11OnlyFields(r); err == nil {
+		t.Errorf("Accepted non-Cobalt 1.1 report with max_value set.")
+	}
+
+	r = config.ReportDefinition{
+		MaxCount: 10,
+	}
+
+	if err := validateHasNoCobalt11OnlyFields(r); err == nil {
+		t.Errorf("Accepted non-Cobalt 1.1 report with max_count set.")
+	}
+
+	r = config.ReportDefinition{
+		LocalAggregationProcedure: config.ReportDefinition_MEAN,
+	}
+
+	if err := validateHasNoCobalt11OnlyFields(r); err == nil {
+		t.Errorf("Accepted non-Cobalt 1.1 report with local_aggregation_procedure set.")
+	}
+
+	r = config.ReportDefinition{
+		LocalAggregationProcedurePercentileN: 2,
+	}
+
+	if err := validateHasNoCobalt11OnlyFields(r); err == nil {
+		t.Errorf("Accepted non-Cobalt 1.1 report with local_aggregation_procedure_percentile_n set.")
+	}
+
+	r = config.ReportDefinition{
+		LocalAggregationPeriod: config.WindowSize_WINDOW_1_DAY,
+	}
+
+	if err := validateHasNoCobalt11OnlyFields(r); err == nil {
+		t.Errorf("Accepted non-Cobalt 1.1 report with local_aggregation_period set.")
+	}
+}

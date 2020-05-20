@@ -75,6 +75,28 @@ var allowedReportTypes = map[config.MetricDefinition_MetricType]map[config.Repor
 	},
 }
 
+// Report types introduced in Cobalt 1.1.
+var cobalt11ReportTypesSet = map[config.ReportDefinition_ReportType]bool{
+	config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS: true,
+	config.ReportDefinition_UNIQUE_DEVICE_COUNTS:        true,
+	config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS:    true,
+	config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS:     true,
+	config.ReportDefinition_FLEETWIDE_HISTOGRAMS:        true,
+	config.ReportDefinition_FLEETWIDE_MEANS:             true,
+	config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS: true,
+	config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS:  true,
+	config.ReportDefinition_STRING_HISTOGRAMS:           true,
+}
+
+var minMaxFieldRequiredReportTypesSet = map[config.ReportDefinition_ReportType]bool{
+	config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS:    true,
+	config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS: true,
+	config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS:     true,
+	config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS:  true,
+	config.ReportDefinition_FLEETWIDE_HISTOGRAMS:        true,
+	config.ReportDefinition_FLEETWIDE_MEANS:             true,
+}
+
 func validateReportDefinitions(m config.MetricDefinition) error {
 	reportIds := map[uint32]int{}
 	reportNames := map[string]bool{}
@@ -155,6 +177,14 @@ func validateReportType(mt config.MetricDefinition_MetricType, rt config.ReportD
 
 // Validates ReportDefinitions of some types.
 func validateReportDefinitionForType(r config.ReportDefinition) error {
+	if err := validateCobalt11OnlyFields(r); err != nil {
+		return err
+	}
+
+	if err := validateCobalt11ReportWithPrivacy(r); err != nil {
+		return err
+	}
+
 	switch r.ReportType {
 	case config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT:
 		return validateSimpleOccurrenceCountReportDef(r)
@@ -267,6 +297,60 @@ func validatePercentiles(r config.ReportDefinition) error {
 				"Percentiles must be in the range 0-100.  Received value %d for report of type %s.",
 				percentage, r.ReportType)
 		}
+	}
+
+	return nil
+}
+
+// Check that Cobalt 1.0 reports do not set Cobalt 1.1-only fields.
+func validateCobalt11OnlyFields(r config.ReportDefinition) error {
+	if cobalt11ReportTypesSet[r.ReportType] {
+		return nil
+	}
+
+	return validateHasNoCobalt11OnlyFields(r)
+
+	return nil
+}
+
+func validateMinValueMaxValue(r config.ReportDefinition) error {
+	if r.MaxValue <= r.MinValue {
+		return fmt.Errorf("min_value must be smaller than max_value: %v >= %v", r.MinValue, r.MaxValue)
+	}
+
+	return nil
+}
+
+func validateCobalt11ReportWithPrivacy(r config.ReportDefinition) error {
+	if !cobalt11ReportTypesSet[r.ReportType] ||
+		r.PrivacyLevel == config.ReportDefinition_PRIVACY_LEVEL_UNKNOWN ||
+		r.PrivacyLevel == config.ReportDefinition_NO_ADDED_PRIVACY {
+		return nil
+	}
+
+	return nil
+}
+
+func validateHasNoCobalt11OnlyFields(r config.ReportDefinition) error {
+	rt := r.ReportType
+	if r.PrivacyLevel != config.ReportDefinition_PRIVACY_LEVEL_UNKNOWN {
+		return fmt.Errorf("The privacy_level field cannot be set for reports of type %s", rt)
+	}
+
+	if r.MinValue != 0 || r.MaxValue != 0 || r.MaxCount != 0 {
+		return fmt.Errorf("The min_value, max_value and max_count field cannot be set for reports of type %s", rt)
+	}
+
+	if r.LocalAggregationProcedure != config.ReportDefinition_LOCAL_AGGREGATION_PROCEDURE_UNSET {
+		return fmt.Errorf("The local_aggregation_procedure field cannot be set for reports of type %s", rt)
+	}
+
+	if r.LocalAggregationProcedurePercentileN != 0 {
+		return fmt.Errorf("The field local_aggregation_procedure_percentile_n cannot be set for reports of type %s", rt)
+	}
+
+	if r.LocalAggregationPeriod != config.WindowSize_UNSET {
+		return fmt.Errorf("The local_aggregation_period field cannot be set for reports of type %s", rt)
 	}
 
 	return nil
