@@ -18,6 +18,9 @@ TEST_F(AggregationProcedureTest, GetWorks) {
   ASSERT_NE(GetProcedureFor(kOccurrenceMetricMetricId,
                             kOccurrenceMetricFleetwideOccurrenceCountsReportReportIndex),
             nullptr);
+  ASSERT_NE(GetProcedureFor(kOccurrenceMetricMetricId,
+                            kOccurrenceMetricUniqueDeviceCountsReportReportIndex),
+            nullptr);
 }
 
 }  // namespace cobalt::local_aggregation
