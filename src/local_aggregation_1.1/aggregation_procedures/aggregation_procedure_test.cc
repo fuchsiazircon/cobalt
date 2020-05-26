@@ -14,11 +14,53 @@ TEST(AggregationProcedure, GetWorks) {
   auto global_project_context_factory =
       logger::ProjectContextFactory::CreateFromCobaltRegistryBase64(kCobaltRegistryBase64);
 
-  auto project = global_project_context_factory->NewProjectContext(123, 1);
+  auto project = global_project_context_factory->NewProjectContext(kCustomerId, 1);
   auto metric = project->GetMetric(1);
   auto report = metric->reports(0);
 
   ASSERT_NE(AggregationProcedure::Get(*metric, report), nullptr);
+}
+
+TEST(CountAggregationProcedure, Works) {
+  auto global_project_context_factory =
+      logger::ProjectContextFactory::CreateFromCobaltRegistryBase64(kCobaltRegistryBase64);
+
+  auto project = global_project_context_factory->NewProjectContext(kCustomerId, 1);
+  const auto* metric = project->GetMetric(1);
+  const auto& report = metric->reports(0);
+
+  auto procedure = AggregationProcedure::Get(*metric, report);
+  logger::EventRecord record(std::move(project), metric->id());
+  auto* event = record.event()->mutable_occurrence_event();
+  event->add_event_code(0);
+
+  ReportAggregate aggregate;
+  const uint32_t kNumEventCodes = 100;
+
+  for (uint32_t i = 1; i <= kNumEventCodes; i++) {
+    event->set_event_code(0, i);
+    for (uint32_t j = 0; j < i; j++) {
+      procedure->UpdateAggregate(record, &aggregate);
+    }
+
+    ASSERT_EQ(aggregate.by_event_code().at(i).current_hour().count(), i);
+  }
+
+  AggregationProcedure::TimeInfo info;
+  auto secret = system_data::ClientSecret::GenerateNewSecret();
+  system_data::SystemData system_data("", "", ReleaseStage::GA);
+  logger::Encoder encoder(secret, &system_data);
+  auto observation_or = procedure->MaybeGenerateObservation(info, &encoder, &aggregate);
+  ASSERT_TRUE(observation_or);
+  ASSERT_TRUE(observation_or->ok());
+
+  auto observation = observation_or->ConsumeValueOrDie();
+  ASSERT_EQ(observation->integer().values_size(), kNumEventCodes);
+
+  for (const auto& value : observation->integer().values()) {
+    ASSERT_EQ(value.event_codes(0), value.value());
+  }
+  ASSERT_EQ(aggregate.by_event_code_size(), 0);
 }
 
 }  // namespace cobalt::local_aggregation
