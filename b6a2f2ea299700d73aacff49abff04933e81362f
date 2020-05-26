@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ba3f13a_5efad4e8",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-26T18:50:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e5205f_96dae26e",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 21
+      },
+      "revId": "b6a2f2ea299700d73aacff49abff04933e81362f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca246c29_430af7f5",
         "filename": "src/pb/metadata_builder.cc",
         "patchSetId": 12
