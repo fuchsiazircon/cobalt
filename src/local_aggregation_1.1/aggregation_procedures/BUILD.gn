@@ -6,7 +6,10 @@ source_set("aggregation_procedures") {
   sources = [
     "aggregation_procedure.cc",
     "aggregation_procedure.h",
+    "count_aggregation_procedure.cc",
+    "count_aggregation_procedure.h",
   ]
+
   deps = [
     "$cobalt_root/src/local_aggregation_1.1:proto",
     "$cobalt_root/src/logger:encoder",
