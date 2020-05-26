@@ -33,7 +33,7 @@ using system_data::ClientSecret;
 using system_data::FakeSystemData;
 using system_data::SystemDataInterface;
 
-namespace logger {
+namespace logger::testing::encoder_test_registry {
 
 namespace {
 
@@ -325,7 +325,8 @@ TEST_F(EncoderTest, EncodeUniqueActivesObservation) {
   CheckResult(result_inactive, kExpectedMetricId, kDeviceBootsDeviceBootsUniqueDevicesReportId,
               kDayIndex);
   // In the SystemProfile only the OS and ARCH should be set.
-  CheckSystemProfile(result_inactive, SystemProfile::FUCHSIA, SystemProfile::ARM_64, "", "", "", "");
+  CheckSystemProfile(result_inactive, SystemProfile::FUCHSIA, SystemProfile::ARM_64, "", "", "",
+                     "");
   ASSERT_TRUE(result_inactive.observation->has_unique_actives());
   auto inactive_obs = result_inactive.observation->unique_actives();
   ASSERT_EQ(OnDeviceAggregationWindow::kHours, inactive_obs.aggregation_window().units_case());
@@ -415,5 +416,5 @@ TEST_F(EncoderTest, EncodeReportParticipationObservation) {
   ASSERT_TRUE(result.observation->has_report_participation());
 }
 
-}  // namespace logger
+}  // namespace logger::testing::encoder_test_registry
 }  // namespace cobalt

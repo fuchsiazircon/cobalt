@@ -92,20 +92,45 @@ void PopulateBoardName(SystemProfile* profile) {}
 
 SystemData::SystemData(const std::string& product_name, const std::string& board_name_suggestion,
                        ReleaseStage release_stage, const std::string& version)
-    : release_stage_(release_stage) {
+    : internal_metrics_(logger::InternalMetrics::NewWithLogger(nullptr)),
+      release_stage_(release_stage) {
   system_profile_.set_product_name(product_name);
   system_profile_.set_board_name(board_name_suggestion);
   system_profile_.set_system_version(version);
-  SetChannel("<unset>");
-  SetRealm("<unset>");
+  system_profile_.set_realm("<unset>");
+  system_profile_.set_channel("<unset>");
   PopulateSystemProfile();
 }
 
-void SystemData::SetChannel(const std::string& channel) { system_profile_.set_channel(channel); }
+void SystemData::SetSoftwareDistributionInfo(SoftwareDistributionInfo info) {
+  logger::SetSoftwareDistributionInfoCalledEventCodes event_codes;
+  if (info.channel == "") {
+    system_profile_.set_channel("<unknown>");
+    event_codes.new_channel =
+        logger::SetSoftwareDistributionInfoCalledMetricDimensionNewChannel_Unknown;
+  } else {
+    system_profile_.set_channel(info.channel);
+    event_codes.new_channel =
+        logger::SetSoftwareDistributionInfoCalledMetricDimensionNewChannel_Valid;
+  }
 
-void SystemData::SetRealm(const std::string& realm) { system_profile_.set_realm(realm); }
+  if (info.realm == "") {
+    system_profile_.set_realm("<unknown>");
+    event_codes.new_channel =
+        logger::SetSoftwareDistributionInfoCalledMetricDimensionNewRealm_Unknown;
+  } else {
+    system_profile_.set_realm(info.realm);
+    event_codes.new_channel =
+        logger::SetSoftwareDistributionInfoCalledMetricDimensionNewRealm_Valid;
+  }
+  internal_metrics_->SetSoftwareDistributionInfoCalled(event_codes);
+}
 
 void SystemData::OverrideSystemProfile(const SystemProfile& profile) { system_profile_ = profile; }
+
+void SystemData::ResetInternalMetrics(logger::LoggerInterface* internal_logger) {
+  internal_metrics_ = logger::InternalMetrics::NewWithLogger(internal_logger);
+};
 
 void SystemData::PopulateSystemProfile() {
 #if defined(__linux__)
