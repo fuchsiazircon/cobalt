@@ -6,8 +6,10 @@
 #define COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURES_AGGREGATION_PROCEDURE_H_
 
 #include <cstdint>
+#include <optional>
 #include <string>
 
+#include "src/lib/statusor/statusor.h"
 #include "src/local_aggregation_1.1/local_aggregation.pb.h"
 #include "src/logger/encoder.h"
 #include "src/logger/event_record.h"
@@ -75,8 +77,9 @@ class AggregationProcedure {
   // Note: This function should maintain only the minimum amount of data required to generate future
   // observations. If the ReportAggregate contains data points that cannot be useful for any future
   // observations, they should be deleted.
-  virtual std::unique_ptr<logger::Encoder::Result> MaybeGenerateObservation(
-      const TimeInfo &time_info, const logger::Encoder *encoder, ReportAggregate *aggregate) = 0;
+  virtual std::optional<lib::statusor::StatusOr<std::unique_ptr<Observation2>>>
+  MaybeGenerateObservation(const TimeInfo &time_info, const logger::Encoder *encoder,
+                           ReportAggregate *aggregate) = 0;
 };
 
 class UnimplementedAggregationProcedure : public AggregationProcedure {
@@ -89,12 +92,12 @@ class UnimplementedAggregationProcedure : public AggregationProcedure {
     LOG(ERROR) << "UpdateAggregate is UNIMPLEMENTED for " << name_;
   }
 
-  std::unique_ptr<logger::Encoder::Result> MaybeGenerateObservation(
+  std::optional<lib::statusor::StatusOr<std::unique_ptr<Observation2>>> MaybeGenerateObservation(
       const TimeInfo & /* time_info */, const logger::Encoder * /* encoder */,
       ReportAggregate * /* aggregate */) override {
     LOG(ERROR) << "MaybeGenerateObservation is UNIMPLEMENTED for " << name_;
 
-    return nullptr;
+    return std::nullopt;
   }
 
  private:
