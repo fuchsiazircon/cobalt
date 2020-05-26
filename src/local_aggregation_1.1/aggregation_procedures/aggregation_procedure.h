@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <string>
 
+#include "src/lib/statusor/statusor.h"
 #include "src/local_aggregation_1.1/local_aggregation.pb.h"
 #include "src/logger/encoder.h"
 #include "src/logger/event_record.h"
@@ -64,9 +65,19 @@ class AggregationProcedure {
   virtual void UpdateAggregate(const logger::EventRecord &event_record,
                                ReportAggregate *aggregate) = 0;
 
-  // MaybeGenerateObservation attempts to generate an observation for the given report. If the
-  // report should not generate an observation at this time (for example a daily metric that has
-  // generated an observation within the last day), nullptr should be returned.
+  // MaybeGenerateObservation attempts to generate an observation for the given report.
+  //
+  // There are 3 possible return values from this function.
+  //
+  //   - A null std::unique_ptr<Observation2> should be returned if the report should not generate
+  //     an observation at this time (for example a daily metric that has generated an observation
+  //     within the last day).
+  //   - A non-null std::unique_ptr<Observation2> should be returned if the observation was
+  //     generated as expected.
+  //   - A non-ok StatusOr should be returned if there were any errors encountered in generating the
+  //     observation.
+  //
+  // Note: This function should never return an OK valued StatusOr with a null Observation2
   //
   // |time_info|: Time period for which this observation should be generated.
   // |encoder|: An instance of logger::Encoder that should be used to encode the observations.
@@ -75,7 +86,7 @@ class AggregationProcedure {
   // Note: This function should maintain only the minimum amount of data required to generate future
   // observations. If the ReportAggregate contains data points that cannot be useful for any future
   // observations, they should be deleted.
-  virtual std::unique_ptr<logger::Encoder::Result> MaybeGenerateObservation(
+  virtual lib::statusor::StatusOr<std::unique_ptr<Observation2>> MaybeGenerateObservation(
       const TimeInfo &time_info, const logger::Encoder *encoder, ReportAggregate *aggregate) = 0;
 };
 
@@ -89,12 +100,12 @@ class UnimplementedAggregationProcedure : public AggregationProcedure {
     LOG(ERROR) << "UpdateAggregate is UNIMPLEMENTED for " << name_;
   }
 
-  std::unique_ptr<logger::Encoder::Result> MaybeGenerateObservation(
+  lib::statusor::StatusOr<std::unique_ptr<Observation2>> MaybeGenerateObservation(
       const TimeInfo & /* time_info */, const logger::Encoder * /* encoder */,
       ReportAggregate * /* aggregate */) override {
     LOG(ERROR) << "MaybeGenerateObservation is UNIMPLEMENTED for " << name_;
 
-    return nullptr;
+    return std::unique_ptr<Observation2>(nullptr);
   }
 
  private:
