@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b363b34_09d7ab89",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-26T21:28:27Z",
+      "side": 1,
+      "message": "Is this still accurate?\n\nPlease document all of the different possibilities for return value and what they mean. That is complicated now. For example could the inner unique_ptr ever be null now?",
+      "range": {
+        "startLine": 71,
+        "startChar": 52,
+        "endLine": 71,
+        "endChar": 78
+      },
+      "revId": "d0fd2de9a6759c77eaeef45d3c862c7217a5bdd5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
