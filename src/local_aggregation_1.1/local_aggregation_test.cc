@@ -17,6 +17,7 @@
 #include "src/logger/observation_writer.h"
 #include "src/logger/project_context_factory.h"
 #include "src/observation_store/observation_store_internal.pb.h"
+#include "src/pb/metadata_builder.h"
 #include "src/registry/project.pb.h"
 #include "src/system_data/client_secret.h"
 #include "src/system_data/fake_system_data.h"
@@ -53,8 +54,9 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
  private:
   void SetUp() override {
     TestWithFiles::SetUp();
+    metadata_builder_ = std::make_unique<MetadataBuilder>(&system_data_);
     encoder_ = std::make_unique<logger::Encoder>(system_data::ClientSecret::GenerateNewSecret(),
-                                                 &system_data_);
+                                                 metadata_builder_.get());
   }
 
  protected:
@@ -67,7 +69,7 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
                         .client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
     return std::make_unique<LocalAggregation>(cfg, global_project_context_factory_.get(),
-                                              &system_data_, fs(), encoder_.get(),
+                                              metadata_builder_.get(), fs(), encoder_.get(),
                                               observation_writer);
   }
 
@@ -78,6 +80,7 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
  private:
   std::unique_ptr<logger::ProjectContextFactory> global_project_context_factory_;
   system_data::FakeSystemData system_data_;
+  std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<logger::Encoder> encoder_;
 };
 
