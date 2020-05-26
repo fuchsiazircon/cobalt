@@ -6,11 +6,15 @@ source_set("aggregation_procedures") {
   sources = [
     "aggregation_procedure.cc",
     "aggregation_procedure.h",
+    "count_aggregation_procedure.cc",
+    "count_aggregation_procedure.h",
   ]
+
   deps = [
     "$cobalt_root/src/local_aggregation_1.1:proto",
     "$cobalt_root/src/logger:encoder",
     "$cobalt_root/src/logger:event_record",
+    "$cobalt_root/src/lib/util:datetime_util",
     "$cobalt_root/src/pb",
     "$cobalt_root/src/registry:cobalt_registry_proto",
   ]
@@ -22,6 +26,7 @@ source_set("tests") {
   deps = [
     ":aggregation_procedures",
     "$cobalt_root/src/local_aggregation_1.1/testing:test_registry",
+    "$cobalt_root/src/lib/util:datetime_util",
     "$cobalt_root/src/logger:event_record",
     "$cobalt_root/src/logger:project_context_factory",
     "$cobalt_root/src/registry:packed_event_codes",
