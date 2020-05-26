@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4e5205f_96dae26e",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-26T16:07:15Z",
+      "side": 1,
+      "message": "When I did this last time I didn\u0027t know about StatusOr. Want to use a StatusOr this time?",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 21
+      },
+      "revId": "b6a2f2ea299700d73aacff49abff04933e81362f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca246c29_430af7f5",
+        "filename": "src/pb/metadata_builder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-26T16:07:15Z",
+      "side": 1,
+      "message": "simple test for this class?",
+      "range": {
+        "startLine": 9,
+        "startChar": 54,
+        "endLine": 9,
+        "endChar": 59
+      },
+      "revId": "b6a2f2ea299700d73aacff49abff04933e81362f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
