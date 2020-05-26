@@ -6,11 +6,14 @@
 
 #include <thread>
 
+#include "absl/strings/str_cat.h"
 #include "src/lib/util/clock.h"
 #include "src/lib/util/datetime_util.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
 #include "src/local_aggregation_1.1/local_aggregate_storage.h"
 #include "src/logger/observation_writer.h"
+#include "src/pb/metadata_builder.h"
+#include "src/system_data/system_data.h"
 
 namespace cobalt::local_aggregation {
 
@@ -19,10 +22,12 @@ const std::chrono::seconds kDefaultGenerateObsInterval = std::chrono::hours(1);
 ObservationGenerator::ObservationGenerator(
     LocalAggregateStorage* aggregate_storage, const logger::Encoder* encoder,
     const logger::ProjectContextFactory* global_project_context_factory,
+    const system_data::SystemDataInterface* system_data,
     const logger::ObservationWriter* observation_writer)
     : aggregate_storage_(aggregate_storage),
       encoder_(encoder),
       global_project_context_factory_(global_project_context_factory),
+      metadata_builder_(system_data),
       observation_writer_(observation_writer),
       steady_clock_(new util::SteadyClock()),
       generate_obs_interval_(kDefaultGenerateObsInterval) {}
@@ -66,7 +71,7 @@ void ObservationGenerator::Run(std::unique_ptr<util::SystemClockInterface> clock
   }
 }
 
-logger::Status ObservationGenerator::GenerateObservations(
+util::Status ObservationGenerator::GenerateObservations(
     std::chrono::system_clock::time_point system_time,
     std::chrono::steady_clock::time_point steady_time) {
   auto current_time_t = std::chrono::system_clock::to_time_t(system_time);
@@ -85,23 +90,33 @@ logger::Status ObservationGenerator::GenerateObservations(
                                                                         std::get<1>(project_id));
 
       for (auto& metric_id : project->ListMetrics()) {
-        auto metric = project->GetMetric(metric_id);
-        auto aggregate = aggregate_storage_->GetMetricAggregate(
+        const auto* metric = project->GetMetric(metric_id);
+        auto* aggregate = aggregate_storage_->GetMetricAggregate(
             project->project().customer_id(), project->project().project_id(), metric->id());
+        auto metric_ref = project->RefMetric(metric);
 
-        for (auto& report : metric->reports()) {
+        for (const auto& report : metric->reports()) {
           auto procedure = AggregationProcedure::Get(*metric, report);
 
           if (procedure && aggregate->mutable_by_report_id()->count(report.id())) {
-            // Current time needs to be passed to MaybeGenerateObservation.
-            auto encoded_observation = procedure->MaybeGenerateObservation(
+            auto observation_or = procedure->MaybeGenerateObservation(
                 time_info, encoder_, &aggregate->mutable_by_report_id()->at(report.id()));
 
-            if (encoded_observation) {
+            if (!observation_or.ok()) {
+              return observation_or.status();
+            }
+            auto observation = observation_or.ConsumeValueOrDie();
+
+            if (observation) {
+              auto day_index = time_info.final_day_index_utc;
+              if (metric->time_zone_policy() == MetricDefinition::LOCAL) {
+                day_index = time_info.final_day_index_local;
+              }
               auto status = observation_writer_->WriteObservation(
-                  *encoded_observation->observation, std::move(encoded_observation->metadata));
+                  *observation, metadata_builder_.Build(metric_ref, report, day_index));
               if (status != logger::kOK) {
-                return status;
+                return util::Status(util::StatusCode::INTERNAL,
+                                    absl::StrCat("Unable to write observation: ", status));
               }
             }
           }
@@ -113,7 +128,7 @@ logger::Status ObservationGenerator::GenerateObservations(
     }
   }
 
-  return logger::kOK;
+  return util::Status::OK;
 }
 
 }  // namespace cobalt::local_aggregation

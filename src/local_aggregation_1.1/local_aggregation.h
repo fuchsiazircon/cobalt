@@ -14,6 +14,7 @@
 #include "src/logger/observation_writer.h"
 #include "src/logger/project_context_factory.h"
 #include "src/public/cobalt_config.h"
+#include "src/system_data/system_data.h"
 
 namespace cobalt::local_aggregation {
 
@@ -25,12 +26,14 @@ class LocalAggregation {
   //
   // |cfg|: A reference to the CobaltConfig used to construct the CobaltService.
   // |global_project_context_factory|: The current global registry.
+  // |system_data|: A SystemDataInterface pointer. Used to construct ObservationMetadata.
   // |fs|: An instance of util::FileSystem
   // |encoder|: An instance of Encoder, used to create Observation2s.
   // |observation_writer|: An implementation of the ObservationWriter interface.
   LocalAggregation(const CobaltConfig &cfg,
                    const logger::ProjectContextFactory *global_project_context_factory,
-                   util::FileSystem *fs, const logger::Encoder *encoder,
+                   const system_data::SystemDataInterface *system_data, util::FileSystem *fs,
+                   const logger::Encoder *encoder,
                    const logger::ObservationWriter *observation_writer);
 
   // Start should be called when the system is ready to start the background process for generating
