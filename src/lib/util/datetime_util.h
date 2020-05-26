@@ -65,11 +65,15 @@
 namespace cobalt {
 namespace util {
 
+static const uint32_t kNumUnixSecondsPerHour = 60L * 60L;
+
 // Unix seconds differ from physical seconds on a day in which there is
 // a leap second.
-static const uint32_t kNumUnixSecondsPerDay = 60L * 60L * 24L;
+static const uint32_t kNumUnixSecondsPerDay = kNumUnixSecondsPerHour * 24L;
 
 static const uint32_t kNumHoursPerDay = 24L;
+
+static const uint32_t kHourIndicesPerDay = 48L;
 
 static const uint32_t kInvalidIndex = UINT32_MAX;
 
@@ -97,6 +101,11 @@ struct CalendarDate {
 // in |time_zone|, or returns UINT32_MAX if |time_zone| is not valid.
 uint32_t TimeToHourIndex(time_t time, MetricDefinition::TimeZonePolicy time_zone);
 
+// Returns the hour identifier. The hour identifier is calculated as follows:
+//
+// (TimeToDayIndex(time, time_zone) * 48) + (tm_hour * 2) + (tm_dst ? 0 : 1)
+uint32_t TimeToHourId(time_t time, MetricDefinition::TimeZonePolicy time_zone);
+
 // Returns the day index corresponding to |time| in the given |time_zone|
 // or UINT32_MAX if |time_zone| is not valid. |time| must be a Unix timestamp,
 // that is a number of Unix seconds since the Unix epoch.
@@ -123,6 +132,9 @@ uint32_t DayIndexToWeekIndex(uint32_t day_index);
 
 // Given an hour_index, returns the index of the Cobalt day containing that hour.
 uint32_t HourIndexToDayIndex(uint32_t hour_index);
+
+// Given an hour identifier, returns the index of the Cobalt day containing that hour.
+uint32_t HourIdToDayIndex(uint32_t hour_id);
 
 // Given a CalendarDate returns the index of the Cobalt week epoch
 // containing that date. If the fields of calendar_date do not make sense as a

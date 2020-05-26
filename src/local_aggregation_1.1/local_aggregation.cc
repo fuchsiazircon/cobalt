@@ -41,8 +41,7 @@ util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record)
   AggregationProcedure::TimeInfo time_info;
   time_info.day_index =
       util::TimeToDayIndex(current_time_t, event_record.metric()->time_zone_policy());
-  time_info.hour_index =
-      util::TimeToHourIndex(current_time_t, event_record.metric()->time_zone_policy());
+  time_info.hour_id = util::TimeToHourId(current_time_t, event_record.metric()->time_zone_policy());
 
   for (auto &report : event_record.metric()->reports()) {
     auto procedure = AggregationProcedure::Get(*event_record.metric(), report);
