@@ -17,6 +17,11 @@
 
 namespace cobalt::system_data {
 
+struct SoftwareDistributionInfo {
+  std::string realm;
+  std::string channel;
+};
+
 // An abstraction of the interface to SystemData that allows mocking in
 // tests.
 class SystemDataInterface {
@@ -33,10 +38,8 @@ class SystemDataInterface {
   [[nodiscard]] virtual const std::vector<Experiment>& experiments() const = 0;
 
   // Resets the current channel value.
-  virtual void SetChannel(const std::string& channel) = 0;
-
-  // Resets the current realm value.
-  virtual void SetRealm(const std::string& realm) = 0;
+  // Resets the current software distribution info.
+  virtual void SetSoftwareDistributionInfo(SoftwareDistributionInfo info) = 0;
 
   // Returns the current channel.
   [[nodiscard]] virtual const std::string& channel() const = 0;
@@ -90,15 +93,11 @@ class SystemData : public SystemDataInterface {
     unprotected_experiments->experiments = std::move(experiments);
   }
 
-  // Resets the current channel value.
-  void SetChannel(const std::string& channel) override;
-
   const std::string& channel() const override { return system_profile_.channel(); }
 
-  // Resets the current realm value.
-  void SetRealm(const std::string& realm) override;
-
   const std::string& realm() const override { return system_profile_.realm(); }
+
+  void SetSoftwareDistributionInfo(SoftwareDistributionInfo info) override;
 
   const ReleaseStage& release_stage() const override { return release_stage_; }
 
