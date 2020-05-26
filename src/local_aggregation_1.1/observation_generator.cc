@@ -6,11 +6,13 @@
 
 #include <thread>
 
+#include "absl/strings/str_cat.h"
 #include "src/lib/util/clock.h"
 #include "src/lib/util/datetime_util.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
 #include "src/local_aggregation_1.1/local_aggregate_storage.h"
 #include "src/logger/observation_writer.h"
+#include "src/pb/metadata_builder.h"
 #include "src/system_data/system_data.h"
 
 namespace cobalt::local_aggregation {
