@@ -23,6 +23,7 @@
 #include "src/logger/project_context.h"
 #include "src/logger/status.h"
 #include "src/logger/testing_constants.h"
+#include "src/pb/metadata_builder.h"
 #include "src/pb/observation.pb.h"
 #include "src/pb/observation2.pb.h"
 #include "src/registry/packed_event_codes.h"
@@ -79,7 +80,9 @@ class LoggerTest : public util::testing::TestWithFiles {
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
-    encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), system_data_.get());
+    metadata_builder_ = std::make_unique<MetadataBuilder>(system_data_.get());
+    encoder_ =
+        std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
 
     CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
@@ -138,6 +141,7 @@ class LoggerTest : public util::testing::TestWithFiles {
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
   ExpectedAggregationParams expected_aggregation_params_;
 
+  std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<TestEventAggregatorManager> event_aggregator_mgr_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
@@ -556,7 +560,9 @@ class NoValidatedClockLoggerTest : public util::testing::TestWithFiles {
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
-    encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), system_data_.get());
+    metadata_builder_ = std::make_unique<MetadataBuilder>(system_data_.get());
+    encoder_ =
+        std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
     CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
     cfg.local_aggregation_backfill_days = 0;
@@ -585,6 +591,7 @@ class NoValidatedClockLoggerTest : public util::testing::TestWithFiles {
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
 
  private:
+  std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<EventAggregatorManager> event_aggregator_mgr_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
