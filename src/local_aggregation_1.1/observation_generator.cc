@@ -105,16 +105,19 @@ util::Status ObservationGenerator::GenerateObservations(
 
           if (procedure && aggregate->mutable_by_report_id()->count(report.id())) {
             CB_ASSIGN_OR_RETURN(
-                auto observations,
+                auto observations_by_day,
                 procedure->GenerateObservations(
                     time_info, encoder_, &aggregate->mutable_by_report_id()->at(report.id())));
 
-            for (const auto& observation : observations) {
-              auto status = observation_writer_->WriteObservation(
-                  *observation, metadata_builder_.Build(metric_ref, report, time_info.day_index));
-              if (status != logger::kOK) {
-                return util::Status(util::StatusCode::INTERNAL,
-                                    absl::StrCat("Unable to write observation: ", status));
+            for (const auto& observation_day : observations_by_day) {
+              for (const auto& observation : observation_day.second) {
+                auto status = observation_writer_->WriteObservation(
+                    *observation,
+                    metadata_builder_.Build(metric_ref, report, observation_day.first));
+                if (status != logger::kOK) {
+                  return util::Status(util::StatusCode::INTERNAL,
+                                      absl::StrCat("Unable to write observation: ", status));
+                }
               }
             }
           }
