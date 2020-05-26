@@ -66,7 +66,9 @@ class UndatedEventManagerTest : public util::testing::TestWithFiles {
     observation_encrypter_ = EncryptedMessageMaker::MakeUnencrypted();
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
-    encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), system_data_.get());
+    metadata_builder_ = std::make_unique<MetadataBuilder>(system_data_.get());
+    encoder_ =
+        std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
     CobaltConfig cfg = {.client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
     cfg.local_aggregation_backfill_days = 0;
@@ -102,6 +104,7 @@ class UndatedEventManagerTest : public util::testing::TestWithFiles {
   IncrementingSteadyClock* mock_steady_clock_;
 
  private:
+  std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<EventAggregatorManager> event_aggregator_mgr_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
