@@ -4,7 +4,7 @@
 
 syntax = "proto3";
 
-package cobalt;
+package cobalt.local_aggregation;
 
 message MetricAggregate {
   uint32 version = 1;
@@ -13,7 +13,26 @@ message MetricAggregate {
 }
 
 message ReportAggregate {
+  map<uint32, TimePeriodAggregate> by_event_code = 1;
+
   ObservationHistory history = 999;
+}
+
+message TimePeriodAggregate {
+  oneof time_period {
+    DailyAggregate daily = 1;
+    AggregateData current_hour = 2;
+  }
+}
+
+message DailyAggregate {
+  map<uint32, AggregateData> by_day_index = 1;
+}
+
+message AggregateData {
+  oneof aggregation_procedure {
+    uint32 count = 1;
+  }
 }
 
 message ObservationHistory {}
