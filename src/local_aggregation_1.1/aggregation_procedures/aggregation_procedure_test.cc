@@ -21,4 +21,51 @@ TEST(AggregationProcedure, GetWorks) {
   ASSERT_NE(AggregationProcedure::Get(*metric, report), nullptr);
 }
 
+TEST(CountAggregationProcedure, Works) {
+  auto global_project_context_factory =
+      logger::ProjectContextFactory::CreateFromCobaltRegistryBase64(kCobaltRegistryBase64);
+
+  auto project = global_project_context_factory->NewProjectContext(kCustomerId, kProjectId);
+  const auto* metric = project->GetMetric(1);
+  const auto& report = metric->reports(0);
+
+  auto procedure = AggregationProcedure::Get(*metric, report);
+  logger::EventRecord record(std::move(project), metric->id());
+  auto* event = record.event()->mutable_occurrence_event();
+  event->add_event_code(0);
+
+  ReportAggregate aggregate;
+  const uint32_t kNumEventCodes = 100;
+  AggregationProcedure::TimeInfo info;
+  info.hour_index = 1;
+
+  for (uint32_t i = 1; i <= kNumEventCodes; i++) {
+    event->set_event_code(0, i);
+    for (uint32_t j = 0; j < i; j++) {
+      procedure->UpdateAggregate(info, record, &aggregate);
+    }
+
+    ASSERT_EQ(aggregate.hourly().by_hour_index().at(info.hour_index).by_event_code().at(i).count(),
+              i);
+  }
+
+  auto secret = system_data::ClientSecret::GenerateNewSecret();
+  system_data::SystemData system_data("", "", ReleaseStage::GA);
+  logger::Encoder encoder(secret, &system_data);
+  auto observations_or = procedure->GenerateObservations(info, &encoder, &aggregate);
+  ASSERT_TRUE(observations_or.ok());
+
+  auto observations = observations_or.ConsumeValueOrDie();
+  ASSERT_EQ(observations.size(), 1);
+
+  auto observation = std::move(observations[0]);
+  ASSERT_TRUE(observation);
+  ASSERT_EQ(observation->integer().values_size(), kNumEventCodes);
+
+  for (const auto& value : observation->integer().values()) {
+    ASSERT_EQ(value.event_codes(0), value.value());
+  }
+  ASSERT_EQ(aggregate.hourly().by_hour_index_size(), 0);
+}
+
 }  // namespace cobalt::local_aggregation
