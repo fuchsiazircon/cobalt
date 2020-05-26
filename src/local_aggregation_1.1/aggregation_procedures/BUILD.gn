@@ -29,6 +29,7 @@ source_set("tests") {
     "$cobalt_root/src/lib/util:datetime_util",
     "$cobalt_root/src/logger:event_record",
     "$cobalt_root/src/logger:project_context_factory",
+    "$cobalt_root/src/pb:metadata_builder",
     "$cobalt_root/src/registry:packed_event_codes",
     "$cobalt_root/src/system_data",
     "$cobalt_root/src/system_data:client_secret",
