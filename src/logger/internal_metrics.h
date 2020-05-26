@@ -8,7 +8,6 @@
 #include <memory>
 #include <string>
 
-#include "src/logger/internal_metrics_config.cb.h"
 #include "src/logger/logger_interface.h"
 #include "src/registry/project.pb.h"
 
