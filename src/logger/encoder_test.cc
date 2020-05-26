@@ -17,6 +17,7 @@
 #include "src/logger/status.h"
 #include "src/logger/test_registries/encoder_test_registry.cb.h"
 #include "src/logging.h"
+#include "src/pb/metadata_builder.h"
 #include "src/pb/observation.pb.h"
 #include "src/registry/packed_event_codes.h"
 #include "src/system_data/fake_system_data.h"
@@ -109,7 +110,9 @@ class EncoderTest : public ::testing::Test {
     ASSERT_TRUE(project_context_factory.is_single_project());
     project_context_ = project_context_factory.TakeSingleProjectContext();
     system_data_ = std::make_unique<FakeSystemData>();
-    encoder_ = std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), system_data_.get());
+    metadata_builder_ = std::make_unique<MetadataBuilder>(system_data_.get());
+    encoder_ =
+        std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
   }
 
   std::pair<const MetricDefinition*, const ReportDefinition*> GetMetricAndReport(
@@ -127,6 +130,7 @@ class EncoderTest : public ::testing::Test {
     return {metric, report};
   }
 
+  std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<ProjectContext> project_context_;
 

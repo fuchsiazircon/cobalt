@@ -23,12 +23,11 @@ const std::chrono::seconds kDefaultGenerateObsInterval = std::chrono::hours(1);
 ObservationGenerator::ObservationGenerator(
     LocalAggregateStorage* aggregate_storage, const logger::Encoder* encoder,
     const logger::ProjectContextFactory* global_project_context_factory,
-    const system_data::SystemDataInterface* system_data,
-    const logger::ObservationWriter* observation_writer)
+    MetadataBuilder* metadata_builder, const logger::ObservationWriter* observation_writer)
     : aggregate_storage_(aggregate_storage),
       encoder_(encoder),
       global_project_context_factory_(global_project_context_factory),
-      metadata_builder_(system_data),
+      metadata_builder_(metadata_builder),
       observation_writer_(observation_writer),
       steady_clock_(new util::SteadyClock()),
       generate_obs_interval_(kDefaultGenerateObsInterval) {}
@@ -130,7 +129,8 @@ util::Status ObservationGenerator::InnerGenerateObservations(AggregationProcedur
                         time_info, encoder_, &aggregate->mutable_by_report_id()->at(report.id())));
 
                 auto status = observation_writer_->WriteObservation(
-                    *observation, metadata_builder_.Build(metric_ref, report, time_info.day_index));
+                    *observation,
+                    metadata_builder_->Build(metric_ref, report, time_info.day_index));
                 if (status != logger::kOK) {
                   return util::Status(util::StatusCode::INTERNAL,
                                       absl::StrCat("Unable to write observation: ", status));
