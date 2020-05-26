@@ -7,6 +7,7 @@
 #include "src/lib/util/datetime_util.h"
 #include "src/local_aggregation_1.1/testing/test_registry.cb.h"
 #include "src/logger/project_context_factory.h"
+#include "src/pb/metadata_builder.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
 
 namespace cobalt::local_aggregation {
@@ -51,7 +52,8 @@ TEST(CountAggregationProcedure, Works) {
 
   auto secret = system_data::ClientSecret::GenerateNewSecret();
   system_data::SystemData system_data("", "", ReleaseStage::GA);
-  logger::Encoder encoder(secret, &system_data);
+  MetadataBuilder metadata_builder(&system_data);
+  logger::Encoder encoder(secret, &metadata_builder);
   auto observations_by_day_or = procedure->GenerateObservations(info, &encoder, &aggregate);
   ASSERT_TRUE(observations_by_day_or.ok());
 
