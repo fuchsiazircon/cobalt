@@ -6,8 +6,12 @@ metric_definitions:
     meta_data:
       expiration_date: "2021/01/01"
       max_release_stage: GA
-
     reports:
       - id: 1
         report_name: "fleetwide_occurrence_counts_report"
         report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      - id: 2
+        report_name: "unique_device_counts_report"
+        report_type: UNIQUE_DEVICE_COUNTS
+        local_aggregation_procedure: AT_LEAST_ONCE
+        local_aggregation_period: WINDOW_1_DAY
