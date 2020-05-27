@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "60018f73_1be24138",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-27T16:53:43Z",
+      "side": 1,
+      "message": "I don\u0027t like reserving an error code for a success condition. I\u0027m going to just change it to be an OK result and a nullptr Observation2 means no observation needed to be generated.",
+      "parentUuid": "7806c02e_64d418e9",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "4931f9f449a7c0868ba91639b85f4ab75100a648",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfc0c1df_3e21f52c",
         "filename": "src/local_aggregation_1.1/local_aggregation.cc",
         "patchSetId": 6
@@ -60,6 +84,24 @@
       "writtenOn": "2020-05-27T02:22:45Z",
       "side": 1,
       "message": "Nit: elsewhere in the Cobalt repo, most .cc and test files have using-declarations for names outside the current namespace. I don\u0027t have any particular preference (LMK if you think I should), just pointing out the style difference.",
+      "revId": "4931f9f449a7c0868ba91639b85f4ab75100a648",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3433c12_9e385369",
+        "filename": "src/local_aggregation_1.1/local_aggregation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-27T16:53:43Z",
+      "side": 1,
+      "message": "I generally only do that if the symbol is referenced frequently. For a single reference, a using declaration feels unnecessary.",
+      "parentUuid": "dfc0c1df_3e21f52c",
       "revId": "4931f9f449a7c0868ba91639b85f4ab75100a648",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
@@ -86,6 +128,30 @@
       "revId": "4931f9f449a7c0868ba91639b85f4ab75100a648",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc20c96_8205b766",
+        "filename": "src/local_aggregation_1.1/observation_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-27T16:53:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a868b5d_72e4881c",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 75
+      },
+      "revId": "4931f9f449a7c0868ba91639b85f4ab75100a648",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
