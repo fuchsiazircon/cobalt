@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7d5ecde_58f233a7",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-27T00:00:05Z",
+      "side": 1,
+      "message": "What do you think of this idea? Pick one of the status values to mean: It was not necessary to generate an observation at this time. For example CANCELLED or FAILED_PRECONDITION? Then you wouldn\u0027t need the std::optional. It does seem like this is the intended use of Status. Wrapping a Status in a optional seems like an unnecessary extra layer of abstraction.\n\nIt does mean you need to mandate to implementors that they cannot use that status code and that you will translate their status code to something else if they do.",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "4931f9f449a7c0868ba91639b85f4ab75100a648",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
