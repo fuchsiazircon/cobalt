@@ -22,6 +22,70 @@
       "revId": "4931f9f449a7c0868ba91639b85f4ab75100a648",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7806c02e_64d418e9",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-27T02:22:45Z",
+      "side": 1,
+      "message": "I like this idea. ALREADY_EXISTS is another suggestion for a status code expressing \"no need to generate an observation\" (though maybe it\u0027s too specific; are there other reasons why we wouldn\u0027t need to generate an observation?)",
+      "parentUuid": "c7d5ecde_58f233a7",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "4931f9f449a7c0868ba91639b85f4ab75100a648",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc0c1df_3e21f52c",
+        "filename": "src/local_aggregation_1.1/local_aggregation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-27T02:22:45Z",
+      "side": 1,
+      "message": "Nit: elsewhere in the Cobalt repo, most .cc and test files have using-declarations for names outside the current namespace. I don\u0027t have any particular preference (LMK if you think I should), just pointing out the style difference.",
+      "revId": "4931f9f449a7c0868ba91639b85f4ab75100a648",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a868b5d_72e4881c",
+        "filename": "src/local_aggregation_1.1/observation_generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-27T02:22:45Z",
+      "side": 1,
+      "message": "nit: probably-unnecessary comment",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 75
+      },
+      "revId": "4931f9f449a7c0868ba91639b85f4ab75100a648",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
