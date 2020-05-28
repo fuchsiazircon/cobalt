@@ -22,6 +22,30 @@
       "revId": "fe634edc7812b3caf446fefefa77d563c9ce8495",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03ec4a00_24d5a62c",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-28T15:29:55Z",
+      "side": 1,
+      "message": "I have already +2\u0027d this and I won\u0027t un-plus-two it and you can leave this as is if you still want. \n\nBut I thought about this some more and I still think using one of the statuses to indicate that it was not necessary to generate an observation is the right thing. What is the point of a \"status\" if not to indicate the status of the call and this is one of the statuses of the call. Also the fact that the highlighted sentence is not true any more might lead to bugs. \n\nYou mentioned that you were not comfortable using a Status because it is not an \"error\" condition. What if you changed the name of the function from MaybeGenerateObservation to GenerateObservation. Then would it be an error condition?\n\nIf there is standard guidance about this at Google and I am wrong please let me know.",
+      "parentUuid": "ebf8b266_1aac8233",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 91
+      },
+      "revId": "fe634edc7812b3caf446fefefa77d563c9ce8495",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
