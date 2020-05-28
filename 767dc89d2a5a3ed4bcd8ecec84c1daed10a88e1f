@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "381a465b_9e8926a4",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/count_aggregation_procedure.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-28T23:41:51Z",
+      "side": 1,
+      "message": "These observations will have their metadata populated at a later point (by the caller of this method) according to the day index in |time_info|, right? I think that, with this version, some backfilled hourly observations could end up with the wrong day index in their metadata. For example if time_info contains a day/hour index corresponding to hour 1 of day N, but we happen to also generate an observation for hour 24 of day N-1 in the same call to GenerateObservations(), then both of those observations will have day_index \u003d N in their metadata.",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "767dc89d2a5a3ed4bcd8ecec84c1daed10a88e1f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
