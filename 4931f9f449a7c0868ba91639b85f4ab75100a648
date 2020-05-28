@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "bc8e6df4_b7be5520",
+        "filename": "src/local_aggregation_1.1/local_aggregation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-28T00:33:08Z",
+      "side": 1,
+      "message": "That makes sense, thanks.\n\n(Also, sorry if I barged in here -- I somehow thought I was a reviewer on this and didn\u0027t realize otherwise until I\u0027d replied!)",
+      "parentUuid": "d3433c12_9e385369",
+      "revId": "4931f9f449a7c0868ba91639b85f4ab75100a648",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a868b5d_72e4881c",
         "filename": "src/local_aggregation_1.1/observation_generator.cc",
         "patchSetId": 6
