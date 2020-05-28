@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4fa7e7a_24648774",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-28T20:28:13Z",
+      "side": 1,
+      "message": "This metric has 4 event codes, why aren\u0027t we setting any?",
+      "range": {
+        "startLine": 147,
+        "startChar": 83,
+        "endLine": 147,
+        "endChar": 86
+      },
+      "revId": "31b1e52da8cd681892833c1ae7f348b7914b7f8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8edf0215_3ce34d30",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-28T20:28:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this include event codes?",
+      "revId": "31b1e52da8cd681892833c1ae7f348b7914b7f8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
