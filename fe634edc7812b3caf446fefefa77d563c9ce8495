@@ -46,6 +46,30 @@
       "revId": "fe634edc7812b3caf446fefefa77d563c9ce8495",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d561afcf_8d3899df",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-05-28T20:17:30Z",
+      "side": 1,
+      "message": "After our conversation yesterday, I needed to change this interface anyway. It now returns a StatusOr\u003cvector\u003cObservation2\u003e\u003e. \n\nIn that world I think having an OK status with an empty vector is a very natural way to express \"no observations needed to be generated\".",
+      "parentUuid": "03ec4a00_24d5a62c",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 91
+      },
+      "revId": "fe634edc7812b3caf446fefefa77d563c9ce8495",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
