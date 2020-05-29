@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6c8e103_c4225892",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test_files/golden_for_testing.cb.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-29T20:28:49Z",
+      "side": 1,
+      "message": "Cold we replace \"config\" with \"registry\" in all of the comments please.",
+      "range": {
+        "startLine": 1,
+        "startChar": 39,
+        "endLine": 1,
+        "endChar": 45
+      },
+      "revId": "48ad71d661a9c277ee69d36212fa37cf6af8089c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
