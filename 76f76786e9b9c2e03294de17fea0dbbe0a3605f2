@@ -68,6 +68,75 @@
       "revId": "76f76786e9b9c2e03294de17fea0dbbe0a3605f2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56450baf_52cf6e17",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-29T21:45:33Z",
+      "side": 1,
+      "message": "Please fix the comment describing the arguments to this function.",
+      "range": {
+        "startLine": 319,
+        "startChar": 5,
+        "endLine": 319,
+        "endChar": 16
+      },
+      "revId": "76f76786e9b9c2e03294de17fea0dbbe0a3605f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd20c193_d092562c",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-29T21:45:33Z",
+      "side": 1,
+      "message": "This might be more of a question for Laura and Alex.\n\nThe Encode*Observation methods in this file correspond to the MetricType enum in metric_definition.proto. So this method corresponds to the INTEGER MetricType. My questions are about the privacy-preserving encodings. \n\n(i) Do we plan to introduce new enum values under MetricType for the  the privacy encoding observations?\n(ii)If not then this same method EncodeIntegerObservation will be called in the privacy and non-privacy cases. In that case we will need to pass a MetricRef and ReportDefinition* to this method.\n(iii) If so then a different method will be invoked in the privacy encoding case. But how will the caller know to do that? Who is the caller and is that the right party? I always thought this class, the Encoder, was the right party to make that decision.",
+      "range": {
+        "startLine": 324,
+        "startChar": 57,
+        "endLine": 324,
+        "endChar": 63
+      },
+      "revId": "76f76786e9b9c2e03294de17fea0dbbe0a3605f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31864da9_84d4835d",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-29T21:45:33Z",
+      "side": 1,
+      "message": "Should we call this NewObservation() since it returns a pointer to an object on the heap?",
+      "range": {
+        "startLine": 339,
+        "startChar": 32,
+        "endLine": 339,
+        "endChar": 51
+      },
+      "revId": "76f76786e9b9c2e03294de17fea0dbbe0a3605f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
