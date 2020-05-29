@@ -141,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "c7beae04_01f5e402",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-29T23:03:14Z",
+      "side": 1,
+      "message": "(FWIW, I think this is a good starting point and can be adapted as needed once the privacy encoding is implemented, so I don\u0027t think this CL needs to be blocked on a definitive answer.)",
+      "parentUuid": "1a1376a8_ae2698ca",
+      "range": {
+        "startLine": 324,
+        "startChar": 57,
+        "endLine": 324,
+        "endChar": 63
+      },
+      "revId": "76f76786e9b9c2e03294de17fea0dbbe0a3605f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31864da9_84d4835d",
         "filename": "src/logger/encoder.h",
         "patchSetId": 28
