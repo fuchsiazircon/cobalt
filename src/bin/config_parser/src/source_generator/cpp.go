@@ -119,6 +119,18 @@ func (_ CPP) writeStringConstant(so *sourceOutputter, value string, name ...stri
 	so.writeLineFmt("const char %s[] = \"%s\";", toCamelCase(name...), value)
 }
 
+func (_ CPP) writeStructBegin(so *sourceOutputter, name ...string) {
+	so.writeLineFmt("struct %s {", toPascalCase(name...))
+}
+
+func (_ CPP) writeStructField(so *sourceOutputter, name, typeName []string) {
+	so.writeLineFmt("  %s %s;", toPascalCase(typeName...), toSnakeCase(name...))
+}
+
+func (_ CPP) writeStructEnd(so *sourceOutputter) {
+	so.writeLine("};")
+}
+
 // Returns an output formatter that will output the contents of a C++ header
 // file that contains a variable declaration for a string literal that contains
 // the base64-encoding of the serialized proto.

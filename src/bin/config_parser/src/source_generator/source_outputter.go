@@ -34,6 +34,9 @@ type outputLanguage interface {
 	writeConstUint32(so *sourceOutputter, value uint32, name ...string)
 	writeConstInt64(so *sourceOutputter, value int64, name ...string)
 	writeStringConstant(so *sourceOutputter, value string, name ...string)
+	writeStructBegin(so *sourceOutputter, name ...string)
+	writeStructField(so *sourceOutputter, name, typeName []string)
+	writeStructEnd(so *sourceOutputter)
 }
 
 type OutputFormatter func(c, filtered *config.CobaltRegistry) (outputBytes []byte, err error)
@@ -306,6 +309,31 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 
 	for _, e := range enums {
 		so.writeEnum(e, c.Customers[0].Projects[0].ProjectName, enums)
+	}
+
+	for _, metric := range c.Customers[0].Projects[0].Metrics {
+		definedDimensions := 0
+		for _, md := range metric.MetricDimensions {
+			if len(md.EventCodes) > 0 {
+				definedDimensions += 1
+			}
+		}
+		if definedDimensions > 1 {
+			so.language.writeStructBegin(so, metric.MetricName, "event codes")
+			for i, md := range metric.MetricDimensions {
+				if len(md.EventCodes) > 0 {
+					name := "Dimension " + strconv.Itoa(i)
+					varname := "Metric Dimension " + strconv.Itoa(i)
+					if md.Dimension != "" {
+						name = md.Dimension
+						varname = "Metric Dimension " + md.Dimension
+					}
+					so.language.writeStructField(so, []string{name}, []string{metric.MetricName, varname})
+				}
+			}
+			so.language.writeStructEnd(so)
+			so.writeLine("")
+		}
 	}
 
 	return nil

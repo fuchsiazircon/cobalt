@@ -81,6 +81,19 @@ func (_ Rust) writeStringConstant(so *sourceOutputter, value string, name ...str
 	so.writeLineFmt("pub const %s: &str = \"%s\";", toUpperSnakeCase(name...), value)
 }
 
+func (_ Rust) writeStructBegin(so *sourceOutputter, name ...string) {
+	so.writeLine("#[derive(Clone, Copy, PartialEq, PartialOrd, Eq, Ord, Debug, Hash)]")
+	so.writeLineFmt("pub struct %s {", toPascalCase(name...))
+}
+
+func (_ Rust) writeStructField(so *sourceOutputter, name, typeName []string) {
+	so.writeLineFmt("  pub %s: %s,", toSnakeCase(name...), toPascalCase(typeName...))
+}
+
+func (_ Rust) writeStructEnd(so *sourceOutputter) {
+	so.writeLine("}")
+}
+
 // varName will be the name of the variable containing the base64-encoded serialized proto.
 // namespace is a list of nested namespaces inside of which the variable will be defined.
 // If forTesting is true, a constant will be generated for each report ID, based on the report's name.

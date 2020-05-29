@@ -58,6 +58,18 @@ func (_ Dart) writeStringConstant(so *sourceOutputter, value string, name ...str
 	so.writeLineFmt("const String %s = '%s';", toCamelCase(name...), value)
 }
 
+func (_ Dart) writeStructBegin(so *sourceOutputter, name ...string) {
+	so.writeLineFmt("class %s {", toPascalCase(name...))
+}
+
+func (_ Dart) writeStructField(so *sourceOutputter, name, typeName []string) {
+	so.writeLineFmt("  %s %s;", toPascalCase(typeName...), toSnakeCase(name...))
+}
+
+func (_ Dart) writeStructEnd(so *sourceOutputter) {
+	so.writeLine("}")
+}
+
 // Returns an output formatter that will output the contents of a Dart file
 // that contains a variable declaration for a string literal that contains
 // the base64-encoding of the serialized proto.
