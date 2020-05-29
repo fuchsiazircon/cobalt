@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79533939_9c1e8e83",
+        "filename": "src/bin/config_parser/src/source_generator/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-29T22:30:44Z",
+      "side": 1,
+      "message": "This \"also\" is now out of place.\nThis implies to me that in Cobalt 1.0 we are also generating the constants described in the paragraph that you deleted above. Is that right? Should you have deleted that paragraph?",
+      "range": {
+        "startLine": 6,
+        "startChar": 38,
+        "endLine": 6,
+        "endChar": 43
+      },
+      "revId": "927f6f3d87f9c8a91a8151207cc2dc5e0106b9d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d5744ea_f9704fef",
+        "filename": "src/bin/config_parser/src/source_generator/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-29T22:30:44Z",
+      "side": 1,
+      "message": "I don\u0027t think it is totally obvious why this struct is useful. What do you think about adding some sample code in this readme that explains how it could be used? It would be fine with me if you only do this for C++.\n\nAlso, will you please at some point in time add a link from somewhere in the Cobalt User Guide to this file so that our users can find this readme and use it to understand what code is being generated for them.",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "927f6f3d87f9c8a91a8151207cc2dc5e0106b9d3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
