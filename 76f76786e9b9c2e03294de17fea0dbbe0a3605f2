@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ebbc844_d238ee5f",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure_test.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-29T21:27:02Z",
+      "side": 1,
+      "message": "Small suggestion: define constants with names like kOccurrenceMetric and kCountReportIndex for these identifiers? I found that helpful for readability when I patched this into a CL I\u0027m working on, especially after adding another test report.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "76f76786e9b9c2e03294de17fea0dbbe0a3605f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "843b6ac1_aac15ba8",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/count_aggregation_procedure.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-29T21:27:02Z",
+      "side": 1,
+      "message": "In the past we put a limit on how far back the observation generator would look, in order to avoid wasting resources by sending observations which the shuffler would just ignore. \n\nWe should probably limit the lookback in the new version as well, but there are a couple of questions to answer first (should that limit be a constructor argument set by the Cobalt service, as in the old EventAggregator, or an internal parameter? what should the default be for hourly observations?), so I think it\u0027s also fine to come back to this at a later point if you prefer.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "76f76786e9b9c2e03294de17fea0dbbe0a3605f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "732232e6_bbc83112",
+        "filename": "src/local_aggregation_1.1/local_aggregation.proto",
+        "patchSetId": 28
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-29T21:27:02Z",
+      "side": 1,
+      "message": "Can we get rid of this field now? It looks like we can -- since we have one window per report now and you\u0027re cleaning up old aggregates each time observations are generated, the observation history can be read off from the DailyAggregate or HourlyAggregate itself. I think this is good, it\u0027s much simpler.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "76f76786e9b9c2e03294de17fea0dbbe0a3605f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
