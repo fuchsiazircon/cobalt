@@ -59,6 +59,18 @@ func (_ Go) writeStringConstant(so *sourceOutputter, value string, name ...strin
 	so.writeLineFmt("const %s string = \"%s\";", toPascalCase(name...), value)
 }
 
+func (_ Go) writeStructBegin(so *sourceOutputter, name ...string) {
+	so.writeLineFmt("type %s struct {", toPascalCase(name...))
+}
+
+func (_ Go) writeStructField(so *sourceOutputter, name, typeName []string) {
+	so.writeLineFmt("  %s %s;", toPascalCase(typeName...), toSnakeCase(name...))
+}
+
+func (_ Go) writeStructEnd(so *sourceOutputter) {
+	so.writeLine("}")
+}
+
 // varName will be the name of the variable containing the base64-encoded serialized proto.
 // packageName is the name of the go package for the generated code.
 // If forTesting is true, a constant will be generated for each report ID, based on the report's name.
