@@ -46,6 +46,30 @@
       "revId": "767dc89d2a5a3ed4bcd8ecec84c1daed10a88e1f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37680f92_b53c2850",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/count_aggregation_procedure.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-05-29T20:04:42Z",
+      "side": 1,
+      "message": "Is that a good opportunity to add a test case?",
+      "parentUuid": "be58d7f9_0c607235",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "767dc89d2a5a3ed4bcd8ecec84c1daed10a88e1f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
