@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "1a1376a8_ae2698ca",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-05-29T23:01:33Z",
+      "side": 1,
+      "message": "Alex has some work in progress on this, so he\u0027s the best person to answer the question.",
+      "parentUuid": "dd20c193_d092562c",
+      "range": {
+        "startLine": 324,
+        "startChar": 57,
+        "endLine": 324,
+        "endChar": 63
+      },
+      "revId": "76f76786e9b9c2e03294de17fea0dbbe0a3605f2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31864da9_84d4835d",
         "filename": "src/logger/encoder.h",
         "patchSetId": 28
