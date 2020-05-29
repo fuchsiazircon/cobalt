@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f1c351f8_7d8905cc",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-05-29T16:59:31Z",
+      "side": 1,
+      "message": "Method now takes in a vector of event_codes",
+      "parentUuid": "d4fa7e7a_24648774",
+      "range": {
+        "startLine": 147,
+        "startChar": 83,
+        "endLine": 147,
+        "endChar": 86
+      },
+      "revId": "31b1e52da8cd681892833c1ae7f348b7914b7f8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8edf0215_3ce34d30",
         "filename": "src/logger/internal_metrics.h",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "31b1e52da8cd681892833c1ae7f348b7914b7f8b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b354435_9f35fc82",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-05-29T16:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8edf0215_3ce34d30",
+      "revId": "31b1e52da8cd681892833c1ae7f348b7914b7f8b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
