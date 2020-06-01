@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "cfaddfa6_d3c99147",
+        "filename": "src/local_aggregation_1.1/local_aggregation.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-06-01T18:02:44Z",
+      "side": 1,
+      "message": "I think the right place to document this is event.proto, but I just realized that the comment on the hour_index field at https://fuchsia.googlesource.com/cobalt/+/refs/heads/master/src/pb/event.proto#44\nis not consistent with the way \"hour index\" is used in https://fuchsia.googlesource.com/cobalt/+/refs/heads/master/src/lib/util/datetime_util.h and elsewhere in the code.\n\nThe difference is that in the code, an hour index uniquely specifies an hour (in a given timezone): given an hour index as used in the code, you can recover the index of the day containing that hour. This is the function that is used to populate the hour_index field of an Event:\nhttps://fuchsia.googlesource.com/cobalt/+/refs/heads/master/src/lib/util/datetime_util.h#96\n\nOTOH, event.proto claims that an hour index is in the range [0, 23] and so can only pin down a specific hour if a day index is also provided.\n\nIt\u0027s my fault that the event.proto comment is inconsistent with the usage in the code and I can put up a CL to fix it.",
+      "parentUuid": "7a36bb9e_49403d9c",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "3f7b04b2706878721e85dc2b2af57c474cf96481",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e08ec25_dd1e9789",
         "filename": "src/local_aggregation_1.1/local_aggregation.proto",
         "patchSetId": 30
