@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "c02f5072_c6602c0e",
+        "filename": "src/local_aggregation_1.1/local_aggregation.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-06-01T20:20:53Z",
+      "side": 1,
+      "message": "Won\u0027t that cause issues with metrics that us the LOCAL TimeZonePolicy with hours being attributed to the wrong day? (Do we still support TimeZonePolicy in Cobalt 1.1?)",
+      "parentUuid": "493f5a14_f46ddde5",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "3f7b04b2706878721e85dc2b2af57c474cf96481",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e08ec25_dd1e9789",
         "filename": "src/local_aggregation_1.1/local_aggregation.proto",
         "patchSetId": 30
