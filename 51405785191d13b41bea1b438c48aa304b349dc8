@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "560deac3_d9511b0c",
+        "filename": "src/local_aggregation_1.1/local_aggregation.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-01T17:06:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "273d7291_1b12204e",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "51405785191d13b41bea1b438c48aa304b349dc8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc6a8385_e8b23060",
         "filename": "src/local_aggregation_1.1/testing/test_registry/CustomerA/ProjectA1/metrics.yaml",
         "patchSetId": 20
