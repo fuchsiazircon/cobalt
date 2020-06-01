@@ -108,10 +108,13 @@ func (so *sourceOutputter) writeIdConstants(constType string, entries map[string
 	})
 
 	so.writeCommentFmt("%s ID Constants", constType)
-	for _, name := range keys {
+	for i, name := range keys {
 		id := entries[name]
 		so.writeComment(name)
 		so.language.writeConstUint32(so, id, name, constType, "id")
+		if so.forTesting {
+			so.language.writeConstUint32(so, uint32(i), name, constType, "index")
+		}
 	}
 	so.writeLine("")
 }

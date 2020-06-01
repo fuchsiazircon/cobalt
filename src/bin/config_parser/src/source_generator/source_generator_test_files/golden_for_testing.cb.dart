@@ -29,41 +29,65 @@ const int exponentialBucketsReportIntBucketsStepMultiplier = 2;
 // the_metric_name
 // ignore: constant_identifier_names
 const int theMetricNameMetricId = 100;
+// ignore: constant_identifier_names
+const int theMetricNameMetricIndex = 0;
 // the_other_metric_name
 // ignore: constant_identifier_names
 const int theOtherMetricNameMetricId = 200;
+// ignore: constant_identifier_names
+const int theOtherMetricNameMetricIndex = 1;
 // event groups
 // ignore: constant_identifier_names
 const int eventGroupsMetricId = 300;
+// ignore: constant_identifier_names
+const int eventGroupsMetricIndex = 2;
 // linear buckets
 // ignore: constant_identifier_names
 const int linearBucketsMetricId = 400;
+// ignore: constant_identifier_names
+const int linearBucketsMetricIndex = 3;
 // exponential buckets
 // ignore: constant_identifier_names
 const int exponentialBucketsMetricId = 500;
+// ignore: constant_identifier_names
+const int exponentialBucketsMetricIndex = 4;
 // metric
 // ignore: constant_identifier_names
 const int metricMetricId = 600;
+// ignore: constant_identifier_names
+const int metricMetricIndex = 5;
 // second metric
 // ignore: constant_identifier_names
 const int secondMetricMetricId = 601;
+// ignore: constant_identifier_names
+const int secondMetricMetricIndex = 6;
 
 // Report ID Constants
 // the_metric_name the_report
 // ignore: constant_identifier_names
 const int theMetricNameTheReportReportId = 10;
+// ignore: constant_identifier_names
+const int theMetricNameTheReportReportIndex = 0;
 // the_other_metric_name the_report
 // ignore: constant_identifier_names
 const int theOtherMetricNameTheReportReportId = 10;
+// ignore: constant_identifier_names
+const int theOtherMetricNameTheReportReportIndex = 1;
 // the_metric_name the_other_report
 // ignore: constant_identifier_names
 const int theMetricNameTheOtherReportReportId = 20;
+// ignore: constant_identifier_names
+const int theMetricNameTheOtherReportReportIndex = 2;
 // event groups the_report
 // ignore: constant_identifier_names
 const int eventGroupsTheReportReportId = 30;
+// ignore: constant_identifier_names
+const int eventGroupsTheReportReportIndex = 3;
 // exponential buckets report
 // ignore: constant_identifier_names
 const int exponentialBucketsReportReportId = 40;
+// ignore: constant_identifier_names
+const int exponentialBucketsReportReportIndex = 4;
 
 // Enum for the_other_metric_name (Metric Dimension 0)
 class TheOtherMetricNameMetricDimension0 {

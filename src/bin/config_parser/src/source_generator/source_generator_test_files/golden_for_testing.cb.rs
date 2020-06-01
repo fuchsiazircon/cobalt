@@ -19,30 +19,42 @@ pub const EXPONENTIAL_BUCKETS_REPORT_INT_BUCKETS_STEP_MULTIPLIER: u32 = 2;
 // Metric ID Constants
 // the_metric_name
 pub const THE_METRIC_NAME_METRIC_ID: u32 = 100;
+pub const THE_METRIC_NAME_METRIC_INDEX: u32 = 0;
 // the_other_metric_name
 pub const THE_OTHER_METRIC_NAME_METRIC_ID: u32 = 200;
+pub const THE_OTHER_METRIC_NAME_METRIC_INDEX: u32 = 1;
 // event groups
 pub const EVENT_GROUPS_METRIC_ID: u32 = 300;
+pub const EVENT_GROUPS_METRIC_INDEX: u32 = 2;
 // linear buckets
 pub const LINEAR_BUCKETS_METRIC_ID: u32 = 400;
+pub const LINEAR_BUCKETS_METRIC_INDEX: u32 = 3;
 // exponential buckets
 pub const EXPONENTIAL_BUCKETS_METRIC_ID: u32 = 500;
+pub const EXPONENTIAL_BUCKETS_METRIC_INDEX: u32 = 4;
 // metric
 pub const METRIC_METRIC_ID: u32 = 600;
+pub const METRIC_METRIC_INDEX: u32 = 5;
 // second metric
 pub const SECOND_METRIC_METRIC_ID: u32 = 601;
+pub const SECOND_METRIC_METRIC_INDEX: u32 = 6;
 
 // Report ID Constants
 // the_metric_name the_report
 pub const THE_METRIC_NAME_THE_REPORT_REPORT_ID: u32 = 10;
+pub const THE_METRIC_NAME_THE_REPORT_REPORT_INDEX: u32 = 0;
 // the_other_metric_name the_report
 pub const THE_OTHER_METRIC_NAME_THE_REPORT_REPORT_ID: u32 = 10;
+pub const THE_OTHER_METRIC_NAME_THE_REPORT_REPORT_INDEX: u32 = 1;
 // the_metric_name the_other_report
 pub const THE_METRIC_NAME_THE_OTHER_REPORT_REPORT_ID: u32 = 20;
+pub const THE_METRIC_NAME_THE_OTHER_REPORT_REPORT_INDEX: u32 = 2;
 // event groups the_report
 pub const EVENT_GROUPS_THE_REPORT_REPORT_ID: u32 = 30;
+pub const EVENT_GROUPS_THE_REPORT_REPORT_INDEX: u32 = 3;
 // exponential buckets report
 pub const EXPONENTIAL_BUCKETS_REPORT_REPORT_ID: u32 = 40;
+pub const EXPONENTIAL_BUCKETS_REPORT_REPORT_INDEX: u32 = 4;
 
 // Enum for the_other_metric_name (Metric Dimension 0)
 #[derive(Clone, Copy, PartialEq, PartialOrd, Eq, Ord, Debug, Hash)]

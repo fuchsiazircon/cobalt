@@ -25,30 +25,42 @@ const uint32_t kExponentialBucketsReportIntBucketsStepMultiplier = 2;
 // Metric ID Constants
 // the_metric_name
 const uint32_t kTheMetricNameMetricId = 100;
+const uint32_t kTheMetricNameMetricIndex = 0;
 // the_other_metric_name
 const uint32_t kTheOtherMetricNameMetricId = 200;
+const uint32_t kTheOtherMetricNameMetricIndex = 1;
 // event groups
 const uint32_t kEventGroupsMetricId = 300;
+const uint32_t kEventGroupsMetricIndex = 2;
 // linear buckets
 const uint32_t kLinearBucketsMetricId = 400;
+const uint32_t kLinearBucketsMetricIndex = 3;
 // exponential buckets
 const uint32_t kExponentialBucketsMetricId = 500;
+const uint32_t kExponentialBucketsMetricIndex = 4;
 // metric
 const uint32_t kMetricMetricId = 600;
+const uint32_t kMetricMetricIndex = 5;
 // second metric
 const uint32_t kSecondMetricMetricId = 601;
+const uint32_t kSecondMetricMetricIndex = 6;
 
 // Report ID Constants
 // the_metric_name the_report
 const uint32_t kTheMetricNameTheReportReportId = 10;
+const uint32_t kTheMetricNameTheReportReportIndex = 0;
 // the_other_metric_name the_report
 const uint32_t kTheOtherMetricNameTheReportReportId = 10;
+const uint32_t kTheOtherMetricNameTheReportReportIndex = 1;
 // the_metric_name the_other_report
 const uint32_t kTheMetricNameTheOtherReportReportId = 20;
+const uint32_t kTheMetricNameTheOtherReportReportIndex = 2;
 // event groups the_report
 const uint32_t kEventGroupsTheReportReportId = 30;
+const uint32_t kEventGroupsTheReportReportIndex = 3;
 // exponential buckets report
 const uint32_t kExponentialBucketsReportReportId = 40;
+const uint32_t kExponentialBucketsReportReportIndex = 4;
 
 // Enum for the_other_metric_name (Metric Dimension 0)
 namespace __the_other_metric_name_metric_dimension_0_internal_scope_do_not_use__ {
