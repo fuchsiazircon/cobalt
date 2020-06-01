@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "493f5a14_f46ddde5",
+        "filename": "src/local_aggregation_1.1/local_aggregation.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-01T18:09:00Z",
+      "side": 1,
+      "message": "Zach and I just discussed this. Perhaps this is obvious to everyone but UTC does not involve daylight savings time so there are always exactly 24 hours in every UTC day. So let\u0027s define the hour_index to mean simply, the number of hours since midnight January 1 1970 UTC so that day_index \u003d hour_index/24. To convert between an hour_index and the local civil hour you need time-zone info (including DST info.)",
+      "parentUuid": "cfaddfa6_d3c99147",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "3f7b04b2706878721e85dc2b2af57c474cf96481",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e08ec25_dd1e9789",
         "filename": "src/local_aggregation_1.1/local_aggregation.proto",
         "patchSetId": 30
