@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "17e1fc2d_c1f28e9c",
+        "filename": "src/local_aggregation_1.1/local_aggregation.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-01T21:39:34Z",
+      "side": 1,
+      "message": "We do still support TimeZonePolicy in Cobalt 1.1.\n\nAlex you are right, my claim that day_index \u003d hour_index/24 is wrong. That is only true for metrics that use the UTC TimeZonePolicy.\n\nI think we still want the definition of hour_index that I described above. However the function from hour_index to day_index does need to consider time-zone info in general.",
+      "parentUuid": "c02f5072_c6602c0e",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "3f7b04b2706878721e85dc2b2af57c474cf96481",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e08ec25_dd1e9789",
         "filename": "src/local_aggregation_1.1/local_aggregation.proto",
         "patchSetId": 30
