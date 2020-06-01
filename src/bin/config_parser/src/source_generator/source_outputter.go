@@ -47,21 +47,31 @@ type sourceOutputter struct {
 	language   outputLanguage
 	varName    string
 	namespaces []string
-	forTesting bool
+	features   map[string]struct{}
 }
 
-func newSourceOutputter(language outputLanguage, varName string, forTesting bool) *sourceOutputter {
-	return newSourceOutputterWithNamespaces(language, varName, []string{}, forTesting)
+func newSourceOutputter(language outputLanguage, varName string, features []string) *sourceOutputter {
+	return newSourceOutputterWithNamespaces(language, varName, []string{}, features)
 }
 
-func newSourceOutputterWithNamespaces(language outputLanguage, varName string, namespaces []string, forTesting bool) *sourceOutputter {
+func newSourceOutputterWithNamespaces(language outputLanguage, varName string, namespaces []string, features []string) *sourceOutputter {
+	features_map := map[string]struct{}{}
+	for _, feature := range features {
+		features_map[feature] = struct{}{}
+	}
+
 	return &sourceOutputter{
 		buffer:     new(bytes.Buffer),
 		language:   language,
 		varName:    varName,
 		namespaces: namespaces,
-		forTesting: forTesting,
+		features:   features_map,
 	}
+}
+
+func (so *sourceOutputter) hasFeature(str string) bool {
+	_, ok := so.features[str]
+	return ok
 }
 
 func (so *sourceOutputter) writeLine(str string) {
@@ -112,7 +122,7 @@ func (so *sourceOutputter) writeIdConstants(constType string, entries map[string
 		id := entries[name]
 		so.writeComment(name)
 		so.language.writeConstUint32(so, id, name, constType, "id")
-		if so.forTesting {
+		if so.hasFeature("testing") {
 			so.language.writeConstUint32(so, uint32(i), name, constType, "index")
 		}
 	}
@@ -271,7 +281,7 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 	}
 
 	so.writeIdConstants("Metric", metrics)
-	if so.forTesting {
+	if so.hasFeature("testing") {
 		so.writeIdConstants("Report", reports)
 	}
 
@@ -398,7 +408,7 @@ func (so *sourceOutputter) getOutputFormatter() OutputFormatter {
 	}
 }
 
-func getOutputFormatter(format, namespace, goPackageName, varName string, forTesting bool) (OutputFormatter, error) {
+func getOutputFormatter(format, namespace, goPackageName, varName string, features []string) (OutputFormatter, error) {
 	namespaceList := []string{}
 	if namespace != "" {
 		namespaceList = strings.Split(namespace, ".")
@@ -409,18 +419,18 @@ func getOutputFormatter(format, namespace, goPackageName, varName string, forTes
 	case "b64":
 		return Base64Output, nil
 	case "cpp":
-		return CppOutputFactory(varName, namespaceList, forTesting), nil
+		return CppOutputFactory(varName, namespaceList, features), nil
 	case "dart":
-		return DartOutputFactory(varName, forTesting), nil
+		return DartOutputFactory(varName, features), nil
 	case "go":
 		if goPackageName == "" {
 			return nil, fmt.Errorf("no package name specified for go output formatter")
 		}
-		return GoOutputFactory(varName, goPackageName, forTesting), nil
+		return GoOutputFactory(varName, goPackageName, features), nil
 	case "json":
 		return JSONOutput, nil
 	case "rust":
-		return RustOutputFactory(varName, namespaceList, forTesting), nil
+		return RustOutputFactory(varName, namespaceList, features), nil
 	default:
 		return nil, fmt.Errorf("'%v' is an invalid out_format parameter. 'bin', 'b64', 'cpp', 'dart', 'go', 'rust', and 'json' are the only valid values for out_format.", format)
 	}
