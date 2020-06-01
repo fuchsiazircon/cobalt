@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "5d4ecedd_f033756d",
+        "filename": "src/local_aggregation_1.1/local_aggregation.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-06-01T22:53:51Z",
+      "side": 1,
+      "message": "Could you help me whether the definition in TimeToHourIndex is sufficient / correct? (That function uses time zone info to compute the hour index, and then HourIndexToDayIndex in the same file just divides by 24 to get the corresponding day index in that time zone.)\nhttps://fuchsia.googlesource.com/cobalt/+/refs/heads/master/src/lib/util/datetime_util.h#96",
+      "parentUuid": "17e1fc2d_c1f28e9c",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "3f7b04b2706878721e85dc2b2af57c474cf96481",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e08ec25_dd1e9789",
         "filename": "src/local_aggregation_1.1/local_aggregation.proto",
         "patchSetId": 30
