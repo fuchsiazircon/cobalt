@@ -92,7 +92,7 @@ in the cobalt_config repository. Edit the YAML there to make changes.`)
 //
 // For a metric named "SingleString" the cpp constant would be kSingleStringMetricId
 // For a report named "Test" in the "SingleString" metric, the cpp constant would be kSingleStringTestReportId
-func (so *sourceOutputter) writeIdConstants(constType string, entries map[string]uint32) {
+func (so *sourceOutputter) writeIdConstants(constType string, entries map[string]uint32, forTesting bool) {
 	if len(entries) == 0 {
 		return
 	}
@@ -108,10 +108,13 @@ func (so *sourceOutputter) writeIdConstants(constType string, entries map[string
 	})
 
 	so.writeCommentFmt("%s ID Constants", constType)
-	for _, name := range keys {
+	for i, name := range keys {
 		id := entries[name]
 		so.writeComment(name)
 		so.language.writeConstUint32(so, id, name, constType, "id")
+		if forTesting {
+			so.language.writeConstUint32(so, uint32(i), name, constType, "index")
+		}
 	}
 	so.writeLine("")
 }
@@ -267,9 +270,9 @@ func (so *sourceOutputter) writeV1Constants(c *config.CobaltRegistry) error {
 		}
 	}
 
-	so.writeIdConstants("Metric", metrics)
+	so.writeIdConstants("Metric", metrics, so.forTesting)
 	if so.forTesting {
-		so.writeIdConstants("Report", reports)
+		so.writeIdConstants("Report", reports, so.forTesting)
 	}
 
 	var enums []EnumEntry
