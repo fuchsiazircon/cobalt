@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "6436649c_98e6f1a5",
+        "filename": "src/local_aggregation_1.1/local_aggregation.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-02T16:30:15Z",
+      "side": 1,
+      "message": "I thought about this some more and I think what I have written above is not quite correct. Alex tried to correct me and I think I didn\u0027t fully appreciate the consequences of Alex\u0027s comment. Here are my current thoughts:\n\n(a) I propose we do not use the term \"hour_index\" at all. This is because it implies it has the same status as \"day_index\" in Cobalt, but at the moment it does not. In Cobalt we use \"day_index\" as a tag for a collection of Observations that should be included in one report and we are not using hour_index in that way. \n\n(b) Because we support using local time zones and because local time zones include daylight savings time, some devices will use the same day_index for 25 hours or 23 hours sometimes, and that is fine in general. On daylight savings time switchover days one would expect the numbers for some types of reports to be different.\n\n(c) The thing we have been calling \"hour_index\" in this CL is different. I propose we call it \"utc_hour\" instead. Define utc_hour as the number of hours since Midnight January 1, 1970 UTC. We would then have this function:\nuint32_t TimeToUtcHour(time_t time) {\n  return time/3600;\n}\n\n(d) We are not trying to tag any Observations with utc_hour. We only are trying to use utc_hour as a local aggregation boundary. I think what we probably want is to tag our local aggregates with both a utc_hour and a day_index. The day_index takes into consideration the TimeZonePolicy but the utc_hour does not.\n\n(e) I don\u0027t remember why we have code in Cobalt Core that uses the terminology \"hour_index\" today. Currently we don\u0027t have or need a definition for  \"hour_index\". As we are discovering there are several possible meanings for hour_index and the ambiguity might cause us bugs if we are not careful. We should examine how that current hour_index code is used and determine whether or not we should rename hour_index in the current CobaltCore to something else. If the current use could be replaced by utc_hour lets do that. If the current use is different, let\u0027s try to figure out what the requirements for the current use are and then decide if that is what we should use the term \"hour_index\" for.",
+      "parentUuid": "5d4ecedd_f033756d",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "3f7b04b2706878721e85dc2b2af57c474cf96481",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e08ec25_dd1e9789",
         "filename": "src/local_aggregation_1.1/local_aggregation.proto",
         "patchSetId": 30
