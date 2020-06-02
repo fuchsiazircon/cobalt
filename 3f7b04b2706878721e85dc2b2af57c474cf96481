@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6fca82bc_8bb6d0c3",
+        "filename": "src/local_aggregation_1.1/local_aggregation.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-02T22:30:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d716ff24_4b7bb7ad",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "3f7b04b2706878721e85dc2b2af57c474cf96481",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a36bb9e_49403d9c",
         "filename": "src/local_aggregation_1.1/local_aggregation.proto",
         "patchSetId": 30
@@ -192,6 +216,30 @@
     },
     {
       "key": {
+        "uuid": "1a600874_0ad8e5bc",
+        "filename": "src/local_aggregation_1.1/local_aggregation.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-02T22:30:25Z",
+      "side": 1,
+      "message": "I\u0027ve implemented DST aware indices as described in the doc I sent out. I\u0027ve renamed hour_index to hour_id.",
+      "parentUuid": "6436649c_98e6f1a5",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "3f7b04b2706878721e85dc2b2af57c474cf96481",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e08ec25_dd1e9789",
         "filename": "src/local_aggregation_1.1/local_aggregation.proto",
         "patchSetId": 30
@@ -212,6 +260,30 @@
       "revId": "3f7b04b2706878721e85dc2b2af57c474cf96481",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18cd82eb_c622d118",
+        "filename": "src/local_aggregation_1.1/local_aggregation.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-02T22:30:25Z",
+      "side": 1,
+      "message": "protobuf keys cannot be vectors. So this is a PackedEventCode field.",
+      "parentUuid": "0e08ec25_dd1e9789",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "3f7b04b2706878721e85dc2b2af57c474cf96481",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
