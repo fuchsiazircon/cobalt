@@ -6,6 +6,8 @@ source_set("aggregation_procedures") {
   sources = [
     "aggregation_procedure.cc",
     "aggregation_procedure.h",
+    "at_least_once_aggregation_procedure.cc",
+    "at_least_once_aggregation_procedure.h",
     "count_aggregation_procedure.cc",
     "count_aggregation_procedure.h",
   ]
