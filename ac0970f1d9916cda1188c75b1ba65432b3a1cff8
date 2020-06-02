@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48fe3672_0e2f53c3",
+        "filename": "src/bin/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-02T19:20:38Z",
+      "side": 1,
+      "message": "How would a new Cobalt team member discover this or know what it is for? Can we document and explain this somewhere please? Maybe a generated code comment? Exactly what list is this the index into?",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 18
+      },
+      "revId": "ac0970f1d9916cda1188c75b1ba65432b3a1cff8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
