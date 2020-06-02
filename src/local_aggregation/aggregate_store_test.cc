@@ -878,6 +878,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
   std::unique_ptr<ObservationWriter> observation_writer_;
   std::unique_ptr<Encoder> encoder_;
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
+  std::unique_ptr<MetadataBuilder> metadata_builder_;
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
   std::unique_ptr<FakeObservationStore> observation_store_;
   std::unique_ptr<IncrementingSystemClock> test_clock_;
