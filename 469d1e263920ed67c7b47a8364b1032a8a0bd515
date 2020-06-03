@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49125415_fc5ef5f9",
+        "filename": "src/system_data/fake_system_data.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-03T18:18:16Z",
+      "side": 1,
+      "message": "Probably a good idea to wrap these in `if (info.realm)` and `if (info.channel)` checks, just in case.",
+      "revId": "469d1e263920ed67c7b47a8364b1032a8a0bd515",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ec234fe_1af7a260",
+        "filename": "src/system_data/system_data.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-03T18:18:16Z",
+      "side": 1,
+      "message": "std::optional can be coerced to a boolean. So this can be `if (info.channel)`",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 33
+      },
+      "revId": "469d1e263920ed67c7b47a8364b1032a8a0bd515",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abbe1249_cf5d5ef3",
+        "filename": "src/system_data/system_data_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-03T18:18:16Z",
+      "side": 1,
+      "message": "I would also set info.channel to std::nullopt here, to make sure that the test_channel doesn\u0027t get overwritten.",
+      "revId": "469d1e263920ed67c7b47a8364b1032a8a0bd515",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
