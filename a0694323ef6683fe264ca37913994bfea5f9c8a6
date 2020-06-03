@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f059cdea_89f3c645",
+        "filename": "src/logger/encoder_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-06-03T00:30:04Z",
+      "side": 1,
+      "message": "Added a new namespace for the encoder_test_registry.",
+      "parentUuid": "d95f02b8_80f8a6e6",
+      "range": {
+        "startLine": 36,
+        "startChar": 10,
+        "endLine": 36,
+        "endChar": 48
+      },
+      "revId": "a0694323ef6683fe264ca37913994bfea5f9c8a6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e67ce22_41ffef11",
         "filename": "src/logger/test_registries/BUILD.gn",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "52950c42_db3d3b28",
+        "filename": "src/logger/test_registries/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-06-03T00:30:04Z",
+      "side": 1,
+      "message": "As discussed offline, there was a namespace conflict caused by including internal_metrics.h from system_data.h",
+      "parentUuid": "7e67ce22_41ffef11",
+      "range": {
+        "startLine": 91,
+        "startChar": 37,
+        "endLine": 91,
+        "endChar": 58
+      },
+      "revId": "a0694323ef6683fe264ca37913994bfea5f9c8a6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ff889af_af137034",
         "filename": "src/system_data/system_data.cc",
         "patchSetId": 3
@@ -62,6 +110,24 @@
       "revId": "a0694323ef6683fe264ca37913994bfea5f9c8a6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9320d275_54272761",
+        "filename": "src/system_data/system_data.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-06-03T00:30:04Z",
+      "side": 1,
+      "message": "Yes, added logic to set the event codes for previous_channel and previous_realm.",
+      "parentUuid": "4ff889af_af137034",
+      "revId": "a0694323ef6683fe264ca37913994bfea5f9c8a6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "2f53fca3_ec6a3477",
+        "filename": "src/system_data/system_data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-06-03T00:30:04Z",
+      "side": 1,
+      "message": "Good point, I\u0027ve modified the struct to contain optionals and added optional checks before setting either value.",
+      "parentUuid": "384b8d36_0f5a9890",
+      "revId": "a0694323ef6683fe264ca37913994bfea5f9c8a6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19a0d86c_90478163",
         "filename": "src/system_data/system_data.h",
         "patchSetId": 3
@@ -96,6 +180,24 @@
       "revId": "a0694323ef6683fe264ca37913994bfea5f9c8a6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17bb891f_19dca706",
+        "filename": "src/system_data/system_data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-06-03T00:30:04Z",
+      "side": 1,
+      "message": "Good catch, added.",
+      "parentUuid": "19a0d86c_90478163",
+      "revId": "a0694323ef6683fe264ca37913994bfea5f9c8a6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
