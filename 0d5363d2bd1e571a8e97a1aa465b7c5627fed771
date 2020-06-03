@@ -70,6 +70,53 @@
       "revId": "0d5363d2bd1e571a8e97a1aa465b7c5627fed771",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31a00a71_3c84ba27",
+        "filename": "src/lib/util/datetime_util.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-06-03T22:03:48Z",
+      "side": 1,
+      "message": "I added that function, as well as the hour_index field of Event, when I started implementing hourly aggregation last year (before deciding to pause that project).",
+      "parentUuid": "f4b059c9_76a6dc64",
+      "range": {
+        "startLine": 100,
+        "startChar": 14,
+        "endLine": 100,
+        "endChar": 30
+      },
+      "revId": "0d5363d2bd1e571a8e97a1aa465b7c5627fed771",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c577aed_6ed5f1a0",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure_test.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-06-03T22:03:48Z",
+      "side": 1,
+      "message": "This test is doing a lot of work, and it\u0027s hard to summarize exactly what it\u0027s testing. What do you think about splitting it up into several tests, say one+ for each method of CountAggregationProcedure?\n\nSome other things to consider: moving tests of specific CountAggregationProcedure functionality into a separate file (this one will get unwieldy fast once more aggregation procedures are added), and/or adding a test class which does some of the setup (e.g. building aggregates).",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "0d5363d2bd1e571a8e97a1aa465b7c5627fed771",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
