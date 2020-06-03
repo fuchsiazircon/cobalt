@@ -22,6 +22,30 @@
       "revId": "0d5363d2bd1e571a8e97a1aa465b7c5627fed771",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01984965_ee969e86",
+        "filename": "src/lib/util/datetime_util.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-03T21:51:03Z",
+      "side": 1,
+      "message": "I am not aware of why this function was being used in Cobalt 1.0. Do you know why?",
+      "parentUuid": "f3c7f560_9d0b7019",
+      "range": {
+        "startLine": 100,
+        "startChar": 14,
+        "endLine": 100,
+        "endChar": 30
+      },
+      "revId": "0d5363d2bd1e571a8e97a1aa465b7c5627fed771",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
