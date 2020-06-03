@@ -16,6 +16,24 @@
       "revId": "a3336bdae68de0e0a687ecce3ba801ca83d9e966",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "549487e7_8b96f775",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-06-03T20:40:18Z",
+      "side": 0,
+      "message": "This was removed when Alex and I were debugging a namespace issue. It doesn\u0027t seem necessary as the header file also imports the generated internal_metrics_config file. Let me know if there is a reason to keep it in?",
+      "parentUuid": "4367707e_9f8fe368",
+      "revId": "a3336bdae68de0e0a687ecce3ba801ca83d9e966",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
