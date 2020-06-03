@@ -34,6 +34,24 @@
       "revId": "a3336bdae68de0e0a687ecce3ba801ca83d9e966",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5163e62_783cf633",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-03T20:57:39Z",
+      "side": 0,
+      "message": "In general if a file is directly using types from a header, I prefer to include it directly rather than relying on transitive imports. What if, for example, logger_interface removed its internal_metrics_config import? This file would suddenly start failing to build.\n\nPlus, since you aren\u0027t making any other changes to this file, I see no reason to make this change in this CL.",
+      "parentUuid": "549487e7_8b96f775",
+      "revId": "a3336bdae68de0e0a687ecce3ba801ca83d9e966",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
