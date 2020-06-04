@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e2a640f_b3edb57b",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/hourly_aggregation_procedure.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-04T20:56:18Z",
+      "side": 1,
+      "message": "This still needs tests.",
+      "revId": "7368fd43012e5b10e5d2b0bc08d6f68a5a4f09bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
