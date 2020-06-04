@@ -21,7 +21,8 @@ class TestAggregationProcedure : public ::testing::Test {
         logger::ProjectContextFactory::CreateFromCobaltRegistryBase64(kCobaltRegistryBase64);
   }
 
-  std::unique_ptr<AggregationProcedure> GetProcedureFor(uint32_t metric_id, uint32_t report_index) {
+  virtual std::unique_ptr<AggregationProcedure> GetProcedureFor(uint32_t metric_id,
+                                                                uint32_t report_index) {
     current_metric_id_ = metric_id;
     current_report_index_ = report_index;
 
