@@ -16,6 +16,24 @@
       "revId": "7368fd43012e5b10e5d2b0bc08d6f68a5a4f09bb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "573a59a8_d9fc6348",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/hourly_aggregation_procedure.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-04T22:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e2a640f_b3edb57b",
+      "revId": "7368fd43012e5b10e5d2b0bc08d6f68a5a4f09bb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
