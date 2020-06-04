@@ -6,18 +6,17 @@
 #define COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURES_COUNT_AGGREGATION_PROCEDURE_H_
 
 #include "src/lib/statusor/statusor.h"
-#include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
+#include "src/local_aggregation_1.1/aggregation_procedures/hourly_aggregation_procedure.h"
 
 namespace cobalt::local_aggregation {
 
-class CountAggregationProcedure : public AggregationProcedure {
+class CountAggregationProcedure : public HourlyAggregationProcedure {
  public:
-  void UpdateAggregate(const logger::EventRecord &event_record,
-                       ReportAggregate *aggregate) override;
+  void UpdateHourlyAggregate(const logger::EventRecord &event_record,
+                             EventCodeAggregate *aggregate) override;
 
-  lib::statusor::StatusOr<GeneratedObservations> GenerateObservations(
-      const TimeInfo &time_info, const logger::Encoder *encoder,
-      ReportAggregate *aggregate) override;
+  lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateHourlyObservation(
+      const logger::Encoder *encoder, EventCodeAggregate *aggregate) override;
 
   [[nodiscard]] std::string DebugString() const override;
 };
