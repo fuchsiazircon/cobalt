@@ -16,6 +16,24 @@
       "revId": "c171726d9160bc2102f110c78e7877983938bdd9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc7a7403_bfc05e64",
+        "filename": "src/pb/observation.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-04T14:40:04Z",
+      "side": 0,
+      "message": "Thanks Alex. Cameron made the same suggestion (in another thread.) I\u0027m starting to agree with you two that it might be the right way to go.\n\nThe other possibility I was considering was to fix up Google3 as part of the Copybara CL.\n\nJust as an academic exercise: What do you think of that strategy in general? If it works it is less work.",
+      "parentUuid": "868f52f9_41606482",
+      "revId": "c171726d9160bc2102f110c78e7877983938bdd9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
