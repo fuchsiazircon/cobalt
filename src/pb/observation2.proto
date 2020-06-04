@@ -51,6 +51,7 @@ message Observation2 {
     IntegerObservation integer = 10;
     IndexHistogramObservation index_histogram = 11;
     StringHistogramObservation string_histogram = 12;
+    PrivateHistogramObservation private_histogram_observation = 13;
     CustomObservation custom = 1000;
     ReportParticipationObservation report_participation = 10000;
   }
@@ -156,6 +157,10 @@ message StringHistogramObservation {
   repeated bytes string_hashes = 1;
 
   repeated IndexHistogram string_histograms = 2;
+}
+
+message PrivateHistogramObservation {
+  repeated uint32 event_vectors = 1;
 }
 
 // Observations of type IntegerEventObservation contain an event type specified
