@@ -11,7 +11,7 @@
 #include "src/logger/status.h"
 #include "src/observation_store/observation_store.h"
 #include "src/observation_store/observation_store_update_recipient.h"
-#include "src/pb/observation2.pb.h"
+#include "src/pb/observation.pb.h"
 
 namespace cobalt {
 namespace logger {
@@ -47,7 +47,7 @@ class ObservationWriter {
   // writes an encryption of the Observation together with the unencrypted
   // metadata to the Observation Store, and notifies the UpdateRecipient that an
   // Observation has been added to the store.
-  [[nodiscard]] Status WriteObservation(const Observation2& observation,
+  [[nodiscard]] Status WriteObservation(const Observation& observation,
                                         std::unique_ptr<ObservationMetadata> metadata) const;
 
  private:

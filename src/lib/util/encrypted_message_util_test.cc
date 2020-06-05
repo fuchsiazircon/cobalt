@@ -10,7 +10,7 @@
 #include "src/pb/encrypted_message.pb.h"
 #include "src/pb/envelope.pb.h"
 #include "src/pb/key.pb.h"
-#include "src/pb/observation2.pb.h"
+#include "src/pb/observation.pb.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
 #include "third_party/tink/cc/cleartext_keyset_handle.h"
 #include "third_party/tink/cc/hybrid_config.h"
@@ -40,7 +40,7 @@ std::string MakeCobaltEncryptionKeyBytes(const std::string& key_bytes, uint32_t 
 TEST(EncryptedMessageUtilTest, NoEncryption) {
   // Make a dummy observation.
   std::string obs_id = "obs_id";
-  Observation2 observation;
+  Observation observation;
   observation.set_random_id(obs_id);
 
   // Make an EncryptedMessageMaker that uses the NONE encryption scheme.
@@ -115,7 +115,7 @@ TEST_F(EncryptedMessageMakerTest, EncryptObservation) {
 
   // Build an observation.
   std::string obs_id = "obs_id";
-  Observation2 observation;
+  Observation observation;
   observation.set_random_id(obs_id);
 
   // Encrypt the observation.

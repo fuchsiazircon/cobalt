@@ -14,7 +14,7 @@
 #include "src/logger/event_record.h"
 #include "src/logging.h"
 #include "src/pb/event.pb.h"
-#include "src/pb/observation2.pb.h"
+#include "src/pb/observation.pb.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
 
@@ -58,7 +58,7 @@ class AggregationProcedure {
   virtual void UpdateAggregate(const logger::EventRecord &event_record,
                                ReportAggregate *aggregate) = 0;
 
-  using GeneratedObservations = std::map<uint32_t, std::vector<std::unique_ptr<Observation2>>>;
+  using GeneratedObservations = std::map<uint32_t, std::vector<std::unique_ptr<Observation>>>;
 
   // GenerateObservations generates zero or more observations for the given report.
   //
