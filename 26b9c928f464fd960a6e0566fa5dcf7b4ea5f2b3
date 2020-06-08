@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "d82eec3f_a942f538",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-08T17:17:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand the point of this if it\u0027s only used in UnimplementedAggregationProcedure.",
+      "revId": "26b9c928f464fd960a6e0566fa5dcf7b4ea5f2b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e88e47ea_0383dfb5",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-08T17:17:34Z",
+      "side": 1,
+      "message": "Do we want a test for the 7DayReportIndex as well?",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 84
+      },
+      "revId": "26b9c928f464fd960a6e0566fa5dcf7b4ea5f2b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a85b215_c8038c4d",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/at_least_once_aggregation_procedure.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-08T17:17:34Z",
+      "side": 1,
+      "message": "Is there a bug for this? If not, it sounds like there should be.",
+      "revId": "26b9c928f464fd960a6e0566fa5dcf7b4ea5f2b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "714cbc85_57dc96f7",
         "filename": "src/local_aggregation_1.1/aggregation_procedures/at_least_once_aggregation_procedure_test.cc",
         "patchSetId": 8
