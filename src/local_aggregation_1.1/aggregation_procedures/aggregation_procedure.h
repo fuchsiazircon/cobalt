@@ -58,7 +58,7 @@ class AggregationProcedure {
   virtual void UpdateAggregate(const logger::EventRecord &event_record,
                                ReportAggregate *aggregate) = 0;
 
-  using GeneratedObservations = std::map<uint32_t, std::vector<std::unique_ptr<Observation2>>>;
+  using GeneratedObservations = std::map<uint32_t, std::vector<std::unique_ptr<Observation>>>;
 
   // GenerateObservations generates zero or more observations for the given report.
   //
