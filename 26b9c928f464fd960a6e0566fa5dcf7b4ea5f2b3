@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "69ab09d5_4cd69511",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-06-09T00:05:00Z",
+      "side": 1,
+      "message": "The goal is to use it for things like log messages when you don\u0027t know which subclass of AggregationProcedure you have.",
+      "parentUuid": "d82eec3f_a942f538",
+      "revId": "26b9c928f464fd960a6e0566fa5dcf7b4ea5f2b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e88e47ea_0383dfb5",
         "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure_test.cc",
         "patchSetId": 8
@@ -30,6 +48,30 @@
       "writtenOn": "2020-06-08T17:17:34Z",
       "side": 1,
       "message": "Do we want a test for the 7DayReportIndex as well?",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 84
+      },
+      "revId": "26b9c928f464fd960a6e0566fa5dcf7b4ea5f2b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2093cdac_3d5aa06e",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-06-09T00:05:00Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s necessary. This checks that GetProcedureFor works by 1 day vs 7 day is the same from the point of view of AggregationProcedure.Get.",
+      "parentUuid": "e88e47ea_0383dfb5",
       "range": {
         "startLine": 22,
         "startChar": 28,
