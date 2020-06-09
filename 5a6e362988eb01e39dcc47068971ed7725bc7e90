@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c3cba33_cb429520",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-09T22:21:37Z",
+      "side": 1,
+      "message": "Nice, this is a good change.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 65
+      },
+      "revId": "5a6e362988eb01e39dcc47068971ed7725bc7e90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6a926f7_0cec3331",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/at_least_once_aggregation_procedure_test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-09T22:21:37Z",
+      "side": 1,
+      "message": "I would use fxbug.dev here instead of go/fxb or just fxb, since it is a real domain.",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "5a6e362988eb01e39dcc47068971ed7725bc7e90",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
