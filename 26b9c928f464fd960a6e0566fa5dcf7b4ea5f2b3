@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0f4ae56d_e69c1792",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-09T18:43:11Z",
+      "side": 1,
+      "message": "That makes sense, but if it\u0027s not being used, maybe we should add it later?",
+      "parentUuid": "69ab09d5_4cd69511",
+      "revId": "26b9c928f464fd960a6e0566fa5dcf7b4ea5f2b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e88e47ea_0383dfb5",
         "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure_test.cc",
         "patchSetId": 8
@@ -81,6 +99,30 @@
       "revId": "26b9c928f464fd960a6e0566fa5dcf7b4ea5f2b3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9f4a18b_cea37d3d",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-09T18:43:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2093cdac_3d5aa06e",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 84
+      },
+      "revId": "26b9c928f464fd960a6e0566fa5dcf7b4ea5f2b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -166,6 +208,24 @@
       "side": 1,
       "message": "I\u0027m a bit concerned that TestAggregationProcedure does a few too many things which make tests harder to read.\n\nIf you look at count_aggregation_procedure_test.cc [1] it never directly constructs or invokes the procedure that it is testing. I realize it allows you to remove boilerplate, but it also obfuscates what those method calls are.\n\nI think it makes sense to share some test utilities, but I\u0027d rather unit tests construct and invoke the object they are testing directly. (Or at least in the same file)\n\nSpecifically, my recommendation would be to move a lot of the contents of AtLeastOnceAggregationProcedureTest into TestAggregationProcedure. Have TestAggregationProcedure declare a virtual GetProcedure which is then implemented by test subclasses and refactor count_aggregation_procedure_test.cc to directly invoke methods on CountAggregationProcedure. (I\u0027d also recommend with do that in a followup CL. I\u0027d be happy to do that work.)\n\nWhat do you think Zach and Laura?\n\n[1] https://fuchsia.googlesource.com/cobalt/+/refs/heads/master/src/local_aggregation_1.1/aggregation_procedures/count_aggregation_procedure_test.cc",
       "parentUuid": "6c22f76e_2c736b63",
+      "revId": "26b9c928f464fd960a6e0566fa5dcf7b4ea5f2b3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb4aa07d_7690c330",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/at_least_once_aggregation_procedure_test.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-09T18:43:11Z",
+      "side": 1,
+      "message": "That seems reasonable. I don\u0027t have super strong opinions about what should be in TestAggregationProcedure, only that it should be there, and all the AggregationProcedure tests should use it. If you\u0027re going to do this in a followup cl, please add a TODO.",
+      "parentUuid": "64eda1b5_0307f824",
       "revId": "26b9c928f464fd960a6e0566fa5dcf7b4ea5f2b3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
