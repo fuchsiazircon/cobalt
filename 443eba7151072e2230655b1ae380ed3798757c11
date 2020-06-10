@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf6a6ee3_2a255d5b",
+        "filename": "cobalt.ensure",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-10T23:07:23Z",
+      "side": 1,
+      "message": "What does this mean?",
+      "range": {
+        "startLine": 6,
+        "startChar": 26,
+        "endLine": 6,
+        "endChar": 30
+      },
+      "revId": "443eba7151072e2230655b1ae380ed3798757c11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
