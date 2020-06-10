@@ -83,6 +83,7 @@ source_set("unittests") {
     "//third_party/abseil-cpp",
     "//third_party/gflags",
     "//third_party/googletest:gtest",
+    "$cobalt_root/src/logger:fake_logger",
   ]
 
   configs += [ "$cobalt_root:cobalt_config" ]
