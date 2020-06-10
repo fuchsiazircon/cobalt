@@ -22,6 +22,30 @@
       "revId": "04f5ea9d7e8073fa5b189514e5edeabb7ec528b4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd611469_6853329d",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/hourly_aggregation_procedure.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-10T22:40:00Z",
+      "side": 1,
+      "message": "I guess they probably should be protected.",
+      "parentUuid": "427913da_b3a366b9",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "04f5ea9d7e8073fa5b189514e5edeabb7ec528b4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
