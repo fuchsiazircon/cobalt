@@ -436,6 +436,32 @@ source_set("event_vector_index_test") {
   ]
 }
 
+source_set("privacy_encoder") {
+  sources = [
+  "privacy_encoder.h",
+  "privacy_encoder.cc",
+  ]
+
+  public_deps = [
+    "$cobalt_root/src/lib/statusor",
+    "$cobalt_root/src/registry:cobalt_registry_proto",
+    "$cobalt_root/src/pb",
+    ":event_vector_index",
+  ]
+}
+
+source_set("privacy_encoder_test") {
+  testonly = true
+
+  sources = [ "privacy_encoder_test.cc" ]
+  
+  deps = [
+    ":privacy_encoder",
+    "$cobalt_root/src/registry:cobalt_registry_proto",
+    "//third_party/googletest:gtest",
+  ]
+}
+
 group("tests") {
   testonly = true
 
@@ -445,6 +471,7 @@ group("tests") {
     ":event_vector_index_test",
     ":internal_metrics_test",
     ":logger_test",
+    ":privacy_encoder_test",
     ":project_context_factory_test",
     ":project_context_test",
     ":undated_event_manager_test",
