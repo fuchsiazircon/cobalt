@@ -50,6 +50,7 @@ message Observation {
     IntegerObservation integer = 10;
     IndexHistogramObservation index_histogram = 11;
     StringHistogramObservation string_histogram = 12;
+    uint64 private_index = 13;
     CustomObservation custom = 1000;
     ReportParticipationObservation report_participation = 10000;
   }
@@ -382,7 +383,6 @@ message CustomObservation {
 // number of devices in the fleet on which a given pair (component, event
 // code) did *not* occur during the aggregation window.
 message ReportParticipationObservation {}
-
 
 // TODO(azani) Remove this message. This is a vestige of Cobalt 0.1.
 // Currently it is being used in the interface to the  Basic Rappor Encoder
