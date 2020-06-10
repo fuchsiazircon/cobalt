@@ -9,6 +9,7 @@
 #include <string>
 #include <utility>
 
+#include "src/logger/internal_metrics_config.cb.h"
 #include "src/logging.h"
 
 namespace cobalt::system_data {
@@ -131,6 +132,8 @@ void SystemData::SetSoftwareDistributionInfo(SoftwareDistributionInfo info) {
         logger::SetSoftwareDistributionInfoCalledMetricDimensionPreviousRealm_Valid;
   }
 
+  event_codes.new_channel =
+      logger::SetSoftwareDistributionInfoCalledMetricDimensionNewChannel_Unset;
   if (info.channel) {
     if (info.channel.value().empty()) {
       system_profile_.set_channel("<unknown>");
@@ -143,6 +146,7 @@ void SystemData::SetSoftwareDistributionInfo(SoftwareDistributionInfo info) {
     }
   }
 
+  event_codes.new_realm = logger::SetSoftwareDistributionInfoCalledMetricDimensionNewRealm_Unset;
   if (info.realm) {
     if (info.realm.value().empty()) {
       system_profile_.set_realm("<unknown>");
