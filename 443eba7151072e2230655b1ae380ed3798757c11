@@ -22,6 +22,30 @@
       "revId": "443eba7151072e2230655b1ae380ed3798757c11",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a09ee9c_045a5f1b",
+        "filename": "cobalt.ensure",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-10T23:17:34Z",
+      "side": 1,
+      "message": "It means that we should use the clang package labeled \u0027goma\u0027. (I.e. https://chrome-infra-packages.appspot.com/p/fuchsia/clang/linux-amd64/+/goma)\n\nThis makes cobalt match the specifier that fuchsia uses.\n\nI\u0027ve also moved this into its own CL since this involves some linting fixes.",
+      "parentUuid": "cf6a6ee3_2a255d5b",
+      "range": {
+        "startLine": 6,
+        "startChar": 26,
+        "endLine": 6,
+        "endChar": 30
+      },
+      "revId": "443eba7151072e2230655b1ae380ed3798757c11",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
