@@ -211,8 +211,8 @@ def _git_root_dir():
 def fmt(also_fmt_last_commit, also_fmt_all_tracked, repo_path=None):
   """Format changed files in a git repository.
 
-  If also_fmt_last_commit is True, also format files changes in the latest
-  commit.
+  If also_fmt_last_commit is True, or there are no changed files also format
+  files changes in the latest commit.
   If also_fmt_all_tracked is True, also format all tracked files.
   If repo_path is None, use the current git repository. If repo_path is not
   None, format files in that repository.
@@ -225,10 +225,10 @@ def fmt(also_fmt_last_commit, also_fmt_all_tracked, repo_path=None):
   try:
     os.chdir(repo_path)
     changes = _git_status()
-    if also_fmt_last_commit:
-      changes += _git_show()
     if also_fmt_all_tracked:
       changes = _git_ls_files()
+    if also_fmt_last_commit or not changes:
+      changes += _git_show()
     session = FormattingSession(repo_path)
     session.format_changed(changes)
   finally:
