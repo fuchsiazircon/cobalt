@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c4f3824_bc5953cd",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-11T20:53:58Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this also undo the stuff that setup.sh does? \n\nMaybe this should be called \u0027./cobaltb.py submodule-deinit\u0027 or something?",
+      "revId": "2124e6d4ed222d303d888953d00e6fe490b7da66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
