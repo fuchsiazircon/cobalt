@@ -34,6 +34,24 @@
       "revId": "2124e6d4ed222d303d888953d00e6fe490b7da66",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd00f9ca_5e52508d",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-11T23:29:51Z",
+      "side": 1,
+      "message": "Well, off the top of my head, deleting the sysroot, since that is done by setup.sh\n\nAlso, does deiniting also delete the directories? if not we should do that as well.",
+      "parentUuid": "01caa801_89b93b34",
+      "revId": "2124e6d4ed222d303d888953d00e6fe490b7da66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
