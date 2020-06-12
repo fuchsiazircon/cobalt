@@ -22,6 +22,30 @@
       "revId": "7fe2945bc6ec7aea7339d7eeacf4b9b964f83dba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37e5b18_ce7e464c",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-12T23:18:38Z",
+      "side": 1,
+      "message": "Fixed, and renamed the protected one.",
+      "parentUuid": "f125acda_c89eb23f",
+      "range": {
+        "startLine": 87,
+        "startChar": 64,
+        "endLine": 87,
+        "endChar": 83
+      },
+      "revId": "7fe2945bc6ec7aea7339d7eeacf4b9b964f83dba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
