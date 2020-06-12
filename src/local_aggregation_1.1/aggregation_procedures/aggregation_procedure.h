@@ -15,6 +15,7 @@
 #include "src/logging.h"
 #include "src/pb/event.pb.h"
 #include "src/pb/observation2.pb.h"
+#include "src/registry/aggregation_window.pb.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
 
@@ -39,7 +40,7 @@ class AggregationProcedure {
     uint32_t hour_id;
   };
 
-  AggregationProcedure() = default;
+  explicit AggregationProcedure(const ReportDefinition &report);
   virtual ~AggregationProcedure() = default;
 
   // AggregationProcedure::Get returns the appropriate AggregationProcedure for the given
@@ -75,15 +76,25 @@ class AggregationProcedure {
   // increasing time_info values. If an hour_id or a day_index is passed to this function, an
   // earlier hour_id or day_index will never be passed and the data associated with that can be
   // deleted.
-  virtual lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateObservation(
-      const TimeInfo &time_info, const logger::Encoder *encoder, ReportAggregate *aggregate) = 0;
+  lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateObservation(
+      const TimeInfo &time_info, const logger::Encoder *encoder, ReportAggregate *aggregate);
 
+  virtual lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateObservation(
+      const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> &aggregates) = 0;
+
+  EventCodeAggregate *GetEventCodeAggregate(uint32_t time, ReportAggregate *aggregate) const;
+
+  [[nodiscard]] virtual bool IsDaily() const = 0;
   [[nodiscard]] virtual std::string DebugString() const = 0;
+
+ private:
+  OnDeviceAggregationWindow window_;
 };
 
 class UnimplementedAggregationProcedure : public AggregationProcedure {
  public:
-  explicit UnimplementedAggregationProcedure(std::string name) : name_(std::move(name)) {}
+  explicit UnimplementedAggregationProcedure(std::string name)
+      : AggregationProcedure(ReportDefinition()), name_(std::move(name)) {}
   ~UnimplementedAggregationProcedure() override = default;
 
   void UpdateAggregate(const logger::EventRecord & /* event_record */,
@@ -92,8 +103,8 @@ class UnimplementedAggregationProcedure : public AggregationProcedure {
   }
 
   lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateObservation(
-      const TimeInfo & /* time_info */, const logger::Encoder * /* encoder */,
-      ReportAggregate * /* aggregate */) override {
+      const logger::Encoder * /* encoder */,
+      const std::vector<EventCodeAggregate *> & /* aggregates */) override {
     LOG(ERROR) << "MaybeGenerateObservation is UNIMPLEMENTED for " << DebugString();
 
     return util::Status::CANCELLED;
@@ -102,6 +113,8 @@ class UnimplementedAggregationProcedure : public AggregationProcedure {
   [[nodiscard]] std::string DebugString() const override {
     return absl::StrCat(name_, " (Unimplemented)");
   }
+
+  [[nodiscard]] bool IsDaily() const override { return true; }
 
  private:
   std::string name_;
