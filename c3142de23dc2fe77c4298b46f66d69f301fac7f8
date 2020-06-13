@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7eb48d75_26015c17",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-06-13T00:32:08Z",
+      "side": 1,
+      "message": "From the code it looks like a \u0027zero\u0027 observation is an Observation of the same type as the nonzero observations produced by the AggregationProcedure, with no fields populated. If that should be the standard, could you make this comment a bit more specific?",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 76
+      },
+      "revId": "c3142de23dc2fe77c4298b46f66d69f301fac7f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a99019d9_9810012b",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/at_least_once_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-06-13T00:32:08Z",
+      "side": 1,
+      "message": "Side note: I guess this should loop over all daily aggregates older than |start_day_index| as well (as is done for hourly aggregates in CountAggregationProcedure). I filed https://fxbug.dev/54059 to do this.",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 77
+      },
+      "revId": "c3142de23dc2fe77c4298b46f66d69f301fac7f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
