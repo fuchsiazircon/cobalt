@@ -45,6 +45,30 @@
       "revId": "c3142de23dc2fe77c4298b46f66d69f301fac7f8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e9725bd_bf7e742d",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/at_least_once_aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-06-13T01:08:01Z",
+      "side": 1,
+      "message": "Just realized you are addressing this in https://fxrev.dev/395994, thanks!",
+      "parentUuid": "a99019d9_9810012b",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 77
+      },
+      "revId": "c3142de23dc2fe77c4298b46f66d69f301fac7f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
