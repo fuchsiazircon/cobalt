@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3d57ceb4_42089841",
+        "filename": "src/logger/privacy_encoder.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-06-15T22:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad851428_efbaaacc",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "912fe8f85a9208d6f7cd0e5fd508874e638c632a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "913c5fae_580d8627",
         "filename": "src/pb/observation.proto",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "912fe8f85a9208d6f7cd0e5fd508874e638c632a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b8fffd4_991ed7b8",
+        "filename": "src/pb/observation.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-06-15T22:46:11Z",
+      "side": 1,
+      "message": "Markdown documentation sounds good. We\u0027re also thinking we\u0027ll implement the decoding methods in Cobalt Core (in such a way that we can call them from the Analyzer) so that others can reuse those functions in other analyzer implementations.",
+      "parentUuid": "913c5fae_580d8627",
+      "range": {
+        "startLine": 172,
+        "startChar": 15,
+        "endLine": 172,
+        "endChar": 26
+      },
+      "revId": "912fe8f85a9208d6f7cd0e5fd508874e638c632a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
