@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "f6bd508a_613aacfd",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-15T16:00:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b7c06d06_3b7a0bb8",
+      "range": {
+        "startLine": 63,
+        "startChar": 54,
+        "endLine": 63,
+        "endChar": 74
+      },
+      "revId": "f02c2d7239a3d5489df022c6368539434e764ace",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bdf17ec_237abafd",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-15T16:00:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c1b13f0d_3dc27bfd",
+      "range": {
+        "startLine": 63,
+        "startChar": 54,
+        "endLine": 63,
+        "endChar": 73
+      },
+      "revId": "f02c2d7239a3d5489df022c6368539434e764ace",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "374f32ec_c7a34ddb",
         "filename": "src/local_aggregation_1.1/aggregation_procedures/hourly_aggregation_procedure.h",
         "patchSetId": 19
@@ -62,6 +110,24 @@
       "revId": "f02c2d7239a3d5489df022c6368539434e764ace",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c74d1fd_b8a1ccf6",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/hourly_aggregation_procedure.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-15T16:00:22Z",
+      "side": 1,
+      "message": "I think I\u0027d rather think about that once I\u0027ve implemented one of those aggregation procedures. This is still useful for aggregation procedures that are always hourly.",
+      "parentUuid": "374f32ec_c7a34ddb",
+      "revId": "f02c2d7239a3d5489df022c6368539434e764ace",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
