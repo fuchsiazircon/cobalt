@@ -70,6 +70,9 @@ class AggregationProcedure {
 
   [[nodiscard]] virtual std::string DebugString() const = 0;
 
+  // IsDaily returns true if this particular report should be treated as daily data.
+  [[nodiscard]] virtual bool IsDaily() const = 0;
+
  protected:
   // GenerateSingleObservation generates an observation for the given report at the given time.
   //
@@ -97,9 +100,6 @@ class AggregationProcedure {
   // |time|: Either a day_index (for daily metrics) or an hour_id (for hourly metrics)
   // |aggregate|: A mutable reference to a ReportAggregate object.
   EventCodeAggregate *GetEventCodeAggregate(uint32_t time, ReportAggregate *aggregate) const;
-
-  // IsDaily returns true if this particular report should be treated as daily data.
-  [[nodiscard]] virtual bool IsDaily() const = 0;
 
   OnDeviceAggregationWindow window_;
 };
