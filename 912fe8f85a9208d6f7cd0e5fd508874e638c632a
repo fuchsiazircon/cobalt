@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad851428_efbaaacc",
+        "filename": "src/logger/privacy_encoder.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-15T15:07:25Z",
+      "side": 1,
+      "message": "This description is good, thank you. But I think even more context could be useful. I recommend that you add some class-level comments that describe the roll of a PrivacyEncoder slightly more generally, mentioning its position in the client-side pipeline relative to the other pieces. e.g. \"A PrivacyEncoder takes the output of a Foo, which is a Blah, and transforms it into a Baz, which is then passed to Bar....\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "912fe8f85a9208d6f7cd0e5fd508874e638c632a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "913c5fae_580d8627",
+        "filename": "src/pb/observation.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-15T15:07:25Z",
+      "side": 1,
+      "message": "This is a great description, thanks. At some point it would be good to have documentation that we could link to from here that provides specification-level detail. I would recommend that documentation be in a .md file in Cobalt Core so that it is open-source. In principle the detail should be enough that a third_party could write an Analyzer.",
+      "range": {
+        "startLine": 172,
+        "startChar": 15,
+        "endLine": 172,
+        "endChar": 26
+      },
+      "revId": "912fe8f85a9208d6f7cd0e5fd508874e638c632a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
