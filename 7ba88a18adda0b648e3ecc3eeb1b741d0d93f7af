@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a696e99e_99982ee8",
+        "filename": "src/bin/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-06-16T00:38:53Z",
+      "side": 1,
+      "message": "I think the standard way to implement sets in go is map[string]bool. That way, you can just say: if features[\"blah\"] since the return value will default to false.",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "7ba88a18adda0b648e3ecc3eeb1b741d0d93f7af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
