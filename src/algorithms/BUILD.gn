@@ -8,7 +8,32 @@ group("tests") {
   testonly = true
 
   deps = [
+    ":privacy_noise_test",
     "experimental:tests",
     "rappor:tests",
+  ]
+}
+
+source_set("privacy_noise") {
+  sources = [
+    "privacy_noise.cc",
+    "privacy_noise.h",
+  ]
+
+  deps = [
+  "experimental:random",
+  "experimental:distributions",
+  ]
+}
+
+source_set("privacy_noise_test") {
+  testonly = true
+  sources = [ "privacy_noise_test.cc" ]
+
+  deps = [
+    ":privacy_noise",
+    "experimental:random",
+    "//third_party/googletest:gmock",
+    "//third_party/googletest:gtest",
   ]
 }
