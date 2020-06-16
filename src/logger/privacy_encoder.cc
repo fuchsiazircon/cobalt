@@ -53,6 +53,10 @@ std::vector<Observation> PrivacyEncoder::ObservationsFromIndices(
 std::vector<uint64_t> PrivacyEncoder::AddNoise(const std::vector<uint64_t> &indices,
                                                const MetricDefinition & /*metric_def*/,
                                                const ReportDefinition & /*report_def*/) {
+  // TODO: Check that all elements of indices are less than or equal to
+  // max_index.
+  // TODO: Check that 0 <= p <= 1
+
   // TODO(fxbug.dev/53862): Implement privacy noise.
   return indices;
 }
