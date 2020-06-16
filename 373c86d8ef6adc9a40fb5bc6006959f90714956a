@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e2a2e5ef_75898ac0",
+        "filename": "src/algorithms/experimental/histogram_encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-06-16T23:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85e43de3_28ed690a",
+      "range": {
+        "startLine": 154,
+        "startChar": 35,
+        "endLine": 154,
+        "endChar": 65
+      },
+      "revId": "373c86d8ef6adc9a40fb5bc6006959f90714956a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa3c6d94_98f58f54",
         "filename": "src/algorithms/experimental/histogram_encoder.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "373c86d8ef6adc9a40fb5bc6006959f90714956a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e85b6db_417a0ad3",
+        "filename": "src/algorithms/experimental/histogram_encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-06-16T23:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa3c6d94_98f58f54",
+      "range": {
+        "startLine": 261,
+        "startChar": 25,
+        "endLine": 261,
+        "endChar": 55
+      },
+      "revId": "373c86d8ef6adc9a40fb5bc6006959f90714956a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
