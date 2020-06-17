@@ -20,6 +20,11 @@ TEST_F(AggregationProcedureTest, GetWorks) {
   ASSERT_NE(count_aggregation_procedure, nullptr);
   EXPECT_EQ(count_aggregation_procedure->DebugString(), "COUNT");
 
+  auto sum_and_count_aggregation_procedure = GetProcedureFor(
+      kIntegerMetricMetricId, kIntegerMetricFleetwideMeansReportReportIndex);
+  ASSERT_NE(sum_and_count_aggregation_procedure, nullptr);
+  EXPECT_EQ(sum_and_count_aggregation_procedure->DebugString(), "SUM_AND_COUNT");
+
   auto at_least_aggregation_procedure = GetProcedureFor(
       kOccurrenceMetricMetricId, kOccurrenceMetricUniqueDeviceCountsReport1DayReportIndex);
   ASSERT_NE(at_least_aggregation_procedure, nullptr);
