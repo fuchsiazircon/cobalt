@@ -11,6 +11,7 @@
 
 #include "src/algorithms/rappor/rappor_config_helper.h"
 #include "src/lib/util/datetime_util.h"
+#include "src/lib/util/status.h"
 #include "src/logger/event_record.h"
 #include "src/logging.h"
 #include "src/pb/event.pb.h"
@@ -30,6 +31,20 @@ using ::google::protobuf::RepeatedPtrField;
 
 constexpr char TRACE_PREFIX[] = "[COBALT_EVENT_TRACE] ";
 
+namespace {
+
+Status FromStatus(const cobalt::util::Status& status) {
+  switch (status.error_code()) {
+    case cobalt::util::StatusCode::OK:
+      return kOK;
+    case cobalt::util::StatusCode::INVALID_ARGUMENT:
+      return kInvalidArguments;
+    default:
+      return kOther;
+  }
+}
+
+}  // namespace
 std::unique_ptr<EventLogger> EventLogger::Create(
     MetricDefinition::MetricType metric_type, const Encoder* encoder,
     EventAggregator* event_aggregator, local_aggregation::LocalAggregation* local_aggregation,
@@ -58,6 +73,14 @@ std::unique_ptr<EventLogger> EventLogger::Create(
     }
     case MetricDefinition::INT_HISTOGRAM: {
       return std::make_unique<internal::IntHistogramEventLogger>(
+          encoder, event_aggregator, local_aggregation, observation_writer, system_data);
+    }
+    case MetricDefinition::OCCURRENCE: {
+      return std::make_unique<internal::OccurrenceEventLogger>(
+          encoder, event_aggregator, local_aggregation, observation_writer, system_data);
+    }
+    case MetricDefinition::INTEGER: {
+      return std::make_unique<internal::IntegerEventLogger>(
           encoder, event_aggregator, local_aggregation, observation_writer, system_data);
     }
     case MetricDefinition::CUSTOM: {
@@ -733,6 +756,66 @@ Encoder::Result IntHistogramEventLogger::MaybeEncodeImmediateObservation(
 
     default:
       return BadReportType(event_record->project_context()->FullMetricName(metric), report);
+  }
+}
+
+///////////// OccurrenceEventLogger method implementations //////////////////////////
+
+Status OccurrenceEventLogger::ValidateEvent(const EventRecord& event_record) {
+  CHECK(event_record.metric());
+  const auto& metric = *(event_record.metric());
+  return ValidateEventCodes(metric, event_record.event()->occurrence_event().event_code(),
+                            event_record.project_context()->FullMetricName(metric));
+}
+
+Status OccurrenceEventLogger::MaybeUpdateLocalAggregation(const ReportDefinition& report,
+                                                          const EventRecord& event_record) {
+  switch (report.report_type()) {
+    case ReportDefinition::FLEETWIDE_OCCURRENCE_COUNTS:
+    case ReportDefinition::UNIQUE_DEVICE_COUNTS:
+    case ReportDefinition::UNIQUE_DEVICE_HISTOGRAMS:
+    case ReportDefinition::HOURLY_VALUE_HISTOGRAMS:
+    case ReportDefinition::UNIQUE_DEVICE_NUMERIC_STATS:
+    case ReportDefinition::HOURLY_VALUE_NUMERIC_STATS: {
+      const cobalt::util::Status status = local_aggregation()->AddEvent(event_record);
+      if (!status.ok()) {
+        LOG(ERROR) << "Error occurred while locally aggregating Occurrence event: "
+                   << status.error_message();
+      }
+      return FromStatus(status);
+    }
+    default:
+      return Status::kInvalidArguments;
+  }
+}
+
+///////////// IntegerEventLogger method implementations //////////////////////////
+
+Status IntegerEventLogger::ValidateEvent(const EventRecord& event_record) {
+  CHECK(event_record.metric());
+  const auto& metric = *(event_record.metric());
+  return ValidateEventCodes(metric, event_record.event()->integer_event().event_code(),
+                            event_record.project_context()->FullMetricName(metric));
+}
+
+Status IntegerEventLogger::MaybeUpdateLocalAggregation(const ReportDefinition& report,
+                                                       const EventRecord& event_record) {
+  switch (report.report_type()) {
+    case ReportDefinition::UNIQUE_DEVICE_HISTOGRAMS:
+    case ReportDefinition::HOURLY_VALUE_HISTOGRAMS:
+    case ReportDefinition::FLEETWIDE_HISTOGRAMS:
+    case ReportDefinition::FLEETWIDE_MEANS:
+    case ReportDefinition::UNIQUE_DEVICE_NUMERIC_STATS:
+    case ReportDefinition::HOURLY_VALUE_NUMERIC_STATS: {
+      const cobalt::util::Status status = local_aggregation()->AddEvent(event_record);
+      if (!status.ok()) {
+        LOG(ERROR) << "Error occurred while locally aggregating Integer event: "
+                   << status.error_message();
+      }
+      return FromStatus(status);
+    }
+    default:
+      return Status::kInvalidArguments;
   }
 }
 
