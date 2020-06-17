@@ -9,6 +9,7 @@
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
 #include "src/local_aggregation_1.1/testing/test_registry.cb.h"
 #include "src/logger/project_context_factory.h"
+#include "src/logging.h"
 #include "src/pb/metadata_builder.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
 
@@ -21,15 +22,18 @@ class TestAggregationProcedure : public ::testing::Test {
         logger::ProjectContextFactory::CreateFromCobaltRegistryBase64(kCobaltRegistryBase64);
   }
 
-  std::unique_ptr<AggregationProcedure> GetProcedureFor(uint32_t metric_id, uint32_t report_index) {
+  std::unique_ptr<AggregationProcedure> GetProcedureFor(uint32_t metric_id, uint32_t report_id) {
     current_metric_id_ = metric_id;
-    current_report_index_ = report_index;
+    current_report_id_ = report_id;
 
     auto project = global_project_context_factory_->NewProjectContext(kCustomerId, kProjectId);
     const auto* metric = project->GetMetric(current_metric_id_);
-    auto report = metric->reports(current_report_index_);
-
-    return AggregationProcedure::Get(*metric, report);
+    for (const auto& report : metric->reports()) {
+      if (report.id() == current_report_id_) {
+        return AggregationProcedure::Get(*metric, report);
+      }
+    }
+    return nullptr;
   }
 
   logger::EventRecord MakeEventRecord() {
@@ -55,6 +59,34 @@ class TestAggregationProcedure : public ::testing::Test {
     }
   }
 
+  void AddIntegerEvents(uint32_t num_events, int64_t value, uint32_t hour_id,
+                        AggregationProcedure* procedure, ReportAggregate* aggregate) {
+    logger::EventRecord record = MakeEventRecord();
+    record.event()->set_hour_id(hour_id);
+    IntegerEvent* event = record.event()->mutable_integer_event();
+    event->add_event_code(0);
+    event->set_value(value);
+
+    for (uint32_t i = 1; i <= num_events; i++) {
+      event->set_event_code(0, i);
+      for (uint32_t j = 0; j < i; j++) {
+        procedure->UpdateAggregate(record, aggregate);
+      }
+
+      ASSERT_EQ(aggregate->hourly()
+                    .by_hour_id()
+                    .at(hour_id)
+                    .by_event_code()
+                    .at(i)
+                    .sum_and_count()
+                    .count(),
+                i);
+      ASSERT_EQ(
+          aggregate->hourly().by_hour_id().at(hour_id).by_event_code().at(i).sum_and_count().sum(),
+          i * value);
+    }
+  }
+
   static lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateObservation(
       AggregationProcedure::TimeInfo info, AggregationProcedure* procedure,
       ReportAggregate* aggregate) {
@@ -68,7 +100,7 @@ class TestAggregationProcedure : public ::testing::Test {
  private:
   std::unique_ptr<logger::ProjectContextFactory> global_project_context_factory_;
   uint32_t current_metric_id_;
-  uint32_t current_report_index_;
+  uint32_t current_report_id_;
 };
 
 }  // namespace cobalt::local_aggregation::testing

@@ -15,7 +15,7 @@ class CountAggregationProcedureTest : public testing::TestAggregationProcedure {
 
 TEST_F(CountAggregationProcedureTest, UpdateAggregateWorks) {
   auto procedure = GetProcedureFor(kOccurrenceMetricMetricId,
-                                   kOccurrenceMetricFleetwideOccurrenceCountsReportReportIndex);
+                                   kOccurrenceMetricFleetwideOccurrenceCountsReportReportId);
 
   ReportAggregate aggregate;
   const uint32_t kNumEventCodes = 100;
@@ -26,7 +26,7 @@ TEST_F(CountAggregationProcedureTest, UpdateAggregateWorks) {
 
 TEST_F(CountAggregationProcedureTest, GenerateObservationWorks) {
   auto procedure = GetProcedureFor(kOccurrenceMetricMetricId,
-                                   kOccurrenceMetricFleetwideOccurrenceCountsReportReportIndex);
+                                   kOccurrenceMetricFleetwideOccurrenceCountsReportReportId);
 
   ReportAggregate aggregate;
   const uint32_t kNumEventCodes = 10;

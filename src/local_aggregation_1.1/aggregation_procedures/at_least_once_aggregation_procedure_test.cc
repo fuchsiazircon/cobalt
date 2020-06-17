@@ -35,17 +35,22 @@ class AtLeastOnceAggregationProcedureTest : public testing::Test {
     return logger::EventRecord(GetProjectContext(), metric_id);
   }
 
-  std::unique_ptr<AggregationProcedure> GetProcedure(uint32_t metric_id, uint32_t report_index) {
-    return std::make_unique<AtLeastOnceAggregationProcedure>(GetReportDef(metric_id, report_index));
+  std::unique_ptr<AggregationProcedure> GetProcedure(uint32_t metric_id, uint32_t report_id) {
+    return std::make_unique<AtLeastOnceAggregationProcedure>(GetReportDef(metric_id, report_id));
   }
 
   MetricDefinition GetMetricDef(uint32_t metric_id) {
     return *project_context_->GetMetric(metric_id);
   }
 
-  ReportDefinition GetReportDef(uint32_t metric_id, uint32_t report_index) {
+  ReportDefinition GetReportDef(uint32_t metric_id, uint32_t report_id) {
     const auto *metric = project_context_->GetMetric(metric_id);
-    return metric->reports(report_index);
+    for (const auto& report : metric->reports()) {
+      if (report.id() == report_id) {
+        return report;
+      }
+    }
+    return metric->reports(1);
   }
 
   static logger::Encoder GetEncoder() {
@@ -61,11 +66,11 @@ class AtLeastOnceAggregationProcedureTest : public testing::Test {
 
 TEST_F(AtLeastOnceAggregationProcedureTest, UpdateAggregate1DayReport) {
   uint32_t metric_id = kOccurrenceMetricMetricId;
-  uint32_t report_index = kOccurrenceMetricUniqueDeviceCountsReport1DayReportIndex;
+  uint32_t report_id = kOccurrenceMetricUniqueDeviceCountsReport1DayReportId;
 
-  auto report = GetReportDef(metric_id, report_index);
+  auto report = GetReportDef(metric_id, report_id);
 
-  auto procedure = GetProcedure(metric_id, report_index);
+  auto procedure = GetProcedure(metric_id, report_id);
 
   const uint32_t kDayIndex = 10000;
   auto record = GetEventRecord(metric_id);
@@ -90,8 +95,8 @@ TEST_F(AtLeastOnceAggregationProcedureTest, UpdateAggregate1DayReport) {
 
 TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation1DayReport) {
   uint32_t metric_id = kOccurrenceMetricMetricId;
-  uint32_t report_index = kOccurrenceMetricUniqueDeviceCountsReport1DayReportIndex;
-  auto procedure = GetProcedure(metric_id, report_index);
+  uint32_t report_id = kOccurrenceMetricUniqueDeviceCountsReport1DayReportId;
+  auto procedure = GetProcedure(metric_id, report_id);
 
   const uint32_t kDayIndex = 10000;
   AggregationProcedure::TimeInfo time_info;
@@ -131,8 +136,8 @@ TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation1DayReport) {
 
 TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation7DaysReport) {
   uint32_t metric_id = kOccurrenceMetricMetricId;
-  uint32_t report_index = kOccurrenceMetricUniqueDeviceCountsReport7DaysReportIndex;
-  auto procedure = GetProcedure(metric_id, report_index);
+  uint32_t report_id = kOccurrenceMetricUniqueDeviceCountsReport7DaysReportId;
+  auto procedure = GetProcedure(metric_id, report_id);
 
   const uint32_t kDayIndex = 10000;
   AggregationProcedure::TimeInfo time_info;
@@ -176,8 +181,8 @@ TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation7DaysReport) {
 // Test the case where a report with a 7 days window does not have daily aggregates for all days.
 TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation7DaysReportSomeDaysMissing) {
   uint32_t metric_id = kOccurrenceMetricMetricId;
-  uint32_t report_index = kOccurrenceMetricUniqueDeviceCountsReport7DaysReportIndex;
-  auto procedure = GetProcedure(metric_id, report_index);
+  uint32_t report_id = kOccurrenceMetricUniqueDeviceCountsReport7DaysReportId;
+  auto procedure = GetProcedure(metric_id, report_id);
 
   const uint32_t kDayIndex = 10000;
   AggregationProcedure::TimeInfo time_info;
@@ -210,8 +215,8 @@ TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation7DaysReportSomeDa
 // Test the case where no events have been seen for the aggregation period.
 TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservationNoAggregates) {
   uint32_t metric_id = kOccurrenceMetricMetricId;
-  uint32_t report_index = kOccurrenceMetricUniqueDeviceCountsReport1DayReportIndex;
-  auto procedure = GetProcedure(metric_id, report_index);
+  uint32_t report_id = kOccurrenceMetricUniqueDeviceCountsReport1DayReportId;
+  auto procedure = GetProcedure(metric_id, report_id);
 
   const uint32_t kDayIndex = 10000;
   AggregationProcedure::TimeInfo time_info;
