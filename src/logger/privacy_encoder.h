@@ -22,25 +22,25 @@ class PrivacyEncoder {
   // observations. If the local aggregation produced an Observation for the period, then this should
   // be passed as |observation|. If not (i.e. if no events were logged during the aggregation
   // period), then |observation| should be nullptr.
-  static lib::statusor::StatusOr<std::vector<Observation>> MakePrivateObservations(
+  lib::statusor::StatusOr<std::vector<Observation>> MakePrivateObservations(
       const Observation *observation, const MetricDefinition &metric_def,
       const ReportDefinition &report_def);
 
  private:
   friend class PrivacyEncoderTest;
 
-  static lib::statusor::StatusOr<std::vector<uint64_t>> PrepareIndexVector(
+  lib::statusor::StatusOr<std::vector<uint64_t>> PrepareIndexVector(
       const Observation &observation, const MetricDefinition &metric_def,
       const ReportDefinition &report_def);
 
-  static lib::statusor::StatusOr<std::vector<uint64_t>> PrepareIndexVectorForUniqueDeviceCount(
+  lib::statusor::StatusOr<std::vector<uint64_t>> PrepareIndexVectorForUniqueDeviceCount(
       const Observation &observation, const MetricDefinition &metric_def);
 
-  static std::vector<Observation> ObservationsFromIndices(const std::vector<uint64_t> &indices);
+  std::vector<Observation> ObservationsFromIndices(const std::vector<uint64_t> &indices);
 
-  static std::vector<uint64_t> AddNoise(const std::vector<uint64_t> &indices,
-                                        const MetricDefinition &metric_def,
-                                        const ReportDefinition &report_def);
+  std::vector<uint64_t> AddNoise(const std::vector<uint64_t> &indices,
+                                 const MetricDefinition &metric_def,
+                                 const ReportDefinition &report_def);
 };
 
 }  // namespace cobalt::logger
