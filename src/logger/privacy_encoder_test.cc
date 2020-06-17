@@ -1,5 +1,6 @@
 #include "src/logger/privacy_encoder.h"
 
+#include "src/algorithms/random/random.h"
 #include "src/lib/statusor/statusor.h"
 #include "src/pb/observation.pb.h"
 #include "src/registry/metric_definition.pb.h"
@@ -10,13 +11,29 @@ namespace cobalt::logger {
 
 class PrivacyEncoderTest : public testing::Test {
  protected:
-  static lib::statusor::StatusOr<std::vector<uint64_t>> PrepareIndexVectorForUniqueDeviceCount(
-      const Observation &observation, const MetricDefinition &metric_def) {
-    return PrivacyEncoder::PrepareIndexVectorForUniqueDeviceCount(observation, metric_def);
+  void SetUp() override {
+    auto gen = std::make_unique<RandomNumberGenerator>(0);
+    privacy_encoder_ = std::make_unique<PrivacyEncoder>(std::move(gen));
   }
-  static std::vector<Observation> ObservationsFromIndices(const std::vector<uint64_t> &indices) {
+
+  [[nodiscard]] PrivacyEncoder *GetPrivacyEncoder() const {
+    return privacy_encoder_.get();
+  }
+
+  static lib::statusor::StatusOr<std::vector<uint64_t>>
+  PrepareIndexVectorForUniqueDeviceCount(const Observation &observation,
+                                         const MetricDefinition &metric_def) {
+    return PrivacyEncoder::PrepareIndexVectorForUniqueDeviceCount(observation,
+                                                                  metric_def);
+  }
+
+  static std::vector<Observation> ObservationsFromIndices(
+      const std::vector<uint64_t> &indices) {
     return PrivacyEncoder::ObservationsFromIndices(indices);
   }
+
+ private:
+  std::unique_ptr<PrivacyEncoder> privacy_encoder_;
 };
 
 TEST_F(PrivacyEncoderTest, NoAddedPrivacyReport) {
@@ -24,7 +41,8 @@ TEST_F(PrivacyEncoderTest, NoAddedPrivacyReport) {
   ReportDefinition report_def;
   report_def.set_privacy_level(ReportDefinition::NO_ADDED_PRIVACY);
   Observation observation;
-  auto status_or = PrivacyEncoder::MakePrivateObservations(&observation, metric_def, report_def);
+  auto status_or = GetPrivacyEncoder()->MakePrivateObservations(
+      &observation, metric_def, report_def);
   ASSERT_FALSE(status_or.ok());
   EXPECT_EQ(status_or.status().error_code(), util::INVALID_ARGUMENT);
 }
@@ -35,7 +53,8 @@ TEST_F(PrivacyEncoderTest, UnimplementedReportType) {
   report_def.set_privacy_level(ReportDefinition::LOW_PRIVACY);
   report_def.set_report_type(ReportDefinition::CUSTOM_RAW_DUMP);
   Observation observation;
-  auto status_or = PrivacyEncoder::MakePrivateObservations(&observation, metric_def, report_def);
+  auto status_or = GetPrivacyEncoder()->MakePrivateObservations(
+      &observation, metric_def, report_def);
   ASSERT_FALSE(status_or.ok());
   EXPECT_EQ(status_or.status().error_code(), util::UNIMPLEMENTED);
 }
@@ -45,7 +64,8 @@ TEST_F(PrivacyEncoderTest, NullObservation) {
   ReportDefinition report_def;
   report_def.set_privacy_level(ReportDefinition::LOW_PRIVACY);
   report_def.set_report_type(ReportDefinition::UNIQUE_DEVICE_COUNTS);
-  auto status_or = PrivacyEncoder::MakePrivateObservations(nullptr, metric_def, report_def);
+  auto status_or = GetPrivacyEncoder()->MakePrivateObservations(
+      nullptr, metric_def, report_def);
   ASSERT_TRUE(status_or.ok());
 }
 
@@ -65,7 +85,8 @@ TEST_F(PrivacyEncoderTest, UniqueDeviceCount) {
     val->set_value(1);
   }
 
-  auto status_or_indices = PrepareIndexVectorForUniqueDeviceCount(observation, metric_def);
+  auto status_or_indices =
+      PrepareIndexVectorForUniqueDeviceCount(observation, metric_def);
   ASSERT_TRUE(status_or_indices.ok());
   EXPECT_EQ(status_or_indices.ValueOrDie(), expected_indices);
 }
@@ -79,7 +100,8 @@ TEST_F(PrivacyEncoderTest, UniqueDeviceCountInvalidObservationType) {
 
   Observation observation;
 
-  auto status_or_indices = PrepareIndexVectorForUniqueDeviceCount(observation, metric_def);
+  auto status_or_indices =
+      PrepareIndexVectorForUniqueDeviceCount(observation, metric_def);
   ASSERT_FALSE(status_or_indices.ok());
   EXPECT_EQ(status_or_indices.status().error_code(), util::INVALID_ARGUMENT);
 }
@@ -89,7 +111,8 @@ TEST_F(PrivacyEncoderTest, ObservationsFromIndices) {
   auto observations = ObservationsFromIndices(indices);
   ASSERT_EQ(observations.size(), indices.size());
   for (size_t i = 0; i < observations.size(); ++i) {
-    ASSERT_EQ(observations[i].observation_type_case(), Observation::kPrivateIndex);
+    ASSERT_EQ(observations[i].observation_type_case(),
+              Observation::kPrivateIndex);
     EXPECT_EQ(observations[i].private_index().index(), indices[i]);
   }
 }
