@@ -146,6 +146,24 @@
       "revId": "f02c2d7239a3d5489df022c6368539434e764ace",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09a00779_0f791bfb",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/hourly_aggregation_procedure.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-06-18T18:43:18Z",
+      "side": 1,
+      "message": "If you decide to keep the HourlyAggregationProcedure class, I think it would be helpful to add some guidance to the comment on AggregationProcedure to let implementors know which subclass to inherit from.",
+      "parentUuid": "09cd1c64_6e650ec0",
+      "revId": "f02c2d7239a3d5489df022c6368539434e764ace",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
