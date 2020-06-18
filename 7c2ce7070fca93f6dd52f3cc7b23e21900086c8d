@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86c86996_1c3bb079",
+        "filename": "src/bin/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-06-18T20:39:13Z",
+      "side": 1,
+      "message": "Optional:\n\nAs an alternative, you could define a new type Features which would be constructed from a list of features and have FooEnabled() methods for the various features to be supported. That would also allow you to validate the list of feature strings.",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 27
+      },
+      "revId": "7c2ce7070fca93f6dd52f3cc7b23e21900086c8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
