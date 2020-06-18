@@ -164,6 +164,24 @@
       "revId": "f02c2d7239a3d5489df022c6368539434e764ace",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b116eecd_0d7bb9a6",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/hourly_aggregation_procedure.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-18T20:30:48Z",
+      "side": 1,
+      "message": "Done. I don\u0027t think this will require a large rework of the class structure to support hour/day based procedures.",
+      "parentUuid": "09a00779_0f791bfb",
+      "revId": "f02c2d7239a3d5489df022c6368539434e764ace",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
