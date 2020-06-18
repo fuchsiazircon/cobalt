@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec34be25_ba0238fd",
+        "filename": "src/algorithms/experimental/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-06-18T19:06:01Z",
+      "side": 1,
+      "message": "The algorithms/privacy/ directory doesn\u0027t exist yet in this CL so we should revert the change to this file.",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "9c59e9f1c1f629573ee7e911f3db6edae36079cf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
