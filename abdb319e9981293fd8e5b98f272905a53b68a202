@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c7f384c_a354e52b",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/sum_and_count_aggregation_procedure.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-18T17:59:31Z",
+      "side": 1,
+      "message": "I\u0027m confused, where is the sum used here?",
+      "revId": "abdb319e9981293fd8e5b98f272905a53b68a202",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5368c0e2_1b47a9e7",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/sum_and_count_aggregation_procedure_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-18T17:59:31Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a sum_and_count() observation?",
+      "range": {
+        "startLine": 49,
+        "startChar": 25,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "abdb319e9981293fd8e5b98f272905a53b68a202",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff045036_7160ca41",
+        "filename": "src/local_aggregation_1.1/local_aggregation.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-18T17:59:31Z",
+      "side": 1,
+      "message": "Is there a reason we can\u0027t just have a \u0027int64 sum \u003d 3\u0027 field here? then your aggregation procedure could use the existing count field.",
+      "revId": "abdb319e9981293fd8e5b98f272905a53b68a202",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
