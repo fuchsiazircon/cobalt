@@ -22,6 +22,30 @@
       "revId": "7ba88a18adda0b648e3ecc3eeb1b741d0d93f7af",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd2ff214_258ae23c",
+        "filename": "src/bin/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-18T20:30:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a696e99e_99982ee8",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "7ba88a18adda0b648e3ecc3eeb1b741d0d93f7af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
