@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "004532bd_1b7ef7ea",
+        "filename": "src/bin/config_parser/src/source_generator/source_outputter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-18T20:06:11Z",
+      "side": 1,
+      "message": "I think this is wrong for reports. The indices are generated for all reports in all metrics. But the lists of reports are on a per-metric basis. So if metric 1 has 1 report and metric 2 has 1 report, this will generated indices for the reports of 0 and 1 respectively. But since each metric only has a single report, both indices should be zero.",
+      "range": {
+        "startLine": 121,
+        "startChar": 15,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "2d97aae072f023b37ccf422b870e597c41b89456",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
