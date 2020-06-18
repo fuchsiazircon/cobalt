@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d5adb52c_4f647b7f",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/sum_and_count_aggregation_procedure.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-18T18:15:05Z",
+      "side": 1,
+      "message": "I removed this from review because I spotted this too. I need to finish this part.",
+      "parentUuid": "3c7f384c_a354e52b",
+      "revId": "abdb319e9981293fd8e5b98f272905a53b68a202",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5368c0e2_1b47a9e7",
         "filename": "src/local_aggregation_1.1/aggregation_procedures/sum_and_count_aggregation_procedure_test.cc",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2020-06-18T17:59:31Z",
       "side": 1,
       "message": "Shouldn\u0027t this be a sum_and_count() observation?",
+      "range": {
+        "startLine": 49,
+        "startChar": 25,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "abdb319e9981293fd8e5b98f272905a53b68a202",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff68712e_e05fb0e8",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/sum_and_count_aggregation_procedure_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-18T18:15:05Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "5368c0e2_1b47a9e7",
       "range": {
         "startLine": 49,
         "startChar": 25,
@@ -56,6 +98,24 @@
       "revId": "abdb319e9981293fd8e5b98f272905a53b68a202",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c9fa8d4_84308ad4",
+        "filename": "src/local_aggregation_1.1/local_aggregation.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-18T18:15:05Z",
+      "side": 1,
+      "message": "Because of the oneof.",
+      "parentUuid": "ff045036_7160ca41",
+      "revId": "abdb319e9981293fd8e5b98f272905a53b68a202",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
