@@ -128,6 +128,24 @@
       "revId": "f02c2d7239a3d5489df022c6368539434e764ace",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09cd1c64_6e650ec0",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/hourly_aggregation_procedure.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-06-18T18:34:57Z",
+      "side": 1,
+      "message": "I\u0027m still not sure about this, since I think it\u0027s likely that we\u0027ll have to rework the class inheritance structure later, but I\u0027m not sure that I\u0027m right. I think it would help if I understood how the concept of an HourlyAggregationProcedure fits into the larger picture (in a world where all the Cobalt 1.1 local aggregation procedures are implemented), even if it\u0027s beyond the scope of this CL. \n\nRelatedly, are you thinking that we should have a DailyAggregationProcedure class as well?",
+      "parentUuid": "3c74d1fd_b8a1ccf6",
+      "revId": "f02c2d7239a3d5489df022c6368539434e764ace",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
