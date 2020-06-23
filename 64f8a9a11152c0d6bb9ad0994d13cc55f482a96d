@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "90a9d5d2_48dca443",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-23T18:37:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure what reformatting you\u0027re referring to. I have to add the local_aggregation param, which requires these changes.",
+      "parentUuid": "6f505689_42c5d8d8",
+      "revId": "64f8a9a11152c0d6bb9ad0994d13cc55f482a96d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76c0bdfe_404fb220",
         "filename": "src/logger/logger_test.cc",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "64f8a9a11152c0d6bb9ad0994d13cc55f482a96d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b0b2afb_82234473",
+        "filename": "src/logger/logger_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-23T18:37:07Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "76c0bdfe_404fb220",
+      "range": {
+        "startLine": 112,
+        "startChar": 65,
+        "endLine": 112,
+        "endChar": 91
+      },
+      "revId": "64f8a9a11152c0d6bb9ad0994d13cc55f482a96d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
