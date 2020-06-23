@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f4b431fa_e17b164a",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-23T18:53:36Z",
+      "side": 1,
+      "message": "Whoops, yep! looked like just a formatter change at first but now I see what happened.",
+      "parentUuid": "90a9d5d2_48dca443",
+      "revId": "64f8a9a11152c0d6bb9ad0994d13cc55f482a96d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76c0bdfe_404fb220",
         "filename": "src/logger/logger_test.cc",
         "patchSetId": 3
