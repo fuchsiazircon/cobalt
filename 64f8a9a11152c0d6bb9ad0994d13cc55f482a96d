@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f505689_42c5d8d8",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-23T18:12:30Z",
+      "side": 1,
+      "message": "Would you mind doing this reformatting in a different CL, it makes it hard to see what actually changed here.",
+      "revId": "64f8a9a11152c0d6bb9ad0994d13cc55f482a96d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76c0bdfe_404fb220",
+        "filename": "src/logger/logger_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-23T18:12:30Z",
+      "side": 1,
+      "message": "Doesn\u0027t this invalidate the project_context_factory you passed into LocalAggregation?\n\n\"If nullptr is not returned then this ProjectContextFactory becomes invalid and shoud be discarded.\"",
+      "range": {
+        "startLine": 112,
+        "startChar": 65,
+        "endLine": 112,
+        "endChar": 91
+      },
+      "revId": "64f8a9a11152c0d6bb9ad0994d13cc55f482a96d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
