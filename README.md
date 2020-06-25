@@ -1,37 +1,66 @@
-# Cobalt
-An analytics pipeline with built-in user-privacy.
+# Cobalt: Telemetry with built-in privacy
+
+Cobalt is a pipeline for collecting metrics data from user-owned devices in the
+field and producing aggregated reports.
+
+Cobalt includes a suite of features for preserving user privacy and anonymity
+while giving product owners the data they need to improve their products:
+
+- **Local Differential Privacy.** If you enable it, Cobalt can add random
+noise on the client during metrics collection.
+- **Shuffling.** Our pipeline shuffles the collected records to break
+linkability. This also amplifies the level of differential privacy.
+- ** No IDs.** Cobalt does not use device IDs or user IDs; not even pseudonymous
+IDs.
+- **No exact timestamps.** Cobalt uses day and hour stamps only.
+- **Only standard metric types.** Not arbitrary protocol buffers.
+- **No ad-hoc, post-facto querying.** Whereas on other telemetry systems
+standard practice is to *"collect now; ask questions later"*, with Cobalt the
+analyst must think in advance about what aggregations they wish to report and
+predeclare reports.
+- **Only aggregated data is released.** It is not possible to query the raw
+collected data.
 
 [TOC]
 
-## Purpose of this document
-You may encounter this document in one of two scenarios:
+## Cobalt Core
+The code in the git repo at `https://fuchsia.googlesource.com/cobalt` is
+known as **Cobalt Core**. It contains:
 
-* Because you are working with the stand-alone Cobalt repo found at
-`https://fuchsia.googlesource.com/cobalt`, or
-* because you are working with a checkout of the Fuchsia operating system
-in which Cobalt has been imported into `//third_party/cobalt.`
+- The core client-side libraries:
+  - Logging interface
+  - Local aggregation
+  - Privacy encoding
+  - Local data storage
+  - Upload orchestration
+- Protocol buffers for the registry and data transport
+- The registry parser
+- A test application
 
-This document should be used only in the first context. It describes how to
-build and test Cobalt independently of Fuchsia. Stand-alone Cobalt
-includes server-side components that run in Linux on Google Kubernetes Engine
-and a generic client library that is compiled for Linux using the build
-described in this document..
+In order to have a working Cobalt system you need to also have
+- A server-side implementation of the Cobalt pipeline including a *Shuffler*
+and *Analyzers* (aka *Report-Generators*.).
+  - There is one of those running at Google with code in the internal Google
+    repository.
+  - As of this writing that is the only server-side implementation of the Cobalt
+    pipeline.
+- An *embedding* of Cobalt Core into a client-side platform to facilitate
+instrumenting the code-to-be-measured with calls to Cobalt's *Logger* interface.
+  - There is one of those in the *Fuchsia* operating system at
+    [//src/cobalt](https://fuchsia.googlesource.com/fuchsia/+/refs/heads/master/src/cobalt/).
+  - If you have a fuchsia checkout, you will find a copy of Cobalt core has
+    been pulled in at `//third_party/cobalt`.
+  - As of this writing, Fuchsia is the only embedding of Cobalt core.
 
-When imported into `//third_party/cobalt` within a Fuchsia checkout, the Cobalt
-client library is compiled for Fuchsia and accessed via a FIDL wrapper. If you
-are trying to use Cobalt from an application running on Fuchsia, stop reading
-this document and instead read Cobalt's
-[README.md](https://fuchsia.googlesource.com/fuchsia/+/master/src/cobalt/bin/README.md)
-in the Fuchsia repo.
+This document describes how to develop, build and test Cobalt Core independently
+of Fuchsia or any other embedding and independently of Google internal code
+or any other implementation of a server-side pipeline.
 
 ## Requirements
-  1. We only develop on Linux. You may or may not have success on other
-  systems.
-  2. Python 2.7
-  3. libstdc++
-On a new Linux glaptop you may not have libstdc++ installed. A command similar
-to the following appears to work:
-`sudo apt-get install libstdc++-8-dev`
+  1. We have only tested the stand-alone Cobalt core build on Linux. You may or
+  may not have success on other systems.
+  2. Python version at least 2.7
+  3. Git
 
 ## Fetch the code
 For example via
@@ -44,11 +73,10 @@ For example via
   * Fetches third party code into the `third_party` dir via git submodules.
   * Fetches the sysroot and puts it in the `sysroot` dir. This uses a tool
   called `cipd` or *Chrome Infrastructure Package Deployer*.
-  * Other miscellaneous stuff
 
 ## cobaltb.py
-The Python script cobaltb.py in the root directory is used to orchestrate
-building, testing and deploying to Google Kubernetes Engine. It was already
+The Python script `cobaltb.py` in the root directory is used to orchestrate
+building and testing Cobalt. It was already
 used above in `./cobaltb.py setup`.
 
 * `./cobaltb.py -h` for general help
@@ -61,22 +89,17 @@ more verbose output. Pass it multiple times to increase the verbosity
 further.
 
 ## Build
-  * `./cobaltb.py clean`
   * `./cobaltb.py build`
 
 The Cobalt build uses GN and ninja.
+
+## Test
+  * `./cobaltb.py test`
 
 ## Linting
   * `./cobaltb.py lint`
 
 See: [clang-tidy](docs/clang-tidy.md) for an explanation of clang-tidy configuration options.
-
-## Run the Tests
-  * `./cobaltb.py test` This runs the whole suite of tests finally running the
-  the end-to-end test. The tests should all pass.
-  * It is possible to run subsets of the tests by passing the `--tests=`
-  argument.
-  * See `./cobaltb.py test -h` for documentation about the `--tests=` argument.
 
 ## Contributing
 Cobalt uses the Gerrit code review tool. See the
@@ -85,69 +108,3 @@ section of the Fuchsia contributing doc for more info about using Gerrit.
 But note that the stand-alone Cobalt build currently does not use Jiri.
 Use the command `git push origin HEAD:refs/for/master`. Also the other sections
 of that document are not relevant to stand-alone Cobalt.
-
-## Source Layout
-The source layout is related to Cobalt's process architecture. Here we
-describe the source layout and process architecture together. Most of
-Cobalt's code is C++. The Shuffler is written in Go.
-
-### The root directory
-The most interesting contents of the root directory are the .proto files
-`observation.proto`, which contains the definitions of *Observation* and
-*Envelope*, and `encrypted_message.proto`, which contains the definition
-of *EncryptedMessage.* Observations are the basic units of data captured by
-a Cobalt client application. Each Observation is encrypted and the bytes are
-stored in an *EncryptedMessage.* Multiple EncryptedMessages are stored in an
-*ObservationBatch*. Multiple ObservationBatches are stored in an Envelope.
-Envelopes are sent via HTTP from the *Encoder* to the *Shuffler*.
-
-### build
-This directory contains GN files needed for building Cobalt. Most of these files
-should be similar if not identical to the associated file in the Fuchsia
-repository [here](https://fuchsia.googlesource.com/fuchsia/+/master/build).
-
-### keys
-This directory contains development keys for encrypting observations/envelopes
-to the backend.
-
-### manifest
-This directory contains a Jiri manifest. It is used to integrate Cobalt into
-the rest of the Fuchsia build when Cobalt is imported into third_party/cobalt.
-This is not used at all in Cobalt's stand-alone build.
-
-### meta
-This directory contains cmx files for running Cobalt's tests in fuchsia.
-
-### src
-This directory is the root directory of the Cobalt source code. All new code
-should be put in a subdirectory of src/
-
-### src/algorithms
-This directory contains the implementations of Cobalt's privacy-
-preserving algorithms. This code is linked into both the Encoder, which
-uses it to encode Observations, and the ReportMaster, which uses it to
-decode Observations.
-
-### src/system_data
-This directory contains the code for Cobalt's Encoder, which is a
-client library whose job is to encode Observations using one of several
-privacy-preserving encodings, and send Envelopes to the Shuffler using HTTP.
-
-### src/logger
-This directory contains the code for Cobalt 1.0's Logger, which is a client
-library whose job is to encode Observations using one of several
-privacy-preserving encodings, and send Envelopes to the shuffler.
-
-### src/test_app2
-This directory contains the code for a linux test client for cobalt.
-
-### src/registry
-This directory contains the implementation of Cobalt's config registration
-system. A client that wants to use Cobalt starts by registering configurations
-of their *Metrics*, *Encodings* and *Reports*.
-
-### tools
-This directory contains build, test and deployment tooling.
-
-### util
-This directory contains utility libraries used by the Encoder and Analyzer.
