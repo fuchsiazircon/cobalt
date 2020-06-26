@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbfd6f2d_40904eb0",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-26T01:02:28Z",
+      "side": 1,
+      "message": "What about CUSTOM_RAW_DUMP?",
+      "range": {
+        "startLine": 19,
+        "startChar": 57,
+        "endLine": 19,
+        "endChar": 64
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e04e51b1_380b4fa3",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-26T01:02:28Z",
+      "side": 1,
+      "message": "This is the first mention of what Cobalt does as \"logging\". I\u0027m not sure that is very clear. Can we change this terminology, or define how Cobalt is a type of \"Logger\" above.",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c9cf585_d499b6ff",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-26T01:02:28Z",
+      "side": 1,
+      "message": "This is the first mention of the \"registry\". Perhaps it should be defined above?",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26cd3bfd_e42d8b43",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-26T01:02:28Z",
+      "side": 1,
+      "message": "Should we standardize on \"Cobalt Core\" instead of \"Cobalt core\"? In some places you capitalize the Core but in others you aren\u0027t.",
+      "range": {
+        "startLine": 52,
+        "startChar": 67,
+        "endLine": 52,
+        "endChar": 71
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0168cc1_c513da3b",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-26T01:02:28Z",
+      "side": 1,
+      "message": "Is there an appropriate link for CIPD?",
+      "range": {
+        "startLine": 79,
+        "startChar": 42,
+        "endLine": 79,
+        "endChar": 49
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e22299c9_d0bb0e35",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-26T01:02:28Z",
+      "side": 1,
+      "message": "Do we have any subcommands?",
+      "range": {
+        "startLine": 88,
+        "startChar": 25,
+        "endLine": 88,
+        "endChar": 35
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "324569bc_95b8283e",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-26T01:02:28Z",
+      "side": 1,
+      "message": "The other command I always run is \"fmt\" to format the code. Is it worth mentioning here too?",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 10
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4736a4d0_3adf0bed",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-26T01:02:28Z",
+      "side": 1,
+      "message": "Can we just link to official fuchsia docs for this? Since Cobalt Core repo is in the same Gerrit server as the main fuchsia repo, I think this section is not Cobalt-specific.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e11b5099_88f5d1b7",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-26T01:02:28Z",
+      "side": 1,
+      "message": "I think this is describing updating an existing change in Gerrit that was created using the steps above \"Create a change in Gerrit\". Perhaps this should be called \"Update a change in Gerrit\"? The current heading makes me think this is about creating a new change, as the term \"patch\" is not really clear to me.",
+      "range": {
+        "startLine": 135,
+        "startChar": 24,
+        "endLine": 135,
+        "endChar": 29
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
