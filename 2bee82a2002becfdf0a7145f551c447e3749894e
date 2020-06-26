@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "75c028e0_105a7679",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-26T18:12:12Z",
+      "side": 1,
+      "message": "Good point. But this is just a very quick overview of what Cobalt is about. This list is supposed to be a quick description of the privacy features of regular Cobalt. CUSTOM_METRICS is an extreme outlier that should really be considered to be an asterisk on Cobalt. It is almost like an independent product that happens to be served by some of the same infra. I think mentioning CUSTOM_METRICS here would be a pretty big distraction to the simple message I am trying to convey.",
+      "parentUuid": "bbfd6f2d_40904eb0",
+      "range": {
+        "startLine": 19,
+        "startChar": 57,
+        "endLine": 19,
+        "endChar": 64
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e04e51b1_380b4fa3",
         "filename": "README.md",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba9cee8_a2b7f8c9",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-26T18:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e04e51b1_380b4fa3",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d311bfc1_392fed44",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-26T18:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c9cf585_d499b6ff",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26cd3bfd_e42d8b43",
         "filename": "README.md",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cab9aeb4_979e05ec",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-26T18:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26cd3bfd_e42d8b43",
+      "range": {
+        "startLine": 52,
+        "startChar": 67,
+        "endLine": 52,
+        "endChar": 71
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a92a4811_7500994b",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-26T18:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0168cc1_c513da3b",
+      "range": {
+        "startLine": 79,
+        "startChar": 42,
+        "endLine": 79,
+        "endChar": 49
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e22299c9_d0bb0e35",
         "filename": "README.md",
         "patchSetId": 4
@@ -128,6 +248,30 @@
       "writtenOn": "2020-06-26T01:02:28Z",
       "side": 1,
       "message": "Do we have any subcommands?",
+      "range": {
+        "startLine": 88,
+        "startChar": 25,
+        "endLine": 88,
+        "endChar": 35
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b600735_0e549db7",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-26T18:12:12Z",
+      "side": 1,
+      "message": "Guess not any more. We used to and the python code still supports it. Removed the line for now.",
+      "parentUuid": "e22299c9_d0bb0e35",
       "range": {
         "startLine": 88,
         "startChar": 25,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "d38d67ba_86cb4482",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-26T18:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "324569bc_95b8283e",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 10
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4736a4d0_3adf0bed",
         "filename": "README.md",
         "patchSetId": 4
@@ -174,6 +342,30 @@
       "writtenOn": "2020-06-26T01:02:28Z",
       "side": 1,
       "message": "Can we just link to official fuchsia docs for this? Since Cobalt Core repo is in the same Gerrit server as the main fuchsia repo, I think this section is not Cobalt-specific.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc8c396_c72f1d04",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-26T18:12:12Z",
+      "side": 1,
+      "message": "I copied all of this from https://fuchsia.dev/fuchsia-src/development/source_code/contribute_changes.\nBut linking to that page instead is awkward because there are instructions on that page that do not apply to Cobalt and so if we linked to it we would still need some text here that describes the things that are different. That\u0027s what we used to have. I decided that it was more straightforward to just give an accurate description here. WDYT?",
+      "parentUuid": "4736a4d0_3adf0bed",
       "range": {
         "startLine": 107,
         "startChar": 0,
@@ -206,6 +398,30 @@
       "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "621f6541_b2a4f9dc",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-26T18:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e11b5099_88f5d1b7",
+      "range": {
+        "startLine": 135,
+        "startChar": 24,
+        "endLine": 135,
+        "endChar": 29
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
