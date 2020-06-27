@@ -107,6 +107,10 @@ class CobaltService : public CobaltServiceInterface {
     shipping_manager_->RequestSendSoon(send_callback);
   }
 
+  void SetActivityListener(ActivityListenerInterface *activity_listener) override {
+    shipping_manager_->SetActivityListener(activity_listener);
+  }
+
   void WaitUntilShippingIdle(std::chrono::seconds max_wait) override {
     shipping_manager_->WaitUntilIdle(max_wait);
   }
