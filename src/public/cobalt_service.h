@@ -22,6 +22,7 @@
 #include "src/logger/project_context_factory.h"
 #include "src/logger/undated_event_manager.h"
 #include "src/observation_store/observation_store.h"
+#include "src/public/activity_listener_interface.h"
 #include "src/public/cobalt_config.h"
 #include "src/public/cobalt_service_interface.h"
 #include "src/system_data/client_secret.h"
@@ -105,6 +106,10 @@ class CobaltService : public CobaltServiceInterface {
 
   void ShippingRequestSendSoon(const SendCallback &send_callback) override {
     shipping_manager_->RequestSendSoon(send_callback);
+  }
+
+  void SetActivityListener(const ActivityListenerInterface &activity_listener) override {
+    shipping_manager_->SetActivityListener(activity_listener);
   }
 
   void WaitUntilShippingIdle(std::chrono::seconds max_wait) override {
