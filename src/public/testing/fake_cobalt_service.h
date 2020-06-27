@@ -90,6 +90,8 @@ class FakeCobaltService : public CobaltServiceInterface {
 
   void ShippingRequestSendSoon(const SendCallback& send_callback) override {}
 
+  void SetActivityListener(ActivityListenerInterface* activity_listener) override {}
+
   void WaitUntilShippingIdle(std::chrono::seconds max_wait) override {}
 
   [[nodiscard]] size_t num_shipping_send_attempts() const override { return 0; }
