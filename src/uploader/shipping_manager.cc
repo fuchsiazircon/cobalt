@@ -119,6 +119,16 @@ void ShippingManager::RequestSendSoon(const SendCallback& send_callback) {
   }
 }
 
+void ShippingManager::SetActivityListener(ActivityListenerInterface listener) {
+  VLOG(4) << name() << ": Set Activity Listener.";
+  auto locked = protected_fields_.lock();
+  if (locked->activity_listener) {
+    VLOG(5) << name() << "::SetActivityListener. Overriding previous set activity listener.";
+  }
+  locked->activity_listener = listener;
+  locked.unlock();
+}
+
 bool ShippingManager::shut_down() const { return protected_fields_.const_lock()->shut_down; }
 
 void ShippingManager::ShutDown() {
