@@ -1,4 +1,4 @@
-// Copyright 2020 The Fuchsia Authors. All rights reserved.
+
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -89,6 +89,8 @@ class FakeCobaltService : public CobaltServiceInterface {
   }
 
   void ShippingRequestSendSoon(const SendCallback& send_callback) override {}
+
+  void SetActivityListener(ActivityListenerInterface* activity_listener) override {}
 
   void WaitUntilShippingIdle(std::chrono::seconds max_wait) override {}
 

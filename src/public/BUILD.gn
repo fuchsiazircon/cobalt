@@ -20,6 +20,12 @@ source_set("cobalt_config") {
   ]
 }
 
+source_set("activity_listener_interface") {
+  sources = ["activity_listener_interface.h" ]
+
+  deps = []
+}
+
 source_set("cobalt_service_interface") {
   sources = [ "cobalt_service_interface.h" ]
 
