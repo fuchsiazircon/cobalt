@@ -23,6 +23,7 @@
 #include "src/logging.h"
 #include "src/observation_store/observation_store.h"
 #include "src/observation_store/observation_store_update_recipient.h"
+#include "src/public/activity_listener_interface.h"
 #include "src/system_data/configuration_data.h"
 #include "src/uploader/upload_scheduler.h"
 
@@ -125,6 +126,10 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
   // provided logger.
   virtual void ResetInternalMetrics(logger::LoggerInterface* internal_logger) = 0;
 
+  // Sets the activity listener for the ShippingManager to receive activity state information about
+  // the current device.
+  void SetActivityListener(std::unique_ptr<ActivityListenerInterface> listener);
+
   enum Impl {
     OTHER = 0,
 
@@ -210,6 +215,10 @@ class ShippingManager : public observation_store::ObservationStoreUpdateRecipien
     size_t num_send_attempts = 0;
     size_t num_failed_attempts = 0;
     cobalt::util::Status last_send_status;
+
+    // The activity_listener provides information on the device state to avoid uploading while the
+    // device is active. If the activity_listener is unset, we upload regardless of the state.
+    std::unique_ptr<ActivityListenerInterface> activity_listener;
 
     bool is_disabled = false;
     observation_store::ObservationStore* observation_store;

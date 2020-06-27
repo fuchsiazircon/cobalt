@@ -119,6 +119,13 @@ void ShippingManager::RequestSendSoon(const SendCallback& send_callback) {
   }
 }
 
+void ShippingManager::SetActivityListener(std::unique_ptr<ActivityListenerInterface> listener) {
+  VLOG(4) << name() << ": Setting activity listener.";
+  auto locked = protected_fields_.lock();
+  locked->activity_listener = std::move(listener);
+  locked.unlock();
+}
+
 bool ShippingManager::shut_down() const { return protected_fields_.const_lock()->shut_down; }
 
 void ShippingManager::ShutDown() {

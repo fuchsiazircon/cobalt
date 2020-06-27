@@ -8,6 +8,7 @@
 #include "src/lib/util/clock.h"
 #include "src/logger/logger_interface.h"
 #include "src/logger/project_context.h"
+#include "src/public/activity_listener_interface.h"
 #include "src/system_data/system_data.h"
 
 namespace cobalt {
@@ -96,6 +97,13 @@ class CobaltServiceInterface {
   // Observations were not able to be sent, but the status of any particular
   // Observation may not be determined. This is useful mainly in tests.
   virtual void ShippingRequestSendSoon(const SendCallback& send_callback) = 0;
+
+  // Register a listener that can access the activity state of the device.
+  //
+  // |listener| is passed to parts of the code that depend on the activity state of the device.
+  // Currently this is only being used in the Shipping Manager to delay upload and encryption while
+  // the device is active. In the future, it may be used elsewhere.
+  virtual void SetActivityListener(std::unique_ptr<ActivityListenerInterface> listener) = 0;
 
   // Blocks for |max_wait| seconds or until the sending of all previously added Observations is
   // complete.
