@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dce3057_872ea084",
+        "filename": "README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-29T18:40:26Z",
+      "side": 1,
+      "message": "This feels like it might confuse users, since the hour id never leaves the device.",
+      "range": {
+        "startLine": 18,
+        "startChar": 47,
+        "endLine": 18,
+        "endChar": 58
+      },
+      "revId": "34bf926586e9babe51eca03fbf02e1aa06c1f6e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
