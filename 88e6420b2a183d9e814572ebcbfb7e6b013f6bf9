@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8e644ad_dc6d8a8f",
+        "filename": "src/local_aggregation_1.1/backfill_manager.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-06-29T21:13:39Z",
+      "side": 1,
+      "message": "Can you add class-level comments?",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 21
+      },
+      "revId": "88e6420b2a183d9e814572ebcbfb7e6b013f6bf9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49939ae5_b3f29c35",
+        "filename": "src/local_aggregation_1.1/backfill_manager.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-06-29T21:13:39Z",
+      "side": 1,
+      "message": "Should that be \"max_backfill_days\" or some such?",
+      "range": {
+        "startLine": 18,
+        "startChar": 36,
+        "endLine": 18,
+        "endChar": 52
+      },
+      "revId": "88e6420b2a183d9e814572ebcbfb7e6b013f6bf9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae1181f8_b8c86387",
+        "filename": "src/local_aggregation_1.1/backfill_manager.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-06-29T21:13:39Z",
+      "side": 1,
+      "message": "Can you add a comment to the method?",
+      "range": {
+        "startLine": 20,
+        "startChar": 60,
+        "endLine": 20,
+        "endChar": 77
+      },
+      "revId": "88e6420b2a183d9e814572ebcbfb7e6b013f6bf9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f4d7a4_ba3f6133",
+        "filename": "src/local_aggregation_1.1/observation_generator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-06-29T21:13:39Z",
+      "side": 1,
+      "message": "Can you add documentation for this method? Also, should it be private?",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "88e6420b2a183d9e814572ebcbfb7e6b013f6bf9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
