@@ -13,11 +13,9 @@ enum ActivityState { ACTIVE, IDLE, UNKNOWN };
 
 class ActivityListenerInterface {
  public:
-  virtual ~ActivityListenerInterface() = default;
+  virtual void BeginWatching(const std::function<void(ActivityState)>& callback) = 0;
 
-  virtual void BeginWatching(const std::function<void(ActivityState)>& callback);
-
-  virtual ActivityState state();
+  virtual ActivityState state() = 0;
 };
 
 }  // namespace cobalt

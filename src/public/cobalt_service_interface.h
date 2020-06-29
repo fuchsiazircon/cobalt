@@ -8,6 +8,7 @@
 #include "src/lib/util/clock.h"
 #include "src/logger/logger_interface.h"
 #include "src/logger/project_context.h"
+#include "src/public/activity_listener_interface.h"
 #include "src/system_data/system_data.h"
 
 namespace cobalt {
@@ -96,6 +97,9 @@ class CobaltServiceInterface {
   // Observations were not able to be sent, but the status of any particular
   // Observation may not be determined. This is useful mainly in tests.
   virtual void ShippingRequestSendSoon(const SendCallback& send_callback) = 0;
+
+  // TODO(jaredweinstein) add a description.
+  virtual void SetActivityListener(const ActivityListenerInterface& activity_listener) = 0;
 
   // Blocks for |max_wait| seconds or until the sending of all previously added Observations is
   // complete.
