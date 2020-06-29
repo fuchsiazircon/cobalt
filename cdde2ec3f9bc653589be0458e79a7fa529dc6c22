@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f181381_05187e58",
+        "filename": "metrics_registry.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-29T17:33:39Z",
+      "side": 1,
+      "message": "Seems like this can be removed too as it is unused. Can it be done in this CL?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 53
+      },
+      "revId": "cdde2ec3f9bc653589be0458e79a7fa529dc6c22",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
