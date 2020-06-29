@@ -450,6 +450,30 @@
     },
     {
       "key": {
+        "uuid": "c72d0db2_308d9ddd",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-29T17:02:32Z",
+      "side": 1,
+      "message": "OK I linked to the \"Generate a Cookie\" section. Calling out what parts of the page do not apply to Cobalt is what we are doing in the existing version of this document but that seems un-user-friendly to me. Why make a reader do a mental diff instead of just telling them directly what they need to do? I would like for this document to be useful for people who do not also build Fucshia. One of my motivations for doing it now is that I am supporting somebody from the anonymization team who is starting a project to build an embedding of Cobalt Core into Android. He will not be building Fuchsia.",
+      "parentUuid": "11dbdb4c_d40e3b71",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e11b5099_88f5d1b7",
         "filename": "README.md",
         "patchSetId": 4
