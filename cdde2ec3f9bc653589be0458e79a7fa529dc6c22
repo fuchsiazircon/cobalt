@@ -22,6 +22,30 @@
       "revId": "cdde2ec3f9bc653589be0458e79a7fa529dc6c22",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "671c2352_3ceb4351",
+        "filename": "metrics_registry.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-29T18:44:12Z",
+      "side": 1,
+      "message": "I think that removing this should also include removing the argument in the config_parser, so I\u0027d personally rather this be done in a separate CL.",
+      "parentUuid": "2f181381_05187e58",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 53
+      },
+      "revId": "cdde2ec3f9bc653589be0458e79a7fa529dc6c22",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
