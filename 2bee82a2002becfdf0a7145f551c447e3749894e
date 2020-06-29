@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "09c51868_9220af20",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-29T16:35:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75c028e0_105a7679",
+      "range": {
+        "startLine": 19,
+        "startChar": 57,
+        "endLine": 19,
+        "endChar": 64
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e04e51b1_380b4fa3",
         "filename": "README.md",
         "patchSetId": 4
@@ -284,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "f7811b9f_e6f5c8c9",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-29T16:35:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2b600735_0e549db7",
+      "range": {
+        "startLine": 88,
+        "startChar": 25,
+        "endLine": 88,
+        "endChar": 35
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "324569bc_95b8283e",
         "filename": "README.md",
         "patchSetId": 4
@@ -366,6 +414,30 @@
       "side": 1,
       "message": "I copied all of this from https://fuchsia.dev/fuchsia-src/development/source_code/contribute_changes.\nBut linking to that page instead is awkward because there are instructions on that page that do not apply to Cobalt and so if we linked to it we would still need some text here that describes the things that are different. That\u0027s what we used to have. I decided that it was more straightforward to just give an accurate description here. WDYT?",
       "parentUuid": "4736a4d0_3adf0bed",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "2bee82a2002becfdf0a7145f551c447e3749894e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11dbdb4c_d40e3b71",
+        "filename": "README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-06-29T16:35:48Z",
+      "side": 1,
+      "message": "You can link to just the \"Generate a Cookie\" section. You can also call out what other parts of that page do not apply to Cobalt. As all of our current use cases revolve around Fuchsia, anyone reading this should be familiar with that process. So explaining what parts of their Fuchsia setup carry over, and what parts are different for Cobalt, seems like a good idea.",
+      "parentUuid": "acc8c396_c72f1d04",
       "range": {
         "startLine": 107,
         "startChar": 0,
