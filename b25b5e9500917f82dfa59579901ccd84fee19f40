@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e6e0a8c_3433d3f9",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-30T19:36:01Z",
+      "side": 1,
+      "message": "Do not do this. If you want the shipping manager to own this pointer, pass a unique_ptr down and use std::move to pass it around. Never construct a unique ptr from a raw pointer, or you can easily run in to double-frees, which is bad.",
+      "range": {
+        "startLine": 125,
+        "startChar": 31,
+        "endLine": 125,
+        "endChar": 82
+      },
+      "revId": "b25b5e9500917f82dfa59579901ccd84fee19f40",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
