@@ -70,6 +70,30 @@
       "revId": "cdde2ec3f9bc653589be0458e79a7fa529dc6c22",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2608d34_7b8ce990",
+        "filename": "metrics_registry.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-06-30T00:09:13Z",
+      "side": 1,
+      "message": "Sorry, not fxb its an internal review.",
+      "parentUuid": "29598cd1_c9b04a48",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 53
+      },
+      "revId": "cdde2ec3f9bc653589be0458e79a7fa529dc6c22",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
