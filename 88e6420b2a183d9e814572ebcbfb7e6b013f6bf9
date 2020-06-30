@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0274f3c0_bbeda4c5",
+        "filename": "src/local_aggregation_1.1/backfill_manager.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-30T20:27:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8e644ad_dc6d8a8f",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 21
+      },
+      "revId": "88e6420b2a183d9e814572ebcbfb7e6b013f6bf9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49939ae5_b3f29c35",
         "filename": "src/local_aggregation_1.1/backfill_manager.h",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "88e6420b2a183d9e814572ebcbfb7e6b013f6bf9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d72d4eee_3b3c5448",
+        "filename": "src/local_aggregation_1.1/backfill_manager.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-30T20:27:52Z",
+      "side": 1,
+      "message": "I\u0027ve renamed it to total_backfill_window.",
+      "parentUuid": "49939ae5_b3f29c35",
+      "range": {
+        "startLine": 18,
+        "startChar": 36,
+        "endLine": 18,
+        "endChar": 52
+      },
+      "revId": "88e6420b2a183d9e814572ebcbfb7e6b013f6bf9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "25509ecc_2295e676",
+        "filename": "src/local_aggregation_1.1/backfill_manager.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-30T20:27:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae1181f8_b8c86387",
+      "range": {
+        "startLine": 20,
+        "startChar": 60,
+        "endLine": 20,
+        "endChar": 77
+      },
+      "revId": "88e6420b2a183d9e814572ebcbfb7e6b013f6bf9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3f4d7a4_ba3f6133",
         "filename": "src/local_aggregation_1.1/observation_generator.h",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "88e6420b2a183d9e814572ebcbfb7e6b013f6bf9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "911063b1_15134206",
+        "filename": "src/local_aggregation_1.1/observation_generator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-06-30T20:27:52Z",
+      "side": 1,
+      "message": "Done. It is private.",
+      "parentUuid": "d3f4d7a4_ba3f6133",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "88e6420b2a183d9e814572ebcbfb7e6b013f6bf9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
