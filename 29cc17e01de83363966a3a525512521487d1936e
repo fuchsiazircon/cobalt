@@ -52,6 +52,24 @@
       "revId": "29cc17e01de83363966a3a525512521487d1936e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d641708e_94462fbe",
+        "filename": "src/public/cobalt_service.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-01T21:33:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6dbe4d8f_a664bfed",
+      "revId": "29cc17e01de83363966a3a525512521487d1936e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
