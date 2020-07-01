@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91bd88cf_6690f44b",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-01T19:11:44Z",
+      "side": 1,
+      "message": "This isn\u0027t a huge issue, but the only problem with this approach is that it only works if the base directory is one level deep. As in, if /data exists /data/local_aggregation/store won\u0027t be created properly with this solution. Perhaps we should add that caveat to the comments on the CobaltConfig struct.",
+      "revId": "a749c6a66109d90747965e525e85ba5b702f98bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
