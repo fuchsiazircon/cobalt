@@ -34,6 +34,13 @@ class BitGeneratorInterface {
 template <typename T>
 BitGeneratorInterface<T>::~BitGeneratorInterface() = default;
 
+template <typename T>
+class SecureBitGeneratorInterface : public BitGeneratorInterface<T> {};
+
+class SecureRandomNumberGenerator : public SecureBitGeneratorInterface<uint32_t> {
+  result_type operator()() override;
+};
+
 // A placeholder implementation of BitGeneratorInterface.
 class RandomNumberGenerator : public BitGeneratorInterface<uint32_t> {
  public:
