@@ -16,6 +16,24 @@
       "revId": "a749c6a66109d90747965e525e85ba5b702f98bf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec907838_b31e606b",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-01T19:32:50Z",
+      "side": 1,
+      "message": "Done. I also documented some of the other fields that have the same issue.",
+      "parentUuid": "91bd88cf_6690f44b",
+      "revId": "a749c6a66109d90747965e525e85ba5b702f98bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
