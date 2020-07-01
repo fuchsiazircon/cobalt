@@ -16,6 +16,24 @@
       "revId": "29cc17e01de83363966a3a525512521487d1936e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "296de509_c4cb6906",
+        "filename": "src/public/cobalt_service.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-01T21:08:02Z",
+      "side": 1,
+      "message": "I\u0027m currently investigating how to test and set the ActivityListener in the cobalt app. (https://fuchsia-review.googlesource.com/c/fuchsia/+/404083). I\u0027ll go with whatever method is easier and wait to +2 this commit until that work is done. Let me know if you\u0027re opinionated about either choice.",
+      "parentUuid": "09f771cd_682ed7a6",
+      "revId": "29cc17e01de83363966a3a525512521487d1936e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
