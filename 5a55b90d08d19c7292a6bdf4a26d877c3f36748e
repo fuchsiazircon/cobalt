@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ce69dd67_51ee83b5",
+        "filename": "src/local_aggregation_1.1/local_aggregation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-01T19:21:39Z",
+      "side": 1,
+      "message": "I think that\u0027s a violation of the style guide, which leans more towards only using auto when it is necessary: go/cstyle#Type_deduction\n\nThe fundamental rule is: use type deduction only to make the code clearer or safer, and do not use it merely to avoid the inconvenience of writing an explicit type. When judging whether the code is clearer, keep in mind that your readers are not necessarily on your team, or familiar with your project, so types that you and your reviewer experience as unnecessary clutter will very often provide useful information to others.\n\nIn most cases that I\u0027ve seen in the local_aggregation_1.1 code, the use of auto hides a type that is not clear, and forces me to delve into the protos to find the actual type. Especially with proto Map fields, which are not frequently used and whose methods I find difficult to understand (probably the cause of this bug too).",
+      "parentUuid": "d8712f03_2fd01c20",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 54
+      },
+      "revId": "5a55b90d08d19c7292a6bdf4a26d877c3f36748e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1477f1f2_5eec5c1f",
         "filename": "src/local_aggregation_1.1/local_aggregation.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "5a55b90d08d19c7292a6bdf4a26d877c3f36748e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "151c52f4_a205b6c8",
+        "filename": "src/local_aggregation_1.1/local_aggregation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-01T19:21:39Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "1477f1f2_5eec5c1f",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 39
+      },
+      "revId": "5a55b90d08d19c7292a6bdf4a26d877c3f36748e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
