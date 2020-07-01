@@ -34,6 +34,24 @@
       "revId": "29cc17e01de83363966a3a525512521487d1936e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dbe4d8f_a664bfed",
+        "filename": "src/public/cobalt_service.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-01T21:32:58Z",
+      "side": 1,
+      "message": "I think I have a slight preference for adding the ActivityListener to the CobaltConfig. Everything you need to construct it should already be passed in to the CreateCobaltConfig method, and it would mean that we don\u0027t need this \u0027SetActivityListener\u0027 method everywhere.",
+      "parentUuid": "296de509_c4cb6906",
+      "revId": "29cc17e01de83363966a3a525512521487d1936e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
