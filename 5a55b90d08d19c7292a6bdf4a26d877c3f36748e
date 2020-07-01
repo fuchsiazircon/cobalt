@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8712f03_2fd01c20",
+        "filename": "src/local_aggregation_1.1/local_aggregation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-01T19:09:49Z",
+      "side": 1,
+      "message": "Most of the local_aggregation_1.1 code has been using auto unless explicitly necessary.",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 54
+      },
+      "revId": "5a55b90d08d19c7292a6bdf4a26d877c3f36748e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1477f1f2_5eec5c1f",
+        "filename": "src/local_aggregation_1.1/local_aggregation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-01T19:09:49Z",
+      "side": 1,
+      "message": "Why is this called \u0027report_aggregate3\u0027?",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 39
+      },
+      "revId": "5a55b90d08d19c7292a6bdf4a26d877c3f36748e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
