@@ -22,6 +22,30 @@
       "revId": "b25b5e9500917f82dfa59579901ccd84fee19f40",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eb19763_1226dd3f",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-01T20:08:50Z",
+      "side": 1,
+      "message": "Thanks for pointing this out. I now pass down a unique_ptr.",
+      "parentUuid": "2e6e0a8c_3433d3f9",
+      "range": {
+        "startLine": 125,
+        "startChar": 31,
+        "endLine": 125,
+        "endChar": 82
+      },
+      "revId": "b25b5e9500917f82dfa59579901ccd84fee19f40",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
