@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09f771cd_682ed7a6",
+        "filename": "src/public/cobalt_service.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-01T20:56:16Z",
+      "side": 1,
+      "message": "This looks fine to me. Did you decide against providing the ActivityListener in the CobaltConfig?",
+      "revId": "29cc17e01de83363966a3a525512521487d1936e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
