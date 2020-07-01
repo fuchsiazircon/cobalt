@@ -34,6 +34,15 @@ class BitGeneratorInterface {
 template <typename T>
 BitGeneratorInterface<T>::~BitGeneratorInterface() = default;
 
+// A class template for a cryptographically secure RNG or PRNG.
+template <typename T>
+class SecureBitGeneratorInterface : public BitGeneratorInterface<T> {};
+
+// An implementation of SecureBitGeneratorInterface.
+class SecureRandomNumberGenerator : public SecureBitGeneratorInterface<uint32_t> {
+  result_type operator()() override;
+};
+
 // A placeholder implementation of BitGeneratorInterface.
 class RandomNumberGenerator : public BitGeneratorInterface<uint32_t> {
  public:

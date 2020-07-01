@@ -5,9 +5,14 @@
 import("//build/test.gni")
 
 source_set("random") {
-  sources = [ "random.h" ]
+  sources = [
+    "random.cc",
+    "random.h",
+  ]
 
   configs += [ "$cobalt_root:cobalt_config" ]
+
+  deps = [ "//third_party/boringssl" ]
 }
 
 source_set("random_test") {
@@ -19,6 +24,15 @@ source_set("random_test") {
     "//third_party/gflags",
     "//third_party/googletest:gtest",
   ]
+
+  configs += [ "$cobalt_root:cobalt_config" ]
+}
+
+source_set("test_secure_random") {
+  testonly = true
+  sources = [ "test_secure_random.h" ]
+
+  deps = [ ":random" ]
 
   configs += [ "$cobalt_root:cobalt_config" ]
 }
