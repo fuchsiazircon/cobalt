@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3a0d577b_c5467e75",
+        "filename": "src/local_aggregation_1.1/local_aggregation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-01T20:53:15Z",
+      "side": 1,
+      "message": "Weird, for some reason I remembered there being an exception to that part of the style guide for fuchsia, but I can\u0027t seem to find it anymore. I\u0027ll have to go back and change to explicit types in most cases.",
+      "parentUuid": "ce69dd67_51ee83b5",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 54
+      },
+      "revId": "5a55b90d08d19c7292a6bdf4a26d877c3f36748e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1477f1f2_5eec5c1f",
         "filename": "src/local_aggregation_1.1/local_aggregation.cc",
         "patchSetId": 2
