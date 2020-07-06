@@ -102,9 +102,8 @@ util::Status ObservationGenerator::GenerateObservations(
 
 util::Status ObservationGenerator::InnerGenerateObservations(AggregationProcedure::TimeInfo utc,
                                                              AggregationProcedure::TimeInfo local) {
-  for (auto& project_id : global_project_context_factory_->ListProjects()) {
-    auto project = global_project_context_factory_->NewProjectContext(std::get<0>(project_id),
-                                                                      std::get<1>(project_id));
+  for (auto& [customer_id, project_id] : global_project_context_factory_->ListProjects()) {
+    auto project = global_project_context_factory_->NewProjectContext(customer_id, project_id);
 
     for (auto& metric_id : project->ListMetrics()) {
       const auto* metric = project->GetMetric(metric_id);

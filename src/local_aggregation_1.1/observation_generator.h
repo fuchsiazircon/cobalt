@@ -53,6 +53,7 @@ class ObservationGenerator {
 
  private:
   friend class ObservationGeneratorTest;
+  friend class LocalAggregation;
 
   void Run(util::SystemClockInterface* clock);
 
