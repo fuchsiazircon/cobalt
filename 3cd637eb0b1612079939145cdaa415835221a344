@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de617ebd_e3eb8a3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-07-06T21:42:11Z",
+      "side": 1,
+      "message": "I like the added SecureBitGeneratorInterface template. I\u0027m not sure if we need the SecureRandomNumberGenerator subclass -- did you have a use in mind for that?",
+      "revId": "3cd637eb0b1612079939145cdaa415835221a344",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
