@@ -79,6 +79,8 @@ void ObservationGenerator::Run(util::SystemClockInterface* clock) {
 util::Status ObservationGenerator::GenerateObservations(
     std::chrono::system_clock::time_point system_time,
     std::chrono::steady_clock::time_point steady_time) {
+  LOG(INFO) << "Starting to GenerateObservations at system_time: "
+            << util::ToUnixSeconds(system_time);
   auto current_time_t = std::chrono::system_clock::to_time_t(system_time);
   AggregationProcedure::TimeInfo utc;
   AggregationProcedure::TimeInfo local;
@@ -102,9 +104,9 @@ util::Status ObservationGenerator::GenerateObservations(
 
 util::Status ObservationGenerator::InnerGenerateObservations(AggregationProcedure::TimeInfo utc,
                                                              AggregationProcedure::TimeInfo local) {
-  for (auto& project_id : global_project_context_factory_->ListProjects()) {
-    auto project = global_project_context_factory_->NewProjectContext(std::get<0>(project_id),
-                                                                      std::get<1>(project_id));
+  LOG(INFO) << "Doing inner generation";
+  for (auto& [customer_id, project_id] : global_project_context_factory_->ListProjects()) {
+    auto project = global_project_context_factory_->NewProjectContext(customer_id, project_id);
 
     for (auto& metric_id : project->ListMetrics()) {
       const auto* metric = project->GetMetric(metric_id);
@@ -122,9 +124,12 @@ util::Status ObservationGenerator::InnerGenerateObservations(AggregationProcedur
 
         if (procedure && aggregate->mutable_by_report_id()->count(report.id())) {
           auto* report_aggregate = &aggregate->mutable_by_report_id()->at(report.id());
+          LOG(INFO) << "Stuff exists for (" << customer_id << ", " << project_id << ", "
+                    << metric_id << ", " << report.id() << ")";
           for (auto time_info : backfill_manager_.CalculateBackfill(
                    procedure->GetLastTimeInfo(*report_aggregate), end_time_info,
                    metric->time_zone_policy(), procedure->IsDaily())) {
+            LOG(INFO) << "Generating for hour_id: " << time_info.hour_id;
             CB_ASSIGN_OR_RETURN(auto observation, procedure->GenerateObservation(
                                                       time_info, encoder_, report_aggregate));
 

@@ -21,7 +21,14 @@ void CountAggregationProcedure::UpdateAggregate(const logger::EventRecord &event
             .mutable_by_event_code())[config::PackEventCodes(
           event_record.event()->occurrence_event().event_code())];
 
+  LOG_FIRST_N(INFO, 10) << "Incrementing count for hour id : " << event_record.event()->hour_id()
+                        << " / "
+                        << config::PackEventCodes(
+                               event_record.event()->occurrence_event().event_code());
+
   data.set_count(data.count() + 1);
+
+  LOG_FIRST_N(INFO, 10) << " Now it be: " << data.count();
 }
 
 lib::statusor::StatusOr<std::unique_ptr<Observation>>
@@ -31,6 +38,7 @@ CountAggregationProcedure::GenerateHourlyObservation(const logger::Encoder *enco
   data.reserve(aggregate->by_event_code_size());
 
   for (const auto &event_code : aggregate->by_event_code()) {
+    LOG(INFO) << "Found " << event_code.first << " = " << event_code.second.count();
     data.emplace_back(
         std::make_tuple(config::UnpackEventCodes(event_code.first), event_code.second.count()));
   }
