@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dae1881c_5074fb89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-07-07T18:19:44Z",
+      "side": 1,
+      "message": "I think I\u0027m OK with +2\u0027ing this without tests, but I wonder if it\u0027s worth adding some stubs which just check that the new Log methods return an OK status for metric/report types where the corresponding local aggregation procedure has been implemented (with a TODO to check the observation values once it is is possible to trigger observation generation from a test). That would make it super clear what needs to be done in a follow-up. But if you think this isn\u0027t worth it then that\u0027s OK with me.",
+      "revId": "f610323af66f4859e1281dea969233d4f7387f8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1ddee97_7e96f3d7",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-07-07T18:19:44Z",
+      "side": 1,
+      "message": "What do you think about changing this to LOG_FIRST_N(ERROR, 10)? This could get spammy if something the LocalAggregation relies on (like the filesystem) is inaccessible.",
+      "range": {
+        "startLine": 791,
+        "startChar": 8,
+        "endLine": 791,
+        "endChar": 18
+      },
+      "revId": "f610323af66f4859e1281dea969233d4f7387f8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
