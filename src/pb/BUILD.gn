@@ -35,6 +35,7 @@ proto_library("system_data_history") {
   proto_in_dir = "$cobalt_root"
   cc_generator_options = "lite"
   sources = [ "system_data_history.proto" ]
+  deps = [ ":pb" ]
   extra_configs = [ "$cobalt_root:cobalt_config" ]
 }
 
