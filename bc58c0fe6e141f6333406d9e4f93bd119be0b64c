@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f4b18d6_80399c89",
+        "filename": "src/lib/util/testing/test_with_files.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-07T21:48:18Z",
+      "side": 1,
+      "message": "I thought that local_aggregation uses this as a path to store files under, not a file name. Should this be renamed?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 76
+      },
+      "revId": "bc58c0fe6e141f6333406d9e4f93bd119be0b64c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ede4a0e_469d903c",
+        "filename": "src/local_aggregation_1.1/local_aggregation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-07T21:48:18Z",
+      "side": 1,
+      "message": "I\u0027m not sure how this will address fxb/55660. How will the TimeInfo\u0027s be created based on only  the day_index that is provided to the CobaltController?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 76
+      },
+      "revId": "bc58c0fe6e141f6333406d9e4f93bd119be0b64c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee3a628b_57ba36fb",
+        "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-07T21:48:18Z",
+      "side": 1,
+      "message": "Instead of doing this here, perhaps call the overridden method from TestWithFiles, so that in the future if the base class needs other things to happen during SetUp they can be added there?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "bc58c0fe6e141f6333406d9e4f93bd119be0b64c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0463a4ed_7c3e017c",
+        "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-07T21:48:18Z",
+      "side": 1,
+      "message": "protected?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 8
+      },
+      "revId": "bc58c0fe6e141f6333406d9e4f93bd119be0b64c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeaadb01_fda8fde2",
+        "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-07T21:48:18Z",
+      "side": 1,
+      "message": "Instead of creating a third fake ObservationStore, I think we should move and reuse this one:\n\nhttps://cs.corp.google.com/fuchsia/third_party/cobalt/src/logger/logger_test_utils.h?rcl\u003d251399dfbac657ec3aeac3181d4930397d9aa585\u0026l\u003d91\n\nI also think it\u0027s interface is easier to use than this one, as the watcher function is hard to follow in the GenerateObservationsWorks below.",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "bc58c0fe6e141f6333406d9e4f93bd119be0b64c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1068a97_1fcd2042",
+        "filename": "src/local_aggregation_1.1/observation_generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-07T21:48:18Z",
+      "side": 1,
+      "message": "I think it would be better to (rename and) move the method that LocalAggregation needs to call to be public, rather than exposing all of this classes private methods to LocalAggregation. If you\u0027re worried about exposing the method too publicly to classes other than local_aggregation, that can be controlled with build visibility.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "bc58c0fe6e141f6333406d9e4f93bd119be0b64c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
