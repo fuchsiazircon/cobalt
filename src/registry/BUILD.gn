@@ -66,8 +66,7 @@ source_set("buckets_config") {
   ]
 
   public_configs = [ "$cobalt_root:cobalt_config" ]
-  visibility = []
-  visibility = [ "*" ]
+  visibility += [ "//src/cobalt/bin/system-metrics/*", "//src/ui/scenic/*" ]
 }
 
 source_set("buckets_config_test") {
