@@ -16,6 +16,23 @@
       "revId": "d082118deac5c5805830136323381a92d407b01f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89898607_4ce503ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-07-07T18:57:40Z",
+      "side": 1,
+      "message": "Hey, if you have a chance, would you mind reformatting this to use 100ch lines? If not no worries, I can do that later today.",
+      "revId": "d082118deac5c5805830136323381a92d407b01f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
