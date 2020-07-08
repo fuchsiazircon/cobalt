@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "44e2722f_f3e2ea4f",
+        "filename": "src/local_aggregation_1.1/local_aggregation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-08T22:14:39Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me what that means. Can you document this here so it is clear? Questions I have are:\n\nWhat do I need to set in the TimeInfo\u0027s?\nWhat is the effect of not setting some of the fields? (e.g. if I use FromDayIndex, what hour is used?)\nWhat should I use for local vs utc? (I think the old event aggregator was able to take only a day_index for one of them, and infer the other, is that possible here?)",
+      "parentUuid": "01ce6167_8cdf8fc5",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 76
+      },
+      "revId": "bc58c0fe6e141f6333406d9e4f93bd119be0b64c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee3a628b_57ba36fb",
         "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
         "patchSetId": 5

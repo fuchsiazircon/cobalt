@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "037b5a33_615a4c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-08T22:14:39Z",
+      "side": 1,
+      "message": "FYI, there\u0027s a couple of unresolved comments from my previous review as well.",
+      "revId": "dc382b17e3b723a8036e61eab26f06fd94ab8c50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02ea6477_f46f8e47",
+        "filename": "src/local_aggregation_1.1/observation_generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-08T22:14:39Z",
+      "side": 1,
+      "message": "Should this method only be used in testing?\nIs there any other requirements for when to call it? (I think the event_aggregator required that the background thread was not running, perhaps this one should too?)\n\nMore comments about any of this behavior would be good too.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "dc382b17e3b723a8036e61eab26f06fd94ab8c50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
