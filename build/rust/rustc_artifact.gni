@@ -44,6 +44,8 @@ if (host_os == "mac") {
 #   non_rust_deps
 #   test_environments
 #   source_root
+#.  sources
+#.  enforce_source_listing
 #   __unstable_recovery_netstack_only_specialization_bypass
 #   features
 #   testonly
@@ -53,6 +55,11 @@ if (host_os == "mac") {
 #   test
 template("rustc_artifact") {
   forward_variables_from(invoker, [ "visibility" ])
+  
+  # Compile with but don't enforce source listing. This way,
+  # when this cobalt repository is included with the fuchsia
+  # tree, the enforcement will take place.
+  not_needed(invoker, [ "sources", "enforce_source_listing" ])
 
   # BEGIN invoker.type -> type {{{
   assert(defined(invoker.type),
