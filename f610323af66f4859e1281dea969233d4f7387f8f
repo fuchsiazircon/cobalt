@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "42b402f8_1b23c0e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-08T01:30:53Z",
+      "side": 1,
+      "message": "That\u0027s valid. I had some WIP on trying to add some tests, so I added it to this change, commenting out all the verifications that aren\u0027t yet possible.",
+      "parentUuid": "dae1881c_5074fb89",
+      "revId": "f610323af66f4859e1281dea969233d4f7387f8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1ddee97_7e96f3d7",
         "filename": "src/logger/event_loggers.cc",
         "patchSetId": 7
@@ -39,6 +57,30 @@
       "revId": "f610323af66f4859e1281dea969233d4f7387f8f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cabf736_e2bfb8bd",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-08T01:30:53Z",
+      "side": 1,
+      "message": "I don\u0027t really like LOG_FIRST_N because of how it can mask some errors when things do go wrong, because the number chosen gets exhausted early in the boot process and not at the time when you are debugging. If the filesystem is inaccessible, or something else catastrophic, I think the logs will (and should) be full of errors. Unless there is something repeatable and transient that you expect to cause this error to occur when the situation can resolve itself (by a later retry), then that could be a good reason to switch to LOG_FIRST_N. But I\u0027d rather start with LOG always and later switch to LOG_FIRST_N if we discover a reason for it to be spammy.",
+      "parentUuid": "a1ddee97_7e96f3d7",
+      "range": {
+        "startLine": 791,
+        "startChar": 8,
+        "endLine": 791,
+        "endChar": 18
+      },
+      "revId": "f610323af66f4859e1281dea969233d4f7387f8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
