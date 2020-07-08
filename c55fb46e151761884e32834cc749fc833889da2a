@@ -16,6 +16,121 @@
       "revId": "c55fb46e151761884e32834cc749fc833889da2a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00eaed65_a278ba37",
+        "filename": "tools/lint_visibility.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-08T22:42:36Z",
+      "side": 1,
+      "message": "Add a comment about what this is and why it is removed?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "c55fb46e151761884e32834cc749fc833889da2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd60ee62_bbcb91d0",
+        "filename": "tools/lint_visibility.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-08T22:42:36Z",
+      "side": 1,
+      "message": "Add a comment about what this is?",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 10
+      },
+      "revId": "c55fb46e151761884e32834cc749fc833889da2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eb05dca_7b4ecee3",
+        "filename": "tools/lint_visibility.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-08T22:42:36Z",
+      "side": 1,
+      "message": "I think you can just use:\n\n  for vis in visibility:",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 28
+      },
+      "revId": "c55fb46e151761884e32834cc749fc833889da2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b36cfad_bce5549f",
+        "filename": "tools/lint_visibility.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-08T22:42:36Z",
+      "side": 1,
+      "message": "I\u0027m not sure what\u0027s happening in this if block. Can you add a comment with an example for vis to show what is happening?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "c55fb46e151761884e32834cc749fc833889da2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f9acef2_ab180b49",
+        "filename": "tools/lint_visibility.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-08T22:42:36Z",
+      "side": 1,
+      "message": "Add a comment about what\u0027s happening with this path joining. A better variable name could help too.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 75
+      },
+      "revId": "c55fb46e151761884e32834cc749fc833889da2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
