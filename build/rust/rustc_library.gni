@@ -31,6 +31,17 @@ import("//build/rust/rustc_artifact.gni")
 #   non_rust_deps (optional)
 #     List of non-rust_library GN targets on which this crate depends.
 #
+#   enforce_source_listing (optional)
+#     When true, enforces that any source files used by the Rust compiler are
+#     listed in `sources`. Defaults to false.
+#
+#   sources (optional)
+#     List of source files which this crate is allowed to compile. Only
+#     allowed when `enforce_source_listing = true`.
+#     The Rust compiler discovers source files by following `mod` declarations
+#     starting at the `source_root`. The discovered source files must match this
+#     list.
+#
 #   with_unit_tests (optional)
 #     Builds unit tests associated with the binary. This will create a
 #     `<name>_lib_test` test file in the output directory. Equivalent
@@ -92,6 +103,8 @@ template("rustc_library") {
                              "with_unit_tests",
                              "test_environments",
                              "source_root",
+                             "sources",
+                             "enforce_source_listing",
                              "testonly",
                              "features",
                              "visibility",
