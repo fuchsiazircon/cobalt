@@ -38,6 +38,21 @@ BitGeneratorInterface<T>::~BitGeneratorInterface() = default;
 template <typename T>
 class SecureBitGeneratorInterface : public BitGeneratorInterface<T> {};
 
+// An implementation of SecureBitGeneratorInterface.
+//
+// SecureRandomNumberGenerator maintains a buffer of random numbers obtained through boringssl in
+// order to reduce the frequency of system calls to get randomness.
+class SecureRandomNumberGenerator : public SecureBitGeneratorInterface<uint32_t> {
+ public:
+  SecureRandomNumberGenerator();
+  result_type operator()() override;
+
+ private:
+  static const size_t buffer_size_ = 256 / sizeof(uint32_t);
+  size_t next_number_;
+  uint32_t buffer_[buffer_size_];
+};
+
 // A placeholder implementation of BitGeneratorInterface.
 class RandomNumberGenerator : public BitGeneratorInterface<uint32_t> {
  public:
