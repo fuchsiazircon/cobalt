@@ -12,8 +12,33 @@ import os
 
 global_visibility_whitelist = ['//src/public', '//src/lib/client']
 
+# This is the list of targets that are currently used out-of-tree.
+#
+# Any new targets used outside of the tree should be accessible through //src/public
+#
+# DO NOT ADD ANY NEW ENTRIES TO THIS DICT
+out_of_tree_visibility_whitelist = {
+    '//src/cobalt/bin/*': [
+        '//src/lib/clearcut:clearcut',
+        '//src/lib/statusor:statusor',
+        '//src/lib/util:clock',
+        '//src/lib/util:datetime_util',
+        '//src/lib/util:file_util',
+        '//src/lib/util:pem_util',
+        '//src/lib/util:posix_file_system',
+        '//src/logger:fake_logger',
+        '//src/logger:logger_test_utils',
+        '//src/registry:cobalt_registry_proto',
+        '//src/system_data:configuration_data',
+        '//src/system_data:system_data',
+    ],
+    '//src/cobalt/bin/app:lib': ['//src/logger:logger'],
+    '//src/cobalt/bin/system-metrics/*': ['//src/registry:buckets_config'],
+    '//src/ui/scenic/*': ['//src/registry:buckets_config'],
+}
 
-def main(only_directories=[], all_files=False):
+
+def main():
   p = subprocess.Popen(
       ['gn', 'desc', 'out', '//src/*', 'visibility', '--format=json'],
       stdout=subprocess.PIPE)
@@ -28,6 +53,8 @@ def main(only_directories=[], all_files=False):
 
   globally_visibile = []
   out_of_tree_visibility = {}
+
+  errors = 0
 
   for target, attributes in data.items():
     whitelisted = False
@@ -61,6 +88,10 @@ def main(only_directories=[], all_files=False):
     for vis in visibility:
       visibility_path = vis
 
+      if out_of_tree_visibility_whitelist.has_key(vis):
+        if target in out_of_tree_visibility_whitelist[vis]:
+          continue
+
       # This converts GN targets to their directory.
       #
       # e.g. '//src/algorithms/random:durations' becomes 'src/algorithms/random'
@@ -88,6 +119,7 @@ def main(only_directories=[], all_files=False):
     print('Found %d targets with global visibility:' % len(globally_visibile))
     for target in sorted(globally_visibile):
       print('  | %s' % target)
+      errors += 1
 
   for vis in sorted(out_of_tree_visibility.keys()):
     targets = out_of_tree_visibility[vis]
@@ -95,8 +127,14 @@ def main(only_directories=[], all_files=False):
           (len(targets), vis))
     for target in sorted(targets):
       print('  | %s' % target)
+      errors += 1
 
-  return 0
+  if errors > 0:
+    print()
+    print('Found %d Errors' % errors)
+  else:
+    print('No visibility issues found')
+  return errors
 
 
 if __name__ == '__main__':
