@@ -81,6 +81,30 @@
       "revId": "f610323af66f4859e1281dea969233d4f7387f8f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8ebf415_6cafd47d",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-07-08T19:11:19Z",
+      "side": 1,
+      "message": "Is there a \"LOG_EVERY_N\" or some such?",
+      "parentUuid": "8cabf736_e2bfb8bd",
+      "range": {
+        "startLine": 791,
+        "startChar": 8,
+        "endLine": 791,
+        "endChar": 18
+      },
+      "revId": "f610323af66f4859e1281dea969233d4f7387f8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
