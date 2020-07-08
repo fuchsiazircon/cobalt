@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "680873b0_7d38555f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-08T21:28:17Z",
+      "side": 1,
+      "message": "Once I finish fixing all the visibility issues, this script will be run as part of ./cobaltb.py lint.\n\nRight now, it\u0027ll just be manual.\n",
+      "revId": "c55fb46e151761884e32834cc749fc833889da2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
