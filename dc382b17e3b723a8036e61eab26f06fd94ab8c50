@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "5e0eba37_bc896d45",
+        "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-08T22:29:44Z",
+      "side": 1,
+      "message": "I\u0027m okay with using this from the logger directory in this CL. But can you add a TODO to the logger_test_utils to move the FakeObservationStore somewhere more appropriate? Perhaps next to the observation_store.",
+      "range": {
+        "startLine": 81,
+        "startChar": 39,
+        "endLine": 81,
+        "endChar": 40
+      },
+      "revId": "dc382b17e3b723a8036e61eab26f06fd94ab8c50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "02ea6477_f46f8e47",
         "filename": "src/local_aggregation_1.1/observation_generator.h",
         "patchSetId": 7
