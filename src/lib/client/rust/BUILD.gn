@@ -43,6 +43,8 @@ rustc_library("cobalt-client") {
 
   with_unit_tests = true
 
+  sources = [ "src/traits.rs" ]
+
   visibility = []
   visibility = [ "*" ]
 }
