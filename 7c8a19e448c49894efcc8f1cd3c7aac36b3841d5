@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7560737_3de0cc7a",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-08T22:31:15Z",
+      "side": 1,
+      "message": "Have you considered going further and restricting some of these to only some areas of the Cobalt repo? For example, I would think that nothing outside of local_aggregation_1.1 should need to depend on the rules in this file. Similarly, some of the test registries or testing directories could be restricted to just the code that uses them.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 33
+      },
+      "revId": "7c8a19e448c49894efcc8f1cd3c7aac36b3841d5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "306f757b_3add709f",
+        "filename": "src/registry/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-08T22:31:15Z",
+      "side": 1,
+      "message": "Seems strange to have paths that are only present in another repo here. Do other teams do this? Perhaps the protos/libraries that we expect to expose outside this repo should be in the public directory?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 24
+      },
+      "revId": "7c8a19e448c49894efcc8f1cd3c7aac36b3841d5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
