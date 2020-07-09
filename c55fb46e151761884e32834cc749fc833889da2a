@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "173c7a0e_2b1e012b",
+        "filename": "tools/lint_visibility.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T17:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00eaed65_a278ba37",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "c55fb46e151761884e32834cc749fc833889da2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd60ee62_bbcb91d0",
         "filename": "tools/lint_visibility.py",
         "patchSetId": 4
@@ -62,6 +86,30 @@
       "revId": "c55fb46e151761884e32834cc749fc833889da2a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ebc50d_d7dca1e9",
+        "filename": "tools/lint_visibility.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T17:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd60ee62_bbcb91d0",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 10
+      },
+      "revId": "c55fb46e151761884e32834cc749fc833889da2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "f57f3df1_867c3dab",
+        "filename": "tools/lint_visibility.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T17:29:33Z",
+      "side": 1,
+      "message": "Not sure why I wrote it this way originally, but you are right.",
+      "parentUuid": "9eb05dca_7b4ecee3",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 28
+      },
+      "revId": "c55fb46e151761884e32834cc749fc833889da2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b36cfad_bce5549f",
         "filename": "tools/lint_visibility.py",
         "patchSetId": 4
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "c4b10443_c23c7079",
+        "filename": "tools/lint_visibility.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T17:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b36cfad_bce5549f",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "c55fb46e151761884e32834cc749fc833889da2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f9acef2_ab180b49",
         "filename": "tools/lint_visibility.py",
         "patchSetId": 4
@@ -131,6 +227,30 @@
       "revId": "c55fb46e151761884e32834cc749fc833889da2a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "333216ff_ccbc063c",
+        "filename": "tools/lint_visibility.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T17:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f9acef2_ab180b49",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 75
+      },
+      "revId": "c55fb46e151761884e32834cc749fc833889da2a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
