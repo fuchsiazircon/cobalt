@@ -13,7 +13,7 @@ class PrivacyEncoderTest : public testing::Test {
  protected:
   void SetUp() override {
     auto gen = std::make_unique<TestSecureRandomNumberGenerator>(0);
-    privacy_encoder_ = std::make_unique<PrivacyEncoder>(std::move(gen));
+    privacy_encoder_ = std::unique_ptr<PrivacyEncoder>(new PrivacyEncoder(std::move(gen)));
   }
 
   [[nodiscard]] PrivacyEncoder *GetPrivacyEncoder() const { return privacy_encoder_.get(); }
@@ -23,7 +23,8 @@ class PrivacyEncoderTest : public testing::Test {
     return PrivacyEncoder::PrepareIndexVectorForUniqueDeviceCount(observation, metric_def);
   }
 
-  static std::vector<Observation> ObservationsFromIndices(const std::vector<uint64_t> &indices) {
+  static std::vector<std::unique_ptr<Observation>> ObservationsFromIndices(
+      const std::vector<uint64_t> &indices) {
     return PrivacyEncoder::ObservationsFromIndices(indices);
   }
 
@@ -114,8 +115,8 @@ TEST_F(PrivacyEncoderTest, ObservationsFromIndices) {
   auto observations = ObservationsFromIndices(indices);
   ASSERT_EQ(observations.size(), indices.size());
   for (size_t i = 0; i < observations.size(); ++i) {
-    ASSERT_EQ(observations[i].observation_type_case(), Observation::kPrivateIndex);
-    EXPECT_EQ(observations[i].private_index().index(), indices[i]);
+    ASSERT_EQ(observations[i]->observation_type_case(), Observation::kPrivateIndex);
+    EXPECT_EQ(observations[i]->private_index().index(), indices[i]);
   }
 }
 
