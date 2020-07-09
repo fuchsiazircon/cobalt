@@ -9,6 +9,7 @@
 #include "src/lib/util/clock.h"
 #include "src/lib/util/datetime_util.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
+#include "src/logger/privacy_encoder.h"
 #include "src/logger/project_context_factory.h"
 #include "src/pb/observation_batch.pb.h"
 #include "src/system_data/system_data.h"
@@ -21,7 +22,8 @@ LocalAggregation::LocalAggregation(
     const logger::Encoder *encoder, const logger::ObservationWriter *observation_writer)
     : aggregate_storage_(cfg.local_aggregate_store_dir, fs, global_project_context_factory),
       observation_generator_(&aggregate_storage_, encoder, global_project_context_factory,
-                             system_data, observation_writer) {}
+                             system_data, observation_writer,
+                             logger::PrivacyEncoder::MakeSecurePrivacyEncoder()) {}
 
 util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record) {
   auto *aggregate = aggregate_storage_.GetMetricAggregate(

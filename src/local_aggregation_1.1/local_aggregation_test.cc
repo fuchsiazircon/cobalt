@@ -112,8 +112,8 @@ TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
 
   aggregation->GenerateAggregatedObservations(TimeInfo::FromHourId(1), TimeInfo::FromHourId(1));
 
-  ASSERT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId);
   ASSERT_EQ(test_writer.num_observations_added(), 1);
+  ASSERT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId);
   std::unique_ptr<observation_store::StoredObservation> last_stored_observation =
       std::move(test_writer.messages_received[0]);
   ASSERT_TRUE(last_stored_observation->has_unencrypted());
