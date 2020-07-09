@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "absl/strings/escaping.h"
+#include "src/algorithms/random/test_secure_random.h"
 #include "src/lib/util/clock.h"
 #include "src/lib/util/datetime_util.h"
 #include "src/lib/util/testing/test_with_files.h"
@@ -16,6 +17,7 @@
 #include "src/local_aggregation_1.1/local_aggregation.pb.h"
 #include "src/local_aggregation_1.1/testing/test_registry.cb.h"
 #include "src/logger/observation_writer.h"
+#include "src/logger/privacy_encoder.h"
 #include "src/logger/project_context_factory.h"
 #include "src/observation_store/observation_store.h"
 #include "src/observation_store/observation_store_internal.pb.h"
@@ -71,9 +73,12 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
   }
 
   void ConstructObservationGenerator(const logger::ObservationWriter* observation_writer) {
+    auto gen = std::make_unique<TestSecureRandomNumberGenerator>(0);
+    std::unique_ptr<logger::PrivacyEncoder> privacy_encoder(
+        new logger::PrivacyEncoder(std::move(gen)));
     observation_generator_ = std::make_unique<ObservationGenerator>(
         aggregate_storage_.get(), encoder_.get(), project_context_factory_.get(), &system_data_,
-        observation_writer);
+        observation_writer, std::move(privacy_encoder));
   }
 
   void TearDown() override { observation_generator_->ShutDown(); }
