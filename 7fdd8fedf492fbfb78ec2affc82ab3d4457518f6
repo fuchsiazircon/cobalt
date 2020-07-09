@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7579227_ba189ff9",
+        "filename": "tools/lint_visibility.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-09T17:50:57Z",
+      "side": 1,
+      "message": "I\u0027m still unsure why you start from the location of this file, go up a directory and then add the visibility path. Are you trying to find the absolute path to the visibility target? Are you assuming this script is in a specific place in relation to the src tree? Why do you need the absolute path to the visibility target? Add a comment answering these.",
+      "range": {
+        "startLine": 75,
+        "startChar": 43,
+        "endLine": 75,
+        "endChar": 51
+      },
+      "revId": "7fdd8fedf492fbfb78ec2affc82ab3d4457518f6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
