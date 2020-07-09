@@ -14,6 +14,7 @@
 #include "src/local_aggregation_1.1/local_aggregate_storage.h"
 #include "src/logger/encoder.h"
 #include "src/logger/observation_writer.h"
+#include "src/logger/privacy_encoder.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logger/status.h"
 #include "src/pb/metadata_builder.h"
@@ -77,6 +78,7 @@ class ObservationGenerator {
   std::chrono::steady_clock::time_point next_generate_obs_;
   std::chrono::seconds generate_obs_interval_;
   BackfillManager backfill_manager_;
+  std::unique_ptr<logger::PrivacyEncoder> privacy_encoder_;
 
   std::thread worker_thread_;
   struct ProtectedFields {

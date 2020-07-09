@@ -34,7 +34,8 @@ ObservationGenerator::ObservationGenerator(
       observation_writer_(observation_writer),
       steady_clock_(new util::SteadyClock()),
       generate_obs_interval_(kDefaultGenerateObsInterval),
-      backfill_manager_(kBackfillManagerDays) {}
+      backfill_manager_(kBackfillManagerDays),
+      privacy_encoder_(logger::PrivacyEncoder::MakeSecurePrivacyEncoder()) {}
 
 void ObservationGenerator::Start(util::SystemClockInterface* clock) {
   auto locked = protected_fields_.lock();
@@ -130,11 +131,21 @@ util::Status ObservationGenerator::GenerateObservationsOnce(AggregationProcedure
             CB_ASSIGN_OR_RETURN(auto observation, procedure->GenerateObservation(
                                                       time_info, encoder_, report_aggregate));
 
-            auto status = observation_writer_->WriteObservation(
-                *observation, metadata_builder_.Build(metric_ref, report, time_info.day_index));
-            if (status != logger::kOK) {
-              return util::Status(util::StatusCode::INTERNAL,
-                                  absl::StrCat("Unable to write observation: ", status));
+            std::vector<std::unique_ptr<Observation>> observations;
+            if (report.privacy_level() == ReportDefinition::NO_ADDED_PRIVACY) {
+              observations.push_back(std::move(observation));
+            } else {
+              CB_ASSIGN_OR_RETURN(observations, privacy_encoder_->MakePrivateObservations(
+                                                    observation.get(), *metric, report));
+            }
+
+            for (const auto& observation : observations) {
+              auto status = observation_writer_->WriteObservation(
+                  *observation, metadata_builder_.Build(metric_ref, report, time_info.day_index));
+              if (status != logger::kOK) {
+                return util::Status(util::StatusCode::INTERNAL,
+                                    absl::StrCat("Unable to write observation: ", status));
+              }
             }
 
             procedure->SetLastTimeInfo(report_aggregate, time_info);
