@@ -16,6 +16,23 @@
       "revId": "24e9ec238906dea819cbdca63f51f0c52090a739",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f8dbfe6_cc65e352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-07-09T18:53:53Z",
+      "side": 1,
+      "message": "This looks good; could you also update the comment on this observation type in src/pb/observation.proto?\n\n(Alternatively, we could add a new observation type with a different name, but I don\u0027t think that\u0027s necessary.)",
+      "revId": "24e9ec238906dea819cbdca63f51f0c52090a739",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
