@@ -22,6 +22,30 @@
       "revId": "7fdd8fedf492fbfb78ec2affc82ab3d4457518f6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf59ec7a_a5d11554",
+        "filename": "tools/lint_visibility.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T17:55:27Z",
+      "side": 1,
+      "message": "Good point, I\u0027ve moved the logic for find the cobalt_root to the top of the file, and added a comment here.",
+      "parentUuid": "e7579227_ba189ff9",
+      "range": {
+        "startLine": 75,
+        "startChar": 43,
+        "endLine": 75,
+        "endChar": 51
+      },
+      "revId": "7fdd8fedf492fbfb78ec2affc82ab3d4457518f6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
