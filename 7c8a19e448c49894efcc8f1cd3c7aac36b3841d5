@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db3264fc_44ba04a9",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T17:29:33Z",
+      "side": 1,
+      "message": "Eventually, probably, but for this change I\u0027m just trying to pass the rules I have so far in tools/lint_visibility.py",
+      "parentUuid": "d7560737_3de0cc7a",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 33
+      },
+      "revId": "7c8a19e448c49894efcc8f1cd3c7aac36b3841d5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "306f757b_3add709f",
         "filename": "src/registry/BUILD.gn",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "7c8a19e448c49894efcc8f1cd3c7aac36b3841d5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080b9cc4_121f3abd",
+        "filename": "src/registry/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T17:29:33Z",
+      "side": 1,
+      "message": "This is how third_party/abseil-cpp is limited. \n\nThis is intended only as a stop-gap, because this library should be in public. I\u0027ll add a TODO.",
+      "parentUuid": "306f757b_3add709f",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 24
+      },
+      "revId": "7c8a19e448c49894efcc8f1cd3c7aac36b3841d5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
