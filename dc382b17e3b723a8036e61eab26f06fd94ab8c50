@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "f320b06e_1d40198c",
+        "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T17:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e0eba37_bc896d45",
+      "range": {
+        "startLine": 81,
+        "startChar": 39,
+        "endLine": 81,
+        "endChar": 40
+      },
+      "revId": "dc382b17e3b723a8036e61eab26f06fd94ab8c50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02ea6477_f46f8e47",
         "filename": "src/local_aggregation_1.1/observation_generator.h",
         "patchSetId": 7
@@ -62,6 +86,30 @@
       "revId": "dc382b17e3b723a8036e61eab26f06fd94ab8c50",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a1cbe9_2332579b",
+        "filename": "src/local_aggregation_1.1/observation_generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T17:10:25Z",
+      "side": 1,
+      "message": "I added a comment to that effect.",
+      "parentUuid": "02ea6477_f46f8e47",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "dc382b17e3b723a8036e61eab26f06fd94ab8c50",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }

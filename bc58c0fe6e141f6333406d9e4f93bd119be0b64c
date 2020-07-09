@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "7b94f176_39df17ad",
+        "filename": "src/local_aggregation_1.1/local_aggregation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T17:10:25Z",
+      "side": 1,
+      "message": "Converting a day index or an hour id from UTC to LOCAL or vice versa is (as far as I can tell) impossible. The old event logger assumed that the LOCAL day_index was 0 unless specified. I\u0027ve added some comments about creating the TimeInfos.",
+      "parentUuid": "44e2722f_f3e2ea4f",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 76
+      },
+      "revId": "bc58c0fe6e141f6333406d9e4f93bd119be0b64c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee3a628b_57ba36fb",
         "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
         "patchSetId": 5
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "68cfa693_f0a9686d",
+        "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T17:10:25Z",
+      "side": 1,
+      "message": "I\u0027m not completely sure what you are suggesting here. TestWithFiles does call MakeTestFolder in its SetUp method, but then it gets overridden. Are you suggesting we have TestWithFiles expose a separate \u0027SetUpWithFiles\u0027 method that tests have to override?",
+      "parentUuid": "ee3a628b_57ba36fb",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "bc58c0fe6e141f6333406d9e4f93bd119be0b64c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0463a4ed_7c3e017c",
         "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
         "patchSetId": 5
@@ -154,6 +202,30 @@
       "writtenOn": "2020-07-07T21:48:18Z",
       "side": 1,
       "message": "protected?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 8
+      },
+      "revId": "bc58c0fe6e141f6333406d9e4f93bd119be0b64c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b97b93_40778da3",
+        "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T17:10:25Z",
+      "side": 1,
+      "message": "Is there a style guide reason to use protected here? This class will never be used outside this file, so I\u0027m not sure I see the distinction.",
+      "parentUuid": "0463a4ed_7c3e017c",
       "range": {
         "startLine": 57,
         "startChar": 0,
