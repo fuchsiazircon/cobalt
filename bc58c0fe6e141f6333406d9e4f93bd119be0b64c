@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "b9d828db_ae0826e9",
+        "filename": "src/local_aggregation_1.1/local_aggregation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-09T18:20:08Z",
+      "side": 1,
+      "message": "Comments look good. I think the old code used 0 for local as a placeholder to mean use the UTC value.\n\nhttps://fuchsia.googlesource.com/cobalt/+/refs/heads/master/src/local_aggregation/aggregate_store.h#135\n\nI can\u0027t see how you could do the same here, with the structs you have, so this is fine.",
+      "parentUuid": "7b94f176_39df17ad",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 76
+      },
+      "revId": "bc58c0fe6e141f6333406d9e4f93bd119be0b64c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee3a628b_57ba36fb",
         "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
         "patchSetId": 5
@@ -191,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "98e02e5a_ced41f6b",
+        "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-09T18:20:08Z",
+      "side": 1,
+      "message": "I\u0027m suggesting replacing the call to \"MakeTestFolder()\" with a call to \"TestWithFiles::SetUp()\".",
+      "parentUuid": "68cfa693_f0a9686d",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "bc58c0fe6e141f6333406d9e4f93bd119be0b64c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0463a4ed_7c3e017c",
         "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
         "patchSetId": 5
@@ -226,6 +274,30 @@
       "side": 1,
       "message": "Is there a style guide reason to use protected here? This class will never be used outside this file, so I\u0027m not sure I see the distinction.",
       "parentUuid": "0463a4ed_7c3e017c",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 8
+      },
+      "revId": "bc58c0fe6e141f6333406d9e4f93bd119be0b64c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec67ae7d_cb1f7dba",
+        "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-09T18:20:08Z",
+      "side": 1,
+      "message": "I think the style guide just says something about using the most restrictive visibility, which I think is protected in this case. But also all the examples I see use protected. Here\u0027s one from the googletest user\u0027s guide:\n\nhttps://github.com/google/googletest/blob/master/googletest/samples/sample3_unittest.cc#L68",
+      "parentUuid": "e2b97b93_40778da3",
       "range": {
         "startLine": 57,
         "startChar": 0,

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65a28cfa_de4735dd",
+        "filename": "src/local_aggregation_1.1/observation_generator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-09T18:20:08Z",
+      "side": 1,
+      "message": "Now I\u0027m not sure what to do again in testing with the prober. Will the background thread not be running in the case of prober tests? How does that happen?",
+      "range": {
+        "startLine": 59,
+        "startChar": 79,
+        "endLine": 59,
+        "endChar": 86
+      },
+      "revId": "5d68de5aa69307266197f7ef2b33ee793f4bf827",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18e5deba_5378b037",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-09T18:20:08Z",
+      "side": 1,
+      "message": "Can you log the error message in this case?",
+      "range": {
+        "startLine": 211,
+        "startChar": 15,
+        "endLine": 211,
+        "endChar": 17
+      },
+      "revId": "5d68de5aa69307266197f7ef2b33ee793f4bf827",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
