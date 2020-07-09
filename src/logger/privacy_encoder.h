@@ -20,7 +20,8 @@ namespace cobalt::logger {
 // ObservationGenerator's ObservationWriter.
 class PrivacyEncoder {
  public:
-  explicit PrivacyEncoder(std::unique_ptr<SecureBitGeneratorInterface<uint32_t>> gen);
+  // Returns a PrivacyEncoder with a private random number generator.
+  static std::unique_ptr<PrivacyEncoder> MakeSecurePrivacyEncoder();
 
   // Transforms a user contribution for a local aggregation period into a list
   // of private observations. If the local aggregation produced an Observation
@@ -33,6 +34,8 @@ class PrivacyEncoder {
 
  private:
   friend class PrivacyEncoderTest;
+
+  explicit PrivacyEncoder(std::unique_ptr<SecureBitGeneratorInterface<uint32_t>> gen);
 
   static lib::statusor::StatusOr<std::vector<uint64_t>> PrepareIndexVector(
       const Observation &observation, const MetricDefinition &metric_def,
