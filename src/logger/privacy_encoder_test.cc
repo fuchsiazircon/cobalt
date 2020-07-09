@@ -13,7 +13,7 @@ class PrivacyEncoderTest : public testing::Test {
  protected:
   void SetUp() override {
     auto gen = std::make_unique<TestSecureRandomNumberGenerator>(0);
-    privacy_encoder_ = std::make_unique<PrivacyEncoder>(std::move(gen));
+    privacy_encoder_ = std::unique_ptr<PrivacyEncoder>(new PrivacyEncoder(std::move(gen)));
   }
 
   [[nodiscard]] PrivacyEncoder *GetPrivacyEncoder() const { return privacy_encoder_.get(); }

@@ -10,6 +10,11 @@ namespace cobalt::logger {
 PrivacyEncoder::PrivacyEncoder(std::unique_ptr<SecureBitGeneratorInterface<uint32_t>> gen)
     : gen_(std::move(gen)) {}
 
+std::unique_ptr<PrivacyEncoder> PrivacyEncoder::MakeSecurePrivacyEncoder() {
+  return std::unique_ptr<PrivacyEncoder>(
+      new PrivacyEncoder(std::make_unique<SecureRandomNumberGenerator>()));
+}
+
 lib::statusor::StatusOr<std::vector<Observation>> PrivacyEncoder::MakePrivateObservations(
     const Observation *observation, const MetricDefinition &metric_def,
     const ReportDefinition &report_def) {
