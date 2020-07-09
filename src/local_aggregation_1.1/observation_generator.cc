@@ -26,7 +26,8 @@ ObservationGenerator::ObservationGenerator(
     LocalAggregateStorage* aggregate_storage, const logger::Encoder* encoder,
     const logger::ProjectContextFactory* global_project_context_factory,
     const system_data::SystemDataInterface* system_data,
-    const logger::ObservationWriter* observation_writer)
+    const logger::ObservationWriter* observation_writer,
+    std::unique_ptr<logger::PrivacyEncoder> privacy_encoder)
     : aggregate_storage_(aggregate_storage),
       encoder_(encoder),
       global_project_context_factory_(global_project_context_factory),
@@ -34,7 +35,8 @@ ObservationGenerator::ObservationGenerator(
       observation_writer_(observation_writer),
       steady_clock_(new util::SteadyClock()),
       generate_obs_interval_(kDefaultGenerateObsInterval),
-      backfill_manager_(kBackfillManagerDays) {
+      backfill_manager_(kBackfillManagerDays),
+      privacy_encoder_(std::move(privacy_encoder)) {
   CHECK(aggregate_storage_);
 }
 
@@ -70,7 +72,8 @@ void ObservationGenerator::Run(util::SystemClockInterface* clock) {
       return;
     }
 
-    // Sleep until the next scheduled observation generation or until notified of a shutdown.
+    // Sleep until the next scheduled observation generation or until notified
+    // of a shutdown.
     locked->wakeup_notifier.wait_until(locked, next_generate_obs_,
                                        [&locked]() { return locked->shut_down; });
 
@@ -134,11 +137,16 @@ util::Status ObservationGenerator::GenerateObservationsOnce(AggregationProcedure
             CB_ASSIGN_OR_RETURN(auto observation, procedure->GenerateObservation(
                                                       time_info, encoder_, report_aggregate));
 
-            auto status = observation_writer_->WriteObservation(
-                *observation, metadata_builder_.Build(metric_ref, report, time_info.day_index));
-            if (status != logger::kOK) {
-              return util::Status(util::StatusCode::INTERNAL,
-                                  absl::StrCat("Unable to write observation: ", status));
+            CB_ASSIGN_OR_RETURN(auto observations, privacy_encoder_->MaybeMakePrivateObservations(
+                                                       std::move(observation), *metric, report));
+
+            for (const auto& observation : observations) {
+              auto status = observation_writer_->WriteObservation(
+                  *observation, metadata_builder_.Build(metric_ref, report, time_info.day_index));
+              if (status != logger::kOK) {
+                return util::Status(util::StatusCode::INTERNAL,
+                                    absl::StrCat("Unable to write observation: ", status));
+              }
             }
 
             procedure->SetLastTimeInfo(report_aggregate, time_info);
