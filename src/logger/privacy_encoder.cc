@@ -4,6 +4,7 @@
 #include "src/algorithms/random/random.h"
 #include "src/lib/statusor/status_macros.h"
 #include "src/logger/event_vector_index.h"
+#include "src/pb/observation.pb.h"
 
 namespace cobalt::logger {
 
@@ -47,12 +48,19 @@ lib::statusor::StatusOr<std::vector<uint64_t>> PrivacyEncoder::PrepareIndexVecto
 std::vector<Observation> PrivacyEncoder::ObservationsFromIndices(
     const std::vector<uint64_t> &indices) {
   std::vector<Observation> observations;
+
   for (uint64_t index : indices) {
     Observation observation;
     auto *private_index = observation.mutable_private_index();
     private_index->set_index(index);
     observations.push_back(observation);
   }
+
+  // Add the report participation observation.
+  Observation observation;
+  observation.mutable_report_participation();
+  observations.push_back(observation);
+
   return observations;
 }
 
