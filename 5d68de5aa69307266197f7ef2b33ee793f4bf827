@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29959773_5bb1ac81",
+        "filename": "src/local_aggregation_1.1/observation_generator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T18:34:13Z",
+      "side": 1,
+      "message": "I changed the comments, since I don\u0027t think the background thread running should be an issue.",
+      "parentUuid": "65a28cfa_de4735dd",
+      "range": {
+        "startLine": 59,
+        "startChar": 79,
+        "endLine": 59,
+        "endChar": 86
+      },
+      "revId": "5d68de5aa69307266197f7ef2b33ee793f4bf827",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18e5deba_5378b037",
         "filename": "src/public/cobalt_service.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "5d68de5aa69307266197f7ef2b33ee793f4bf827",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ee360b_6979e10d",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-09T18:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18e5deba_5378b037",
+      "range": {
+        "startLine": 211,
+        "startChar": 15,
+        "endLine": 211,
+        "endChar": 17
+      },
+      "revId": "5d68de5aa69307266197f7ef2b33ee793f4bf827",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
