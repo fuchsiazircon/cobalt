@@ -18,3 +18,12 @@ metrics_registry("test_registry") {
 
   generate_cc = true
 }
+
+metrics_registry("full_registry") {
+  global = true
+  features = [ "generate-config-base64" ]
+  namespace = "cobalt.local_aggregation.full_registry"
+  var_name = "config"
+
+  generate_cc = true
+}
