@@ -9,6 +9,7 @@
 #include "src/lib/util/clock.h"
 #include "src/lib/util/testing/test_with_files.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
+#include "src/local_aggregation_1.1/testing/full_registry.cb.h"
 #include "src/local_aggregation_1.1/testing/test_registry.cb.h"
 #include "src/logger/event_record.h"
 #include "src/logger/logger_test_utils.h"
@@ -28,9 +29,9 @@ using TimeInfo = AggregationProcedure::TimeInfo;
 
 namespace {
 
-std::unique_ptr<CobaltRegistry> GetRegistry() {
+std::unique_ptr<CobaltRegistry> GetRegistry(const std::string& cfg_base64 = kCobaltRegistryBase64) {
   std::string bytes;
-  if (!absl::Base64Unescape(kCobaltRegistryBase64, &bytes)) {
+  if (!absl::Base64Unescape(cfg_base64, &bytes)) {
     LOG(ERROR) << "Unable to decode Base64 String";
     return nullptr;
   }
@@ -50,15 +51,16 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
  private:
   void SetUp() override {
     TestWithFiles::SetUp();
-    global_project_context_factory_ =
-        std::make_unique<logger::ProjectContextFactory>(GetRegistry());
     encoder_ = std::make_unique<logger::Encoder>(system_data::ClientSecret::GenerateNewSecret(),
                                                  &system_data_);
   }
 
  protected:
   std::unique_ptr<LocalAggregation> MakeLocalAggregation(
-      const logger::ObservationWriter* observation_writer) {
+      const logger::ObservationWriter* observation_writer,
+      std::unique_ptr<CobaltRegistry> registry = GetRegistry()) {
+    global_project_context_factory_ =
+        std::make_unique<logger::ProjectContextFactory>(std::move(registry));
     CobaltConfig cfg = {.local_aggregate_store_dir = local_aggregation_store_path(),
                         .client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
@@ -122,6 +124,15 @@ TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
   ASSERT_TRUE(last_observation.has_integer());
   ASSERT_GT(last_observation.integer().values_size(), 0);
   ASSERT_EQ(last_observation.integer().values(0).value(), 4);
+}
+
+TEST_F(LocalAggregationTest, GenerateAggregatedObservationsFullRegistryPerformanceTest) {
+  logger::testing::FakeObservationStore test_writer;
+
+  logger::ObservationWriter observation_writer(&test_writer, nullptr);
+  auto aggregation = MakeLocalAggregation(&observation_writer, GetRegistry(full_registry::kConfig));
+
+  aggregation->GenerateAggregatedObservations(TimeInfo::FromHourId(1), TimeInfo::FromHourId(1));
 }
 
 }  // namespace cobalt::local_aggregation
