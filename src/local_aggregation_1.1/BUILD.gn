@@ -31,6 +31,7 @@ source_set("tests") {
     "$cobalt_root/src/lib/util:clock",
     "$cobalt_root/src/lib/util:datetime_util",
     "$cobalt_root/src/lib/util/testing:test_with_files",
+    "$cobalt_root/src/local_aggregation_1.1/testing:full_registry",
     "$cobalt_root/src/local_aggregation_1.1/testing:test_registry",
     "$cobalt_root/src/logger:event_record",
     "$cobalt_root/src/logger:logger_test_utils",
