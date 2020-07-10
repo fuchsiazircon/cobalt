@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "356a5d9a_cabfd413",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-10T20:31:19Z",
+      "side": 1,
+      "message": "In general I prefer to use the enum variants directly rather than their aliases. So this would be logger::IdleObservationUploadMetricDimensionDeviceState::Active.",
+      "range": {
+        "startLine": 58,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 94
+      },
+      "revId": "5816c38dc96beeb59afff5bc4656ea719b077c3e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a185c3e5_5ba8c0b8",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-10T20:31:19Z",
+      "side": 1,
+      "message": "nit: ::",
+      "range": {
+        "startLine": 259,
+        "startChar": 70,
+        "endLine": 259,
+        "endChar": 71
+      },
+      "revId": "5816c38dc96beeb59afff5bc4656ea719b077c3e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86bd67b_10ef8378",
+        "filename": "src/uploader/shipping_manager_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-10T20:31:19Z",
+      "side": 1,
+      "message": "Was this change intentional?",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 71
+      },
+      "revId": "5816c38dc96beeb59afff5bc4656ea719b077c3e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
