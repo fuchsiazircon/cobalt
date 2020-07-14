@@ -16,6 +16,46 @@
       "revId": "67319f4fc850dc531c63c9ec47b279b06abd6d33",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c42ebe28_99457a9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-07-14T23:40:09Z",
+      "side": 1,
+      "message": "I\u0027ll file a security review bug for this as Marco requested.\n\n(Also, I\u0027m retrying the last tricium run since the failure didn\u0027t look related to your change.)",
+      "revId": "67319f4fc850dc531c63c9ec47b279b06abd6d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9530b893_bf29ccb8",
+        "filename": "src/algorithms/random/random.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-07-14T23:40:09Z",
+      "side": 1,
+      "message": "How about \"boringssl\u0027s RAND_bytes method\"?",
+      "range": {
+        "startLine": 43,
+        "startChar": 85,
+        "endLine": 43,
+        "endChar": 94
+      },
+      "revId": "67319f4fc850dc531c63c9ec47b279b06abd6d33",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
