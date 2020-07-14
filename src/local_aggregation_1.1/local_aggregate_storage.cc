@@ -9,6 +9,7 @@
 #include "absl/strings/str_split.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logging.h"
+#include "src/tracing.h"
 
 namespace cobalt::local_aggregation {
 
@@ -101,6 +102,8 @@ void LocalAggregateStorage::DeleteOutdatedMetrics() {
 MetricAggregate *LocalAggregateStorage::GetMetricAggregate(const uint32_t customer_id,
                                                            const uint32_t project_id,
                                                            const uint32_t metric_id) {
+  TRACE_DURATION("cobalt_core", "LocalAggregateStorage::GetMetricAggregate");
+
   // Check if the file has already been read
   auto tuple = std::make_tuple(customer_id, project_id, metric_id);
   auto aggregate = aggregates_.find(tuple);
@@ -136,6 +139,7 @@ MetricAggregate *LocalAggregateStorage::GetMetricAggregate(const uint32_t custom
 util::Status LocalAggregateStorage::SaveMetricAggregate(const uint32_t customer_id,
                                                         const uint32_t project_id,
                                                         const uint32_t metric_id) {
+  TRACE_DURATION("cobalt_core", "LocalAggregateStorage::SaveMetricAggregate");
   auto aggregate = aggregates_.find(std::make_tuple(customer_id, project_id, metric_id));
   if (aggregate != aggregates_.end()) {
     leveldb::Status s =

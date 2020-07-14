@@ -205,15 +205,17 @@ logger::Status CobaltService::GenerateAggregatedObservations(uint32_t final_day_
   }
 
   // TODO(fxb/55917): re-enable once local_aggregation_1.1's observation generation is faster.
-  // util::Status ustatus = local_aggregation_.GenerateAggregatedObservations(
-  //     local_aggregation::AggregationProcedure::TimeInfo::FromDayIndex(final_day_index_utc),
-  //     local_aggregation::AggregationProcedure::TimeInfo::FromDayIndex(final_day_index_utc));
-  //
-  // if (!ustatus.ok()) {
-  //   LOG(ERROR) << "Got error while trying to GenerateAggregatedObservations: "
-  //              << ustatus.error_message();
-  //   return logger::kOther;
-  // }
+  LOG(INFO) << "Doing new local_agg 1.1";
+  util::Status ustatus = local_aggregation_.GenerateAggregatedObservations(
+      local_aggregation::AggregationProcedure::TimeInfo::FromDayIndex(final_day_index_utc),
+      local_aggregation::AggregationProcedure::TimeInfo::FromDayIndex(final_day_index_utc));
+  LOG(INFO) << "local_agg 1.1 done";
+
+  if (!ustatus.ok()) {
+    LOG(ERROR) << "Got error while trying to GenerateAggregatedObservations: "
+               << ustatus.error_message();
+    return logger::kOther;
+  }
 
   return logger::kOK;
 }

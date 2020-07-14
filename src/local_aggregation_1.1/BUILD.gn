@@ -65,6 +65,7 @@ source_set("local_aggregate_storage") {
     "$cobalt_root/src/lib/util:consistent_proto_store",
     "$cobalt_root/src/logger:project_context_factory",
     "$cobalt_root/src/registry:cobalt_registry_proto",
+    "$cobalt_root/src:tracing",
   ]
   configs += [ "$cobalt_root:cobalt_config" ]
 }

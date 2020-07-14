@@ -12,11 +12,13 @@
 #include "src/local_aggregation_1.1/local_aggregation.pb.h"
 #include "src/logging.h"
 #include "src/registry/report_definition.pb.h"
+#include "src/tracing.h"
 
 namespace cobalt::local_aggregation {
 
 std::unique_ptr<AggregationProcedure> AggregationProcedure::Get(const MetricDefinition &metric,
                                                                 const ReportDefinition &report) {
+  TRACE_DURATION("cobalt_core", "AggregationProcedure::Get");
   switch (report.report_type()) {
     case ReportDefinition::FLEETWIDE_OCCURRENCE_COUNTS:
       return std::make_unique<CountAggregationProcedure>();

@@ -16,6 +16,7 @@
 #include "src/logger/observation_writer.h"
 #include "src/pb/metadata_builder.h"
 #include "src/system_data/system_data.h"
+#include "src/tracing.h"
 
 namespace cobalt::local_aggregation {
 
@@ -105,6 +106,8 @@ util::Status ObservationGenerator::GenerateObservations(
 
 util::Status ObservationGenerator::GenerateObservationsOnce(AggregationProcedure::TimeInfo utc,
                                                             AggregationProcedure::TimeInfo local) {
+  TRACE_DURATION("cobalt_core", "ObservationGenerator::GenerateObservationsOnce");
+
   for (auto& [customer_id, project_id] : global_project_context_factory_->ListProjects()) {
     auto project = global_project_context_factory_->NewProjectContext(customer_id, project_id);
 

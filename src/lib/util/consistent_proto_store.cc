@@ -11,6 +11,7 @@
 
 #include "src/lib/statusor/status_macros.h"
 #include "src/logging.h"
+#include "src/tracing.h"
 #include "third_party/abseil-cpp/absl/strings/str_cat.h"
 
 namespace cobalt::util {
@@ -58,6 +59,7 @@ ConsistentProtoStore::ConsistentProtoStore(FileSystem *fs) : fs_(fs) {}
 //
 
 Status ConsistentProtoStore::Write(const std::string &primary_filename, const MessageLite &proto) {
+  TRACE_DURATION("cobalt_core", "ConsistentProtoStore::Write");
   auto tmp_filename = absl::StrCat(primary_filename, kTmpSuffix);
   auto override_filename = absl::StrCat(primary_filename, kOverrideSuffix);
 
@@ -117,6 +119,7 @@ Status ConsistentProtoStore::Read(MessageLite *proto) {
 }
 
 Status ConsistentProtoStore::WriteToTmp(const std::string &tmp_filename, const MessageLite &proto) {
+  TRACE_DURATION("cobalt_core", "ConsistentProtoStore::WriteToTmp");
   CB_ASSIGN_OR_RETURN(auto outstream, fs_->NewProtoOutputStream(tmp_filename));
   if (!proto.SerializeToZeroCopyStream(outstream.get())) {
     return Status(StatusCode::DATA_LOSS, "Unable to serialize proto to the output stream.");
@@ -126,6 +129,7 @@ Status ConsistentProtoStore::WriteToTmp(const std::string &tmp_filename, const M
 
 Status ConsistentProtoStore::MoveTmpToOverride(const std::string &tmp_filename,
                                                const std::string &override_filename) {
+  TRACE_DURATION("cobalt_core", "ConsistentProtoStore::MoveTmpToOverride");
   if (!fs_->Rename(tmp_filename, override_filename)) {
     return Status(StatusCode::DATA_LOSS,
                   "Unable to rename `" + tmp_filename + "` => `" + override_filename + "`.",
@@ -136,6 +140,7 @@ Status ConsistentProtoStore::MoveTmpToOverride(const std::string &tmp_filename,
 }
 
 Status ConsistentProtoStore::DeletePrimary(const std::string &primary_filename) {
+  TRACE_DURATION("cobalt_core", "ConsistentProtoStore::DeletePrimary");
   // If the primary file doesn't exist. We don't care.
   if (!fs_->FileExists(primary_filename)) {
     return Status::OK;
@@ -151,6 +156,7 @@ Status ConsistentProtoStore::DeletePrimary(const std::string &primary_filename) 
 
 Status ConsistentProtoStore::MoveOverrideToPrimary(const std::string &override_filename,
                                                    const std::string &primary_filename) {
+  TRACE_DURATION("cobalt_core", "ConsistentProtoStore::MoveOverrideToPrimary");
   if (!fs_->Rename(override_filename, primary_filename)) {
     return Status(StatusCode::ABORTED,
                   "Unable to rename `" + override_filename + "` => `" + primary_filename + "`.",

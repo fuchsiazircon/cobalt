@@ -196,6 +196,7 @@ static_library("consistent_proto_store") {
   configs += [ "$cobalt_root:cobalt_config" ]
   deps = [
     ":proto_serialization",
+    "$cobalt_root/src:tracing",
     ":status",
     "$cobalt_root/src:logging",
     "$cobalt_root/src:tracing",

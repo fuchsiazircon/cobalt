@@ -19,6 +19,7 @@ source_set("aggregation_procedures") {
   ]
 
   deps = [
+  "$cobalt_root/src:tracing",
     "$cobalt_root/src/lib/util:datetime_util",
     "$cobalt_root/src/logger:event_record",
     "$cobalt_root/src/pb",

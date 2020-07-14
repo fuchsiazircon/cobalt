@@ -16,6 +16,7 @@
 #include "src/lib/util/status.h"
 #include "src/local_aggregation/aggregation_utils.h"
 #include "src/registry/packed_event_codes.h"
+#include "src/tracing.h"
 
 namespace cobalt::local_aggregation {
 
