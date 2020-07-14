@@ -63,3 +63,9 @@
 [submodule "third_party/pytoml"]
 	path = third_party/pytoml
 	url = https://fuchsia.googlesource.com/third_party/pytoml
+[submodule "third_party/leveldb"]
+	path = third_party/leveldb
+	url = https://fuchsia.googlesource.com/third_party/leveldb
+[submodule "third_party/snappy"]
+	path = third_party/snappy
+	url = https://fuchsia.googlesource.com/third_party/snappy

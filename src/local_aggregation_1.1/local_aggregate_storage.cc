@@ -6,10 +6,35 @@
 
 #include "absl/strings/numbers.h"
 #include "absl/strings/str_join.h"
+#include "absl/strings/str_split.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logging.h"
 
 namespace cobalt::local_aggregation {
+
+namespace {
+
+std::string MakeKey(uint32_t customer_id, uint32_t project_id, uint32_t metric_id) {
+  return absl::StrCat(customer_id, "/", project_id, "/", metric_id);
+}
+
+std::tuple<uint32_t, uint32_t, uint32_t> ParseKey(const std::string &key) {
+  std::vector<std::string> parts = absl::StrSplit(key, "/");
+  CHECK(parts.size() == 3) << "Found too many parts in key `" << key << "`. Cannot parse";
+  uint32_t customer;
+  uint32_t project;
+  uint32_t metric;
+  CHECK(absl::SimpleAtoi(parts[0], &customer))
+      << "Unable to parse key segment `" << parts[0] << "` as an integer";
+  CHECK(absl::SimpleAtoi(parts[1], &project))
+      << "Unable to parse key segment `" << parts[1] << "` as an integer";
+  CHECK(absl::SimpleAtoi(parts[2], &metric))
+      << "Unable to parse key segment `" << parts[2] << "` as an integer";
+
+  return std::make_tuple(customer, project, metric);
+}
+
+}  // namespace
 
 LocalAggregateStorage::LocalAggregateStorage(
     std::string base_directory, util::FileSystem *fs,
@@ -21,85 +46,52 @@ LocalAggregateStorage::LocalAggregateStorage(
   CHECK(global_project_context_factory_)
       << "No global_project_context_factory provided. Cannot initialize store!";
 
+  leveldb::Options options;
+  options.create_if_missing = true;
+  leveldb::DB *db = nullptr;
+  leveldb::Status status = leveldb::DB::Open(options, base_directory_, &db);
+  CHECK(status.ok()) << "Unable to open leveldb database " << status.ToString();
+  db_.reset(db);
+
   DeleteOutdatedMetrics();
-  InitializePersistentStore();
 }
 
 void LocalAggregateStorage::DeleteOutdatedMetrics() {
-  for (const auto &customer_folder : fs_->ListFiles(base_directory_).ConsumeValueOr({})) {
-    auto customer_dir = absl::StrCat(base_directory_, "/", customer_folder);
+  // Iterate through database
+  leveldb::Iterator *it = db_->NewIterator(leveldb::ReadOptions());
 
-    uint32_t customer_id;
-    if (!absl::SimpleAtoi(customer_folder, &customer_id)) {
-      LOG(WARNING) << "Found bad customer folder name: " << customer_folder;
+  std::vector<std::string> to_delete;
+  for (it->SeekToFirst(); it->Valid(); it->Next()) {
+    auto [customer_id, project_id, metric_id] = ParseKey(it->key().ToString());
+
+    auto project_context =
+        global_project_context_factory_->NewProjectContext(customer_id, project_id);
+
+    if (!project_context) {
+      LOG(WARNING) << "Found key for customer/project that is not present in the registry: ("
+                   << customer_id << ", " << project_id << "): Deleting it.";
+      to_delete.push_back(it->key().ToString());
       continue;
     }
 
-    for (const auto &project_folder : fs_->ListFiles(customer_dir).ConsumeValueOr({})) {
-      auto project_dir = absl::StrCat(customer_dir, "/", project_folder);
-
-      uint32_t project_id;
-      if (!absl::SimpleAtoi(project_folder, &project_id)) {
-        LOG(WARNING) << "Found bad project folder name: " << project_folder;
-        continue;
-      }
-
-      auto project_context =
-          global_project_context_factory_->NewProjectContext(customer_id, project_id);
-      if (!project_context) {
-        LOG(WARNING) << "Found customer/project that is not present in the registry: ("
-                     << customer_id << ", " << project_id << "): Deleting it.";
-        if (!fs_->DeleteRecursive(project_dir)) {
-          LOG(ERROR) << "Unable to delete project folder";
-        }
-        continue;
-      }
-
-      for (const auto &metric_file : fs_->ListFiles(project_dir).ConsumeValueOr({})) {
-        auto metric_filename = absl::StrCat(project_dir, "/", metric_file);
-
-        uint32_t metric_id;
-        if (!absl::SimpleAtoi(metric_file, &metric_id)) {
-          LOG(WARNING) << "Unable to parse metric file name `" << metric_file << "` as an integer";
-          continue;
-        }
-
-        if (!project_context->GetMetric(metric_id)) {
-          LOG(WARNING) << "Found metric that is not present in the registry: (" << customer_id
-                       << ", " << project_id << ", " << metric_id << "): Deleting it.";
-          if (!fs_->Delete(metric_filename)) {
-            LOG(ERROR) << "Unable to delete metric file";
-          }
-        }
-      }
+    if (!project_context->GetMetric(metric_id)) {
+      LOG(WARNING) << "Found key for metric that is not present in the registry: (" << customer_id
+                   << ", " << project_id << ", " << metric_id << "): Deleting it.";
+      to_delete.push_back(it->key().ToString());
+      continue;
     }
   }
-}
 
-void LocalAggregateStorage::InitializePersistentStore() {
-  if (!fs_->FileExists(base_directory_)) {
-    fs_->MakeDirectory(base_directory_);
+  if (!it->status().ok()) {
+    LOG(WARNING) << "Encountered issues while iterating through the database: "
+                 << it->status().ToString();
   }
-  for (const auto &project : global_project_context_factory_->ListProjects()) {
-    auto customer_id = std::get<0>(project);
-    auto project_id = std::get<1>(project);
+  delete it;
 
-    auto customer_dir = absl::StrCat(base_directory_, "/", customer_id);
-    if (!fs_->FileExists(customer_dir)) {
-      fs_->MakeDirectory(customer_dir);
-    }
-
-    auto project_dir = absl::StrCat(customer_dir, "/", project_id);
-    if (!fs_->FileExists(project_dir)) {
-      fs_->MakeDirectory(project_dir);
-    }
-
-    auto ctx = global_project_context_factory_->NewProjectContext(customer_id, project_id);
-    for (const auto &metric_id : ctx->ListMetrics()) {
-      auto metric_file = absl::StrCat(project_dir, "/", metric_id);
-      if (!fs_->FileExists(metric_file)) {
-        aggregates_[std::make_tuple(customer_id, project_id, metric_id)] = MetricAggregate();
-      }
+  for (const auto &key : to_delete) {
+    leveldb::Status s = db_->Delete(leveldb::WriteOptions(), key);
+    if (!s.ok()) {
+      LOG(WARNING) << "Failed to delete key `" << key << "` from database";
     }
   }
 }
@@ -119,13 +111,17 @@ MetricAggregate *LocalAggregateStorage::GetMetricAggregate(const uint32_t custom
   auto ctx = global_project_context_factory_->NewProjectContext(customer_id, project_id);
   if (ctx) {
     if (ctx->GetMetric(metric_id)) {
-      auto status = proto_store_.Read(
-          absl::StrCat(base_directory_, "/", customer_id, "/", project_id, "/", metric_id),
-          &aggregates_[tuple]);
+      std::string value;
+      leveldb::Status s =
+          db_->Get(leveldb::ReadOptions(), MakeKey(customer_id, project_id, metric_id), &value);
+      if (!s.ok() && !s.IsNotFound()) {
+        LOG(WARNING) << "Failed to read aggregate: " << customer_id << "/" << project_id << "/"
+                     << metric_id << " from database: " << s.ToString();
+      }
 
-      if (!status.ok()) {
-        LOG(WARNING) << "Failed to load aggregate file: " << customer_id << "/" << project_id << "/"
-                     << metric_id << ": " << status.error_message();
+      if (!aggregates_[tuple].ParseFromString(value)) {
+        LOG(WARNING) << "Unable to parse aggregate from database";
+        return nullptr;
       }
 
       return &aggregates_[tuple];
@@ -140,9 +136,16 @@ util::Status LocalAggregateStorage::SaveMetricAggregate(const uint32_t customer_
                                                         const uint32_t metric_id) {
   auto aggregate = aggregates_.find(std::make_tuple(customer_id, project_id, metric_id));
   if (aggregate != aggregates_.end()) {
-    return proto_store_.Write(
-        absl::StrCat(base_directory_, "/", customer_id, "/", project_id, "/", metric_id),
-        aggregate->second);
+    leveldb::Status s =
+        db_->Put(leveldb::WriteOptions(), MakeKey(customer_id, project_id, metric_id),
+                 aggregate->second.SerializeAsString());
+
+    if (!s.ok()) {
+      return util::Status(util::StatusCode::INTERNAL,
+                          absl::StrCat("Failed to write to database: ", s.ToString()));
+    }
+
+    return util::Status::OK;
   }
   return util::Status(util::StatusCode::NOT_FOUND, "No matching metric aggregate found");
 }

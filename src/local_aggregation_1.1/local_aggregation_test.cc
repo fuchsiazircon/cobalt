@@ -6,6 +6,7 @@
 
 #include "absl/strings/escaping.h"
 #include "absl/strings/str_cat.h"
+#include "leveldb/options.h"
 #include "src/lib/util/clock.h"
 #include "src/lib/util/testing/test_with_files.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
@@ -21,6 +22,7 @@
 #include "src/system_data/fake_system_data.h"
 #include "third_party//googletest/googletest/include/gtest/gtest.h"
 #include "third_party/googletest/googlemock/include/gmock/gmock.h"
+#include "third_party/leveldb/include/leveldb/db.h"
 
 namespace cobalt::local_aggregation {
 using ::testing::Contains;
@@ -80,22 +82,36 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
 };
 
 TEST_F(LocalAggregationTest, AddEventWorks) {
+  const std::string kExpectedKey =
+      absl::StrCat(kCustomerId, "/", kProjectId, "/", kOccurrenceMetricMetricId);
+
+  // Connect to database, and check that kExpectedKey is not present.
+  leveldb::DB* db;
+  leveldb::Options options;
+  options.create_if_missing = true;
+  leveldb::Status s = leveldb::DB::Open(options, local_aggregation_store_path(), &db);
+  ASSERT_TRUE(s.ok()) << s.ToString();
+
+  std::string value;
+  ASSERT_TRUE(db->Get(leveldb::ReadOptions(), kExpectedKey, &value).IsNotFound());
+  delete db;
+
   logger::testing::FakeObservationStore test_writer;
   logger::ObservationWriter observation_writer(&test_writer, nullptr);
   auto aggregation = MakeLocalAggregation(&observation_writer);
 
-  ASSERT_THAT(fs()->ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId, "/",
-                                           kProjectId))
-                  .ConsumeValueOrDie(),
-              Not(Contains(absl::StrCat(kOccurrenceMetricMetricId))));
-
   logger::EventRecord record(GetProjectContext(), kOccurrenceMetricMetricId);
   aggregation->AddEvent(record);
 
-  ASSERT_THAT(fs()->ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId, "/",
-                                           kProjectId))
-                  .ConsumeValueOrDie(),
-              Contains(absl::StrCat(kOccurrenceMetricMetricId)));
+  // Delete LocalAggregation, so the database lock is removed.
+  aggregation = nullptr;
+
+  // Re-connect to the database and check that kExpectedKey is now present.
+  s = leveldb::DB::Open(options, local_aggregation_store_path(), &db);
+  ASSERT_TRUE(s.ok()) << s.ToString();
+
+  ASSERT_TRUE(db->Get(leveldb::ReadOptions(), kExpectedKey, &value).ok());
+  delete db;
 }
 
 TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
