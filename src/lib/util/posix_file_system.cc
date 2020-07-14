@@ -104,4 +104,8 @@ lib::statusor::StatusOr<FileSystem::ProtoOutputStreamPtr> PosixFileSystem::NewPr
   return StatusOr(std::move(stream));
 }
 
+std::unique_ptr<leveldb::Env> PosixFileSystem::MakeLevelDbEnvironment() {
+  return std::unique_ptr<leveldb::Env>(leveldb::Env::Default());
+}
+
 }  // namespace cobalt::util

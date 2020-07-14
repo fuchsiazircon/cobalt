@@ -32,6 +32,8 @@ class PosixFileSystem : public FileSystem {
   lib::statusor::StatusOr<ProtoOutputStreamPtr> NewProtoOutputStream(const std::string &file,
                                                                      bool append,
                                                                      int block_size) override;
+
+  std::unique_ptr<leveldb::Env> MakeLevelDbEnvironment() override;
 };
 
 }  // namespace cobalt::util

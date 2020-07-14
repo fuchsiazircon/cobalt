@@ -12,7 +12,9 @@
 #include "src/lib/util/file_system.h"
 #include "src/local_aggregation_1.1/local_aggregation.pb.h"
 #include "src/logger/project_context_factory.h"
+#include "src/logging.h"
 #include "src/registry/cobalt_registry.pb.h"
+#include "third_party/leveldb/include/leveldb/db.h"
 
 namespace cobalt::local_aggregation {
 
@@ -58,6 +60,8 @@ class LocalAggregateStorage {
 
   const std::string base_directory_;
   util::FileSystem *fs_;
+  std::unique_ptr<leveldb::Env> env_;
+  std::unique_ptr<leveldb::DB> db_;
   util::ConsistentProtoStore proto_store_;
   const logger::ProjectContextFactory *global_project_context_factory_;
   std::map<std::tuple<uint32_t, uint32_t, uint32_t>, MetricAggregate> aggregates_;

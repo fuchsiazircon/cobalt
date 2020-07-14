@@ -261,7 +261,6 @@ source_set("fake_logger") {
   ]
   deps = [
     ":project_context_factory",
-    "$cobalt_root/src/lib/util:consistent_proto_store",
     "$cobalt_root/src/lib/util:posix_file_system",
     "$cobalt_root/src/lib/util:status",
     "$cobalt_root/src/local_aggregation:cobalt_local_aggregation_proto",
@@ -269,6 +268,7 @@ source_set("fake_logger") {
     "$cobalt_root/src/registry:project_configs",
     "//third_party/googletest:gtest",
   ]
+  public_deps = [ "$cobalt_root/src/lib/util:consistent_proto_store" ]
   public_configs = [ "$cobalt_root:cobalt_config" ]
 
   visibility += [ "//src/cobalt/bin/*" ]

@@ -14,6 +14,7 @@
 #include <google/protobuf/io/zero_copy_stream.h>
 
 #include "src/lib/statusor/statusor.h"
+#include "third_party/leveldb/include/leveldb/env.h"
 
 namespace cobalt::util {
 
@@ -115,6 +116,8 @@ class FileSystem {
   // |block_size|. The block size the underlying ZeroCopyStream should use.
   virtual lib::statusor::StatusOr<ProtoOutputStreamPtr> NewProtoOutputStream(
       const std::string &file, bool append, int block_size) = 0;
+
+  virtual std::unique_ptr<leveldb::Env> MakeLevelDbEnvironment() = 0;
 
   virtual ~FileSystem() = default;
 };
