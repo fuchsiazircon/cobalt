@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3baebb8_f9a8d53f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-07-15T03:59:28Z",
+      "side": 1,
+      "message": "LGTM but if the idea is that you want this file to be publicly visible, I would call it something other than \"common\". You could call it \"system_profile.proto\" if we only want to make SystemProfile public or we could call it public.proto if we think there will be other things.",
+      "revId": "ef1dd9c781736bdb76ba1177ed18f4076a600b19",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
