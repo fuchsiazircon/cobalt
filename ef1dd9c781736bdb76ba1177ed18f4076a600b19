@@ -51,6 +51,24 @@
       "revId": "ef1dd9c781736bdb76ba1177ed18f4076a600b19",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c7fea72_9349fc98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-07-15T18:03:38Z",
+      "side": 1,
+      "message": "Oh I don\u0027t think there is any intention to have more than one source of truth. My understanding was that this was a hack to make a cross-repo change succeed. But maybe I misunderstood.",
+      "parentUuid": "f38f0308_618987c6",
+      "revId": "ef1dd9c781736bdb76ba1177ed18f4076a600b19",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
