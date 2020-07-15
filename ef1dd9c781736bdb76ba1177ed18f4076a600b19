@@ -105,6 +105,24 @@
       "revId": "ef1dd9c781736bdb76ba1177ed18f4076a600b19",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aa84093_965e86e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-15T18:14:12Z",
+      "side": 1,
+      "message": "If you\u0027re referring to the copying of files from the internal Google repo to this public Cobalt Core repo, we already do that (in addition to copying a lot of the Cobalt Core repo into the internal Google repo). encrypted_message.proto, observation_batch.proto and report_row.proto all have their source of truth in the internal Google repo due to the logs requirements. In each case, there is a single source of truth at the file level. Splitting common.proto out of observation_batch.proto is not changing that.",
+      "parentUuid": "c5a634e2_6083848e",
+      "revId": "ef1dd9c781736bdb76ba1177ed18f4076a600b19",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
