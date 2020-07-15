@@ -69,6 +69,24 @@
       "revId": "ef1dd9c781736bdb76ba1177ed18f4076a600b19",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4a7bcbc_62bfee46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-15T18:05:38Z",
+      "side": 1,
+      "message": "There will only be one source of truth. This change is an intermediate state where I create the empty common.proto file and include it in all the places it will eventually be needed. Once this goes in, I can submit the internal cr/321262682 which will start copybara copying the new common.proto file from the internal Google repo over the empty common.proto file (in the same change that observation_batch.proto is updated to remove the SystemProfile that is now in common.proto). At that point the one source of truth for the common.proto file is the interal Google repo.\n\nMitch is correct, this is a hack to make a cross-repo change succeed without breaking the build.",
+      "parentUuid": "f38f0308_618987c6",
+      "revId": "ef1dd9c781736bdb76ba1177ed18f4076a600b19",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
