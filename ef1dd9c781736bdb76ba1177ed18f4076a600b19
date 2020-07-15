@@ -87,6 +87,24 @@
       "revId": "ef1dd9c781736bdb76ba1177ed18f4076a600b19",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5a634e2_6083848e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-07-15T18:09:57Z",
+      "side": 1,
+      "message": "I think that might be fine, but I\u0027m not sure. That\u0027s one source of truth as the file level. But not at the repo level. (Depending upon how you look at it.) It might be worth asking Copybara about it.",
+      "parentUuid": "d4a7bcbc_62bfee46",
+      "revId": "ef1dd9c781736bdb76ba1177ed18f4076a600b19",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
