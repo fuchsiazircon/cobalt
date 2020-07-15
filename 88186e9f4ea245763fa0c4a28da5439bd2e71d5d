@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb02b9b7_625ba920",
+        "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-15T17:42:32Z",
+      "side": 1,
+      "message": "I assume you used this test to measure the performance. Perhaps add some comments about how to go about doing that? It\u0027s not obvious from just seeing the test.",
+      "range": {
+        "startLine": 129,
+        "startChar": 29,
+        "endLine": 129,
+        "endChar": 86
+      },
+      "revId": "88186e9f4ea245763fa0c4a28da5439bd2e71d5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc8febe_07a546c1",
+        "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-15T17:42:32Z",
+      "side": 1,
+      "message": "Are you using the total test time as a measure of the performance of this method? Instead, perhaps add some measurement of the time of just this call, to avoid calculating the overhead of loading the registry and initializing the LocalAggregation object. You can LOG the total time it takes for just this call, and potentially add a verification that it is less than some benchmark.",
+      "range": {
+        "startLine": 135,
+        "startChar": 15,
+        "endLine": 135,
+        "endChar": 45
+      },
+      "revId": "88186e9f4ea245763fa0c4a28da5439bd2e71d5d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
