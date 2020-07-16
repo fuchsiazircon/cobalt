@@ -2,21 +2,22 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_SRC_LOCAL_AGGREGATION_1_1_LOCAL_AGGREGATE_STORAGE_H_
-#define COBALT_SRC_LOCAL_AGGREGATION_1_1_LOCAL_AGGREGATE_STORAGE_H_
+#ifndef COBALT_SRC_LOCAL_AGGREGATION_1_1_IMMEDIATE_LOCAL_AGGREGATE_STORAGE_H_
+#define COBALT_SRC_LOCAL_AGGREGATION_1_1_IMMEDIATE_LOCAL_AGGREGATE_STORAGE_H_
 
 #include <cstdint>
 #include <string>
 
 #include "src/lib/util/consistent_proto_store.h"
 #include "src/lib/util/file_system.h"
+#include "src/local_aggregation_1.1/local_aggregate_storage.h"
 #include "src/local_aggregation_1.1/local_aggregation.pb.h"
 #include "src/logger/project_context_factory.h"
 #include "src/registry/cobalt_registry.pb.h"
 
 namespace cobalt::local_aggregation {
 
-class ImmediateLocalAggregateStorage {
+class ImmediateLocalAggregateStorage : public LocalAggregateStorage {
  public:
   // Constructor for a ImmediateLocalAggregateStorage object
   //
@@ -29,19 +30,11 @@ class ImmediateLocalAggregateStorage {
       std::string base_directory, util::FileSystem *fs,
       const logger::ProjectContextFactory *global_project_context_factory);
 
-  // GetMetricAggregate returns a pointer to the live, mutable MetricAggregate that was requested.
-  // If no such aggregate exists, nullptr will be returned.
-  //
-  // Note: After modifying the MetricAggregate returned by this function, the user is expected to
-  // call 'SaveMetricAggregate' so that the modified values can be persisted to disk.
+  ~ImmediateLocalAggregateStorage() override = default;
   MetricAggregate *GetMetricAggregate(uint32_t customer_id, uint32_t project_id,
-                                      uint32_t metric_id);
-
-  // SaveMetricAggregate writes the current state of the MetricAggregate for the given
-  // (customer, project, metric) tuple to disk.
-  //
-  // Note: This should be called after modifying the MetricAggregate returned by GetMetricAggregate.
-  util::Status SaveMetricAggregate(uint32_t customer_id, uint32_t project_id, uint32_t metric_id);
+                                      uint32_t metric_id) override;
+  util::Status SaveMetricAggregate(uint32_t customer_id, uint32_t project_id,
+                                   uint32_t metric_id) override;
 
  private:
   // DeleteOutdatedMetrics walks the filesystem from the |base_directory_| down and deletes
@@ -66,4 +59,4 @@ class ImmediateLocalAggregateStorage {
 
 }  // namespace cobalt::local_aggregation
 
-#endif  // COBALT_SRC_LOCAL_AGGREGATION_1_1_LOCAL_AGGREGATE_STORAGE_H_
+#endif  // COBALT_SRC_LOCAL_AGGREGATION_1_1_IMMEDIATE_LOCAL_AGGREGATE_STORAGE_H_

@@ -9,6 +9,8 @@
 #include "src/lib/util/clock.h"
 #include "src/lib/util/datetime_util.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
+#include "src/local_aggregation_1.1/immediate_local_aggregate_storage.h"
+#include "src/local_aggregation_1.1/local_aggregate_storage.h"
 #include "src/logger/project_context_factory.h"
 #include "src/pb/observation_batch.pb.h"
 #include "src/system_data/system_data.h"
@@ -19,12 +21,13 @@ LocalAggregation::LocalAggregation(
     const CobaltConfig &cfg, const logger::ProjectContextFactory *global_project_context_factory,
     const system_data::SystemDataInterface *system_data, util::FileSystem *fs,
     const logger::Encoder *encoder, const logger::ObservationWriter *observation_writer)
-    : aggregate_storage_(cfg.local_aggregate_store_dir, fs, global_project_context_factory),
-      observation_generator_(&aggregate_storage_, encoder, global_project_context_factory,
+    : aggregate_storage_(std::make_unique<ImmediateLocalAggregateStorage>(
+          cfg.local_aggregate_store_dir, fs, global_project_context_factory)),
+      observation_generator_(aggregate_storage_.get(), encoder, global_project_context_factory,
                              system_data, observation_writer) {}
 
 util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record) {
-  auto *aggregate = aggregate_storage_.GetMetricAggregate(
+  auto *aggregate = aggregate_storage_->GetMetricAggregate(
       event_record.project_context()->project().customer_id(),
       event_record.project_context()->project().project_id(), event_record.metric()->id());
 
@@ -42,7 +45,7 @@ util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record)
     }
   }
 
-  return aggregate_storage_.SaveMetricAggregate(
+  return aggregate_storage_->SaveMetricAggregate(
       event_record.project_context()->project().customer_id(),
       event_record.project_context()->project().project_id(), event_record.metric()->id());
 }

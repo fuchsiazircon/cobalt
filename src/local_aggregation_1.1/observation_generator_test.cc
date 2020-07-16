@@ -55,8 +55,9 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
     encoder_ = std::make_unique<logger::Encoder>(system_data::ClientSecret::GenerateNewSecret(),
                                                  &system_data_);
     project_context_factory_ = std::make_unique<logger::ProjectContextFactory>(GetRegistry());
-    aggregate_storage_ = std::make_unique<ImmediateLocalAggregateStorage>(
-        test_folder(), fs(), project_context_factory_.get());
+    aggregate_storage_ =
+        LocalAggregateStorage::New(LocalAggregateStorage::StorageStrategy::Immediate, test_folder(),
+                                   fs(), project_context_factory_.get());
   }
 
   MetricAggregate* GetMetricAggregate(uint32_t metric_id) {
@@ -85,7 +86,7 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
 
   std::unique_ptr<logger::Encoder> encoder_;
   std::unique_ptr<logger::ProjectContextFactory> project_context_factory_;
-  std::unique_ptr<ImmediateLocalAggregateStorage> aggregate_storage_;
+  std::unique_ptr<LocalAggregateStorage> aggregate_storage_;
   std::unique_ptr<ObservationGenerator> observation_generator_;
 };
 

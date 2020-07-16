@@ -12,7 +12,7 @@
 #include "src/lib/util/datetime_util.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
 #include "src/local_aggregation_1.1/backfill_manager.h"
-#include "src/local_aggregation_1.1/immediate_local_aggregate_storage.h"
+#include "src/local_aggregation_1.1/local_aggregate_storage.h"
 #include "src/logger/observation_writer.h"
 #include "src/pb/metadata_builder.h"
 #include "src/system_data/system_data.h"
@@ -23,7 +23,7 @@ const std::chrono::seconds kDefaultGenerateObsInterval = std::chrono::hours(1);
 const uint32_t kBackfillManagerDays = 3;
 
 ObservationGenerator::ObservationGenerator(
-    ImmediateLocalAggregateStorage* aggregate_storage, const logger::Encoder* encoder,
+    LocalAggregateStorage* aggregate_storage, const logger::Encoder* encoder,
     const logger::ProjectContextFactory* global_project_context_factory,
     const system_data::SystemDataInterface* system_data,
     const logger::ObservationWriter* observation_writer)
