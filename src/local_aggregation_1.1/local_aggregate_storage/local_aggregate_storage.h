@@ -17,17 +17,21 @@ namespace cobalt::local_aggregation {
 
 class LocalAggregateStorage {
  public:
-  enum class StorageStrategy { Immediate };
+  enum class StorageStrategy {
+    Immediate,
+    Delayed,
+  };
 
   class MetricAggregateRef {
    public:
     MetricAggregateRef(uint32_t customer_id, uint32_t project_id, uint32_t metric_id,
-                       MetricAggregate *aggregate, LocalAggregateStorage *self)
+                       MetricAggregate *aggregate, LocalAggregateStorage *self, std::mutex &mutex)
         : customer_id_(customer_id),
           project_id_(project_id),
           metric_id_(metric_id),
           aggregate_(aggregate),
-          self_(self) {}
+          self_(self),
+          lock_(mutex) {}
 
     MetricAggregate *aggregate() { return aggregate_; }
     util::Status Save() {
@@ -41,6 +45,7 @@ class LocalAggregateStorage {
 
     MetricAggregate *aggregate_;
     LocalAggregateStorage *self_;
+    std::unique_lock<std::mutex> lock_;
   };
 
   static std::unique_ptr<LocalAggregateStorage> New(

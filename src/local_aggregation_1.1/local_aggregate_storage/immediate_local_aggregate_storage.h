@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <string>
 
+#include "src/lib/statusor/statusor.h"
 #include "src/lib/util/consistent_proto_store.h"
 #include "src/lib/util/file_system.h"
 #include "src/local_aggregation_1.1/local_aggregate_storage/local_aggregate_storage.h"
@@ -58,6 +59,7 @@ class ImmediateLocalAggregateStorage : public LocalAggregateStorage {
   util::ConsistentProtoStore proto_store_;
   const logger::ProjectContextFactory *global_project_context_factory_;
   std::map<std::tuple<uint32_t, uint32_t, uint32_t>, MetricAggregate> aggregates_;
+  std::mutex mutex_;
 };
 
 }  // namespace cobalt::local_aggregation
