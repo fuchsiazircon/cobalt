@@ -8,7 +8,9 @@
 
 #include "absl/strings/escaping.h"
 #include "absl/strings/str_cat.h"
+#include "src/lib/statusor/statusor.h"
 #include "src/lib/util/testing/test_with_files.h"
+#include "src/local_aggregation_1.1/local_aggregate_storage.h"
 #include "src/local_aggregation_1.1/testing/test_registry.cb.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logging.h"
@@ -17,8 +19,10 @@
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
 
 namespace cobalt::local_aggregation {
+using lib::statusor::StatusOr;
 using ::testing::Contains;
 using ::testing::Not;
+using MetricAggregateRef = LocalAggregateStorage::MetricAggregateRef;
 
 namespace {
 
@@ -80,18 +84,25 @@ TEST_F(ImmediateLocalAggregateStorageTest, MakesExpectedFiles) {
 }
 
 TEST_F(ImmediateLocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
-  auto* agg = storage_->GetMetricAggregate(123, 1, 1);
-  ASSERT_NE(agg, nullptr);
-  agg->set_version(100);
-  ASSERT_TRUE(storage_->SaveMetricAggregate(123, 1, 1).ok());
+  {
+    StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(123, 1, 1);
+    ASSERT_TRUE(agg_or.ok());
+
+    MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+    agg.aggregate()->set_version(100);
+    ASSERT_TRUE(agg.Save().ok());
+  }
 
   ReplaceRegistry();
-  ASSERT_NE(storage_->GetMetricAggregate(123, 1, 1), nullptr);
-  ASSERT_TRUE(storage_->SaveMetricAggregate(123, 1, 1).ok());
+  StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(123, 1, 1);
+  ASSERT_TRUE(agg_or.ok());
+  ASSERT_TRUE(agg_or.ConsumeValueOrDie().Save().ok());
 }
 
 TEST_F(ImmediateLocalAggregateStorageTest, CleansUpOldMetrics) {
-  storage_->SaveMetricAggregate(123, 1, 1);
+  StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(123, 1, 1);
+  ASSERT_TRUE(agg_or.ok());
+  agg_or.ConsumeValueOrDie().Save();
 
   ASSERT_THAT(fs()->ListFiles(absl::StrCat(test_folder(), "/123/1")).ConsumeValueOrDie(),
               Contains("1"));

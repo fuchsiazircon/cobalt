@@ -25,7 +25,7 @@ source_set("tests") {
   testonly = true
   deps = [
     ":backfill_manager",
-    ":immediate_local_aggregate_storage",
+    ":local_aggregate_storage",
     ":local_aggregation",
     ":observation_generator",
     ":proto",
@@ -46,21 +46,28 @@ source_set("tests") {
   ]
   sources = [
     "backfill_manager_test.cc",
+    "delayed_local_aggregate_storage_test.cc",
     "immediate_local_aggregate_storage_test.cc",
     "local_aggregation_test.cc",
     "observation_generator_test.cc",
   ]
 }
 
-source_set("immediate_local_aggregate_storage") {
+source_set("local_aggregate_storage") {
   sources = [
+    "delayed_local_aggregate_storage.cc",
+    "delayed_local_aggregate_storage.h",
     "immediate_local_aggregate_storage.cc",
     "immediate_local_aggregate_storage.h",
+    "local_aggregate_storage.cc",
+    "local_aggregate_storage.h",
   ]
   public_deps = [ "$cobalt_root/src/lib/util:file_system" ]
   deps = [
     ":proto",
     "$cobalt_root/src/lib/util:consistent_proto_store",
+    "$cobalt_root/src/lib/util:protected_fields",
+    "$cobalt_root/src/lib/util:status",
     "$cobalt_root/src/logger:project_context_factory",
     "$cobalt_root/src/registry:cobalt_registry_proto",
   ]
@@ -73,7 +80,7 @@ source_set("local_aggregation") {
     "local_aggregation.h",
   ]
   deps = [
-    ":immediate_local_aggregate_storage",
+    ":local_aggregate_storage",
     ":observation_generator",
     "$cobalt_root/src/lib/util:datetime_util",
     "$cobalt_root/src/logger:encoder",
@@ -105,7 +112,7 @@ source_set("observation_generator") {
   ]
   deps = [
     ":backfill_manager",
-    ":immediate_local_aggregate_storage",
+    ":local_aggregate_storage",
     "$cobalt_root/src/lib/util:clock",
     "$cobalt_root/src/lib/util:datetime_util",
     "$cobalt_root/src/logger:encoder",
