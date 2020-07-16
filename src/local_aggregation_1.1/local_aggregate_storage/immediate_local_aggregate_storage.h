@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <string>
 
+#include "src/lib/statusor/statusor.h"
 #include "src/lib/util/consistent_proto_store.h"
 #include "src/lib/util/file_system.h"
 #include "src/local_aggregation_1.1/local_aggregate_storage/local_aggregate_storage.h"

@@ -6,7 +6,6 @@
 
 #include "absl/strings/numbers.h"
 #include "absl/strings/str_cat.h"
-#include "src/local_aggregation_1.1/local_aggregate_storage/local_aggregate_storage.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logging.h"
 
