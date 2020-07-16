@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/local_aggregation_1.1/local_aggregate_storage.h"
+#include "src/local_aggregation_1.1/immediate_local_aggregate_storage.h"
 
 #include <memory>
 
@@ -40,7 +40,7 @@ std::unique_ptr<CobaltRegistry> GetRegistry() {
 
 }  // namespace
 
-class LocalAggregateStorageTest : public util::testing::TestWithFiles {
+class ImmediateLocalAggregateStorageTest : public util::testing::TestWithFiles {
  private:
   void SetUp() override {
     MakeTestFolder();
@@ -51,16 +51,16 @@ class LocalAggregateStorageTest : public util::testing::TestWithFiles {
   void ReplaceRegistry(std::unique_ptr<CobaltRegistry> registry = GetRegistry()) {
     global_project_context_factory_ =
         std::make_unique<logger::ProjectContextFactory>(std::move(registry));
-    storage_ = std::make_unique<LocalAggregateStorage>(test_folder(), fs(),
-                                                       global_project_context_factory_.get());
+    storage_ = std::make_unique<ImmediateLocalAggregateStorage>(
+        test_folder(), fs(), global_project_context_factory_.get());
   }
 
  protected:
   std::unique_ptr<logger::ProjectContextFactory> global_project_context_factory_;
-  std::unique_ptr<LocalAggregateStorage> storage_;
+  std::unique_ptr<ImmediateLocalAggregateStorage> storage_;
 };
 
-TEST_F(LocalAggregateStorageTest, MakesExpectedFiles) {
+TEST_F(ImmediateLocalAggregateStorageTest, MakesExpectedFiles) {
   // Root directory should contain expected customer_id: 123
   ASSERT_THAT(fs()->ListFiles(test_folder()).ConsumeValueOrDie(), Contains("123"));
 
@@ -79,7 +79,7 @@ TEST_F(LocalAggregateStorageTest, MakesExpectedFiles) {
               Contains("1"));
 }
 
-TEST_F(LocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
+TEST_F(ImmediateLocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
   auto* agg = storage_->GetMetricAggregate(123, 1, 1);
   ASSERT_NE(agg, nullptr);
   agg->set_version(100);
@@ -90,7 +90,7 @@ TEST_F(LocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
   ASSERT_TRUE(storage_->SaveMetricAggregate(123, 1, 1).ok());
 }
 
-TEST_F(LocalAggregateStorageTest, CleansUpOldMetrics) {
+TEST_F(ImmediateLocalAggregateStorageTest, CleansUpOldMetrics) {
   storage_->SaveMetricAggregate(123, 1, 1);
 
   ASSERT_THAT(fs()->ListFiles(absl::StrCat(test_folder(), "/123/1")).ConsumeValueOrDie(),
@@ -106,7 +106,7 @@ TEST_F(LocalAggregateStorageTest, CleansUpOldMetrics) {
               Not(Contains("1")));
 }
 
-TEST_F(LocalAggregateStorageTest, CleansUpOldProjects) {
+TEST_F(ImmediateLocalAggregateStorageTest, CleansUpOldProjects) {
   storage_->SaveMetricAggregate(123, 1, 1);
 
   ASSERT_THAT(fs()->ListFiles(absl::StrCat(test_folder(), "/123")).ConsumeValueOrDie(),
@@ -122,7 +122,7 @@ TEST_F(LocalAggregateStorageTest, CleansUpOldProjects) {
               Not(Contains("1")));
 }
 
-class LocalAggregateStorageMissingDirectoryTest : public util::testing::TestWithFiles {
+class ImmediateLocalAggregateStorageMissingDirectoryTest : public util::testing::TestWithFiles {
  private:
   void SetUp() override {
     MakeTestFolder();
@@ -133,18 +133,18 @@ class LocalAggregateStorageMissingDirectoryTest : public util::testing::TestWith
   void ReplaceRegistry(std::unique_ptr<CobaltRegistry> registry = GetRegistry()) {
     global_project_context_factory_ =
         std::make_unique<logger::ProjectContextFactory>(std::move(registry));
-    storage_ = std::make_unique<LocalAggregateStorage>(test_subfolder(), fs(),
-                                                       global_project_context_factory_.get());
+    storage_ = std::make_unique<ImmediateLocalAggregateStorage>(
+        test_subfolder(), fs(), global_project_context_factory_.get());
   }
 
  protected:
   std::string test_subfolder() { return absl::StrCat(test_folder(), "/sub"); }
 
   std::unique_ptr<logger::ProjectContextFactory> global_project_context_factory_;
-  std::unique_ptr<LocalAggregateStorage> storage_;
+  std::unique_ptr<ImmediateLocalAggregateStorage> storage_;
 };
 
-TEST_F(LocalAggregateStorageMissingDirectoryTest, DontAssumeDirectoryExists) {
+TEST_F(ImmediateLocalAggregateStorageMissingDirectoryTest, DontAssumeDirectoryExists) {
   // Root directory should contain expected customer_id: 123
   ASSERT_THAT(fs()->ListFiles(test_subfolder()).ConsumeValueOrDie(), Contains("123"));
 
