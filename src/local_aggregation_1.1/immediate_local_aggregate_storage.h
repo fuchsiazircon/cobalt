@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_SRC_LOCAL_AGGREGATION_1_1_LOCAL_AGGREGATE_STORAGE_H_
-#define COBALT_SRC_LOCAL_AGGREGATION_1_1_LOCAL_AGGREGATE_STORAGE_H_
+#ifndef COBALT_SRC_LOCAL_AGGREGATION_1_1_IMMEDIATE_LOCAL_AGGREGATE_STORAGE_H_
+#define COBALT_SRC_LOCAL_AGGREGATION_1_1_IMMEDIATE_LOCAL_AGGREGATE_STORAGE_H_
 
 #include <cstdint>
 #include <string>
@@ -16,17 +16,18 @@
 
 namespace cobalt::local_aggregation {
 
-class LocalAggregateStorage {
+class ImmediateLocalAggregateStorage {
  public:
-  // Constructor for a LocalAggregateStorage object
+  // Constructor for a ImmediateLocalAggregateStorage object
   //
   // |base_directory|: The absolute path to the directory where the local aggregation files are
   //                   stored. This directory doesn't need to exist yet, but its parent
   //                   directory must already exist.
   // |fs|: An instance of the FileSystem interface. Used for reading/writing files.
   // |global_project_context_factory|: The current global registry.
-  LocalAggregateStorage(std::string base_directory, util::FileSystem *fs,
-                        const logger::ProjectContextFactory *global_project_context_factory);
+  ImmediateLocalAggregateStorage(
+      std::string base_directory, util::FileSystem *fs,
+      const logger::ProjectContextFactory *global_project_context_factory);
 
   // GetMetricAggregate returns a pointer to the live, mutable MetricAggregate that was requested.
   // If no such aggregate exists, nullptr will be returned.
@@ -65,4 +66,4 @@ class LocalAggregateStorage {
 
 }  // namespace cobalt::local_aggregation
 
-#endif  // COBALT_SRC_LOCAL_AGGREGATION_1_1_LOCAL_AGGREGATE_STORAGE_H_
+#endif  // COBALT_SRC_LOCAL_AGGREGATION_1_1_IMMEDIATE_LOCAL_AGGREGATE_STORAGE_H_
