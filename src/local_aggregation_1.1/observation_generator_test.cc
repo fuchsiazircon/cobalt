@@ -11,7 +11,7 @@
 #include "src/lib/util/datetime_util.h"
 #include "src/lib/util/testing/test_with_files.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
-#include "src/local_aggregation_1.1/local_aggregate_storage.h"
+#include "src/local_aggregation_1.1/immediate_local_aggregate_storage.h"
 #include "src/local_aggregation_1.1/local_aggregation.pb.h"
 #include "src/local_aggregation_1.1/testing/test_registry.cb.h"
 #include "src/logger/observation_writer.h"
@@ -55,8 +55,8 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
     encoder_ = std::make_unique<logger::Encoder>(system_data::ClientSecret::GenerateNewSecret(),
                                                  &system_data_);
     project_context_factory_ = std::make_unique<logger::ProjectContextFactory>(GetRegistry());
-    aggregate_storage_ = std::make_unique<LocalAggregateStorage>(test_folder(), fs(),
-                                                                 project_context_factory_.get());
+    aggregate_storage_ = std::make_unique<ImmediateLocalAggregateStorage>(
+        test_folder(), fs(), project_context_factory_.get());
   }
 
   MetricAggregate* GetMetricAggregate(uint32_t metric_id) {
@@ -85,7 +85,7 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
 
   std::unique_ptr<logger::Encoder> encoder_;
   std::unique_ptr<logger::ProjectContextFactory> project_context_factory_;
-  std::unique_ptr<LocalAggregateStorage> aggregate_storage_;
+  std::unique_ptr<ImmediateLocalAggregateStorage> aggregate_storage_;
   std::unique_ptr<ObservationGenerator> observation_generator_;
 };
 

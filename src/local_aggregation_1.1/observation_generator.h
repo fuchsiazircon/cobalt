@@ -11,7 +11,7 @@
 #include "src/lib/util/clock.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
 #include "src/local_aggregation_1.1/backfill_manager.h"
-#include "src/local_aggregation_1.1/local_aggregate_storage.h"
+#include "src/local_aggregation_1.1/immediate_local_aggregate_storage.h"
 #include "src/logger/encoder.h"
 #include "src/logger/observation_writer.h"
 #include "src/logger/project_context_factory.h"
@@ -39,7 +39,8 @@ class ObservationGenerator {
   // |global_project_context_factory|: The current global registry.
   // |system_data|: A SystemDataInterface pointer. Used to create ObservationMetadata.
   // |observation_writer|: Used for writing generated observations to observation storage.
-  ObservationGenerator(LocalAggregateStorage* aggregate_storage, const logger::Encoder* encoder,
+  ObservationGenerator(ImmediateLocalAggregateStorage* aggregate_storage,
+                       const logger::Encoder* encoder,
                        const logger::ProjectContextFactory* global_project_context_factory,
                        const system_data::SystemDataInterface* system_data,
                        const logger::ObservationWriter* observation_writer);
@@ -68,7 +69,7 @@ class ObservationGenerator {
   util::Status GenerateObservations(std::chrono::system_clock::time_point system_time,
                                     std::chrono::steady_clock::time_point steady_time);
 
-  LocalAggregateStorage* aggregate_storage_;
+  ImmediateLocalAggregateStorage* aggregate_storage_;
   const logger::Encoder* encoder_;
   const logger::ProjectContextFactory* global_project_context_factory_;
   MetadataBuilder metadata_builder_;
