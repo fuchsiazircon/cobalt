@@ -12,7 +12,7 @@
 #include "src/lib/util/datetime_util.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
 #include "src/local_aggregation_1.1/backfill_manager.h"
-#include "src/local_aggregation_1.1/immediate_local_aggregate_storage.h"
+#include "src/local_aggregation_1.1/local_aggregate_storage.h"
 #include "src/logger/observation_writer.h"
 #include "src/pb/metadata_builder.h"
 #include "src/system_data/system_data.h"
@@ -23,7 +23,7 @@ const std::chrono::seconds kDefaultGenerateObsInterval = std::chrono::hours(1);
 const uint32_t kBackfillManagerDays = 3;
 
 ObservationGenerator::ObservationGenerator(
-    ImmediateLocalAggregateStorage* aggregate_storage, const logger::Encoder* encoder,
+    LocalAggregateStorage* aggregate_storage, const logger::Encoder* encoder,
     const logger::ProjectContextFactory* global_project_context_factory,
     const system_data::SystemDataInterface* system_data,
     const logger::ObservationWriter* observation_writer)
@@ -110,8 +110,10 @@ util::Status ObservationGenerator::GenerateObservationsOnce(AggregationProcedure
 
     for (auto& metric_id : project->ListMetrics()) {
       const auto* metric = project->GetMetric(metric_id);
-      auto* aggregate = aggregate_storage_->GetMetricAggregate(
-          project->project().customer_id(), project->project().project_id(), metric->id());
+      CB_ASSIGN_OR_RETURN(
+          LocalAggregateStorage::MetricAggregateRef aggregate,
+          aggregate_storage_->GetMetricAggregate(project->project().customer_id(),
+                                                 project->project().project_id(), metric->id()));
       auto metric_ref = project->RefMetric(metric);
 
       AggregationProcedure::TimeInfo end_time_info = utc;
@@ -122,8 +124,8 @@ util::Status ObservationGenerator::GenerateObservationsOnce(AggregationProcedure
       for (const auto& report : metric->reports()) {
         auto procedure = AggregationProcedure::Get(*metric, report);
 
-        if (procedure && aggregate->mutable_by_report_id()->count(report.id())) {
-          auto* report_aggregate = &aggregate->mutable_by_report_id()->at(report.id());
+        if (procedure && aggregate.aggregate()->mutable_by_report_id()->count(report.id())) {
+          auto* report_aggregate = &aggregate.aggregate()->mutable_by_report_id()->at(report.id());
           for (auto time_info : backfill_manager_.CalculateBackfill(
                    procedure->GetLastTimeInfo(*report_aggregate), end_time_info,
                    metric->time_zone_policy(), procedure->IsDaily())) {
@@ -142,8 +144,7 @@ util::Status ObservationGenerator::GenerateObservationsOnce(AggregationProcedure
         }
       }
 
-      aggregate_storage_->SaveMetricAggregate(project->project().customer_id(),
-                                              project->project().project_id(), metric->id());
+      aggregate.Save();
     }
   }
 
