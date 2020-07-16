@@ -5,8 +5,9 @@
 #include "src/local_aggregation_1.1/local_aggregate_storage/immediate_local_aggregate_storage.h"
 
 #include "absl/strings/numbers.h"
+#include "absl/strings/str_cat.h"
 #include "absl/strings/str_join.h"
-#include "src/local_aggregation_1.1/local_aggregate_storage/local_aggregate_storage.h"
+#include "src/lib/statusor/statusor.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logging.h"
 
@@ -113,7 +114,7 @@ ImmediateLocalAggregateStorage::GetMetricAggregate(const uint32_t customer_id,
   auto tuple = std::make_tuple(customer_id, project_id, metric_id);
   auto aggregate = aggregates_.find(tuple);
   if (aggregate != aggregates_.end()) {
-    return MetricAggregateRef(customer_id, project_id, metric_id, &aggregate->second, this);
+    return MetricAggregateRef(customer_id, project_id, metric_id, &aggregate->second, this, mutex_);
   }
 
   // Try to read the file (if the customer_id/project_id/metric_id tuple actually exists in the
@@ -130,7 +131,8 @@ ImmediateLocalAggregateStorage::GetMetricAggregate(const uint32_t customer_id,
                      << metric_id << ": " << status.error_message();
       }
 
-      return MetricAggregateRef(customer_id, project_id, metric_id, &aggregates_[tuple], this);
+      return MetricAggregateRef(customer_id, project_id, metric_id, &aggregates_[tuple], this,
+                                mutex_);
     }
   }
 
