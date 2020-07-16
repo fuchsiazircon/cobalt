@@ -17,7 +17,10 @@ namespace cobalt::local_aggregation {
 
 class LocalAggregateStorage {
  public:
-  enum class StorageStrategy { Immediate };
+  enum class StorageStrategy {
+    Immediate,
+    Delayed,
+  };
 
   class MetricAggregateRef {
    public:
