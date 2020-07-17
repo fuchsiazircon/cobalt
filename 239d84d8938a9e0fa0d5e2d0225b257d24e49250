@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f52d584b_a89a037f",
+        "filename": "src/local_aggregation_1.1/observation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-17T20:52:14Z",
+      "side": 1,
+      "message": "We could just have it as a boolean \u0027is_secure_privacy_encoder\u0027 or something like that.",
+      "parentUuid": "c72026e0_3ff98947",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 77
+      },
+      "revId": "239d84d8938a9e0fa0d5e2d0225b257d24e49250",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fe1573b_fd6e46a8",
         "filename": "src/local_aggregation_1.1/observation_generator.cc",
         "patchSetId": 4
