@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dd14a3e_fd2e9502",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage/local_aggregate_storage.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-07-20T23:42:34Z",
+      "side": 1,
+      "message": "Comments on what these mean?\nConsider \"Synchronous\" and \"Asynchronous\"? (just a suggestion)",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "3c8bd3b988ae7bf7f9ffda86bf933b2ff937925e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
