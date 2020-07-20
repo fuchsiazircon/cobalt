@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "8a7b7c2d_02e10210",
+        "filename": "src/local_aggregation_1.1/observation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-07-20T22:02:26Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m a bit tired, but I didn\u0027t mean this to come out as defensive/aggressive. I\u0027m trying to pick your brain as to what sorts of behaviors we may want here for testing et al.\n\nOne option I\u0027m imagining would be that for testing purposes, we could pass in a FakePrivacyEncoder which returns a static list of observations. The rest of the time, we\u0027d pass in the secure version with secure randomness. What do you think about that?",
+      "parentUuid": "3f401fb7_7a6ace1b",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 77
+      },
+      "revId": "239d84d8938a9e0fa0d5e2d0225b257d24e49250",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fe1573b_fd6e46a8",
         "filename": "src/local_aggregation_1.1/observation_generator.cc",
         "patchSetId": 4
