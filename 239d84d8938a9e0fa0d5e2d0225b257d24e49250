@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "3f401fb7_7a6ace1b",
+        "filename": "src/local_aggregation_1.1/observation_generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-20T21:14:44Z",
+      "side": 1,
+      "message": "I wasn\u0027t telling you to make any particular change here. I was trying to ask if such a change would make sense, which it sounds like it doesn\u0027t.",
+      "parentUuid": "4904fa98_c8a8558d",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 77
+      },
+      "revId": "239d84d8938a9e0fa0d5e2d0225b257d24e49250",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fe1573b_fd6e46a8",
         "filename": "src/local_aggregation_1.1/observation_generator.cc",
         "patchSetId": 4
