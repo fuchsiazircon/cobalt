@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "051447a9_6d9665a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5240
+      },
+      "writtenOn": "2020-07-20T23:39:57Z",
+      "side": 1,
+      "message": "Will you please provide some class-level comments for the various new classes.",
+      "revId": "46d415496eaff54db98c06fba52656574e3c7dc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
