@@ -44,7 +44,16 @@ ShippingManager::ShippingManager(const UploadScheduler& upload_scheduler,
       activity_listener_(std::move(activity_listener)),
       protected_fields_(observation_store) {
   if (activity_listener_ != nullptr) {
-    activity_listener_->Start([](ActivityState state) {});
+    activity_listener_->Start([this](ActivityState state) {
+      auto locked = protected_fields_.lock();
+      if (state != ACTIVE && locked->waiting_for_idle_device) {
+        locked->waiting_for_idle_device = false;
+        locked.unlock();
+        RequestSendSoon();
+        return;
+      }
+      locked.unlock();
+    });
   }
 }
 
@@ -136,6 +145,13 @@ void ShippingManager::RequestSendSoon(const SendCallback& send_callback) {
 
 bool ShippingManager::shut_down() const { return protected_fields_.const_lock()->shut_down; }
 
+bool ShippingManager::device_active() {
+  if (activity_listener_ == nullptr) {
+    return false;
+  }
+  return activity_listener_->state() == ACTIVE;
+}
+
 void ShippingManager::ShutDown() {
   {
     auto locked = protected_fields_.lock();
@@ -145,6 +161,7 @@ void ShippingManager::ShutDown() {
     locked->expedited_send_notifier.notify_all();
     locked->idle_notifier.notify_all();
     locked->waiting_for_schedule_notifier.notify_all();
+    locked->waiting_for_idle_device_notifier.notify_all();
   }
   VLOG(4) << name() << ": shut-down requested.";
 }
@@ -159,6 +176,10 @@ size_t ShippingManager::num_failed_attempts() const {
 
 cobalt::util::Status ShippingManager::last_send_status() const {
   return protected_fields_.const_lock()->last_send_status;
+}
+
+size_t ShippingManager::num_delayed_sends() const {
+  return protected_fields_.const_lock()->num_delayed_sends;
 }
 
 void ShippingManager::Disable(bool is_disabled) {
@@ -231,13 +252,37 @@ void ShippingManager::Run() {
       auto now = std::chrono::system_clock::now();
       VLOG(4) << name() << ": now: " << ToString(now)
               << " next_scheduled_send_time_: " << ToString(next_scheduled_send_time_);
-      if (next_scheduled_send_time_ <= now || locked->expedited_send_requested) {
+      if (locked->expedited_send_requested) {
         VLOG(4) << name() << " worker: time to send now.";
         locked->expedited_send_requested = false;
         locked.unlock();
         SendAllEnvelopes();
         next_scheduled_send_time_ = std::chrono::system_clock::now() + upload_scheduler_.Interval();
         locked.lock();
+      } else if (next_scheduled_send_time_ <= now) {
+        if (device_active() && !locked->waiting_for_idle_device) {
+          locked->num_delayed_sends++;
+          locked->waiting_for_idle_device = true;
+          locked->waiting_for_idle_device_notifier.notify_all();
+
+          auto time = std::chrono::system_clock::to_time_t(next_scheduled_send_time_);
+          VLOG(4) << name() << " worker: waiting until " << std::ctime(&time)
+                  << " for next scheduled send.";
+          locked->waiting_for_schedule = true;
+          locked->waiting_for_schedule_notifier.notify_all();
+          locked->expedited_send_notifier.wait_until(locked, next_scheduled_send_time_, [&locked] {
+            return (locked->shut_down || locked->expedited_send_requested);
+          });
+          locked->waiting_for_schedule = false;
+        } else {
+          VLOG(4) << name() << " worker: time to send now.";
+          locked->expedited_send_requested = false;
+          locked.unlock();
+          SendAllEnvelopes();
+          next_scheduled_send_time_ =
+              std::chrono::system_clock::now() + upload_scheduler_.Interval();
+          locked.lock();
+        }
       } else {
         // Wait until the next scheduled send time or until notified of
         // a new request for an expedited send or we are shut down.
@@ -415,6 +460,16 @@ void ShippingManager::WaitUntilWorkerWaiting(std::chrono::seconds max_wait) {
   }
   locked->waiting_for_schedule_notifier.wait_for(
       locked, max_wait, [&locked] { return (locked->shut_down || locked->waiting_for_schedule); });
+}
+
+void ShippingManager::WaitUntilWorkerWaitingIdleDevice(std::chrono::seconds max_wait) {
+  auto locked = protected_fields_.lock();
+  if (locked->shut_down || locked->waiting_for_idle_device) {
+    return;
+  }
+  locked->waiting_for_idle_device_notifier.wait_for(locked, max_wait, [&locked] {
+    return (locked->shut_down || locked->waiting_for_idle_device);
+  });
 }
 
 LocalShippingManager::LocalShippingManager(observation_store::ObservationStore* observation_store,
