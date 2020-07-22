@@ -39,6 +39,185 @@
       "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ee4fcdc_3bf0f17a",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-22T17:16:57Z",
+      "side": 1,
+      "message": "I mean, I think the easiest way would be to add a ShutDown or Stop function on ActivityListenerInterface. Then, in the destructor, you can just call activity_listener_-\u003eStop().",
+      "parentUuid": "d27c7bcc_f7ca67b2",
+      "range": {
+        "startLine": 47,
+        "startChar": 30,
+        "endLine": 47,
+        "endChar": 59
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "543cfc29_2f2f6218",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-22T17:16:57Z",
+      "side": 1,
+      "message": "Instead of manually unlocking, please use RequestSendSoonLockHeld().",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d8b9850_9955837e",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-22T17:16:57Z",
+      "side": 1,
+      "message": "This is unnecessary, LockedFieldsPtr is RAII.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c9cf87d_9f63f672",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-22T17:16:57Z",
+      "side": 1,
+      "message": "It seems odd at first read that wait_for_idle_device should equal !waiting_for_idle_device. Maybe \u0027should_wait_for_idle_device\u0027?",
+      "range": {
+        "startLine": 269,
+        "startChar": 9,
+        "endLine": 269,
+        "endChar": 29
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf1ffb2a_fac90d6a",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-22T17:16:57Z",
+      "side": 1,
+      "message": "I don\u0027t love that you\u0027ve duplicated this block of code. Maybe the whole block above should be wrapped in `if (!locked-\u003eexpedited_send_requested)` ? That way an expedited request would skip all the wait_for_idle logic, without having to duplicate this logic. Failing that, maybe this block of code should be a function.",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 18
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "331c84dd_2439bed2",
+        "filename": "src/uploader/shipping_manager_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-22T17:16:57Z",
+      "side": 1,
+      "message": "class members should not be public.",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 62
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb249e07_963842c5",
+        "filename": "src/uploader/shipping_manager_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-22T17:16:57Z",
+      "side": 1,
+      "message": "Don\u0027t access member variables directly, use a setter instead.",
+      "range": {
+        "startLine": 632,
+        "startChar": 12,
+        "endLine": 632,
+        "endChar": 18
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4889796f_6c06d343",
+        "filename": "src/uploader/shipping_manager_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-22T17:16:57Z",
+      "side": 1,
+      "message": "I might want to add another test to make sure that calling ActivityListener-\u003eNotify() after the ShippingManager is destroyed doesn\u0027t cause any issues.",
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
