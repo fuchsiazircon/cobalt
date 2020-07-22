@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39153d78_b2d11eaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-22T16:07:35Z",
+      "side": 1,
+      "message": "PTAL with extra emphasis on testing. I\u0027m worried about the edge cases arising from concurrent threads.",
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d27c7bcc_f7ca67b2",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-22T16:07:35Z",
+      "side": 1,
+      "message": "I\u0027m worried this callback will cause issues if its triggered after the ShippingManager is shut down. Is this a problem? If so, how might I mitigate?",
+      "range": {
+        "startLine": 47,
+        "startChar": 30,
+        "endLine": 47,
+        "endChar": 59
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
