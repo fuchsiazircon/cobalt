@@ -9,6 +9,7 @@
 #include "src/lib/util/testing/test_with_files.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
 #include "src/local_aggregation_1.1/testing/test_registry.cb.h"
+#include "src/logger/event_record.h"
 #include "src/logger/project_context_factory.h"
 #include "src/pb/metadata_builder.h"
 #include "third_party/googletest/googletest/include/gtest/gtest.h"
@@ -74,6 +75,22 @@ class TestAggregationProcedure : public util::testing::TestWithFiles {
           aggregate->hourly().by_hour_id().at(hour_id).by_event_code().at(i).sum_and_count();
       ASSERT_EQ(sum_and_count.count(), i);
       ASSERT_EQ(sum_and_count.sum(), i * value);
+    }
+  }
+
+  void AddNumericStatEvents(uint32_t num_events, int64_t value, uint32_t day_index,
+                            AggregationProcedure* procedure, ReportAggregate* aggregate) {
+    logger::EventRecord record = MakeEventRecord();
+    record.event()->set_day_index(day_index);
+    IntegerEvent* event = record.event()->mutable_integer_event();
+    event->add_event_code(0);
+    event->set_value(value);
+
+    for (uint32_t i = 1; i <= num_events; i++) {
+      event->set_event_code(0, i);
+      for (uint32_t j = 0; j < i; j++) {
+        procedure->UpdateAggregate(record, aggregate);
+      }
     }
   }
 
