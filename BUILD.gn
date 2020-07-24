@@ -38,7 +38,7 @@ test("cobalt_core_unittests") {
 
   deps = [
     ":tests",
-    "//third_party/boringssl:crypto",
+    "//zircon/third_party/boringssl:crypto",
   ]
 
   if (is_fuchsia_tree) {
