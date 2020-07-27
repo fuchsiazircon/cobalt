@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5343e743_6cf7ea2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-07-27T19:14:04Z",
+      "side": 1,
+      "message": "We want Cobalt core to be able to build outside the Fuchsia tree, so I don\u0027t think we\u0027d want to depend on zircon/third_party in the Cobalt repo.",
+      "revId": "1419aea51939d8f66cdb521cf9b9d076b1eb33b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
