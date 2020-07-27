@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "8c66d96e_08387cf0",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-27T23:25:39Z",
+      "side": 1,
+      "message": "(similar discussion as above)\n\nBecause the ActivityListener is a unique_ptr owned by the ShippingManager, the ActivityListener is destructed with the ShippingManager. I don\u0027t think adding the Stop function is necessary.",
+      "parentUuid": "5ee4fcdc_3bf0f17a",
+      "range": {
+        "startLine": 47,
+        "startChar": 30,
+        "endLine": 47,
+        "endChar": 59
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "543cfc29_2f2f6218",
         "filename": "src/uploader/shipping_manager.cc",
         "patchSetId": 3
@@ -86,6 +110,30 @@
       "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e10a7a7a_a60602c3",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-27T23:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "543cfc29_2f2f6218",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -112,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "b15fa396_56336a76",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-27T23:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d8b9850_9955837e",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c9cf87d_9f63f672",
         "filename": "src/uploader/shipping_manager.cc",
         "patchSetId": 3
@@ -132,6 +204,30 @@
       "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05c416f9_185cc5bc",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-27T23:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c9cf87d_9f63f672",
+      "range": {
+        "startLine": 269,
+        "startChar": 9,
+        "endLine": 269,
+        "endChar": 29
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -158,6 +254,30 @@
     },
     {
       "key": {
+        "uuid": "061e6a59_cfaef69c",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-27T23:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf1ffb2a_fac90d6a",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 18
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "331c84dd_2439bed2",
         "filename": "src/uploader/shipping_manager_test.cc",
         "patchSetId": 3
@@ -178,6 +298,30 @@
       "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81670ee0_23334267",
+        "filename": "src/uploader/shipping_manager_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-27T23:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "331c84dd_2439bed2",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 62
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -204,6 +348,30 @@
     },
     {
       "key": {
+        "uuid": "1d3e91e5_bb6a5338",
+        "filename": "src/uploader/shipping_manager_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-27T23:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb249e07_963842c5",
+      "range": {
+        "startLine": 632,
+        "startChar": 12,
+        "endLine": 632,
+        "endChar": 18
+      },
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4889796f_6c06d343",
         "filename": "src/uploader/shipping_manager_test.cc",
         "patchSetId": 3
@@ -218,6 +386,24 @@
       "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e54fbd2_d25d95f3",
+        "filename": "src/uploader/shipping_manager_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-27T23:25:39Z",
+      "side": 1,
+      "message": "Because the ActivityListener is a unique_ptr owned by the ShippingManager, the ActivityListener is destructed with the ShippingManager and it is impossible for Notify to be called. \n\nI investigated adding a test to confirm the ActivityListener was destructed... but that doesn\u0027t seem possible. Let me know if there is a better way to test this?",
+      "parentUuid": "4889796f_6c06d343",
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
