@@ -16,6 +16,46 @@
       "revId": "8428134a5142bcf76f09ae9bcba8a7d5accfe8ff",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d492fd60_b00144c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-27T18:50:15Z",
+      "side": 1,
+      "message": "This was a frustrating blocker. Thanks for giving it your attention!",
+      "revId": "8428134a5142bcf76f09ae9bcba8a7d5accfe8ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1c14f48_38a4b6a6",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-27T18:50:15Z",
+      "side": 1,
+      "message": "optional: This is the only time the ShutDown method is called. Would it make sense to collapse these two functions together and move the ShutDown code here?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "8428134a5142bcf76f09ae9bcba8a7d5accfe8ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
