@@ -49,6 +49,13 @@ ShippingManager::ShippingManager(const UploadScheduler& upload_scheduler,
 }
 
 ShippingManager::~ShippingManager() {
+  if (worker_thread_.joinable()) {
+    LOG(FATAL) << "worker_thread should be stopped in sub classes. Please call ShutDownAndJoin in "
+                  "the sub class destructor.";
+  }
+}
+
+void ShippingManager::ShutDownAndJoin() {
   if (!worker_thread_.joinable()) {
     return;
   }
@@ -277,6 +284,7 @@ void ShippingManager::SendAllEnvelopes() {
       break;
     }
     auto failed_holder = SendEnvelopeToBackend(std::move(holder));
+
     if (failed_holder == nullptr) {
       // The send succeeded.
       failures_without_success = 0;
