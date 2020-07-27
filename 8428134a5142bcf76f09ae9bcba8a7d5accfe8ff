@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e20ca15_34d61ce3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-27T18:40:28Z",
+      "side": 1,
+      "message": "Hey, Jared, I think I\u0027ve come up with a cleaner way to fix the race condition we\u0027ve been seeing. ",
+      "revId": "8428134a5142bcf76f09ae9bcba8a7d5accfe8ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
