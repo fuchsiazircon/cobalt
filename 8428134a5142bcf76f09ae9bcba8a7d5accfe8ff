@@ -56,6 +56,30 @@
       "revId": "8428134a5142bcf76f09ae9bcba8a7d5accfe8ff",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "186bb04e_c4bd0a4a",
+        "filename": "src/uploader/shipping_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-27T20:00:07Z",
+      "side": 1,
+      "message": "I think I prefer having them separate, just because the ShutDown logic is a bit fiddly to make sure it\u0027s right (making sure that all condition variables are notified)",
+      "parentUuid": "e1c14f48_38a4b6a6",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "8428134a5142bcf76f09ae9bcba8a7d5accfe8ff",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
