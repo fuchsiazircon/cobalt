@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba550f5b_83c60998",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-28T17:04:40Z",
+      "side": 1,
+      "message": "This failed to roll into Fuchsia:\n\n[ RUN      ] ShippingManagerTest.DestructWhileSendingEnvelope\n../../third_party/cobalt/src/uploader/shipping_manager_test.cc:174: Failure\nExpected equality of these values:\n  ObservationStore::kOk\n    Which is: 0\n  AddObservation(40)\n    Which is: 2\n../../third_party/cobalt/src/uploader/shipping_manager_test.cc:174: Failure\nExpected equality of these values:\n  ObservationStore::kOk\n    Which is: 0\n  AddObservation(40)\n    Which is: 2\n[  FAILED  ] ShippingManagerTest.DestructWhileSendingEnvelope (115 ms)",
+      "revId": "48c59b80146638c43bf75540e82cded9f11201f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
