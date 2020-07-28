@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "830e02df_20a132ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-07-28T17:50:57Z",
+      "side": 1,
+      "message": "Hi Zach, I added some initial comments. What would you think about separating this into an AggregationProcedure class for each numeric LocalAggregationProcedure in the ReportDefinition proto (maybe grouped under an intermediate NumericAggregationProcedure class if that\u0027s convenient)?",
+      "revId": "61bb62b1ee5913d87098364cdec574bcd1d4cc98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08f11784_1af1d96a",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-07-28T17:50:57Z",
+      "side": 1,
+      "message": "Could you update this comment if needed? It would also be great to add comments to NumericStatAggregationProcedure to say what observations are generated when no events were logged during the aggregation period, and then this comment could point to that file for details if it\u0027s not easy to summarize.\n\nIt would also be a good idea to add a test for the no-events-logged case, since the privacy encoder will probably depend on there being a consistent result in that case.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 99
+      },
+      "revId": "61bb62b1ee5913d87098364cdec574bcd1d4cc98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a307f6_e8277dd5",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-07-28T17:50:57Z",
+      "side": 1,
+      "message": "This feels like it shouldn\u0027t be necessary since we\u0027re going to create an instance of an AggregationProcedure subclass which is tailored to this report definition. I guess this is an artifact of the merger of the sum/min/max/etc procedures into a single AggregationProcedure. \n\nWhat would you think about separating those out into separate classes (perhaps subclasses of NumericStatsAggregationProcedure)? I think that would be more in the spirit of the original design.",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 57
+      },
+      "revId": "61bb62b1ee5913d87098364cdec574bcd1d4cc98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52500bc4_05c1fcfb",
+        "filename": "src/local_aggregation_1.1/local_aggregation.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-07-28T17:50:57Z",
+      "side": 1,
+      "message": "I think we should either change the name of this field to aggregate_type (or something else besides aggregation_procedure) or keep the variants in 1:1 correspondence with the LocalAggregationProcedures in report_definition.proto.",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "revId": "61bb62b1ee5913d87098364cdec574bcd1d4cc98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
