@@ -105,6 +105,30 @@
       "revId": "f610323af66f4859e1281dea969233d4f7387f8f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f3291d0_dee424ba",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-29T17:08:45Z",
+      "side": 1,
+      "message": "There is in GLog, but not in Fuchsia. So I don\u0027t think we can use it. (We wouldn\u0027t be able to add it to src/logging.h.)\n\nI would have similar concerns about using it though.",
+      "parentUuid": "e8ebf415_6cafd47d",
+      "range": {
+        "startLine": 791,
+        "startChar": 8,
+        "endLine": 791,
+        "endChar": 18
+      },
+      "revId": "f610323af66f4859e1281dea969233d4f7387f8f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
