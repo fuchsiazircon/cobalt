@@ -52,6 +52,24 @@
       "revId": "2124e6d4ed222d303d888953d00e6fe490b7da66",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dba44e3_b0181a8e",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-07-29T18:03:02Z",
+      "side": 1,
+      "message": "I tried adding removal of the sysroot. The problem with this is that then running setup again takes a long time (it has to download a bunch of things for sysroot). Without this removal, my workflow is to run cobaltb.py unsetup, jiri update my fuchsia tree, then I am free to run cobaltb.py setup again which completes very quickly. Since the sysroot is ignored by git, and has no effect on the fuchsia build or jiri functionality, I think it is more useful to ignore the sysroot presence. (Also note that running cipd has the side-effect of creating other artifacts that are ignored by git and all build tools, such as .cipd_client and .cipd_client_cache/.)\n\nThe other thing setup.sh does is add a symlink, but since it is in a submodule tree, that symlink is removed by the deinit.\n\nDeiniting doesn\u0027t delete the directories under third-party/ because those directories are part of a clean checkout of the cobalt repo.",
+      "parentUuid": "bd00f9ca_5e52508d",
+      "revId": "2124e6d4ed222d303d888953d00e6fe490b7da66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
