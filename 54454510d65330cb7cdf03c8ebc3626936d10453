@@ -404,6 +404,24 @@
       "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8e0f008_9fa17d16",
+        "filename": "src/uploader/shipping_manager_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-29T17:13:11Z",
+      "side": 1,
+      "message": "If the ActivityListener is owned by ShippingManager, then we shouldn\u0027t have any concerns here.",
+      "parentUuid": "4e54fbd2_d25d95f3",
+      "revId": "54454510d65330cb7cdf03c8ebc3626936d10453",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
