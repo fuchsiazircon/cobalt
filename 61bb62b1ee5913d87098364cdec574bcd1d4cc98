@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "7e079d49_c2b54ab0",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-07-29T18:01:27Z",
+      "side": 1,
+      "message": "Oh sorry I misread. I guess MaxNumericStatAggregationProcedure::CollectValues() would return, e.g., std::numeric_limits\u003cint64_t\u003e::min() if no events had been logged for that event vector, but we never actually call CollectValues() for an event vector unless some events had been logged for it.",
+      "parentUuid": "e030c5fe_b3da3c7e",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 99
+      },
+      "revId": "61bb62b1ee5913d87098364cdec574bcd1d4cc98",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33a307f6_e8277dd5",
         "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
         "patchSetId": 9
