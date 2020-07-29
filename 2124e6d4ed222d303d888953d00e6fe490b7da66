@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9cd291be_b4d8a3c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-29T18:17:11Z",
+      "side": 1,
+      "message": "Looks good, with a nit about the name.",
+      "revId": "2124e6d4ed222d303d888953d00e6fe490b7da66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c4f3824_bc5953cd",
         "filename": "cobaltb.py",
         "patchSetId": 1
@@ -70,6 +87,24 @@
       "revId": "2124e6d4ed222d303d888953d00e6fe490b7da66",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a582626_63fc7888",
+        "filename": "cobaltb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-07-29T18:17:11Z",
+      "side": 1,
+      "message": "Okay, in that case, I\u0027d prefer it be called something like \u0027submodule-deinit\u0027 instead.",
+      "parentUuid": "9dba44e3_b0181a8e",
+      "revId": "2124e6d4ed222d303d888953d00e6fe490b7da66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
