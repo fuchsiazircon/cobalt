@@ -16,6 +16,24 @@
       "revId": "1419aea51939d8f66cdb521cf9b9d076b1eb33b9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6275fd08_900f17cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12756
+      },
+      "writtenOn": "2020-07-29T20:29:32Z",
+      "side": 1,
+      "message": "Thanks for raising this concern. This CL is an attempt to address the absolute paths in Fuchsia build which is one of the root causes of last Infra outage. We are still debating whether or not to address the abs issues with boringssl. But if we do, we will make sure cobalt will still be able to build out of Fuchsia tree.",
+      "parentUuid": "5343e743_6cf7ea2d",
+      "revId": "1419aea51939d8f66cdb521cf9b9d076b1eb33b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
