@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ace1ff00_79b3eecb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-07-31T15:48:17Z",
+      "side": 1,
+      "message": "PTAL\n\nFixed a race condition between the ShippingManager failing to upload twice before the ActivityListener switched to IDLE. Fixed this by adding a mutex lock to the critical section in the test. \n\nIntegration tests pass for this commit: go/passing-test\nIntegration tests fail for previous CL: go/failing-test",
+      "revId": "9c3243db0a5cffcec63e9d051eb7b76f0e4339f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
