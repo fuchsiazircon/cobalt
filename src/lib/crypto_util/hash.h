@@ -6,14 +6,11 @@
 #define COBALT_SRC_LIB_CRYPTO_UTIL_HASH_H_
 
 #include <cstddef>
+#include <string>
 
 #include "src/lib/crypto_util/types.h"
 
-namespace cobalt {
-
-namespace crypto {
-
-namespace hash {
+namespace cobalt::crypto::hash {
 
 static const size_t DIGEST_SIZE = 32;  // SHA-256 outputs 32 bytes.
 
@@ -23,9 +20,9 @@ static const size_t DIGEST_SIZE = 32;  // SHA-256 outputs 32 bytes.
 // Returns true for success or false for failure.
 bool Hash(const byte *data, size_t data_len, byte out[DIGEST_SIZE]);
 
-}  // namespace hash
+// Computes the farmhash::Fingerprint128 of the input data.
+std::string FarmhashFingerprint(const std::string &data);
 
-}  // namespace crypto
+}  // namespace cobalt::crypto::hash
 
-}  // namespace cobalt
 #endif  // COBALT_SRC_LIB_CRYPTO_UTIL_HASH_H_
