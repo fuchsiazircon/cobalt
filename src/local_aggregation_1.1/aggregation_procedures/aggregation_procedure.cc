@@ -4,10 +4,13 @@
 
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
 
+#include <memory>
+
 #include "src/lib/statusor/status_macros.h"
 #include "src/lib/statusor/statusor.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/at_least_once_aggregation_procedure.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/count_aggregation_procedure.h"
+#include "src/local_aggregation_1.1/aggregation_procedures/integer_histogram_aggregation_procedure.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/numeric_stat_aggregation_procedure.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/sum_and_count_aggregation_procedure.h"
 #include "src/local_aggregation_1.1/local_aggregation.pb.h"
@@ -20,7 +23,7 @@ std::unique_ptr<AggregationProcedure> AggregationProcedure::Get(const MetricDefi
                                                                 const ReportDefinition &report) {
   switch (report.report_type()) {
     case ReportDefinition::FLEETWIDE_OCCURRENCE_COUNTS:
-      return std::make_unique<CountAggregationProcedure>();
+      return std::make_unique<CountAggregationProcedure>(report);
     case ReportDefinition::UNIQUE_DEVICE_COUNTS:
       switch (report.local_aggregation_procedure()) {
         case ReportDefinition::AT_LEAST_ONCE:
@@ -52,9 +55,9 @@ std::unique_ptr<AggregationProcedure> AggregationProcedure::Get(const MetricDefi
       }
       break;
     case ReportDefinition::FLEETWIDE_HISTOGRAMS:
-      return std::make_unique<UnimplementedAggregationProcedure>("INTEGER_HISTOGRAM");
+      return std::make_unique<IntegerHistogramAggregationProcedure>(report);
     case ReportDefinition::FLEETWIDE_MEANS:
-      return std::make_unique<SumAndCountAggregationProcedure>();
+      return std::make_unique<SumAndCountAggregationProcedure>(report);
     case ReportDefinition::STRING_COUNTS:
       return std::make_unique<UnimplementedAggregationProcedure>("STRING_HISTOGRAM");
     default:
