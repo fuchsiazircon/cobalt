@@ -112,3 +112,16 @@ metric_definitions:
             floor: 1
             num_buckets: 100
             step_size: 1
+  - id: 3
+    metric_name: "string_metric"
+    metric_type: STRING
+    metric_semantics: [LATENCY]
+    string_candidate_file: "candidates.txt"
+    string_buffer_max: 5
+    meta_data:
+      expiration_date: "2021/01/01"
+      max_release_stage: GA
+    reports:
+    - id: 1
+      report_name: "string_counts"
+      report_type: STRING_COUNTS
