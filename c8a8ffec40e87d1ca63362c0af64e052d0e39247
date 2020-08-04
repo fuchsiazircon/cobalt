@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c44155f1_ee0d0b98",
+        "filename": "build/rust/rustc_artifact.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 44361
+      },
+      "writtenOn": "2020-08-04T18:27:29Z",
+      "side": 1,
+      "message": "Wow, weird, I don\u0027t know!",
+      "parentUuid": "ba45eef0_6e9ff984",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "c8a8ffec40e87d1ca63362c0af64e052d0e39247",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96a11733_8ec80349",
         "filename": "build/rust/rustc_artifact.gni",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "c8a8ffec40e87d1ca63362c0af64e052d0e39247",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "419c22c8_7c9b68d1",
+        "filename": "build/rust/rustc_artifact.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 44361
+      },
+      "writtenOn": "2020-08-04T18:27:29Z",
+      "side": 1,
+      "message": "I didn\u0027t know that property existed, thanks!",
+      "parentUuid": "96a11733_8ec80349",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "c8a8ffec40e87d1ca63362c0af64e052d0e39247",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
