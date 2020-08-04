@@ -13,7 +13,8 @@ namespace cobalt::local_aggregation {
 
 class HourlyAggregationProcedure : public AggregationProcedure {
  public:
-  HourlyAggregationProcedure() : AggregationProcedure(ReportDefinition()) {}
+  explicit HourlyAggregationProcedure(const ReportDefinition &report)
+      : AggregationProcedure(report) {}
 
   lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateSingleObservation(
       const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> &aggregates) final;
