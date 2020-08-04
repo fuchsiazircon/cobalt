@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "233da1f3_1bcfaf28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-08-04T16:59:38Z",
+      "side": 1,
+      "message": "Apologies, I forgot to address a review nit before hitting CR+2. ",
+      "revId": "9cc9bb7be647fc172fbe2cf2be6e521533d2c831",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
