@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12b636c6_c906e7a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-05T21:01:08Z",
+      "side": 1,
+      "message": "Is the observation definition going to be changed? It\u0027s currently called StringHistogramObservation",
+      "revId": "866dfe981142c51a8e5d349c2c0c737af96be5dd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b6a0cf5_56b44a15",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-05T21:01:08Z",
+      "side": 1,
+      "message": "This should change to match the ReportType.",
+      "range": {
+        "startLine": 59,
+        "startChar": 67,
+        "endLine": 59,
+        "endChar": 82
+      },
+      "revId": "866dfe981142c51a8e5d349c2c0c737af96be5dd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
