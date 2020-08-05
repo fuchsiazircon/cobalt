@@ -55,8 +55,8 @@ std::unique_ptr<AggregationProcedure> AggregationProcedure::Get(const MetricDefi
       return std::make_unique<UnimplementedAggregationProcedure>("INTEGER_HISTOGRAM");
     case ReportDefinition::FLEETWIDE_MEANS:
       return std::make_unique<SumAndCountAggregationProcedure>();
-    case ReportDefinition::STRING_HISTOGRAMS:
-      return std::make_unique<UnimplementedAggregationProcedure>("STRING_HISTOGRAM");
+    case ReportDefinition::STRING_COUNTS:
+      return std::make_unique<UnimplementedAggregationProcedure>("STRING_COUNT");
     default:
       return nullptr;
   }
