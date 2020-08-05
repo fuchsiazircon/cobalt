@@ -16,6 +16,46 @@
       "revId": "cf2c23792ccaa86f8f928293e0cd3fa07a03faa1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81c3731d_34f7b990",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-05T22:06:16Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "cf2c23792ccaa86f8f928293e0cd3fa07a03faa1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71cb061c_4c5ede6e",
+        "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-05T22:06:16Z",
+      "side": 1,
+      "message": "This test depends on the fact that kOccurrenceMetricMetricId\u0027s report has NO_ADDED_PRIVACY, right? How about check-failing if that assumption fails, or else naming the metric in a related way? (I can add this if you don\u0027t object)",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 57
+      },
+      "revId": "cf2c23792ccaa86f8f928293e0cd3fa07a03faa1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
