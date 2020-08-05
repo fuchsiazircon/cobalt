@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "62d8efe9_bf9a37e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-05T21:16:06Z",
+      "side": 1,
+      "message": "The observation definition will not be changing. Internally the data will be handled as a string histogram for the purposes of aggregation and transmission to the server. See the internal email thread discussing this.",
+      "parentUuid": "12b636c6_c906e7a4",
+      "revId": "866dfe981142c51a8e5d349c2c0c737af96be5dd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b6a0cf5_56b44a15",
         "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.cc",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "866dfe981142c51a8e5d349c2c0c737af96be5dd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "947dd8aa_887943fb",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-05T21:16:06Z",
+      "side": 1,
+      "message": "The aggregation procedure is still called STRING_HISTOGRAM, and I think this reflects the name of the aggregation procedure and not the name of the report type.\n\nhttps://fuchsia.googlesource.com/cobalt/+/refs/heads/master/src/registry/report_definition.proto#543",
+      "parentUuid": "0b6a0cf5_56b44a15",
+      "range": {
+        "startLine": 59,
+        "startChar": 67,
+        "endLine": 59,
+        "endChar": 82
+      },
+      "revId": "866dfe981142c51a8e5d349c2c0c737af96be5dd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
