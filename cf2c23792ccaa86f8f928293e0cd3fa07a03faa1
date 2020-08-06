@@ -56,6 +56,30 @@
       "revId": "cf2c23792ccaa86f8f928293e0cd3fa07a03faa1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13097079_aeaa397c",
+        "filename": "src/local_aggregation_1.1/local_aggregation_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-08-06T23:59:43Z",
+      "side": 1,
+      "message": "No objections on my part.",
+      "parentUuid": "71cb061c_4c5ede6e",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 57
+      },
+      "revId": "cf2c23792ccaa86f8f928293e0cd3fa07a03faa1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
