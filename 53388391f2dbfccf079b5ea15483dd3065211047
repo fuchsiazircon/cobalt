@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "855ad593_999f88d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 149
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-07T23:18:15Z",
+      "side": 1,
+      "message": "Hey Zach, sorry to come in suggesting a big change to the approach, but I think that time-based logging of the SystemProfile would be preferable to event-based logging. There are a couple of issues with event-based logging:\n- (for private observations) under some circumstances we will send an observation even when no event has occurred during the aggregation period, and that observation will need a system profile\n- (for both private and non-private observations) Alex pointed out that a system profile which is logged based on occurrences can leak information about the occurrence pattern, beyond what is intended in the report. For example, if yesterday\u0027s system version is associated with the first event in a 30-day window, then we know that no events occurred in the first 29 days of the window.\n\nMy suggestion would be:\n- Have the aggregator\u0027s worker thread log an (hour id, system profile) on startup and then once per hour, just before observation generation.\n- For reports with a FIRST policy, look up the system profile associated with the first hour of the period. For reports with a LAST policy, look up the profile associated with the first hour of the next period.\n- Consider logging the profile on shutdown as well (this might be a little more complicated to handle but would be more accurate for event logged just before an update).\n\nI think this would better approximate the most common assumptions that users make about the system profile, and it works for both private and non-private observations. What do you think? ",
+      "revId": "53388391f2dbfccf079b5ea15483dd3065211047",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
