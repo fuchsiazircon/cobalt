@@ -127,6 +127,7 @@ source_set("packed_event_codes") {
   ]
 
   configs += [ "$cobalt_root:cobalt_config" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 source_set("packed_event_codes_test") {
   testonly = true

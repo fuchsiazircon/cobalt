@@ -16,6 +16,7 @@ static_library("crypto_util") {
   configs += [ "$cobalt_root:cobalt_config" ]
 
   public_deps = [ "//third_party/boringssl" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 source_set("tests") {

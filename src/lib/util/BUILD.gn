@@ -37,6 +37,7 @@ source_set("proto_serialization") {
     "//third_party/protobuf/src/google/protobuf/util/delimited_message_util.h",
   ]
   public_deps = [ "//third_party/protobuf:protobuf_lite" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 source_set("encrypted_message_util") {
@@ -185,6 +186,7 @@ static_library("posix_file_system") {
   configs += [ "$cobalt_root:cobalt_config" ]
   public_deps = [ ":file_system" ]
   visibility += [ "//src/cobalt/bin/*" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 static_library("consistent_proto_store") {
