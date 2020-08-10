@@ -124,6 +124,7 @@ test("file_util_test") {
     ":file_util",
     ":file_util_test_files",
     "$cobalt_root/src:logging",
+    "//sdk/lib/syslog/cpp:backend_legacy",
     "//third_party/abseil-cpp/absl/strings",
     "//third_party/googletest:gtest",
   ]

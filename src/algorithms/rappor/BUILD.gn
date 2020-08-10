@@ -61,6 +61,7 @@ test("rappor_tests") {
     ":rappor_config_helper",
     ":rappor_encoder",
     "$cobalt_root/src:logging",
+    "//sdk/lib/syslog/cpp:backend_legacy",
     "//third_party/gflags",
     "//third_party/googletest:gtest",
     "//third_party/googletest:gtest_main",
