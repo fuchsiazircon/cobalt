@@ -39,6 +39,7 @@ test("cobalt_core_unittests") {
 
   deps = [
     ":tests",
+    "//sdk/lib/syslog/cpp:backend_legacy",
     "//third_party/boringssl:crypto",
   ]
 

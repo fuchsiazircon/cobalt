@@ -25,6 +25,7 @@ test("keys_tests") {
     "$cobalt_root/src/lib/util:encrypted_message_util",
     "$cobalt_root/src/lib/util:file_util",
     "$cobalt_root/src/pb",
+    "//sdk/lib/syslog/cpp:backend_legacy",
     "//third_party/abseil-cpp/absl/strings",
     "//third_party/googletest:gtest",
     "//third_party/tink/proto:tink_proto",
