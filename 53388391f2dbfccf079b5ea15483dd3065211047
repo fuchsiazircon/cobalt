@@ -34,6 +34,24 @@
       "revId": "53388391f2dbfccf079b5ea15483dd3065211047",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6181d751_891565df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 149
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-10T20:11:13Z",
+      "side": 1,
+      "message": "Thanks for pointing that out, I didn\u0027t fully think through the fact that it\u0027s not tied to a specific metric. So yes, the first bullet point (assigning a system profile to a private observation) is only a practical problem in the case where no events have been logged at all.\n\nOn the other hand, I think that the potential benefits of logging per-event are diminished if not tied to a specific metric; I\u0027d expect \"first seen\" to mean either \"profile at the beginning of the time period\" or \"profile at time of first event for this metric\", not \"profile at time of first event of any kind\" (likewise for \"most frequent\"). Overall I think hourly logging would be a simpler way to approximate what is expected for the \"first / last seen\" policies.",
+      "parentUuid": "6b581afd_c2d40482",
+      "revId": "53388391f2dbfccf079b5ea15483dd3065211047",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
