@@ -16,6 +16,24 @@
       "revId": "53388391f2dbfccf079b5ea15483dd3065211047",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b581afd_c2d40482",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 149
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-10T17:54:21Z",
+      "side": 1,
+      "message": "To clarify, because it\u0027s not clear from your comment, we don\u0027t do any kind of operation on a per-metric basis, the SystemProfile is collected by hour_id and day_index, but not associated with any particular metric. In that case, your first two bullet points would have to mean that there were zero metrics collected at all, correct?\n\nAdditionally, storing the SystemProfile on a per-event basis, allows (potentially) adding a policy like \"Most Frequent\" in the future.\n\nWDYT?",
+      "parentUuid": "855ad593_999f88d9",
+      "revId": "53388391f2dbfccf079b5ea15483dd3065211047",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
