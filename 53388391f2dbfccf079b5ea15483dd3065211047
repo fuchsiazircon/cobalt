@@ -52,6 +52,24 @@
       "revId": "53388391f2dbfccf079b5ea15483dd3065211047",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91efd137_b2805ceb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 149
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-08-10T20:27:14Z",
+      "side": 1,
+      "message": "+1 to Laura\u0027s suggestion with one modification. Instead of logging the system profile every hour, I\u0027d suggest logging the system profile only when it changes. That should be infrequent-enough to provide an interface that says: \"What was the system profile at this hour?\" without too much overhead.",
+      "parentUuid": "6181d751_891565df",
+      "revId": "53388391f2dbfccf079b5ea15483dd3065211047",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
