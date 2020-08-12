@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b4ca801_06552dab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-12T23:14:37Z",
+      "side": 1,
+      "message": "In future please get approval from a member of the cobalt team before submitting to this repository. Can you please explain the need for this change?",
+      "revId": "de5ce508bda1a9add7750adc321324dc061ba5e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
