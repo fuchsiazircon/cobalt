@@ -16,6 +16,24 @@
       "revId": "de5ce508bda1a9add7750adc321324dc061ba5e0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b01697dc_9c016d4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 28851
+      },
+      "writtenOn": "2020-08-12T23:33:37Z",
+      "side": 1,
+      "message": "Apologies! Can we add an OWNERS file for these directories to prevent future issues?\n\nWe will soon start requiring logging clients to choose the backend they wish to use. This is to facilitate a soft migration to a new logging backend for structured data.",
+      "parentUuid": "2b4ca801_06552dab",
+      "revId": "de5ce508bda1a9add7750adc321324dc061ba5e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
