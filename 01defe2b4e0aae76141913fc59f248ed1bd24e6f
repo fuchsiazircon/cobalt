@@ -16,6 +16,24 @@
       "revId": "01defe2b4e0aae76141913fc59f248ed1bd24e6f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83c87cfd_ce6c5770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7790
+      },
+      "writtenOn": "2020-08-12T22:35:10Z",
+      "side": 1,
+      "message": "Yeah, I think I have that figured out now.",
+      "parentUuid": "0ed533c4_2d58d095",
+      "revId": "01defe2b4e0aae76141913fc59f248ed1bd24e6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
