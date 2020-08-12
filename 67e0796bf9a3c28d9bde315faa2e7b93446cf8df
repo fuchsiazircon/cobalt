@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71c8575a_da738c15",
+        "filename": "src/lib/crypto_util/hash.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-08-12T20:17:26Z",
+      "side": 1,
+      "message": "Let\u0027s not put this in crypto. Farmhash is not cryptographically secure.",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "67e0796bf9a3c28d9bde315faa2e7b93446cf8df",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
