@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ed533c4_2d58d095",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-12T22:28:42Z",
+      "side": 1,
+      "message": "Is //sdk/lib/syslog/cpp a Fuchsia package? This repo is used in other non-Fushsia locations.",
+      "revId": "01defe2b4e0aae76141913fc59f248ed1bd24e6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
