@@ -34,6 +34,24 @@
       "revId": "de5ce508bda1a9add7750adc321324dc061ba5e0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efa53032_d394f5ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-12T23:41:09Z",
+      "side": 1,
+      "message": "That\u0027s the confusing part, there is an OWNERS file. I think owners enforcement might not be enabled for our repository for some reason. \n\nThanks for the explanation.",
+      "parentUuid": "b01697dc_9c016d4a",
+      "revId": "de5ce508bda1a9add7750adc321324dc061ba5e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
