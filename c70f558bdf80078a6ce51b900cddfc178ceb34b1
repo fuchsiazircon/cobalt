@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "28fe0813_d49ca615",
+        "filename": "src/bin/config_parser/src/source_generator/java.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-13T20:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a2ceced_69864729",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 53
+      },
+      "revId": "c70f558bdf80078a6ce51b900cddfc178ceb34b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d53f4be4_5cb9e9e9",
         "filename": "src/bin/config_parser/src/source_generator/java.go",
         "patchSetId": 2
