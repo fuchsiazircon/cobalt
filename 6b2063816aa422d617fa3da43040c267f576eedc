@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92c1d226_2e8bbb0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-13T01:09:12Z",
+      "side": 1,
+      "message": "Mostly this was straightforward. The only issue I had was not knowing the file name that is being generated, which is required for Java classes, so I had to plumb that through. Otherwise I used the existing infrastructure for the source generation.\n\nThere\u0027s obviously lots of other ways to do this, for example:\n - using ExtraHeader/Footer vs NamespacesBegin/End (the latter seemed to fit with the other generators)\n - how to implement structs/ToVector (not clear if these will ever be needed)\n - whether to make the enums public or not (I\u0027m not sure why the C++ enums are hidden)\n - how to get the package name, namespaces seems universal so I used that\n\nIf you want to see it in action, check out cr/326143725 (a copy of this change) and cr/326143533 and cr/326143672 (which make use of this change). One issue is that I need to use the \"testing\" feature in order to expose the report ID constants, which are obviously needed for non-testing use cases when working with the output of our pipeline. We might consider renaming that feature.",
+      "revId": "6b2063816aa422d617fa3da43040c267f576eedc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
