@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "511c9f57_d4f11cc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-13T20:00:01Z",
+      "side": 1,
+      "message": "Thanks for the changes, LGTM with one more nit about adding a comment. ",
+      "revId": "cc4296189568a733a20a3deeec92eb39da7e5064",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}

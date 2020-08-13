@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "7a2ceced_69864729",
+        "filename": "src/bin/config_parser/src/source_generator/java.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-13T20:00:01Z",
+      "side": 1,
+      "message": "Man, Java is weird. Maybe add a comment here to clarify why this is being done, since it confused me for a while.",
+      "parentUuid": "0d8bb00f_759736d1",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 53
+      },
+      "revId": "c70f558bdf80078a6ce51b900cddfc178ceb34b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d53f4be4_5cb9e9e9",
         "filename": "src/bin/config_parser/src/source_generator/java.go",
         "patchSetId": 2
@@ -101,6 +125,30 @@
       "side": 1,
       "message": "Yep, unfortunate. In general, I think we use unsigned types too much in our protos, and should avoid them for exactly this reason: go/proto-tips#integer-types",
       "parentUuid": "d53f4be4_5cb9e9e9",
+      "range": {
+        "startLine": 83,
+        "startChar": 40,
+        "endLine": 83,
+        "endChar": 44
+      },
+      "revId": "c70f558bdf80078a6ce51b900cddfc178ceb34b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "425be177_b47d08ed",
+        "filename": "src/bin/config_parser/src/source_generator/java.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-13T20:00:01Z",
+      "side": 1,
+      "message": "Yeah, I never knew about this limitation.",
+      "parentUuid": "11e47932_77c88237",
       "range": {
         "startLine": 83,
         "startChar": 40,
