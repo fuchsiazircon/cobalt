@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f30b6fde_793d9ef1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-13T22:04:42Z",
+      "side": 1,
+      "message": "Hey Zach, really sorry for taking so long to review this.",
+      "revId": "4b61258ff88ece7c8a0a2e5ffcc98528920ae22b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52596a8d_69c9d888",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/integer_histogram_aggregation_procedure.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-13T22:04:42Z",
+      "side": 1,
+      "message": "Should this method also accept EventRecords with IntegerHistogramEvents? According to the ReportDefinition proto, either kind of event could be logged for a FleetwideHistograms report:\nhttps://fuchsia.googlesource.com/cobalt/+/refs/heads/master/src/registry/report_definition.proto#420",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 72
+      },
+      "revId": "4b61258ff88ece7c8a0a2e5ffcc98528920ae22b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d763700e_b3669a35",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/integer_histogram_aggregation_procedure.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-13T22:04:42Z",
+      "side": 1,
+      "message": "-\u003e return \"INTEGER_HISTOGRAM\"",
+      "range": {
+        "startLine": 55,
+        "startChar": 72,
+        "endLine": 55,
+        "endChar": 86
+      },
+      "revId": "4b61258ff88ece7c8a0a2e5ffcc98528920ae22b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2bad84e_fed7756b",
+        "filename": "src/local_aggregation_1.1/testing/test_registry/CustomerA/ProjectA1/metrics.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-13T22:04:42Z",
+      "side": 1,
+      "message": "nit: remove this empty line?",
+      "revId": "4b61258ff88ece7c8a0a2e5ffcc98528920ae22b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "606f2338_1c823a80",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-13T22:04:42Z",
+      "side": 1,
+      "message": "Could you add a short comment explaining the ingredients of |data|?",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 327,
+        "endChar": 93
+      },
+      "revId": "4b61258ff88ece7c8a0a2e5ffcc98528920ae22b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
