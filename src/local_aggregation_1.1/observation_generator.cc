@@ -71,7 +71,8 @@ void ObservationGenerator::Run(util::SystemClockInterface* clock) {
       return;
     }
 
-    // Sleep until the next scheduled observation generation or until notified of a shutdown.
+    // Sleep until the next scheduled observation generation or until notified
+    // of a shutdown.
     locked->wakeup_notifier.wait_until(locked, next_generate_obs_,
                                        [&locked]() { return locked->shut_down; });
 
