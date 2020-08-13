@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6475bf2_c552d050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19891
+      },
+      "writtenOn": "2020-08-13T00:29:04Z",
+      "side": 1,
+      "message": "Lots of prolog this week :-)",
+      "revId": "acdd8432ed1ba8f926311e1d918578e5a5d75306",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
