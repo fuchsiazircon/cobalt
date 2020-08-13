@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "0d8bb00f_759736d1",
+        "filename": "src/bin/config_parser/src/source_generator/java.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-13T19:46:18Z",
+      "side": 1,
+      "message": "Yes, this is how you make a static class in Java:\n\nhttps://stackoverflow.com/questions/7486012/static-classes-in-java",
+      "parentUuid": "82335663_23c47ee0",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 53
+      },
+      "revId": "c70f558bdf80078a6ce51b900cddfc178ceb34b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d53f4be4_5cb9e9e9",
         "filename": "src/bin/config_parser/src/source_generator/java.go",
         "patchSetId": 2
@@ -53,6 +77,30 @@
       "writtenOn": "2020-08-13T18:23:51Z",
       "side": 1,
       "message": "Wow, I didn\u0027t realize that Java didn\u0027t have unsigned types.",
+      "range": {
+        "startLine": 83,
+        "startChar": 40,
+        "endLine": 83,
+        "endChar": 44
+      },
+      "revId": "c70f558bdf80078a6ce51b900cddfc178ceb34b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11e47932_77c88237",
+        "filename": "src/bin/config_parser/src/source_generator/java.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-13T19:46:18Z",
+      "side": 1,
+      "message": "Yep, unfortunate. In general, I think we use unsigned types too much in our protos, and should avoid them for exactly this reason: go/proto-tips#integer-types",
+      "parentUuid": "d53f4be4_5cb9e9e9",
       "range": {
         "startLine": 83,
         "startChar": 40,
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "03f39995_46de708c",
+        "filename": "src/bin/config_parser/src/source_generator/java.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-13T19:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fc7fe33_c4af2aa7",
+      "range": {
+        "startLine": 99,
+        "startChar": 29,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "c70f558bdf80078a6ce51b900cddfc178ceb34b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0bb8590_a0f86025",
         "filename": "src/bin/config_parser/src/source_generator/source_generator_test_files/Golden.java",
         "patchSetId": 2
@@ -99,6 +171,30 @@
       "writtenOn": "2020-08-13T18:23:51Z",
       "side": 1,
       "message": "Unfortunate that these comment lines are indented, but I can live with it since there isn\u0027t a simple solution to indenting the rest of the comments.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 0
+      },
+      "revId": "c70f558bdf80078a6ce51b900cddfc178ceb34b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c41136d_556bbfcf",
+        "filename": "src/bin/config_parser/src/source_generator/source_generator_test_files/Golden.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-13T19:46:18Z",
+      "side": 1,
+      "message": "Yeah, I agree. I think this works best for most of the comments.",
+      "parentUuid": "a0bb8590_a0f86025",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -131,6 +227,30 @@
       "revId": "c70f558bdf80078a6ce51b900cddfc178ceb34b1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6928ccb7_abd15e31",
+        "filename": "src/bin/config_parser/src/source_generator/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-13T19:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4846654e_c8e75bf1",
+      "range": {
+        "startLine": 34,
+        "startChar": 33,
+        "endLine": 34,
+        "endChar": 42
+      },
+      "revId": "c70f558bdf80078a6ce51b900cddfc178ceb34b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
