@@ -25,7 +25,8 @@ const uint32_t kBackfillManagerDays = 3;
 ObservationGenerator::ObservationGenerator(
     LocalAggregateStorage* aggregate_storage, const logger::Encoder* encoder,
     const logger::ProjectContextFactory* global_project_context_factory,
-    MetadataBuilder* metadata_builder, const logger::ObservationWriter* observation_writer,
+    MetadataBuilder* metadata_builder,
+    const logger::ObservationWriter* observation_writer,
     std::unique_ptr<logger::PrivacyEncoder> privacy_encoder)
     : aggregate_storage_(aggregate_storage),
       encoder_(encoder),
@@ -71,13 +72,16 @@ void ObservationGenerator::Run(util::SystemClockInterface* clock) {
       return;
     }
 
-    // Sleep until the next scheduled observation generation or until notified of a shutdown.
-    locked->wakeup_notifier.wait_until(locked, next_generate_obs_,
-                                       [&locked]() { return locked->shut_down; });
+    // Sleep until the next scheduled observation generation or until notified
+    // of a shutdown.
+    locked->wakeup_notifier.wait_until(
+        locked, next_generate_obs_, [&locked]() { return locked->shut_down; });
 
-    const util::Status status = GenerateObservations(clock->now(), steady_clock_->now());
+    const util::Status status =
+        GenerateObservations(clock->now(), steady_clock_->now());
     if (!status.ok()) {
-      LOG(ERROR) << "Error occurred while generating observations: " << status.error_message();
+      LOG(ERROR) << "Error occurred while generating observations: "
+                 << status.error_message();
     }
   }
 }
@@ -88,13 +92,15 @@ util::Status ObservationGenerator::GenerateObservations(
   auto current_time_t = std::chrono::system_clock::to_time_t(system_time);
   AggregationProcedure::TimeInfo utc;
   AggregationProcedure::TimeInfo local;
-  utc.day_index = util::TimeToDayIndex(current_time_t, MetricDefinition::UTC) - 1;
-  local.day_index = util::TimeToDayIndex(current_time_t, MetricDefinition::LOCAL) - 1;
+  utc.day_index =
+      util::TimeToDayIndex(current_time_t, MetricDefinition::UTC) - 1;
+  local.day_index =
+      util::TimeToDayIndex(current_time_t, MetricDefinition::LOCAL) - 1;
 
   auto current_epoch = util::ToUnixSeconds(system_time);
   current_epoch -= util::kNumUnixSecondsPerHour;
-  auto last_hour_time_t =
-      std::chrono::system_clock::to_time_t(util::FromUnixSeconds(current_epoch));
+  auto last_hour_time_t = std::chrono::system_clock::to_time_t(
+      util::FromUnixSeconds(current_epoch));
   utc.hour_id = util::TimeToHourId(last_hour_time_t, MetricDefinition::UTC);
   local.hour_id = util::TimeToHourId(last_hour_time_t, MetricDefinition::LOCAL);
 
@@ -106,17 +112,19 @@ util::Status ObservationGenerator::GenerateObservations(
   return util::Status::OK;
 }
 
-util::Status ObservationGenerator::GenerateObservationsOnce(AggregationProcedure::TimeInfo utc,
-                                                            AggregationProcedure::TimeInfo local) {
-  for (auto& [customer_id, project_id] : global_project_context_factory_->ListProjects()) {
-    auto project = global_project_context_factory_->NewProjectContext(customer_id, project_id);
+util::Status ObservationGenerator::GenerateObservationsOnce(
+    AggregationProcedure::TimeInfo utc, AggregationProcedure::TimeInfo local) {
+  for (auto& [customer_id, project_id] :
+       global_project_context_factory_->ListProjects()) {
+    auto project = global_project_context_factory_->NewProjectContext(
+        customer_id, project_id);
 
     for (auto& metric_id : project->ListMetrics()) {
       const auto* metric = project->GetMetric(metric_id);
-      CB_ASSIGN_OR_RETURN(
-          LocalAggregateStorage::MetricAggregateRef aggregate,
-          aggregate_storage_->GetMetricAggregate(project->project().customer_id(),
-                                                 project->project().project_id(), metric->id()));
+      CB_ASSIGN_OR_RETURN(LocalAggregateStorage::MetricAggregateRef aggregate,
+                          aggregate_storage_->GetMetricAggregate(
+                              project->project().customer_id(),
+                              project->project().project_id(), metric->id()));
       auto metric_ref = project->RefMetric(metric);
 
       AggregationProcedure::TimeInfo end_time_info = utc;
@@ -127,23 +135,29 @@ util::Status ObservationGenerator::GenerateObservationsOnce(AggregationProcedure
       for (const auto& report : metric->reports()) {
         auto procedure = AggregationProcedure::Get(*metric, report);
 
-        if (procedure && aggregate.aggregate()->mutable_by_report_id()->count(report.id())) {
-          auto* report_aggregate = &aggregate.aggregate()->mutable_by_report_id()->at(report.id());
+        if (procedure &&
+            aggregate.aggregate()->mutable_by_report_id()->count(report.id())) {
+          auto* report_aggregate =
+              &aggregate.aggregate()->mutable_by_report_id()->at(report.id());
           for (auto time_info : backfill_manager_.CalculateBackfill(
                    procedure->GetLastTimeInfo(*report_aggregate), end_time_info,
                    metric->time_zone_policy(), procedure->IsDaily())) {
-            CB_ASSIGN_OR_RETURN(auto observation, procedure->GenerateObservation(
-                                                      time_info, encoder_, report_aggregate));
+            CB_ASSIGN_OR_RETURN(auto observation,
+                                procedure->GenerateObservation(
+                                    time_info, encoder_, report_aggregate));
 
-            CB_ASSIGN_OR_RETURN(auto observations, privacy_encoder_->MaybeMakePrivateObservations(
-                                                       std::move(observation), *metric, report));
+            CB_ASSIGN_OR_RETURN(auto observations,
+                                privacy_encoder_->MaybeMakePrivateObservations(
+                                    std::move(observation), *metric, report));
 
             for (const auto& observation : observations) {
               auto status = observation_writer_->WriteObservation(
-                  *observation, metadata_builder_->Build(metric_ref, report, time_info.day_index));
+                  *observation, metadata_builder_->Build(metric_ref, report,
+                                                         time_info.day_index));
               if (status != logger::kOK) {
-                return util::Status(util::StatusCode::INTERNAL,
-                                    absl::StrCat("Unable to write observation: ", status));
+                return util::Status(
+                    util::StatusCode::INTERNAL,
+                    absl::StrCat("Unable to write observation: ", status));
               }
             }
 

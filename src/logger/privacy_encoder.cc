@@ -4,20 +4,23 @@
 #include "src/algorithms/random/random.h"
 #include "src/lib/statusor/status_macros.h"
 #include "src/logger/event_vector_index.h"
+#include "src/pb/observation.pb.h"
 
 namespace cobalt::logger {
 
-PrivacyEncoder::PrivacyEncoder(std::unique_ptr<SecureBitGeneratorInterface<uint32_t>> gen)
+PrivacyEncoder::PrivacyEncoder(
+    std::unique_ptr<SecureBitGeneratorInterface<uint32_t>> gen)
     : gen_(std::move(gen)) {}
 
 std::unique_ptr<PrivacyEncoder> PrivacyEncoder::MakeSecurePrivacyEncoder() {
-  return std::make_unique<PrivacyEncoder>(std::make_unique<SecureRandomNumberGenerator>());
+  return std::make_unique<PrivacyEncoder>(
+      std::make_unique<SecureRandomNumberGenerator>());
 }
 
 lib::statusor::StatusOr<std::vector<std::unique_ptr<Observation>>>
-PrivacyEncoder::MaybeMakePrivateObservations(std::unique_ptr<Observation> observation,
-                                             const MetricDefinition &metric_def,
-                                             const ReportDefinition &report_def) {
+PrivacyEncoder::MaybeMakePrivateObservations(
+    std::unique_ptr<Observation> observation,
+    const MetricDefinition &metric_def, const ReportDefinition &report_def) {
   if (report_def.privacy_level() > ReportDefinition::NO_ADDED_PRIVACY) {
     return MakePrivateObservations(observation.get(), metric_def, report_def);
   }
@@ -38,7 +41,8 @@ PrivacyEncoder::MakePrivateObservations(const Observation *observation,
   // If |observation| is null, then proceed with an empty list of indices.
   std::vector<uint64_t> indices;
   if (observation) {
-    CB_ASSIGN_OR_RETURN(indices, PrepareIndexVector(*observation, metric_def, report_def));
+    CB_ASSIGN_OR_RETURN(
+        indices, PrepareIndexVector(*observation, metric_def, report_def));
   }
   CB_ASSIGN_OR_RETURN(std::vector<uint64_t> indices_with_noise,
                       AddNoise(indices, metric_def, report_def));
@@ -59,13 +63,15 @@ lib::statusor::StatusOr<uint64_t> PrivacyEncoder::MaxIndexForReport(
   }
 }
 
-lib::statusor::StatusOr<std::vector<uint64_t>> PrivacyEncoder::PrepareIndexVector(
-    const Observation &observation, const MetricDefinition &metric_def,
-    const ReportDefinition &report_def) {
+lib::statusor::StatusOr<std::vector<uint64_t>>
+PrivacyEncoder::PrepareIndexVector(const Observation &observation,
+                                   const MetricDefinition &metric_def,
+                                   const ReportDefinition &report_def) {
   std::vector<uint64_t> indices;
   switch (report_def.report_type()) {
     case ReportDefinition::UNIQUE_DEVICE_COUNTS: {
-      CB_ASSIGN_OR_RETURN(indices, PrepareIndexVectorForUniqueDeviceCount(observation, metric_def));
+      CB_ASSIGN_OR_RETURN(indices, PrepareIndexVectorForUniqueDeviceCount(
+                                       observation, metric_def));
       break;
     }
 
@@ -75,8 +81,8 @@ lib::statusor::StatusOr<std::vector<uint64_t>> PrivacyEncoder::PrepareIndexVecto
   return indices;
 }
 
-std::vector<std::unique_ptr<Observation>> PrivacyEncoder::ObservationsFromIndices(
-    const std::vector<uint64_t> &indices) {
+std::vector<std::unique_ptr<Observation>>
+PrivacyEncoder::ObservationsFromIndices(const std::vector<uint64_t> &indices) {
   std::vector<std::unique_ptr<Observation>> observations;
   for (uint64_t index : indices) {
     auto observation = std::make_unique<Observation>();
@@ -84,22 +90,28 @@ std::vector<std::unique_ptr<Observation>> PrivacyEncoder::ObservationsFromIndice
     private_index->set_index(index);
     observations.push_back(std::move(observation));
   }
+  auto observation = std::make_unique<Observation>();
+  observation->mutable_report_participation();
+  observations.push_back(std::move(observation));
   return observations;
 }
 
 lib::statusor::StatusOr<std::vector<uint64_t>> PrivacyEncoder::AddNoise(
     const std::vector<uint64_t> &indices, const MetricDefinition &metric_def,
     const ReportDefinition &report_def) {
-  CB_ASSIGN_OR_RETURN(uint64_t max_index, MaxIndexForReport(metric_def, report_def));
+  CB_ASSIGN_OR_RETURN(uint64_t max_index,
+                      MaxIndexForReport(metric_def, report_def));
 
   double p = report_def.prob_bit_flip();
   if (p < 0 || p > 1) {
-    return util::Status(util::INVALID_ARGUMENT, "prob_bit_flip is not between 0 and 1");
+    return util::Status(util::INVALID_ARGUMENT,
+                        "prob_bit_flip is not between 0 and 1");
   }
 
   for (auto index : indices) {
     if (index > max_index) {
-      return util::Status(util::INVALID_ARGUMENT, "index is outside the range of valid indices.");
+      return util::Status(util::INVALID_ARGUMENT,
+                          "index is outside the range of valid indices.");
     }
   }
 
@@ -107,16 +119,19 @@ lib::statusor::StatusOr<std::vector<uint64_t>> PrivacyEncoder::AddNoise(
 }
 
 lib::statusor::StatusOr<std::vector<uint64_t>>
-PrivacyEncoder::PrepareIndexVectorForUniqueDeviceCount(const Observation &observation,
-                                                       const MetricDefinition &metric_def) {
+PrivacyEncoder::PrepareIndexVectorForUniqueDeviceCount(
+    const Observation &observation, const MetricDefinition &metric_def) {
   if (!observation.has_integer()) {
-    return util::Status(util::INVALID_ARGUMENT, "observation type is not IntegerObservation.");
+    return util::Status(util::INVALID_ARGUMENT,
+                        "observation type is not IntegerObservation.");
   }
   std::vector<uint64_t> occurred_indices;
   for (const auto &value : observation.integer().values()) {
     if (value.value() == 1) {
-      std::vector<uint32_t> event_codes(value.event_codes().begin(), value.event_codes().end());
-      CB_ASSIGN_OR_RETURN(auto index, EventVectorToIndex(event_codes, metric_def));
+      std::vector<uint32_t> event_codes(value.event_codes().begin(),
+                                        value.event_codes().end());
+      CB_ASSIGN_OR_RETURN(auto index,
+                          EventVectorToIndex(event_codes, metric_def));
       occurred_indices.push_back(index);
     }
   }
