@@ -7,7 +7,10 @@ visibility = [ "$cobalt_root/*" ]
 group("tests") {
   testonly = true
 
-  deps = [ ":rappor_test" ]
+  deps = [
+    ":randomized_round_test",
+    ":rappor_test",
+  ]
 }
 
 source_set("rappor") {
@@ -31,6 +34,32 @@ source_set("rappor_test") {
   deps = [
     ":rappor",
     "$cobalt_root/src/algorithms/random:test_secure_random",
+    "//third_party/googletest:gmock",
+    "//third_party/googletest:gtest",
+  ]
+}
+
+source_set("randomized_round") {
+  sources = [
+    "randomized_round.cc",
+    "randomized_round.h",
+  ]
+
+  deps = [
+    "$cobalt_root/src/algorithms/random:distributions",
+    "$cobalt_root/src/algorithms/random:random",
+  ]
+
+  public_configs = [ "$cobalt_root:cobalt_config" ]
+}
+
+source_set("randomized_round_test") {
+  testonly = true
+  sources = [ "randomized_round_test.cc" ]
+
+  deps = [
+    ":randomized_round",
+    "$cobalt_root/src/algorithms/random",
     "//third_party/googletest:gmock",
     "//third_party/googletest:gtest",
   ]
