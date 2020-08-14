@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3d69daf_93fc9df4",
+        "filename": "src/lib/crypto_util/hash.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-14T18:46:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71c8575a_da738c15",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "67e0796bf9a3c28d9bde315faa2e7b93446cf8df",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51b1874c_0d67e4bc",
         "filename": "src/local_aggregation_1.1/testing/test_registry/CustomerA/ProjectA1/candidates.txt",
         "patchSetId": 9
@@ -39,6 +63,24 @@
       "revId": "67e0796bf9a3c28d9bde315faa2e7b93446cf8df",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7e81c0f_9dbcb2ec",
+        "filename": "src/local_aggregation_1.1/testing/test_registry/CustomerA/ProjectA1/candidates.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-14T18:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51b1874c_0d67e4bc",
+      "revId": "67e0796bf9a3c28d9bde315faa2e7b93446cf8df",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
