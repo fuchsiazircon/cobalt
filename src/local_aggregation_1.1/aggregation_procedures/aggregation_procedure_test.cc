@@ -17,16 +17,20 @@ TEST_F(AggregationProcedureTest, GetWorks) {
       kOccurrenceMetricMetricId, kOccurrenceMetricFleetwideOccurrenceCountsReportReportIndex);
   ASSERT_NE(count_aggregation_procedure, nullptr);
   EXPECT_EQ(count_aggregation_procedure->DebugString(), "COUNT");
+  EXPECT_EQ(count_aggregation_procedure->ExpectedEventType(), Event::TypeCase::kOccurrenceEvent);
 
   auto sum_and_count_aggregation_procedure =
       GetProcedureFor(kIntegerMetricMetricId, kIntegerMetricFleetwideMeansReportReportIndex);
   ASSERT_NE(sum_and_count_aggregation_procedure, nullptr);
   EXPECT_EQ(sum_and_count_aggregation_procedure->DebugString(), "SUM_AND_COUNT");
+  EXPECT_EQ(sum_and_count_aggregation_procedure->ExpectedEventType(),
+            Event::TypeCase::kIntegerEvent);
 
   auto at_least_aggregation_procedure = GetProcedureFor(
       kOccurrenceMetricMetricId, kOccurrenceMetricUniqueDeviceCountsReport1DayReportIndex);
   ASSERT_NE(at_least_aggregation_procedure, nullptr);
   EXPECT_EQ(at_least_aggregation_procedure->DebugString(), "AT_LEAST_ONCE");
+  EXPECT_EQ(at_least_aggregation_procedure->ExpectedEventType(), Event::TypeCase::kOccurrenceEvent);
 }
 
 }  // namespace cobalt::local_aggregation
