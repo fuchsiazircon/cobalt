@@ -37,5 +37,8 @@ CountAggregationProcedure::GenerateHourlyObservation(const logger::Encoder *enco
 }
 
 std::string CountAggregationProcedure::DebugString() const { return "COUNT"; }
+std::set<Event::TypeCase> CountAggregationProcedure::AllowedEventTypes() const {
+  return {Event::TypeCase::kOccurrenceEvent};
+}
 
 }  // namespace cobalt::local_aggregation

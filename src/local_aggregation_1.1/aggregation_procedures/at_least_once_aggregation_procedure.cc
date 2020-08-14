@@ -22,6 +22,9 @@ void AtLeastOnceAggregationProcedure::UpdateEventCodeAggregate(
 }
 
 std::string AtLeastOnceAggregationProcedure::DebugString() const { return "AT_LEAST_ONCE"; }
+std::set<Event::TypeCase> AtLeastOnceAggregationProcedure::AllowedEventTypes() const {
+  return {Event::TypeCase::kOccurrenceEvent};
+}
 
 lib::statusor::StatusOr<std::unique_ptr<Observation>>
 AtLeastOnceAggregationProcedure::GenerateSingleObservation(

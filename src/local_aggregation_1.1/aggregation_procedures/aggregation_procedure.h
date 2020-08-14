@@ -91,6 +91,8 @@ class AggregationProcedure {
   // IsDaily returns true if this particular report should be treated as daily data.
   [[nodiscard]] virtual bool IsDaily() const = 0;
 
+  [[nodiscard]] virtual std::set<Event::TypeCase> AllowedEventTypes() const = 0;
+
   TimeInfo GetLastTimeInfo(const ReportAggregate &aggregate) const {
     if (IsDaily()) {
       return TimeInfo::FromDayIndex(aggregate.daily().last_day_index());
@@ -172,6 +174,8 @@ class UnimplementedAggregationProcedure : public AggregationProcedure {
   [[nodiscard]] std::string DebugString() const override {
     return absl::StrCat(name_, " (Unimplemented)");
   }
+
+  [[nodiscard]] std::set<Event::TypeCase> AllowedEventTypes() const override { return {}; }
 
   [[nodiscard]] bool IsDaily() const override { return true; }
 

@@ -26,6 +26,8 @@ class NumericStatAggregationProcedure : public AggregationProcedure {
   lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateSingleObservation(
       const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> &aggregates) override;
 
+  [[nodiscard]] std::set<Event::TypeCase> AllowedEventTypes() const override;
+
  protected:
   virtual void UpdateAggregateData(int64_t value, AggregateData *aggregate_data) = 0;
   virtual int64_t CollectValue(const std::vector<const AggregateData *> &aggregates) = 0;

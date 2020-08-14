@@ -55,6 +55,10 @@ bool NumericStatAggregationProcedure::IsDaily() const {
   }
 }
 
+std::set<Event::TypeCase> NumericStatAggregationProcedure::AllowedEventTypes() const {
+  return {Event::TypeCase::kIntegerEvent};
+}
+
 void NumericStatAggregationProcedure::UpdateEventCodeAggregate(
     const logger::EventRecord &event_record, EventCodeAggregate *aggregate) {
   // TODO(fxbug.dev/53775): Handle the case where event_record is malformed.

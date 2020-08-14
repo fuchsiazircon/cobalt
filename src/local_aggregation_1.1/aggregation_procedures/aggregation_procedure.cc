@@ -87,6 +87,13 @@ EventCodeAggregate *AggregationProcedure::GetEventCodeAggregate(uint32_t time,
 
 void AggregationProcedure::UpdateAggregate(const logger::EventRecord &event_record,
                                            ReportAggregate *aggregate) {
+  std::set<Event::TypeCase> allowed_types = AllowedEventTypes();
+  if (allowed_types.find(event_record.event()->type_case()) == allowed_types.end()) {
+    LOG(ERROR) << "Unable to log event of type " << event_record.event()->type_case()
+               << " with aggregation procedure of type " << DebugString() << ".";
+    return;
+  }
+
   EventCodeAggregate *event_code_aggregate;
   if (IsDaily()) {
     event_code_aggregate = GetEventCodeAggregate(event_record.event()->day_index(), aggregate);

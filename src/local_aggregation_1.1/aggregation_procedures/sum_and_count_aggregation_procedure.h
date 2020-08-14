@@ -20,6 +20,7 @@ class SumAndCountAggregationProcedure : public HourlyAggregationProcedure {
       const logger::Encoder *encoder, EventCodeAggregate *aggregates) override;
 
   [[nodiscard]] std::string DebugString() const override;
+  [[nodiscard]] std::set<Event::TypeCase> AllowedEventTypes() const override;
 };
 
 }  // namespace cobalt::local_aggregation

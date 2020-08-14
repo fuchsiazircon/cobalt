@@ -42,5 +42,8 @@ SumAndCountAggregationProcedure::GenerateHourlyObservation(const logger::Encoder
 }
 
 std::string SumAndCountAggregationProcedure::DebugString() const { return "SUM_AND_COUNT"; }
+std::set<Event::TypeCase> SumAndCountAggregationProcedure::AllowedEventTypes() const {
+  return {Event::TypeCase::kIntegerEvent};
+}
 
 }  // namespace cobalt::local_aggregation
