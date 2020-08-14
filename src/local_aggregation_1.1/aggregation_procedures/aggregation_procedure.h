@@ -58,7 +58,7 @@ class AggregationProcedure {
     }
   };
 
-  explicit AggregationProcedure(const ReportDefinition &report);
+  explicit AggregationProcedure(const MetricDefinition &metric, const ReportDefinition &report);
   virtual ~AggregationProcedure() = default;
 
   // AggregationProcedure::Get returns the appropriate AggregationProcedure for the given
@@ -90,6 +90,8 @@ class AggregationProcedure {
 
   // IsDaily returns true if this particular report should be treated as daily data.
   [[nodiscard]] virtual bool IsDaily() const = 0;
+
+  [[nodiscard]] Event::TypeCase ExpectedEventType() const;
 
   TimeInfo GetLastTimeInfo(const ReportAggregate &aggregate) const {
     if (IsDaily()) {
@@ -135,6 +137,7 @@ class AggregationProcedure {
       const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> &aggregates) = 0;
 
   ReportDefinition::ReportType report_type() const { return report_type_; }
+  MetricDefinition::MetricType metric_type() const { return metric_type_; }
 
   EventCodeAggregate *GetEventCodeAggregate(const logger::EventRecord &event_record,
                                             ReportAggregate *aggregate) const;
@@ -147,13 +150,14 @@ class AggregationProcedure {
   EventCodeAggregate *GetEventCodeAggregate(uint32_t time, ReportAggregate *aggregate) const;
 
   OnDeviceAggregationWindow window_;
+  MetricDefinition::MetricType metric_type_;
   ReportDefinition::ReportType report_type_;
 };
 
 class UnimplementedAggregationProcedure : public AggregationProcedure {
  public:
   explicit UnimplementedAggregationProcedure(std::string name)
-      : AggregationProcedure(ReportDefinition()), name_(std::move(name)) {}
+      : AggregationProcedure(MetricDefinition(), ReportDefinition()), name_(std::move(name)) {}
   ~UnimplementedAggregationProcedure() override = default;
 
   void UpdateEventCodeAggregate(const logger::EventRecord & /* event_record */,
