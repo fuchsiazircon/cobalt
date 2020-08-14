@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "a61eaa0d_81bfe1a3",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/integer_histogram_aggregation_procedure.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-14T18:46:56Z",
+      "side": 1,
+      "message": "Whoops, totally missed that. Done.",
+      "parentUuid": "52596a8d_69c9d888",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 72
+      },
+      "revId": "4b61258ff88ece7c8a0a2e5ffcc98528920ae22b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d763700e_b3669a35",
         "filename": "src/local_aggregation_1.1/aggregation_procedures/integer_histogram_aggregation_procedure.cc",
         "patchSetId": 5
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "c2ed38e5_bd604d1e",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/integer_histogram_aggregation_procedure.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-14T18:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d763700e_b3669a35",
+      "range": {
+        "startLine": 55,
+        "startChar": 72,
+        "endLine": 55,
+        "endChar": 86
+      },
+      "revId": "4b61258ff88ece7c8a0a2e5ffcc98528920ae22b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2bad84e_fed7756b",
         "filename": "src/local_aggregation_1.1/testing/test_registry/CustomerA/ProjectA1/metrics.yaml",
         "patchSetId": 5
@@ -79,6 +127,24 @@
       "revId": "4b61258ff88ece7c8a0a2e5ffcc98528920ae22b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e4257bb_7c732707",
+        "filename": "src/local_aggregation_1.1/testing/test_registry/CustomerA/ProjectA1/metrics.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-14T18:46:56Z",
+      "side": 1,
+      "message": "I put the empty line to visually separate this report from the numeric stat reports above. I can remove it if you really want though.",
+      "parentUuid": "c2bad84e_fed7756b",
+      "revId": "4b61258ff88ece7c8a0a2e5ffcc98528920ae22b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -102,6 +168,30 @@
       "revId": "4b61258ff88ece7c8a0a2e5ffcc98528920ae22b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e06627be_331a9951",
+        "filename": "src/logger/encoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-14T18:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606f2338_1c823a80",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 327,
+        "endChar": 93
+      },
+      "revId": "4b61258ff88ece7c8a0a2e5ffcc98528920ae22b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
