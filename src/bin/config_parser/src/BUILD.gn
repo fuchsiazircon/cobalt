@@ -37,6 +37,7 @@ go_library("config_parser") {
     "config_reader.go",
     "filter.go",
     "git.go",
+    "privacy_encoding_params.go",
     "project_config.go",
     "project_list.go",
   ]
@@ -45,6 +46,7 @@ go_library("config_parser") {
   sources += [
     "config_reader_test.go",
     "filter_test.go",
+    "privacy_encoding_params_test.go",
     "project_config_test.go",
     "project_list_test.go",
   ]
