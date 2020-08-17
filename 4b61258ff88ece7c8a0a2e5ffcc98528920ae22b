@@ -148,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "bfb67101_41b1a5bb",
+        "filename": "src/local_aggregation_1.1/testing/test_registry/CustomerA/ProjectA1/metrics.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-17T19:00:31Z",
+      "side": 1,
+      "message": "No that makes sense, feel free to keep it.",
+      "parentUuid": "1e4257bb_7c732707",
+      "revId": "4b61258ff88ece7c8a0a2e5ffcc98528920ae22b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "606f2338_1c823a80",
         "filename": "src/logger/encoder.h",
         "patchSetId": 5
