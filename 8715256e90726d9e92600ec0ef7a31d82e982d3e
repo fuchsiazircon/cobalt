@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63c55997_3a007eb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-08-17T23:08:01Z",
+      "side": 1,
+      "message": "Can you add a line in the description about passing in the metric definition and why?",
+      "revId": "8715256e90726d9e92600ec0ef7a31d82e982d3e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d89fa6dd_43d92d8e",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-08-17T23:08:01Z",
+      "side": 1,
+      "message": "My only concern with this approach is that it locks us in to a single event type per aggregator. How about a method called \"ValidateEventType\" that takes the event type and returns if it\u0027s acceptable?",
+      "range": {
+        "startLine": 94,
+        "startChar": 32,
+        "endLine": 94,
+        "endChar": 49
+      },
+      "revId": "8715256e90726d9e92600ec0ef7a31d82e982d3e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
