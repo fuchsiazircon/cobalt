@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "176b4b04_4af00c7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-18T04:50:02Z",
+      "side": 1,
+      "message": "Hi Alex, ptal when you have a chance. This is my ~first Go project and I\u0027m sure it needs some more work, so please don\u0027t hold back with comments or advice! I\u0027ll comment on the CL in some specific places where I\u0027d like feedback.\n\nLike I said earlier today, I\u0027m putting this all in the config_parser package for now, but I can move it to a separate package if/when that makes sense. If this were a separate package, the public API would be:\n\n- the PrivacyEncodingParamsReader type, the factory method NewPrivacyEncodingParamsReader(), and the methods ReadFromFile() and GetPrivacyEncodingParams().\n- the PrivacyEncodingParams type\n- maybe the PrivacyConstants type (the alternative, which I think I prefer, is to add a function to populate a PrivacyConstants from external sources like flags or a config file).\n\nLet me know if it makes sense to change anything now about the way the code is organized.",
+      "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
