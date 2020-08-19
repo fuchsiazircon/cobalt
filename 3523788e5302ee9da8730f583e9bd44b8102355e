@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64883a77_bbe86a0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-19T23:54:58Z",
+      "side": 1,
+      "message": "LGTM with one nit and one validation check to consider adding.",
+      "revId": "3523788e5302ee9da8730f583e9bd44b8102355e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a40ddb2b_3ed8b9fa",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-19T23:54:58Z",
+      "side": 1,
+      "message": "Should this also check that the |index| field of each HistogramBucket of the event is valid with respect to the set of buckets in the MetricDefinition? I think that this is the right place to do the check that if we want to return an error in that case.",
+      "range": {
+        "startLine": 833,
+        "startChar": 0,
+        "endLine": 833,
+        "endChar": 82
+      },
+      "revId": "3523788e5302ee9da8730f583e9bd44b8102355e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c79d8764_363dd758",
+        "filename": "src/logger/event_loggers_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1681,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-19T23:54:58Z",
+      "side": 1,
+      "message": "Nit: how about changing this to a more generic comment like \"check that the Cobalt 1.1 local aggregate store contains 1 element\"? As written it refers to Cobalt 1.0 objects which (unless I\u0027m misunderstanding something) aren\u0027t going to appear in the eventual test. Same comment for the other test stubs.",
+      "range": {
+        "startLine": 1681,
+        "startChar": 1,
+        "endLine": 1681,
+        "endChar": 81
+      },
+      "revId": "3523788e5302ee9da8730f583e9bd44b8102355e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
