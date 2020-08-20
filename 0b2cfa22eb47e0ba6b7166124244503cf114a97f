@@ -16,6 +16,46 @@
       "revId": "0b2cfa22eb47e0ba6b7166124244503cf114a97f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "561da76e_f8d1b48c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-20T22:32:00Z",
+      "side": 1,
+      "message": "Still LGTM with tiniest of nits.",
+      "revId": "0b2cfa22eb47e0ba6b7166124244503cf114a97f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a9066f3_6d245df3",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-20T22:32:00Z",
+      "side": 1,
+      "message": "nit: Google C++ style is to use prefix ++ unless postfix is specifically necessary.",
+      "range": {
+        "startLine": 901,
+        "startChar": 46,
+        "endLine": 901,
+        "endChar": 49
+      },
+      "revId": "0b2cfa22eb47e0ba6b7166124244503cf114a97f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }

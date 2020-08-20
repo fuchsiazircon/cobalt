@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "ee9ec29c_5434cfe7",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-20T22:32:00Z",
+      "side": 1,
+      "message": "Looks good!",
+      "parentUuid": "f081010a_632fa157",
+      "range": {
+        "startLine": 833,
+        "startChar": 0,
+        "endLine": 833,
+        "endChar": 82
+      },
+      "revId": "3523788e5302ee9da8730f583e9bd44b8102355e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c79d8764_363dd758",
         "filename": "src/logger/event_loggers_test.cc",
         "patchSetId": 9
