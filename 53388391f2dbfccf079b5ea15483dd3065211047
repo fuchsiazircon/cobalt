@@ -70,6 +70,24 @@
       "revId": "53388391f2dbfccf079b5ea15483dd3065211047",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98f97ab7_b71d948f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 149
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-20T22:43:20Z",
+      "side": 1,
+      "message": "Again, really sorry for the slow response. I agree with Alex\u0027s suggestion if it\u0027s possible to trigger on changes to the system profile; I\u0027m not familiar enough with how we\u0027re getting all of the system profile fields, how/when they can change, and how we find out (mainly I\u0027m not sure about the channel field). If all of the fields are constant after boot, or after a certain point post-boot, then it should be enough to log the system profile and hour index at each reboot.",
+      "parentUuid": "91efd137_b2805ceb",
+      "revId": "53388391f2dbfccf079b5ea15483dd3065211047",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
