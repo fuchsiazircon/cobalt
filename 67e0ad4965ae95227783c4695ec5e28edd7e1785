@@ -88,6 +88,29 @@
     },
     {
       "key": {
+        "uuid": "aafcb726_08b49b54",
+        "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-08-20T22:57:40Z",
+      "side": 1,
+      "message": "Can we add a similar function that takes in epsilon values (and maybe sparsity) directly rather than pulling from the report. Immediately this will be used to display error estimates for all possible values.",
+      "range": {
+        "startLine": 181,
+        "startChar": 38,
+        "endLine": 181,
+        "endChar": 62
+      },
+      "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4350aec2_6d35b52b",
         "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params_test.go",
         "patchSetId": 1
