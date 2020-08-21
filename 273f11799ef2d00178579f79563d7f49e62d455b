@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd4df56a_a24d62cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-21T00:05:41Z",
+      "side": 1,
+      "message": "Uploaded one more patch set with some trivial renames and an include. ptaql and submit if everything looks good to you.",
+      "revId": "273f11799ef2d00178579f79563d7f49e62d455b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
