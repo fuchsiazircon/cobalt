@@ -56,6 +56,30 @@
       "revId": "0b2cfa22eb47e0ba6b7166124244503cf114a97f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8a2aae_7f6e7804",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-21T00:02:23Z",
+      "side": 1,
+      "message": "I didn\u0027t know about that, thanks. Done",
+      "parentUuid": "6a9066f3_6d245df3",
+      "range": {
+        "startLine": 901,
+        "startChar": 46,
+        "endLine": 901,
+        "endChar": 49
+      },
+      "revId": "0b2cfa22eb47e0ba6b7166124244503cf114a97f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
