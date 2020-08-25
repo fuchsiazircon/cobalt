@@ -10,26 +10,53 @@
 
 namespace cobalt::local_aggregation {
 
-class SumAndCountAggregationProcedureTest : public testing::TestAggregationProcedure {};
+class SumAndCountAggregationProcedureTest : public testing::TestAggregationProcedure {
+ protected:
+  void SetUp() override {
+    project_context_factory_ =
+        logger::ProjectContextFactory::CreateFromCobaltRegistryBase64(kCobaltRegistryBase64);
+
+    project_context_ = GetProjectContext();
+  }
+
+  std::unique_ptr<logger::ProjectContext> GetProjectContext() {
+    return project_context_factory_->NewProjectContext(kCustomerId, kProjectId);
+  }
+
+  MetricDefinition GetMetricDef(uint32_t metric_id) {
+    return *project_context_->GetMetric(metric_id);
+  }
+
+ private:
+  std::unique_ptr<logger::ProjectContextFactory> project_context_factory_;
+  std::unique_ptr<logger::ProjectContext> project_context_;
+};
 
 TEST_F(SumAndCountAggregationProcedureTest, UpdateAggregateWorks) {
+  uint32_t metric_id = kIntegerMetricMetricId;
   std::unique_ptr<AggregationProcedure> procedure =
-      GetProcedureFor(kIntegerMetricMetricId, kIntegerMetricFleetwideMeansReportReportIndex);
+      GetProcedureFor(metric_id, kIntegerMetricFleetwideMeansReportReportIndex);
 
   ReportAggregate aggregate;
   const uint32_t kNumEventCodes = 100;
+  ASSERT_GE(GetMetricDef(metric_id).event_code_buffer_max(), kNumEventCodes);
+
   const int64_t kValue = 42;
   const uint32_t kHourId = 1;
   AddIntegerEvents(kNumEventCodes, kValue, kHourId, procedure.get(), &aggregate);
   ASSERT_EQ(aggregate.hourly().by_hour_id().at(kHourId).by_event_code_size(), kNumEventCodes);
+  ASSERT_EQ(aggregate.hourly().by_hour_id().at(kHourId).event_vectors_size(), kNumEventCodes);
 }
 
 TEST_F(SumAndCountAggregationProcedureTest, GenerateObservationWorks) {
+  uint32_t metric_id = kIntegerMetricMetricId;
   std::unique_ptr<AggregationProcedure> procedure =
-      GetProcedureFor(kIntegerMetricMetricId, kIntegerMetricFleetwideMeansReportReportIndex);
+      GetProcedureFor(metric_id, kIntegerMetricFleetwideMeansReportReportIndex);
 
   ReportAggregate aggregate;
   const uint32_t kNumEventCodes = 10;
+  ASSERT_GE(GetMetricDef(metric_id).event_code_buffer_max(), kNumEventCodes);
+
   const int64_t kValue = 42;
   const uint32_t kEndHourId = 11;
   for (int hour_id = 1; hour_id <= kEndHourId; hour_id += 2) {

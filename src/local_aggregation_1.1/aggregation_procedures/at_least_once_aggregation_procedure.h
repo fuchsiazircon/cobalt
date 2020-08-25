@@ -5,6 +5,9 @@
 #ifndef COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURES_AT_LEAST_ONCE_AGGREGATION_PROCEDURE_H_
 #define COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURES_AT_LEAST_ONCE_AGGREGATION_PROCEDURE_H_
 
+#include <set>
+#include <vector>
+
 #include "src/lib/statusor/statusor.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
 
@@ -21,7 +24,8 @@ class AtLeastOnceAggregationProcedure : public AggregationProcedure {
   [[nodiscard]] bool IsDaily() const override { return true; }
 
   lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateSingleObservation(
-      const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> &aggregates) override;
+      const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> &aggregates,
+      const std::set<uint32_t> &event_vectors) override;
 };
 
 }  // namespace cobalt::local_aggregation

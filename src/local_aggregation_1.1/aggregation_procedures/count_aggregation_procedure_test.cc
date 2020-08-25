@@ -12,25 +12,51 @@
 
 namespace cobalt::local_aggregation {
 
-class CountAggregationProcedureTest : public testing::TestAggregationProcedure {};
+class CountAggregationProcedureTest : public testing::TestAggregationProcedure {
+ protected:
+  void SetUp() override {
+    project_context_factory_ =
+        logger::ProjectContextFactory::CreateFromCobaltRegistryBase64(kCobaltRegistryBase64);
+
+    project_context_ = GetProjectContext();
+  }
+
+  std::unique_ptr<logger::ProjectContext> GetProjectContext() {
+    return project_context_factory_->NewProjectContext(kCustomerId, kProjectId);
+  }
+
+  MetricDefinition GetMetricDef(uint32_t metric_id) {
+    return *project_context_->GetMetric(metric_id);
+  }
+
+ private:
+  std::unique_ptr<logger::ProjectContextFactory> project_context_factory_;
+  std::unique_ptr<logger::ProjectContext> project_context_;
+};
 
 TEST_F(CountAggregationProcedureTest, UpdateAggregateWorks) {
-  auto procedure = GetProcedureFor(kOccurrenceMetricMetricId,
-                                   kOccurrenceMetricFleetwideOccurrenceCountsReportReportIndex);
+  uint32_t metric_id = kOccurrenceMetricMetricId;
+  auto procedure =
+      GetProcedureFor(metric_id, kOccurrenceMetricFleetwideOccurrenceCountsReportReportIndex);
 
   ReportAggregate aggregate;
-  const uint32_t kNumEventCodes = 100;
   const uint32_t kHourId = 1;
+  const uint32_t kNumEventCodes = 100;
+
   AddOccurrenceEvents(kNumEventCodes, kHourId, procedure.get(), &aggregate);
   ASSERT_EQ(aggregate.hourly().by_hour_id().at(kHourId).by_event_code_size(), kNumEventCodes);
+  ASSERT_EQ(aggregate.hourly().by_hour_id().at(kHourId).event_vectors_size(), kNumEventCodes);
 }
 
 TEST_F(CountAggregationProcedureTest, GenerateObservationWorks) {
-  auto procedure = GetProcedureFor(kOccurrenceMetricMetricId,
-                                   kOccurrenceMetricFleetwideOccurrenceCountsReportReportIndex);
+  uint32_t metric_id = kOccurrenceMetricMetricId;
+  auto procedure =
+      GetProcedureFor(metric_id, kOccurrenceMetricFleetwideOccurrenceCountsReportReportIndex);
 
   ReportAggregate aggregate;
   const uint32_t kNumEventCodes = 10;
+  ASSERT_GE(GetMetricDef(metric_id).event_code_buffer_max(), kNumEventCodes);
+
   const uint32_t kEndHourId = 11;
   for (auto hour_id = 1; hour_id <= kEndHourId; hour_id += 2) {
     AddOccurrenceEvents(kNumEventCodes, hour_id, procedure.get(), &aggregate);
