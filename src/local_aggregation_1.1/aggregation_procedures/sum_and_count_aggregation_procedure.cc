@@ -27,15 +27,19 @@ void SumAndCountAggregationProcedure::UpdateEventCodeAggregate(
 }
 
 lib::statusor::StatusOr<std::unique_ptr<Observation>>
-SumAndCountAggregationProcedure::GenerateHourlyObservation(const logger::Encoder* encoder,
-                                                           EventCodeAggregate* aggregate) {
+SumAndCountAggregationProcedure::GenerateHourlyObservation(
+    const logger::Encoder* encoder, EventCodeAggregate* aggregate,
+    const std::set<uint32_t>& event_vectors) {
   std::vector<std::tuple<std::vector<uint32_t>, int64_t, uint32_t>> data;
-  data.reserve(aggregate->by_event_code_size());
+  data.reserve(event_vectors.size());
 
-  for (auto [packed_event_codes, event_code_data] : aggregate->by_event_code()) {
-    data.emplace_back(std::make_tuple(config::UnpackEventCodes(packed_event_codes),
-                                      event_code_data.sum_and_count().sum(),
-                                      event_code_data.sum_and_count().count()));
+  for (const auto& event_vector : event_vectors) {
+    if (const auto& it = aggregate->by_event_code().find(event_vector);
+        it != aggregate->by_event_code().end()) {
+      data.emplace_back(std::make_tuple(config::UnpackEventCodes(event_vector),
+                                        it->second.sum_and_count().sum(),
+                                        it->second.sum_and_count().count()));
+    }
   }
 
   return encoder->EncodeSumAndCountObservation(data);

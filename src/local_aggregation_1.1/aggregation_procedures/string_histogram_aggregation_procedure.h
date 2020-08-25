@@ -22,7 +22,8 @@ class StringHistogramAggregationProcedure : public HourlyAggregationProcedure {
                                 EventCodeAggregate *aggregate) override;
 
   lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateHourlyObservation(
-      const logger::Encoder *encoder, EventCodeAggregate *aggregates) override;
+      const logger::Encoder *encoder, EventCodeAggregate *aggregates,
+      const std::set<uint32_t> &event_vectors) override;
 
   [[nodiscard]] std::string DebugString() const override;
 

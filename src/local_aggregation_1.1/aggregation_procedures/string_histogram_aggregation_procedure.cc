@@ -40,12 +40,16 @@ void StringHistogramAggregationProcedure::UpdateEventCodeAggregate(
 }
 
 lib::statusor::StatusOr<std::unique_ptr<Observation>>
-StringHistogramAggregationProcedure::GenerateHourlyObservation(const logger::Encoder *encoder,
-                                                               EventCodeAggregate *aggregate) {
+StringHistogramAggregationProcedure::GenerateHourlyObservation(
+    const logger::Encoder *encoder, EventCodeAggregate *aggregate,
+    const std::set<uint32_t> &event_vectors) {
   std::vector<std::tuple<std::vector<uint32_t>, std::vector<std::tuple<uint32_t, int64_t>>>> data;
-  data.reserve(aggregate->by_event_code_size());
+  data.reserve(event_vectors.size());
 
   for (const auto &[packed_event_codes, metric_aggregate] : aggregate->by_event_code()) {
+    if (!event_vectors.count(packed_event_codes)) {
+      continue;
+    }
     const StringHistogram &histogram = metric_aggregate.string_histogram();
     std::vector<uint32_t> event_codes = config::UnpackEventCodes(packed_event_codes);
     std::vector<std::tuple<uint32_t, int64_t>> event_code_histogram;

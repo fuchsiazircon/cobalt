@@ -22,15 +22,28 @@ class TestAggregationProcedure : public ::testing::Test {
         logger::ProjectContextFactory::CreateFromCobaltRegistryBase64(kCobaltRegistryBase64);
   }
 
+  std::unique_ptr<logger::ProjectContext> GetProjectContext() {
+    return global_project_context_factory_->NewProjectContext(kCustomerId, kProjectId);
+  }
+
+  MetricDefinition GetMetricDef(uint32_t metric_id) {
+    auto project_context =
+        global_project_context_factory_->NewProjectContext(kCustomerId, kProjectId);
+    return *project_context->GetMetric(metric_id);
+  }
+
+  ReportDefinition GetReportDef(uint32_t metric_id, uint32_t report_index) {
+    return GetMetricDef(metric_id).reports(report_index);
+  }
+
   std::unique_ptr<AggregationProcedure> GetProcedureFor(uint32_t metric_id, uint32_t report_index) {
     current_metric_id_ = metric_id;
     current_report_index_ = report_index;
 
-    auto project = global_project_context_factory_->NewProjectContext(kCustomerId, kProjectId);
-    const auto* metric = project->GetMetric(current_metric_id_);
-    auto report = metric->reports(current_report_index_);
+    const auto metric = GetMetricDef(current_metric_id_);
+    auto report = metric.reports(current_report_index_);
 
-    return AggregationProcedure::Get(*metric, report);
+    return AggregationProcedure::Get(metric, report);
   }
 
   logger::EventRecord MakeEventRecord(AggregationProcedure::TimeInfo time_info) {
