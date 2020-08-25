@@ -5,6 +5,10 @@
 #ifndef COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURES_NUMERIC_STAT_AGGREGATION_PROCEDURE_H_
 #define COBALT_SRC_LOCAL_AGGREGATION_1_1_AGGREGATION_PROCEDURES_NUMERIC_STAT_AGGREGATION_PROCEDURE_H_
 
+#include <memory>
+#include <set>
+#include <vector>
+
 #include "src/lib/statusor/statusor.h"
 #include "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h"
 #include "src/logger/event_record.h"
@@ -27,7 +31,8 @@ class NumericStatAggregationProcedure : public AggregationProcedure {
   [[nodiscard]] bool IsDaily() const override;
 
   lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateSingleObservation(
-      const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> &aggregates) override;
+      const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> &aggregates,
+      const std::set<uint32_t> &event_vectors) override;
 
  protected:
   virtual void UpdateAggregateData(int64_t value, AggregateData *aggregate_data) = 0;
