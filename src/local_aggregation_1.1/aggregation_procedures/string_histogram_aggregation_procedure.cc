@@ -33,7 +33,7 @@ void StringHistogramAggregationProcedure::UpdateEventCodeAggregate(
   }
 
   if (aggregate->string_hashes_size() < string_buffer_max_) {
-    // Add new entry
+    // Add new entryg
     (*histogram->mutable_histogram())[aggregate->string_hashes_size()] += 1;
     aggregate->add_string_hashes(bytes);
   }
