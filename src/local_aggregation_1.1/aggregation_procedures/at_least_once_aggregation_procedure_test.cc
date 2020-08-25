@@ -77,6 +77,7 @@ TEST_F(AtLeastOnceAggregationProcedureTest, UpdateAggregate1DayReport) {
 
   ReportAggregate aggregate;
   uint32_t kNumEventCodes = 100;
+  ASSERT_GE(GetMetricDef(metric_id).event_code_buffer_max(), kNumEventCodes);
 
   for (uint32_t i = 1; i <= kNumEventCodes; i++) {
     event->set_event_code(0, i);
@@ -84,10 +85,11 @@ TEST_F(AtLeastOnceAggregationProcedureTest, UpdateAggregate1DayReport) {
       procedure->UpdateAggregate(record, &aggregate);
     }
     ASSERT_EQ(aggregate.daily().by_day_index().count(kDayIndex), 1u);
-    ASSERT_EQ(aggregate.daily().by_day_index().at(kDayIndex).by_event_code().count(i), 1u);
+    ASSERT_EQ(aggregate.daily().by_day_index().at(kDayIndex).event_vectors(i - 1), i);
     ASSERT_TRUE(
         aggregate.daily().by_day_index().at(kDayIndex).by_event_code().at(i).at_least_once());
   }
+  ASSERT_EQ(aggregate.daily().by_day_index().at(kDayIndex).event_vectors_size(), kNumEventCodes);
 }
 
 TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation1DayReport) {
@@ -101,10 +103,13 @@ TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation1DayReport) {
 
   ReportAggregate report_aggregate;
   const uint32_t kNumEventCodes = 100;
+  ASSERT_GE(GetMetricDef(metric_id).event_code_buffer_max(), kNumEventCodes);
+
   for (uint32_t i = 0; i < kNumEventCodes; i++) {
     (*(*report_aggregate.mutable_daily()->mutable_by_day_index())[kDayIndex]
           .mutable_by_event_code())[i]
         .set_at_least_once(true);
+    (*report_aggregate.mutable_daily()->mutable_by_day_index())[kDayIndex].add_event_vectors(i);
   }
 
   auto encoder = GetEncoder();
@@ -142,10 +147,13 @@ TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation7DaysReport) {
 
   ReportAggregate report_aggregate;
   const uint32_t kNumEventCodes = 7;
+  ASSERT_GE(GetMetricDef(metric_id).event_code_buffer_max(), kNumEventCodes);
+
   for (uint32_t i = 0; i < kNumEventCodes; i++) {
-    (*(*report_aggregate.mutable_daily()->mutable_by_day_index())[kDayIndex - i]
+    (*(*report_aggregate.mutable_daily()->mutable_by_day_index())[kDayIndex]
           .mutable_by_event_code())[i]
         .set_at_least_once(true);
+    (*report_aggregate.mutable_daily()->mutable_by_day_index())[kDayIndex].add_event_vectors(i);
   }
 
   logger::Encoder encoder = GetEncoder();
@@ -184,12 +192,14 @@ TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation7DaysReportSomeDa
   const uint32_t kDayIndex = 10000;
   AggregationProcedure::TimeInfo time_info;
   time_info.day_index = kDayIndex;
+  ASSERT_GE(GetMetricDef(metric_id).event_code_buffer_max(), 1);
 
   ReportAggregate report_aggregate;
 
   (*(*report_aggregate.mutable_daily()->mutable_by_day_index())[kDayIndex]
         .mutable_by_event_code())[1]
       .set_at_least_once(true);
+  (*report_aggregate.mutable_daily()->mutable_by_day_index())[kDayIndex].add_event_vectors(1);
 
   logger::Encoder encoder = GetEncoder();
   auto status_or_observation =

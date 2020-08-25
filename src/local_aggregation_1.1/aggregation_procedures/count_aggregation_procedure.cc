@@ -24,13 +24,17 @@ void CountAggregationProcedure::UpdateEventCodeAggregate(const logger::EventReco
 
 lib::statusor::StatusOr<std::unique_ptr<Observation>>
 CountAggregationProcedure::GenerateHourlyObservation(const logger::Encoder *encoder,
-                                                     EventCodeAggregate *aggregate) {
+                                                     EventCodeAggregate *aggregate,
+                                                     const std::set<uint32_t> &event_vectors) {
   std::vector<std::tuple<std::vector<uint32_t>, int64_t>> data;
-  data.reserve(aggregate->by_event_code_size());
+  data.reserve(event_vectors.size());
 
-  for (const auto &event_code : aggregate->by_event_code()) {
-    data.emplace_back(
-        std::make_tuple(config::UnpackEventCodes(event_code.first), event_code.second.count()));
+  for (const auto &event_vector : event_vectors) {
+    if (const auto &it = aggregate->by_event_code().find(event_vector);
+        it != aggregate->by_event_code().end()) {
+      data.emplace_back(
+          std::make_tuple(config::UnpackEventCodes(event_vector), it->second.count()));
+    }
   }
 
   return encoder->EncodeIntegerObservation(data);
