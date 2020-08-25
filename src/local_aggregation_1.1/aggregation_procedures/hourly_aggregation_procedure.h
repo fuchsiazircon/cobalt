@@ -17,13 +17,15 @@ class HourlyAggregationProcedure : public AggregationProcedure {
       : AggregationProcedure(metric, report) {}
 
   lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateSingleObservation(
-      const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> &aggregates) final;
+      const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> &aggregates,
+      const std::set<uint32_t> &event_vectors) final;
 
   [[nodiscard]] bool IsDaily() const final { return false; }
 
  protected:
   virtual lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateHourlyObservation(
-      const logger::Encoder *encoder, EventCodeAggregate *aggregates) = 0;
+      const logger::Encoder *encoder, EventCodeAggregate *aggregates,
+      const std::set<uint32_t> &event_vectors) = 0;
 };
 
 }  // namespace cobalt::local_aggregation
