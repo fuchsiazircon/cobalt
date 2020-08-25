@@ -17,6 +17,7 @@
 #include "src/local_aggregation_1.1/local_aggregation.pb.h"
 #include "src/logging.h"
 #include "src/registry/metric_definition.pb.h"
+#include "src/registry/packed_event_codes.h"
 #include "src/registry/report_definition.pb.h"
 
 namespace cobalt::local_aggregation {
@@ -69,7 +70,9 @@ std::unique_ptr<AggregationProcedure> AggregationProcedure::Get(const MetricDefi
 
 AggregationProcedure::AggregationProcedure(const MetricDefinition &metric,
                                            const ReportDefinition &report)
-    : metric_type_(metric.metric_type()), report_type_(report.report_type()) {
+    : event_code_buffer_max_(metric.event_code_buffer_max()),
+      metric_type_(metric.metric_type()),
+      report_type_(report.report_type()) {
   // TODO(fxbug.dev/53691): Switch when local_aggregation_period has been switched to
   // OnDeviceAggregationWindow.
   window_.set_days(static_cast<AggregationDays>(report.local_aggregation_period()));
@@ -108,6 +111,39 @@ bool AggregationProcedure::IsValidEventType(Event::TypeCase type) const {
   }
 }
 
+bool AggregationProcedure::PrepareEventCodeAggregate(const logger::EventRecord &event_record,
+                                                     EventCodeAggregate *aggregate) const {
+  ::google::protobuf::RepeatedField<::google::protobuf::uint32> event_vector;
+
+  switch (metric_type_) {
+    case MetricDefinition::OCCURRENCE:
+      event_vector = event_record.event()->occurrence_event().event_code();
+      break;
+    case MetricDefinition::INTEGER:
+      event_vector = event_record.event()->integer_event().event_code();
+      break;
+    case MetricDefinition::INTEGER_HISTOGRAM:
+      event_vector = event_record.event()->integer_histogram_event().event_code();
+      break;
+    case MetricDefinition::STRING:
+      event_vector = event_record.event()->string_event().event_code();
+      break;
+    default:
+      LOG(ERROR) << DebugString() << ": Metric of type " << metric_type_
+                 << " does not appear to be a cobalt 1.1 metric";
+      return false;
+  }
+
+  if (aggregate->by_event_code().count(::cobalt::config::PackEventCodes(event_vector))) {
+    return true;
+  } else if (aggregate->by_event_code_size() < event_code_buffer_max_) {
+    aggregate->add_event_vectors(::cobalt::config::PackEventCodes(event_vector));
+    return true;
+  } else {
+    return false;
+  }
+}
+
 void AggregationProcedure::UpdateAggregate(const logger::EventRecord &event_record,
                                            ReportAggregate *aggregate) {
   if (!IsValidEventType(event_record.event()->type_case())) {
@@ -123,7 +159,9 @@ void AggregationProcedure::UpdateAggregate(const logger::EventRecord &event_reco
     event_code_aggregate = GetEventCodeAggregate(event_record.event()->hour_id(), aggregate);
   }
 
-  UpdateEventCodeAggregate(event_record, event_code_aggregate);
+  if (PrepareEventCodeAggregate(event_record, event_code_aggregate)) {
+    UpdateEventCodeAggregate(event_record, event_code_aggregate);
+  }
 }
 
 lib::statusor::StatusOr<std::unique_ptr<Observation>> AggregationProcedure::GenerateObservation(
@@ -143,7 +181,9 @@ lib::statusor::StatusOr<std::unique_ptr<Observation>> AggregationProcedure::Gene
     aggregates.push_back(GetEventCodeAggregate(time_info.hour_id, aggregate));
   }
 
-  CB_ASSIGN_OR_RETURN(auto observation, GenerateSingleObservation(encoder, aggregates));
+  CB_ASSIGN_OR_RETURN(
+      auto observation,
+      GenerateSingleObservation(encoder, aggregates, GetEventVectorsForObservation(aggregates)));
 
   // Clean up aggregates that will never be used again.
   if (IsDaily()) {
@@ -171,6 +211,20 @@ lib::statusor::StatusOr<std::unique_ptr<Observation>> AggregationProcedure::Gene
   }
 
   return observation;
+}
+
+std::set<uint32_t> AggregationProcedure::GetEventVectorsForObservation(
+    const std::vector<EventCodeAggregate *> &aggregates) const {
+  std::set<uint32_t> event_vectors_for_obs;
+  for (const auto &aggregate : aggregates) {
+    for (const uint32_t event_vector : aggregate->event_vectors()) {
+      if (event_vectors_for_obs.size() == event_code_buffer_max_) {
+        break;
+      }
+      event_vectors_for_obs.insert(event_vector);
+    }
+  }
+  return event_vectors_for_obs;
 }
 
 }  // namespace cobalt::local_aggregation

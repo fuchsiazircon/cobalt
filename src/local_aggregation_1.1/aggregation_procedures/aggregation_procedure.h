@@ -132,6 +132,7 @@ class AggregationProcedure {
   //
   // |encoder|: An instance of logger::Encoder that should be used to encode the observations.
   // |aggregates|: A list of mutable references to EventCodeAggregate objects.
+  // |event_vectors|: The event vectors which should be included in the observation.
   //
   // Note: This function should maintain only the minimum amount of data required to generate future
   // observations. If the ReportAggregate contains data points that cannot be useful for any future
@@ -140,13 +141,23 @@ class AggregationProcedure {
   // earlier hour_id or day_index will never be passed and the data associated with that can be
   // deleted.
   virtual lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateSingleObservation(
-      const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> &aggregates) = 0;
+      const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> &aggregates,
+      const std::set<uint32_t> &event_vectors) = 0;
 
   ReportDefinition::ReportType report_type() const { return report_type_; }
   MetricDefinition::MetricType metric_type() const { return metric_type_; }
 
+  // Returns a pointer to the EventCodeAggregate for the current time window (daily or hourly,
+  // depending on the report for which |event_record| was logged).
   EventCodeAggregate *GetEventCodeAggregate(const logger::EventRecord &event_record,
                                             ReportAggregate *aggregate) const;
+
+  // Returns a set containing the first |event_code_buffer_max_| packed event vectors which were
+  // logged for |aggregates|. The |aggregates| should be ordered from earliest to latest.
+  std::set<uint32_t> GetEventVectorsForObservation(
+      const std::vector<EventCodeAggregate *> &aggregates) const;
+
+  uint32_t event_code_buffer_max_;
 
  private:
   // Returns a mutable reference to the EventCodeAggregate associated with the given time specifier.
@@ -154,6 +165,9 @@ class AggregationProcedure {
   // |time|: Either a day_index (for daily metrics) or an hour_id (for hourly metrics)
   // |aggregate|: A mutable reference to a ReportAggregate object.
   EventCodeAggregate *GetEventCodeAggregate(uint32_t time, ReportAggregate *aggregate) const;
+
+  bool PrepareEventCodeAggregate(const logger::EventRecord &event_record,
+                                 EventCodeAggregate *aggregate) const;
 
   OnDeviceAggregationWindow window_;
   MetricDefinition::MetricType metric_type_;
@@ -173,7 +187,8 @@ class UnimplementedAggregationProcedure : public AggregationProcedure {
 
   lib::statusor::StatusOr<std::unique_ptr<Observation>> GenerateSingleObservation(
       const logger::Encoder * /* encoder */,
-      const std::vector<EventCodeAggregate *> & /* aggregates */) override {
+      const std::vector<EventCodeAggregate *> & /* aggregates */,
+      const std::set<uint32_t> & /*event_vectors*/) override {
     LOG(ERROR) << "GenerateSingleObservation is UNIMPLEMENTED for " << DebugString();
 
     return util::Status::CANCELLED;

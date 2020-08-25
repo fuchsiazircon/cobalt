@@ -57,13 +57,17 @@ void IntegerHistogramAggregationProcedure::UpdateEventCodeAggregate(
 }
 
 lib::statusor::StatusOr<std::unique_ptr<Observation>>
-IntegerHistogramAggregationProcedure::GenerateHourlyObservation(const logger::Encoder *encoder,
-                                                                EventCodeAggregate *aggregate) {
+IntegerHistogramAggregationProcedure::GenerateHourlyObservation(
+    const logger::Encoder *encoder, EventCodeAggregate *aggregate,
+    const std::set<uint32_t> &event_vectors) {
   std::vector<std::tuple<std::vector<uint32_t>, std::vector<std::tuple<uint32_t, int64_t>>>> data;
-  data.reserve(aggregate->by_event_code_size());
+  data.reserve(event_vectors.size());
 
   for (const auto &[packed_event_codes, event] : aggregate->by_event_code()) {
     std::vector<std::tuple<uint32_t, int64_t>> histogram;
+    if (!event_vectors.count(packed_event_codes)) {
+      continue;
+    }
     for (const auto &[key, value] : event.integer_histogram().histogram()) {
       histogram.emplace_back(std::make_tuple(key, value));
     }
