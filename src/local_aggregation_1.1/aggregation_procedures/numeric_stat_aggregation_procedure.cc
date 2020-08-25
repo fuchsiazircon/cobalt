@@ -68,11 +68,15 @@ void NumericStatAggregationProcedure::UpdateEventCodeAggregate(
 
 lib::statusor::StatusOr<std::unique_ptr<Observation>>
 NumericStatAggregationProcedure::GenerateSingleObservation(
-    const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> &aggregates) {
+    const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> &aggregates,
+    const std::set<uint32_t> &event_vectors) {
   std::map<uint64_t, std::vector<const AggregateData *>> aggregates_by_event_code;
 
   for (const auto *aggregate : aggregates) {
     for (const auto &[packed_event_vector, aggregate] : aggregate->by_event_code()) {
+      if (!event_vectors.count(packed_event_vector)) {
+        continue;
+      }
       aggregates_by_event_code[packed_event_vector].push_back(&aggregate);
     }
   }
