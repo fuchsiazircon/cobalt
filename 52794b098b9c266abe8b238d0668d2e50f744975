@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab15151c_2b30523c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-26T02:37:57Z",
+      "side": 1,
+      "message": "Hi Zach, ptal.",
+      "revId": "52794b098b9c266abe8b238d0668d2e50f744975",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
