@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce9b5fed_21bfab69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-26T02:43:05Z",
+      "side": 1,
+      "message": "Hi Zach, ptal.\n\nI added tests of the new limit to aggregation_procedure_test.cc. For the individual aggregation procedures, I left the tests mostly as is and made sure that the test metrics had event_code_buffer_max set high enough that the original assertions made sense.\n\nI did move some ASSERTs out of test_aggregation_procedure and into individual aggregation\nprocedure tests since they now depend on the MetricDefinition and previous logging.",
+      "revId": "82fbe1571ff83120071c72c6175ca52c164defc1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
