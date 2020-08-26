@@ -12,8 +12,9 @@ namespace cobalt::logger {
 class PrivacyEncoderTest : public testing::Test {
  protected:
   void SetUp() override {
-    auto gen = std::make_unique<TestSecureRandomNumberGenerator>(0);
-    privacy_encoder_ = std::make_unique<PrivacyEncoder>(std::move(gen));
+    auto secure_gen = std::make_unique<TestSecureRandomNumberGenerator>(0);
+    auto gen = std::make_unique<RandomNumberGenerator>(0);
+    privacy_encoder_ = std::make_unique<PrivacyEncoder>(std::move(secure_gen), std::move(gen));
   }
 
   [[nodiscard]] PrivacyEncoder *GetPrivacyEncoder() const { return privacy_encoder_.get(); }
