@@ -16,6 +16,52 @@
       "revId": "20c6abe1ae9a89d314ee4246ed2b759fb57b811a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa47ed76_1e8661f6",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-27T21:47:25Z",
+      "side": 1,
+      "message": "With the change I suggested above, this should take the AggregateData as its second argument. (I think the EventCodeAggregate should still be passed down since it\u0027s needed by the StringHistogramAggregationProcedure)",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 28
+      },
+      "revId": "20c6abe1ae9a89d314ee4246ed2b759fb57b811a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "075efde8_93f23ba4",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-27T21:47:25Z",
+      "side": 1,
+      "message": "What about \u0027SelectEventVectorsForObservation\u0027 which suggests that there\u0027s some heuristic involved.",
+      "range": {
+        "startLine": 195,
+        "startChar": 53,
+        "endLine": 195,
+        "endChar": 82
+      },
+      "revId": "20c6abe1ae9a89d314ee4246ed2b759fb57b811a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
