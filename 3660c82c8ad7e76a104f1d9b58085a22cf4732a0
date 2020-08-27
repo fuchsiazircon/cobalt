@@ -16,6 +16,23 @@
       "revId": "3660c82c8ad7e76a104f1d9b58085a22cf4732a0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0be25a15_788e94da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-27T23:48:08Z",
+      "side": 1,
+      "message": "Won\u0027t we want two (possibly different) values of num_index_points for the sum and the count? I think we do, but I don\u0027t think there\u0027s currently a good way to pass those two values along to the privacy encoder.",
+      "revId": "3660c82c8ad7e76a104f1d9b58085a22cf4732a0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
