@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d190030_48ada68a",
+        "filename": ".gitmodules",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-27T21:07:46Z",
+      "side": 1,
+      "message": "Is this available in the fuchsia repo checkout? How can I tell if this CL will be able to work in fuchsia?",
+      "range": {
+        "startLine": 71,
+        "startChar": 79,
+        "endLine": 71,
+        "endChar": 87
+      },
+      "revId": "ace87a7da387c81766c89ff9bda705ee1d5b065b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "753df33b_98dcc027",
+        "filename": "src/bin/config_parser/src/config_parser/filter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-27T21:07:46Z",
+      "side": 1,
+      "message": "Build failure:\n\nhost_x64/gen/gopaths/config_parser/src/config_parser/filter.go:56:22: undefined: \"github.com/golang/protobuf/descriptor\".MessageDescriptorProto\n\nI think you need to change this line to\n\n\t\"google3/third_party/golang/protobuf/v1/descriptor/descriptor\"\n\nSee cr/327326499.",
+      "range": {
+        "startLine": 9,
+        "startChar": 29,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "ace87a7da387c81766c89ff9bda705ee1d5b065b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03fa9335_cd4be220",
+        "filename": "src/registry/cobalt_registry.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-27T21:07:46Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with this. What does this change do?\n\nWill this succeed when this change rolls into our internal repo?",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "ace87a7da387c81766c89ff9bda705ee1d5b065b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
