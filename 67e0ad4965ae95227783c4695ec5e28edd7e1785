@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "2c5d2d63_3657b833",
+        "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-27T21:52:58Z",
+      "side": 1,
+      "message": "Trying out paramsMapKey here. Does that work? I think it makes it a little clearer that the {epsilon, population, sparsity} tuple is just a means to the end of the {probBitFlip, numIndexPoints} pair.",
+      "parentUuid": "2542b52e_60e3ed51",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b06ddce4_c43bb632",
         "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
         "patchSetId": 1
@@ -88,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "dbb445c5_9cf2f5cd",
+        "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-27T21:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e60a368a_7215a5f1",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 106
+      },
+      "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58cc8113_4e7ea1ef",
         "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
         "patchSetId": 1
@@ -111,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "8edce60a_0d3467f0",
+        "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-27T21:52:58Z",
+      "side": 1,
+      "message": "Changed this to paramsKeyLists (since I switched to using \"params\" only for the computed values).",
+      "parentUuid": "58cc8113_4e7ea1ef",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1429348b_04922b0d",
         "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
         "patchSetId": 1
@@ -131,6 +203,30 @@
       "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cc2397b_44bbfd41",
+        "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-27T21:52:58Z",
+      "side": 1,
+      "message": "Changed to \"PrivacyEncodingParamsCalculator\".",
+      "parentUuid": "1429348b_04922b0d",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -181,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "49434d35_ff4793c4",
+        "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-27T21:52:58Z",
+      "side": 1,
+      "message": "Acknowledged. (What would give us the ability to not read the whole file? Sharding the lookup table by population or another field maybe?)",
+      "parentUuid": "d7e7dc4a_e74074f1",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34d0be8a_9ffb4fb5",
         "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
         "patchSetId": 1
@@ -204,6 +324,30 @@
     },
     {
       "key": {
+        "uuid": "74b38086_d810c817",
+        "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-27T21:52:58Z",
+      "side": 1,
+      "message": "This is now in a privacy_encoding_params package which it sounds like Jared will work in as well, but I made this and some other types \u0026 functions public so that the config parser can use them. I\u0027ll probably update the API a bit as I integrate this with the config parser.",
+      "parentUuid": "34d0be8a_9ffb4fb5",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ef4959f_206ba1d5",
         "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
         "patchSetId": 1
@@ -224,6 +368,30 @@
       "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a871e9cb_d3e257c6",
+        "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-27T21:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ef4959f_206ba1d5",
+      "range": {
+        "startLine": 72,
+        "startChar": 38,
+        "endLine": 72,
+        "endChar": 50
+      },
+      "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -274,6 +442,30 @@
     },
     {
       "key": {
+        "uuid": "19c27278_6b01a0cb",
+        "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-27T21:52:58Z",
+      "side": 1,
+      "message": "I think I prefer (2) from these 3 options, so I left this as is.",
+      "parentUuid": "656151ea_36ff5b17",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 67
+      },
+      "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aafcb726_08b49b54",
         "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
         "patchSetId": 1
@@ -294,6 +486,30 @@
       "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "958ef35d_12ceefbf",
+        "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-27T21:52:58Z",
+      "side": 1,
+      "message": "Done. GetPrivacyEncodingParams now takes an epsilon and a sparsity, and GetPrivacyEncodingParamsForReport is a wrapper around it.",
+      "parentUuid": "aafcb726_08b49b54",
+      "range": {
+        "startLine": 181,
+        "startChar": 38,
+        "endLine": 181,
+        "endChar": 62
+      },
+      "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -320,6 +536,30 @@
     },
     {
       "key": {
+        "uuid": "68b91f96_5a3f3417",
+        "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-27T21:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1228a957_d15357e2",
+      "range": {
+        "startLine": 254,
+        "startChar": 5,
+        "endLine": 254,
+        "endChar": 19
+      },
+      "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4350aec2_6d35b52b",
         "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params_test.go",
         "patchSetId": 1
@@ -331,6 +571,30 @@
       "writtenOn": "2020-08-18T05:14:13Z",
       "side": 1,
       "message": "I\u0027m doing this setup a couple of times in this file. In C++ I would write a small test class with |records| and |constants| as data members; what\u0027s the best way to deduplicate test setup here?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 47
+      },
+      "revId": "67e0ad4965ae95227783c4695ec5e28edd7e1785",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee4e657f_35c947c0",
+        "filename": "src/bin/config_parser/src/config_parser/privacy_encoding_params_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-27T21:52:58Z",
+      "side": 1,
+      "message": "I made these package-global(?) variables, testRecords and testConstants. I\u0027m not sure if this is good practice, so let me know if I should change it.",
+      "parentUuid": "4350aec2_6d35b52b",
       "range": {
         "startLine": 43,
         "startChar": 0,
