@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "0cb50f42_af9cbe8d",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-27T23:34:42Z",
+      "side": 1,
+      "message": "However, I think you do want to implement PrivacyEncoder::MaxIndexForReport in this CL if you want AddNoise to work for the per device integer report types; feel free to do that in a follow-up but maybe change the CL description if you do so.",
+      "parentUuid": "42325e90_4698811b",
+      "range": {
+        "startLine": 158,
+        "startChar": 65,
+        "endLine": 158,
+        "endChar": 95
+      },
+      "revId": "47486bf2b062f428194b27080dc0b428d218545c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4015fd7e_adbd0ec7",
         "filename": "src/logger/privacy_encoder.h",
         "patchSetId": 2
