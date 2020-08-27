@@ -19,6 +19,46 @@
     },
     {
       "key": {
+        "uuid": "6f258952_62575fb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-27T21:47:53Z",
+      "side": 1,
+      "message": "This comment didn\u0027t save for some reason. ",
+      "revId": "20c6abe1ae9a89d314ee4246ed2b759fb57b811a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5dd0f17e_4c3d9c18",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-27T21:47:53Z",
+      "side": 1,
+      "message": "I think this should be \u0027GetAggregateData\u0027 and return a (possibly nullptr) AggregateData *.",
+      "range": {
+        "startLine": 120,
+        "startChar": 27,
+        "endLine": 120,
+        "endChar": 52
+      },
+      "revId": "20c6abe1ae9a89d314ee4246ed2b759fb57b811a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa47ed76_1e8661f6",
         "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.cc",
         "patchSetId": 8
