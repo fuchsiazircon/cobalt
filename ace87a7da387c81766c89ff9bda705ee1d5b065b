@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "9c5cfdec_11f6964c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-27T22:59:21Z",
+      "side": 1,
+      "message": "CQ is passing now PTAL.",
+      "revId": "ace87a7da387c81766c89ff9bda705ee1d5b065b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "753df33b_98dcc027",
         "filename": "src/bin/config_parser/src/config_parser/filter.go",
         "patchSetId": 1
