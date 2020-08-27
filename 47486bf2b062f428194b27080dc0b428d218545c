@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "01ca6d4a_ddbf4718",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-27T23:30:21Z",
+      "side": 1,
+      "message": "How about implementing PrivacyEncoder::MaxIndexForReport for these report types in this CL and using that here?",
+      "parentUuid": "87eb24ff_f8ad4a86",
+      "range": {
+        "startLine": 158,
+        "startChar": 65,
+        "endLine": 158,
+        "endChar": 95
+      },
+      "revId": "47486bf2b062f428194b27080dc0b428d218545c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4015fd7e_adbd0ec7",
         "filename": "src/logger/privacy_encoder.h",
         "patchSetId": 2
