@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c45d3efc_084eecc5",
+        "filename": ".gitmodules",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-27T21:39:39Z",
+      "side": 1,
+      "message": "It is, and there is a CL to update it to the correct version. Once that version is up-to-date cobalt-x64-rel-build_only should build.",
+      "parentUuid": "0d190030_48ada68a",
+      "range": {
+        "startLine": 71,
+        "startChar": 79,
+        "endLine": 71,
+        "endChar": 87
+      },
+      "revId": "ace87a7da387c81766c89ff9bda705ee1d5b065b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "753df33b_98dcc027",
         "filename": "src/bin/config_parser/src/config_parser/filter.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8ab4aaef_8fac6db3",
+        "filename": "src/bin/config_parser/src/config_parser/filter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-27T21:39:39Z",
+      "side": 1,
+      "message": "This is not google3.\n\nThis depends on an update to the protobuf library in fuchsia.",
+      "parentUuid": "753df33b_98dcc027",
+      "range": {
+        "startLine": 9,
+        "startChar": 29,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "ace87a7da387c81766c89ff9bda705ee1d5b065b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03fa9335_cd4be220",
         "filename": "src/registry/cobalt_registry.proto",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "ace87a7da387c81766c89ff9bda705ee1d5b065b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2090e09d_82e750ee",
+        "filename": "src/registry/cobalt_registry.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-08-27T21:39:39Z",
+      "side": 1,
+      "message": "The protobuf compiler now requires a \"full path\" for the go_package. This is just what the linter suggested. I still need to verify that this will work as expected in fuchsia, but I\u0027m waiting on another CL to merge first.",
+      "parentUuid": "03fa9335_cd4be220",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "ace87a7da387c81766c89ff9bda705ee1d5b065b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
