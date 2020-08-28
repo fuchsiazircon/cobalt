@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6408737_eccef438",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-08-28T02:35:20Z",
+      "side": 1,
+      "message": "Updated based on the changes to fxr/420574, still ready for review.",
+      "revId": "6e0252ce083763fb5a5c60be8607ecb0bf636cca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
