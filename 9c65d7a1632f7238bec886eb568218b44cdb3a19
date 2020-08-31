@@ -88,6 +88,24 @@
       "revId": "9c65d7a1632f7238bec886eb568218b44cdb3a19",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e48ea4a4_95214a5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-08-31T21:57:48Z",
+      "side": 1,
+      "message": "Depending on a combination of luck and skill, I may have the change ready to begin enforcing this Fuchsia-wide later this week. If you can take care of these this week then I don\u0027t mind sitting on this change.",
+      "parentUuid": "47eeb0ee_44145474",
+      "revId": "9c65d7a1632f7238bec886eb568218b44cdb3a19",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
