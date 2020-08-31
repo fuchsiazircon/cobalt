@@ -16,6 +16,24 @@
       "revId": "9c65d7a1632f7238bec886eb568218b44cdb3a19",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cadd842c_55c53f63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-08-31T21:34:41Z",
+      "side": 1,
+      "message": "Thanks for noting this Cameron. That was a blanket statement over third_party, but I realize now it was too broad.\nIf your team is interested in cleaning this up then by all means please do.",
+      "parentUuid": "f09bcebf_ba2c0289",
+      "revId": "9c65d7a1632f7238bec886eb568218b44cdb3a19",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
