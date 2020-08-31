@@ -47,6 +47,7 @@ source_set("count_min") {
     ":hash",
     "$cobalt_root/src:logging",
   ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 source_set("count_min_test") {
@@ -60,6 +61,7 @@ source_set("count_min_test") {
   ]
 
   configs += [ "$cobalt_root:cobalt_config" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 source_set("randomized_response") {
@@ -89,6 +91,7 @@ source_set("randomized_response_test") {
   ]
 
   configs += [ "$cobalt_root:cobalt_config" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 source_set("integer_encoder") {
@@ -104,6 +107,7 @@ source_set("integer_encoder") {
   ]
 
   configs += [ "$cobalt_root:cobalt_config" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 source_set("integer_encoder_test") {
@@ -135,6 +139,7 @@ source_set("histogram_encoder") {
   ]
 
   configs += [ "$cobalt_root:cobalt_config" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 source_set("histogram_encoder_test") {
@@ -151,6 +156,7 @@ source_set("histogram_encoder_test") {
   ]
 
   configs += [ "$cobalt_root:cobalt_config" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 group("tests") {
