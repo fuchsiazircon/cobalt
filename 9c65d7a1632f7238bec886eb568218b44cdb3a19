@@ -70,6 +70,24 @@
       "revId": "9c65d7a1632f7238bec886eb568218b44cdb3a19",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47eeb0ee_44145474",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-31T21:55:54Z",
+      "side": 1,
+      "message": "If it\u0027s easy to fix these I\u0027d rather do that than suppress the warnings. Are you interested in turning this on in Fuchsia very soon? How long could we have to fix these before you need to submit this? If there\u0027s not enough time, I\u0027m okay with this change.",
+      "parentUuid": "cfb4a7da_15daa29e",
+      "revId": "9c65d7a1632f7238bec886eb568218b44cdb3a19",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
