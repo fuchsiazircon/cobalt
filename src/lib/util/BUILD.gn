@@ -37,6 +37,7 @@ source_set("proto_serialization") {
     "//third_party/protobuf/src/google/protobuf/util/delimited_message_util.h",
   ]
   public_deps = [ "//third_party/protobuf:protobuf_lite" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 source_set("encrypted_message_util") {
@@ -114,6 +115,7 @@ static_library("file_util") {
     "//third_party/abseil-cpp/absl/strings",
   ]
   visibility += [ "//src/cobalt/bin/*" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 test("file_util_test") {
@@ -156,6 +158,7 @@ static_library("pem_util") {
     "$cobalt_root/src/lib/crypto_util",
   ]
   visibility += [ "//src/cobalt/bin/*" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 static_library("status") {
@@ -189,6 +192,7 @@ static_library("posix_file_system") {
   configs += [ "$cobalt_root:cobalt_config" ]
   public_deps = [ ":file_system" ]
   visibility += [ "//src/cobalt/bin/*" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 static_library("consistent_proto_store") {
@@ -264,6 +268,7 @@ source_set("hash") {
   ]
   configs += [ "$cobalt_root:cobalt_config" ]
   deps = [ "//third_party/github.com/google/farmhash" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 group("tests") {
