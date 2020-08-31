@@ -52,6 +52,24 @@
       "revId": "9c65d7a1632f7238bec886eb568218b44cdb3a19",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfb4a7da_15daa29e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-08-31T21:48:44Z",
+      "side": 1,
+      "message": "You can change your build/config/BUILD.gn to pass the \"-Wconversion\" cflag by default, then remove the suppression, then address the compiler errors. The errors themselves are fairly self-explanatory.\n\nThis is helpful:\nhttps://gcc.gnu.org/wiki/NewWconversion\n\nAre you ok with this change as is? It\u0027ll keep Cobalt from breaking when I turn on -Wconversion everywhere.",
+      "parentUuid": "cff8326c_9936d03c",
+      "revId": "9c65d7a1632f7238bec886eb568218b44cdb3a19",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
