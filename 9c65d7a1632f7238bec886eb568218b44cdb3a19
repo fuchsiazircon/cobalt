@@ -34,6 +34,24 @@
       "revId": "9c65d7a1632f7238bec886eb568218b44cdb3a19",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cff8326c_9936d03c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-31T21:46:40Z",
+      "side": 1,
+      "message": "Can you point us to some documentation on how we can best address this? How do we turn this on in our build so we can see where the problems are in our code? Do you have any examples of other Fuchsia team\u0027s fixes to these problems that we can learn from?",
+      "parentUuid": "cadd842c_55c53f63",
+      "revId": "9c65d7a1632f7238bec886eb568218b44cdb3a19",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
