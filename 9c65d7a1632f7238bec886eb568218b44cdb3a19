@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f09bcebf_ba2c0289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-08-31T21:33:18Z",
+      "side": 1,
+      "message": "From fxb/58162:\n\n   Wherever there is a dependency on //build/config:Wno-conversion, that\u0027s suppressing potential bugs in C++ code. For third_party code this is fine since we don\u0027t control that code anyway, but for our own code we should fix those issues rather than suppress the warning.\n\nThe code in this repository, while loaded into third_party in the Fuchsia tree, is controlled by members of the Fuchsia team. So should we be fixing these issues instead of suppressing the warning?",
+      "revId": "9c65d7a1632f7238bec886eb568218b44cdb3a19",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
