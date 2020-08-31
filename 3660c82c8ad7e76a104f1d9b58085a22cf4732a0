@@ -33,6 +33,24 @@
       "revId": "3660c82c8ad7e76a104f1d9b58085a22cf4732a0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2eefe5f_1e4fc2a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-08-31T17:22:12Z",
+      "side": 1,
+      "message": "I don\u0027t think so. IIRC, the optimal number of index points is dependent only on the privacy level and the sparsity. Since the sparsity is identical for sum and count, then the number of index points should be the same.",
+      "parentUuid": "0be25a15_788e94da",
+      "revId": "3660c82c8ad7e76a104f1d9b58085a22cf4732a0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
