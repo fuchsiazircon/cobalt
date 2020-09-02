@@ -16,6 +16,24 @@
       "revId": "2459aed6b838f44da912113eb120694f31edb17e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "524674dd_637c4900",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-02T17:43:29Z",
+      "side": 1,
+      "message": "I did that, but I still get lots of build errors due to the third_party code. But all of the errors in the cobalt code are gone.",
+      "parentUuid": "2ad06f51_98b4d205",
+      "revId": "2459aed6b838f44da912113eb120694f31edb17e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
