@@ -113,6 +113,14 @@ config("default_warnings") {
   ]
 }
 
+# TODO(fxb/58162): clean up instances of this outside of third party code.
+config("Wno-conversion") {
+  cflags = [ "-Wno-conversion" ]
+  visibility = [
+    "//third_party/*",
+  ]
+}
+
 config("werror") {
   # ccache, at least in some configurations, caches preprocessed content. This
   # means that by the time the compiler sees it, macros are unrolled. A number
