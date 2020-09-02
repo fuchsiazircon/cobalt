@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "68b2e6f5_d3c8fe7e",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-02T21:50:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01ca0477_8d1f4436",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 88
+      },
+      "revId": "f1d6245d57ca8339feec17056382f14635e0eef1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a5b4843_1cfac4cd",
         "filename": "src/logger/privacy_encoder_test.cc",
         "patchSetId": 4
@@ -62,6 +86,30 @@
       "revId": "f1d6245d57ca8339feec17056382f14635e0eef1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415d7795_21374c50",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-02T21:50:55Z",
+      "side": 1,
+      "message": "I think it\u0027s actually 54. The max event code is 10 which means there are 11 event codes.",
+      "parentUuid": "5a5b4843_1cfac4cd",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 10
+      },
+      "revId": "f1d6245d57ca8339feec17056382f14635e0eef1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
