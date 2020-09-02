@@ -16,6 +16,52 @@
       "revId": "f1d6245d57ca8339feec17056382f14635e0eef1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01ca0477_8d1f4436",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-09-02T19:47:48Z",
+      "side": 1,
+      "message": "I think this should be (GetNumEventVectors(metric_def) * report_def.num_index_points() - 1).",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 88
+      },
+      "revId": "f1d6245d57ca8339feec17056382f14635e0eef1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a5b4843_1cfac4cd",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-09-02T19:47:48Z",
+      "side": 1,
+      "message": "I think this should be 49, so that there are 10 * 5 distinct indices.",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 10
+      },
+      "revId": "f1d6245d57ca8339feec17056382f14635e0eef1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
