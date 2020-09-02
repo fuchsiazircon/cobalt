@@ -110,6 +110,30 @@
       "revId": "f1d6245d57ca8339feec17056382f14635e0eef1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9dfacc6_c6df556e",
+        "filename": "src/logger/privacy_encoder_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-09-02T22:02:08Z",
+      "side": 1,
+      "message": "Yep :) Thanks for adding the comment to the test, too.",
+      "parentUuid": "415d7795_21374c50",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 10
+      },
+      "revId": "f1d6245d57ca8339feec17056382f14635e0eef1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
