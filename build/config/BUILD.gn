@@ -110,6 +110,7 @@ config("default_warnings") {
     "-Wextra",
     "-Wnewline-eof",
     "-Wno-unused-parameter",
+    "-Wconversion",
   ]
 }
 
