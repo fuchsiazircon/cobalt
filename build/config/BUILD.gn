@@ -113,9 +113,12 @@ config("default_warnings") {
   ]
 }
 
-# TODO(fxb/58162): delete once nothing is referencing this.
+# TODO(fxb/58162): clean up instances of this outside of third party code.
 config("Wno-conversion") {
   cflags = [ "-Wno-conversion" ]
+  visibility = [
+    "//third_party/*",
+  ]
 }
 
 config("werror") {
