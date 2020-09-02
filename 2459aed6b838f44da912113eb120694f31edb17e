@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ad06f51_98b4d205",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-09-02T03:52:11Z",
+      "side": 1,
+      "message": "Cool! Good work.\nYou can verify that there are no more issues by adding `-Wconversion` to your cflags and removing any deps on //build/config:Wno-conversion.",
+      "revId": "2459aed6b838f44da912113eb120694f31edb17e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
