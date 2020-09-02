@@ -39,13 +39,13 @@ TEST_F(RapporNoiseTest, PIsOne) {
 // standard deviations of the expected number.
 TEST_F(RapporNoiseTest, NumIndicesChanged) {
   std::vector<uint64_t> indices;
-  int num_trials = 1000;
+  uint64_t num_trials = 1000;
   int total_indices_changed = 0;
 
   uint64_t max_index = 99;
   double p = 0.1;
 
-  for (int i = 0; i < num_trials; i++) {
+  for (uint64_t i = 0; i < num_trials; i++) {
     total_indices_changed += ApplyRapporNoise(indices, max_index, p, GetGenerator()).size();
   }
 
