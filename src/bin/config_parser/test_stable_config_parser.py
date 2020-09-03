@@ -14,10 +14,16 @@ SRC_ROOT_DIR = os.path.abspath(
 OUT_DIR = os.path.abspath(os.path.join(SRC_ROOT_DIR, 'out'))
 CONFIG_PARSER_BIN = os.path.join(OUT_DIR, 'config_parser')
 CONFIG_DIR = os.path.join(SRC_ROOT_DIR, 'third_party', 'cobalt_config')
+EPSILON_FILE = os.path.join(SRC_ROOT_DIR, 'src', 'algorithms', 'privacy', 'data', 'epsilons')
+POPULATION_FILE = os.path.join(SRC_ROOT_DIR, 'src', 'algorithms', 'privacy', 'data', 'population')
+PRIVACY_ENCODING_PARAMS_FILE = os.path.join(SRC_ROOT_DIR, 'src', 'algorithms', 'privacy', 'data',
+                                            'privacy_encoding_params')
 
 
 def main():
-  cmd = [CONFIG_PARSER_BIN, '-config_dir', CONFIG_DIR, '-out_format', 'b64']
+  cmd = [CONFIG_PARSER_BIN, '-config_dir', CONFIG_DIR, '-out_format', 'b64',
+         '-epsilon_file', EPSILON_FILE, '-population_file', POPULATION_FILE,
+         '-privacy_encoding_params_file', PRIVACY_ENCODING_PARAMS_FILE]
   out1 = subprocess.check_output(cmd)
   out2 = subprocess.check_output(cmd)
   if out1 != out2:

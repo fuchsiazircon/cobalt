@@ -82,8 +82,13 @@ func NewPrivacyEncodingParamsCalculator(epsilonPath string, populationPath strin
 	return newPrivacyEncodingParamsCalculatorFromRecords(epsilonRecords, populationRecords, paramRecords)
 }
 
-// Private factory method for creating a PrivacyEncodingParamsCalculator.
-// See the public factory method for the expected format of each record.
+// Alternative public factory method for creating a PrivacyEncodingParamsCalculator in unit tests.
+func NewPrivacyEncodingParamsCalculatorForTesting(epsilonRecords [][]string, populationRecords [][]string, paramRecords [][]string) (calc *PrivacyEncodingParamsCalculator, err error) {
+	return newPrivacyEncodingParamsCalculatorFromRecords(epsilonRecords, populationRecords, paramRecords)
+}
+
+// Private factory method for creating a PrivacyEncodingParamsCalculator from in-memory records.
+// See NewPrivacyEncodingParamsCalculator() for the expected format of each record.
 func newPrivacyEncodingParamsCalculatorFromRecords(epsilonRecords [][]string, populationRecords [][]string, paramRecords [][]string) (calc *PrivacyEncodingParamsCalculator, err error) {
 	epsilons, err := parseEpsilonsFromRecords(epsilonRecords)
 	if err != nil {
