@@ -97,7 +97,10 @@ go_library("privacy_encoding_params") {
   name = target_name
   source_dir = target_name
 
-  sources = [ "privacy_encoding_params.go" ]
+  sources = [
+    "privacy_encoding_params.go",
+    "error_estimator.go",
+  ]
 
   # Add test files
   sources += [ "privacy_encoding_params_test.go" ]
