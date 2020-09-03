@@ -443,9 +443,9 @@ func TestGetBestMappedKey(t *testing.T) {
 }
 
 func TestGetPrivacyEncodingParams(t *testing.T) {
-	calc, err := newPrivacyEncodingParamsCalculatorFromRecords(testEpsilonRecords, testPopulationRecords, testParamRecords)
+	calc, err := NewPrivacyEncodingParamsCalculatorForTesting(testEpsilonRecords, testPopulationRecords, testParamRecords)
 	if err != nil {
-		t.Errorf("newPrivacyEncodingParamsCalculatorFromRecords failed with valid input. Error message: %v", err)
+		t.Errorf("NewPrivacyEncodingParamsCalculatorForTesting failed with valid input. Error message: %v", err)
 	}
 
 	type args struct {
@@ -485,9 +485,9 @@ func TestGetPrivacyEncodingParams(t *testing.T) {
 }
 
 func TestGetPrivacyEncodingParamsForReport(t *testing.T) {
-	calc, err := newPrivacyEncodingParamsCalculatorFromRecords(testEpsilonRecords, testPopulationRecords, testParamRecords)
+	calc, err := NewPrivacyEncodingParamsCalculatorForTesting(testEpsilonRecords, testPopulationRecords, testParamRecords)
 	if err != nil {
-		t.Errorf("newPrivacyEncodingParamsCalculatorFromRecords failed with valid input. Error message: %v", err)
+		t.Errorf("NewPrivacyEncodingParamsCalculatorForTesting failed with valid input. Error message: %v", err)
 	}
 
 	metric := config.MetricDefinition{
