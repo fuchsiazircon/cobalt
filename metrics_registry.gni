@@ -5,6 +5,7 @@
 # Runs the Cobalt registry parser on either the entire (global) registry or
 # the registry for a single project. This has the following effects:
 # - Validates the registry entries
+# - Populates the privacy encoding fields of each Cobalt 1.1 ReportDefinition
 # - Optionally generates source code files in various programming languages
 #   containing definitions of constants that facilitate interacting with
 #   the Cobalt API.
@@ -24,6 +25,14 @@
 #   generate_dart: (default: false) Should we generate a dart library.
 #   generate_rust: (default: false) Should we generate a rust crate.
 #   directories: (default: [//third_party/cobalt_config]) The directories to parse.
+#   epsilon_file: (default: "$cobalt_root/src/algorithms/privacy/data/epsilons")
+#                 A file containing the mapping from PrivacyLevel enum values to
+#                 epsilon values.
+#   population_file: (default: "$cobalt_root/src/algorithms/privacy/data/population")
+#                    A file containing the estimated number of contributing clients.
+#   privacy_encoding_params_file: (default:
+#                 "$cobalt_root/src/algorithms/privacy/data/privacy_encoding_params")
+#                 A file containing precomputed privacy encoding parameters.
 #   allow_empty_output: (default: false) Should we allow the output file to be empty.
 #
 # Note: Other args are forwarded to dart_library when generate_dart is true.
@@ -136,6 +145,25 @@ template("metrics_registry") {
     cobalt_config_dirs = [ "//third_party/cobalt_config" ]
   }
 
+  if (defined(invoker.epsilon_file)) {
+    epsilon_file = invoker.epsilon_file
+  } else {
+    epsilon_file = "$cobalt_root/src/algorithms/privacy/data/epsilons"
+  }
+
+  if (defined(invoker.population_file)) {
+    epsilon_file = invoker.population_file
+  } else {
+    population_file = "$cobalt_root/src/algorithms/privacy/data/population"
+  }
+
+  if (defined(invoker.privacy_encoding_params_file)) {
+    privacy_encoding_params_file = invoker.privacy_encoding_params_file
+  } else {
+    privacy_encoding_params_file =
+        "$cobalt_root/src/algorithms/privacy/data/privacy_encoding_params"
+  }
+
   if (defined(invoker.allow_empty_output)) {
     allow_empty_output = invoker.allow_empty_output
   } else {
@@ -228,6 +256,27 @@ template("metrics_registry") {
           rebase_path(config_dir, root_build_dir),
         ]
       }
+    }
+
+    if (defined(epsilon_file)) {
+      args += [
+        "-epsilon_file",
+        rebase_path(epsilon_file, root_build_dir),
+      ]
+    }
+
+    if (defined(population_file)) {
+      args += [
+        "-population_file",
+        rebase_path(population_file, root_build_dir),
+      ]
+    }
+
+    if (defined(privacy_encoding_params_file)) {
+      args += [
+        "-privacy_encoding_params_file",
+        rebase_path(privacy_encoding_params_file, root_build_dir),
+      ]
     }
 
     if (allow_empty_output) {

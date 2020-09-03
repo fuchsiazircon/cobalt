@@ -28,6 +28,13 @@ import tools.lint_visibility as lint_visibility
 THIS_DIR = os.path.abspath(os.path.dirname(__file__))
 SYSROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, 'sysroot'))
 CONFIG_SUBMODULE_PATH = os.path.join(THIS_DIR, 'third_party', 'cobalt_config')
+EPSILON_PATH = os.path.join(THIS_DIR, 'src', 'algorithms', 'privacy', 'data',
+                            'epsilons')
+POPULATION_PATH = os.path.join(THIS_DIR, 'src', 'algorithms', 'privacy', 'data',
+                               'population')
+PRIVACY_ENCODING_PARAMS_PATH = os.path.join(THIS_DIR, 'src', 'algorithms',
+                                            'privacy', 'data',
+                                            'privacy_encoding_params')
 
 _logger = logging.getLogger()
 _verbose_count = 0
@@ -178,7 +185,10 @@ def _check_config(args):
   if not _check_test_configs(args):
     return
   subprocess.check_call(
-      [config_parser_bin, '-config_dir', args.config_dir, '-check_only'])
+      [config_parser_bin, '-config_dir', args.config_dir, '-check_only',
+       '-epsilon_file', args.epsilon_file, '-population_file',
+       args.population_file, '-privacy_encoding_params_file',
+       args.privacy_encoding_params_file])
 
 
 def _check_test_configs(args):
@@ -530,6 +540,19 @@ def main():
       help='Path to the configuration directory to be checked. Default: %s' %
       CONFIG_SUBMODULE_PATH,
       default=CONFIG_SUBMODULE_PATH)
+  sub_parser.add_argument(
+      '--epsilon_file',
+      help='Path to a file containing a mapping from PrivacyLevel enum values '
+      'to epsilon values. Default: %s' % EPSILON_PATH, default=EPSILON_PATH)
+  sub_parser.add_argument(
+      '--population_file',
+      help='Path to a file containing the estimated number of contributing '
+      'clients. Default: %s' % POPULATION_PATH, default=POPULATION_PATH)
+  sub_parser.add_argument(
+      '--privacy_encoding_params_file',
+      help='Path to a file containing precomputed privacy encoding parameters. '
+      'Default: %s' % PRIVACY_ENCODING_PARAMS_PATH,
+      default=PRIVACY_ENCODING_PARAMS_PATH)
   sub_parser.set_defaults(func=_check_config)
 
   ########################################################
