@@ -52,6 +52,10 @@ func main() {
 		}
 	}
 
+	if err := config_parser.PopulatePrivacyParams(configs); err != nil {
+		glog.Exit(err)
+	}
+
 	// Merge the list of project configs in a single config.CobaltRegistry.
 	c := config_parser.MergeConfigs(configs)
 	filtered := proto.Clone(&c).(*config.CobaltRegistry)

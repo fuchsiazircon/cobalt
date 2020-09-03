@@ -79,12 +79,12 @@ func NewPrivacyEncodingParamsCalculator(epsilonPath string, populationPath strin
 		return calc, err
 	}
 
-	return newPrivacyEncodingParamsCalculatorFromRecords(epsilonRecords, populationRecords, paramRecords)
+	return NewPrivacyEncodingParamsCalculatorFromRecords(epsilonRecords, populationRecords, paramRecords)
 }
 
-// Private factory method for creating a PrivacyEncodingParamsCalculator.
-// See the public factory method for the expected format of each record.
-func newPrivacyEncodingParamsCalculatorFromRecords(epsilonRecords [][]string, populationRecords [][]string, paramRecords [][]string) (calc *PrivacyEncodingParamsCalculator, err error) {
+// Factory method for creating a PrivacyEncodingParamsCalculator in tests.
+// See the factory method NewPrivacyEndoingParamsCalculator() for the expected format of each record.
+func NewPrivacyEncodingParamsCalculatorFromRecords(epsilonRecords [][]string, populationRecords [][]string, paramRecords [][]string) (calc *PrivacyEncodingParamsCalculator, err error) {
 	epsilons, err := parseEpsilonsFromRecords(epsilonRecords)
 	if err != nil {
 		return calc, err
@@ -306,8 +306,8 @@ func getSparsityForReport(metric *config.MetricDefinition, report *config.Report
 	if err != nil {
 		return sparsity, err
 	}
-	
-	return  numEventVectors * numBuckets, nil
+
+	return numEventVectors * numBuckets, nil
 }
 
 // Gets the max number of event vectors which may be included in a contribution for |report|.
@@ -334,7 +334,7 @@ func getNumEventVectorsPerContribution(metric *config.MetricDefinition, report *
 		config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS,
 		config.ReportDefinition_STRING_COUNTS:
 		return metric.EventCodeBufferMax, nil
-	
+
 	default:
 		return numEventVectors, fmt.Errorf("Unsupported ReportType %v", report.ReportType)
 	}
@@ -343,8 +343,8 @@ func getNumEventVectorsPerContribution(metric *config.MetricDefinition, report *
 // Gets the max number of buckets which may be populated in an Observation for |report| for each event vector defined in |metric|.
 // Returns 1 for reports for which a contribution consists of a single integer per event vector.
 func getNumBucketsPerEventVector(metric *config.MetricDefinition, report *config.ReportDefinition) (numBuckets uint64, err error) {
-	var buckets *config.IntegerBuckets;
-	
+	var buckets *config.IntegerBuckets
+
 	switch metric.MetricType {
 	case config.MetricDefinition_OCCURRENCE:
 		return 1, nil
