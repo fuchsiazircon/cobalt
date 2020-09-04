@@ -21,8 +21,6 @@ type PrivacyEncodingParams struct {
 }
 
 // Constants needed in order to map the PrivacyLevel of a report to a PrivacyEncodingParams.
-//
-// TODO(pesk, azani): decide how and where these values will be specified.
 type PrivacyConstants struct {
 	// The target shuffled epsilon corresponding to each Cobalt PrivacyLevel.
 	epsilonForPrivacyLevel map[config.ReportDefinition_PrivacyLevel]float64
@@ -57,6 +55,86 @@ type PrivacyEncodingParamsCalculator struct {
 	mapped paramsKeyLists
 }
 
+// Public factory method for creating a PrivacyConstants from records stored in CSV files.
+//
+// The file at |epsilonPath| should contain records of form {privacyLevel,epsilon} where |privacyLevel| is the
+// enum value of a nontrivial privacy level.
+//
+// The file at |populationPath| should contain just one integer, the estimated population size.
+func NewPrivacyConstants(epsilonPath string, populationPath string) (pc *PrivacyConstants, err error) {
+	epsilonRecords, err := readFromFile(epsilonPath)
+	if err != nil {
+		return pc, err
+	}
+
+	populationRecords, err := readFromFile(populationPath)
+	if err != nil {
+		return pc, err
+	}
+
+	return newPrivacyConstantsFromRecords(epsilonRecords, populationRecords)
+}
+
+// Private factory method for creating a PrivacyConstants from lists |epsilonRecords| and |populationRecords|.
+// |epsilonRecords| should have an element for each nontrivial PrivacyLevel.
+// |populationRecords| should have 1 element of length 1, the estimated population size.
+func newPrivacyConstantsFromRecords(epsilonRecords [][]string, populationRecords [][]string) (pc *PrivacyConstants, err error) {
+	epsilons, err := parseEpsilonsFromRecords(epsilonRecords)
+	if err != nil {
+		return pc, err
+	}
+
+	population, err := parsePopulationFromRecords(populationRecords)
+	if err != nil {
+		return pc, err
+	}
+
+	return &PrivacyConstants{epsilonForPrivacyLevel: epsilons, population: population}, nil
+}
+
+// Parses each record into a key-value pair (privacyLevel, epsilon) and returns a map of the pairs.
+func parseEpsilonsFromRecords(records [][]string) (epsilons map[config.ReportDefinition_PrivacyLevel]float64, err error) {
+	epsilons = make(map[config.ReportDefinition_PrivacyLevel]float64)
+
+	for _, record := range records {
+		if len(record) != 2 {
+			return epsilons, fmt.Errorf("Wrong record size: %d. Expected 2", len(record))
+		}
+
+		privacyLevel, err := strconv.ParseInt(record[0], 10, 32)
+		if err != nil {
+			return epsilons, err
+		}
+
+		epsilon, err := strconv.ParseFloat(record[1], 64)
+		if err != nil {
+			return epsilons, err
+		}
+
+		epsilons[config.ReportDefinition_PrivacyLevel(privacyLevel)] = epsilon
+	}
+
+	return epsilons, nil
+}
+
+// Expects |records| to contain 1 element consisting of 1 integer, the estimated population size.
+func parsePopulationFromRecords(records [][]string) (population uint64, err error) {
+	if len(records) != 1 {
+		return population, fmt.Errorf("Wrong number of records: %d. Expected 1", len(records))
+	}
+
+	if len(records[0]) != 1 {
+		return population, fmt.Errorf("Wrong record size: %d. Expected 1", len(records[0]))
+	}
+
+	population, err = strconv.ParseUint(records[0][0], 10, 64)
+	if err != nil {
+		return population, err
+	}
+
+	return population, nil
+}
+
 // Public factory method for creating a PrivacyEncodingParamsCalculator from records stored in a CSV file at |path|.
 func NewPrivacyEncodingParamsCalculator(pc PrivacyConstants, path string) (calc *PrivacyEncodingParamsCalculator, err error) {
 	records, err := readFromFile(path)
@@ -66,7 +144,7 @@ func NewPrivacyEncodingParamsCalculator(pc PrivacyConstants, path string) (calc 
 	return newPrivacyEncodingParamsCalculatorFromRecords(pc, records)
 }
 
-// Private factory method for creating a PrivacyEncodingParamsCalculator from a string |records|.
+// Private factory method for creating a PrivacyEncodingParamsCalculator from a list |records|.
 func newPrivacyEncodingParamsCalculatorFromRecords(pc PrivacyConstants, records [][]string) (calc *PrivacyEncodingParamsCalculator, err error) {
 	m, lists, err := mapPrivacyEncodingParams(records)
 	if err != nil {
@@ -74,33 +152,6 @@ func newPrivacyEncodingParamsCalculatorFromRecords(pc PrivacyConstants, records 
 	}
 
 	return &PrivacyEncodingParamsCalculator{constants: pc, paramMap: m, mapped: lists}, nil
-}
-
-// Reads in records from a csv file with the following column format:
-//
-// {epsilon, population, sparsity, prob_bit_flip, num_index_points}
-func readFromFile(path string) (records [][]string, err error) {
-	info, err := os.Stat(path)
-	if err != nil {
-		return records, err
-	}
-
-	if !info.Mode().IsRegular() {
-		return records, fmt.Errorf("%v is not a file.", path)
-	}
-
-	f, err := os.Open(path)
-	if err != nil {
-		return records, err
-	}
-
-	file_reader := csv.NewReader(f)
-	records, err = file_reader.ReadAll()
-	if err != nil {
-		return records, err
-	}
-
-	return records, nil
 }
 
 // Parses |records| and returns a lookup table |m| mapping paramsMapKeys to PrivacyEncodingParams.
@@ -133,7 +184,8 @@ func mapPrivacyEncodingParams(records [][]string) (m map[paramsMapKey]PrivacyEnc
 	return m, lists, nil
 }
 
-// Parses a record into a paramsMapKey and a PrivacyEncodingParams.
+// Parses a record into a paramsMapKey and a PrivacyEncodingParams. The expected format of a record is:
+// {epsilon, population, sparsity, prob_bit_flip, num_index_points}
 func parsePrivacyEncodingRecord(record []string) (key paramsMapKey, params PrivacyEncodingParams, err error) {
 	if len(record) != 5 {
 		return key, params, fmt.Errorf("Wrong record size: %d", len(record))
@@ -314,4 +366,29 @@ func (lists *paramsKeyLists) getBestMappedSparsity(sparsity uint64) (mappedSpars
 	} else {
 		return mappedSparsity, fmt.Errorf("Input sparsity %v is outside the valid range", sparsity)
 	}
+}
+
+// Reads in records from a csv file.
+func readFromFile(path string) (records [][]string, err error) {
+	info, err := os.Stat(path)
+	if err != nil {
+		return records, err
+	}
+
+	if !info.Mode().IsRegular() {
+		return records, fmt.Errorf("%v is not a file.", path)
+	}
+
+	f, err := os.Open(path)
+	if err != nil {
+		return records, err
+	}
+
+	file_reader := csv.NewReader(f)
+	records, err = file_reader.ReadAll()
+	if err != nil {
+		return records, err
+	}
+
+	return records, nil
 }
