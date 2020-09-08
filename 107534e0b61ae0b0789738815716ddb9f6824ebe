@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6afbc058_d200dd5b",
+        "filename": "src/bin/config_parser/src/privacy_encoding_params/privacy_encoding_params.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-08T20:49:08Z",
+      "side": 1,
+      "message": "Can you rename this to \"readFromCsvFile\"?",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 17
+      },
+      "revId": "107534e0b61ae0b0789738815716ddb9f6824ebe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
