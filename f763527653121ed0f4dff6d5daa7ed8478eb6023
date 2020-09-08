@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29f472f9_a25af240",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-09-08T17:07:41Z",
+      "side": 1,
+      "message": "Hi Alex, ptal.\n\nJared, FYI this slightly changes the constructor of the PrivacyEncodingParamsCalculator.",
+      "revId": "f763527653121ed0f4dff6d5daa7ed8478eb6023",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
