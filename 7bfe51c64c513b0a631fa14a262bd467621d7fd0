@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b28a8de1_cf2b7237",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-09-08T17:04:25Z",
+      "side": 1,
+      "message": "Hi Alex, ptal. One more CL coming up to make use of these files.",
+      "revId": "7bfe51c64c513b0a631fa14a262bd467621d7fd0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
