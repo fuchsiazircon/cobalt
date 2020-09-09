@@ -16,6 +16,52 @@
       "revId": "9f9322760638c7e2c4917775505c73e1d71ef27c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f01c5e2e_b82feff8",
+        "filename": "cobaltb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-09-09T00:05:27Z",
+      "side": 1,
+      "message": "I actually think these args shouldn\u0027t be needed to run the check_config command (i.e. I think the config parser should cut out before populating the privacy params if the -check_only flag is passed), but that would require some reorganization of config_parser_main and its flags. I can add that to this CL if you think it makes sense to do that now.",
+      "range": {
+        "startLine": 543,
+        "startChar": 2,
+        "endLine": 543,
+        "endChar": 26
+      },
+      "revId": "9f9322760638c7e2c4917775505c73e1d71ef27c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b49f050a_c5f4f0b3",
+        "filename": "src/bin/config_parser/src/config_parser/populate_privacy_params.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-09-09T00:05:27Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure whether to define these flags here or grouped together with the other config_parser flags. Let me know if you have a preference.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 139
+      },
+      "revId": "9f9322760638c7e2c4917775505c73e1d71ef27c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
