@@ -16,6 +16,23 @@
       "revId": "8e176faf39a23352822dce1621d0b333dd6fbeb3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c927fce4_9e43d467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-09-09T01:44:53Z",
+      "side": 1,
+      "message": "LGTM, I\u0027ll modify my CL to match the updated function definition.",
+      "revId": "8e176faf39a23352822dce1621d0b333dd6fbeb3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
