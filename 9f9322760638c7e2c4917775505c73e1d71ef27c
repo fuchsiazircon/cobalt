@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "2bde29af_367acfb5",
+        "filename": "cobaltb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-09T17:45:01Z",
+      "side": 1,
+      "message": "In general, we try to run as much of the config_parser as possible during check_only because people add validation kind of everywhere. So I think we should keep the tradition here.\n\nLooking at all the different files we need now though, I\u0027m wondering if a different approach is warranted. What if we had a single proto that contained both the parameters, the epsilons, etc and read that proto in a single pass?",
+      "parentUuid": "f01c5e2e_b82feff8",
+      "range": {
+        "startLine": 543,
+        "startChar": 2,
+        "endLine": 543,
+        "endChar": 26
+      },
+      "revId": "9f9322760638c7e2c4917775505c73e1d71ef27c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b49f050a_c5f4f0b3",
         "filename": "src/bin/config_parser/src/config_parser/populate_privacy_params.go",
         "patchSetId": 5
