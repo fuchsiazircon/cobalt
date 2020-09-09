@@ -57,6 +57,8 @@ class FakeSystemData : public SystemDataInterface {
 
   void ResetInternalMetrics(logger::LoggerInterface* internal_logger) override{};
 
+  void OnChange(std::function<void()> callback) override{};
+
  private:
   SystemProfile system_profile_;
   std::vector<Experiment> experiments_;

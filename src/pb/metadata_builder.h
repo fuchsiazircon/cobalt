@@ -19,19 +19,20 @@ namespace cobalt {
 
 class MetadataBuilder {
  public:
-  explicit MetadataBuilder(const system_data::SystemDataInterface *system_data,
-                           std::string system_profile_cache_dir, util::FileSystem *fs)
-      : system_data_(system_data), history_store_(std::move(system_profile_cache_dir), fs) {
-    history_store_.Read(&system_profile_history_);
-  }
+  MetadataBuilder(system_data::SystemDataInterface *system_data,
+                  std::string system_profile_cache_dir, util::FileSystem *fs)
+      : MetadataBuilder(system_data, nullptr, std::move(system_profile_cache_dir), fs) {}
+
+  MetadataBuilder(system_data::SystemDataInterface *system_data,
+                  util::ValidatedClockInterface *validated_clock,
+                  std::string system_profile_cache_dir, util::FileSystem *fs);
 
   [[nodiscard]] std::unique_ptr<ObservationMetadata> Build(const logger::MetricRef &metric,
                                                            const ReportDefinition &report,
                                                            uint32_t day_index,
                                                            uint32_t hour_id) const;
 
-  void SnapshotSystemData(MetricDefinition::TimeZonePolicy time_zone, uint32_t day_index,
-                          uint32_t hour_id);
+  void SnapshotSystemData();
 
   void CleanupBefore(uint32_t utc_day_index, uint32_t local_day_index, uint32_t utc_hour_id,
                      uint32_t local_hour_id);
@@ -46,7 +47,9 @@ class MetadataBuilder {
 
   SystemProfileHistory system_profile_history_;
 
-  const system_data::SystemDataInterface *system_data_;
+  system_data::SystemDataInterface *system_data_;
+  std::unique_ptr<util::AlwaysAccurateClock> owned_clock_;
+  util::ValidatedClockInterface *validated_clock_;
   util::ConsistentProtoStore history_store_;
 };
 
