@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "3312ce6e_aea1fd01",
+        "filename": "cobaltb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-09-09T18:29:21Z",
+      "side": 1,
+      "message": "In general, I think it would be good to move in the direction of having the config validator do all of the validation and leaving the \"write\" steps, like writing params and generating source, outside the purview of check_config. (That would make it easier to tell what is going to be allowed in real configs, what is checked if the --skip_validation flag is passed, etc.) But that doesn\u0027t need to happen in this CL.\n\nI agree it\u0027s kind of clunky to require 3 different files here, and I\u0027m definitely thinking of this as an interim solution. I kept them separate because I think they\u0027re likely to be updated at different cadences from each other, and I\u0027d rather make it easy to iterate on each data source independently until we have a better idea of how those updates will work. What do you think?",
+      "parentUuid": "2bde29af_367acfb5",
+      "range": {
+        "startLine": 543,
+        "startChar": 2,
+        "endLine": 543,
+        "endChar": 26
+      },
+      "revId": "9f9322760638c7e2c4917775505c73e1d71ef27c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b49f050a_c5f4f0b3",
         "filename": "src/bin/config_parser/src/config_parser/populate_privacy_params.go",
         "patchSetId": 5
