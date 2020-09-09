@@ -26,6 +26,21 @@ std::optional<const SystemProfile*> GetFirstProfile(
   return std::nullopt;
 }
 
+MetadataBuilder::MetadataBuilder(system_data::SystemDataInterface* system_data,
+                                 util::ValidatedClockInterface* validated_clock,
+                                 std::string system_profile_cache_dir, util::FileSystem* fs)
+    : system_data_(system_data),
+      validated_clock_(validated_clock),
+      history_store_(std::move(system_profile_cache_dir), fs) {
+  system_data_->OnChange([this]() { SnapshotSystemData(); });
+  if (!validated_clock_) {
+    owned_clock_ =
+        std::make_unique<util::AlwaysAccurateClock>(std::make_unique<util::SystemClock>());
+    validated_clock_ = owned_clock_.get();
+  }
+  history_store_.Read(&system_profile_history_);
+}
+
 std::unique_ptr<ObservationMetadata> MetadataBuilder::Build(const logger::MetricRef& metric,
                                                             const ReportDefinition& report,
                                                             uint32_t day_index,
@@ -141,8 +156,12 @@ bool AddProfile(uint32_t index, google::protobuf::Map<uint32_t, SeenProfiles>* m
   return false;
 }
 
-void MetadataBuilder::SnapshotSystemData(MetricDefinition::TimeZonePolicy time_zone,
-                                         uint32_t day_index, uint32_t hour_id) {
+void MetadataBuilder::SnapshotSystemData() {
+  std::optional<std::chrono::system_clock::time_point> now = validated_clock_->now();
+  if (!now) {
+    return;
+  }
+
   SystemProfile profile;
   if (system_data_) {
     profile.CopyFrom(system_data_->system_profile());
