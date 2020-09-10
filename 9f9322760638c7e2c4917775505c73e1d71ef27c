@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "bdfe7bf7_226cca9a",
+        "filename": "cobaltb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-09-10T23:43:00Z",
+      "side": 1,
+      "message": "As discussed offline, removed the \"epsilons\" and \"population\" files and added a function to privacy_encoding_params.go which returns a privacyConstants with hard-coded placeholder values.",
+      "parentUuid": "3312ce6e_aea1fd01",
+      "range": {
+        "startLine": 543,
+        "startChar": 2,
+        "endLine": 543,
+        "endChar": 26
+      },
+      "revId": "9f9322760638c7e2c4917775505c73e1d71ef27c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b49f050a_c5f4f0b3",
         "filename": "src/bin/config_parser/src/config_parser/populate_privacy_params.go",
         "patchSetId": 5

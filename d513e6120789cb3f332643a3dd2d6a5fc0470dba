@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c0d4f1d_6f1d502c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-09-10T23:43:00Z",
+      "side": 1,
+      "message": "Hi Alex, ptal again.\n\nI\u0027ll submit https://fuchsia-review.googlesource.com/c/cobalt-registry/+/425967 first so that the updated config parser will accept the STRING_COUNTS reports in the prober and testapp configs.",
+      "revId": "d513e6120789cb3f332643a3dd2d6a5fc0470dba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
