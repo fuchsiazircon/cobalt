@@ -117,6 +117,30 @@
       "revId": "fdb1b05aed86573773792272dd56128749685131",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd8b038f_a892cb5f",
+        "filename": "src/lib/util/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-09-10T23:30:59Z",
+      "side": 1,
+      "message": "Oh, found it. It\u0027s from logging.h. I\u0027ll fix that.\n\n../../third_party/cobalt/src/lib/util/pem_util.cc:21:5: error: implicit conversion loses integer precision: \u0027int\u0027 to \u0027syslog::LogSeverity\u0027 (aka \u0027signed char\u0027) [-Werror,-Wimplicit-int-conversion]\n../../third_party/cobalt/src/logging.h:22:28: note: expanded from macro \u0027VLOG\u0027",
+      "parentUuid": "9b31dbb1_835d23c1",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 9
+      },
+      "revId": "fdb1b05aed86573773792272dd56128749685131",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
