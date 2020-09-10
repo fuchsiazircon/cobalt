@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2f641b90_4478274c",
+        "filename": "src/lib/util/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-09-10T23:27:32Z",
+      "side": 1,
+      "message": "I could just quote the cflag here directly, would that be ok?\ncflags \u003d [ \"-Wno-conversion\" ]",
+      "parentUuid": "77c79e10_dd9cc6aa",
+      "range": {
+        "startLine": 42,
+        "startChar": 35,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "fdb1b05aed86573773792272dd56128749685131",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7311c95a_34f0665f",
         "filename": "src/lib/util/BUILD.gn",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "fdb1b05aed86573773792272dd56128749685131",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b31dbb1_835d23c1",
+        "filename": "src/lib/util/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-09-10T23:27:32Z",
+      "side": 1,
+      "message": "Couldn\u0027t either! I wonder why my magic script sent this change. Thanks for scrutinizing.",
+      "parentUuid": "7311c95a_34f0665f",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 9
+      },
+      "revId": "fdb1b05aed86573773792272dd56128749685131",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
