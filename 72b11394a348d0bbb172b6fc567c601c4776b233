@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32a4f5c8_1abaaa83",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-10T22:03:03Z",
+      "side": 1,
+      "message": "I think you should provide a constructor.",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 20
+      },
+      "revId": "72b11394a348d0bbb172b6fc567c601c4776b233",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15b0c454_6e9f460f",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-10T22:03:03Z",
+      "side": 1,
+      "message": "What\u0027s the reasoning behind passing those as a single struct rather than 2 params?",
+      "range": {
+        "startLine": 26,
+        "startChar": 101,
+        "endLine": 26,
+        "endChar": 129
+      },
+      "revId": "72b11394a348d0bbb172b6fc567c601c4776b233",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
