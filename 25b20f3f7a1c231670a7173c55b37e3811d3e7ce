@@ -63,6 +63,30 @@
       "revId": "25b20f3f7a1c231670a7173c55b37e3811d3e7ce",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cd9e985_7e03f495",
+        "filename": "src/bin/config_parser/src/privacy_encoding_params/privacy_encoding_params.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-10T22:36:35Z",
+      "side": 1,
+      "message": "I do mean we shouldn\u0027t support string metrics here yet. The support will be something like up to 1 per row in the sketch per string. So we need to know the sketch size here to compute that number.",
+      "parentUuid": "1e2d83c8_c800b607",
+      "range": {
+        "startLine": 370,
+        "startChar": 2,
+        "endLine": 370,
+        "endChar": 44
+      },
+      "revId": "25b20f3f7a1c231670a7173c55b37e3811d3e7ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
