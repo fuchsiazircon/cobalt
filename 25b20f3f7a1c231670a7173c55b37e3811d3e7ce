@@ -16,6 +16,29 @@
       "revId": "25b20f3f7a1c231670a7173c55b37e3811d3e7ce",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f613721b_e5ab8310",
+        "filename": "src/bin/config_parser/src/privacy_encoding_params/privacy_encoding_params.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-10T21:58:50Z",
+      "side": 1,
+      "message": "Can you return an error here, instead? This will depend upon the encoding.",
+      "range": {
+        "startLine": 370,
+        "startChar": 2,
+        "endLine": 370,
+        "endChar": 44
+      },
+      "revId": "25b20f3f7a1c231670a7173c55b37e3811d3e7ce",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
