@@ -62,4 +62,10 @@ util::Status LocalAggregation::GenerateAggregatedObservations(
   return observation_generator_.GenerateObservationsOnce(utc, local);
 }
 
+void LocalAggregation::Disable(bool is_disabled) {
+  LOG(INFO) << "LocalAggregation: " << (is_disabled ? "Disabling" : "Enabling")
+            << " local aggregation.";
+  is_disabled_ = is_disabled;
+}
+
 }  // namespace cobalt::local_aggregation

@@ -54,6 +54,12 @@ void DelayedLocalAggregateStorage::ShutDown() {
 
 void DelayedLocalAggregateStorage::ReadPersistentStore() { proto_store_.Read(&aggregates_); }
 
+void DelayedLocalAggregateStorage::DeleteData() {
+  aggregates_.clear_by_customer_id();
+  state_.lock()->data_modified = true;
+  WaitUntilSave(writeback_frequency_ * 2);
+}
+
 void DelayedLocalAggregateStorage::DeleteOutdatedMetrics() {
   std::vector<std::tuple<uint32_t, uint32_t>> projects_to_delete;
   std::vector<std::tuple<uint32_t, uint32_t, uint32_t>> metrics_to_delete;
@@ -137,6 +143,21 @@ void DelayedLocalAggregateStorage::Run() {
       locked->data_modified = false;
     }
   }
+}
+
+bool DelayedLocalAggregateStorage::HasMetricAggregate(uint32_t customer_id, uint32_t project_id,
+                                                      uint32_t metric_id) {
+  if (aggregates_.by_customer_id().count(customer_id)) {
+    CustomerAggregates &customer = aggregates_.mutable_by_customer_id()->at(customer_id);
+    if (customer.by_project_id().count(project_id)) {
+      ProjectAggregates &project = customer.mutable_by_project_id()->at(project_id);
+      if (project.by_metric_id().count(metric_id)) {
+        return true;
+      }
+    }
+  }
+
+  return false;
 }
 
 lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef>
