@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77c79e10_dd9cc6aa",
+        "filename": "src/lib/util/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-10T23:18:07Z",
+      "side": 1,
+      "message": "I don\u0027t see any way around this one, as we don\u0027t own the files in question. But I don\u0027t think the no-conversion rule exists in this repo, so you\u0027ll need to add it to build/config/BUILD.gn in this repo for it to work.",
+      "range": {
+        "startLine": 42,
+        "startChar": 35,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "fdb1b05aed86573773792272dd56128749685131",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7311c95a_34f0665f",
+        "filename": "src/lib/util/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-10T23:18:07Z",
+      "side": 1,
+      "message": "I can\u0027t trigger a failure on either of the sources in this build rule. And looking at the pem_util.* files, they are pretty simple. I can\u0027t see a conversion error in either of them. Are you sure this is needed? If so, can you share the text of the error?",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 9
+      },
+      "revId": "fdb1b05aed86573773792272dd56128749685131",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
