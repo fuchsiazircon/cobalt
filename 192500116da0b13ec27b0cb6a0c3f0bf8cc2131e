@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7bf5b9e_bdc732f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-10T17:54:44Z",
+      "side": 1,
+      "message": "Thanks. Sorry for the rough start on this, turns out nestack2 is the only component that uses both go and cobalt. ",
+      "revId": "192500116da0b13ec27b0cb6a0c3f0bf8cc2131e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
