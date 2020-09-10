@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5b932bab_1d931a17",
+        "filename": "src/lib/util/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-10T23:30:42Z",
+      "side": 1,
+      "message": "I think it will need to be in the build/config/BUILD.gn of this repo, because all the third-party dependencies that you have been fixing will expect to have it defined there as well?",
+      "parentUuid": "2f641b90_4478274c",
+      "range": {
+        "startLine": 42,
+        "startChar": 35,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "fdb1b05aed86573773792272dd56128749685131",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7311c95a_34f0665f",
         "filename": "src/lib/util/BUILD.gn",
         "patchSetId": 2
