@@ -189,6 +189,30 @@
       "revId": "fdb1b05aed86573773792272dd56128749685131",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56d4db42_5876edbc",
+        "filename": "src/lib/util/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-09-11T18:48:53Z",
+      "side": 1,
+      "message": "Try enabling -Wconversion via cflags just for Cobalt targets. That\u0027s how I did it, and the errors came out clearly.\nWith `fx build` you won\u0027t get all the errors because it\u0027ll bail out early. Even with `fx build -k0` you might not get to the compilation unit that produces the errors.",
+      "parentUuid": "ebae3067_3334899b",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 9
+      },
+      "revId": "fdb1b05aed86573773792272dd56128749685131",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
