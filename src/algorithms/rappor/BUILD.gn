@@ -25,6 +25,9 @@ source_set("rappor_config_validator") {
   ]
 
   configs += [ ":rappor_config" ]
+
+  # TODO(fxb/58162): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 source_set("rappor_encoder") {
@@ -48,6 +51,9 @@ source_set("rappor_config_helper") {
   public_deps = [ "$cobalt_root/src/registry:cobalt_registry_proto" ]
   deps = [ "$cobalt_root/src:logging" ]
   configs += [ ":rappor_config" ]
+
+  # TODO(fxb/58162): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 test("rappor_tests") {
@@ -70,6 +76,9 @@ test("rappor_tests") {
   if (is_fuchsia_tree) {
     deps += [ "//sdk/lib/syslog/cpp:backend_legacy" ]
   }
+
+  # TODO(fxb/58162): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 group("tests") {

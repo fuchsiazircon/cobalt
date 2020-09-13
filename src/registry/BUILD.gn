@@ -76,6 +76,9 @@ source_set("buckets_config") {
     "//src/cobalt/bin/system-metrics/*",
     "//src/ui/scenic/*",
   ]
+
+  # TODO(fxb/58162): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 source_set("buckets_config_test") {
