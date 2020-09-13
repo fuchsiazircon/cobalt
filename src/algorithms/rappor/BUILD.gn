@@ -48,6 +48,9 @@ source_set("rappor_config_helper") {
   public_deps = [ "$cobalt_root/src/registry:cobalt_registry_proto" ]
   deps = [ "$cobalt_root/src:logging" ]
   configs += [ ":rappor_config" ]
+
+  # TODO(fxb/58162): delete the below and fix compiler warnings
+  public_configs = [ "//build/config:Wno-conversion" ]
 }
 
 test("rappor_tests") {

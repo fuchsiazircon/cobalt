@@ -428,6 +428,9 @@ source_set("event_vector_index") {
     "$cobalt_root/src/lib/statusor",
     "$cobalt_root/src/registry:cobalt_registry_proto",
   ]
+
+  # TODO(fxb/58162): delete the below and fix compiler warnings
+  configs += [ "//build/config:Wno-conversion" ]
 }
 
 source_set("event_vector_index_test") {
