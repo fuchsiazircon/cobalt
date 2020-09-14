@@ -16,6 +16,40 @@
       "revId": "733bc5a0359d2191e9d01052d9031143a5410d4a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "544b7611_166d8aaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-14T16:59:11Z",
+      "side": 1,
+      "message": "Not sure why this didn\u0027t show up in my \"Your Turn\" section. LGTM with a nit. ",
+      "revId": "733bc5a0359d2191e9d01052d9031143a5410d4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d9afb48_78b35815",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-14T16:59:11Z",
+      "side": 1,
+      "message": "I think, since StringHistogramAggregationProcedure is the only thing that uses EventCodeAggregate, that we should have a version of this method that doesn\u0027t take EventCodeAggregate as an argument. WDYT?",
+      "revId": "733bc5a0359d2191e9d01052d9031143a5410d4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
