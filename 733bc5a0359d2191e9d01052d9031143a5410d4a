@@ -50,6 +50,24 @@
       "revId": "733bc5a0359d2191e9d01052d9031143a5410d4a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "100e100e_ed4277df",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-09-14T18:56:03Z",
+      "side": 1,
+      "message": "That makes sense. Is it OK with you if I make that change in a follow-up if it\u0027s still relevant though? I may want to use the EventCodeAggregate argument for other aggregation procedures in order to (optionally) prioritize the most common event vectors, but I\u0027m still figuring out what that will look like.\n\nAlso -- what do you think is the best way to define the two methods in the AggregationProcedure class? I think we\u0027d want to require subclasses to implement at least one of the methods, but not require both, and off the top of my head I\u0027m not sure how to do that.",
+      "parentUuid": "1d9afb48_78b35815",
+      "revId": "733bc5a0359d2191e9d01052d9031143a5410d4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
