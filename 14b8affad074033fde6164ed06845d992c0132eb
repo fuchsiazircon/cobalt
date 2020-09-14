@@ -124,6 +124,24 @@
       "revId": "14b8affad074033fde6164ed06845d992c0132eb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dab43c0a_a18163ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-09-14T20:06:57Z",
+      "side": 1,
+      "message": "Huh. If the issue is coming through includes from another target (you can figure that out by looking at the compiler error) then the config that I put on \"pem_util\" might need to become a public_config.",
+      "parentUuid": "ded17a72_abe45290",
+      "revId": "14b8affad074033fde6164ed06845d992c0132eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
