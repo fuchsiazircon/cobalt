@@ -34,6 +34,24 @@
       "revId": "14b8affad074033fde6164ed06845d992c0132eb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abcb5688_22d6b63c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-14T18:29:54Z",
+      "side": 1,
+      "message": "I\u0027ve done that, but all I get are fx build failures in\nzircon/system/ulib/tftp/tftp.c\nthird_party/github.com/google/farmhash/src/farmhash.cc\n\nNothing fails in Cobalt.",
+      "parentUuid": "49081971_1be6c6c8",
+      "revId": "14b8affad074033fde6164ed06845d992c0132eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
