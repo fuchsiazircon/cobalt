@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e32d0bd8_419ccc46",
+        "filename": "src/bin/config_parser/src/privacy_encoding_params/privacy_encoding_params.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-14T21:07:00Z",
+      "side": 1,
+      "message": "Can you break this out into its own function and call it on line 355? I think that will be clearer.",
+      "range": {
+        "startLine": 375,
+        "startChar": 1,
+        "endLine": 383,
+        "endChar": 65
+      },
+      "revId": "ba0a7b5081e926f937e16a4426c96ecccbb8c332",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
