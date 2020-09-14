@@ -52,6 +52,24 @@
       "revId": "14b8affad074033fde6164ed06845d992c0132eb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e51dc1c1_7ee0c2cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-09-14T18:34:21Z",
+      "side": 1,
+      "message": "Sorry should have mentioned:\nfx build -k0",
+      "parentUuid": "abcb5688_22d6b63c",
+      "revId": "14b8affad074033fde6164ed06845d992c0132eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
