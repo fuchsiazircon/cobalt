@@ -16,6 +16,40 @@
       "revId": "6e0252ce083763fb5a5c60be8607ecb0bf636cca",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b4c881f_93784a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-14T17:04:47Z",
+      "side": 1,
+      "message": "Not sure why this didn\u0027t show up in my \"Your Turn\" section. LGTM with a nit. ",
+      "revId": "6e0252ce083763fb5a5c60be8607ecb0bf636cca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0c9f5d_c2b40470",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/select_first_aggregation_procedure.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-14T17:04:47Z",
+      "side": 1,
+      "message": "Comment why this is here, because it was non-obvious to me.",
+      "revId": "6e0252ce083763fb5a5c60be8607ecb0bf636cca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
