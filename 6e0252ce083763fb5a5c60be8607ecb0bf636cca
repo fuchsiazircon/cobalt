@@ -50,6 +50,24 @@
       "revId": "6e0252ce083763fb5a5c60be8607ecb0bf636cca",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61d8b7a3_a0569b9f",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/select_first_aggregation_procedure.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-09-14T19:04:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf0c9f5d_c2b40470",
+      "revId": "6e0252ce083763fb5a5c60be8607ecb0bf636cca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
