@@ -114,6 +114,30 @@
     },
     {
       "key": {
+        "uuid": "1b87cd95_e509730e",
+        "filename": "cobaltb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-14T18:50:57Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "bdfe7bf7_226cca9a",
+      "range": {
+        "startLine": 543,
+        "startChar": 2,
+        "endLine": 543,
+        "endChar": 26
+      },
+      "revId": "9f9322760638c7e2c4917775505c73e1d71ef27c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b49f050a_c5f4f0b3",
         "filename": "src/bin/config_parser/src/config_parser/populate_privacy_params.go",
         "patchSetId": 5
