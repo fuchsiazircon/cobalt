@@ -142,6 +142,161 @@
       "revId": "14b8affad074033fde6164ed06845d992c0132eb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eebaffde_59d7f11b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-15T18:27:25Z",
+      "side": 1,
+      "message": "I sent out fxr/427456 to fix the issues that I can reproduce. A few of these I can not reproduce, as noted in the comments. There is one remaining (pem_util) that I think is the only disabling of the warning that needs to be submitted.",
+      "revId": "14b8affad074033fde6164ed06845d992c0132eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3998ee4f_f125faad",
+        "filename": "src/algorithms/rappor/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-15T18:27:25Z",
+      "side": 1,
+      "message": "I fixed these two issues above, also one on rappor_encoder.cc",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "14b8affad074033fde6164ed06845d992c0132eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c79f30d7_11260b1d",
+        "filename": "src/algorithms/rappor/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-15T18:27:25Z",
+      "side": 1,
+      "message": "I can\u0027t reproduce this issue.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 48
+      },
+      "revId": "14b8affad074033fde6164ed06845d992c0132eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "493d8ba3_16850392",
+        "filename": "src/lib/util/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-15T18:27:25Z",
+      "side": 1,
+      "message": "I can\u0027t reproduce this issue.",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 9
+      },
+      "revId": "14b8affad074033fde6164ed06845d992c0132eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbce86d7_aa07401e",
+        "filename": "src/lib/util/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-15T18:27:25Z",
+      "side": 1,
+      "message": "I think this is the only one that should still be needed after fxr/427456",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 9
+      },
+      "revId": "14b8affad074033fde6164ed06845d992c0132eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d592544_601f5add",
+        "filename": "src/logger/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-15T18:27:25Z",
+      "side": 1,
+      "message": "I can\u0027t reproduce this issue.",
+      "range": {
+        "startLine": 433,
+        "startChar": 2,
+        "endLine": 433,
+        "endChar": 9
+      },
+      "revId": "14b8affad074033fde6164ed06845d992c0132eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05972855_ce463cce",
+        "filename": "src/registry/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-15T18:27:25Z",
+      "side": 1,
+      "message": "I fixed this issue.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 9
+      },
+      "revId": "14b8affad074033fde6164ed06845d992c0132eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
