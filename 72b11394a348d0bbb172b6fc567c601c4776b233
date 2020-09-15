@@ -117,6 +117,30 @@
       "revId": "72b11394a348d0bbb172b6fc567c601c4776b233",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "962c1cae_119f4bbd",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-09-15T02:03:26Z",
+      "side": 1,
+      "message": "Ok, I\u0027ve updated to passing in the parameters directly and removed the sans-population error calculation formula. I agree that it improves readability.",
+      "parentUuid": "e79f53a6_e993ef4a",
+      "range": {
+        "startLine": 26,
+        "startChar": 101,
+        "endLine": 26,
+        "endChar": 129
+      },
+      "revId": "72b11394a348d0bbb172b6fc567c601c4776b233",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
