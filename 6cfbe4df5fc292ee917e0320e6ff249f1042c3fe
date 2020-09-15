@@ -16,6 +16,52 @@
       "revId": "6cfbe4df5fc292ee917e0320e6ff249f1042c3fe",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "469bb848_439ddfba",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-15T17:24:16Z",
+      "side": 1,
+      "message": "Don\u0027t you need to hold the lock?",
+      "range": {
+        "startLine": 59,
+        "startChar": 33,
+        "endLine": 59,
+        "endChar": 37
+      },
+      "revId": "6cfbe4df5fc292ee917e0320e6ff249f1042c3fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b816aaeb_5d5b028c",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-15T17:24:16Z",
+      "side": 1,
+      "message": "Look like this can now call HasMetricAggregate().",
+      "range": {
+        "startLine": 170,
+        "startChar": 51,
+        "endLine": 170,
+        "endChar": 52
+      },
+      "revId": "6cfbe4df5fc292ee917e0320e6ff249f1042c3fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
