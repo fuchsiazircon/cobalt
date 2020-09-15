@@ -22,6 +22,53 @@
       "revId": "5d80ac81115c425b61c81faab2e3a253409f6e1c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65619499_a574f688",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2020-09-15T18:01:27Z",
+      "side": 1,
+      "message": "This will depend on how the privacy parameters are actually computed. If they are computed by the lower bound, then we should also use that here.",
+      "parentUuid": "f4f61f65_09e369dc",
+      "range": {
+        "startLine": 35,
+        "startChar": 72,
+        "endLine": 35,
+        "endChar": 90
+      },
+      "revId": "5d80ac81115c425b61c81faab2e3a253409f6e1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b486006_0d267f93",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2020-09-15T18:01:27Z",
+      "side": 1,
+      "message": "\"No error\" sounds strange (as if we can report without any error). Maybe change to something like \"Error estimation for reports of type ... is not supported\"?",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 45,
+        "endChar": 66
+      },
+      "revId": "5d80ac81115c425b61c81faab2e3a253409f6e1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
