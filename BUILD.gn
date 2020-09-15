@@ -24,6 +24,10 @@ config("cobalt_config") {
   }
 }
 
+config("Wno-conversion") {
+  cflags = [ "-Wconversion" ]
+}
+
 group("tests") {
   testonly = true
   deps = [

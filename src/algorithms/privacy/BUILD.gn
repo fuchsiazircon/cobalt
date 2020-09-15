@@ -50,7 +50,10 @@ source_set("numeric_encoding") {
     "$cobalt_root/src/algorithms/random:random",
   ]
 
-  public_configs = [ "$cobalt_root:cobalt_config" ]
+  public_configs = [
+    "$cobalt_root:cobalt_config",
+    "//build/config:Wno-conversion",
+  ]
 }
 
 source_set("numeric_encoding_test") {
@@ -62,5 +65,10 @@ source_set("numeric_encoding_test") {
     "$cobalt_root/src/algorithms/random",
     "//third_party/googletest:gmock",
     "//third_party/googletest:gtest",
+  ]
+
+  public_configs = [
+    "$cobalt_root:cobalt_config",
+    "//build/config:Wno-conversion",
   ]
 }
