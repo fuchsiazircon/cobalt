@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "4fe140fc_21e28b6d",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-15T17:39:36Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you are referring to here. you can\u0027t call WaitUntilSave while holding the lock, and state_.lock() is RAII, so the lock is held while the value is being changed, and is unlocked immediately after.",
+      "parentUuid": "469bb848_439ddfba",
+      "range": {
+        "startLine": 59,
+        "startChar": 33,
+        "endLine": 59,
+        "endChar": 37
+      },
+      "revId": "6cfbe4df5fc292ee917e0320e6ff249f1042c3fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b816aaeb_5d5b028c",
         "filename": "src/local_aggregation_1.1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
         "patchSetId": 2
@@ -62,6 +86,30 @@
       "revId": "6cfbe4df5fc292ee917e0320e6ff249f1042c3fe",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d49677ec_6207038a",
+        "filename": "src/local_aggregation_1.1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-15T17:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b816aaeb_5d5b028c",
+      "range": {
+        "startLine": 170,
+        "startChar": 51,
+        "endLine": 170,
+        "endChar": 52
+      },
+      "revId": "6cfbe4df5fc292ee917e0320e6ff249f1042c3fe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
