@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "318fa5fa_61b46726",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-09-15T18:25:25Z",
+      "side": 1,
+      "message": "Privacy parameters are computed using the lower bound; no change is required.",
+      "parentUuid": "65619499_a574f688",
+      "range": {
+        "startLine": 35,
+        "startChar": 72,
+        "endLine": 35,
+        "endChar": 90
+      },
+      "revId": "5d80ac81115c425b61c81faab2e3a253409f6e1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b486006_0d267f93",
         "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
         "patchSetId": 10
@@ -69,6 +93,30 @@
       "revId": "5d80ac81115c425b61c81faab2e3a253409f6e1c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a01c4002_ed60c5c8",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-09-15T18:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b486006_0d267f93",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 45,
+        "endChar": 66
+      },
+      "revId": "5d80ac81115c425b61c81faab2e3a253409f6e1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
