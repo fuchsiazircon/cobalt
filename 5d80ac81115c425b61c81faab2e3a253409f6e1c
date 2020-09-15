@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4f61f65_09e369dc",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-09-15T02:41:56Z",
+      "side": 1,
+      "message": "If an updated population estimate is provided, should I still use the lower population bound?",
+      "range": {
+        "startLine": 35,
+        "startChar": 72,
+        "endLine": 35,
+        "endChar": 90
+      },
+      "revId": "5d80ac81115c425b61c81faab2e3a253409f6e1c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
