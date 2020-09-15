@@ -68,6 +68,24 @@
       "revId": "733bc5a0359d2191e9d01052d9031143a5410d4a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9605d5c0_c3d7e4d0",
+        "filename": "src/local_aggregation_1.1/aggregation_procedures/aggregation_procedure.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-09-15T00:47:22Z",
+      "side": 1,
+      "message": "(Checked offline and will consider making the change in a followup)",
+      "parentUuid": "100e100e_ed4277df",
+      "revId": "733bc5a0359d2191e9d01052d9031143a5410d4a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
