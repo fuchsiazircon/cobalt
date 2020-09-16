@@ -16,6 +16,29 @@
       "revId": "5970d901b096050a0fca15ee5a38c4802ffdd8b8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87ff08aa_101fcdac",
+        "filename": "src/algorithms/privacy/numeric_encoding.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-09-16T00:53:31Z",
+      "side": 1,
+      "message": "How will this interact with AddNoise()? It looks like either we\u0027ll add a min_index arg to AddNoise(), or add logic before and after AddNoise() to shift into the lower range for RAPPOR encoding and then shift the result back to the upper range.\n\nI guess an alternative is to encode the counts in the same way as integers (but keep them in a separate container for each step of the encoding process) and shift only after RAPPOR encoding. That breaks the symmetry between CountToIndex and CountFromIndex, though.\n\nBTW, is this the 2-bucket instance of general histogram encoding?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 58
+      },
+      "revId": "5970d901b096050a0fca15ee5a38c4802ffdd8b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
