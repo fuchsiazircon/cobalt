@@ -39,6 +39,30 @@
       "revId": "5970d901b096050a0fca15ee5a38c4802ffdd8b8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8d2838f_3b14dea1",
+        "filename": "src/algorithms/privacy/numeric_encoding.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-16T18:54:14Z",
+      "side": 1,
+      "message": "\u003e How will this interact with AddNoise()? It looks like either we\u0027ll add a min_index arg to AddNoise(), or add logic before and after AddNoise() to shift into the lower range for RAPPOR encoding and then shift the result back to the upper range.\n\nWe don\u0027t need to. indices from 0 to num_index_points - 1 represent sums. Indices from num_index_points to 2 * num_index_points - 1 represent counts. So we can just pass a maximum index for 2 * num_index_points - 1 to AddNoise and encode sums and counts at the same time.\n\n\u003e BTW, is this the 2-bucket instance of general histogram encoding?\n\nYes! I had not considered it at all. I\u0027m wondering if I should instead implement the general version an implement this as a 2-buckets histogram.",
+      "parentUuid": "87ff08aa_101fcdac",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 58
+      },
+      "revId": "5970d901b096050a0fca15ee5a38c4802ffdd8b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
