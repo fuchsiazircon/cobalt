@@ -10,6 +10,7 @@
 #include "src/algorithms/rappor/rappor_config_helper.h"
 #include "src/algorithms/rappor/rappor_encoder.h"
 #include "src/lib/crypto_util/hash.h"
+#include "src/lib/util/datetime_util.h"
 #include "src/logger/project_context.h"
 #include "src/logging.h"
 #include "src/pb/metadata_builder.h"

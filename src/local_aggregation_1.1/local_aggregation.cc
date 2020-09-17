@@ -43,6 +43,10 @@ util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record)
           event_record.project_context()->project().project_id(), event_record.metric()->id()));
 
   for (const auto &report : event_record.metric()->reports()) {
+    metadata_builder_->SnapshotSystemData(event_record.metric()->time_zone_policy(),
+                                          event_record.event()->day_index(),
+                                          event_record.event()->hour_id());
+
     auto procedure = AggregationProcedure::Get(*event_record.metric(), report);
     if (procedure) {
       google::protobuf::Map<uint32_t, ReportAggregate> *by_report_id =
@@ -62,8 +66,8 @@ void LocalAggregation::Start(std::unique_ptr<util::SystemClockInterface> clock) 
 
 void LocalAggregation::ShutDown() { observation_generator_.ShutDown(); }
 
-util::Status LocalAggregation::GenerateAggregatedObservations(
-    AggregationProcedure::TimeInfo utc, AggregationProcedure::TimeInfo local) {
+util::Status LocalAggregation::GenerateAggregatedObservations(util::TimeInfo utc,
+                                                              util::TimeInfo local) {
   return observation_generator_.GenerateObservationsOnce(utc, local);
 }
 
