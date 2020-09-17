@@ -63,6 +63,30 @@
       "revId": "5970d901b096050a0fca15ee5a38c4802ffdd8b8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca759bdf_be3506e9",
+        "filename": "src/algorithms/privacy/numeric_encoding.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-17T22:57:25Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027m adding the implementation in PrivacyEncoder too in order to clarify what is going on here.",
+      "parentUuid": "f8d2838f_3b14dea1",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 58
+      },
+      "revId": "5970d901b096050a0fca15ee5a38c4802ffdd8b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
