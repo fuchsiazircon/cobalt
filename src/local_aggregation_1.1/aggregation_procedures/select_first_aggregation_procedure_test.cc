@@ -13,7 +13,7 @@
 #include "src/logger/project_context_factory.h"
 #include "src/registry/packed_event_codes.h"
 #include "src/registry/report_definition.pb.h"
-#include "third_party/googletest/googletest/include/gtest/gtest.h"
+#include <gtest/gtest.h>
 
 namespace cobalt::local_aggregation {
 
