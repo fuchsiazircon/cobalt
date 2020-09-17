@@ -1,0 +1,20 @@
+// Copyright 2020 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package cobalt;
+
+import "src/pb/common.proto";
+
+message SystemProfileHistory {
+  repeated SeenProfiles profiles = 1;
+}
+
+message SeenProfiles {
+  // The timestamp when this profile first appeared.
+  int64 timestamp = 1;
+
+  SystemProfile profile = 2;
+}

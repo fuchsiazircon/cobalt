@@ -171,6 +171,8 @@ void CobaltService::SystemClockIsAccurate(std::unique_ptr<util::SystemClockInter
     local_aggregation_.Start(std::make_unique<util::SystemClockRef>(system_clock.get()));
     event_aggregator_manager_.Start(std::move(system_clock));
   }
+
+  metadata_builder_.SnapshotSystemData();
 }
 
 void CobaltService::SetDataCollectionPolicy(CobaltService::DataCollectionPolicy policy) {
