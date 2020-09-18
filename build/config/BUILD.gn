@@ -8,6 +8,7 @@ config("cobalt_standalone") {
   defines = [ "HAVE_GLOG" ]
 }
 
+  configs += [ "//build/config:no_rtti" ]
 config("no_rtti") {
   cflags_cc = [ "-fno-rtti" ]
   cflags_objcc = cflags_cc
