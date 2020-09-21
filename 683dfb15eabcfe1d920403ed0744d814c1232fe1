@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffb3ec14_3d43e2dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-21T18:51:32Z",
+      "side": 1,
+      "message": "Can you update the CL description to say what values you\u0027re adding and why?",
+      "revId": "683dfb15eabcfe1d920403ed0744d814c1232fe1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
