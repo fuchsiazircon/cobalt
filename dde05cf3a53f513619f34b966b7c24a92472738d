@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b5c5207_325d0039",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-22T20:17:19Z",
+      "side": 1,
+      "message": "I had to split this into two parts due to one use of the macro in the Fuchsia tree. This now just adds the new macro, fxr/429779 will switch Fuchsia code to use the new macro, and then fxr/429798 will remove the old macro.",
+      "revId": "dde05cf3a53f513619f34b966b7c24a92472738d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
