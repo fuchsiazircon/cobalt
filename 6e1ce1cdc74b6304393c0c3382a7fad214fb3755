@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f520a8db_bfbab62a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 182
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-23T17:42:46Z",
+      "side": 1,
+      "message": "I believe this is ready now. I\u0027ve implemented FIRST_SEEN and LAST_SEEN as described in the design doc. ",
+      "revId": "6e1ce1cdc74b6304393c0c3382a7fad214fb3755",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
