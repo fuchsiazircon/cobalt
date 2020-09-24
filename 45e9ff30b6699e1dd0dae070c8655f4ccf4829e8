@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02b02fbd_43f5b860",
+        "filename": "cobaltb.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-24T22:53:00Z",
+      "side": 1,
+      "message": "I think there\u0027s another integration repo that we use internally. Does it match this ones values for all of the submodules?",
+      "range": {
+        "startLine": 521,
+        "startChar": 6,
+        "endLine": 521,
+        "endChar": 13
+      },
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a6f6354_64305c0a",
+        "filename": "cobaltb.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-24T22:53:00Z",
+      "side": 1,
+      "message": "This should also include \u0027third_party/boringssl/boringssl\u0027 (unless maybe the import pulls it in?)",
+      "range": {
+        "startLine": 526,
+        "startChar": 36,
+        "endLine": 526,
+        "endChar": 37
+      },
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beb4b6e9_ad347890",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-24T22:53:00Z",
+      "side": 1,
+      "message": "I think this file should have a lot of comments. Perhaps also an example of the XML from the flower file, to make it easier to understand what is happening. Also a list of steps to perform when updating the submodules.",
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb040053_259351a4",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-24T22:53:00Z",
+      "side": 1,
+      "message": "I think this will also operate on the cobalt_config registry checkout. This makes the update_config command somewhat redundant. Moreover, the update_config command behaves differently from this script, as it updates the repo to HEAD. So to avoid confusion (and encourage people to just use this script) I suggest removing the update_config command. This will also prevent oscillating back and forth between HEAD and the rolled version.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "752e3eab_51322afe",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-24T22:53:00Z",
+      "side": 1,
+      "message": "Perhaps call this \"project\" instead of \"item\"? I don\u0027t know what item refers to.",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a8907a4_7705cdca",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-24T22:53:00Z",
+      "side": 1,
+      "message": "Are you sure that all of our third_party submodules are in exactly the same location as in fuchsia? One that I\u0027m sure is not is boringssl-src. Can you add a special case to cover that one, and any others that don\u0027t line up?",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15b35925_74d36b7a",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-24T22:53:00Z",
+      "side": 1,
+      "message": "What does this check catch?",
+      "range": {
+        "startLine": 30,
+        "startChar": 23,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
