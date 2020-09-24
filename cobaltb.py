@@ -24,6 +24,7 @@ import tools.gnlint as gnlint
 import tools.test_runner as test_runner
 import tools.gitfmt as gitfmt
 import tools.lint_visibility as lint_visibility
+import tools.update_submodules as update_submodules
 
 THIS_DIR = os.path.abspath(os.path.dirname(__file__))
 SYSROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, 'sysroot'))
@@ -97,6 +98,9 @@ def _update_config(args):
     subprocess.check_call(['git', 'pull', 'origin', 'master'])
   finally:
     os.chdir(savedDir)
+
+def _update_submodules(args):
+  update_submodules.update_submodules(args.integration_repo, args.manifest)
 
 
 def _compdb(args):
@@ -503,6 +507,21 @@ def main():
       help="Pulls the current version Cobalt's config "
       'from its remote repo.')
   sub_parser.set_defaults(func=_update_config)
+
+  sub_parser = subparsers.add_parser(
+      'update_submodules',
+      parents=[parent_parser],
+      help="Pulls the current version of all submodules based on the integration repository provided")
+  sub_parser.add_argument(
+      '--integration_repo',
+      help='The integration repo to download manifests from.',
+      default='http://fuchsia.googlesource.com/integration')
+  sub_parser.add_argument(
+      '--manifest',
+      help='Which manifest to read from. Can be specified more than once',
+      action='append',
+      default=['third_party/flower'])
+  sub_parser.set_defaults(func=_update_submodules)
 
   ########################################################
   # write_prober_config command
