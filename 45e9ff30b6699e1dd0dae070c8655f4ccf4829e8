@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c94ccd0c_92d5a49b",
+        "filename": "cobaltb.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-25T17:35:40Z",
+      "side": 1,
+      "message": "This is the open source version of the internal manifest with all the internal-only stuff removed. It is automatically kept in sync.",
+      "parentUuid": "02b02fbd_43f5b860",
+      "range": {
+        "startLine": 521,
+        "startChar": 6,
+        "endLine": 521,
+        "endChar": 13
+      },
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a6f6354_64305c0a",
         "filename": "cobaltb.py",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "79a36aad_9704a318",
+        "filename": "cobaltb.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-25T17:35:40Z",
+      "side": 1,
+      "message": "I was having trouble getting it to work properly, but I\u0027ve fixed it now. Done.",
+      "parentUuid": "4a6f6354_64305c0a",
+      "range": {
+        "startLine": 526,
+        "startChar": 36,
+        "endLine": 526,
+        "endChar": 37
+      },
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "beb4b6e9_ad347890",
         "filename": "tools/update_submodules.py",
         "patchSetId": 6
@@ -62,6 +110,24 @@
       "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ddcc435_d4c66d2f",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-25T17:35:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beb4b6e9_ad347890",
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "612ef875_541102de",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-25T17:35:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb040053_259351a4",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "752e3eab_51322afe",
         "filename": "tools/update_submodules.py",
         "patchSetId": 6
@@ -108,6 +198,30 @@
       "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4876210_267f213f",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-25T17:35:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "752e3eab_51322afe",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "aafd0bd4_c1552113",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-25T17:35:40Z",
+      "side": 1,
+      "message": "They have to be for gn to work as expected.",
+      "parentUuid": "1a8907a4_7705cdca",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15b35925_74d36b7a",
         "filename": "tools/update_submodules.py",
         "patchSetId": 6
@@ -154,6 +292,30 @@
       "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ddf1cfb_e9ef13fc",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-25T17:35:40Z",
+      "side": 1,
+      "message": "There is a repository in fuchsia called third_party/go which we do not have (since nested submodules inside of other submodules doesn\u0027t really work in git.",
+      "parentUuid": "15b35925_74d36b7a",
+      "range": {
+        "startLine": 30,
+        "startChar": 23,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
