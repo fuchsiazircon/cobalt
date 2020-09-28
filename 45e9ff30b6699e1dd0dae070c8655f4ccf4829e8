@@ -296,6 +296,30 @@
     },
     {
       "key": {
+        "uuid": "e21d8959_5ab49777",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-28T19:16:19Z",
+      "side": 1,
+      "message": "Sorry, I should clarify. No the submodules are not all in the same places as they are in fuchsia. If they aren\u0027t (for example third_party/boringssl-src) they are symlinked to the expected location (third_party/boringssl-src -\u003e third_party/boringssl/src).",
+      "parentUuid": "b729a940_92fccad2",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15b35925_74d36b7a",
         "filename": "tools/update_submodules.py",
         "patchSetId": 6

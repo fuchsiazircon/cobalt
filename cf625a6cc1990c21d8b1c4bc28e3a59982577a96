@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "db77b351_70a7496f",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-28T19:16:19Z",
+      "side": 1,
+      "message": "Thanks pyfmt... Fixed.",
+      "parentUuid": "1412d016_a880ae6e",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "cf625a6cc1990c21d8b1c4bc28e3a59982577a96",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a4a0d50_20b589d2",
         "filename": "tools/update_submodules.py",
         "patchSetId": 10
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "1a1bc8aa_9153e2a7",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-28T19:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4a0d50_20b589d2",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 7
+      },
+      "revId": "cf625a6cc1990c21d8b1c4bc28e3a59982577a96",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "033cd982_9c925eec",
         "filename": "tools/update_submodules.py",
         "patchSetId": 10
@@ -85,6 +133,30 @@
       "revId": "cf625a6cc1990c21d8b1c4bc28e3a59982577a96",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1bc986f_c4a2f4fc",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-28T19:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "033cd982_9c925eec",
+      "range": {
+        "startLine": 132,
+        "startChar": 23,
+        "endLine": 132,
+        "endChar": 27
+      },
+      "revId": "cf625a6cc1990c21d8b1c4bc28e3a59982577a96",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
