@@ -16,6 +16,75 @@
       "revId": "cf625a6cc1990c21d8b1c4bc28e3a59982577a96",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1412d016_a880ae6e",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-28T19:04:40Z",
+      "side": 1,
+      "message": "Reflow this paragraph.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "cf625a6cc1990c21d8b1c4bc28e3a59982577a96",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a4a0d50_20b589d2",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-28T19:04:40Z",
+      "side": 1,
+      "message": "Reflow",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 7
+      },
+      "revId": "cf625a6cc1990c21d8b1c4bc28e3a59982577a96",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "033cd982_9c925eec",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-28T19:04:40Z",
+      "side": 1,
+      "message": "[roll] vs [Roll] below. Should be consistent.",
+      "range": {
+        "startLine": 132,
+        "startChar": 23,
+        "endLine": 132,
+        "endChar": 27
+      },
+      "revId": "cf625a6cc1990c21d8b1c4bc28e3a59982577a96",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }

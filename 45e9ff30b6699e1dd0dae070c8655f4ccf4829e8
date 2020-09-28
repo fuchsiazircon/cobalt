@@ -272,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "b729a940_92fccad2",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-09-28T19:04:40Z",
+      "side": 1,
+      "message": "There\u0027s at least one exception, which is third-party/boringssl-src in Cobalt Core, vs third-party/boringssl/src in Fuchsia. Does that one work too? If so, how? If not, can it be made to work with a special case?",
+      "parentUuid": "aafd0bd4_c1552113",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "45e9ff30b6699e1dd0dae070c8655f4ccf4829e8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15b35925_74d36b7a",
         "filename": "tools/update_submodules.py",
         "patchSetId": 6
