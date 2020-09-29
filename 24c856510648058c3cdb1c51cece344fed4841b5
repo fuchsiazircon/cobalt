@@ -39,6 +39,30 @@
       "revId": "24c856510648058c3cdb1c51cece344fed4841b5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5694e49_4b6b23a7",
+        "filename": "tools/update_submodules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-29T20:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d332197e_7331ee14",
+      "range": {
+        "startLine": 84,
+        "startChar": 35,
+        "endLine": 84,
+        "endChar": 45
+      },
+      "revId": "24c856510648058c3cdb1c51cece344fed4841b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
     }
   ]
 }
