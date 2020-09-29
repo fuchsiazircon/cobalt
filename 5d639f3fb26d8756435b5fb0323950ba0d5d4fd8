@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba28071a_fe1c52c1",
+        "filename": "src/pb/metadata_builder.cc",
+        "patchSetId": 189
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-29T22:33:06Z",
+      "side": 1,
+      "message": "Can you abstract the implementation of SELECT_FIRST and SELECT_LAST into 2 methods? \"FindProfileForSelectFirst\" and \"FindProfileForSelectLast\" maybe?\n\nIt\u0027s a bit hard to read what is going on here due to the nesting.",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 53
+      },
+      "revId": "5d639f3fb26d8756435b5fb0323950ba0d5d4fd8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ca40eb_161dce98",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 189
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-29T22:33:06Z",
+      "side": 1,
+      "message": "Can you go into a bit more detail here? Maybe something like:\n\n\"If the system profile value changed during the aggregation window specified for this report, system_profile_selection specifies which system profile to report for each device.\"",
+      "range": {
+        "startLine": 823,
+        "startChar": 2,
+        "endLine": 823,
+        "endChar": 68
+      },
+      "revId": "5d639f3fb26d8756435b5fb0323950ba0d5d4fd8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c4d2c1_a0a37f5a",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 189
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-09-29T22:33:06Z",
+      "side": 1,
+      "message": "Maybe s/use/report",
+      "range": {
+        "startLine": 832,
+        "startChar": 12,
+        "endLine": 832,
+        "endChar": 15
+      },
+      "revId": "5d639f3fb26d8756435b5fb0323950ba0d5d4fd8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
