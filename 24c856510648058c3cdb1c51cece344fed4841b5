@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f190c998_96358401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-09-29T19:20:27Z",
+      "side": 1,
+      "message": "Cameron, PTAL. See: https://fuchsia-review.googlesource.com/c/cobalt/+/432875 for an example of the results of this CL.",
+      "revId": "24c856510648058c3cdb1c51cece344fed4841b5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": false
+    }
+  ]
+}
