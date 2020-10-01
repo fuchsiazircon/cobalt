@@ -251,7 +251,7 @@ TEST(EventVectorToIndexTest, WorksWithValidEventCodes) {
         EXPECT_EQ(index, expected) << EventVectorAsString(event_vector);
 
         auto status_or_event_code_event_vector =
-            EventVectorFromIndex(index, {*dim_0, *dim_1, *dim_2});
+            EventVectorFromIndex(index, metric_def.metric_dimensions());
         ASSERT_TRUE(status_or_event_code_event_vector.ok());
         EXPECT_EQ(status_or_event_code_event_vector.ValueOrDie(), event_vector);
         expected++;
@@ -314,7 +314,7 @@ TEST(EventVectorFromIndexTest, InvalidEventVectorIndex) {
   // There are 132 distinct event vectors. So, 134 cannot refer to an event
   // vector.
   uint64_t invalid_index = 134;
-  EXPECT_FALSE(EventVectorFromIndex(invalid_index, {*dimension}).ok());
+  EXPECT_FALSE(EventVectorFromIndex(invalid_index, metric_def.metric_dimensions()).ok());
 }
 
 }  // namespace cobalt::logger
