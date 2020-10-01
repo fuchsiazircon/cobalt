@@ -27,7 +27,8 @@ lib::statusor::StatusOr<uint64_t> EventVectorToIndex(std::vector<uint32_t> event
 // of the MetricDefinition passed to EventVectorToIndex(). With N as defined in the comment on
 // EventVectorToIndex(), any |index| in the range [0, N-1] should result in an OK status.
 lib::statusor::StatusOr<std::vector<uint32_t>> EventVectorFromIndex(
-    uint64_t index, const std::vector<MetricDefinition::MetricDimension> &metric_dimensions);
+    uint64_t index,
+    const google::protobuf::RepeatedPtrField<MetricDefinition::MetricDimension> &metric_dimensions);
 
 // A helper function which returns the number of valid event codes associated to |metric_dim|.
 // There are 2 cases:

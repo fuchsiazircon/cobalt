@@ -98,7 +98,8 @@ lib::statusor::StatusOr<uint64_t> EventVectorToIndex(std::vector<uint32_t> event
 }
 
 lib::statusor::StatusOr<std::vector<uint32_t>> EventVectorFromIndex(
-    uint64_t index, const std::vector<MetricDefinition::MetricDimension> &metric_dimensions) {
+    uint64_t index, const google::protobuf::RepeatedPtrField<MetricDefinition::MetricDimension>
+                        &metric_dimensions) {
   std::vector<uint32_t> result;
   uint64_t divisor = 1;
   for (const auto &dim : metric_dimensions) {
