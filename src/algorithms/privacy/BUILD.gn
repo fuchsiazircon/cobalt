@@ -9,6 +9,7 @@ group("tests") {
 
   deps = [
     ":numeric_encoding_test",
+    ":private_index_decoding_test",
     ":rappor_test",
   ]
 }
@@ -60,6 +61,45 @@ source_set("numeric_encoding_test") {
   deps = [
     ":numeric_encoding",
     "$cobalt_root/src/algorithms/random",
+    "//third_party/googletest:gmock",
+    "//third_party/googletest:gtest",
+  ]
+
+  public_configs = [
+    "$cobalt_root:cobalt_config",
+    "//build/config:Wno-conversion",
+  ]
+}
+
+source_set("private_index_decoding") {
+  sources = [
+    "private_index_decoding.cc",
+    "private_index_decoding.h",
+  ]
+
+  public_deps = [
+    ":numeric_encoding",
+    "$cobalt_root/src/lib/statusor",
+    "$cobalt_root/src/lib/util:status",
+    "$cobalt_root/src/logger:event_vector_index",
+    "$cobalt_root/src/pb",
+    "$cobalt_root/src/registry:cobalt_registry_proto",
+    "//third_party/protobuf:protobuf_lite",
+  ]
+
+  public_configs = [
+    "$cobalt_root:cobalt_config",
+    "//build/config:Wno-conversion",
+  ]
+}
+
+source_set("private_index_decoding_test") {
+  testonly = true
+  sources = [ "private_index_decoding_test.cc" ]
+
+  deps = [
+    ":private_index_decoding",
+    "$cobalt_root/src/logger:event_vector_index",
     "//third_party/googletest:gmock",
     "//third_party/googletest:gtest",
   ]
