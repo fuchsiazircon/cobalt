@@ -1,0 +1,97 @@
+#include "src/algorithms/privacy/private_index_decoding.h"
+
+#include "src/algorithms/privacy/numeric_encoding.h"
+#include "src/lib/statusor/statusor.h"
+#include "src/logger/event_vector_index.h"
+
+namespace cobalt {
+namespace {
+util::Status ValidateIndexAsInteger(uint64_t index, uint64_t num_index_points) {
+  if (index >= num_index_points) {
+    return util::Status(util::INVALID_ARGUMENT,
+                        "index is greater than or equal to num_index_points.");
+  }
+  return util::Status::OK;
+}
+
+util::Status ValidateIndexAsCount(uint64_t index, uint64_t num_index_points) {
+  if (index < num_index_points) {
+    return util::Status(util::INVALID_ARGUMENT, "index is less than num_index_points.");
+  }
+  if (index >= 2 * num_index_points) {
+    return util::Status(util::INVALID_ARGUMENT,
+                        "index is greater or equal to 2 * num_index_points.");
+  }
+  return util::Status::OK;
+}
+}  // namespace
+
+util::Status DecodePrivateIndexAsEventVector(
+    uint64_t index,
+    const google::protobuf::RepeatedPtrField<MetricDefinition::MetricDimension>& metric_dimensions,
+    std::vector<uint32_t>* event_vector) {
+  lib::statusor::StatusOr<std::vector<uint32_t>> decoded_event_vector =
+      logger::EventVectorFromIndex(index, metric_dimensions);
+  if (decoded_event_vector.ok()) {
+    *event_vector = decoded_event_vector.ValueOrDie();
+    return util::Status::OK;
+  }
+  return decoded_event_vector.status();
+}
+
+util::Status DecodePrivateIndexAsInteger(
+    uint64_t index,
+    const google::protobuf::RepeatedPtrField<MetricDefinition::MetricDimension>& metric_dimensions,
+    int64_t min_value, int64_t max_value, uint64_t num_index_points,
+    std::vector<uint32_t>* event_vector, int64_t* integer_value) {
+  uint64_t event_vector_index;
+  uint64_t value_index;
+  ValueAndEventVectorIndicesFromIndex(index, logger::GetNumEventVectors(metric_dimensions) - 1,
+                                      &value_index, &event_vector_index);
+  if (util::Status decode_event_vector_index =
+          DecodePrivateIndexAsEventVector(event_vector_index, metric_dimensions, event_vector);
+      !decode_event_vector_index.ok()) {
+    return decode_event_vector_index;
+  }
+  if (util::Status validate_value_index = ValidateIndexAsInteger(value_index, num_index_points);
+      !validate_value_index.ok()) {
+    return validate_value_index;
+  }
+  *integer_value = IntegerFromIndex(value_index, min_value, max_value, num_index_points);
+  return util::Status::OK;
+}
+
+cobalt::util::Status DecodePrivateIndexAsSumAndCount(
+    uint64_t index,
+    const google::protobuf::RepeatedPtrField<MetricDefinition::MetricDimension>& metric_dimensions,
+    int64_t min_value, int64_t max_value, uint64_t max_count, uint64_t num_index_points,
+    std::vector<uint32_t>* event_vector, SumAndCountObservation::SumAndCount* sum_and_count) {
+  uint64_t event_vector_index;
+  uint64_t value_index;
+  ValueAndEventVectorIndicesFromIndex(index, logger::GetNumEventVectors(metric_dimensions) - 1,
+                                      &value_index, &event_vector_index);
+  if (util::Status decode_event_vector_index =
+          DecodePrivateIndexAsEventVector(event_vector_index, metric_dimensions, event_vector);
+      !decode_event_vector_index.ok()) {
+    return decode_event_vector_index;
+  }
+
+  if (IsCountIndex(value_index, num_index_points)) {
+    if (util::Status validate_value_index = ValidateIndexAsCount(value_index, num_index_points);
+        !validate_value_index.ok()) {
+      return validate_value_index;
+    }
+    sum_and_count->set_count(CountFromIndex(value_index, max_count, num_index_points));
+    return util::Status::OK;
+  }
+
+  if (util::Status validate_value_index = ValidateIndexAsInteger(value_index, num_index_points);
+      !validate_value_index.ok()) {
+    return validate_value_index;
+  }
+  sum_and_count->set_sum(IntegerFromIndex(value_index, min_value, max_value, num_index_points));
+
+  return util::Status::OK;
+}
+
+}  // namespace cobalt

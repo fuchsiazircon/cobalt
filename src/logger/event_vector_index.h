@@ -46,6 +46,11 @@ uint64_t GetNumEventCodes(const MetricDefinition::MetricDimension &metric_dim);
 uint64_t GetNumEventVectors(
     const google::protobuf::RepeatedPtrField<MetricDefinition::MetricDimension> &metric_dimensions);
 
+// A helper function which returns the number of valid event vectors associated to
+// |metric_dimensions|.
+uint64_t GetNumEventVectors(
+    const google::protobuf::RepeatedPtrField<MetricDefinition::MetricDimension> &metric_dimensions);
+
 // A helper function which returns the index of |event_code| in an enumeration of the valid event
 // codes for |metric_dim|, or else returns an error if |event_code| is not a valid event code for
 // |metric_dim|.
