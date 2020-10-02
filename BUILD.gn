@@ -4,9 +4,17 @@
 
 import("//build/test.gni")
 import("//third_party/protobuf/proto_library.gni")
+import("//build/host.gni")
 
 declare_args() {
   extra_package_labels = []
+}
+
+install_host_tools("host") {
+  deps = [
+    "$cobalt_root/src/bin/error_calculator/src:bin",
+  ]
+    outputs = [ "error_calculator" ]
 }
 
 config("cobalt_config") {
