@@ -39,6 +39,30 @@
       "revId": "50fc3f075df2cbbe7b8ad90be5acfa7c3283c478",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "279dd0e7_675d2504",
+        "filename": "src/algorithms/privacy/private_index_decoding.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-10-05T21:37:42Z",
+      "side": 1,
+      "message": "That\u0027s fine in context, since the report generator just sums the results -- from the RG\u0027s perspective, the result is really just a SumAndCount object rather than a \"sum or count\". If you think it\u0027s likely to be misleading (or incorrect, if I missed something?) I can think more about how to express the difference.",
+      "parentUuid": "705716c3_3e215c18",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "50fc3f075df2cbbe7b8ad90be5acfa7c3283c478",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
