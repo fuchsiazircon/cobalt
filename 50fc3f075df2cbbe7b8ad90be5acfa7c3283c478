@@ -16,6 +16,29 @@
       "revId": "50fc3f075df2cbbe7b8ad90be5acfa7c3283c478",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "705716c3_3e215c18",
+        "filename": "src/algorithms/privacy/private_index_decoding.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-10-05T20:56:02Z",
+      "side": 1,
+      "message": "I don\u0027t think that API works because it won\u0027t be able to distinguish a private index representing a count of 0 vs a private index representing a sum of 0.",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "50fc3f075df2cbbe7b8ad90be5acfa7c3283c478",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
     }
   ]
 }
