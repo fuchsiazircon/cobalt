@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "dad328c0_61aab58f",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Hi Alex, ptal.",
       "revId": "50fc3f075df2cbbe7b8ad90be5acfa7c3283c478",
-      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
-      "unresolved": false
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "705716c3_3e215c18",
         "filename": "src/algorithms/privacy/private_index_decoding.h",
@@ -37,10 +38,10 @@
         "endChar": 44
       },
       "revId": "50fc3f075df2cbbe7b8ad90be5acfa7c3283c478",
-      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
-      "unresolved": true
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "279dd0e7_675d2504",
         "filename": "src/algorithms/privacy/private_index_decoding.h",
@@ -61,10 +62,10 @@
         "endChar": 44
       },
       "revId": "50fc3f075df2cbbe7b8ad90be5acfa7c3283c478",
-      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
-      "unresolved": true
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "ca7b2761_d2657c96",
         "filename": "src/algorithms/privacy/private_index_decoding.h",
@@ -85,10 +86,10 @@
         "endChar": 44
       },
       "revId": "50fc3f075df2cbbe7b8ad90be5acfa7c3283c478",
-      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
-      "unresolved": true
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "aa4cc742_c78a9c48",
         "filename": "src/algorithms/privacy/private_index_decoding.h",
@@ -109,8 +110,31 @@
         "endChar": 44
       },
       "revId": "50fc3f075df2cbbe7b8ad90be5acfa7c3283c478",
-      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
-      "unresolved": false
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc88af3_48337f25",
+        "filename": "src/algorithms/privacy/private_index_decoding.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-10-07T23:57:47Z",
+      "side": 1,
+      "message": "Actually, as you pointed out, this is a problem when min_value is not 0. I removed the SumAndCount function from this CL, and I\u0027ll follow up with another CL that handles it properly.",
+      "parentUuid": "aa4cc742_c78a9c48",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "50fc3f075df2cbbe7b8ad90be5acfa7c3283c478",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

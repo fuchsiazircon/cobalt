@@ -16,6 +16,24 @@
       "message": "As discussed, move under src/lib/privacy",
       "revId": "d799865405dca44aa79f3df124d49d0e42a57f20",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3f2ee2_59e18e5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-10-07T23:57:47Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "cccd8443_21d9b78c",
+      "revId": "d799865405dca44aa79f3df124d49d0e42a57f20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
