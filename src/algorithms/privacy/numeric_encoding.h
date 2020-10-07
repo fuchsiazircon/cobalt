@@ -30,6 +30,9 @@ uint64_t IntegerToIndex(int64_t value, int64_t min_value, int64_t max_value,
 uint64_t CountToIndex(uint64_t count, uint64_t max_count, uint64_t num_index_points,
                       BitGeneratorInterface<uint32_t>* gen);
 
+uint64_t HistogramBucketToIndex(uint64_t bucket_count, uint32_t bucket_index, uint64_t max_count,
+                                uint64_t num_index_points, BitGeneratorInterface<uint32_t>* gen);
+
 // DoubleFromIndex maps |index| to the numeric value corresponding to the boundary point with index
 // |index|.
 double DoubleFromIndex(uint64_t index, double min_value, double max_value,
@@ -41,6 +44,8 @@ int64_t IntegerFromIndex(uint64_t index, int64_t min_value, int64_t max_value,
 
 // Decodes an |index| that was encoded with CountToIndex.
 uint64_t CountFromIndex(uint64_t index, uint64_t max_count, uint64_t num_index_points);
+
+void HistogramBucketFromIndex(uint64_t index, uint64_t max_count, uint64_t num_index_points, uint64_t* bucket_count, uint32_t* bucket_index);
 
 // ValueAndEventVectorIndicesToIndex uniquely maps a |value_index|, |event_vector_index| pair to a
 // single index in the range [0, |max_event_vector_index + 1| * |num_index_points| - 1].
@@ -55,6 +60,7 @@ void ValueAndEventVectorIndicesFromIndex(uint64_t index, uint64_t max_event_vect
 
 // Returns true if |index| was encoded using CountToIndex.
 bool IsCountIndex(uint64_t index, uint64_t num_index_points);
+
 }  // namespace cobalt
 
 #endif  //  COBALT_SRC_ALGORITHMS_PRIVACY_NUMERIC_ENCODING_H_
