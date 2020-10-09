@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08117272_5c3fb6d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-10-09T17:46:11Z",
+      "side": 1,
+      "message": "Looks good with 1 nit. ",
+      "revId": "6a2340ef06835b58e12711e83b1994e44e00dedb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a27dc291_536699c8",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-10-09T17:46:11Z",
+      "side": 1,
+      "message": "Why not just construct a single TimeInfo and pass it in to both arguments (Since they\u0027re both the same value)",
+      "revId": "6a2340ef06835b58e12711e83b1994e44e00dedb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
