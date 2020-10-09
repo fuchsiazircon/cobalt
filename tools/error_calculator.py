@@ -11,9 +11,9 @@ If running from a cobalt checkout within fuchsia/third_party append the
 '--fuchsia' flag. This ensures that the correct binary is used based on the
 local build configuration.
 
-This script takes in the serialized proto version of the registry. To create
-the serialized proto, run 'config_parser --out_filename [FILENAME]' and then add
-the flag '--registry_proto [FILENAME]' when running this script.
+This script looks for a serialized proto of the registry at the location
+specified by --registry_proto. If no file is found, the script attempts to
+generate it by running the config parser.
 """
 
 import subprocess
@@ -25,12 +25,19 @@ THIS_DIR = os.path.abspath(os.path.dirname(__file__))
 COBALT_ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, '..'))
 PRIVACY_PARAMS = os.path.join(COBALT_ROOT_DIR, 'src', 'algorithms', 'privacy',
                               'data', 'privacy_encoding_params')
-REGISTRY_PROTO_DEFAULT = os.path.join(COBALT_ROOT_DIR, 'out', 'registry.proto')
+REGISTRY_PROTO_DEFAULT = os.path.join(COBALT_ROOT_DIR, 'out', 'registry.pb')
 POPULATION_DEFAULT = 100000
 
 
-def estimate(calculator_binary, args):
+def estimate(bin_dir, args, config_dir):
+  calculator_binary = os.path.join(bin_dir, 'error_calculator')
   _validate_args(args)
+
+  if not os.path.exists(args.registry_proto):
+    print('No serialized proto found at %s' % args.registry_proto)
+    registry_parser = os.path.join(bin_dir, 'config_parser')
+    _parse_registry(registry_parser, config_dir, args.registry_proto)
+
   error_args = [
       '-registry_proto', args.registry_proto, '--privacy_params',
       PRIVACY_PARAMS, '--population',
@@ -71,33 +78,41 @@ def add_parse_args(parser):
       'report_id', help='a report\'s parent report id.', type=int)
 
 
+def _parse_registry(parser, src, out):
+  print('Generating registry binary.')
+  subprocess.check_call([
+      parser, '--output_file', out, '--config_dir', src,
+      '--privacy_encoding_params_file', PRIVACY_PARAMS
+  ])
+  if not os.path.exists(out):
+    sys.exit(
+        'Generation failed. Run \'config_parser --out_filename %s\' and try again.'
+        % out)
+  print('Wrote binary encoding of registry to %s.\n' % out)
+
+
 def _validate_args(args):
   if args.registry_proto == None:
     sys.exit('--registry_proto is required')
   if args.population == None:
     sys.exit('--population flag is required')
-  if not os.path.exists(args.registry_proto):
-    sys.exit(
-        'No serialized proto found. Try running \'config_parser --out_filename %s\' and try again.'
-        % args.registry_proto)
 
 
-def _locate_binary(is_fuchsia):
-  if is_fuchsia:
-    out = subprocess.check_output(['fx', 'get-build-dir'])
-    out_dir = out.decode('utf-8').rstrip()
-    build_dir = os.path.join(out_dir, 'host_x64')
-    build_string = 'fx build'
-  else:
-    build_dir = os.path.join(COBALT_ROOT_DIR, 'out')
-    build_string = 'cobaltb.py build'
+def _fuchsia_relative_dirs():
+  out = subprocess.check_output(['fx', 'get-build-dir'])
+  out_dir = out.decode('utf-8').rstrip()
+  build_dir = os.path.join(out_dir, 'host_x64')
+  build_string = 'fx build'
+  config_dir = os.path.abspath(
+      os.path.join(out_dir, '..', '..', 'third_party', 'cobalt_config'))
+  return build_dir, config_dir
 
-  binary = os.path.join(build_dir, 'error_calculator')
-  if not os.path.exists(binary):
-    sys.exit(
-        'Error Calculator binary not found: %s.\nRun \'%s\' and try again.' %
-        (binary, build_string))
-  return binary
+
+def _cobalt_relative_dirs():
+  build_dir = os.path.join(COBALT_ROOT_DIR, 'out')
+  config_dir = os.path.abspath(
+      os.path.join(COBALT_ROOT_DIR, 'third_party', 'cobalt_config'))
+  return build_dir, config_dir
 
 
 if __name__ == '__main__':
@@ -109,5 +124,17 @@ if __name__ == '__main__':
       action='store_true')
   args = parser.parse_args()
 
-  error_calculator_binary = _locate_binary(args.fuchsia)
-  estimate(error_calculator_binary, args)
+  if args.fuchsia:
+    build_dir, config_dir = _fuchsia_relative_dirs()
+    build_string = 'fx build'
+  else:
+    build_dir, config_dir = _cobalt_relative_dirs()
+    build_string = 'cobaltb.py build'
+
+  if not os.path.exists(build_dir):
+    sys.exit('Build directory not found: %s.\nRun \'%s\' and try again.' %
+             (build_dir, build_string))
+  if not os.path.exists(config_dir):
+    sys.exit('Cobalt config not found: %s.' % config_dir)
+
+  estimate(build_dir, args, config_dir=config_dir)

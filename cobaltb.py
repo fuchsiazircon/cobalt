@@ -104,8 +104,8 @@ def _update_submodules(args):
 
 
 def _calculate_error(args):
-  error_calculator_bin = os.path.join(out_dir(args), 'error_calculator')
-  error_calculator.estimate(error_calculator_bin, args)
+  error_calculator.estimate(
+      out_dir(args), args, config_dir=CONFIG_SUBMODULE_PATH)
 
 
 def _compdb(args):
