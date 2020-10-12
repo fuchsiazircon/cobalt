@@ -33,6 +33,24 @@
       "message": "Why not just construct a single TimeInfo and pass it in to both arguments (Since they\u0027re both the same value)",
       "revId": "6a2340ef06835b58e12711e83b1994e44e00dedb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57711c53_8275d670",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-10-12T17:57:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a27dc291_536699c8",
+      "revId": "6a2340ef06835b58e12711e83b1994e44e00dedb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
