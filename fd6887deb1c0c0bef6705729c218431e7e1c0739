@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c65eb8f_c86a3622",
+        "filename": "tools/error_calculator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-10-12T18:30:38Z",
+      "side": 1,
+      "message": "Can you change this function so it takes an explicit list of arguments instead of an args?\nYou can add another which unpacks and validates the args and calls this one if needed.\nAlso, please add a docstring documenting the arguments.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "fd6887deb1c0c0bef6705729c218431e7e1c0739",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8374167_887eeea7",
+        "filename": "tools/error_calculator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-10-12T18:30:38Z",
+      "side": 1,
+      "message": "Please add a docstring explaining where this is used and why.",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "fd6887deb1c0c0bef6705729c218431e7e1c0739",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ca5eb7_a4a3ac66",
+        "filename": "tools/error_calculator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-10-12T18:30:38Z",
+      "side": 1,
+      "message": "I\u0027m not a huge fan of asking people to pass that flag.\n\nHow about this:\n- We have a flag that allows you to specify a path to the binary.\n- By default, if you invoke through cobaltb.py, we assume you have a cobalt core checkout.\n- By default, if you invoke this script directly, we assume you have a fuchsia checkout.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 28
+      },
+      "revId": "fd6887deb1c0c0bef6705729c218431e7e1c0739",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
