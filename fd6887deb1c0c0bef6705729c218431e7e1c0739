@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea43dc1_24f16523",
+        "filename": "tools/error_calculator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-10-13T18:55:13Z",
+      "side": 1,
+      "message": "Split this into two functions as you suggest.",
+      "parentUuid": "3c65eb8f_c86a3622",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "fd6887deb1c0c0bef6705729c218431e7e1c0739",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8374167_887eeea7",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dfec38b_444ff83b",
+        "filename": "tools/error_calculator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-10-13T18:55:13Z",
+      "side": 1,
+      "message": "Added docstring comments for each public function.",
+      "parentUuid": "c8374167_887eeea7",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "fd6887deb1c0c0bef6705729c218431e7e1c0739",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87ca5eb7_a4a3ac66",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-10-12T18:30:38Z",
       "side": 1,
       "message": "I\u0027m not a huge fan of asking people to pass that flag.\n\nHow about this:\n- We have a flag that allows you to specify a path to the binary.\n- By default, if you invoke through cobaltb.py, we assume you have a cobalt core checkout.\n- By default, if you invoke this script directly, we assume you have a fuchsia checkout.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 28
+      },
+      "revId": "fd6887deb1c0c0bef6705729c218431e7e1c0739",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7066b613_a8d6111f",
+        "filename": "tools/error_calculator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-10-13T18:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87ca5eb7_a4a3ac66",
       "range": {
         "startLine": 106,
         "startChar": 2,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3d498b_9d00a7b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-10-13T18:55:13Z",
+      "side": 1,
+      "message": "Thanks for the comments, PTAL again",
+      "revId": "a9bee3e3e550fed00528bad0a17e2b488fd1de5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
