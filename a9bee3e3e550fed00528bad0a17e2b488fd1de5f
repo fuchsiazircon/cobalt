@@ -58,6 +58,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41786776_d9ae4beb",
+        "filename": "tools/error_calculator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-10-13T20:25:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00d2bfc1_d0f6a7fc",
+      "range": {
+        "startLine": 32,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "a9bee3e3e550fed00528bad0a17e2b488fd1de5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc099399_8c9c4197",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-10-13T19:06:14Z",
       "side": 1,
       "message": "nit: Nothing is returned.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 9
+      },
+      "revId": "a9bee3e3e550fed00528bad0a17e2b488fd1de5f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e5b1da_417ab9ad",
+        "filename": "tools/error_calculator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-10-13T20:25:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc099399_8c9c4197",
       "range": {
         "startLine": 92,
         "startChar": 2,
