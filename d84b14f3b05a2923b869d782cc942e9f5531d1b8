@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2ee729_f686c8bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-10-13T19:06:52Z",
+      "side": 1,
+      "message": "I think you\u0027re going to need to rebase before I can review.",
+      "revId": "d84b14f3b05a2923b869d782cc942e9f5531d1b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
