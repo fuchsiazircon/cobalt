@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c075d064_4f7cd868",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-10-14T00:25:21Z",
+      "side": 1,
+      "message": "Rebased and ready for review. Sorry for the delay!",
+      "revId": "cf211d2efc636d62972235ecd7b7ea2452773656",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
