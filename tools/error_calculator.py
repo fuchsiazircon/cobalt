@@ -11,9 +11,9 @@ If running from a cobalt checkout within fuchsia/third_party append the
 '--fuchsia' flag. This ensures that the correct binary is used based on the
 local build configuration.
 
-This script takes in the serialized proto version of the registry. To create
-the serialized proto, run 'config_parser --out_filename [FILENAME]' and then add
-the flag '--registry_proto [FILENAME]' when running this script.
+This script looks for a serialized proto of the registry at the location
+specified by --registry_proto. If no file is found, the script attempts to
+generate it by running the config parser.
 """
 
 import subprocess
@@ -25,7 +25,7 @@ THIS_DIR = os.path.abspath(os.path.dirname(__file__))
 COBALT_ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, '..'))
 PRIVACY_PARAMS = os.path.join(COBALT_ROOT_DIR, 'src', 'algorithms', 'privacy',
                               'data', 'privacy_encoding_params')
-REGISTRY_PROTO_DEFAULT = os.path.join(COBALT_ROOT_DIR, 'out', 'registry.proto')
+REGISTRY_PROTO_DEFAULT = os.path.join(COBALT_ROOT_DIR, 'out', 'registry.pb')
 POPULATION_DEFAULT = 100000
 
 
@@ -37,8 +37,6 @@ def estimate_from_args(error_binary, args):
     args: Python arguments defined below.
   """
   _validate_args(args)
-  if args.error_binary != None:
-    error_binary = args.error_binary
   estimate(error_binary, args.registry_proto, args.customer_id, args.project_id,
            args.metric_id, args.report_id, args.population, args.epsilon)
 
@@ -80,6 +78,28 @@ def estimate(error_binary,
   subprocess.check_call([error_binary] + error_args)
 
 
+def generate_registry_if_missing(registry_proto, config_dir, config_parser):
+  """Checks if the registry_proto exists, if not attempts to generate it.
+
+  Args:
+    registry_proto: The filepath of the error calculator binary. This is the
+      output of the config_parser and the input for the error_calculator
+    config_dir: Location of the cobalt config.
+    config_parser: Location of the binary used to generate the registry_proto.
+  """
+  if os.path.exists(registry_proto):
+    return
+  print('No serialized proto found at %s' % registry_proto)
+  if not config_parser:
+    sys.exit('Run \'config_parser --out_filename %s\' and try again.' %
+             registry_proto)
+  subprocess.check_call([
+      config_parser, '--output_file', registry_proto, '--config_dir',
+      config_dir, '--privacy_encoding_params_file', PRIVACY_PARAMS
+  ])
+  print('Wrote binary encoding of registry to %s.\n' % registry_proto)
+
+
 def add_parse_args(parser):
   """Adds the standard arguments required for the error_calculator.
 
@@ -99,8 +119,10 @@ def add_parse_args(parser):
       % POPULATION_DEFAULT,
       default=POPULATION_DEFAULT)
   parser.add_argument(
-      '--error_binary',
-      help='Overrides the default location for the error_calculator binary.',
+      '--bin_dir',
+      help='Directory containing the error_calculator and config_parser binaries. '
+      'If unset, the script attempts to find binaries based on the default '
+      'build configuration for Fuchsia and Cobalt.',
       default=None)
   parser.add_argument(
       '--epsilon',
@@ -134,12 +156,21 @@ if __name__ == '__main__':
   add_parse_args(parser)
   args = parser.parse_args()
 
-  out = subprocess.check_output(['fx', 'get-build-dir'])
-  out_dir = out.decode('utf-8').rstrip()
-  fuchsia_binary = os.path.join(out_dir, 'host_x64', 'error_calculator')
-  if not os.path.exists(fuchsia_binary):
+  if args.bin_dir:
+    bin_dir = args.bin_dir
+  else:
+    out = subprocess.check_output(['fx', 'get-build-dir'])
+    out_dir = out.decode('utf-8').rstrip()
+    bin_dir = os.path.join(out_dir, 'host_x64')
+
+  error_binary = os.path.join(bin_dir, 'error_calculator')
+  config_parser = os.path.join(bin_dir, 'config_parser')
+  config_dir = os.path.join(COBALT_ROOT_DIR, '..', 'cobalt_config')
+  config_dir = os.path.abspath(config_dir)
+  if not os.path.exists(error_binary):
     sys.exit(
         'Error Calculator binary not found: %s.\nRun \'fx build\' and try again.'
-        % fuchsia_binary)
+        % error_binary)
 
-  estimate_from_args(fuchsia_binary, args)
+  generate_registry_if_missing(args.registry_proto, config_dir, config_parser)
+  estimate_from_args(error_binary, args)
