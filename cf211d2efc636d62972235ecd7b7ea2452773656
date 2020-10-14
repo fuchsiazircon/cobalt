@@ -39,6 +39,30 @@
       },
       "revId": "cf211d2efc636d62972235ecd7b7ea2452773656",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8adabd46_a1d003e2",
+        "filename": "tools/error_calculator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-10-14T20:20:08Z",
+      "side": 1,
+      "message": "Good catch, how would you feel about regenerating the registry each time? In personal tests, it didn\u0027t add a noticeable delay to the error calculator script.\n\nI\u0027ll also investigate using the build system. It may be easier than I\u0027m expecting.",
+      "parentUuid": "623892e6_fd8c592e",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "cf211d2efc636d62972235ecd7b7ea2452773656",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
