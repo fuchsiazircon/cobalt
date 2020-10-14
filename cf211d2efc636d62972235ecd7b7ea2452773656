@@ -63,6 +63,30 @@
       },
       "revId": "cf211d2efc636d62972235ecd7b7ea2452773656",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78243fec_8abe39e3",
+        "filename": "tools/error_calculator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-10-14T20:36:51Z",
+      "side": 1,
+      "message": "I\u0027d rather you use the build system, but I\u0027m also fine with just regenerating each time in this CL if it\u0027s too much work to do here.",
+      "parentUuid": "8adabd46_a1d003e2",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "cf211d2efc636d62972235ecd7b7ea2452773656",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
