@@ -16,6 +16,29 @@
       "message": "Rebased and ready for review. Sorry for the delay!",
       "revId": "cf211d2efc636d62972235ecd7b7ea2452773656",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "623892e6_fd8c592e",
+        "filename": "tools/error_calculator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-10-14T17:24:55Z",
+      "side": 1,
+      "message": "Doesn\u0027t that mean the registry won\u0027t be regenerated after it changes? Maybe use the build system to try to build the registry and let it figure out if any work needs to be done.",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "cf211d2efc636d62972235ecd7b7ea2452773656",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
