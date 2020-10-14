@@ -4,15 +4,16 @@
 
 namespace cobalt {
 
-SecureRandomNumberGenerator::SecureRandomNumberGenerator() : next_number_(buffer_size_) {}
+SecureRandomNumberGenerator::SecureRandomNumberGenerator() {
+#if defined(__Fuchsia__)
+  RAND_enable_fork_unsafe_buffering(-1);
+#endif
+}
 
 SecureRandomNumberGenerator::result_type SecureRandomNumberGenerator::operator()() {
-  if (next_number_ >= buffer_size_) {
-    next_number_ = 0;
-    RAND_bytes(reinterpret_cast<uint8_t*>(buffer_), sizeof(buffer_));
-  }
-
-  return buffer_[next_number_++];
+  SecureRandomNumberGenerator::result_type ret;
+  RAND_bytes(reinterpret_cast<uint8_t*>(&ret), sizeof(SecureRandomNumberGenerator::result_type));
+  return ret;
 }
 
 }  // namespace cobalt
