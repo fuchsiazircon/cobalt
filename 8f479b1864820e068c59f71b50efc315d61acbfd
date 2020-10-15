@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "8f479b1864820e068c59f71b50efc315d61acbfd",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38eabaad_09b5d2a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-10-15T00:08:39Z",
+      "side": 1,
+      "message": "Looks good with 1 nit. ",
+      "revId": "8f479b1864820e068c59f71b50efc315d61acbfd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ce61d6b_047d81b1",
+        "filename": "src/algorithms/random/random.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-10-15T00:08:39Z",
+      "side": 1,
+      "message": "Maybe add a comment about why we do this here? It\u0027s very much not obvious to the casual reader.",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "8f479b1864820e068c59f71b50efc315d61acbfd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
