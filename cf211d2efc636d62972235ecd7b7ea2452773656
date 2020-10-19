@@ -87,6 +87,30 @@
       },
       "revId": "cf211d2efc636d62972235ecd7b7ea2452773656",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b86dba_8523f064",
+        "filename": "tools/error_calculator.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-10-19T19:02:02Z",
+      "side": 1,
+      "message": "This looks doable but I would like to investigate as part of a separate CL. I\u0027ve created fxb/62303 to track the work. \n\nFor this CL, I have removed the path check so that the registry is generated each time. I renamed `try_registry_generation` to `generate_registry`, added a TODO, and have updated comments accordingly!",
+      "parentUuid": "78243fec_8abe39e3",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "cf211d2efc636d62972235ecd7b7ea2452773656",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
