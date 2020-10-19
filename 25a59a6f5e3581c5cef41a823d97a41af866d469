@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7363923_273c384c",
+        "filename": "src/algorithms/privacy/numeric_encoding.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-10-19T20:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca41e38d_9e9d1d80",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 127
+      },
+      "revId": "25a59a6f5e3581c5cef41a823d97a41af866d469",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d229178b_abf9ba3a",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-15T01:01:41Z",
       "side": 1,
       "message": "Nit: to match google3 style, change this and line 156 to use prefix ++.",
+      "range": {
+        "startLine": 145,
+        "startChar": 68,
+        "endLine": 145,
+        "endChar": 75
+      },
+      "revId": "25a59a6f5e3581c5cef41a823d97a41af866d469",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6365264a_d706e086",
+        "filename": "src/algorithms/privacy/numeric_encoding_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-10-19T20:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d229178b_abf9ba3a",
       "range": {
         "startLine": 145,
         "startChar": 68,
