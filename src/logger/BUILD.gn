@@ -460,6 +460,7 @@ source_set("privacy_encoder") {
     "$cobalt_root/src/lib/statusor",
     "$cobalt_root/src/pb",
     "$cobalt_root/src/registry:cobalt_registry_proto",
+    "$cobalt_root/src/registry:buckets_config",
   ]
 }
 
