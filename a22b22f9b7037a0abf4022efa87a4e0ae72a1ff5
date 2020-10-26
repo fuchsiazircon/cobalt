@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6223833_cea145c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-10-26T18:14:24Z",
+      "side": 1,
+      "message": "https://fuchsia-review.googlesource.com/c/cobalt/+/440915",
+      "revId": "a22b22f9b7037a0abf4022efa87a4e0ae72a1ff5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
