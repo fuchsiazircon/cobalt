@@ -39,30 +39,34 @@ Status EventAggregator::UpdateAggregationConfigs(const ProjectContext& project_c
               if (status != kOK) {
                 return status;
               }
-            }
+            } break;
             default:
               continue;
           }
         }
       }
       case MetricDefinition::EVENT_COUNT:
+        [[fallthrough]];
       case MetricDefinition::ELAPSED_TIME:
+        [[fallthrough]];
       case MetricDefinition::FRAME_RATE:
+        [[fallthrough]];
       case MetricDefinition::MEMORY_USAGE: {
         for (const auto& report : metric.reports()) {
           switch (report.report_type()) {
             case ReportDefinition::PER_DEVICE_NUMERIC_STATS:
+              [[fallthrough]];
             case ReportDefinition::PER_DEVICE_HISTOGRAM: {
               status = aggregate_store_->MaybeInsertReportConfig(project_context, metric, report);
               if (status != kOK) {
                 return status;
               }
-            }
+            } break;
             default:
               continue;
           }
         }
-      }
+      } break;
       default:
         continue;
     }
