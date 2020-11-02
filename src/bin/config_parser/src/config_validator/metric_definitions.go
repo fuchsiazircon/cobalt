@@ -33,6 +33,7 @@ var validProtoNameRegexp = regexp.MustCompile("^[$a-zA-Z][_.$a-zA-Z0-9]{1,64}[a-
 func validateConfiguredMetricDefinitions(metrics []*config.MetricDefinition) (err error) {
 	metricIds := map[uint32]int{}
 	metricNames := map[string]bool{}
+	metricLookup := map[uint32]*config.MetricDefinition{}
 	for i, metric := range metrics {
 		if _, ok := metricIds[metric.Id]; ok {
 			return fmt.Errorf("There are two metrics with id=%v.", metric.Id)
@@ -44,7 +45,16 @@ func validateConfiguredMetricDefinitions(metrics []*config.MetricDefinition) (er
 		}
 		metricNames[metric.MetricName] = true
 
+		metricLookup[metric.Id] = metric
+
 		if err = validateMetricDefinition(*metric); err != nil {
+			return fmt.Errorf("Error validating metric '%s': %v", metric.MetricName, err)
+		}
+
+	}
+
+	for _, metric := range metrics {
+		if err = validateReplacementMetric(*metric, metricLookup); err != nil {
 			return fmt.Errorf("Error validating metric '%s': %v", metric.MetricName, err)
 		}
 	}
@@ -107,6 +117,35 @@ func validateMetricDefinition(m config.MetricDefinition) (err error) {
 	}
 
 	return validateReportDefinitions(m)
+}
+
+func validateReplacementMetric(m config.MetricDefinition, mapping map[uint32]*config.MetricDefinition) (err error) {
+	if m.ReplacementMetric == 0 {
+		return nil
+	}
+
+	replacement, ok := mapping[m.ReplacementMetric]
+	if !ok {
+		return fmt.Errorf("replacement_metric must refer to an extant metric (metric %v doesn't exist)", m.ReplacementMetric)
+	}
+
+	switch m.MetricType {
+	case config.MetricDefinition_EVENT_OCCURRED, config.MetricDefinition_EVENT_COUNT:
+		if replacement.MetricType != config.MetricDefinition_OCCURRENCE && replacement.MetricType != config.MetricDefinition_STRING {
+			return fmt.Errorf("metric of type %v must be mapped to either an OCCURRENCE or STRING event (found %v)", m.MetricType, replacement.MetricType)
+		}
+	case config.MetricDefinition_INT_HISTOGRAM:
+		if replacement.MetricType != config.MetricDefinition_INTEGER_HISTOGRAM {
+			return fmt.Errorf("metric of type INT_HISTOGRAM must be mapped to a metric of type INTEGER_HISTOGRAM (found %v)", replacement.MetricType)
+		}
+	case config.MetricDefinition_FRAME_RATE, config.MetricDefinition_MEMORY_USAGE, config.MetricDefinition_ELAPSED_TIME:
+		if replacement.MetricType != config.MetricDefinition_INTEGER {
+			return fmt.Errorf("metric of type %v must be mapped to a metric of type INTEGER (found %v)", m.MetricType, replacement.MetricType)
+		}
+	case config.MetricDefinition_OCCURRENCE, config.MetricDefinition_INTEGER, config.MetricDefinition_INTEGER_HISTOGRAM, config.MetricDefinition_STRING:
+		return fmt.Errorf("cobalt 1.1 metrics should not contain a replacement_metric field")
+	}
+	return nil
 }
 
 // Validate a single instance of Metadata.
