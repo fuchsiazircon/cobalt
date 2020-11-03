@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "a17d81628d154ed9b685380c6994c80aa7c313b9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf5cc8f7_2536a818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-11-03T21:12:52Z",
+      "side": 1,
+      "message": "To avoid this happening again in future, we should add \u0027-Wimplicit-fallthrough\u0027 to the \u0027default_warnings\u0027 config in //build/config/BUILD.gn",
+      "revId": "a17d81628d154ed9b685380c6994c80aa7c313b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
