@@ -33,6 +33,24 @@
       "message": "To avoid this happening again in future, we should add \u0027-Wimplicit-fallthrough\u0027 to the \u0027default_warnings\u0027 config in //build/config/BUILD.gn",
       "revId": "a17d81628d154ed9b685380c6994c80aa7c313b9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c499c6d_2f30eee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-11-03T21:24:49Z",
+      "side": 1,
+      "message": "I tried that, but it breaks the curl build. Is there a way to only apply it to our code?",
+      "parentUuid": "cf5cc8f7_2536a818",
+      "revId": "a17d81628d154ed9b685380c6994c80aa7c313b9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
