@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "8171a6ac42c5fa5f427628d3ea139ea697aadd55",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2bea61d_73106f02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-11-04T19:10:39Z",
+      "side": 1,
+      "message": "Please make sure that these submodules are also rolled in fuchsia so that tools/update_submodules.py doesn\u0027t roll them back.",
+      "revId": "8171a6ac42c5fa5f427628d3ea139ea697aadd55",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
