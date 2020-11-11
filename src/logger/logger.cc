@@ -7,6 +7,7 @@
 #include <memory>
 #include <string>
 
+#include "google/protobuf/repeated_field.h"
 #include "src/logger/event_loggers.h"
 #include "src/logger/event_record.h"
 #include "src/logging.h"
@@ -90,6 +91,21 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
 
 Status Logger::LogEvent(uint32_t metric_id, uint32_t event_code) {
   auto event_record = std::make_unique<EventRecord>(project_context_, metric_id);
+  if (event_record->metric()->replacement_metric() != 0) {
+    auto mirror_event_record = std::make_unique<EventRecord>(
+        project_context_, event_record->metric()->replacement_metric());
+    switch (mirror_event_record->metric()->metric_type()) {
+      case MetricDefinition::OCCURRENCE: {
+        Status mirror_status = LogOccurrence(mirror_event_record->metric()->id(), 1, {event_code});
+        if (mirror_status != kOK) {
+          LOG(WARNING) << "Failed to mirror metric " << metric_id << ": " << mirror_status;
+        }
+      } break;
+      default:
+        // We can't mirror these cases.
+        break;
+    }
+  }
   internal_metrics_->LoggerCalled(LoggerMethod::LogEvent, project_context_->project());
   auto* event_occurred_event = event_record->event()->mutable_event_occurred_event();
   event_occurred_event->set_event_code(event_code);
@@ -101,6 +117,33 @@ Status Logger::LogEventCount(uint32_t metric_id, const std::vector<uint32_t>& ev
                              uint32_t count) {
   internal_metrics_->LoggerCalled(LoggerMethod::LogEventCount, project_context_->project());
   auto event_record = std::make_unique<EventRecord>(project_context_, metric_id);
+  if (event_record->metric()->replacement_metric() != 0) {
+    auto mirror_event_record = std::make_unique<EventRecord>(
+        project_context_, event_record->metric()->replacement_metric());
+    switch (mirror_event_record->metric()->metric_type()) {
+      case MetricDefinition::OCCURRENCE: {
+        Status mirror_status =
+            LogOccurrence(mirror_event_record->metric()->id(), count, event_codes);
+        if (mirror_status != kOK) {
+          LOG(WARNING) << "Failed to mirror metric " << metric_id << ": " << mirror_status;
+        }
+      } break;
+      case MetricDefinition::STRING: {
+        for (int i = 0; i < count; i++) {
+          Status mirror_status =
+              LogString(mirror_event_record->metric()->id(), component, event_codes);
+          if (mirror_status != kOK) {
+            LOG(WARNING) << "Failed to mirror metric " << metric_id << ": " << mirror_status;
+            break;
+          }
+        }
+
+      } break;
+      default:
+        // We can't mirror these cases.
+        break;
+    }
+  }
   auto* event_count_event = event_record->event()->mutable_event_count_event();
   CopyEventCodesAndComponent(event_codes, component, event_count_event);
   event_count_event->set_period_duration_micros(period_duration_micros);
@@ -112,6 +155,22 @@ Status Logger::LogElapsedTime(uint32_t metric_id, const std::vector<uint32_t>& e
                               const std::string& component, int64_t elapsed_micros) {
   internal_metrics_->LoggerCalled(LoggerMethod::LogElapsedTime, project_context_->project());
   auto event_record = std::make_unique<EventRecord>(project_context_, metric_id);
+  if (event_record->metric()->replacement_metric() != 0) {
+    auto mirror_event_record = std::make_unique<EventRecord>(
+        project_context_, event_record->metric()->replacement_metric());
+    switch (mirror_event_record->metric()->metric_type()) {
+      case MetricDefinition::INTEGER: {
+        Status mirror_status =
+            LogInteger(mirror_event_record->metric()->id(), elapsed_micros, event_codes);
+        if (mirror_status != kOK) {
+          LOG(WARNING) << "Failed to mirror metric " << metric_id << ": " << mirror_status;
+        }
+      } break;
+      default:
+        // We can't mirror these cases.
+        break;
+    }
+  }
   auto* elapsed_time_event = event_record->event()->mutable_elapsed_time_event();
   CopyEventCodesAndComponent(event_codes, component, elapsed_time_event);
   elapsed_time_event->set_elapsed_micros(elapsed_micros);
@@ -122,6 +181,24 @@ Status Logger::LogFrameRate(uint32_t metric_id, const std::vector<uint32_t>& eve
                             const std::string& component, float fps) {
   internal_metrics_->LoggerCalled(LoggerMethod::LogFrameRate, project_context_->project());
   auto event_record = std::make_unique<EventRecord>(project_context_, metric_id);
+  if (event_record->metric()->replacement_metric() != 0) {
+    auto mirror_event_record = std::make_unique<EventRecord>(
+        project_context_, event_record->metric()->replacement_metric());
+    switch (mirror_event_record->metric()->metric_type()) {
+      case MetricDefinition::INTEGER: {
+        Status mirror_status =
+            // NOLINTNEXTLINE readability-magic-numbers
+            LogInteger(mirror_event_record->metric()->id(), std::round(fps * 1000.0), event_codes);
+        if (mirror_status != kOK) {
+          LOG(WARNING) << "Failed to mirror metric " << metric_id << ": " << mirror_status;
+        }
+        break;
+      }
+      default:
+        // We can't mirror these cases.
+        break;
+    }
+  }
   auto* frame_rate_event = event_record->event()->mutable_frame_rate_event();
   CopyEventCodesAndComponent(event_codes, component, frame_rate_event);
   // NOLINTNEXTLINE readability-magic-numbers
@@ -133,6 +210,22 @@ Status Logger::LogMemoryUsage(uint32_t metric_id, const std::vector<uint32_t>& e
                               const std::string& component, int64_t bytes) {
   internal_metrics_->LoggerCalled(LoggerMethod::LogMemoryUsage, project_context_->project());
   auto event_record = std::make_unique<EventRecord>(project_context_, metric_id);
+  if (event_record->metric()->replacement_metric() != 0) {
+    auto mirror_event_record = std::make_unique<EventRecord>(
+        project_context_, event_record->metric()->replacement_metric());
+    switch (mirror_event_record->metric()->metric_type()) {
+      case MetricDefinition::INTEGER: {
+        Status mirror_status = LogInteger(mirror_event_record->metric()->id(), bytes, event_codes);
+        if (mirror_status != kOK) {
+          LOG(WARNING) << "Failed to mirror metric " << metric_id << ": " << mirror_status;
+        }
+        break;
+      }
+      default:
+        // We can't mirror these cases.
+        break;
+    }
+  }
   auto* memory_usage_event = event_record->event()->mutable_memory_usage_event();
   CopyEventCodesAndComponent(event_codes, component, memory_usage_event);
   memory_usage_event->set_bytes(bytes);
@@ -143,6 +236,26 @@ Status Logger::LogIntHistogram(uint32_t metric_id, const std::vector<uint32_t>& 
                                const std::string& component, HistogramPtr histogram) {
   internal_metrics_->LoggerCalled(LoggerMethod::LogIntHistogram, project_context_->project());
   auto event_record = std::make_unique<EventRecord>(project_context_, metric_id);
+  if (event_record->metric()->replacement_metric() != 0) {
+    auto mirror_event_record = std::make_unique<EventRecord>(
+        project_context_, event_record->metric()->replacement_metric());
+    switch (mirror_event_record->metric()->metric_type()) {
+      case MetricDefinition::INTEGER_HISTOGRAM: {
+        auto histogram_copy =
+            std::make_unique<google::protobuf::RepeatedPtrField<cobalt::HistogramBucket>>();
+        histogram_copy->CopyFrom(*histogram.get());
+        Status mirror_status = LogIntegerHistogram(mirror_event_record->metric()->id(),
+                                                   std::move(histogram_copy), event_codes);
+        if (mirror_status != kOK) {
+          LOG(WARNING) << "Failed to mirror metric " << metric_id << ": " << mirror_status;
+        }
+        break;
+      }
+      default:
+        // We can't mirror these cases.
+        break;
+    }
+  }
   auto* int_histogram_event = event_record->event()->mutable_int_histogram_event();
   CopyEventCodesAndComponent(event_codes, component, int_histogram_event);
   int_histogram_event->mutable_buckets()->Swap(histogram.get());
