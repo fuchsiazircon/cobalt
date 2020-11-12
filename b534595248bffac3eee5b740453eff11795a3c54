@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa1486e_ea9dfce4",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-12T19:59:42Z",
+      "side": 1,
+      "message": "Also make sure that CUSTOM metrics don\u0027t have a replacement set.",
+      "range": {
+        "startLine": 132,
+        "startChar": 10,
+        "endLine": 132,
+        "endChar": 20
+      },
+      "revId": "b534595248bffac3eee5b740453eff11795a3c54",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15e5e36_2e8219f2",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-12T19:59:42Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s clear when to set this. Can you describe whether this should be set on the 1.0 or the 1.1 metric, and what version of metric it should point to?",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "b534595248bffac3eee5b740453eff11795a3c54",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db118bc_658ab06f",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-12T19:59:42Z",
+      "side": 1,
+      "message": "I think an \"_id\" suffix would be appropriate here.",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "b534595248bffac3eee5b740453eff11795a3c54",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
