@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6fe6115_5e519ccd",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-12T21:13:30Z",
+      "side": 1,
+      "message": "Sorry, I just thought of an additional validation that is needed. I think we should also be checking that the metric dimensions are the same on the two metrics.",
+      "range": {
+        "startLine": 122,
+        "startChar": 5,
+        "endLine": 122,
+        "endChar": 32
+      },
+      "revId": "47b757c84bd65ceab903ed599a91de90a29e9594",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
