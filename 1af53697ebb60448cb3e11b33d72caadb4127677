@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c05f68_fdc5bdec",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/count_aggregation_procedure.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-12T21:33:22Z",
+      "side": 1,
+      "message": "This seems like a bug, that should be fixed in a different CL, including tests to make sure that it is working (especially in combination with the generations of observations).",
+      "range": {
+        "startLine": 20,
+        "startChar": 71,
+        "endLine": 20,
+        "endChar": 76
+      },
+      "revId": "1af53697ebb60448cb3e11b33d72caadb4127677",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0808e94_4d75d4b6",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-12T21:33:22Z",
+      "side": 1,
+      "message": "I think we should standardize on calling these \"replacement\", and not also start to use the term \"mirror\".",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 16
+      },
+      "revId": "1af53697ebb60448cb3e11b33d72caadb4127677",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13428c9a_751df7fd",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-12T21:33:22Z",
+      "side": 1,
+      "message": "Calling the other method means that we will record that LogOccurrence was called in the internal metrics. Is that the right thing to do?",
+      "range": {
+        "startLine": 99,
+        "startChar": 31,
+        "endLine": 99,
+        "endChar": 44
+      },
+      "revId": "1af53697ebb60448cb3e11b33d72caadb4127677",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f362ac88_09268f83",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-12T21:33:22Z",
+      "side": 1,
+      "message": "Why not return the error?",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 13
+      },
+      "revId": "1af53697ebb60448cb3e11b33d72caadb4127677",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c6b90d_e62ed1a3",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-12T21:33:22Z",
+      "side": 1,
+      "message": "I think this should also be an error.",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 26
+      },
+      "revId": "1af53697ebb60448cb3e11b33d72caadb4127677",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a008aa4_e629ba34",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-12T21:33:22Z",
+      "side": 1,
+      "message": "What if there\u0027s a component string in this case?",
+      "range": {
+        "startLine": 124,
+        "startChar": 29,
+        "endLine": 124,
+        "endChar": 39
+      },
+      "revId": "1af53697ebb60448cb3e11b33d72caadb4127677",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896aba41_82ab1847",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-12T21:33:22Z",
+      "side": 1,
+      "message": "Doing this in a loop means we will record in the internal metrics that the LogString call was made many times. That doesn\u0027t seem right.",
+      "range": {
+        "startLine": 134,
+        "startChar": 14,
+        "endLine": 134,
+        "endChar": 23
+      },
+      "revId": "1af53697ebb60448cb3e11b33d72caadb4127677",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc5191e_d303b86c",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-12T21:33:22Z",
+      "side": 1,
+      "message": "What if there\u0027s a component string in this case?",
+      "range": {
+        "startLine": 155,
+        "startChar": 49,
+        "endLine": 155,
+        "endChar": 58
+      },
+      "revId": "1af53697ebb60448cb3e11b33d72caadb4127677",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744f948f_77b95d55",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-12T21:33:22Z",
+      "side": 1,
+      "message": "What if the replacement metric is not in microseconds? You could check the units on the metric, possibly do conversion. Or add validation in your other CL that the units are microseconds.",
+      "range": {
+        "startLine": 164,
+        "startChar": 60,
+        "endLine": 164,
+        "endChar": 74
+      },
+      "revId": "1af53697ebb60448cb3e11b33d72caadb4127677",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
