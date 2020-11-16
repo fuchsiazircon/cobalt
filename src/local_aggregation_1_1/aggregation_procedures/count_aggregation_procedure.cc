@@ -14,10 +14,14 @@
 
 namespace cobalt::local_aggregation {
 
-void CountAggregationProcedure::UpdateAggregateData(const logger::EventRecord & /*event_record*/,
+void CountAggregationProcedure::UpdateAggregateData(const logger::EventRecord &event_record,
                                                     AggregateData *aggregate_data,
                                                     EventCodeAggregate * /*aggregate*/) {
-  aggregate_data->set_count(aggregate_data->count() + 1);
+  uint64_t occurrence_count = event_record.event()->occurrence_event().count();
+  if (occurrence_count == 0) {
+    occurrence_count = 1;
+  }
+  aggregate_data->set_count(aggregate_data->count() + occurrence_count);
 }
 
 lib::statusor::StatusOr<std::unique_ptr<Observation>>
