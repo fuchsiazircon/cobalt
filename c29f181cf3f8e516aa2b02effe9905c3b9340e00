@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155a83dd_d1c16b6a",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/count_aggregation_procedure.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-16T23:19:50Z",
+      "side": 1,
+      "message": "What is the use case where a missing occurrence count should be treated as 1? Can you document it here in a comment?",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "c29f181cf3f8e516aa2b02effe9905c3b9340e00",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186b8d4a_4c1ae835",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/testing/test_aggregation_procedure.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-16T23:19:50Z",
+      "side": 1,
+      "message": "Why doesn\u0027t this pass 0 (or unset) for the count?",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 38
+      },
+      "revId": "c29f181cf3f8e516aa2b02effe9905c3b9340e00",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
