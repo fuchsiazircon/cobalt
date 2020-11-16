@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de2c103_74779191",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-16T23:17:07Z",
+      "side": 1,
+      "message": "I think this needs to be \u0026\u0026, not ||. Is there a test for this?",
+      "range": {
+        "startLine": 156,
+        "startChar": 33,
+        "endLine": 156,
+        "endChar": 34
+      },
+      "revId": "89a12df6540377971f4e0fde92db7a3c8632b19c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89324418_10e35dc1",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-16T23:17:07Z",
+      "side": 1,
+      "message": "\"metrics mapped to INTEGER_HISTOGRAM\" I think.",
+      "range": {
+        "startLine": 167,
+        "startChar": 41,
+        "endLine": 167,
+        "endChar": 54
+      },
+      "revId": "89a12df6540377971f4e0fde92db7a3c8632b19c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72bf4755_15f4ee29",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-16T23:17:07Z",
+      "side": 1,
+      "message": "not INT_HISTOGRAM",
+      "range": {
+        "startLine": 182,
+        "startChar": 41,
+        "endLine": 182,
+        "endChar": 54
+      },
+      "revId": "89a12df6540377971f4e0fde92db7a3c8632b19c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
