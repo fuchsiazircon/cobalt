@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43bad4a0_f84fe9e2",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-11-16T21:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6fe6115_5e519ccd",
+      "range": {
+        "startLine": 122,
+        "startChar": 5,
+        "endLine": 122,
+        "endChar": 32
+      },
+      "revId": "47b757c84bd65ceab903ed599a91de90a29e9594",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13974515_e62f3b9a",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-12T21:21:47Z",
       "side": 1,
       "message": "I think you can also verify that the replacement metric is only STRING if the original metric has a component string/file field set.",
+      "range": {
+        "startLine": 134,
+        "startChar": 102,
+        "endLine": 134,
+        "endChar": 125
+      },
+      "revId": "47b757c84bd65ceab903ed599a91de90a29e9594",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95004f13_8b929965",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-11-16T21:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13974515_e62f3b9a",
       "range": {
         "startLine": 134,
         "startChar": 102,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "201c02d4_a583233c",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-11-16T21:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "951b6358_b2def4ea",
+      "range": {
+        "startLine": 137,
+        "startChar": 13,
+        "endLine": 137,
+        "endChar": 43
+      },
+      "revId": "47b757c84bd65ceab903ed599a91de90a29e9594",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a913d92_c375155d",
@@ -93,6 +165,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e9ef0b_8c08544f",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-11-16T21:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a913d92_c375155d",
+      "range": {
+        "startLine": 138,
+        "startChar": 38,
+        "endLine": 138,
+        "endChar": 72
+      },
+      "revId": "47b757c84bd65ceab903ed599a91de90a29e9594",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0635bd2_61cc8a22",
@@ -106,6 +202,30 @@
       "writtenOn": "2020-11-12T21:21:47Z",
       "side": 1,
       "message": "In this case, you should also make sure that there is no component strings field set on the original metric.",
+      "range": {
+        "startLine": 142,
+        "startChar": 38,
+        "endLine": 142,
+        "endChar": 62
+      },
+      "revId": "47b757c84bd65ceab903ed599a91de90a29e9594",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db61db49_6acd7483",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-11-16T21:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0635bd2_61cc8a22",
       "range": {
         "startLine": 142,
         "startChar": 38,
