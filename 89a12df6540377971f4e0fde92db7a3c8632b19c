@@ -116,6 +116,30 @@
       },
       "revId": "89a12df6540377971f4e0fde92db7a3c8632b19c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0d03af_5a854020",
+        "filename": "src/bin/config_parser/src/config_validator/metric_definitions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-11-17T21:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72bf4755_15f4ee29",
+      "range": {
+        "startLine": 182,
+        "startChar": 41,
+        "endLine": 182,
+        "endChar": 54
+      },
+      "revId": "89a12df6540377971f4e0fde92db7a3c8632b19c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
