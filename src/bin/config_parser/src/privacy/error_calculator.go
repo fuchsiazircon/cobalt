@@ -20,10 +20,11 @@ func NewErrorCalculator(paramsCalc PrivacyEncodingParamsCalculator) *ErrorCalcul
 	return &ErrorCalculator{paramsCalc}
 }
 
-// Given a |metric|, |report|, and |params|, estimates the report row error.
+// Given a |metric|, |report|, |params|, and |denomBound| estimates the report row error.
 //
-// TODO(jaredweinstein): implement estimates for other report types.
-func (e *ErrorCalculator) Estimate(metric *config.MetricDefinition, report *config.ReportDefinition, epsilon float64, population uint64) (estimate float64, err error) {
+// The denominator bound is ignored for reports besides FLEETWIDE_MEANS,
+// UNIQUE_DEVICE_NUMERIC_STATS, and HOURLY_VALUE_NUMERIC_STATS.
+func (e *ErrorCalculator) Estimate(metric *config.MetricDefinition, report *config.ReportDefinition, epsilon float64, population uint64, denomBound uint64) (estimate float64, err error) {
 	reportType := report.GetReportType()
 
 	sparsity, err := getSparsityForReport(metric, report)
@@ -50,6 +51,13 @@ func (e *ErrorCalculator) Estimate(metric *config.MetricDefinition, report *conf
 		errorEstimate = MultipleContributionRapporRMSE(population, privacyEncodingParams.ProbBitFlip, report.MaxCount, report.NumIndexPoints)
 	case config.ReportDefinition_FLEETWIDE_HISTOGRAMS:
 		errorEstimate = MultipleContributionRapporRMSE(population, privacyEncodingParams.ProbBitFlip, 1, report.NumIndexPoints)
+	case config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS:
+		errorEstimate = NumericStatsRMSE(population, privacyEncodingParams.ProbBitFlip)
+	case config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS:
+		// (24 * population) pseudo-users to account for hourly values.
+		errorEstimate = NumericStatsRMSE(population, privacyEncodingParams.ProbBitFlip)
+	case config.ReportDefinition_FLEETWIDE_MEANS:
+		errorEstimate = FleetwideMeanRMSE(population, privacyEncodingParams.ProbBitFlip)
 	default:
 		reportType := config.ReportDefinition_ReportType_name[int32(reportType)]
 		return -1, fmt.Errorf("Error estimation is not supported for reports of type %s", reportType)
@@ -78,4 +86,14 @@ func MultipleContributionRapporRMSE(population uint64, probBitFlip float64, maxU
 	estimate = estimate + (n / 4)
 	estimate = m / r * math.Sqrt(estimate)
 	return estimate
+}
+
+func NumericStatsRMSE(population uint64, probBitFlip float64) float64 {
+	// var sigma = SingleContributionRapporRMSE(population, probBitFlip)
+	// var alpha = probBitFlip / (1 - 2*probBitFlip)
+	return 0
+}
+
+func FleetwideMeanRMSE(population uint64, probBitFlip float64) float64 {
+	return 0
 }

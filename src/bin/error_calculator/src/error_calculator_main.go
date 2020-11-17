@@ -26,6 +26,7 @@ var (
 	privacyParams  = flag.String("privacy_params", "", "File containing privacy param records.")
 	epsilonFlag    = flag.Float64("epsilon", 0, "If set, estimates the error for the specified epsilon value.")
 	populationFlag = flag.Int("population", 0, "If set, estimates the error given the specified population estimate.")
+	denomBound     = flag.Int("denominator_bound", 0, "Required for UniqueDeviceNumericStats, HourlyValueNumericStats, and FleetwideMeans.")
 )
 
 var (
@@ -88,6 +89,22 @@ func validateFlags() (err error) {
 	return nil
 }
 
+// Validate flags unique to each report type.
+func validateReportSpecificFlags(reportType config.ReportDefinition_ReportType) (err error) {
+	if reportType == config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS ||
+		reportType == config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS ||
+		reportType == config.ReportDefinition_FLEETWIDE_MEANS {
+		if *denomBound == 0 {
+			return fmt.Errorf("--denominator_bound flag is required for reports of type %v.", reportType)
+		}
+	} else {
+		if *denomBound != 0 {
+			return fmt.Errorf("--denominator_bound should not be provided for reports of type %v.", reportType)
+		}
+	}
+	return nil
+}
+
 func main() {
 	err := validateFlags()
 	if err != nil {
@@ -119,6 +136,10 @@ func main() {
 	if err != nil {
 		glog.Exit(err)
 	}
+	err = validateReportSpecificFlags(report.GetReportType())
+	if err != nil {
+		glog.Exit(err)
+	}
 
 	paramsCalc, err := privacy.NewPrivacyEncodingParamsCalculator(*privacyParams)
 	errorCalc := privacy.NewErrorCalculator(*paramsCalc)
@@ -143,7 +164,7 @@ func main() {
 
 	values := []errorEstimate{}
 	for _, c := range configs {
-		errorValue, err := errorCalc.Estimate(metric, report, c.epsilon, c.population)
+		errorValue, err := errorCalc.Estimate(metric, report, c.epsilon, c.population, uint64(*denomBound))
 		if err != nil {
 			glog.Exit(err)
 		}

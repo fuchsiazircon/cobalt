@@ -38,7 +38,8 @@ def estimate_from_args(error_binary, args):
   """
   _validate_args(args)
   estimate(error_binary, args.registry_proto, args.customer_id, args.project_id,
-           args.metric_id, args.report_id, args.population, args.epsilon)
+           args.metric_id, args.report_id, args.population, args.epsilon,
+           args.denominator_bound)
 
 
 def estimate(error_binary,
@@ -48,7 +49,8 @@ def estimate(error_binary,
              metric_id,
              report_id,
              population,
-             epsilon=None):
+             epsilon=None,
+             denom_bound=None):
   """Calls the error_calculator binary with the specified arguments.
 
   Args:
@@ -69,6 +71,8 @@ def estimate(error_binary,
   ]
   if epsilon:
     error_args = error_args + ['--epsilon', str(epsilon)]
+  if denom_bound:
+    error_args = error_args + ['--denominator_bound', str(denom_bound)]
   error_args = error_args + [
       str(customer_id),
       str(project_id),
@@ -122,6 +126,12 @@ def add_parse_args(parser):
       help='Directory containing the error_calculator and config_parser binaries. '
       'If unset, the script attempts to find binaries based on the default '
       'build configuration for Fuchsia and Cobalt.',
+      default=None)
+  parser.add_argument(
+      '--denominator_bound',
+      help='Lower bound on the number of unique devices contributing to this '
+      'report. Required for FLEETWIDE_MEANS, UNIQUE_DEVICE_NUMERIC_STATS, and '
+      'HOURLY_VALUE_NUMERIC_STATS report types.',
       default=None)
   parser.add_argument(
       '--epsilon',
