@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd2364b_5f72cf70",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-18T00:30:22Z",
+      "side": 1,
+      "message": "Suggest changing this to something like:\n... Failed to log replacement metric ID\" \u003c\u003c event_record-\u003emetric()-\u003ereplacement_metric_id() ...",
+      "range": {
+        "startLine": 104,
+        "startChar": 37,
+        "endLine": 104,
+        "endChar": 43
+      },
+      "revId": "8bc7241ce2877c1b895be6793a6d7cb29df9b136",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "045a0c27_a09f4e5b",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-11-18T00:30:22Z",
+      "side": 1,
+      "message": "Same here:\n\nUnable to log replacement for metric ...",
+      "range": {
+        "startLine": 109,
+        "startChar": 35,
+        "endLine": 109,
+        "endChar": 41
+      },
+      "revId": "8bc7241ce2877c1b895be6793a6d7cb29df9b136",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
