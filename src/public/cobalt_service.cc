@@ -70,7 +70,8 @@ std::unique_ptr<uploader::ShippingManager> NewShippingManager(
                                                             cfg->local_shipping_manager_path, fs);
   }
   auto shipping_manager = std::make_unique<uploader::ClearcutV1ShippingManager>(
-      uploader::UploadScheduler(cfg->target_interval, cfg->min_interval, cfg->initial_interval),
+      uploader::UploadScheduler(cfg->target_interval, cfg->min_interval, cfg->initial_interval,
+                                cfg->jitter),
       observation_store, encrypt_to_shuffler.get(), encrypt_to_analyzer,
       std::make_unique<lib::clearcut::ClearcutUploader>(cfg->target_pipeline->clearcut_endpoint(),
                                                         cfg->target_pipeline->TakeHttpClient()),
