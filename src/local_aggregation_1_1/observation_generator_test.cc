@@ -158,8 +158,10 @@ TEST_F(ObservationGeneratorTest, GeneratesHourlyObservationsAsExpected) {
         &(*aggregate.aggregate()
                ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
     for (uint32_t i = 1; i <= kMaxHourId; i += 2) {
-      (*(*report->mutable_hourly()->mutable_by_hour_id())[i].mutable_by_event_code())[0].set_count(
-          i * 100);
+      (*report->mutable_hourly()->mutable_by_hour_id())[i]
+          .add_by_event_code()
+          ->mutable_data()
+          ->set_count(i * 100);
       (*report->mutable_hourly()->mutable_by_hour_id())[i].add_event_vectors(0);
     }
     ASSERT_TRUE(aggregate.Save().ok());
@@ -203,8 +205,10 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpected) {
         &(*aggregate.aggregate()
                ->mutable_by_report_id())[kOccurrenceMetricUniqueDeviceCountsReport1DayReportId];
     for (uint32_t i = 1; i <= kMaxDayIndex; i += 1) {
-      (*(*report->mutable_daily()->mutable_by_day_index())[i].mutable_by_event_code())[0]
-          .set_at_least_once(true);
+      (*report->mutable_hourly()->mutable_by_hour_id())[i]
+          .add_by_event_code()
+          ->mutable_data()
+          ->set_at_least_once(true);
       (*report->mutable_daily()->mutable_by_day_index())[i].add_event_vectors(0);
     }
     ASSERT_TRUE(aggregate.Save().ok());
@@ -247,8 +251,10 @@ TEST_F(ObservationGeneratorTest, GeneratesPrivateObservations) {
         &(*aggregate.aggregate()
                ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
     for (uint32_t i = 1; i <= kMaxHourId; i += 2) {
-      (*(*report->mutable_hourly()->mutable_by_hour_id())[i].mutable_by_event_code())[0].set_count(
-          i * 100);
+      (*report->mutable_hourly()->mutable_by_hour_id())[i]
+          .add_by_event_code()
+          ->mutable_data()
+          ->set_count(i * 100);
     }
     ASSERT_TRUE(aggregate.Save().ok());
   }

@@ -54,11 +54,11 @@ TEST_F(AtLeastOnceAggregationProcedureTest, UpdateAggregate1DayReport) {
   AddOccurrenceEventsForDay(kNumEventCodes, kDayIndex, procedure.get(), &aggregate);
 
   ASSERT_EQ(aggregate.daily().by_day_index().at(kDayIndex).event_vectors_size(), kNumEventCodes);
-  for (uint32_t i = 1; i <= kNumEventCodes; ++i) {
+  for (uint32_t i = 0; i < kNumEventCodes; ++i) {
     ASSERT_EQ(aggregate.daily().by_day_index().count(kDayIndex), 1u);
-    ASSERT_EQ(aggregate.daily().by_day_index().at(kDayIndex).event_vectors(i - 1), i);
+    ASSERT_EQ(aggregate.daily().by_day_index().at(kDayIndex).event_vectors(i), i + 1);
     ASSERT_TRUE(
-        aggregate.daily().by_day_index().at(kDayIndex).by_event_code().at(i).at_least_once());
+        aggregate.daily().by_day_index().at(kDayIndex).by_event_code(i).data().at_least_once());
   }
 }
 

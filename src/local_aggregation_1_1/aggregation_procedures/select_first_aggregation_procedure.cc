@@ -28,12 +28,11 @@ std::string SelectFirstAggregationProcedure::DebugString() const { return "SELEC
 lib::statusor::StatusOr<std::unique_ptr<Observation>>
 SelectFirstAggregationProcedure::GenerateSingleObservation(
     const logger::Encoder *encoder, const std::vector<EventCodeAggregate *> & /*aggregates*/,
-    const std::set<uint32_t> &event_vectors) {
+    const std::set<std::vector<uint32_t>> &event_vectors) {
   std::vector<std::tuple<std::vector<uint32_t>, int64_t>> data;
   data.reserve(event_vectors.size());
 
-  for (const auto &packed_event_vector : event_vectors) {
-    auto event_vector = config::UnpackEventCodes(packed_event_vector);
+  for (const auto &event_vector : event_vectors) {
     data.emplace_back(std::make_tuple(event_vector, 1));
   }
 

@@ -28,10 +28,11 @@ SumAndCountAggregationProcedure::GenerateHourlyObservation(const logger::Encoder
   std::vector<std::tuple<std::vector<uint32_t>, int64_t, uint32_t>> data;
   data.reserve(aggregate->by_event_code_size());
 
-  for (auto [packed_event_codes, event_code_data] : aggregate->by_event_code()) {
-    data.emplace_back(std::make_tuple(config::UnpackEventCodes(packed_event_codes),
-                                      event_code_data.sum_and_count().sum(),
-                                      event_code_data.sum_and_count().count()));
+  for (const EventCodesAggregateData& aggregate_data : aggregate->by_event_code()) {
+    std::vector<uint32_t> event_codes(aggregate_data.event_codes().begin(),
+                                      aggregate_data.event_codes().end());
+    data.emplace_back(std::make_tuple(event_codes, aggregate_data.data().sum_and_count().sum(),
+                                      aggregate_data.data().sum_and_count().count()));
   }
 
   if (data.empty()) {

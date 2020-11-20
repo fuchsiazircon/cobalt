@@ -43,9 +43,10 @@ StringHistogramAggregationProcedure::GenerateHourlyObservation(const logger::Enc
   std::vector<std::tuple<std::vector<uint32_t>, std::vector<std::tuple<uint32_t, int64_t>>>> data;
   data.reserve(aggregate->by_event_code_size());
 
-  for (const auto &[packed_event_codes, metric_aggregate] : aggregate->by_event_code()) {
-    const StringHistogram &histogram = metric_aggregate.string_histogram();
-    std::vector<uint32_t> event_codes = config::UnpackEventCodes(packed_event_codes);
+  for (const EventCodesAggregateData &aggregate_data : aggregate->by_event_code()) {
+    const StringHistogram &histogram = aggregate_data.data().string_histogram();
+    std::vector<uint32_t> event_codes(aggregate_data.event_codes().begin(),
+                                      aggregate_data.event_codes().end());
     std::vector<std::tuple<uint32_t, int64_t>> event_code_histogram;
     for (const auto &[index, count] : histogram.histogram()) {
       event_code_histogram.emplace_back(index, count);

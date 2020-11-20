@@ -57,7 +57,9 @@ TEST_F(SelectFirstAggregationProcedureTest, UpdateAggregate1DayReport) {
   ASSERT_EQ(aggregate.daily().by_day_index().count(kDayIndex), 1u);
   ASSERT_EQ(aggregate.daily().by_day_index().at(kDayIndex).event_vectors_size(), 1u);
   ASSERT_EQ(aggregate.daily().by_day_index().at(kDayIndex).event_vectors(0), 1);
-  ASSERT_TRUE(aggregate.daily().by_day_index().at(kDayIndex).by_event_code().at(1).at_least_once());
+  ASSERT_EQ(aggregate.daily().by_day_index().at(kDayIndex).by_event_code(0).event_codes(0), 1);
+  ASSERT_TRUE(
+      aggregate.daily().by_day_index().at(kDayIndex).by_event_code(0).data().at_least_once());
 }
 
 TEST_F(SelectFirstAggregationProcedureTest, GenerateObservation1DayReport) {

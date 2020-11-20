@@ -122,35 +122,39 @@ bool AggregationProcedure::IsValidEventType(Event::TypeCase type) const {
 
 AggregateData *AggregationProcedure::GetAggregateData(const logger::EventRecord &event_record,
                                                       EventCodeAggregate *aggregate) const {
-  uint32_t packed_event_vector;
+  google::protobuf::RepeatedField<uint32_t> event_codes;
 
   switch (metric_type_) {
     case MetricDefinition::OCCURRENCE:
-      packed_event_vector = PackEventCodes(event_record.event()->occurrence_event().event_code());
+      event_codes = event_record.event()->occurrence_event().event_code();
       break;
     case MetricDefinition::INTEGER:
-      packed_event_vector = PackEventCodes(event_record.event()->integer_event().event_code());
+      event_codes = event_record.event()->integer_event().event_code();
       break;
     case MetricDefinition::INTEGER_HISTOGRAM:
-      packed_event_vector =
-          PackEventCodes(event_record.event()->integer_histogram_event().event_code());
+      event_codes = event_record.event()->integer_histogram_event().event_code();
       break;
     case MetricDefinition::STRING:
-      packed_event_vector = PackEventCodes(event_record.event()->string_event().event_code());
+      event_codes = event_record.event()->string_event().event_code();
       break;
     default:
       LOG(ERROR) << DebugString() << ": Metric of type " << metric_type_
                  << " does not appear to be a Cobalt 1.1 metric";
       return nullptr;
   }
+  uint32_t packed_event_vector = PackEventCodes(event_codes);
 
-  if (auto it = aggregate->mutable_by_event_code()->find(packed_event_vector);
-      it != aggregate->mutable_by_event_code()->end()) {
-    return &it->second;
+  for (EventCodesAggregateData &aggregate_data : *aggregate->mutable_by_event_code()) {
+    if (std::equal(aggregate_data.event_codes().begin(), aggregate_data.event_codes().end(),
+                   event_codes.begin(), event_codes.end())) {
+      return aggregate_data.mutable_data();
+    }
   }
   if (aggregate->by_event_code_size() < event_code_buffer_max_) {
     aggregate->add_event_vectors(packed_event_vector);
-    return &(*aggregate->mutable_by_event_code())[packed_event_vector];
+    EventCodesAggregateData *aggregate_data = aggregate->add_by_event_code();
+    aggregate_data->mutable_event_codes()->CopyFrom(event_codes);
+    return aggregate_data->mutable_data();
   }
   return nullptr;
 }
@@ -225,15 +229,16 @@ lib::statusor::StatusOr<std::unique_ptr<Observation>> AggregationProcedure::Gene
   return observation;
 }
 
-std::set<uint32_t> AggregationProcedure::SelectEventVectorsForObservation(
+std::set<std::vector<uint32_t>> AggregationProcedure::SelectEventVectorsForObservation(
     const std::vector<EventCodeAggregate *> &aggregates) const {
-  std::set<uint32_t> event_vectors;
+  std::set<std::vector<uint32_t>> event_vectors;
   for (const auto &aggregate : aggregates) {
-    for (const uint32_t event_vector : aggregate->event_vectors()) {
+    for (const EventCodesAggregateData &aggregate_data : aggregate->by_event_code()) {
       if (event_vectors.size() == event_code_buffer_max_) {
         break;
       }
-      event_vectors.insert(event_vector);
+      event_vectors.insert(
+          {aggregate_data.event_codes().begin(), aggregate_data.event_codes().end()});
     }
   }
   return event_vectors;
