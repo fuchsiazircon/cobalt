@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd481fb0_d89969fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-11-20T21:26:49Z",
+      "side": 1,
+      "message": "This change isn\u0027t ready for submission until the other two DDOS changes are submitted. However, I\u0027m adding you as a reviewer prematurely because it may help clarify my implementation strategy. \n\nAlso, I don\u0027t know how to unit test the random schedule delays. Any thoughts on how to do this in a productive manner?",
+      "revId": "e3b64adc53c7cc56ebf2203a4a8b377de79f58e9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
