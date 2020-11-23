@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f245b93c_e3ab3d7d",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-11-23T19:58:22Z",
+      "side": 1,
+      "message": "I think we should probably name this something like upload_jitter so its clear that its associated with the shipping manager.",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 14
+      },
+      "revId": "855ee15e9d94bf04077809e498509609a299204f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
