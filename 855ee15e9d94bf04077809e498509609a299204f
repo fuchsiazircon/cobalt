@@ -22,6 +22,30 @@
       },
       "revId": "855ee15e9d94bf04077809e498509609a299204f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5501899_c4b25914",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-11-23T21:41:05Z",
+      "side": 1,
+      "message": "Done. \n\nIn the future it might be nice to add the four shipping manager config values to one `shipping_schedule_config` struct.",
+      "parentUuid": "f245b93c_e3ab3d7d",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 14
+      },
+      "revId": "855ee15e9d94bf04077809e498509609a299204f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
