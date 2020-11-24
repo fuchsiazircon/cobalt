@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "321c1afe_bdc1e604",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-11-24T22:54:28Z",
+      "side": 1,
+      "message": "Thanks for updating this! A nit, but maybe say \"hard-coded in makePrivacyConstants() in...\"?",
+      "revId": "437eb90c79d3b9b23999014ce8ce367d5982bd02",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
