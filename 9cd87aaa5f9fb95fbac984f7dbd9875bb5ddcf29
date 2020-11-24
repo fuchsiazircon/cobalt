@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4943996e_846e5d0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-11-24T19:36:28Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what the goal of this change is. How do you plan on using this new message?",
+      "revId": "9cd87aaa5f9fb95fbac984f7dbd9875bb5ddcf29",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
