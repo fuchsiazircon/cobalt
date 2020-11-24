@@ -223,6 +223,12 @@ message HistogramBucket {
   uint64 count = 2;
 };
 
+// A container for histogram buckets.
+message Histogram {
+  // The set of bucket indices and their corresponding counts.
+  repeated HistogramBucket bucket = 1;
+}
+
 // Observations of this type contain an encoding of an element of an
 // an indexed set. The encoding uses Basic RAPPOR to provide local differential
 // privacy.
