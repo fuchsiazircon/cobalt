@@ -97,7 +97,6 @@ std::optional<const SystemProfile*> FindProfileForSelectFirst(
           report_type, time_zone,
           [day_index](uint32_t other_day_index) { return other_day_index == day_index; },
           [hour_id](uint32_t other_hour_id) { return other_hour_id == hour_id; }));
-
   if (!profile) {
     // Otherwise, find the *last* system profile whose hour_id or day_index is less than the
     // expected one.
