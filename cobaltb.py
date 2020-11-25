@@ -279,10 +279,6 @@ def _lint(args):
   failure_list.append(('golint', result))
   status += result
 
-  result = gnlint.main(args.directory, args.all)
-  failure_list.append(('gnlint', result))
-  status += result
-
   result = lint_visibility.main()
   failure_list.append(('lint_visibility', result))
   status += result
