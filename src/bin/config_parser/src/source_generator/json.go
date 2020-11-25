@@ -8,6 +8,11 @@ package source_generator
 import (
 	"config"
 	"encoding/json"
+	"fmt"
+	"path"
+	"path/filepath"
+	"privacy"
+	"runtime"
 )
 
 // JSON export structure
@@ -48,24 +53,84 @@ type jsonMetric struct {
 	Reports             []jsonReport `json:"reports"`
 }
 
+type errorDict map[string]jsonErrorEstimate
+
 type jsonReport struct {
-	Name                                 string   `json:"name"`
-	Id                                   uint32   `json:"id"`
-	ReportType                           string   `json:"report_type"`
-	ReportTypeId                         int32    `json:"report_type_id"`
-	LocalPrivacyNoiseLevel               string   `json:"local_privacy_noise_level"`
-	CandidateFile                        string   `json:"candidate_file"`
-	CandidateList                        []string `json:"candidate_list"`
-	SystemProfileField                   []string `json:"system_profile_field"`
-	AggregationType                      string   `json:"aggregation_type"`
-	WindowSize                           []string `json:"window_size"`
-	LocalAggregationPeriod               int32    `json:"local_aggregation_period"`
-	LocalAggregationProcedure            string   `json:"local_aggregation_procedure"`
-	LocalAggregationProcedurePercentileN uint32   `json:"local_aggregation_procedure_percentile_n"`
+	Name                                 string    `json:"name"`
+	Id                                   uint32    `json:"id"`
+	ReportType                           string    `json:"report_type"`
+	ReportTypeId                         int32     `json:"report_type_id"`
+	LocalPrivacyNoiseLevel               string    `json:"local_privacy_noise_level"`
+	ErrorEstimates                       errorDict `json:"error_estimates"`
+	CandidateFile                        string    `json:"candidate_file"`
+	CandidateList                        []string  `json:"candidate_list"`
+	SystemProfileField                   []string  `json:"system_profile_field"`
+	AggregationType                      string    `json:"aggregation_type"`
+	WindowSize                           []string  `json:"window_size"`
+	LocalAggregationPeriod               int32     `json:"local_aggregation_period"`
+	LocalAggregationProcedure            string    `json:"local_aggregation_procedure"`
+	LocalAggregationProcedurePercentileN uint32    `json:"local_aggregation_procedure_percentile_n"`
+}
+
+type jsonErrorEstimate struct {
+	Population uint32  `json:"population"`
+	Epsilon    float64 `json:"epsilon"`
+	Estimate   float64 `json:"estimate"`
+}
+
+var PRIVACY_PARAMS_PATH = filepath.Join(".", "src", "algorithms", "privacy", "data", "privacy_encoding_params")
+
+func makeErrorEstimates(report *config.ReportDefinition, metric *config.MetricDefinition) (estimate errorDict, err error) {
+	_, filename, _, ok := runtime.Caller(0)
+	if ok == false {
+		fmt.Println("Something went terribly wrong")
+	}
+	fmt.Println(path.Dir(filename))
+	return nil, nil
+
+	params_path, err := filepath.Abs(PRIVACY_PARAMS_PATH)
+	if err != nil {
+		return nil, err
+	}
+
+	paramsCalc, err := privacy.NewPrivacyEncodingParamsCalculator(params_path)
+	if err != nil {
+		return nil, err
+	}
+
+	errorCalc := privacy.NewErrorCalculator(*paramsCalc)
+	if err != nil {
+		return nil, err
+	}
+
+	population := report.GetReportingThreshold()
+	if population == 0 {
+		population = 100000
+	}
+
+	var estimates = errorDict{}
+	for l, _ := range config.ReportDefinition_PrivacyLevel_name {
+		level := config.ReportDefinition_PrivacyLevel(l)
+		epsilon := paramsCalc.Constants.EpsilonForPrivacyLevel[level]
+		errorValue, err := errorCalc.Estimate(metric, report, epsilon, uint64(population))
+		if err == nil {
+			estimates[level.String()] = jsonErrorEstimate{
+				Population: population,
+				Epsilon:    epsilon,
+				Estimate:   errorValue,
+			}
+		}
+	}
+	if len(estimates) == 0 {
+		// Most likely, error estimation is not supported for this specific
+		// report/metric configuration.
+		return nil, nil
+	}
+	return estimates, nil
 }
 
 // JSON struct constructors
-func makeJSONReport(report *config.ReportDefinition) jsonReport {
+func makeJSONReport(report *config.ReportDefinition, metric *config.MetricDefinition) jsonReport {
 	if report == nil {
 		return jsonReport{}
 	}
@@ -78,7 +143,11 @@ func makeJSONReport(report *config.ReportDefinition) jsonReport {
 	var windowSize []string
 	for _, ws := range report.GetWindowSize() {
 		windowSize = append(windowSize, ws.String())
+	}
 
+	estimate, err := makeErrorEstimates(report, metric)
+	if err != nil {
+		fmt.Println(err)
 	}
 
 	return jsonReport{
@@ -87,6 +156,7 @@ func makeJSONReport(report *config.ReportDefinition) jsonReport {
 		ReportType:                           report.GetReportType().String(),
 		ReportTypeId:                         int32(report.GetReportType()),
 		LocalPrivacyNoiseLevel:               report.GetLocalPrivacyNoiseLevel().String(),
+		ErrorEstimates:                       estimate,
 		CandidateFile:                        report.GetCandidateFile(),
 		CandidateList:                        report.GetCandidateList(),
 		SystemProfileField:                   systemProfileField,
@@ -111,7 +181,7 @@ func makeJSONMetric(metric *config.MetricDefinition) jsonMetric {
 	}
 	var reports []jsonReport
 	for _, r := range metric.GetReports() {
-		reports = append(reports, makeJSONReport(r))
+		reports = append(reports, makeJSONReport(r, metric))
 	}
 
 	var dimensions []string
