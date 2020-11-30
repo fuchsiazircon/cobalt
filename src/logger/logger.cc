@@ -157,6 +157,17 @@ Status Logger::LogEventCount(uint32_t metric_id, const std::vector<uint32_t>& ev
         }
 
       } break;
+      case MetricDefinition::INTEGER: {
+        replacement_status =
+            LogInteger(replacement_event_record->metric()->id(), count, event_codes);
+        if (replacement_status != kOK) {
+          LOG(WARNING) << "Failed to log replacement metric "
+                       << replacement_event_record->FullMetricName() << " for metric "
+                       << event_record->FullMetricName() << ": " << replacement_status;
+          break;
+        }
+
+      } break;
       default:
         replacement_status = kInvalidConfig;
         LOG(WARNING) << "Unable to log replacement metric "
