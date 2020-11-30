@@ -22,6 +22,30 @@
       },
       "revId": "92b92845a40634c762797ff6f5f11b93c285a3c2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b53712_059d5cf5",
+        "filename": "cobaltb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-11-30T23:52:24Z",
+      "side": 0,
+      "message": "Whoops, I didn\u0027t see the difference between \"gnlint\" and \"golint\". I\u0027ve removed the change and updated the description.",
+      "parentUuid": "1e17b8c3_d03bdc7b",
+      "range": {
+        "startLine": 282,
+        "startChar": 1,
+        "endLine": 285,
+        "endChar": 0
+      },
+      "revId": "92b92845a40634c762797ff6f5f11b93c285a3c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
