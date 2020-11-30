@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b239241a_d8445fa6",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-11-30T23:28:57Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "d3295a7c_5af0bb88",
+      "range": {
+        "startLine": 155,
+        "startChar": 12,
+        "endLine": 155,
+        "endChar": 17
+      },
+      "revId": "1f3bfc1ea798150abee8fb319c93778e846bf955",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74fbf254_d6d42bf3",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-30T22:42:15Z",
       "side": 1,
       "message": "What is this breaking out of?",
+      "range": {
+        "startLine": 167,
+        "startChar": 10,
+        "endLine": 167,
+        "endChar": 15
+      },
+      "revId": "1f3bfc1ea798150abee8fb319c93778e846bf955",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60aa8586_92c4958b",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-11-30T23:28:57Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "74fbf254_d6d42bf3",
       "range": {
         "startLine": 167,
         "startChar": 10,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c08a4a7_a2f7bda9",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-11-30T23:28:57Z",
+      "side": 1,
+      "message": "For consistency, I believe we should have a break for the default case.",
+      "parentUuid": "c4cbbf29_5d52095f",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 13
+      },
+      "revId": "1f3bfc1ea798150abee8fb319c93778e846bf955",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c408ca7_b2108306",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-11-30T22:42:15Z",
       "side": 1,
       "message": "INTEGER?",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "1f3bfc1ea798150abee8fb319c93778e846bf955",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b73c59_5ce15d40",
+        "filename": "src/logger/test_registries/cobalt1.1_migration_registry.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-11-30T23:28:57Z",
+      "side": 1,
+      "message": "Haha, whoops. Nice catch.",
+      "parentUuid": "3c408ca7_b2108306",
       "range": {
         "startLine": 71,
         "startChar": 15,
