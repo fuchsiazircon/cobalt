@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a84ec7_537ac6e0",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-12-02T00:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51849536_42ca3f83",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 21
+      },
+      "revId": "e648c291d57e5a5adfc5233c19ce8de01eaab3fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e468afc6_d0a5ab78",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-02T00:01:33Z",
       "side": 1,
       "message": "nit: I would probably call this upload_schedule_config or upload_schedule_cfg",
+      "range": {
+        "startLine": 232,
+        "startChar": 23,
+        "endLine": 232,
+        "endChar": 38
+      },
+      "revId": "e648c291d57e5a5adfc5233c19ce8de01eaab3fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1141d9ca_beffaa51",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-12-02T00:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e468afc6_d0a5ab78",
       "range": {
         "startLine": 232,
         "startChar": 23,
