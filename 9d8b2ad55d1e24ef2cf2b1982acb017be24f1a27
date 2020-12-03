@@ -34,6 +34,24 @@
       "parentUuid": "a7fac8f0_e65e2f11",
       "revId": "9d8b2ad55d1e24ef2cf2b1982acb017be24f1a27",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a35be91_b07a2d07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2020-12-03T02:07:48Z",
+      "side": 1,
+      "message": "https://fuchsia-review.googlesource.com/c/cobalt/+/457554",
+      "parentUuid": "82707f2b_31ca2d81",
+      "revId": "9d8b2ad55d1e24ef2cf2b1982acb017be24f1a27",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
