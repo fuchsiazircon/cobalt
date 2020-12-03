@@ -52,6 +52,24 @@
       "parentUuid": "82707f2b_31ca2d81",
       "revId": "9d8b2ad55d1e24ef2cf2b1982acb017be24f1a27",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a88d1f6_a64ed982",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-12-03T02:08:43Z",
+      "side": 1,
+      "message": "The tests run in this repo, but this is not a fuchsia repo so we can\u0027t run them using the cmx file. We also decided not to run anything but the build of Fuchsia in the CQ for this repo, to speed up the commit time, since usually running the tests in this repo is sufficient.\n\nInstead, you can make this change to third_party/cobalt in a Fuchsia checkout, and then use fx test to run the tests there.",
+      "parentUuid": "82707f2b_31ca2d81",
+      "revId": "9d8b2ad55d1e24ef2cf2b1982acb017be24f1a27",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
