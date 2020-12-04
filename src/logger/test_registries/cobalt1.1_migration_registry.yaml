@@ -189,5 +189,4 @@ metric_definitions:
     - id: 107
       report_name: fleetwide
       report_type: FLEETWIDE_HISTOGRAMS
-      local_aggregation_period: WINDOW_7_DAYS
   meta_data: *meta_data
