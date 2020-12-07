@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741f672e_d28b4e5a",
+        "filename": "cobaltb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-12-07T19:56:48Z",
+      "side": 1,
+      "message": "I think the way this works in fx is that the needed Goma steps are run whenever needed. Can we do that here? Why ask the user to run this instead of just running it for them?",
+      "range": {
+        "startLine": 157,
+        "startChar": 85,
+        "endLine": 157,
+        "endChar": 95
+      },
+      "revId": "2019ebc2c74f2f219b0a4595255f28fe18c8b1e4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
