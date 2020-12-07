@@ -46,6 +46,30 @@
       },
       "revId": "9b6d13053b7e7319a7dc5e9a5cc6c2f1971d3dc4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a42aae_beae89df",
+        "filename": "cobaltb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-12-07T18:43:15Z",
+      "side": 1,
+      "message": "Actually, I misread the commit history, I\u0027ve made sure that the flag continues to be available.",
+      "parentUuid": "77fec3fd_91b01d04",
+      "range": {
+        "startLine": 611,
+        "startChar": 9,
+        "endLine": 611,
+        "endChar": 17
+      },
+      "revId": "9b6d13053b7e7319a7dc5e9a5cc6c2f1971d3dc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
