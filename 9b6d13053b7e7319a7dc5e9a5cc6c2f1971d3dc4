@@ -22,6 +22,30 @@
       },
       "revId": "9b6d13053b7e7319a7dc5e9a5cc6c2f1971d3dc4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77fec3fd_91b01d04",
+        "filename": "cobaltb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2020-12-07T18:40:16Z",
+      "side": 1,
+      "message": "Good point. This hasn\u0027t been used in ages, and goma should always be in sysroot/goma going forward. I\u0027ve deleted this flag.",
+      "parentUuid": "d4122d7d_09e81eb9",
+      "range": {
+        "startLine": 611,
+        "startChar": 9,
+        "endLine": 611,
+        "endChar": 17
+      },
+      "revId": "9b6d13053b7e7319a7dc5e9a5cc6c2f1971d3dc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
