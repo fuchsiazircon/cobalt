@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4122d7d_09e81eb9",
+        "filename": "cobaltb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-12-07T18:28:36Z",
+      "side": 1,
+      "message": "I don\u0027t see this being used any more. Did you mean to use it above?",
+      "range": {
+        "startLine": 611,
+        "startChar": 9,
+        "endLine": 611,
+        "endChar": 17
+      },
+      "revId": "9b6d13053b7e7319a7dc5e9a5cc6c2f1971d3dc4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
