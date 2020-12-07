@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90f437b_0b90b1e4",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-12-07T20:07:07Z",
+      "side": 1,
+      "message": "We don\u0027t allow 0, I think because it is the same as MIN. I think we could also not allow 100, since it should be the same as MAX.",
+      "range": {
+        "startLine": 304,
+        "startChar": 135,
+        "endLine": 304,
+        "endChar": 138
+      },
+      "revId": "53fac1a5f8e959206b798555e5c96953b5ed58ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
