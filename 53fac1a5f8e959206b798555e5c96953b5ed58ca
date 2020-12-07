@@ -45,6 +45,30 @@
       },
       "revId": "53fac1a5f8e959206b798555e5c96953b5ed58ca",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a45f2f4e_613bef65",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-12-07T20:18:24Z",
+      "side": 1,
+      "message": "Oops, looks like Cameron also commented the same before I updated the page.",
+      "parentUuid": "891cb5a6_5e8c2eb1",
+      "range": {
+        "startLine": 303,
+        "startChar": 54,
+        "endLine": 304,
+        "endChar": 141
+      },
+      "revId": "53fac1a5f8e959206b798555e5c96953b5ed58ca",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
