@@ -131,9 +131,7 @@ def _compdb(args):
 def _build(args):
   gn_args = []
   use_ccache = False
-  goma_dir = os.path.expanduser('~/goma')
-  if args.goma_dir:
-    goma_dir = args.goma_dir
+  goma_dir = os.path.join(SYSROOT_DIR, 'goma')
   if args.ccache:
     use_ccache = True
   if args.no_ccache:
@@ -165,6 +163,16 @@ def _build(args):
 
   # If goma isn't running, start it.
   if use_goma:
+    auth_goma = False
+    try:
+      if subprocess.check_output(['%s/goma_auth' % goma_dir, 'info']).strip() == 'Not logged in':
+        auth_goma = True
+    except subprocess.CalledProcessError:
+      auth_goma = True
+
+    if auth_goma:
+      subprocess.check_call(['%s/goma_auth' % goma_dir, 'login'])
+
     start_goma = False
     try:
       if not subprocess.check_output(['%s/gomacc' % goma_dir, 'port'
@@ -602,7 +610,7 @@ def main():
   sub_parser.add_argument(
       '--goma_dir',
       default='',
-      help='The dir where goma is installed (defaults to ~/goma')
+      help='The dir where goma is installed (defaults to sysroot/goma')
   sub_parser.add_argument(
       '--release', action='store_true', help='Should build release build')
   sub_parser.add_argument(
