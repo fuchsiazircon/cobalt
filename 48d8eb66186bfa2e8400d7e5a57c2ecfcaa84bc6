@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01b7884_d0386c50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2020-12-09T17:58:34Z",
+      "side": 1,
+      "message": "I\u0027ve noticed lack of ownership slowing down some CLs. Let me know if it\u0027s too early to be added to the owner\u0027s file.",
+      "revId": "48d8eb66186bfa2e8400d7e5a57c2ecfcaa84bc6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
