@@ -8,6 +8,8 @@ import (
 	"config"
 	"fmt"
 	"math"
+
+	"github.com/gonum/integrate/quad"
 )
 
 type ErrorCalculator struct {
@@ -78,4 +80,15 @@ func MultipleContributionRapporRMSE(population uint64, probBitFlip float64, maxU
 	estimate = estimate + (n / 4)
 	estimate = m / r * math.Sqrt(estimate)
 	return estimate
+}
+
+func testIntegration() {
+	fmt.Println("TESTING")
+	var value = quad.Fixed(integrand, 0, 10, 100, nil, 0)
+	fmt.Println(value)
+	fmt.Println("=========")
+}
+
+func integrand() float64 {
+	return 3
 }

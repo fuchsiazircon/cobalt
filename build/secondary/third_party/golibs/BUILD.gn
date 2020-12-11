@@ -32,6 +32,9 @@ golib("github.com/golang/glog") {
 golib("github.com/google/go-cmp") {
 }
 
+golib("github.com/gonum/integrate/quad") {
+}
+
 go_library("google.golang.org/protobuf") {
   name = "google.golang.org/protobuf"
   source_dir = "//third_party/golibs/github.com/protocolbuffers/protobuf-go"
