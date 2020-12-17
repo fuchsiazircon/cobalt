@@ -128,7 +128,9 @@ CobaltService::CobaltService(CobaltConfig cfg)
     // And this sets it up for SystemData.
     system_data_.ResetInternalMetrics(internal_logger_.get());
   }
-  shipping_manager_->Start();
+  if (cfg.start_worker_threads) {
+    shipping_manager_->Start();
+  }
 }
 
 std::unique_ptr<logger::LoggerInterface> CobaltService::NewLogger(
