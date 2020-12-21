@@ -22,6 +22,30 @@
       },
       "revId": "1a5c4e755c887cda09a5c3d078b40d82ed0f03bf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e47e284_c8a6dc51",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2020-12-21T22:37:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0e62b52_3cdee41b",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 61
+      },
+      "revId": "1a5c4e755c887cda09a5c3d078b40d82ed0f03bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
