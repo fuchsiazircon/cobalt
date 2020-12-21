@@ -67,8 +67,7 @@ class LocalAggregationTest : public util::testing::TestWithFiles {
                         .client_secret = system_data::ClientSecret::GenerateNewSecret()};
 
     return std::make_unique<LocalAggregation>(cfg, global_project_context_factory_.get(),
-                                              metadata_builder_.get(), fs(), encoder_.get(),
-                                              observation_writer);
+                                              metadata_builder_.get(), fs(), observation_writer);
   }
 
   std::shared_ptr<const logger::ProjectContext> GetProjectContext() {
