@@ -12,7 +12,6 @@
 #include <google/protobuf/repeated_field.h>
 
 #include "src/algorithms/rappor/rappor_encoder.h"
-#include "src/lib/crypto_util/random.h"
 #include "src/logger/project_context.h"
 #include "src/logger/status.h"
 #include "src/logger/types.h"
@@ -347,11 +346,8 @@ class Encoder {
   Result MakeObservation(MetricRef metric, const ReportDefinition* report,
                          uint32_t day_index) const;
 
-  std::unique_ptr<Observation> NewObservation() const;
-
   const system_data::ClientSecret client_secret_;
   MetadataBuilder* metadata_builder_;
-  mutable crypto::Random random_;
 };
 
 }  // namespace cobalt::logger

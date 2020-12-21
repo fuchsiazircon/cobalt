@@ -4,6 +4,7 @@
 #include "src/algorithms/privacy/rappor.h"
 #include "src/algorithms/random/random.h"
 #include "src/lib/statusor/status_macros.h"
+#include "src/logger/encoder.h"
 #include "src/logger/event_vector_index.h"
 #include "src/pb/observation.pb.h"
 #include "src/registry/buckets_config.h"
