@@ -1,5 +1,6 @@
 #include "src/logger/privacy_encoder.h"
 
+#include "src/algorithms/privacy/count_min.h"
 #include "src/algorithms/privacy/numeric_encoding.h"
 #include "src/algorithms/privacy/rappor.h"
 #include "src/algorithms/random/random.h"
@@ -117,7 +118,11 @@ lib::statusor::StatusOr<uint64_t> PrivacyEncoder::MaxIndexForReport(
               report_def.num_index_points()) -
              1;
     }
-
+    case ReportDefinition::STRING_COUNTS: {
+      return (GetNumCountMinCells(report_def) * GetNumCountMinHashes(report_def) *
+              GetNumEventVectors(metric_def.metric_dimensions()) * report_def.num_index_points()) -
+             1;
+    }
     default:
       return util::Status(util::UNIMPLEMENTED, "this is not yet implemented");
   }
@@ -348,6 +353,14 @@ uint64_t PrivacyEncoder::ClipCount(uint64_t count, const ReportDefinition &repor
     return report_def.max_count();
   }
   return count;
+}
+
+size_t PrivacyEncoder::GetNumCountMinCells(const ReportDefinition& report_def) {
+  return 10;
+}
+
+size_t PrivacyEncoder::GetNumCountMinHashes(const ReportDefinition& report_def) {
+  return 5;
 }
 
 }  // namespace cobalt::logger

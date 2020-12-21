@@ -643,6 +643,26 @@ TEST_F(PrivacyEncoderTest, MaxIndexForReportFleetwideHistogramsIntegerHistogramM
   }
 }
 
+TEST_F(PrivacyEncoderTest, MaxIndexForReportStringCounts) {
+  MetricDefinition metric_def;
+  metric_def.set_metric_type(MetricDefinition::STRING);
+  MetricDefinition::MetricDimension* dim = metric_def.add_metric_dimensions();
+  dim->set_dimension("dimension1");
+  dim->set_max_event_code(9);
+
+  ReportDefinition report_def;
+  report_def.set_report_type(ReportDefinition::STRING_COUNTS);
+  report_def.set_num_index_points(6);
+
+  uint64_t expected_max_index = 2999;
+
+  auto max_index = PrivacyEncoder::MaxIndexForReport(metric_def, report_def);
+  ASSERT_TRUE(max_index.ok()) << "Failed to get max index with status " << max_index.status().error_code() << ", " << max_index.status().error_message();
+
+  EXPECT_EQ(expected_max_index, max_index.ValueOrDie());
+}
+
+
 TEST_F(PrivacyEncoderTest, MaxIndexForReportUnimplemented) {
   MetricDefinition metric_def;
   ReportDefinition report_def;

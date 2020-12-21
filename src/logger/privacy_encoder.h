@@ -91,6 +91,10 @@ class PrivacyEncoder {
 
   static uint64_t ClipCount(uint64_t count, const ReportDefinition &report_def);
 
+  static size_t GetNumCountMinCells(const ReportDefinition &report_def);
+
+  static size_t GetNumCountMinHashes(const ReportDefinition &report_def);
+
   std::unique_ptr<SecureBitGeneratorInterface<uint32_t>> secure_gen_;
   std::unique_ptr<BitGeneratorInterface<uint32_t>> gen_;
 };
