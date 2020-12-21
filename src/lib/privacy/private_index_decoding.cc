@@ -7,7 +7,7 @@
 namespace cobalt {
 namespace {
 
-util::Status ValidateIndexAsInteger(uint64_t index, uint64_t num_index_points) {
+util::Status ValidateIndexAsNumericValue(uint64_t index, uint64_t num_index_points) {
   if (index >= num_index_points) {
     return util::Status(util::INVALID_ARGUMENT,
                         "index is greater than or equal to num_index_points.");
@@ -62,11 +62,35 @@ util::Status DecodePrivateIndexAsInteger(
       !decode_event_vector_index.ok()) {
     return decode_event_vector_index;
   }
-  if (util::Status validate_value_index = ValidateIndexAsInteger(value_index, num_index_points);
+  if (util::Status validate_value_index =
+          ValidateIndexAsNumericValue(value_index, num_index_points);
       !validate_value_index.ok()) {
     return validate_value_index;
   }
   *integer_value = IntegerFromIndex(value_index, min_value, max_value, num_index_points);
+  return util::Status::OK;
+}
+
+util::Status DecodePrivateIndexAsDouble(
+    uint64_t index,
+    const google::protobuf::RepeatedPtrField<MetricDefinition::MetricDimension>& metric_dimensions,
+    int64_t min_value, int64_t max_value, uint64_t num_index_points,
+    std::vector<uint32_t>* event_vector, double* double_value) {
+  uint64_t event_vector_index;
+  uint64_t value_index;
+  ValueAndEventVectorIndicesFromIndex(index, logger::GetNumEventVectors(metric_dimensions) - 1,
+                                      &value_index, &event_vector_index);
+  if (util::Status decode_event_vector_index =
+          DecodePrivateIndexAsEventVector(event_vector_index, metric_dimensions, event_vector);
+      !decode_event_vector_index.ok()) {
+    return decode_event_vector_index;
+  }
+  if (util::Status validate_value_index =
+          ValidateIndexAsNumericValue(value_index, num_index_points);
+      !validate_value_index.ok()) {
+    return validate_value_index;
+  }
+  *double_value = DoubleFromIndex(value_index, min_value, max_value, num_index_points);
   return util::Status::OK;
 }
 
@@ -95,7 +119,8 @@ cobalt::util::Status DecodePrivateIndexAsSumOrCount(
     return util::Status::OK;
   }
 
-  if (util::Status validate_value_index = ValidateIndexAsInteger(value_index, num_index_points);
+  if (util::Status validate_value_index =
+          ValidateIndexAsNumericValue(value_index, num_index_points);
       !validate_value_index.ok()) {
     return validate_value_index;
   }
