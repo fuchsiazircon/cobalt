@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b03710ff_c06457ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2020-12-21T22:03:23Z",
+      "side": 1,
+      "message": "Hi Alex, if you have a minute, could you let me know what you think of this solution? I think ObservationWriter is generally a good place to add the IDs, but it\u0027s a bit harder to test that they were added correctly there. The alternative is probably to call Encoder from PrivacyEncoder.",
+      "revId": "ab9f5785ca6ec26ea383b00f1c1dd9641aead9c2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
