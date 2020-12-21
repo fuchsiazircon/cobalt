@@ -17,9 +17,16 @@ namespace cobalt::logger {
 using ::cobalt::observation_store::ObservationStoreWriterInterface;
 using observation_store::ObservationStore;
 
-Status ObservationWriter::WriteObservation(const Observation &observation,
+void ObservationWriter::AddRandomId(Observation* observation) const {
+  static const size_t kNumRandomBytes = 8;
+  observation->set_allocated_random_id(new std::string(kNumRandomBytes, 0));
+  random_.RandomString(observation->mutable_random_id());
+}
+
+Status ObservationWriter::WriteObservation(const Observation& observation,
                                            std::unique_ptr<ObservationMetadata> metadata) const {
   TRACE_DURATION("cobalt_core", "ObservationWriter::WriteObservation");
+
   ObservationStore::StoreStatus store_status;
   if (observation_encrypter_) {
     auto encrypted_observation = std::make_unique<EncryptedMessage>();

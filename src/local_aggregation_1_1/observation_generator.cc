@@ -150,6 +150,7 @@ util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
               if (observation == nullptr) {
                 continue;
               }
+              observation_writer_->AddRandomId(observation.get());
               logger::Status status = observation_writer_->WriteObservation(
                   *observation, metadata_builder_->Build(metric_ref, report, time_info.day_index,
                                                          time_info.hour_id));
