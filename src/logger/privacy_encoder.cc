@@ -1,5 +1,6 @@
 #include "src/logger/privacy_encoder.h"
 
+#include "src/algorithms/privacy/count_min.h"
 #include "src/algorithms/privacy/numeric_encoding.h"
 #include "src/algorithms/privacy/rappor.h"
 #include "src/algorithms/random/random.h"
@@ -117,7 +118,11 @@ lib::statusor::StatusOr<uint64_t> PrivacyEncoder::MaxIndexForReport(
               report_def.num_index_points()) -
              1;
     }
-
+    case ReportDefinition::STRING_COUNTS: {
+      return (GetNumCountMinCells(report_def) * GetNumCountMinHashes(report_def) *
+              GetNumEventVectors(metric_def.metric_dimensions()) * report_def.num_index_points()) -
+             1;
+    }
     default:
       return util::Status(util::UNIMPLEMENTED, "this is not yet implemented");
   }
@@ -333,6 +338,31 @@ PrivacyEncoder::PrepareIndexVectorForFleetwideHistogramsReport(const Observation
   return occurred_indices;
 }
 
+lib::statusor::StatusOr<std::vector<uint64_t>>
+PrivacyEncoder::PrepareIndexVectorForStringCountsReport(const Observation &observation,
+                                                        const MetricDefinition &metric_def,
+                                                        const ReportDefinition &report_def) {
+  std::vector<uint64_t> occurred_indices;
+  if (!observation.has_string_histogram()) {
+    return util::Status(util::INVALID_ARGUMENT,
+                        "observation type is not StringHistogramObservation.");
+  }
+
+  for (const auto& string_histogram : observation.string_histogram().string_histograms()) {
+    for (size_t index = 0; index < string_histogram.bucket_counts_size(); ++index) {
+      size_t bucket_index = index;
+      if (string_histogram.bucket_indices_size() > 0) {
+        bucket_index = string_histogram.bucket_indices(index);
+      }
+      std::string string_hash = observation.string_histogram().string_hashes(bucket_index)
+      
+    }
+
+  }
+
+}
+
+
 int64_t PrivacyEncoder::ClipValue(int64_t value, const ReportDefinition &report_def) {
   if (value > report_def.max_value()) {
     return report_def.max_value();
@@ -348,6 +378,14 @@ uint64_t PrivacyEncoder::ClipCount(uint64_t count, const ReportDefinition &repor
     return report_def.max_count();
   }
   return count;
+}
+
+size_t PrivacyEncoder::GetNumCountMinCells(const ReportDefinition& report_def) {
+  return 10;
+}
+
+size_t PrivacyEncoder::GetNumCountMinHashes(const ReportDefinition& report_def) {
+  return 5;
 }
 
 }  // namespace cobalt::logger

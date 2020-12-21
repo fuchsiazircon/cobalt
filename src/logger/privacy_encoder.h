@@ -80,6 +80,12 @@ class PrivacyEncoder {
       const Observation &observation, const MetricDefinition &metric_def,
       const ReportDefinition &report_def);
 
+  lib::statusor::StatusOr<std::vector<uint64_t>>
+  PrivacyEncoder::PrepareIndexVectorForStringCountsReport(const Observation &observation,
+                                                        const MetricDefinition &metric_def,
+                                                        const ReportDefinition &report_def);
+
+  
   static std::vector<std::unique_ptr<Observation>> ObservationsFromIndices(
       const std::vector<uint64_t> &indices);
 
@@ -90,6 +96,10 @@ class PrivacyEncoder {
   static int64_t ClipValue(int64_t value, const ReportDefinition &report_def);
 
   static uint64_t ClipCount(uint64_t count, const ReportDefinition &report_def);
+
+  static size_t GetNumCountMinCells(const ReportDefinition &report_def);
+
+  static size_t GetNumCountMinHashes(const ReportDefinition &report_def);
 
   std::unique_ptr<SecureBitGeneratorInterface<uint32_t>> secure_gen_;
   std::unique_ptr<BitGeneratorInterface<uint32_t>> gen_;
