@@ -227,8 +227,8 @@ Encoder::Result Encoder::EncodeReportParticipationObservation(MetricRef metric,
 }
 
 lib::statusor::StatusOr<std::unique_ptr<Observation>> Encoder::EncodeIntegerObservation(
-    const std::vector<std::tuple<std::vector<uint32_t>, int64_t>>& data) const {
-  auto observation = NewObservation();
+    const std::vector<std::tuple<std::vector<uint32_t>, int64_t>>& data) {
+  auto observation = std::make_unique<Observation>();
 
   auto* integer_observation = observation->mutable_integer();
 
@@ -244,8 +244,8 @@ lib::statusor::StatusOr<std::unique_ptr<Observation>> Encoder::EncodeIntegerObse
 }
 
 lib::statusor::StatusOr<std::unique_ptr<Observation>> Encoder::EncodeSumAndCountObservation(
-    const std::vector<std::tuple<std::vector<uint32_t>, int64_t, uint32_t>>& data) const {
-  std::unique_ptr<Observation> observation = NewObservation();
+    const std::vector<std::tuple<std::vector<uint32_t>, int64_t, uint32_t>>& data) {
+  auto observation = std::make_unique<Observation>();
 
   SumAndCountObservation* sum_and_count_observation = observation->mutable_sum_and_count();
 
@@ -263,9 +263,9 @@ lib::statusor::StatusOr<std::unique_ptr<Observation>> Encoder::EncodeSumAndCount
 }
 
 lib::statusor::StatusOr<std::unique_ptr<Observation>> Encoder::EncodeIndexHistogramObservation(
-    const std::vector<std::tuple<std::vector<uint32_t>,
-                                 std::vector<std::tuple<uint32_t, int64_t>>>>& data) const {
-  std::unique_ptr<Observation> observation = NewObservation();
+    const std::vector<
+        std::tuple<std::vector<uint32_t>, std::vector<std::tuple<uint32_t, int64_t>>>>& data) {
+  auto observation = std::make_unique<Observation>();
 
   IndexHistogramObservation* index_histogram_observation = observation->mutable_index_histogram();
 
@@ -285,9 +285,9 @@ lib::statusor::StatusOr<std::unique_ptr<Observation>> Encoder::EncodeIndexHistog
 
 lib::statusor::StatusOr<std::unique_ptr<Observation>> Encoder::EncodeStringHistogramObservation(
     const std::vector<std::string>& hashes,
-    const std::vector<std::tuple<std::vector<uint32_t>,
-                                 std::vector<std::tuple<uint32_t, int64_t>>>>& data) const {
-  std::unique_ptr<Observation> observation = NewObservation();
+    const std::vector<
+        std::tuple<std::vector<uint32_t>, std::vector<std::tuple<uint32_t, int64_t>>>>& data) {
+  auto observation = std::make_unique<Observation>();
 
   StringHistogramObservation* string_histogram_observation =
       observation->mutable_string_histogram();
@@ -337,23 +337,9 @@ Encoder::Result Encoder::MakeObservation(MetricRef metric, const ReportDefinitio
                                          uint32_t day_index) const {
   Result result;
   result.status = kOK;
-  result.observation = NewObservation();
+  result.observation = std::make_unique<Observation>();
   result.metadata =
       metadata_builder_->Build(metric, *report, day_index, util::DayIndexToHourId(day_index));
-
-  return result;
-}
-
-std::unique_ptr<Observation> Encoder::NewObservation() const {
-  auto result = std::make_unique<Observation>();
-
-  // Generate the random_id field. Currently we use 8 bytes but our
-  // infrastructure allows us to change that in the future if we wish to. The
-  // random_id is used by the Analyzer Service as part of a unique row key
-  // for the observation in the Observation Store.
-  static const size_t kNumRandomBytes = 8;
-  result->set_allocated_random_id(new std::string(kNumRandomBytes, 0));
-  random_.RandomString(result->mutable_random_id());
 
   return result;
 }
