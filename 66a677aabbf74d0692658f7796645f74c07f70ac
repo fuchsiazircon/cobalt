@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee57e04a_670bbbce",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2020-12-22T23:18:12Z",
+      "side": 1,
+      "message": "Not sure if it necessarily matters to readers of this file, but its also used in generated visualizations.",
+      "revId": "66a677aabbf74d0692658f7796645f74c07f70ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
