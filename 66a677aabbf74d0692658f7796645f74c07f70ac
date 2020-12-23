@@ -16,6 +16,24 @@
       "message": "Not sure if it necessarily matters to readers of this file, but its also used in generated visualizations.",
       "revId": "66a677aabbf74d0692658f7796645f74c07f70ac",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07ec3ae_240718e7",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2020-12-23T00:06:57Z",
+      "side": 1,
+      "message": "If you mean our generated plx dashboards, I think it\u0027s fine to not mention that here.",
+      "parentUuid": "ee57e04a_670bbbce",
+      "revId": "66a677aabbf74d0692658f7796645f74c07f70ac",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
