@@ -33,6 +33,24 @@
       "message": "This looks fine for the described intent of disabling the worker threads. We also need to make sure that we can manually trigger generating/uploading observations. I\u0027m not sure of CobaltService supports this yet. ",
       "revId": "5aa8855998e5097b4a71a015ba78ae8a00458255",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0739b742_b5ab7d7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-01-05T21:10:53Z",
+      "side": 1,
+      "message": "I\u0027m in contact with Maria about that.",
+      "parentUuid": "9f414c8c_7addcecf",
+      "revId": "5aa8855998e5097b4a71a015ba78ae8a00458255",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
