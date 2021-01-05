@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "5aa8855998e5097b4a71a015ba78ae8a00458255",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f414c8c_7addcecf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-01-05T20:13:04Z",
+      "side": 1,
+      "message": "This looks fine for the described intent of disabling the worker threads. We also need to make sure that we can manually trigger generating/uploading observations. I\u0027m not sure of CobaltService supports this yet. ",
+      "revId": "5aa8855998e5097b4a71a015ba78ae8a00458255",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
