@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b229e9f4_b653151a",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-01-06T18:05:28Z",
+      "side": 1,
+      "message": "The integrate package supports concurrent evaluation. Does anyone have thoughts on what value might be most efficient here? I am not sure how to experiment because local evaluation will likely differ from production. \n\nReference Code: https://github.com/gonum/gonum/blob/master/integrate/quad/quad.go#L130-L156",
+      "range": {
+        "startLine": 127,
+        "startChar": 62,
+        "endLine": 127,
+        "endChar": 63
+      },
+      "revId": "1c00e7682aa6223632e520ad9bb94e39c8faf72d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "876c2b4d_367c57d4",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-01-06T18:05:28Z",
+      "side": 1,
+      "message": "We previously discussed copying this value from the default in the python integrate package. In python, however, it is dynamically calculated to ensure that the result falls within an error threshold. The golang package does not support this feature so i\u0027ve chosen a default based on local experimentation. This value may need to be revisited in the future.",
+      "range": {
+        "startLine": 127,
+        "startChar": 49,
+        "endLine": 127,
+        "endChar": 55
+      },
+      "revId": "1c00e7682aa6223632e520ad9bb94e39c8faf72d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
