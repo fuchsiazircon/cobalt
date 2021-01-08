@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56d726cf_e264cbf8",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-01-08T18:57:55Z",
+      "side": 1,
+      "message": "I believe you are correct; I\u0027ve made the change. @pesk can you confirm?",
+      "parentUuid": "e953f114_3b8b617a",
+      "range": {
+        "startLine": 110,
+        "startChar": 63,
+        "endLine": 110,
+        "endChar": 87
+      },
+      "revId": "1c00e7682aa6223632e520ad9bb94e39c8faf72d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b229e9f4_b653151a",
         "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
         "patchSetId": 5
@@ -130,6 +154,30 @@
         "startChar": 49,
         "endLine": 127,
         "endChar": 55
+      },
+      "revId": "1c00e7682aa6223632e520ad9bb94e39c8faf72d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32f379c8_04f1990d",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-01-08T18:57:55Z",
+      "side": 1,
+      "message": "```\nGranularity | Concurrent | Speed  | Error (delta compared to 10e6)\n------------+------------+--------+-------\n10e5        | 0          | 48ms   | \n10e5        | 1          | 300ms  |\n10e5        | 2          | 280ms  |\n10e5        | 4          | 250ms  |\n10e5        | 16         | 250ms  |\n------------------------------------------\n10e6        | 0          | 480ms  | 0 (0.004770361668889573)\n10e5        | 0          | 48ms   | 3.1800e-14\n10e4        | 0          | 4ms    | 3.5413e-14\n10e3        | 0          | .4ms   | 2.3197e-13\n```\n\nThe overhead for concurrent evaluation appears to outweigh any benefits—at least on my workstation. I\u0027ll leave that at 0. \n\nAnd 10e4 seems like the right balance between accuracy and speed, but I\u0027m definitely open to other opinions.",
+      "parentUuid": "83970aee_da9ef845",
+      "range": {
+        "startLine": 127,
+        "startChar": 62,
+        "endLine": 127,
+        "endChar": 63
       },
       "revId": "1c00e7682aa6223632e520ad9bb94e39c8faf72d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
