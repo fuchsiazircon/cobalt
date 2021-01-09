@@ -132,7 +132,9 @@ void DelayedLocalAggregateStorage::Run() {
     if (locked->data_modified) {
       // Lock the class so no new calls to GetMetricAggregate will return until the data has
       // written.
+      locked.unlock();  // Unlock the state so that the locking order is always mutex_ then state_.
       std::scoped_lock<std::mutex> lock_(mutex_);
+      locked.lock();
 
       VLOG(4) << "DelayedLocalAggregateStorage worker: data has been modified, writing to disk.";
       util::Status status = proto_store_.Write(aggregates_);
