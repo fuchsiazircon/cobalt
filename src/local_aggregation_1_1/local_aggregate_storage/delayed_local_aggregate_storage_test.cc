@@ -54,11 +54,13 @@ class DelayedLocalAggregateStorageTest : public util::testing::TestWithFiles {
   }
 
  public:
-  void ReplaceRegistry(std::unique_ptr<CobaltRegistry> registry = GetRegistry()) {
+  void ReplaceRegistry(
+      std::unique_ptr<CobaltRegistry> registry = GetRegistry(),
+      std::chrono::milliseconds writeback_frequency = std::chrono::milliseconds(200)) {
     global_project_context_factory_ =
         std::make_unique<logger::ProjectContextFactory>(std::move(registry));
     storage_ = std::make_unique<DelayedLocalAggregateStorage>(
-        test_folder(), fs(), global_project_context_factory_.get(), std::chrono::milliseconds(200));
+        test_folder(), fs(), global_project_context_factory_.get(), writeback_frequency);
   }
 
  protected:
@@ -141,6 +143,21 @@ TEST_F(DelayedLocalAggregateStorageTest, DeleteDataWorks) {
   storage_->DeleteData();
 
   ASSERT_FALSE(storage_->HasMetricAggregate(123, 100, 1));
+}
+
+TEST_F(DelayedLocalAggregateStorageTest, NoDeadlock) {
+  ReplaceRegistry(GetRegistry(), std::chrono::milliseconds(10));
+
+  StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(123, 100, 1);
+  ASSERT_TRUE(agg_or.ok());
+  MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+
+  // Save to make sure that data_modified = true
+  ASSERT_TRUE(agg.Save().ok());
+  // Wait 500ms to ensure that the worker thread has begun waiting for mutex_
+  std::this_thread::sleep_for(std::chrono::milliseconds(500));
+  // Attempt to save. (Should not deadlock)
+  ASSERT_TRUE(agg.Save().ok());
 }
 
 }  // namespace cobalt::local_aggregation
