@@ -54,11 +54,13 @@ class DelayedLocalAggregateStorageTest : public util::testing::TestWithFiles {
   }
 
  public:
-  void ReplaceRegistry(std::unique_ptr<CobaltRegistry> registry = GetRegistry()) {
+  void ReplaceRegistry(
+      std::unique_ptr<CobaltRegistry> registry = GetRegistry(),
+      std::chrono::milliseconds writeback_frequency = std::chrono::milliseconds(200)) {
     global_project_context_factory_ =
         std::make_unique<logger::ProjectContextFactory>(std::move(registry));
     storage_ = std::make_unique<DelayedLocalAggregateStorage>(
-        test_folder(), fs(), global_project_context_factory_.get(), std::chrono::milliseconds(200));
+        test_folder(), fs(), global_project_context_factory_.get(), writeback_frequency);
   }
 
  protected:
@@ -141,6 +143,18 @@ TEST_F(DelayedLocalAggregateStorageTest, DeleteDataWorks) {
   storage_->DeleteData();
 
   ASSERT_FALSE(storage_->HasMetricAggregate(123, 100, 1));
+}
+
+TEST_F(DelayedLocalAggregateStorageTest, NoDeadlock) {
+  ReplaceRegistry(GetRegistry(), std::chrono::milliseconds(100));
+
+  StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(123, 100, 1);
+  ASSERT_TRUE(agg_or.ok());
+  MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
+
+  ASSERT_TRUE(agg.Save().ok());
+  ASSERT_TRUE(storage_->WaitUntilSaveStart(kMaxWait));
+  ASSERT_TRUE(agg.Save().ok());  // Save while storage_ is attempting to save should not hang.
 }
 
 }  // namespace cobalt::local_aggregation
