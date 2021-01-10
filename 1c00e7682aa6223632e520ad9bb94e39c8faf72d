@@ -181,6 +181,30 @@
       },
       "revId": "1c00e7682aa6223632e520ad9bb94e39c8faf72d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbb6cd1_925e011e",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-01-10T04:33:41Z",
+      "side": 1,
+      "message": "This sounds good to me. We can revisit it if we encounter some problematic range of parameters.",
+      "parentUuid": "32f379c8_04f1990d",
+      "range": {
+        "startLine": 127,
+        "startChar": 62,
+        "endLine": 127,
+        "endChar": 63
+      },
+      "revId": "1c00e7682aa6223632e520ad9bb94e39c8faf72d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

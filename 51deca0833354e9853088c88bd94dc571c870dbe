@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3710e459_c30fb095",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-01-10T04:33:41Z",
+      "side": 1,
+      "message": "Thanks Jared! This LGTM. (I\u0027m leaving the unresolved comment to Laura to confirm.)",
+      "revId": "51deca0833354e9853088c88bd94dc571c870dbe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
