@@ -65,6 +65,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd7226c2_9651cbb5",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-01-11T13:01:30Z",
+      "side": 1,
+      "message": "Yes, we want M here.",
+      "parentUuid": "56d726cf_e264cbf8",
+      "range": {
+        "startLine": 110,
+        "startChar": 63,
+        "endLine": 110,
+        "endChar": 87
+      },
+      "revId": "1c00e7682aa6223632e520ad9bb94e39c8faf72d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b229e9f4_b653151a",
