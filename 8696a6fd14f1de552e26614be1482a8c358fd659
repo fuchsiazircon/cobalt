@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6332fc_855aeec7",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-01-11T21:18:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "356dd988_51fd5b8e",
+      "range": {
+        "startLine": 184,
+        "startChar": 31,
+        "endLine": 184,
+        "endChar": 41
+      },
+      "revId": "8696a6fd14f1de552e26614be1482a8c358fd659",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4094e65_309743bf",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-11T20:55:02Z",
       "side": 1,
       "message": "Add comments to these fields indicating their purpose.",
+      "range": {
+        "startLine": 112,
+        "startChar": 32,
+        "endLine": 112,
+        "endChar": 56
+      },
+      "revId": "8696a6fd14f1de552e26614be1482a8c358fd659",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f18e0c_eece7918",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-01-11T21:18:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4094e65_309743bf",
       "range": {
         "startLine": 112,
         "startChar": 32,
