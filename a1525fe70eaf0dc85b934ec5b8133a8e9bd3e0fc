@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af10ee3_3b975b87",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-01-11T20:12:07Z",
+      "side": 1,
+      "message": "Can you change the name of this to state_lock to avoid confusion with the other lock?",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 15
+      },
+      "revId": "a1525fe70eaf0dc85b934ec5b8133a8e9bd3e0fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257c4582_e38207fb",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-01-11T20:12:07Z",
+      "side": 1,
+      "message": "In the comment, add a link to the other code that is performing the lock in the other order, and explain why. I don\u0027t think it is clear why that is the order.",
+      "range": {
+        "startLine": 135,
+        "startChar": 64,
+        "endLine": 135,
+        "endChar": 69
+      },
+      "revId": "a1525fe70eaf0dc85b934ec5b8133a8e9bd3e0fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e71811_9b2de3eb",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-01-11T20:12:07Z",
+      "side": 1,
+      "message": "Can you rename these to data_lock (should it have the trailing underscore?) and data_mutex_ to avoid confusion with the other lock?\n\nAlso I think some comments in the header file about the difference between the two mutexes and what they are locking is needed.",
+      "range": {
+        "startLine": 136,
+        "startChar": 35,
+        "endLine": 136,
+        "endChar": 40
+      },
+      "revId": "a1525fe70eaf0dc85b934ec5b8133a8e9bd3e0fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b6bbbc_9f0230b1",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-01-11T20:12:07Z",
+      "side": 1,
+      "message": "Does this test fail without your change, and pass after?",
+      "range": {
+        "startLine": 148,
+        "startChar": 41,
+        "endLine": 148,
+        "endChar": 51
+      },
+      "revId": "a1525fe70eaf0dc85b934ec5b8133a8e9bd3e0fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "333ee456_381b9ef0",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-01-11T20:12:07Z",
+      "side": 1,
+      "message": "Sleeps in tests are not a great idea:\nhttps://groups.google.com/a/google.com/g/tq-cobalt-eng/c/4eObYWyjkRY/m/sHIYHK7pAgAJ\n\nPerhaps you can do something like what I did in fxr/328791 to remove the need for a sleep?",
+      "range": {
+        "startLine": 158,
+        "startChar": 20,
+        "endLine": 158,
+        "endChar": 29
+      },
+      "revId": "a1525fe70eaf0dc85b934ec5b8133a8e9bd3e0fc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
