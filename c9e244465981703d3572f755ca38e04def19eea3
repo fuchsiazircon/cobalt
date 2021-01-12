@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be95abc1_cfe9bc3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-01-12T18:54:38Z",
+      "side": 1,
+      "message": "Does this currently occur anywhere? Can you update the message to mention this is due to invalid or missing fields?",
+      "revId": "c9e244465981703d3572f755ca38e04def19eea3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
