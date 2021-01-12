@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9baf10fc_d89b3d7f",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-01-12T02:30:19Z",
+      "side": 1,
+      "message": "s/e_one/eOne\ns/e_two/eTwo",
+      "revId": "385020b98801834fcf9b8fc97e65f92c1c7089be",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ac9549_15cd5cfd",
+        "filename": "third_party/boringssl",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-01-12T02:30:19Z",
+      "side": 1,
+      "message": "Did you mean to update boringssl in this CL?",
+      "revId": "385020b98801834fcf9b8fc97e65f92c1c7089be",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
