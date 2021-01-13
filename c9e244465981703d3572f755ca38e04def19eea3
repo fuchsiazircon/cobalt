@@ -16,6 +16,24 @@
       "message": "Does this currently occur anywhere? Can you update the message to mention this is due to invalid or missing fields?",
       "revId": "c9e244465981703d3572f755ca38e04def19eea3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa46fcc_9e4d8c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-01-13T03:30:31Z",
+      "side": 1,
+      "message": "Updated the message.\n\nThis failure currently occurs on some FLEETWIDE_OCCURENCE_COUNTS and FLEETWIDE_HISTOGRAM reports due to a bug. After cl/470798 lands, this conditional will only occur on improperly configured reports.",
+      "parentUuid": "be95abc1_cfe9bc3e",
+      "revId": "c9e244465981703d3572f755ca38e04def19eea3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
