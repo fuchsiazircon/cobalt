@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90631904_d4b6948c",
+        "filename": "src/bin/config_parser/src/source_generator/rust.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-01-13T18:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d2b009d_c01f80e5",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "b3263e6437bb12b62a835c69e26e3771f3ea283a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a1b89a2_f88c0c9c",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-12T19:21:33Z",
       "side": 1,
       "message": "This method is called a lot in loops below. Perhaps it would be better to have a single array in a global variable than to construct an array every time this method is called.",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "b3263e6437bb12b62a835c69e26e3771f3ea283a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83b4463_175f1056",
+        "filename": "src/bin/config_parser/src/source_generator/rust.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-01-13T18:41:56Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to a global variable (since it can\u0027t be a global constant).",
+      "parentUuid": "8a1b89a2_f88c0c9c",
       "range": {
         "startLine": 33,
         "startChar": 23,
