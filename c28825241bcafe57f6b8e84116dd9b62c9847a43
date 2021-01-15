@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfeed8b2_d77b960a",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-01-15T17:32:58Z",
+      "side": 1,
+      "message": "Is my understanding here correct?",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 71
+      },
+      "revId": "c28825241bcafe57f6b8e84116dd9b62c9847a43",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
