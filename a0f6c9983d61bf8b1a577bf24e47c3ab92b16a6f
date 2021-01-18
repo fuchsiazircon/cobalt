@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0612d9c_0cbc739b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-01-18T02:33:02Z",
+      "side": 1,
+      "message": "Thanks Jared. I left only question below.",
+      "revId": "a0f6c9983d61bf8b1a577bf24e47c3ab92b16a6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e5600d_276dc7a5",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-01-18T02:33:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I\u0027m missing something, but since M is the maximum value in the denominator. Shouldn\u0027t it appear in this formula somewhere? (I.e. at least the RMSE should increase at M increase?)",
+      "range": {
+        "startLine": 139,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 71
+      },
+      "revId": "a0f6c9983d61bf8b1a577bf24e47c3ab92b16a6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
