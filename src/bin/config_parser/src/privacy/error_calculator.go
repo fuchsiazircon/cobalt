@@ -59,9 +59,9 @@ func (e *ErrorCalculator) Estimate(metric *config.MetricDefinition, report *conf
 		// (24 * population) pseudo-users to account for hourly values.
 		errorEstimate = SingleContributionRapporRMSE(24*population, privacyEncodingParams)
 	case config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS:
-		errorEstimate = MultipleContributionRapporRMSE(population, privacyEncodingParams, report.MaxCount)
+		errorEstimate = MultipleContributionRapporRMSE(population, privacyEncodingParams, maxUserContribution(report))
 	case config.ReportDefinition_FLEETWIDE_HISTOGRAMS:
-		errorEstimate = MultipleContributionRapporRMSE(population, privacyEncodingParams, 1)
+		errorEstimate = MultipleContributionRapporRMSE(population, privacyEncodingParams, report.MaxCount)
 	case config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS:
 		if err := meanReportConfigurationError(report, minDenominatorEstimate); err != nil {
 			return -1, err
@@ -116,7 +116,7 @@ func MultipleContributionRapporRMSE(population uint64, privacyParams PrivacyEnco
 func NumericStatsRapporRMSE(population uint64, params PrivacyEncodingParams, minDenominatorEstimate uint64, report *config.ReportDefinition) float64 {
 	sigma := SingleContributionRapporRMSE(population, params)
 	a := params.ProbBitFlip / (1 - 2*params.ProbBitFlip)
-	M := uint64(math.Max(math.Abs(float64(report.MinValue)), math.Abs(float64(report.MaxValue))))
+	M := maxUserContribution(report)
 
 	// Numerator is aggregated like FleetwideOccurrenceCounts.
 	rmseNumerator := MultipleContributionRapporRMSE(population, params, M)
@@ -134,7 +134,7 @@ func FleetwideMeansRapporRMSE(population uint64, params PrivacyEncodingParams, m
 	sigma := SingleContributionRapporRMSE(population, params) *
 		math.Sqrt(float64(t*(t+1)*(2*t+1)/6))
 	a := params.ProbBitFlip * t / (1 - 2*params.ProbBitFlip)
-	M := uint64(math.Max(math.Abs(float64(report.MinValue)), math.Abs(float64(report.MaxValue))))
+	M := maxUserContribution(report)
 
 	// Numerator is aggregated like FleetwideOccurrenceCounts.
 	rmseNumerator := MultipleContributionRapporRMSE(population, params, M)
@@ -178,6 +178,10 @@ func eTwo(B float64, sigma float64, a float64, l float64) float64 {
 
 func h(u float64) float64 {
 	return (1+u)*math.Log(1+u) - u
+}
+
+func maxUserContribution(report *config.ReportDefinition) uint64 {
+	return uint64(math.Max(math.Abs(float64(report.MinValue)), math.Abs(float64(report.MaxValue))))
 }
 
 func meanReportConfigurationError(report *config.ReportDefinition, minDenominatorEstimate uint64) error {
