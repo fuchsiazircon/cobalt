@@ -48,18 +48,19 @@ func TestEstimateWithEpsilon(t *testing.T) {
 		ReportName:                "FleetwideOccurrenceCounts",
 		ReportType:                config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
 		LocalAggregationProcedure: config.ReportDefinition_SELECT_FIRST,
-		MaxCount:                  1,
+		MaxValue:                  1,
 	}
 	fleetwideOccurrenceCountHighMax := config.ReportDefinition{
-		ReportName:                "FleetwideOccurrenceCountsWithHighMaxCount",
+		ReportName:                "FleetwideOccurrenceCountsWithHighMaxValue",
 		ReportType:                config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
 		LocalAggregationProcedure: config.ReportDefinition_SELECT_FIRST,
-		MaxCount:                  4,
+		MaxValue:                  4,
 	}
 	fleetwideHistogram := config.ReportDefinition{
 		ReportName:                "FleetwideHistograms",
 		ReportType:                config.ReportDefinition_FLEETWIDE_HISTOGRAMS,
 		LocalAggregationProcedure: config.ReportDefinition_SELECT_FIRST,
+		MaxCount:                  1,
 	}
 	uniqueDeviceNumericStats := config.ReportDefinition{
 		ReportName: "UniqueDeviceNumericStats",
