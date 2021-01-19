@@ -18,6 +18,23 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "520eb54c_e7015620",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-01-19T21:41:30Z",
+      "side": 1,
+      "message": "LGTM. Will +2 when Pasin\u0027s question is addressed.",
+      "revId": "a0f6c9983d61bf8b1a577bf24e47c3ab92b16a6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5e5600d_276dc7a5",
