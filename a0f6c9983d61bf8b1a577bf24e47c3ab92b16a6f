@@ -56,6 +56,30 @@
       },
       "revId": "a0f6c9983d61bf8b1a577bf24e47c3ab92b16a6f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "241c7707_caa6ff67",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-01-19T22:08:50Z",
+      "side": 1,
+      "message": "Per discussion with @pesk, you are right. I\u0027ve switched the maxUserContribution value from 1 to M and updated the comment.",
+      "parentUuid": "e5e5600d_276dc7a5",
+      "range": {
+        "startLine": 139,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 71
+      },
+      "revId": "a0f6c9983d61bf8b1a577bf24e47c3ab92b16a6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
