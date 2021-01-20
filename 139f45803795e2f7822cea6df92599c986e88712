@@ -39,6 +39,30 @@
       },
       "revId": "139f45803795e2f7822cea6df92599c986e88712",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b5bd47_2fc906ad",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-01-20T22:41:33Z",
+      "side": 1,
+      "message": "Thanks Pasin! Jared, I think the outcome of the discussion earlier today is that we\u0027ll wait on this CL until Pasin has had a chance to update the formulae -- does that sound right?",
+      "parentUuid": "c50e4d55_92dcfd41",
+      "range": {
+        "startLine": 112,
+        "startChar": 12,
+        "endLine": 112,
+        "endChar": 13
+      },
+      "revId": "139f45803795e2f7822cea6df92599c986e88712",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
