@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e96f035_5a4418ee",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-01-20T22:38:58Z",
+      "side": 1,
+      "message": "nit: You might want to repeat this comment for the changed cases, or else group all of the hourly cases together and put a single comment above the group.",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 65
+      },
+      "revId": "1cd2babf9f9d6af96d2a76ee45ceb55d7d71c13b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
