@@ -59,9 +59,9 @@ func (e *ErrorCalculator) Estimate(metric *config.MetricDefinition, report *conf
 		// (24 * population) pseudo-users to account for hourly values.
 		errorEstimate = SingleContributionRapporRMSE(24*population, privacyEncodingParams)
 	case config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS:
-		errorEstimate = MultipleContributionRapporRMSE(population, privacyEncodingParams, report.MaxCount)
+		errorEstimate = MultipleContributionRapporRMSE(24*population, privacyEncodingParams, report.MaxCount)
 	case config.ReportDefinition_FLEETWIDE_HISTOGRAMS:
-		errorEstimate = MultipleContributionRapporRMSE(population, privacyEncodingParams, 1)
+		errorEstimate = MultipleContributionRapporRMSE(24*population, privacyEncodingParams, 1)
 	case config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS:
 		if err := meanReportConfigurationError(report, minDenominatorEstimate); err != nil {
 			return -1, err
