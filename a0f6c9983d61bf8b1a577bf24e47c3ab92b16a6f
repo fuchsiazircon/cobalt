@@ -80,6 +80,30 @@
       },
       "revId": "a0f6c9983d61bf8b1a577bf24e47c3ab92b16a6f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87deafc7_ed33d371",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-01-20T03:26:37Z",
+      "side": 1,
+      "message": "Thanks Jared. This LGTM.",
+      "parentUuid": "241c7707_caa6ff67",
+      "range": {
+        "startLine": 139,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 71
+      },
+      "revId": "a0f6c9983d61bf8b1a577bf24e47c3ab92b16a6f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
