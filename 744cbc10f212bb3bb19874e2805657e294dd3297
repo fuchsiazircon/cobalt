@@ -22,6 +22,30 @@
       },
       "revId": "744cbc10f212bb3bb19874e2805657e294dd3297",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611c0fea_98745f69",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-01-20T18:31:22Z",
+      "side": 1,
+      "message": "I\u0027ve updated FLEETWIDE_MEANS to account for the hourly contribution interval. I\u0027ll send out a separate CL for the other two changes.",
+      "parentUuid": "ba0cd9be_9b11d433",
+      "range": {
+        "startLine": 80,
+        "startChar": 43,
+        "endLine": 80,
+        "endChar": 53
+      },
+      "revId": "744cbc10f212bb3bb19874e2805657e294dd3297",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
