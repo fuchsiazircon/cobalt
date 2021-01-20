@@ -16,6 +16,29 @@
       "message": "When you get a chance, can you take a look and make sure that this CL accurately reflects the issues you brought up during our meeting? Thanks",
       "revId": "139f45803795e2f7822cea6df92599c986e88712",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50e4d55_92dcfd41",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-01-20T08:42:07Z",
+      "side": 1,
+      "message": "Just to clarify: this factor should be the range size of the input. For example, if the input can be in [-1, 2], this should be 3 rather than 2. (See Remark 2 in the pdf document.) If my understanding is correct, this might mean that the current code is still not correct for e.g. FleetwideMeans if the contribution is allowed to be negative.\n\nThanks for the catch, and sorry I had missed this earlier.",
+      "range": {
+        "startLine": 112,
+        "startChar": 12,
+        "endLine": 112,
+        "endChar": 13
+      },
+      "revId": "139f45803795e2f7822cea6df92599c986e88712",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
