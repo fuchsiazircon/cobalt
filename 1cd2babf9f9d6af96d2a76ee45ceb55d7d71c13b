@@ -22,6 +22,30 @@
       },
       "revId": "1cd2babf9f9d6af96d2a76ee45ceb55d7d71c13b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be89ac8_aff91732",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-01-21T17:44:14Z",
+      "side": 1,
+      "message": "Done. I moved the comment above the switch block. To me this was slightly more readable\n\n(forgot to reply before submission sorry)",
+      "parentUuid": "6e96f035_5a4418ee",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 65
+      },
+      "revId": "1cd2babf9f9d6af96d2a76ee45ceb55d7d71c13b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
