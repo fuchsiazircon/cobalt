@@ -63,6 +63,30 @@
       },
       "revId": "139f45803795e2f7822cea6df92599c986e88712",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78540a73_0277d188",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-01-21T06:01:33Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "c7b5bd47_2fc906ad",
+      "range": {
+        "startLine": 112,
+        "startChar": 12,
+        "endLine": 112,
+        "endChar": 13
+      },
+      "revId": "139f45803795e2f7822cea6df92599c986e88712",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
