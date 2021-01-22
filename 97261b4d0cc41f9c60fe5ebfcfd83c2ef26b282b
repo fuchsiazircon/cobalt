@@ -39,6 +39,30 @@
       },
       "revId": "97261b4d0cc41f9c60fe5ebfcfd83c2ef26b282b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3116452_6f07190e",
+        "filename": "src/registry/metric_definition.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-01-22T19:01:57Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "754ef8c9_f3f8e346",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "97261b4d0cc41f9c60fe5ebfcfd83c2ef26b282b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
