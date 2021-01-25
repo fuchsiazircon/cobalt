@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76b6ff8_94b716f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-01-25T22:52:25Z",
+      "side": 1,
+      "message": "I think you need to update any current project\u0027s that have only partial replacement metrics, to include the no_replacement_metric field, before submitting this. Is that change in the works?",
+      "revId": "b9aec9440246b0213f43c6d7913f20b32ee9950f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
