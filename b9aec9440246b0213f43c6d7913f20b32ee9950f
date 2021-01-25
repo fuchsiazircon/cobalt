@@ -16,6 +16,24 @@
       "message": "I think you need to update any current project\u0027s that have only partial replacement metrics, to include the no_replacement_metric field, before submitting this. Is that change in the works?",
       "revId": "b9aec9440246b0213f43c6d7913f20b32ee9950f",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c6e0da_6c2334e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-01-25T22:59:31Z",
+      "side": 1,
+      "message": "It\u0027s done, but only in the most recent CL, the parent of that revision doesn\u0027t have the added fields\n\nso there needs to be a second commit in the registry repo before this one can roll -_-",
+      "parentUuid": "a76b6ff8_94b716f3",
+      "revId": "b9aec9440246b0213f43c6d7913f20b32ee9950f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
