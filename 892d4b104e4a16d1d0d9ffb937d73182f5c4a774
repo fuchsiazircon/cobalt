@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c35965_369e1872",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-01-25T18:28:13Z",
+      "side": 1,
+      "message": "How about \"Estimated minimum number of contributing devices per day\" and then multiply by 24 for hourly metrics?",
+      "revId": "892d4b104e4a16d1d0d9ffb937d73182f5c4a774",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
