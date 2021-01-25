@@ -34,6 +34,24 @@
       "parentUuid": "d5c35965_369e1872",
       "revId": "892d4b104e4a16d1d0d9ffb937d73182f5c4a774",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc71636_379cd2c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-01-25T20:33:15Z",
+      "side": 1,
+      "message": "Sorry, I had misunderstood the change. That looks good to me now.",
+      "parentUuid": "1b79bd05_14d90355",
+      "revId": "892d4b104e4a16d1d0d9ffb937d73182f5c4a774",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
