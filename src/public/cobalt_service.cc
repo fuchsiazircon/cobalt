@@ -117,7 +117,8 @@ CobaltService::CobaltService(CobaltConfig cfg)
           (global_project_context_factory_)
               ? NewLogger(cobalt::logger::kCustomerId, cobalt::logger::kProjectId, false)
               : nullptr),
-      start_worker_threads_(cfg.start_worker_threads) {
+      start_worker_threads_(cfg.start_worker_threads),
+      api_key_(cfg.api_key) {
   if (!internal_logger_) {
     LOG(ERROR) << "The global_registry provided does not include the expected internal metrics "
                   "project. Cobalt-measuring-cobalt will be disabled.";

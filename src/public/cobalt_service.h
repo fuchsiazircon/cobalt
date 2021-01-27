@@ -121,6 +121,18 @@ class CobaltService : public CobaltServiceInterface {
 
   bool has_internal_logger() const { return internal_logger_ != nullptr; }
 
+  bool GetNextEncryptedEnvelope(EncryptedMessage *message) {
+    auto holder = observation_store()->TakeNextEnvelopeHolder();
+    if (holder == nullptr) {
+      // No envelopes are available in the store.
+      return false;
+    }
+    auto envelope = holder->GetEnvelope(encrypt_to_analyzer_.get());
+    envelope.set_api_key(api_key_);
+    encrypt_to_shuffler_->Encrypt(envelope, message);
+    return true;
+  }
+
  private:
   friend class internal::RealLoggerFactory;
   friend class CobaltControllerImpl;
@@ -152,6 +164,7 @@ class CobaltService : public CobaltServiceInterface {
   util::ValidatedClockInterface *validated_clock_;
   std::unique_ptr<logger::LoggerInterface> internal_logger_;
   bool start_worker_threads_;
+  const std::string api_key_;
 };
 
 }  // namespace cobalt
