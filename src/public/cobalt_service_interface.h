@@ -63,6 +63,18 @@ class CobaltServiceInterface {
   // Sets the data collection policy.
   virtual void SetDataCollectionPolicy(DataCollectionPolicy policy) = 0;
 
+  // Triggers an out of schedule generation of aggregate observations for rolling windows ending
+  // now.
+  //
+  // Returns the result of the generation.
+  //
+  // This method is intended for use in cobalt embeddings where running the local aggregation
+  // background threads is undesirable. This should only be called if
+  // CobaltConfig::start_worker_threads is false.
+  virtual logger::Status GenerateAggregatedObservations() {
+    // TODO(zmbush): Make this pure virtual once fuchsia is updated.
+  }
+
   //
   // The remaining methods are mostly useful for testing the Cobalt system.
   //
