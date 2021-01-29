@@ -218,19 +218,15 @@ void CobaltService::SetDataCollectionPolicy(CobaltService::DataCollectionPolicy 
       break;
   }
 }
-logger::Status CobaltService::GenerateAggregatedObservations(uint32_t final_day_index_utc) {
-  logger::Status status =
-      event_aggregator_manager_.GenerateObservationsNoWorker(final_day_index_utc);
+
+logger::Status CobaltService::GenerateAggregatedObservations(util::TimeInfo utc,
+                                                             util::TimeInfo local) {
+  logger::Status status = event_aggregator_manager_.GenerateObservationsNoWorker(utc.day_index);
   if (status != logger::kOK) {
     return status;
   }
 
-  util::TimeInfo time_info;
-  time_info.day_index = final_day_index_utc;
-  // For hourly aggregations, use the latest hour in the requested day to generate aggregations for.
-  // This will cover all the hours of the day index's day due to backfill.
-  time_info.hour_id = util::DayIndexToHourId(final_day_index_utc + 1) - 1;
-  util::Status ustatus = local_aggregation_.GenerateAggregatedObservations(time_info, time_info);
+  util::Status ustatus = local_aggregation_.GenerateAggregatedObservations(utc, local);
 
   if (!ustatus.ok()) {
     LOG(ERROR) << "Got error while trying to GenerateAggregatedObservations: "
