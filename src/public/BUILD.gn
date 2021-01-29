@@ -35,6 +35,7 @@ source_set("cobalt_service_interface") {
   deps = [
     ":activity_listener_interface",
     "$cobalt_root/src/lib/util:clock",
+    "$cobalt_root/src/lib/util:datetime_util",
     "$cobalt_root/src/logger:logger_interface",
     "$cobalt_root/src/logger:project_context",
     "$cobalt_root/src/observation_store",

@@ -6,6 +6,7 @@
 #define COBALT_SRC_PUBLIC_COBALT_SERVICE_INTERFACE_H_
 
 #include "src/lib/util/clock.h"
+#include "src/lib/util/datetime_util.h"
 #include "src/logger/logger_interface.h"
 #include "src/logger/project_context.h"
 #include "src/observation_store/observation_store.h"
@@ -74,7 +75,26 @@ class CobaltServiceInterface {
   //
   // This method is intended for use in the Cobalt testapps which require a single thread to
   // both log events to and generate Observations from an EventAggregator.
-  virtual logger::Status GenerateAggregatedObservations(uint32_t final_day_index_utc) = 0;
+  virtual logger::Status GenerateAggregatedObservations(uint32_t final_day_index_utc) {
+    util::TimeInfo time_info;
+    time_info.day_index = final_day_index_utc;
+    // For hourly aggregations, use the latest hour in the requested day to generate aggregations
+    // for. This will cover all the hours of the day index's day due to backfill.
+    time_info.hour_id = util::DayIndexToHourId(final_day_index_utc + 1) - 1;
+
+    return GenerateAggregatedObservations(time_info, time_info);
+  }
+
+  // Triggers the local aggregation code to generate aggregate observations for the windows ending
+  // on |utc| and |local|.
+  //
+  // Returns the result of the generation.
+  //
+  // This method is intended for use in the Cobalt testapps, or in embeddings where running cobalt
+  // as a long-running service is undesirable.
+  virtual logger::Status GenerateAggregatedObservations(util::TimeInfo utc, util::TimeInfo local) {
+    return logger::Status::kOther;
+  }
 
   // Returns a count of the number of times the aggregation has occurred. This is likely
   // only useful in testing to verify that the worker thread is not running too frequently.
