@@ -6,6 +6,7 @@
 #define COBALT_SRC_PUBLIC_COBALT_SERVICE_INTERFACE_H_
 
 #include "src/lib/util/clock.h"
+#include "src/lib/util/datetime_util.h"
 #include "src/logger/logger_interface.h"
 #include "src/logger/project_context.h"
 #include "src/observation_store/observation_store.h"
@@ -63,12 +64,24 @@ class CobaltServiceInterface {
   // Sets the data collection policy.
   virtual void SetDataCollectionPolicy(DataCollectionPolicy policy) = 0;
 
+  // Triggers an out of schedule generation of aggregate observations for rolling windows ending
+  // now.
+  //
+  // Returns the result of the generation.
+  //
+  // This method is intended for use in cobalt embeddings where running the local aggregation
+  // background threads is undesirable.
+  virtual logger::Status GenerateAggregatedObservations() = 0;
+  /* {
+     return logger::kOther;  // TODO(zmbush): Make this pure virtual
+   }*/
+
   //
   // The remaining methods are mostly useful for testing the Cobalt system.
   //
 
-  // Triggers an out of schedule generation of aggregate observations for rolling windows ending on
-  // |final_day_index_utc|.
+  // Triggers an out of schedule generation of aggregate observations for rolling windows ending
+  // on |final_day_index_utc|.
   //
   // Returns the result of the generation.
   //
