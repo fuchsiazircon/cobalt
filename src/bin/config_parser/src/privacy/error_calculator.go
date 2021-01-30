@@ -59,13 +59,16 @@ func (e *ErrorCalculator) Estimate(metric *config.MetricDefinition, report *conf
 	case config.ReportDefinition_UNIQUE_DEVICE_COUNTS:
 		errorEstimate = SingleContributionRapporRMSE(population, probBitFlip)
 	case config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS:
-		errorEstimate = SingleContributionRapporRMSE(24*population, probBitFlip)
+		population *= 24 // Hourly contribution interval: 24*population pseudo-users.
+		errorEstimate = SingleContributionRapporRMSE(population, probBitFlip)
 	case config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS:
 		contributionRange := uint64(report.MaxValue - report.MinValue)
-		errorEstimate = MultipleContributionRapporRMSE(24*population, probBitFlip, contributionRange, discretization)
+		population *= 24 // Hourly contribution interval: 24*population pseudo-users.
+		errorEstimate = MultipleContributionRapporRMSE(population, probBitFlip, contributionRange, discretization)
 	case config.ReportDefinition_FLEETWIDE_HISTOGRAMS:
 		contributionRange := report.MaxCount
-		errorEstimate = MultipleContributionRapporRMSE(24*population, probBitFlip, contributionRange, discretization)
+		population *= 24 // Hourly contribution interval: 24*population pseudo-users.
+		errorEstimate = MultipleContributionRapporRMSE(population, probBitFlip, contributionRange, discretization)
 	// TODO(jaredweinstein): Enable NumericStats once the formula is resolved.
 	// case config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS:
 	//         if err := meanReportConfigurationError(report, minDenominatorEstimate); err != nil {
@@ -81,14 +84,15 @@ func (e *ErrorCalculator) Estimate(metric *config.MetricDefinition, report *conf
 		if err := meanReportConfigurationError(report, minDenominatorEstimate); err != nil {
 			return -1, err
 		}
-		errorEstimate = FleetwideMeansRapporRMSE(24*population, probBitFlip, minDenominatorEstimate, discretization, report)
+		population *= 24 // Hourly contribution interval: 24*population pseudo-users.
+		errorEstimate = FleetwideMeansRapporRMSE(population, probBitFlip, minDenominatorEstimate, discretization, report)
 	default:
 		reportType := config.ReportDefinition_ReportType_name[int32(report.GetReportType())]
-		return -1, fmt.Errorf("Error estimation is not supported for reports of type %s.", reportType)
+		return -1, fmt.Errorf("error estimation is not supported for reports of type %s", reportType)
 	}
 
 	if math.IsNaN(errorEstimate) || math.IsInf(errorEstimate, 0) {
-		return errorEstimate, fmt.Errorf("Error estimation failed to return valid result due to an invalid or missing field.")
+		return errorEstimate, fmt.Errorf("error estimation failed to return valid result due to an invalid or missing field")
 	}
 	return errorEstimate, nil
 }
