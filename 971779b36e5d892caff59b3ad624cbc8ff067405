@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a639e61_de2c72fa",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2021-02-01T23:00:44Z",
+      "side": 1,
+      "message": "can we also have tests for this method?",
+      "range": {
+        "startLine": 222,
+        "startChar": 30,
+        "endLine": 222,
+        "endChar": 36
+      },
+      "revId": "971779b36e5d892caff59b3ad624cbc8ff067405",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fb98cf0_8dacc7a0",
         "filename": "src/public/cobalt_service.cc",
         "patchSetId": 3
