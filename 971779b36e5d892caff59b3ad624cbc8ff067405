@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb98cf0_8dacc7a0",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2021-02-01T18:20:09Z",
+      "side": 1,
+      "message": "Is it used by anything else?\nIf it doesn\u0027t break the API, can we put the logic for calculating 2 day indexes here, inside this method (without having to pass these 2 parameters)?",
+      "range": {
+        "startLine": 222,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 83
+      },
+      "revId": "971779b36e5d892caff59b3ad624cbc8ff067405",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
