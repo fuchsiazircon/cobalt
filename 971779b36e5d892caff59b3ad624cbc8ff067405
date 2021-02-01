@@ -46,6 +46,76 @@
       },
       "revId": "971779b36e5d892caff59b3ad624cbc8ff067405",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae58f9b_15c1379d",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-02-01T19:05:08Z",
+      "side": 1,
+      "message": "Is it possible to provide a method that triggers the generation of observations the same as the non-test code does? I think, for this new non-test use case, we want the generation to be done as close as possible to that, and the caller shouldn\u0027t have to know the details of what to pass here to make that happen. Can\u0027t you have this method do these calculations:\nhttps://fuchsia.googlesource.com/cobalt/+/master/src/local_aggregation_1_1/observation_generator.cc#91",
+      "parentUuid": "39b6a121_581d86f9",
+      "range": {
+        "startLine": 222,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 83
+      },
+      "revId": "971779b36e5d892caff59b3ad624cbc8ff067405",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fed9f3d_e01d6d98",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-02-01T19:05:08Z",
+      "side": 1,
+      "message": "I think this should describe better how to use this and in which scenarios. For example, should this only be used when start_worker_threads is false? When should this be called, how frequently, and with what parameters?",
+      "range": {
+        "startLine": 94,
+        "startChar": 34,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "971779b36e5d892caff59b3ad624cbc8ff067405",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce004410_3e1130e4",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-02-01T19:05:08Z",
+      "side": 1,
+      "message": "If you\u0027re going to expose TimeInfo outside of Cobalt Core, it should be moved to the public directory.",
+      "range": {
+        "startLine": 96,
+        "startChar": 62,
+        "endLine": 96,
+        "endChar": 70
+      },
+      "revId": "971779b36e5d892caff59b3ad624cbc8ff067405",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
