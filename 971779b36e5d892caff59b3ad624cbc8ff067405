@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20f38e52_e7a197cb",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2021-02-01T21:58:22Z",
+      "side": 1,
+      "message": "this is actually what I meant in my previous message, sorry for confusion. It would be great if we wouldn\u0027t have to do these calculations (which Cameron pointed out) ourselves.",
+      "parentUuid": "bae58f9b_15c1379d",
+      "range": {
+        "startLine": 222,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 83
+      },
+      "revId": "971779b36e5d892caff59b3ad624cbc8ff067405",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fed9f3d_e01d6d98",
         "filename": "src/public/cobalt_service_interface.h",
         "patchSetId": 3
