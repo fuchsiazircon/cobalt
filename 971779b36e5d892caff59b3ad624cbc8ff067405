@@ -22,6 +22,30 @@
       },
       "revId": "971779b36e5d892caff59b3ad624cbc8ff067405",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b6a121_581d86f9",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-02-01T18:50:39Z",
+      "side": 1,
+      "message": "Unfortunately, no. There is no straightforward way to convert a utc TimeInfo into a local TimeInfo or vice versa. Both must be provided.",
+      "parentUuid": "0fb98cf0_8dacc7a0",
+      "range": {
+        "startLine": 222,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 83
+      },
+      "revId": "971779b36e5d892caff59b3ad624cbc8ff067405",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
