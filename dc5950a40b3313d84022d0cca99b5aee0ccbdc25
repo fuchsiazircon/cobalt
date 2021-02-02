@@ -41,6 +41,29 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe20f74_cb048e2c",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-02-02T08:25:18Z",
+      "side": 1,
+      "message": "Sorry this is my bad, I didn\u0027t change all the terms correctly. :(\n\nThis should just be MultipleContributionRapporRMSE(population, probBitFlip, t, R), i.e. the RMSE of denominator. I\u0027ve changed the formula doc to reflect this.\n\nSorry again for the confusion.",
+      "range": {
+        "startLine": 145,
+        "startChar": 10,
+        "endLine": 146,
+        "endChar": 38
+      },
+      "revId": "dc5950a40b3313d84022d0cca99b5aee0ccbdc25",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c4dbac6b_feb8be8a",
@@ -54,6 +77,30 @@
       "writtenOn": "2021-01-30T01:03:02Z",
       "side": 1,
       "message": "These error values are concerning, if accurate.",
+      "range": {
+        "startLine": 167,
+        "startChar": 73,
+        "endLine": 167,
+        "endChar": 89
+      },
+      "revId": "dc5950a40b3313d84022d0cca99b5aee0ccbdc25",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0c2ace6_a694f136",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-02-02T08:25:18Z",
+      "side": 1,
+      "message": "This was my mistake. Really sorry about it. Please let me know if the numbers make more sense after the update.",
+      "parentUuid": "c4dbac6b_feb8be8a",
       "range": {
         "startLine": 167,
         "startChar": 73,
