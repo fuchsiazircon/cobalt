@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17205bed_47eb248e",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-02-03T18:23:30Z",
+      "side": 1,
+      "message": "I\u0027m still not sure when this should be called, or how frequently. Can you describe more about how this is intended to be used as a replacement for the worker thread?",
+      "range": {
+        "startLine": 73,
+        "startChar": 43,
+        "endLine": 73,
+        "endChar": 48
+      },
+      "revId": "215b93c1ff8d4bc709a2e18ec82ca61dc63a4bf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f4b074_6bd5bc57",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-02-03T18:23:30Z",
+      "side": 1,
+      "message": "I think it is this that needs to be updated:\nhttps://fuchsia.googlesource.com/cobalt/+/master/src/public/testing/fake_cobalt_service.h",
+      "range": {
+        "startLine": 75,
+        "startChar": 60,
+        "endLine": 75,
+        "endChar": 67
+      },
+      "revId": "215b93c1ff8d4bc709a2e18ec82ca61dc63a4bf4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
