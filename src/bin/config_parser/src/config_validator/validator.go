@@ -38,19 +38,32 @@ func validateProjectConfig(c *config_parser.ProjectConfig) (err error) {
 func validateReplacementMetricSaturation(metrics []*config.MetricDefinition) (err error) {
 	hasAnyReplacementMetrics := false
 	hasAllReplacementMetrics := true
+	hasNoUnneededReplacements := true
 	metricsMissingReplacement := []string{}
+	unneededReplacementSpec := []string{}
 
 	for _, m := range metrics {
-		if m.ReplacementMetricId != 0 || m.NoReplacementMetric != "" {
-			hasAnyReplacementMetrics = true
-		} else if !config_parser.Cobalt11MetricTypesSet[m.MetricType] {
-			hasAllReplacementMetrics = false
-			metricsMissingReplacement = append(metricsMissingReplacement, m.MetricName)
+		if !config_parser.Cobalt11MetricTypesSet[m.MetricType] {
+			if m.ReplacementMetricId != 0 || m.NoReplacementMetric != "" {
+				hasAnyReplacementMetrics = true
+			} else {
+				hasAllReplacementMetrics = false
+				metricsMissingReplacement = append(metricsMissingReplacement, m.MetricName)
+			}
+		} else {
+			if m.ReplacementMetricId != 0 || m.NoReplacementMetric != "" {
+				hasNoUnneededReplacements = false
+				unneededReplacementSpec = append(unneededReplacementSpec, m.MetricName)
+			}
 		}
 	}
 
 	if hasAnyReplacementMetrics && !hasAllReplacementMetrics {
 		return fmt.Errorf("the following metrics do not include replacement_metric_id or no_replacement_metric: %v", metricsMissingReplacement)
+	}
+
+	if !hasNoUnneededReplacements {
+		return fmt.Errorf("the following metrics have replacement_metric_id or no_replacement_metric specified, when it is not needed: %v", unneededReplacementSpec)
 	}
 	return nil
 }
