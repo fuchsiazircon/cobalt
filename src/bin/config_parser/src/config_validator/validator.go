@@ -7,17 +7,59 @@ package config_validator
 import (
 	"config"
 	"config_parser"
+	"errors"
 	"fmt"
+	"strings"
 )
 
+type validationErrors struct {
+	ty     string
+	errors map[string]error
+}
+
+func (ve *validationErrors) Error() string {
+	if ve == nil {
+		return ""
+	}
+
+	result := []string{}
+	for project, err := range ve.errors {
+		var errs *validationErrors
+		if errors.As(err, &errs) {
+			errLines := strings.Split(err.Error(), "\n")
+			errStr := strings.Join(errLines, "\n  ")
+			result = append(result, fmt.Sprintf("%s `%s`:\n  %v", ve.ty, project, errStr))
+		} else {
+			result = append(result, fmt.Sprintf("%s `%s`: %v", ve.ty, project, err.Error()))
+		}
+	}
+	return strings.Join(result, "\n")
+}
+
+func newValidationErrors(ty string) validationErrors {
+	return validationErrors{
+		ty:     ty,
+		errors: map[string]error{},
+	}
+}
+
+func (ve validationErrors) err() error {
+	if len(ve.errors) > 0 {
+		return &ve
+	}
+	return nil
+}
+
 func ValidateProjectConfigs(configs []config_parser.ProjectConfig) error {
+	projectErrors := newValidationErrors("customer/project")
+
 	for _, c := range configs {
 		if err := validateProjectConfig(&c); err != nil {
-			return err
+			projectErrors.errors[fmt.Sprintf("%s/%s", c.CustomerName, c.ProjectName)] = err
 		}
 	}
 
-	return nil
+	return projectErrors.err()
 }
 
 func validateProjectConfig(c *config_parser.ProjectConfig) (err error) {
@@ -26,11 +68,11 @@ func validateProjectConfig(c *config_parser.ProjectConfig) (err error) {
 	}
 
 	if err = validateConfiguredMetricDefinitions(c.ProjectConfig.MetricDefinitions); err != nil {
-		return fmt.Errorf("Error in configuration for project %s: %v", c.ProjectName, err)
+		return err
 	}
 
 	if err = validateReplacementMetricSaturation(c.ProjectConfig.MetricDefinitions); err != nil {
-		return fmt.Errorf("Error in configuration for project %s: %v", c.ProjectName, err)
+		return err
 	}
 	return nil
 }
