@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d748a6be_cd6e9820",
+        "filename": "src/bin/config_parser/src/config_validator/validator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-02-09T21:56:50Z",
+      "side": 1,
+      "message": "Can you add some tests for this?",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "086af5b2d41791a621dd01e48e0a3bcc46b7cc62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
