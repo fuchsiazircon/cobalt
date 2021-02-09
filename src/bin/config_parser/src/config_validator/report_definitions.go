@@ -88,25 +88,30 @@ func reportTypeDeprecatedInCobalt11(r config.ReportDefinition_ReportType) bool {
 }
 
 func validateReportDefinitions(m config.MetricDefinition) error {
+	reportErrors := newValidationErrors("report")
+
 	reportIds := map[uint32]int{}
 	reportNames := map[string]bool{}
 	for i, r := range m.Reports {
 		if _, ok := reportIds[r.Id]; ok {
-			return fmt.Errorf("There are two reports with id=%v.", r.Id)
+			reportErrors.errors[fmt.Sprintf("Report %d", r.Id)] = fmt.Errorf("there are two reports with id=%v", r.Id)
+			continue
 		}
 		reportIds[r.Id] = i
 
 		if _, ok := reportNames[r.ReportName]; ok {
-			return fmt.Errorf("There are two reports with name=%v.", r.ReportName)
+			reportErrors.errors[r.ReportName] = fmt.Errorf("there are two reports with name=%v", r.ReportName)
+			continue
 		}
 		reportNames[r.ReportName] = true
 
 		if err := validateReportDefinitionForMetric(m, *r); err != nil {
-			return fmt.Errorf("Error validating report '%s': %v", r.ReportName, err)
+			reportErrors.errors[r.ReportName] = err
+			continue
 		}
 	}
 
-	return nil
+	return reportErrors.err()
 }
 
 // Validate a single instance of a ReportDefinition with its associated metric.
