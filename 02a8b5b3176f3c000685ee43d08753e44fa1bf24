@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db95871c_e3069206",
+        "filename": "src/bin/config_parser/src/config_validator/validator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-02-11T20:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8427658a_24ab0f1c",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "02a8b5b3176f3c000685ee43d08753e44fa1bf24",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "073c8a5a_c0639dbe",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-11T19:51:42Z",
       "side": 1,
       "message": "I feel like we might want more than one error per category. How about replacing that with a map to a slice and adding a method to append errors instead of directly manipulating the map?",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 7
+      },
+      "revId": "02a8b5b3176f3c000685ee43d08753e44fa1bf24",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdfb9d5b_08257da9",
+        "filename": "src/bin/config_parser/src/config_validator/validator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-02-11T20:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "073c8a5a_c0639dbe",
       "range": {
         "startLine": 18,
         "startChar": 1,
