@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a8fff10_4687b9bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-02-12T17:44:41Z",
+      "side": 1,
+      "message": "Hi Jared, ptal. For FleetwideMeans I went with the strategy described in the bug, where the range size is the max of the sum range size and the count range size. Not ideal but much simpler than adding a second discretization parameter for that report type. Hopefully this won\u0027t complicate the error estimation too much.",
+      "revId": "105d713754a589001ffe2874c2b95ef37163afa3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
