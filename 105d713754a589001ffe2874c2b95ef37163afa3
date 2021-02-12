@@ -56,6 +56,30 @@
       },
       "revId": "105d713754a589001ffe2874c2b95ef37163afa3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7e8bd4_2366a4f2",
+        "filename": "src/bin/config_parser/src/privacy/privacy_encoding_params.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-02-12T18:29:09Z",
+      "side": 1,
+      "message": "Thanks! Fixed all of the error strings in this file.",
+      "parentUuid": "773a7334_d7afa06f",
+      "range": {
+        "startLine": 284,
+        "startChar": 35,
+        "endLine": 284,
+        "endChar": 36
+      },
+      "revId": "105d713754a589001ffe2874c2b95ef37163afa3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
