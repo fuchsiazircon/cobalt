@@ -206,7 +206,10 @@ func sortAndStoreKeysUint64(m map[uint64]bool, vals *[]uint64) {
 	sort.Slice(*vals, func(i, j int) bool { return (*vals)[i] < (*vals)[j] })
 }
 
-// Given a |metric| and |report|, looks up the corresponding PrivacyEncodingParams from |calc|'s paramMap.
+// Given a |metric| and |report|, looks up the corresponding PrivacyEncodingParams from |calc|'s paramMap. If |report|
+// has an integer range size which is smaller than the number of index points computed by |calc|, this function uses
+// that integer range size as the NumIndexPoints field of the returned PrivacyEncodingParams in order to avoid incurring
+// unnecessary rounding error.
 //
 // If paramMap does not have a key which exactly matches the values drawn from |metric|, |report|, and |calc.constants|,
 // then parameters are returned for the closest key which provides at least as much privacy as is required by
@@ -222,7 +225,21 @@ func (calc *PrivacyEncodingParamsCalculator) GetPrivacyEncodingParamsForReport(m
 		return params, err
 	}
 
-	return calc.GetPrivacyEncodingParams(epsilon, calc.Constants.population, sparsity)
+	range_size, err := getIntegerRangeSizeForReport(report)
+	if err != nil {
+		return params, err
+	}
+
+	params, err = calc.GetPrivacyEncodingParams(epsilon, calc.Constants.population, sparsity)
+	if err != nil {
+		return params, err
+	}
+
+	if range_size < uint64(params.NumIndexPoints) {
+		params.NumIndexPoints = uint32(range_size)
+	}
+
+	return params, err
 }
 
 // Given an |epsilon|, |population|, and |sparsity|, looks up the corresponding PrivacyEncodingParams from |calc|'s paramMap.
@@ -242,6 +259,55 @@ func (calc *PrivacyEncodingParamsCalculator) GetPrivacyEncodingParams(epsilon fl
 	}
 
 	return calc.paramMap[key], nil
+}
+
+// Returns the number of valid integer values for |report|. For FleetwideOccurrenceCounts,
+// UniqueDeviceNumericStats, and HourlyValueNumericStats reports, this is the difference between
+// the report's MaxValue and MinValue fields. For FleetwideHistograms and StringCounts reports,
+// it is the report's MaxCount field.
+//
+// For UniqueDeviceCounts, UniqueDeviceHistograms, and HourlyValueHistograms reports, this notion
+// doesn't apply and the returned range size is 0.
+//
+// A FleetwideMeans report has two separate configured ranges: one for sum values and another for
+// count values. The returned range size is the maximum of the two range sizes.
+func getIntegerRangeSizeForReport(report *config.ReportDefinition) (range_size uint64, err error) {
+	switch report.ReportType {
+	case config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
+		config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS,
+		config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS:
+		{
+			size := report.MaxValue - report.MinValue
+			if size >= 0 {
+				range_size = uint64(size)
+			} else {
+				return range_size, fmt.Errorf("Min value %d is larger than max value %d", report.MinValue, report.MaxValue)
+			}
+		}
+	case config.ReportDefinition_FLEETWIDE_HISTOGRAMS,
+		config.ReportDefinition_STRING_COUNTS:
+		range_size, err = report.MaxCount, nil
+	case config.ReportDefinition_FLEETWIDE_MEANS:
+		{
+			sum_size := report.MaxValue - report.MinValue
+			if sum_size >= 0 {
+				range_size = uint64(sum_size)
+			} else {
+				return range_size, fmt.Errorf("Min value %d is larger than max value %d", report.MinValue, report.MaxValue)
+			}
+			if range_size < report.MaxCount {
+				range_size = report.MaxCount
+			}
+		}
+	case config.ReportDefinition_UNIQUE_DEVICE_COUNTS,
+		config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS,
+		config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS:
+		range_size = 0
+	default:
+		return range_size, fmt.Errorf("Unsupported ReportType: %v", report.ReportType)
+	}
+	return range_size, nil
+
 }
 
 // Returns the sparsity for a given |metric| and |report|. This is the max number of elements in the index vector representation
