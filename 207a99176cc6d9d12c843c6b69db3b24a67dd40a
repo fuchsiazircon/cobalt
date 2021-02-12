@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f2c683_3250c7d6",
+        "filename": "metrics_registry.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 31066
+      },
+      "writtenOn": "2021-02-12T21:15:28Z",
+      "side": 1,
+      "message": "```\nif (is_fuchsia_tree) {\n  all_outputs_fresh \u003d false\n}\n```",
+      "range": {
+        "startLine": 293,
+        "startChar": 4,
+        "endLine": 293,
+        "endChar": 29
+      },
+      "revId": "207a99176cc6d9d12c843c6b69db3b24a67dd40a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
