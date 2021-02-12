@@ -22,6 +22,30 @@
       },
       "revId": "207a99176cc6d9d12c843c6b69db3b24a67dd40a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "586f9e74_06ae4ba7",
+        "filename": "metrics_registry.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 55804
+      },
+      "writtenOn": "2021-02-12T21:22:02Z",
+      "side": 1,
+      "message": "Done.  Thank you, that concludes hours of my fumbling investigation.",
+      "parentUuid": "37f2c683_3250c7d6",
+      "range": {
+        "startLine": 293,
+        "startChar": 4,
+        "endLine": 293,
+        "endChar": 29
+      },
+      "revId": "207a99176cc6d9d12c843c6b69db3b24a67dd40a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
