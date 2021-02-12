@@ -16,6 +16,46 @@
       "message": "Hi Jared, ptal. For FleetwideMeans I went with the strategy described in the bug, where the range size is the max of the sum range size and the count range size. Not ideal but much simpler than adding a second discretization parameter for that report type. Hopefully this won\u0027t complicate the error estimation too much.",
       "revId": "105d713754a589001ffe2874c2b95ef37163afa3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a33383_230be9f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-02-12T18:18:47Z",
+      "side": 1,
+      "message": "LGTM, with one nit",
+      "revId": "105d713754a589001ffe2874c2b95ef37163afa3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773a7334_d7afa06f",
+        "filename": "src/bin/config_parser/src/privacy/privacy_encoding_params.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-02-12T18:18:47Z",
+      "side": 1,
+      "message": "readability nit: error strings should be lowercase. go/go-style/decisions#error-strings\n\n(and two below as well)",
+      "range": {
+        "startLine": 284,
+        "startChar": 35,
+        "endLine": 284,
+        "endChar": 36
+      },
+      "revId": "105d713754a589001ffe2874c2b95ef37163afa3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
