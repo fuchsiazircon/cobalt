@@ -286,6 +286,11 @@ template("metrics_registry") {
         go_package_name,
       ]
     }
+
+    # The generated source code will have a stale timestamp if
+    # its contents do not change.  This is ok, as it terminates
+    # the build early when downstream actions need not be re-run.
+    all_outputs_fresh = false
   }
 
   if (generate_cc) {
@@ -390,4 +395,5 @@ template("metrics_registry") {
     forward_variables_from(invoker, [ "testonly" ])
     public_deps = group_deps
   }
+
 }
