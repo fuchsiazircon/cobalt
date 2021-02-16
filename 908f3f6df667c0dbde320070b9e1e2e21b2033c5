@@ -16,6 +16,23 @@
       "message": "Hi Jared, ptal.",
       "revId": "908f3f6df667c0dbde320070b9e1e2e21b2033c5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf1c443_1ac89d3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-02-16T18:22:19Z",
+      "side": 1,
+      "message": "LGTM\n\nUnrelated to this CL, I\u0027m concerned that this didn\u0027t break the error_calculator tests. Am I missing something? Will do some investigation and get back to you.",
+      "revId": "908f3f6df667c0dbde320070b9e1e2e21b2033c5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
