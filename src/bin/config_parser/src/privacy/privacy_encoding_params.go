@@ -226,18 +226,14 @@ func (calc *PrivacyEncodingParamsCalculator) GetPrivacyEncodingParamsForReport(m
 		return params, err
 	}
 
-	rangeSize, err := getIntegerRangeSizeForReport(report)
+	rangeSize, err := GetIntegerRangeSizeForReport(report)
 	if err != nil {
 		return params, err
 	}
 
-	params, err = calc.GetPrivacyEncodingParams(epsilon, calc.Constants.population, sparsity)
+	return calc.GetPrivacyEncodingParams(epsilon, calc.Constants.population, sparsity, rangeSize)
 	if err != nil {
 		return params, err
-	}
-
-	if rangeSize < uint64(params.NumIndexPoints) {
-		params.NumIndexPoints = uint32(rangeSize)
 	}
 
 	return params, err
@@ -248,7 +244,9 @@ func (calc *PrivacyEncodingParamsCalculator) GetPrivacyEncodingParamsForReport(m
 // If paramMap does not have a key which exactly matches the tuple (|epsilon|, |population|, |sparsity|),
 // then parameters are returned for the closest key which provides |epsilon|-differential privacy (in the shuffled model) or better.
 // See getBestMappedKey for more details.
-func (calc *PrivacyEncodingParamsCalculator) GetPrivacyEncodingParams(epsilon float64, population uint64, sparsity uint64) (params PrivacyEncodingParams, err error) {
+//
+//
+func (calc *PrivacyEncodingParamsCalculator) GetPrivacyEncodingParams(epsilon float64, population uint64, sparsity uint64, rangeSize uint64) (params PrivacyEncodingParams, err error) {
 	key, err := getBestMappedKey(epsilon, population, sparsity, &calc.mapped)
 	if err != nil {
 		return params, err
@@ -259,7 +257,10 @@ func (calc *PrivacyEncodingParamsCalculator) GetPrivacyEncodingParams(epsilon fl
 		return params, fmt.Errorf("no params found for key: (epsilon=%f, population=%d, sparsity=%d)", key.epsilon, key.population, key.sparsity)
 	}
 
-	return calc.paramMap[key], nil
+	if rangeSize < uint64(params.NumIndexPoints) {
+		params.NumIndexPoints = uint32(rangeSize)
+	}
+	return params, nil
 }
 
 // Returns the number of valid integer values for |report|. For FleetwideOccurrenceCounts,
@@ -273,7 +274,7 @@ func (calc *PrivacyEncodingParamsCalculator) GetPrivacyEncodingParams(epsilon fl
 //
 // A FleetwideMeans report has two separate configured ranges: one for sum values and another for
 // count values. The returned range size is the maximum of the two range sizes.
-func getIntegerRangeSizeForReport(report *config.ReportDefinition) (rangeSize uint64, err error) {
+func GetIntegerRangeSizeForReport(report *config.ReportDefinition) (rangeSize uint64, err error) {
 	switch report.ReportType {
 	case config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
 		config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS,
