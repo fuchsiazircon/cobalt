@@ -262,12 +262,13 @@ func (calc *PrivacyEncodingParamsCalculator) GetPrivacyEncodingParams(epsilon fl
 }
 
 // Returns the number of valid integer values for |report|. For FleetwideOccurrenceCounts,
-// UniqueDeviceNumericStats, and HourlyValueNumericStats reports, this is the difference between
-// the report's MaxValue and MinValue fields. For FleetwideHistograms and StringCounts reports,
-// it is the report's MaxCount field.
+// UniqueDeviceNumericStats, and HourlyValueNumericStats reports, this is the number of integers
+// in the range [|report.MinValue|, |report.MaxValue|] including both endpoints. For
+// FleetwideHistograms and StringCounts reports it is the number of integers in the range
+// [0, |report.MaxCount|].
 //
-// For UniqueDeviceCounts, UniqueDeviceHistograms, and HourlyValueHistograms reports, this notion
-// doesn't apply and the returned range size is 0.
+// For UniqueDeviceCounts, UniqueDeviceHistograms, and HourlyValueHistograms reports, all observations
+// contain the same (implicit or explicit) numeric value of 1, so the returned range size is 1.
 //
 // A FleetwideMeans report has two separate configured ranges: one for sum values and another for
 // count values. The returned range size is the maximum of the two range sizes.
@@ -277,8 +278,8 @@ func getIntegerRangeSizeForReport(report *config.ReportDefinition) (range_size u
 		config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS,
 		config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS:
 		{
-			size := report.MaxValue - report.MinValue
-			if size >= 0 {
+			size := report.MaxValue - report.MinValue + 1
+			if size > 0 {
 				range_size = uint64(size)
 			} else {
 				return range_size, fmt.Errorf("min value %d is larger than max value %d", report.MinValue, report.MaxValue)
@@ -286,23 +287,23 @@ func getIntegerRangeSizeForReport(report *config.ReportDefinition) (range_size u
 		}
 	case config.ReportDefinition_FLEETWIDE_HISTOGRAMS,
 		config.ReportDefinition_STRING_COUNTS:
-		range_size, err = report.MaxCount, nil
+		range_size, err = report.MaxCount+1, nil
 	case config.ReportDefinition_FLEETWIDE_MEANS:
 		{
-			sum_size := report.MaxValue - report.MinValue
-			if sum_size >= 0 {
+			sum_size := report.MaxValue - report.MinValue + 1
+			if sum_size > 0 {
 				range_size = uint64(sum_size)
 			} else {
 				return range_size, fmt.Errorf("min value %d is larger than max value %d", report.MinValue, report.MaxValue)
 			}
 			if range_size < report.MaxCount {
-				range_size = report.MaxCount
+				range_size = report.MaxCount + 1
 			}
 		}
 	case config.ReportDefinition_UNIQUE_DEVICE_COUNTS,
 		config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS,
 		config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS:
-		range_size = 0
+		range_size = 1
 	default:
 		return range_size, fmt.Errorf("unsupported ReportType: %v", report.ReportType)
 	}
