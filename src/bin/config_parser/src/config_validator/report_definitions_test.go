@@ -141,6 +141,194 @@ func TestValidateWindowSize(t *testing.T) {
 	}
 }
 
+func TestValidateMinValueMaxValueNoAddedPrivacy(t *testing.T) {
+	var reportTypes = []config.ReportDefinition_ReportType{
+		config.ReportDefinition_UNIQUE_DEVICE_COUNTS,
+		config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
+		config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS,
+		config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS,
+		config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS,
+		config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS,
+		config.ReportDefinition_FLEETWIDE_HISTOGRAMS,
+		config.ReportDefinition_FLEETWIDE_MEANS,
+		config.ReportDefinition_STRING_COUNTS,
+	}
+	type args struct {
+		minValue int64
+		maxValue int64
+	}
+	var tests = []struct {
+		input args
+		valid bool
+	}{
+		// Valid reports: no added privacy, no bounds set
+		{args{0, 0}, true},
+		// Invalid reports: no added privacy, at least one of min_value and max_value set
+		{args{0, 1}, false},
+		{args{1, 0}, false},
+		{args{1, 1}, false},
+	}
+	for _, reportType := range reportTypes {
+		for _, test := range tests {
+			r := makeValidReportWithType(reportType)
+			r.PrivacyLevel = config.ReportDefinition_NO_ADDED_PRIVACY
+			r.MinValue = test.input.minValue
+			r.MaxValue = test.input.maxValue
+			err := validateMinValueMaxValue(r)
+
+			if test.valid && err != nil {
+				t.Errorf("rejected valid report with type %v and (min_value, max_value) = %v error: %v",
+					reportType, test.input, err)
+			} else if !test.valid && err == nil {
+				t.Errorf("accepted invalid report with type %v and (min_value, max_value) = %v",
+					reportType, test.input)
+			}
+		}
+	}
+}
+
+func TestValidateMinValueMaxValueWithAddedPrivacy(t *testing.T) {
+	var required = []config.ReportDefinition_ReportType{
+		config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
+		config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS,
+		config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS,
+		config.ReportDefinition_FLEETWIDE_MEANS,
+	}
+	var notAllowed = []config.ReportDefinition_ReportType{
+		config.ReportDefinition_UNIQUE_DEVICE_COUNTS,
+		config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS,
+		config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS,
+		config.ReportDefinition_FLEETWIDE_HISTOGRAMS,
+		config.ReportDefinition_STRING_COUNTS,
+	}
+	type args struct {
+		reportTypes []config.ReportDefinition_ReportType
+		minValue    int64
+		maxValue    int64
+	}
+	var tests = []struct {
+		input args
+		valid bool
+	}{
+		// Valid reports: min value and max value should not be set
+		{args{notAllowed, 0, 0}, true},
+		// Valid reports: at least one of min value and max value should be set
+		{args{required, 0, 1}, true},
+		{args{required, -1, 1}, true},
+		{args{required, 1, 1}, true},
+		// Invalid reports: min value and max value should not be set
+		{args{notAllowed, 0, 1}, false},
+		{args{notAllowed, -1, 0}, false},
+		// Invalid reports: at least one of min value and max value should be set
+		{args{required, 0, 0}, false},
+		// Invalid reports: min value is larger than max value
+		{args{required, 2, 1}, false},
+	}
+	for _, test := range tests {
+		for _, reportType := range test.input.reportTypes {
+			r := makeValidReportWithType(reportType)
+			r.PrivacyLevel = config.ReportDefinition_LOW_PRIVACY
+			r.MinValue = test.input.minValue
+			r.MaxValue = test.input.maxValue
+			err := validateMinValueMaxValue(r)
+
+			if test.valid && err != nil {
+				t.Errorf("rejected valid report of type %v with error: %v", reportType, err)
+			} else if !test.valid && err == nil {
+				t.Errorf("accepted invalid report of type %v and (min_value, max_value) = (%d, %d)",
+					reportType, test.input.minValue, test.input.maxValue)
+			}
+		}
+	}
+}
+
+func TestValidateMaxCountNoAddedPrivacy(t *testing.T) {
+	var reportTypes = []config.ReportDefinition_ReportType{
+		config.ReportDefinition_UNIQUE_DEVICE_COUNTS,
+		config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
+		config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS,
+		config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS,
+		config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS,
+		config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS,
+		config.ReportDefinition_FLEETWIDE_HISTOGRAMS,
+		config.ReportDefinition_FLEETWIDE_MEANS,
+		config.ReportDefinition_STRING_COUNTS,
+	}
+	var tests = []struct {
+		maxCount uint64
+		valid    bool
+	}{
+		// Valid reports: no added privacy, no bounds set
+		{0, true},
+		// Invalid reports: no added privacy, max_count set
+		{1, false},
+	}
+	for _, reportType := range reportTypes {
+		for _, test := range tests {
+			r := makeValidReportWithType(reportType)
+			r.PrivacyLevel = config.ReportDefinition_NO_ADDED_PRIVACY
+			r.MaxCount = test.maxCount
+			err := validateMaxCount(r)
+
+			if test.valid && err != nil {
+				t.Errorf("rejected valid report with type %v and max_count = %d error: %v",
+					reportType, test.maxCount, err)
+			} else if !test.valid && err == nil {
+				t.Errorf("accepted invalid report with type %v and max_count = %d",
+					reportType, test.maxCount)
+			}
+		}
+	}
+}
+
+func TestValidateMaxCountWithAddedPrivacy(t *testing.T) {
+	var required = []config.ReportDefinition_ReportType{
+		config.ReportDefinition_FLEETWIDE_HISTOGRAMS,
+		config.ReportDefinition_FLEETWIDE_MEANS,
+		config.ReportDefinition_STRING_COUNTS,
+	}
+	var notAllowed = []config.ReportDefinition_ReportType{
+		config.ReportDefinition_UNIQUE_DEVICE_COUNTS,
+		config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS,
+		config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS,
+		config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS,
+		config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS,
+		config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS,
+	}
+	type args struct {
+		reportTypes []config.ReportDefinition_ReportType
+		maxCount    uint64
+	}
+	var tests = []struct {
+		input args
+		valid bool
+	}{
+		// Valid reports: max count should not be set
+		{args{notAllowed, 0}, true},
+		// Valid reports: max count should be set
+		{args{required, 1}, true},
+		// Invalid reports: max count should not be set
+		{args{notAllowed, 1}, false},
+		// Invalid reports: max count should be set
+		{args{required, 0}, false},
+	}
+	for _, test := range tests {
+		for _, reportType := range test.input.reportTypes {
+			r := makeValidReportWithType(reportType)
+			r.PrivacyLevel = config.ReportDefinition_LOW_PRIVACY
+			r.MaxCount = test.input.maxCount
+			err := validateMaxCount(r)
+
+			if test.valid && err != nil {
+				t.Errorf("rejected valid report of type %v with error: %v", reportType, err)
+			} else if !test.valid && err == nil {
+				t.Errorf("accepted invalid report of type %v and max_count = %d",
+					reportType, test.input.maxCount)
+			}
+		}
+	}
+}
+
 // Test that local_privacy_noise_level must be set if the report type is SIMPLE_OCCURRENCE_COUNT.
 func TestValidateReportDefinitionForSimpleOccurrenceCount(t *testing.T) {
 	m := makeValidMetric(config.MetricDefinition_EVENT_COUNT)
@@ -582,41 +770,6 @@ func TestValidateHasNoFieldsDeprecatedInCobalt11(t *testing.T) {
 
 	if err := validateHasNoFieldsDeprecatedInCobalt11(r); err == nil {
 		t.Error("Accepted non-Cobalt 1.1 report with aggregation_window set.")
-	}
-}
-
-func TestValidateMinMaxValue(t *testing.T) {
-	r := config.ReportDefinition{}
-
-	if err := validateMinValueMaxValue(r); err == nil {
-		t.Error("Accepted min_value and max_value not set.")
-	}
-
-	r = config.ReportDefinition{
-		MinValue: 3,
-		MaxValue: 3,
-	}
-
-	if err := validateMinValueMaxValue(r); err == nil {
-		t.Error("Accepted report with min_value == max_value.")
-	}
-
-	r = config.ReportDefinition{
-		MinValue: 10,
-		MaxValue: 3,
-	}
-
-	if err := validateMinValueMaxValue(r); err == nil {
-		t.Error("Accepted report with min_value > max_value.")
-	}
-
-	r = config.ReportDefinition{
-		MinValue: -10,
-		MaxValue: 3,
-	}
-
-	if err := validateMinValueMaxValue(r); err != nil {
-		t.Errorf("Failed to validate valid min_value max_value combination: %v", err)
 	}
 }
 
