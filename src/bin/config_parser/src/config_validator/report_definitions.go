@@ -420,7 +420,11 @@ func validatePercentiles(r config.ReportDefinition) error {
 }
 
 func validateMinValueMaxValue(r config.ReportDefinition) error {
+	// Reports with no added privacy should not set min_value or max_value
 	if r.PrivacyLevel == config.ReportDefinition_NO_ADDED_PRIVACY {
+		if r.MaxValue != 0 || r.MinValue != 0 {
+			return fmt.Errorf("min_value and max_value should not be set for reports with no added privacy")
+		}
 		return nil
 	}
 	// Validation for reports with added privacy
@@ -443,7 +447,9 @@ func validateMinValueMaxValue(r config.ReportDefinition) error {
 		config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS,
 		config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS,
 		config.ReportDefinition_STRING_COUNTS:
-		return nil
+		if r.MinValue != 0 || r.MaxValue != 0 {
+			return fmt.Errorf("min_value and max_value should not be set for reports of type %s", r.ReportType)
+		}
 	default:
 		return fmt.Errorf("unrecognized report type %s", r.ReportType)
 	}
@@ -451,7 +457,11 @@ func validateMinValueMaxValue(r config.ReportDefinition) error {
 }
 
 func validateMaxCount(r config.ReportDefinition) error {
+	// Reports with no added privacy should not set max_count
 	if r.PrivacyLevel == config.ReportDefinition_NO_ADDED_PRIVACY {
+		if r.MaxCount != 0 {
+			return fmt.Errorf("max_count should not be set for reports with no added privacy")
+		}
 		return nil
 	}
 	// Validation for reports with added privacy
@@ -470,7 +480,9 @@ func validateMaxCount(r config.ReportDefinition) error {
 		config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS,
 		config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS,
 		config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS:
-		return nil
+		if r.MaxCount != 0 {
+			return fmt.Errorf("max_count should not be set for reports of type %s", r.ReportType)
+		}
 	default:
 		return fmt.Errorf("unrecognized report type %s", r.ReportType)
 	}
