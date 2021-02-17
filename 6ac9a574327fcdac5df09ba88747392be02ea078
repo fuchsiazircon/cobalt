@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d751aa_e3c62ce9",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-02-17T12:24:01Z",
+      "side": 1,
+      "message": "nit: just use one of p or probBitFlip in this function (preferably consistent with what you\u0027re doing elsewhere here)",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 132,
+        "endChar": 17
+      },
+      "revId": "6ac9a574327fcdac5df09ba88747392be02ea078",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
