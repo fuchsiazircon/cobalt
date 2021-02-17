@@ -22,6 +22,30 @@
       },
       "revId": "6ac9a574327fcdac5df09ba88747392be02ea078",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a40bd6d_2a12d145",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-02-17T20:55:49Z",
+      "side": 1,
+      "message": "I used both in the same line 🤦🏻‍♂️\nfixed.",
+      "parentUuid": "07d751aa_e3c62ce9",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 132,
+        "endChar": 17
+      },
+      "revId": "6ac9a574327fcdac5df09ba88747392be02ea078",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
