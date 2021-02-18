@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e920c6_90d7a93b",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-02-18T07:31:12Z",
+      "side": 1,
+      "message": "I found a bug in the formula I derived: This y factor shouldn\u0027t be here. I\u0027ve updated the write-up accordingly. Will continue to verify the formula in more detail. Sorry for the confusion.",
+      "range": {
+        "startLine": 192,
+        "startChar": 9,
+        "endLine": 192,
+        "endChar": 11
+      },
+      "revId": "79bb2cf81c04e7b6a1b6387d4e183dd5d7467fe7",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
