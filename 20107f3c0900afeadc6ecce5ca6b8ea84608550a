@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd497279_41559b4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-02-22T12:59:32Z",
+      "side": 1,
+      "message": "Hey, really sorry I missed this last week! Thanks for making the change",
+      "revId": "20107f3c0900afeadc6ecce5ca6b8ea84608550a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42827f60_bb880966",
+        "filename": "src/bin/config_parser/src/privacy/privacy_encoding_params.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-02-22T12:59:32Z",
+      "side": 1,
+      "message": "Tiny nit: could you update this comment to mention the rangeSize argument and its effect?",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 2
+      },
+      "revId": "20107f3c0900afeadc6ecce5ca6b8ea84608550a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
