@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "584bfa88_3b3f3302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-02-22T12:32:34Z",
+      "side": 1,
+      "message": "Hi Zach, I\u0027m not sure if it\u0027s now considered bad practice to roll submodules individually. The protobuf library also has some new commits but I wasn\u0027t able to build after pulling them in:\n\nERROR at //third_party/protobuf/proto_library.gni:243:21: Assignment had no effect.\n    hermetic_deps \u003d false\n                    ^----\nYou set the variable \"hermetic_deps\" here and it was unused before it went\nout of scope.\nSee //src/local_aggregation_1_1/BUILD.gn:9:1: whence it was called.\nproto_library(\"proto\") {\n^-----------------------\nSee //src/BUILD.gn:14:5: which caused the file to be included.\n    \"local_aggregation_1_1:tests\",\n    ^----------------------------\n\nAnother CL of mine depends on a recent change to the registry, so I figured I\u0027d try rolling it separately. No hurry if it makes more sense to fix the protobuf issue first though.\n",
+      "revId": "64e7896da34acac50b9defe49af23d1e04c0a64b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
