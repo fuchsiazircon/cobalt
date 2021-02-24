@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b857ba06_707501c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-02-24T17:47:39Z",
+      "side": 1,
+      "message": "Thumbs up on the direction of the inequality.\n\nFor FleetwideMeans, this is still going to overestimate the error in cases where the discretization value is in between the sum range size and count range size (or vice versa), since in that case we\u0027d still add the rounding error to the estimate when in fact it only applies to whichever of the two had the smaller range size. We\u0027d have to rearrange the privacy params calculator code a bit to make it possible for the error calculator to see that, though.",
+      "revId": "e3810dd615976190af4207c6e69800b9c518a143",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
