@@ -22,7 +22,6 @@ global_visibility_whitelist = ['//src/public', '//src/lib/client']
 # DO NOT ADD ANY NEW ENTRIES TO THIS DICT
 out_of_tree_visibility_whitelist = {
     '//src/cobalt/bin/*': [
-        '//src/lib/clearcut:clearcut',
         '//src/lib/statusor:statusor',
         '//src/lib/util:clock',
         '//src/lib/util:datetime_util',
