@@ -74,28 +74,23 @@ func TestMakeErrorEstimates(t *testing.T) {
 
 	want := jsonError{
 		"LOW_PRIVACY": jsonErrorEstimate{
-			Population: 100000,
-			Epsilon:    10,
-			Estimate:   9.532416856027137,
+			Populations: []uint64{10000, 100000, 1000000},
+			Epsilon:     10,
+			Estimates:   []float64{3.014414887122711, 9.532416856027137, 30.14414887122711},
 		},
 		"MEDIUM_PRIVACY": jsonErrorEstimate{
-			Population: 100000,
-			Epsilon:    5,
-			Estimate:   9.532416856027137,
+			Populations: []uint64{10000, 100000, 1000000},
+			Epsilon:     5,
+			Estimates:   []float64{3.014414887122711, 9.532416856027137, 30.14414887122711},
 		},
 		"HIGH_PRIVACY": jsonErrorEstimate{
-			Population: 100000,
-			Epsilon:    1,
-			Estimate:   15.607457540599944,
-		},
-		"NO_ADDED_PRIVACY": jsonErrorEstimate{
-			Population: 100000,
-			Epsilon:    0,
-			Estimate:   0,
+			Populations: []uint64{10000, 100000, 1000000},
+			Epsilon:     1,
+			Estimates:   []float64{4.935511431266572, 15.607457540599944, 49.35511431266572},
 		},
 	}
 
-	got := jo.makeErrorEstimates(&r, &m)
+	got := jo.makeErrorEstimates(&r, &m, []uint64{10000, 100000, 1000000})
 	if reflect.DeepEqual(want, got) == false {
 		t.Errorf("makeJSONReport(%#v)\n\n GOT: %#v\nWANT: %#v", r, got, want)
 	}
@@ -131,13 +126,6 @@ func TestMakeJSONReport(t *testing.T) {
 		MetricType: config.MetricDefinition_EVENT_OCCURRED,
 	}
 
-	wantError := jsonError{
-		"NO_ADDED_PRIVACY": jsonErrorEstimate{
-			Population: 100000,
-			Epsilon:    0,
-			Estimate:   0,
-		},
-	}
 	want := jsonReport{
 		Name:                                 name,
 		Id:                                   id,
@@ -145,7 +133,7 @@ func TestMakeJSONReport(t *testing.T) {
 		ReportTypeId:                         int32(config.ReportDefinition_SIMPLE_OCCURRENCE_COUNT),
 		LocalPrivacyNoiseLevel:               "NOISE_LEVEL_UNSET",
 		PrivacyLevel:                         "LOW_PRIVACY",
-		ErrorEstimates:                       wantError,
+		ErrorEstimates:                       nil,
 		CandidateFile:                        candidate_file,
 		CandidateList:                        candidate_list,
 		SystemProfileField:                   []string{"OS", "ARCH"},
