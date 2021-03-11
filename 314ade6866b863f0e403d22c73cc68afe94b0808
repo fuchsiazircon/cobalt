@@ -34,6 +34,24 @@
       "parentUuid": "de8f0ed4_9582b17c",
       "revId": "314ade6866b863f0e403d22c73cc68afe94b0808",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba87d1eb_0835d8db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-03-11T19:49:34Z",
+      "side": 1,
+      "message": "The current client and server implementations follow the pattern that remains in the comment, so no checked-in code needs to change. This change just removes documentation of a second pattern that we weren\u0027t using. I looked at Encoder::EncodeIndexHistogramObservation() and Encoder::EncodeStringHistogramObservation() as well as the IntegerHistogram and StringCount report generators to confirm.\n\n(Last week I started adding support for the second pattern in the server-side CL you\u0027re reviewing, but I\u0027ve reverted that part of the CL.)",
+      "parentUuid": "5f91c4cb_39c30a1b",
+      "revId": "314ade6866b863f0e403d22c73cc68afe94b0808",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
