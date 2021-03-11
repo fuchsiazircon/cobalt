@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8f0ed4_9582b17c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-03-11T15:29:21Z",
+      "side": 1,
+      "message": "Hi Alex, ptal. I took a closer look at the StringCount local aggregation procedure and it does have a good reason to populate bucket_indices: that allows each event code to index into a shared vector of string hashes without duplicating hashes between event codes. So rather than supporting option (2) for StringHistogramObservation, I think we should just disallow it. \n\nCameron, cc\u0027ing you since this came up in a server-side review you\u0027re looking at.",
+      "revId": "314ade6866b863f0e403d22c73cc68afe94b0808",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
