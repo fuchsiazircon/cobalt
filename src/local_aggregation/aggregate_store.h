@@ -204,6 +204,10 @@ class AggregateStore {
   //    information derived from the Metrics Registry, this is not a problem.
   void Disable(bool is_disabled);
 
+  void ResetInternalMetrics(logger::LoggerInterface* internal_logger) {
+    internal_metrics_ = logger::InternalMetrics::NewWithLogger(internal_logger);
+  }
+
  private:
   friend class AggregateStoreTest;
   friend class EventAggregatorTest;
@@ -345,6 +349,7 @@ class AggregateStore {
   // Used for loading and backing up the proto stores to disk.
   util::ConsistentProtoStore* local_aggregate_proto_store_;  // not owned
   util::ConsistentProtoStore* obs_history_proto_store_;      // not owned
+  std::unique_ptr<logger::InternalMetrics> internal_metrics_;
 
   // In memory store of local aggregations and data needed to derive them.
   util::ProtectedFields<AggregateStoreFields> protected_aggregate_store_;
