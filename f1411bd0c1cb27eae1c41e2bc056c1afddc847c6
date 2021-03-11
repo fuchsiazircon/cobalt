@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16bb2cf2_dfb3130d",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-03-11T16:02:51Z",
+      "side": 1,
+      "message": "Side note / side nit: this local aggregation procedure is only compatible with UniqueDeviceCounts reports. I don\u0027t think it has any effect on these tests for the other report types, but you may as well remove it, either in this CL or later.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 66
+      },
+      "revId": "f1411bd0c1cb27eae1c41e2bc056c1afddc847c6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
