@@ -8,6 +8,7 @@
 #include <string>
 #include <utility>
 
+#include "src/logger/internal_metrics_config.cb.h"
 #include "src/logging.h"
 
 namespace cobalt::logger {
@@ -168,6 +169,29 @@ void InternalMetricsImpl::SetSoftwareDistributionInfoCalled(
                "status="
             << status;
   }
-}  // namespace cobalt::logger
+}
+
+const float kPerMilleMultiplier = 1000.0;
+void InternalMetricsImpl::TrackDiskUsage(StorageClass component, int64_t bytes, int64_t max_bytes) {
+  if (paused_) {
+    return;
+  }
+
+  auto status = logger_->LogInteger(kStoreUsageMetricId, bytes, {component});
+  if (status != kOK) {
+    VLOG(1) << "InternalMetricsImpl::TrackDiskUsage: LogInteger(disk_usage) returned status="
+            << status;
+  }
+
+  if (max_bytes >= 0) {
+    auto fullness_per_mille = static_cast<uint32_t>(
+        (static_cast<float>(bytes) / static_cast<float>(max_bytes)) * kPerMilleMultiplier);
+    status = logger_->LogInteger(kStoreFullnessMetricId, fullness_per_mille, {component});
+    if (status != kOK) {
+      VLOG(1) << "InternalMetricsImpl::TrackDiskUsage: LogInteger(disk_fullness) returned status="
+              << status;
+    }
+  }
+}
 
 }  // namespace cobalt::logger
