@@ -11,7 +11,7 @@ import (
 
 func TestGetOutputFormatter(t *testing.T) {
 	formats := []string{"bin", "b64", "cpp", "dart", "rust", "go", "java", "json"}
-	errorCalculator := privacy.ErrorCalculator{privacy.PrivacyEncodingParamsCalculator{}}
+	errorCalculator := privacy.ErrorCalculator{privacy.PrivacyEncodingParamsCalculator{}, 10}
 
 	for _, format := range formats {
 		outputFormatter, err := getOutputFormatter(format, "ns", "package", "varName", []string{}, "", &errorCalculator)

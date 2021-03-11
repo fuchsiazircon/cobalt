@@ -33,7 +33,7 @@ func constructTestJsonOutputter(t *testing.T) jsonOutputter {
 	if err != nil {
 		t.Errorf("Failed to create error calculator.")
 	}
-	errorCalc := privacy.NewErrorCalculator(*paramsCalc)
+	errorCalc := privacy.NewErrorCalculator(*paramsCalc, 0)
 	return jsonOutputter{errorCalc}
 }
 

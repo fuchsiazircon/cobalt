@@ -187,7 +187,7 @@ func main() {
 	report = overrideReport(report)
 
 	paramsCalc, err := privacy.NewPrivacyEncodingParamsCalculator(*privacyParams)
-	errorCalc := privacy.NewErrorCalculator(*paramsCalc)
+	errorCalc := privacy.NewErrorCalculator(*paramsCalc, 0)
 	if err != nil {
 		glog.Exit(err)
 	}

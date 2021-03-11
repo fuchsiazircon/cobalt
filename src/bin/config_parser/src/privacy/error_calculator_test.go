@@ -6,7 +6,10 @@ package privacy
 
 import (
 	"config"
+	"fmt"
+	"math"
 	"testing"
+	"time"
 
 	"github.com/golang/glog"
 )
@@ -14,16 +17,12 @@ import (
 // The try-bots expect glog to be imported, but we do not use it.
 var _ = glog.Info
 
-var metric = config.MetricDefinition{
-	EventCodeBufferMax: 5,
-}
-
-func TestEstimateWithEpsilon(t *testing.T) {
+func TestEstimateWithEpsilon2(t *testing.T) {
 	privacyParamsCalculator, err := NewPrivacyEncodingParamsCalculatorForTesting(testParamRecords)
 	if err != nil {
 		t.Fatal("Failed to create PrivacyEncodingParamsCalculator")
 	}
-	errorCalculator := NewErrorCalculator(*privacyParamsCalculator)
+	errorCalculator := NewErrorCalculator(*privacyParamsCalculator, 0)
 
 	testMetric := config.MetricDefinition{
 		MetricName: "Occurrence",
@@ -162,7 +161,6 @@ func TestEstimateWithEpsilon(t *testing.T) {
 		{args{&testMetric, &fleetwideMeansHighMaxCount, 1, 10000, 2000}, true, 4098.32133059633},
 
 		{args{&testMetric, &uniqueDeviceCount, 0, 100000, 0}, true, 0},
-
 		// Invalid input
 		{args{&testMetric, &uniqueDeviceNumericStats, 1, 10000, 0}, false, 0},
 		{args{&testMetric, &hourlyValueNumericStats, 1, 10000, 0}, false, 0},
@@ -184,4 +182,97 @@ func TestEstimateWithEpsilon(t *testing.T) {
 			t.Errorf("Estimate for report %v (epsilon: %v, population: %v, minDenominator: %v): expected %v, got %v", input.report.ReportName, input.epsilon, input.population, input.minDenominatorEstimate, test.expected, result)
 		}
 	}
+}
+
+func TestIntegrationPointsRequired(t *testing.T) {
+	requiredAccuracy := .001
+	epsilon := float64(5)
+	population := uint64(10000)
+	minDenominator := uint64(1000)
+
+	privacyParamsCalculator, err := NewPrivacyEncodingParamsCalculatorForTesting(testParamRecords)
+	if err != nil {
+		t.Fatal("Failed to create PrivacyEncodingParamsCalculator")
+	}
+
+	report := config.ReportDefinition{
+		ReportName: "FleetwideMeans",
+		ReportType: config.ReportDefinition_FLEETWIDE_MEANS,
+		MinValue:   0,
+		MaxValue:   5,
+		MaxCount:   10,
+	}
+	metric := config.MetricDefinition{
+		MetricName: "Occurrence",
+		MetricType: config.MetricDefinition_OCCURRENCE,
+	}
+	// report := config.ReportDefinition{
+	//         ReportName: "UniqueDeviceNumericStats",
+	//         ReportType: config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS,
+	//         MinValue:   0,
+	//         MaxValue:   5,
+	// }
+
+	numIntegrationPoints := 1
+	previousEstimate := 0.0
+	previousDifference := math.Inf(1)
+	for {
+		numIntegrationPoints += 1
+		errorCalculator := NewErrorCalculator(*privacyParamsCalculator, numIntegrationPoints)
+		estimate, _ := errorCalculator.Estimate(&metric, &report, epsilon, population, minDenominator)
+		difference := math.Abs(previousEstimate - estimate)
+		// fmt.Printf("%v points: %v\n", numIntegrationPoints, math.Abs(previousEstimate-estimate))
+		// fmt.Printf("estimate: %v\n", estimate)
+		if difference > previousDifference {
+			t.Fatal("Unstable integration: increased points resulted in decreased accuracy.")
+		}
+		if difference < requiredAccuracy {
+			break
+		}
+		previousEstimate = estimate
+	}
+
+	fmt.Printf("%v points required.\n", numIntegrationPoints)
+}
+
+func TestIntegrationRunTime(t *testing.T) {
+	epsilon := float64(5)
+	population := uint64(10000)
+	minDenominator := uint64(1000)
+	numIntegrationPoints := 10000
+	numIterations := 1000
+
+	privacyParamsCalculator, err := NewPrivacyEncodingParamsCalculatorForTesting(testParamRecords)
+	if err != nil {
+		t.Fatal("Failed to create PrivacyEncodingParamsCalculator")
+	}
+
+	report := config.ReportDefinition{
+		ReportName: "FleetwideMeans",
+		ReportType: config.ReportDefinition_FLEETWIDE_MEANS,
+		MinValue:   0,
+		MaxValue:   5,
+		MaxCount:   10,
+	}
+	metric := config.MetricDefinition{
+		MetricName: "Occurrence",
+		MetricType: config.MetricDefinition_OCCURRENCE,
+	}
+	// report := config.ReportDefinition{
+	//         ReportName: "UniqueDeviceNumericStats",
+	//         ReportType: config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS,
+	//         MinValue:   0,
+	//         MaxValue:   5,
+	// }
+
+	start := time.Now()
+	for i := 1; i < numIterations; i++ {
+		errorCalculator := NewErrorCalculator(*privacyParamsCalculator, numIntegrationPoints)
+		errorCalculator.Estimate(&metric, &report, epsilon, population, minDenominator)
+	}
+	end := time.Now()
+	elapsed := end.Sub(start)
+	seconds := float64(elapsed) / float64(time.Second)
+	fmt.Printf("%v milliseconds to run %v iterations.\n", float64(elapsed)/float64(time.Millisecond), numIterations)
+	fmt.Printf("%v iterations in a second\n", int64(float64(numIterations)/seconds))
 }
