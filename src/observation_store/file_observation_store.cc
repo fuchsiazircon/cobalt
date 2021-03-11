@@ -9,6 +9,7 @@
 #include <regex>
 #include <utility>
 
+#include "src/logger/internal_metrics_config.cb.h"
 #include "src/logger/logger_interface.h"
 #include "src/logging.h"
 #include "src/observation_store/observation_store_internal.pb.h"
@@ -108,6 +109,9 @@ ObservationStore::StoreStatus FileObservationStore::StoreObservation(
           << ".";
 
   size_t estimated_new_byte_count = fields->finalized_bytes + active_file->ByteCount() + obs_size;
+  internal_metrics_->TrackDiskUsage(logger::InternalMetrics::StorageComponent::ObservationStore,
+                                    static_cast<int64_t>(estimated_new_byte_count),
+                                    static_cast<int64_t>(max_bytes_total_));
   if (estimated_new_byte_count > max_bytes_total_) {
     VLOG(4) << name_ << ": The observation store is full. estimated_new_byte_count="
             << estimated_new_byte_count << " > " << max_bytes_total_ << ".";
