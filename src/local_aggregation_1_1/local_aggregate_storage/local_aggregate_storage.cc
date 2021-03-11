@@ -8,6 +8,7 @@
 
 #include "src/local_aggregation_1_1/local_aggregate_storage/delayed_local_aggregate_storage.h"
 #include "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.h"
+#include "src/logger/logger_interface.h"
 #include "src/logging.h"
 
 namespace cobalt::local_aggregation {
