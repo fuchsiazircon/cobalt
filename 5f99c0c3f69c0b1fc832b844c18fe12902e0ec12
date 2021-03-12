@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "853738d3_c3e98f4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-03-12T16:06:44Z",
+      "side": 1,
+      "message": "Hi Alex, ptal when you have a chance.",
+      "revId": "5f99c0c3f69c0b1fc832b844c18fe12902e0ec12",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
