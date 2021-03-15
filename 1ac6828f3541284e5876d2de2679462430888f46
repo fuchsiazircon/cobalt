@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd29621_7beac39e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-03-15T13:36:24Z",
+      "side": 1,
+      "message": "Hi Alex, ptal. I split this change up into 2 CLs since we\u0027ll need to update the internal build files after moving CountMin and before importing the change to PrivacyEncoder.",
+      "revId": "1ac6828f3541284e5876d2de2679462430888f46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
