@@ -1,5 +1,6 @@
 #include "src/logger/privacy_encoder.h"
 
+#include "src/algorithms/privacy/count_min.h"
 #include "src/algorithms/privacy/numeric_encoding.h"
 #include "src/algorithms/privacy/rappor.h"
 #include "src/algorithms/random/random.h"
@@ -10,6 +11,10 @@
 
 namespace cobalt::logger {
 namespace {
+
+// The dimensions of a CountMin sketch for a report of type StringCounts.
+const size_t kNumCountMinCellsPerHash = 10;
+const size_t kNumCountMinHashes = 5;
 
 // Returns the number of histogram buckets associated to an IntegerBuckets, including the underflow
 // and overflow buckets.
@@ -117,10 +122,32 @@ lib::statusor::StatusOr<uint64_t> PrivacyEncoder::MaxIndexForReport(
               report_def.num_index_points()) -
              1;
     }
-
+    case ReportDefinition::STRING_COUNTS: {
+      CB_ASSIGN_OR_RETURN(size_t num_cells_per_hash, GetNumCountMinCellsPerHash(report_def));
+      CB_ASSIGN_OR_RETURN(size_t num_hashes, GetNumCountMinHashes(report_def));
+      return (num_cells_per_hash * num_hashes * GetNumEventVectors(metric_def.metric_dimensions()) *
+              report_def.num_index_points()) -
+             1;
+    }
     default:
       return util::Status(util::UNIMPLEMENTED, "this is not yet implemented");
   }
+}
+
+lib::statusor::StatusOr<size_t> PrivacyEncoder::GetNumCountMinCellsPerHash(
+    const ReportDefinition &report_def) {
+  if (report_def.report_type() != ReportDefinition::STRING_COUNTS) {
+    return util::Status(util::INVALID_ARGUMENT, "report must have type StringCounts");
+  }
+  return kNumCountMinCellsPerHash;
+}
+
+lib::statusor::StatusOr<size_t> PrivacyEncoder::GetNumCountMinHashes(
+    const ReportDefinition &report_def) {
+  if (report_def.report_type() != ReportDefinition::STRING_COUNTS) {
+    return util::Status(util::INVALID_ARGUMENT, "report must have type StringCounts");
+  }
+  return kNumCountMinHashes;
 }
 
 lib::statusor::StatusOr<std::vector<uint64_t>> PrivacyEncoder::PrepareIndexVector(
@@ -153,6 +180,14 @@ lib::statusor::StatusOr<std::vector<uint64_t>> PrivacyEncoder::PrepareIndexVecto
     case ReportDefinition::FLEETWIDE_HISTOGRAMS: {
       CB_ASSIGN_OR_RETURN(indices, PrepareIndexVectorForFleetwideHistogramsReport(
                                        observation, metric_def, report_def));
+      break;
+    }
+    case ReportDefinition::STRING_COUNTS: {
+      CB_ASSIGN_OR_RETURN(size_t num_cells_per_hash, GetNumCountMinCellsPerHash(report_def));
+      CB_ASSIGN_OR_RETURN(size_t num_hashes, GetNumCountMinHashes(report_def));
+      CB_ASSIGN_OR_RETURN(
+          indices, PrepareIndexVectorForStringCountsReport(observation, metric_def, report_def,
+                                                           num_cells_per_hash, num_hashes));
       break;
     }
 
@@ -303,29 +338,53 @@ PrivacyEncoder::PrepareIndexVectorForFleetwideHistogramsReport(const Observation
                                       histogram.event_codes().end());
     CB_ASSIGN_OR_RETURN(auto event_vector_index, EventVectorToIndex(event_codes, metric_def));
 
-    // If histogram.bucket_indices() is empty, histogram.bucket_counts(i) is the count for the
-    // i-th index in the histogram.
-    if (histogram.bucket_indices_size() == 0) {
-      for (int64_t bucket_index = 0; bucket_index < histogram.bucket_counts_size();
-           ++bucket_index) {
-        uint64_t clipped_count = ClipCount(histogram.bucket_counts(bucket_index), report_def);
-        uint64_t histogram_index =
-            HistogramBucketAndCountToIndex(bucket_index, clipped_count, report_def.max_count(),
+    for (int i = 0; i < histogram.bucket_indices_size(); ++i) {
+      uint64_t clipped_count = ClipCount(histogram.bucket_counts(i), report_def);
+      uint64_t histogram_index = HistogramBucketAndCountToIndex(
+          histogram.bucket_indices(i), clipped_count, report_def.max_count(),
+          report_def.num_index_points(), gen_.get());
+      occurred_indices.push_back(ValueAndEventVectorIndicesToIndex(
+          histogram_index, event_vector_index,
+          GetNumEventVectors(metric_def.metric_dimensions()) - 1));
+    }
+  }
+  return occurred_indices;
+}
+
+lib::statusor::StatusOr<std::vector<uint64_t>>
+PrivacyEncoder::PrepareIndexVectorForStringCountsReport(const Observation &observation,
+                                                        const MetricDefinition &metric_def,
+                                                        const ReportDefinition &report_def,
+                                                        size_t num_cells_per_hash,
+                                                        size_t num_hashes) {
+  if (!observation.has_string_histogram()) {
+    return util::Status(util::INVALID_ARGUMENT,
+                        "observation type is not StringHistogramObservation.");
+  }
+
+  std::vector<uint64_t> occurred_indices;
+
+  for (const auto &string_histogram : observation.string_histogram().string_histograms()) {
+    std::vector<uint32_t> event_codes(string_histogram.event_codes().begin(),
+                                      string_histogram.event_codes().end());
+    CB_ASSIGN_OR_RETURN(auto event_vector_index, EventVectorToIndex(event_codes, metric_def));
+
+    auto count_min = CountMin<uint64_t>::MakeSketch(num_cells_per_hash, num_hashes);
+    for (int i = 0; i < string_histogram.bucket_indices_size(); ++i) {
+      uint64_t clipped_count = ClipCount(string_histogram.bucket_counts(i), report_def);
+      std::string string_hash =
+          observation.string_histogram().string_hashes(string_histogram.bucket_indices(i));
+      count_min.Increment(string_hash, clipped_count);
+    }
+
+    for (size_t cell_index = 0; cell_index < count_min.size(); ++cell_index) {
+      CB_ASSIGN_OR_RETURN(uint64_t cell_value, count_min.GetCellValue(cell_index));
+      if (cell_value > 0) {
+        uint64_t count_min_index =
+            HistogramBucketAndCountToIndex(cell_index, cell_value, report_def.max_count(),
                                            report_def.num_index_points(), gen_.get());
         occurred_indices.push_back(ValueAndEventVectorIndicesToIndex(
-            histogram_index, event_vector_index,
-            GetNumEventVectors(metric_def.metric_dimensions()) - 1));
-      }
-    } else {
-      // If histogram.bucket_indices() is not empty, histogram.bucket_counts(i) is the count for
-      // the histogram.bucket_indices(i)-th index in the histogram.
-      for (int i = 0; i < histogram.bucket_indices_size(); ++i) {
-        uint64_t clipped_count = ClipCount(histogram.bucket_counts(i), report_def);
-        uint64_t histogram_index = HistogramBucketAndCountToIndex(
-            histogram.bucket_indices(i), clipped_count, report_def.max_count(),
-            report_def.num_index_points(), gen_.get());
-        occurred_indices.push_back(ValueAndEventVectorIndicesToIndex(
-            histogram_index, event_vector_index,
+            count_min_index, event_vector_index,
             GetNumEventVectors(metric_def.metric_dimensions()) - 1));
       }
     }
