@@ -52,6 +52,24 @@
       "parentUuid": "5f91c4cb_39c30a1b",
       "revId": "314ade6866b863f0e403d22c73cc68afe94b0808",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4b4996_e00e047b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-03-15T14:14:51Z",
+      "side": 1,
+      "message": "One exception to \"no checked-in code needs to change\": this pattern was supported by the PrivacyEncoder, but not used anywhere. I sent Alex https://fxrev.dev/501538 to remove that case.",
+      "parentUuid": "ba87d1eb_0835d8db",
+      "revId": "314ade6866b863f0e403d22c73cc68afe94b0808",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
