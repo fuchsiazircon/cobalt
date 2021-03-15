@@ -2,8 +2,11 @@
 
 #include <gtest/gtest.h>
 
+#include "src/algorithms/privacy/count_min.h"
 #include "src/algorithms/random/test_secure_random.h"
+#include "src/lib/statusor/status_macros.h"
 #include "src/lib/statusor/statusor.h"
+#include "src/lib/util/hash.h"
 #include "src/pb/observation.pb.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
@@ -51,6 +54,13 @@ class PrivacyEncoderTest : public testing::Test {
       const ReportDefinition &report_def) {
     return privacy_encoder_->PrepareIndexVectorForFleetwideHistogramsReport(observation, metric_def,
                                                                             report_def);
+  }
+
+  lib::statusor::StatusOr<std::vector<uint64_t>> PrepareIndexVectorForStringCountsReport(
+      const Observation &observation, const MetricDefinition &metric_def,
+      const ReportDefinition &report_def, size_t num_cells_per_hash, size_t num_hashes) {
+    return privacy_encoder_->PrepareIndexVectorForStringCountsReport(
+        observation, metric_def, report_def, num_cells_per_hash, num_hashes);
   }
 
   static std::vector<std::unique_ptr<Observation>> ObservationsFromIndices(
@@ -127,7 +137,8 @@ TEST_F(PrivacyEncoderTest, MakePrivateObservationsImplemented) {
       ReportDefinition::FLEETWIDE_MEANS,
       ReportDefinition::HOURLY_VALUE_HISTOGRAMS,
       ReportDefinition::UNIQUE_DEVICE_HISTOGRAMS,
-      ReportDefinition::FLEETWIDE_HISTOGRAMS};
+      ReportDefinition::FLEETWIDE_HISTOGRAMS,
+      ReportDefinition::STRING_COUNTS};
 
   MetricDefinition metric_def;
   ReportDefinition report_def;
@@ -137,24 +148,6 @@ TEST_F(PrivacyEncoderTest, MakePrivateObservationsImplemented) {
   for (const ReportDefinition::ReportType report_type : implemented_report_types) {
     report_def.set_report_type(report_type);
     EXPECT_NE(MakePrivateObservations(&observation, metric_def, report_def).status().error_code(),
-              util::UNIMPLEMENTED);
-  }
-}
-
-// MakePrivateObservations() is not implemented yet for these report types. Move report types to the
-// MakePrivateObservationsImplemented test as they are implemented.
-TEST_F(PrivacyEncoderTest, MakePrivateObservationsUnimplemented) {
-  std::vector<ReportDefinition::ReportType> unimplemented_report_types = {
-      ReportDefinition::STRING_COUNTS};
-
-  MetricDefinition metric_def;
-  ReportDefinition report_def;
-  report_def.set_privacy_level(ReportDefinition::LOW_PRIVACY);
-
-  Observation observation;
-  for (const ReportDefinition::ReportType report_type : unimplemented_report_types) {
-    report_def.set_report_type(report_type);
-    EXPECT_EQ(MakePrivateObservations(&observation, metric_def, report_def).status().error_code(),
               util::UNIMPLEMENTED);
   }
 }
@@ -358,29 +351,20 @@ TEST_F(PrivacyEncoderTest, FleetwideHistogramsIntegerMetric) {
   // The general formula for the expected index is:
   // (numeric_index(count) + num_index_points * bucket_index) * (num_event_vectors) +
   // event_vector_index.
-  std::vector<uint64_t> expected_indices = {12, 89, 222, 365};
+  std::vector<uint64_t> expected_indices = {222, 365};
   Observation observation;
   IndexHistogramObservation *histogram_obs = observation.mutable_index_histogram();
 
-  // A histogram with event vector {1}, and (bucket_index, bucket_count) pairs (0, 2) and (1, 3).
-  //
-  // The numeric index of a count of 2 is 1, so the expected index for ({1}, (0, 2)) is 12.
-  // The numeric index of a count of 4 is 2, so the expected index for ({1}, (1, 4)) is 89.
-  IndexHistogram *histogram_no_indices = histogram_obs->add_index_histograms();
-  histogram_no_indices->add_event_codes(1u);
-  histogram_no_indices->add_bucket_counts(2u);
-  histogram_no_indices->add_bucket_counts(4u);
-
-  // A histogram with event vector {2}, and (bucket_index, bucket_count) pairs (3, 4) and (5, 6).
+  // A histogram with event vector {1}, and (bucket_index, bucket_count) pairs (3, 4) and (5, 6).
   //
   // The numeric index for a count of 4 is 2, so the expected index for ({2}, (3, 4)) is 222.
   // The numeric index for a count of 6 is 3, so the expected index for ({2}, (5, 6)) is 365.
-  IndexHistogram *histogram_with_indices = histogram_obs->add_index_histograms();
-  histogram_with_indices->add_event_codes(2u);
-  histogram_with_indices->add_bucket_indices(3u);
-  histogram_with_indices->add_bucket_counts(4u);
-  histogram_with_indices->add_bucket_indices(5u);
-  histogram_with_indices->add_bucket_counts(6u);
+  IndexHistogram *histogram = histogram_obs->add_index_histograms();
+  histogram->add_event_codes(2u);
+  histogram->add_bucket_indices(3u);
+  histogram->add_bucket_counts(4u);
+  histogram->add_bucket_indices(5u);
+  histogram->add_bucket_counts(6u);
 
   lib::statusor::StatusOr<std::vector<uint64_t>> indices =
       PrepareIndexVectorForFleetwideHistogramsReport(observation, metric_def, report_def);
@@ -410,32 +394,88 @@ TEST_F(PrivacyEncoderTest, FleetwideHistogramsIntegerHistogramMetric) {
   // The general formula for the expected index is:
   // (numeric_index(count) + num_index_points * bucket_index) * (num_event_vectors) +
   // event_vector_index.
-  std::vector<uint64_t> expected_indices = {12, 89, 222, 365};
+  std::vector<uint64_t> expected_indices = {222, 365};
   Observation observation;
   IndexHistogramObservation *histogram_obs = observation.mutable_index_histogram();
 
-  // A histogram with event vector {1}, and (bucket_index, bucket_count) pairs (0, 2) and (1, 3).
-  //
-  // The numeric index of a count of 2 is 1, so the expected index for ({1}, (0, 2)) is 12.
-  // The numeric index of a count of 4 is 2, so the expected index for ({1}, (1, 4)) is 89.
-  IndexHistogram *histogram_no_indices = histogram_obs->add_index_histograms();
-  histogram_no_indices->add_event_codes(1u);
-  histogram_no_indices->add_bucket_counts(2u);
-  histogram_no_indices->add_bucket_counts(4u);
-
-  // A histogram with event vector {2}, and (bucket_index, bucket_count) pairs (3, 4) and (5, 6).
+  // A histogram with event vector {1}, and (bucket_index, bucket_count) pairs (3, 4) and (5, 6).
   //
   // The numeric index for a count of 4 is 2, so the expected index for ({2}, (3, 4)) is 222.
   // The numeric index for a count of 6 is 3, so the expected index for ({2}, (5, 6)) is 365.
-  IndexHistogram *histogram_with_indices = histogram_obs->add_index_histograms();
-  histogram_with_indices->add_event_codes(2u);
-  histogram_with_indices->add_bucket_indices(3u);
-  histogram_with_indices->add_bucket_counts(4u);
-  histogram_with_indices->add_bucket_indices(5u);
-  histogram_with_indices->add_bucket_counts(6u);
+  IndexHistogram *histogram = histogram_obs->add_index_histograms();
+  histogram->add_event_codes(2u);
+  histogram->add_bucket_indices(3u);
+  histogram->add_bucket_counts(4u);
+  histogram->add_bucket_indices(5u);
+  histogram->add_bucket_counts(6u);
 
   lib::statusor::StatusOr<std::vector<uint64_t>> indices =
       PrepareIndexVectorForFleetwideHistogramsReport(observation, metric_def, report_def);
+  ASSERT_TRUE(indices.ok());
+  EXPECT_EQ(indices.ValueOrDie(), expected_indices);
+}
+
+TEST_F(PrivacyEncoderTest, StringCounts) {
+  size_t num_cells_per_hash = 2;
+  size_t num_hashes = 2;
+  uint32_t max_event_code = 1;
+  uint32_t max_count = 2;
+  uint32_t num_index_points = max_count + 1;
+
+  // |metric_def| has 2 valid event vectors.
+  MetricDefinition metric_def;
+  metric_def.set_metric_type(MetricDefinition::STRING);
+  metric_def.set_string_buffer_max(10);
+  auto metric_dim = metric_def.add_metric_dimensions();
+  metric_dim->set_dimension("dimension 0");
+  metric_dim->set_max_event_code(max_event_code);
+
+  // |report_def| has 3 valid count values: {0, 1, 2}.
+  ReportDefinition report_def;
+  report_def.set_max_count(max_count);
+  report_def.set_num_index_points(num_index_points);
+
+  // Prepare a StringHistogramObservation with 2 IndexHistograms:
+  // - with event vector {0}: ("blobfs", count = 1), ("minfs", count = 2)
+  // - with event vector {1}: ("minfs", count = 2)
+  Observation observation;
+  StringHistogramObservation *string_histogram_obs = observation.mutable_string_histogram();
+
+  std::vector<std::string> logged_strings = {"blobfs", "thinfs"};
+  for (const auto &logged_string : logged_strings) {
+    string_histogram_obs->add_string_hashes(util::FarmhashFingerprint(logged_string));
+  }
+
+  IndexHistogram *histogram_1 = string_histogram_obs->add_string_histograms();
+  histogram_1->add_event_codes(0u);
+  histogram_1->add_bucket_indices(0u);
+  histogram_1->add_bucket_counts(1u);
+  histogram_1->add_bucket_indices(1u);
+  histogram_1->add_bucket_counts(2u);
+
+  IndexHistogram *histogram_2 = string_histogram_obs->add_string_histograms();
+  histogram_2->add_event_codes(1u);
+  histogram_2->add_bucket_indices(1u);
+  histogram_2->add_bucket_counts(2u);
+
+  // The sketch cell index corresponding to each of the |logged_strings| is:
+  // "blobfs": hash 0 -> cell 1, hash 1 -> cell 2
+  // "thinfs": hash 0 -> cell 0, hash 1 -> cell 3
+  // The test expectations should be updated if the count min hash function changes.
+  //
+  // The expected sketch for event vector {0} is: {2, 1, 1, 2}
+  // The expected sketch for event vector {1} is: {2, 0, 0, 2}
+  //
+  // The general formula for an expected index is:
+  // (count + num_index_points * sketch cell index) * (num_event_vectors) + event_vector_index.
+  // Cells with count 0 are omitted.
+  //
+  // For event vector {0}, sketch {2, 1, 1, 2} -> indices { 4, 8, 14, 22 }
+  // For event vector {1}, sketch {2, 0, 0, 2} -> indices { 5, 23 }
+  std::vector<uint64_t> expected_indices = {4, 8, 14, 22, 5, 23};
+
+  lib::statusor::StatusOr<std::vector<uint64_t>> indices = PrepareIndexVectorForStringCountsReport(
+      observation, metric_def, report_def, num_cells_per_hash, num_hashes);
   ASSERT_TRUE(indices.ok());
   EXPECT_EQ(indices.ValueOrDie(), expected_indices);
 }
@@ -641,6 +681,40 @@ TEST_F(PrivacyEncoderTest, MaxIndexForReportFleetwideHistogramsIntegerHistogramM
 
     EXPECT_EQ(expected_max_index, max_index.ValueOrDie());
   }
+}
+
+TEST_F(PrivacyEncoderTest, MaxIndexForReportStringCounts) {
+  uint32_t max_event_code = 9;
+  uint32_t num_index_points = 6;
+
+  // |metric_def| has 10 valid event vectors.
+  MetricDefinition metric_def;
+  metric_def.set_metric_type(MetricDefinition::STRING);
+  MetricDefinition::MetricDimension *dim = metric_def.add_metric_dimensions();
+  dim->set_dimension("dimension1");
+  dim->set_max_event_code(max_event_code);
+
+  // |report_def| has 6 valid count values.
+  ReportDefinition report_def;
+  report_def.set_report_type(ReportDefinition::STRING_COUNTS);
+  report_def.set_num_index_points(num_index_points);
+
+  CB_ASSERT_OK_AND_ASSIGN(size_t num_cells_per_hash,
+                          PrivacyEncoder::GetNumCountMinCellsPerHash(report_def));
+  CB_ASSERT_OK_AND_ASSIGN(size_t num_hashes, PrivacyEncoder::GetNumCountMinHashes(report_def));
+
+  // The expected max index is:
+  // (# of valid event vectors) * (# valid count values) * (size of count min sketch) - 1
+  // = 10 * 6 * 50 - 1 = 2999.
+  uint64_t expected_max_index =
+      (max_event_code + 1) * num_index_points * num_cells_per_hash * num_hashes - 1;
+
+  auto max_index = PrivacyEncoder::MaxIndexForReport(metric_def, report_def);
+  ASSERT_TRUE(max_index.ok()) << "Failed to get max index with status "
+                              << max_index.status().error_code() << ", "
+                              << max_index.status().error_message();
+
+  EXPECT_EQ(expected_max_index, max_index.ValueOrDie());
 }
 
 TEST_F(PrivacyEncoderTest, MaxIndexForReportUnimplemented) {
