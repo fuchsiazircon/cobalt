@@ -16,6 +16,24 @@
       "message": "Perhaps this check should also be removed in this CL?\n\nhttps://fuchsia.googlesource.com/cobalt/+/master/src/bin/config_parser/src/privacy/privacy_encoding_params.go#386",
       "revId": "ee06a0cb09a6a54d8d317ecf3d5711e4c59db233",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cac629f_c2cea917",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-03-16T21:38:32Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, but I think that should be a separate CL. There\u0027s a bit more work to do + tests to write in order to support StringCounts in the registry parser. If this is blocking you adding a report definition to the prober, feel free to assign the bug to me when you\u0027ve done the rest. I should be able to finish this up in the next couple of days.",
+      "parentUuid": "954bb17a_b92fda09",
+      "revId": "ee06a0cb09a6a54d8d317ecf3d5711e4c59db233",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
