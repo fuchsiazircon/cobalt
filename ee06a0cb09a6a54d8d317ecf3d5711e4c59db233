@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954bb17a_b92fda09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-16T21:20:17Z",
+      "side": 1,
+      "message": "Perhaps this check should also be removed in this CL?\n\nhttps://fuchsia.googlesource.com/cobalt/+/master/src/bin/config_parser/src/privacy/privacy_encoding_params.go#386",
+      "revId": "ee06a0cb09a6a54d8d317ecf3d5711e4c59db233",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
