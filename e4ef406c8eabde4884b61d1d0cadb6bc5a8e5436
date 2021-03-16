@@ -16,6 +16,29 @@
       "message": "Thanks for the alert, Cameron!",
       "revId": "e4ef406c8eabde4884b61d1d0cadb6bc5a8e5436",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e997be7c_4938328f",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-16T21:35:40Z",
+      "side": 1,
+      "message": "It might be worth mentioning that it only applies to the count *over the last hour*. Same as the comment above for the min/max value.",
+      "range": {
+        "startLine": 640,
+        "startChar": 18,
+        "endLine": 640,
+        "endChar": 26
+      },
+      "revId": "e4ef406c8eabde4884b61d1d0cadb6bc5a8e5436",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
