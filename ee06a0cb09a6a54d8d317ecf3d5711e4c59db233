@@ -34,6 +34,24 @@
       "parentUuid": "954bb17a_b92fda09",
       "revId": "ee06a0cb09a6a54d8d317ecf3d5711e4c59db233",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99af9bd2_4ca0b6a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-16T22:11:26Z",
+      "side": 1,
+      "message": "No problem, I\u0027ll just leave out the prober STRING metric with privacy for now. No rush.",
+      "parentUuid": "7cac629f_c2cea917",
+      "revId": "ee06a0cb09a6a54d8d317ecf3d5711e4c59db233",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
