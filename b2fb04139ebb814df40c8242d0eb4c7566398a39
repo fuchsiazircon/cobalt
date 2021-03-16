@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd7b7b2_3a38b0ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-03-16T17:47:57Z",
+      "side": 1,
+      "message": "Alex, I\u0027m adding you back as a reviewer. I realized that the latency only occurs when loading the resources in my local environment using DDR. This process is slow (1-3s) regardless of whether or not error estimates are included. When the resources are deployed on SCS, the serving time drops from ~1.5s to 22ms. As an extra precaution, I have decreased the number of estimated points from 100 to 20 and, therefore, don\u0027t expect the prod and devel deployment to increase in latency by more than 50% (11ms).\n\nI\u0027m working on summarizing this in a document; but, I don\u0027t think it should hold up review.",
+      "revId": "b2fb04139ebb814df40c8242d0eb4c7566398a39",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
