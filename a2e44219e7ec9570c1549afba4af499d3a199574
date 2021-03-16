@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b37ffc3_5e5cced6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-16T01:28:54Z",
+      "side": 1,
+      "message": "It\u0027s really hard to tell if you\u0027ve created any infinite loops, due to calling into a Logger while processing another call to a Logger, or deadlocks, as we\u0027ve seen before. For example, what happens if a Logger call results in a store being full (or close to full), thus triggering a send of data?\n\nHave you tried running this on your dev device for a while, perhaps with also_log_locally turned on to see the effect of the new logging?",
+      "revId": "a2e44219e7ec9570c1549afba4af499d3a199574",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791ebccf_6f2e28d1",
+        "filename": "src/local_aggregation/aggregate_store.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-16T01:28:54Z",
+      "side": 1,
+      "message": "For this, I would expect you need to include the logger_interface.h (also internal_metrics.h for below).",
+      "range": {
+        "startLine": 207,
+        "startChar": 36,
+        "endLine": 207,
+        "endChar": 51
+      },
+      "revId": "a2e44219e7ec9570c1549afba4af499d3a199574",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0caa270_f260fdc1",
+        "filename": "src/local_aggregation/event_aggregator_mgr.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-16T01:28:54Z",
+      "side": 1,
+      "message": "The pattern I see used in other places that have an internal_logger is to take the (possibly null) internal_logger in the constructor, avoiding this two-step creation/reset. For example:\n\nhttps://fuchsia.googlesource.com/cobalt/+/master/src/observation_store/file_observation_store.h#124",
+      "range": {
+        "startLine": 171,
+        "startChar": 20,
+        "endLine": 171,
+        "endChar": 40
+      },
+      "revId": "a2e44219e7ec9570c1549afba4af499d3a199574",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd14c60_ae716b41",
+        "filename": "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-16T01:28:54Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "range": {
+        "startLine": 11,
+        "startChar": 21,
+        "endLine": 11,
+        "endChar": 37
+      },
+      "revId": "a2e44219e7ec9570c1549afba4af499d3a199574",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1dd091_aedf5af7",
+        "filename": "src/local_aggregation_1_1/local_aggregation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-16T01:28:54Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "a2e44219e7ec9570c1549afba4af499d3a199574",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93ccb16_c7feeafa",
+        "filename": "src/logger/fake_logger.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-16T01:28:54Z",
+      "side": 1,
+      "message": "go/totw/159#avoid-using-unsigned-integer-types-if-possible",
+      "range": {
+        "startLine": 81,
+        "startChar": 25,
+        "endLine": 81,
+        "endChar": 31
+      },
+      "revId": "a2e44219e7ec9570c1549afba4af499d3a199574",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0585fa26_76040b07",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-16T01:28:54Z",
+      "side": 1,
+      "message": "go/cstyle#Floating_Literals\n\n\u003e Floating-point literals should always have a radix point, with digits on both sides",
+      "range": {
+        "startLine": 174,
+        "startChar": 37,
+        "endLine": 174,
+        "endChar": 41
+      },
+      "revId": "a2e44219e7ec9570c1549afba4af499d3a199574",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e9fa5f_a7c074e6",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-16T01:28:54Z",
+      "side": 1,
+      "message": "From go/cstyle#Aliases\n\n\u003e Don\u0027t put an alias in your public API just to save typing in the implementation; do so only if you intend it to be used by your clients.\n\nI think your choices are to document its public use as described in the link, or you can move it to the private portion of the class.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "a2e44219e7ec9570c1549afba4af499d3a199574",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
