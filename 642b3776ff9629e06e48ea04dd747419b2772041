@@ -16,6 +16,24 @@
       "message": "Can you move those checks to the registry validation step?",
       "revId": "642b3776ff9629e06e48ea04dd747419b2772041",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b29180_483859c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-03-17T00:54:35Z",
+      "side": 1,
+      "message": "I don\u0027t believe this check belongs in the registry validation because a valid report is not required to set the MaxValue or MaxCount. For reports without privacy, the report *cannot* set these fields, otherwise it fails validation. See fxr/487002",
+      "parentUuid": "68ad3ba5_dc88286b",
+      "revId": "642b3776ff9629e06e48ea04dd747419b2772041",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
