@@ -34,6 +34,24 @@
       "parentUuid": "68ad3ba5_dc88286b",
       "revId": "642b3776ff9629e06e48ea04dd747419b2772041",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "351e34b7_5876d387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-03-17T18:47:21Z",
+      "side": 1,
+      "message": "Do we check that MaxValue \u003e MinValue if they are set?",
+      "parentUuid": "06b29180_483859c3",
+      "revId": "642b3776ff9629e06e48ea04dd747419b2772041",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
