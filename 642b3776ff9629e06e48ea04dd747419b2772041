@@ -52,6 +52,24 @@
       "parentUuid": "06b29180_483859c3",
       "revId": "642b3776ff9629e06e48ea04dd747419b2772041",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3a3db9_b9b49be7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-03-17T20:10:26Z",
+      "side": 1,
+      "message": "Yes, there is a validation check that MaxValue \u003e MinValue. So for FleetwideOccurrenceCounts, `contributionRange \u003c 0` is impossible. I have a slight preference for leaving the inequality as is. I think it\u0027s slightly easier to read and might be more resilient to changes in the future. \n\nHowever, I don\u0027t feel strongly and if you feel otherwise I can update this conditional to `contributionRange \u003d\u003d 0`. Let me know.\n\nReference: https://source.corp.google.com/piper///depot/google3/third_party/tq_cobalt/src/bin/config_parser/src/config_validator/report_definitions.go;l\u003d455-457?q\u003dconfig_validator%2Freport_definitions.go",
+      "parentUuid": "351e34b7_5876d387",
+      "revId": "642b3776ff9629e06e48ea04dd747419b2772041",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
