@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "894d76b9_e5e16025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-18T22:46:08Z",
+      "side": 1,
+      "message": "I see some new comments related to this. But can you respond to these questions?",
+      "parentUuid": "6b37ffc3_5e5cced6",
+      "revId": "a2e44219e7ec9570c1549afba4af499d3a199574",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "791ebccf_6f2e28d1",
         "filename": "src/local_aggregation/aggregate_store.h",
         "patchSetId": 3
@@ -102,6 +120,30 @@
       "side": 1,
       "message": "The two step is needed, since most classes need to be constructed before a logger can be built. \n\nFileObservationStore actually uses the ResetInternalMetrics pattern.",
       "parentUuid": "a0caa270_f260fdc1",
+      "range": {
+        "startLine": 171,
+        "startChar": 20,
+        "endLine": 171,
+        "endChar": 40
+      },
+      "revId": "a2e44219e7ec9570c1549afba4af499d3a199574",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1594f04_8cc5bc9f",
+        "filename": "src/local_aggregation/event_aggregator_mgr.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-18T22:46:08Z",
+      "side": 1,
+      "message": "I understand you need to support the two-step process for some use cases. But for other use cases (like this one) you don\u0027t, and adding the internal_logger to the constructor seems to be the pattern to support that. I think that\u0027s why FileObservationStore also takes the internal logger in the constructor. (It also makes sense given the name of the method, since if you don\u0027t take the logger in the constructor, the name SetInternalMetrics could make more sense.)",
+      "parentUuid": "958724e1_8f87cd90",
       "range": {
         "startLine": 171,
         "startChar": 20,
