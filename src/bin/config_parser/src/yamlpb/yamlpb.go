@@ -13,9 +13,9 @@ package yamlpb
 import (
 	"encoding/json"
 	"fmt"
-	yaml "github.com/go-yaml/yaml"
 	jsonpb "github.com/golang/protobuf/jsonpb"
 	proto "github.com/golang/protobuf/proto"
+	yaml "gopkg.in/yaml.v2"
 	"strconv"
 )
 
