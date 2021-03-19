@@ -16,6 +16,24 @@
       "message": "Hi Jared, ptal. Sorry it took me so long to find this issue.\n\nThis change didn\u0027t end up affecting any of the error calculator tests since the test metric has neither an EventCodeBufferMax nor any MetricDimensions (so the effective sparsity is 0 for all either way, except for reports with SelectFirst or SelectMostCommon). You might want to add an EventCodeBufferMax field to that test metric and see how much it affects the estimated errors.",
       "revId": "3b81c72ab4e38553b485ad460e6373bb4c0f5fb1",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45370bb4_11a1f32a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-03-19T13:22:48Z",
+      "side": 1,
+      "message": "Ah, looks like the table doesn\u0027t include sparsities high enough to work for the with-privacy reports that Cameron just added to the testapp project. I\u0027ll look into computing a new table and/or adjusting the number of histogram buckets in some of those reports.",
+      "parentUuid": "e2266336_b8e703b8",
+      "revId": "3b81c72ab4e38553b485ad460e6373bb4c0f5fb1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
