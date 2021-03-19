@@ -33,6 +33,7 @@ proto_library("cobalt_registry_proto") {
   import_protobuf_full = true
   generate_python = false
   generate_go = true
+  use_golang_protobuf_v2 = true
   cc_generator_options = "lite"
 
   extra_configs = [
@@ -52,7 +53,10 @@ go_library("cobalt_registry_proto_go") {
   foreach(name, _registry_protos) {
     sources += [ "${name}.pb.go" ]
   }
-  deps = [ "//third_party/golibs:github.com/golang/protobuf" ]
+  deps = [
+    "//third_party/golibs:github.com/golang/protobuf",
+    "//third_party/golibs:google.golang.org/protobuf",
+  ]
 }
 
 source_set("project_configs") {
