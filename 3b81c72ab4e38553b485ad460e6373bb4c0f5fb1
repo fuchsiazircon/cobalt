@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2266336_b8e703b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-03-19T13:02:53Z",
+      "side": 1,
+      "message": "Hi Jared, ptal. Sorry it took me so long to find this issue.\n\nThis change didn\u0027t end up affecting any of the error calculator tests since the test metric has neither an EventCodeBufferMax nor any MetricDimensions (so the effective sparsity is 0 for all either way, except for reports with SelectFirst or SelectMostCommon). You might want to add an EventCodeBufferMax field to that test metric and see how much it affects the estimated errors.",
+      "revId": "3b81c72ab4e38553b485ad460e6373bb4c0f5fb1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
