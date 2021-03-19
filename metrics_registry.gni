@@ -96,6 +96,12 @@ template("metrics_registry") {
     generate_go = false
   }
 
+  if (defined(invoker.use_golang_protobuf_v2)) {
+    use_golang_protobuf_v2 = invoker.use_golang_protobuf_v2
+  } else {
+    use_golang_protobuf_v2 = false
+  }
+
   if (defined(invoker.go_package_name)) {
     go_package_name = invoker.go_package_name
   }

@@ -33,6 +33,7 @@ proto_library("cobalt_registry_proto") {
   import_protobuf_full = true
   generate_python = false
   generate_go = true
+  use_golang_protobuf_v2 = true
   cc_generator_options = "lite"
 
   extra_configs = [

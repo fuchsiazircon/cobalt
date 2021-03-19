@@ -12,6 +12,7 @@ import("//third_party/protobuf/proto_library.gni")
 proto_library("yamlpb_test_proto") {
   generate_cc = false
   generate_go = true
+  use_golang_protobuf_v2 = true
   generate_python = false
   sources = [ "yamlpb/yamlpb_test.proto" ]
 }
