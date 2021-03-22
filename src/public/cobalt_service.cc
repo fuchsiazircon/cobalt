@@ -222,9 +222,12 @@ void CobaltService::SetDataCollectionPolicy(CobaltService::DataCollectionPolicy 
 }
 
 logger::Status CobaltService::GenerateAggregatedObservations() {
-  std::chrono::system_clock::time_point now = system_clock_->now();
-  util::TimeInfo utc = util::TimeInfo::FromTimePointPrevious(now, MetricDefinition::UTC);
-  util::TimeInfo local = util::TimeInfo::FromTimePointPrevious(now, MetricDefinition::LOCAL);
+  return GenerateAggregatedObservations(system_clock_->now());
+}
+
+logger::Status CobaltService::GenerateAggregatedObservations(std::chrono::system_clock::time_point time) {
+  util::TimeInfo utc = util::TimeInfo::FromTimePointPrevious(time, MetricDefinition::UTC);
+  util::TimeInfo local = util::TimeInfo::FromTimePointPrevious(time, MetricDefinition::LOCAL);
 
   logger::Status status =
       event_aggregator_manager_.GenerateObservationsNoWorker(utc.day_index, local.day_index);
