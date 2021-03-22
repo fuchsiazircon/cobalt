@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41d95fe_e8094de3",
+        "filename": "src/pb/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-22T22:00:04Z",
+      "side": 1,
+      "message": "You can\u0027t change this file is the open source repo. It needs to be changed in our internal repo, and then copied to here automatically.",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "63f78e9c98ad4faeabca8e5151264f9d1244f30b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
