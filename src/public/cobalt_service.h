@@ -88,6 +88,7 @@ class CobaltService : public CobaltServiceInterface {
   void SetDataCollectionPolicy(DataCollectionPolicy policy) override;
 
   logger::Status GenerateAggregatedObservations() override;
+  logger::Status GenerateAggregatedObservations(std::chrono::system_clock::time_point time) override;
   logger::Status GenerateAggregatedObservations(uint32_t final_day_index_utc) override;
 
   [[nodiscard]] uint64_t num_aggregator_runs() const override {
