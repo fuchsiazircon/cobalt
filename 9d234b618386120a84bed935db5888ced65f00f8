@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45a9f3f9_99f4d3f3",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2021-03-22T23:57:34Z",
+      "side": 1,
+      "message": "I was using it (the method with the day index) few months ago, but then I was told that this was not correct for our purposes because we needed to care about both LOCAL and UTC (util::TimeInfo utc \u003d util::TimeInfo::FromTimePointPrevious(time, MetricDefinition::UTC);\n  util::TimeInfo local \u003d util::TimeInfo::FromTimePointPrevious(time, MetricDefinition::LOCAL);). Also, I don\u0027t know how to calculate this day index correctly, the utility library provides methods for either LOCAL or UTC (maybe I am mistaken?), and what should I use then?",
+      "parentUuid": "34d15908_ed5975f2",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 92
+      },
+      "revId": "9d234b618386120a84bed935db5888ced65f00f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22ee65bf_a7c67168",
         "filename": "src/public/cobalt_service_interface.h",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-22T23:29:13Z",
       "side": 1,
       "message": "I think this should be below the comment below about the methods being useful for testing. Also the comment should be updated to reflect its intended use. I don\u0027t think you should be using a method like this in non-test scenarios.",
+      "range": {
+        "startLine": 90,
+        "startChar": 25,
+        "endLine": 90,
+        "endChar": 55
+      },
+      "revId": "9d234b618386120a84bed935db5888ced65f00f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c4463d_525343df",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2021-03-22T23:57:34Z",
+      "side": 1,
+      "message": "I updated the comment, WDYT?",
+      "parentUuid": "22ee65bf_a7c67168",
       "range": {
         "startLine": 90,
         "startChar": 25,
