@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b838ee_8009ee54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-22T23:29:13Z",
+      "side": 1,
+      "message": "Sorry, I just realized that Zach is out this week.",
+      "revId": "9d234b618386120a84bed935db5888ced65f00f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d15908_ed5975f2",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-22T23:29:13Z",
+      "side": 1,
+      "message": "Why is this method not suitable for your use case?",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 92
+      },
+      "revId": "9d234b618386120a84bed935db5888ced65f00f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ee65bf_a7c67168",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-22T23:29:13Z",
+      "side": 1,
+      "message": "I think this should be below the comment below about the methods being useful for testing. Also the comment should be updated to reflect its intended use. I don\u0027t think you should be using a method like this in non-test scenarios.",
+      "range": {
+        "startLine": 90,
+        "startChar": 25,
+        "endLine": 90,
+        "endChar": 55
+      },
+      "revId": "9d234b618386120a84bed935db5888ced65f00f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
