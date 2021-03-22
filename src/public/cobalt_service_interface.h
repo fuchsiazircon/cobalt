@@ -76,6 +76,13 @@ class CobaltServiceInterface {
   // for uploading, to make sure that the most up-to-date aggregated observations have been created.
   virtual logger::Status GenerateAggregatedObservations() = 0;
 
+  // As opposed to GenerateAggregatedObservations() triggers an out of schedule generation of aggregate
+  // observations for rolling windows ending at provided time.
+  //
+  // It is supposed to be used only in testing when, for example, we don't want to wait a lot of time
+  // to get aggregated observations.
+  virtual logger::Status GenerateAggregatedObservations(std::chrono::system_clock::time_point time) = 0;
+
   // The remaining methods are mostly useful for testing the Cobalt system.
   //
 
