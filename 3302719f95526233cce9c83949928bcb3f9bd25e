@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0557d45_cd22969b",
+        "filename": "src/bin/config_parser/src/config_parser/filter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-03-23T13:59:16Z",
+      "side": 1,
+      "message": "If you have the context, can you add a comment to this file describing its purpose?",
+      "revId": "3302719f95526233cce9c83949928bcb3f9bd25e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
