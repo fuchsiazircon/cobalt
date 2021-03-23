@@ -16,6 +16,24 @@
       "message": "If you have the context, can you add a comment to this file describing its purpose?",
       "revId": "3302719f95526233cce9c83949928bcb3f9bd25e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f34e101b_6c995ef3",
+        "filename": "src/bin/config_parser/src/config_parser/filter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-03-23T14:04:26Z",
+      "side": 1,
+      "message": "Typically comments in Go at the file scope are used to describe the package rather than the file. I\u0027ve added a doc comment to FilterHideOnClient though; does that work?",
+      "parentUuid": "d0557d45_cd22969b",
+      "revId": "3302719f95526233cce9c83949928bcb3f9bd25e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
