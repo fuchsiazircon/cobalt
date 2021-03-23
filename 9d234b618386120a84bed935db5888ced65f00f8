@@ -65,6 +65,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff330d01_3a833a75",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-23T19:29:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure, and the person who probably does (Zach) is out this week. I think it\u0027s okay to submit this, with the caveat that Zach may want to change it later.",
+      "parentUuid": "45a9f3f9_99f4d3f3",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 92
+      },
+      "revId": "9d234b618386120a84bed935db5888ced65f00f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22ee65bf_a7c67168",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "I updated the comment, WDYT?",
       "parentUuid": "22ee65bf_a7c67168",
+      "range": {
+        "startLine": 90,
+        "startChar": 25,
+        "endLine": 90,
+        "endChar": 55
+      },
+      "revId": "9d234b618386120a84bed935db5888ced65f00f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b790b31d_49c3770c",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-23T19:29:40Z",
+      "side": 1,
+      "message": "Looks pretty good, but it should still be moved below the \"The remaining methods are mostly useful for testing the Cobalt system.\" comment.",
+      "parentUuid": "53c4463d_525343df",
       "range": {
         "startLine": 90,
         "startChar": 25,

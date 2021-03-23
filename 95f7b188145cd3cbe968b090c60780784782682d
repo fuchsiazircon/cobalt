@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bcf8a60_be8660c2",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-23T19:29:40Z",
+      "side": 1,
+      "message": "\"... this method triggers\"",
+      "range": {
+        "startLine": 79,
+        "startChar": 52,
+        "endLine": 79,
+        "endChar": 60
+      },
+      "revId": "95f7b188145cd3cbe968b090c60780784782682d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "797e38ff_b27a0864",
+        "filename": "src/public/cobalt_service_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-23T19:29:40Z",
+      "side": 1,
+      "message": "\"This method is intended...\"",
+      "range": {
+        "startLine": 82,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "95f7b188145cd3cbe968b090c60780784782682d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
