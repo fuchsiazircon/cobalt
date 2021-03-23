@@ -539,6 +539,20 @@ TEST_F(LoggerTest, LogCustomEvent) {
   }
 }
 
+// Tests the method LogSerializedCustomEvent().
+TEST_F(LoggerTest, LogSerializedCustomEvent) {
+  std::string serialized_proto = "serialized proto";
+  ASSERT_EQ(kOK, logger_->LogSerializedCustomEvent(
+                     testing::all_report_types::kModuleInstallsMetricId, serialized_proto));
+  Observation observation;
+  uint32_t expected_report_id =
+      testing::all_report_types::kModuleInstallsModuleInstallsDetailedDataReportId;
+  ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id, observation_store_.get(),
+                                     update_recipient_.get()));
+  ASSERT_TRUE(observation.has_custom());
+  EXPECT_EQ(observation.custom().serialized_proto(), serialized_proto);
+}
+
 TEST_F(LoggerTest, ReplaceEventOccurredWithOccurrence) {
   SetUpFromMetrics(testing::cobalt_1_1_migration::kCobaltRegistryBase64,
                    testing::all_report_types::kExpectedAggregationParams);
