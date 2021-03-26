@@ -16,6 +16,75 @@
       "message": "ptal",
       "revId": "f39a2c30d5eef5756db02a9f596cf16f95feff56",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b0fcb7_b5384c1f",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-26T00:36:09Z",
+      "side": 1,
+      "message": "Validation is an interesting question for this new use case. When do you think an error should occur if the user sends the wrong type of serialized proto to Cobalt? With your current implementation, I think it will be in the report generator. Perhaps you should instead take a proto Message and do some validation on the client before serializing it? That would require the proto definition to be present on the client though.",
+      "range": {
+        "startLine": 1000,
+        "startChar": 5,
+        "endLine": 1000,
+        "endChar": 9
+      },
+      "revId": "f39a2c30d5eef5756db02a9f596cf16f95feff56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac2d5247_60df10a6",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-26T00:36:09Z",
+      "side": 1,
+      "message": "I think this is needed. Why wait?",
+      "range": {
+        "startLine": 429,
+        "startChar": 5,
+        "endLine": 429,
+        "endChar": 9
+      },
+      "revId": "f39a2c30d5eef5756db02a9f596cf16f95feff56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83ccbcaa_8818b5f9",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-03-26T00:36:09Z",
+      "side": 1,
+      "message": "Perhaps it would be better to do like LogCustomEvent and consume the serialized_proto?",
+      "range": {
+        "startLine": 433,
+        "startChar": 16,
+        "endLine": 433,
+        "endChar": 36
+      },
+      "revId": "f39a2c30d5eef5756db02a9f596cf16f95feff56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
