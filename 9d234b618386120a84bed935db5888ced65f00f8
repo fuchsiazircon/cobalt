@@ -89,6 +89,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a32676e_6f13acae",
+        "filename": "src/public/cobalt_service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-03-29T21:40:17Z",
+      "side": 1,
+      "message": "This looks like a reasonable implementation to me. The existing method using day_index doesn\u0027t work properly with Cobalt 1.1.",
+      "parentUuid": "ff330d01_3a833a75",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 92
+      },
+      "revId": "9d234b618386120a84bed935db5888ced65f00f8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22ee65bf_a7c67168",
