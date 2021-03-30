@@ -16,6 +16,23 @@
       "message": "New problem :) The registry now respects the upper bound of sparsity\u003d100, so it\u0027s possible to build the registry with the changes in this CL, but the cobalt-config builder also runs the registry parser against the parent of the current config (in order to validate that the diff is OK). The registry parser is built with this CL in both cases, so it fails on the parent config. The cobalt-config recipe passes the --skip-validation flag when building the parent in order to avoid problems like this, but the privacy param calculation happens after the main validation steps and isn\u0027t affected by the flag.\n\nI *think* I\u0027ll be able to submit this CL after someone to make a newer change to the config, so that both the current config and its parent build with this CL, but this problem needs a better solution. I\u0027m not sure yet what it should be, though. I\u0027ll file a bug once monorail comes back up.",
       "revId": "ff0db8bbd15c4ca4819e53af5a5f2824795f1e81",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66609f06_62667d79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-03-30T15:46:49Z",
+      "side": 1,
+      "message": "LGTM. Depending on the submit order, a small update may be required to update tests fxr/508678",
+      "revId": "ff0db8bbd15c4ca4819e53af5a5f2824795f1e81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
