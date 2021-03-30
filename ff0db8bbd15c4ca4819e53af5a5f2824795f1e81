@@ -33,6 +33,24 @@
       "message": "LGTM. Depending on the submit order, a small update may be required to update tests fxr/508678",
       "revId": "ff0db8bbd15c4ca4819e53af5a5f2824795f1e81",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6053c93a_6048dec8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-03-30T19:43:18Z",
+      "side": 1,
+      "message": "Filed https://fxbug.dev/73364.",
+      "parentUuid": "ee3f6555_3fa7a225",
+      "revId": "ff0db8bbd15c4ca4819e53af5a5f2824795f1e81",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
