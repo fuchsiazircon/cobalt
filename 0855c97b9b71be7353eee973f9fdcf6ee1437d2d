@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97f8b011_1b1913fc",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-03-31T19:33:22Z",
+      "side": 1,
+      "message": "I get the following error\n\n```\n../src/public/cobalt_config.h:170:3: error: unknown type name \u0027BuildType\u0027\n  BuildType build_type \u003d SystemProfile::UNKNOWN_TYPE;\n  ^\n```",
+      "parentUuid": "ef90835d_847505f3",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 75
+      },
+      "revId": "0855c97b9b71be7353eee973f9fdcf6ee1437d2d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3d23bb0_51147d61",
         "filename": "src/system_data/system_data.cc",
         "patchSetId": 2
