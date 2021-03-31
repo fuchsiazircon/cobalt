@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c35735_c828e409",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-03-31T20:54:44Z",
+      "side": 1,
+      "message": "Looks good with 1 nit.",
+      "revId": "89896a8c0a3f9200456bcfefd9bab8ef0f50c608",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da55ed26_2e8958da",
+        "filename": "src/system_data/system_data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-03-31T20:54:44Z",
+      "side": 1,
+      "message": "Please use SystemProfile::UNKNOWN_TYPE",
+      "range": {
+        "startLine": 92,
+        "startChar": 51,
+        "endLine": 92,
+        "endChar": 87
+      },
+      "revId": "89896a8c0a3f9200456bcfefd9bab8ef0f50c608",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
