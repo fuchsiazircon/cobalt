@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd1b659e_5a736f12",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-03-31T00:02:36Z",
+      "side": 1,
+      "message": "I think we want to stick with the existing behavior where the message is validated on the server. Having to manage descriptors for the protos on the client would add a lot of complexity for fairly little gain. (Making sure to pass in the right proto is probably not that hard for our cus5tomers.)",
+      "parentUuid": "07b0fcb7_b5384c1f",
+      "range": {
+        "startLine": 1000,
+        "startChar": 5,
+        "endLine": 1000,
+        "endChar": 9
+      },
+      "revId": "f39a2c30d5eef5756db02a9f596cf16f95feff56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac2d5247_60df10a6",
@@ -64,6 +88,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6b9110_e36a5666",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-03-31T00:02:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac2d5247_60df10a6",
+      "range": {
+        "startLine": 429,
+        "startChar": 5,
+        "endLine": 429,
+        "endChar": 9
+      },
+      "revId": "f39a2c30d5eef5756db02a9f596cf16f95feff56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83ccbcaa_8818b5f9",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-03-26T00:36:09Z",
       "side": 1,
       "message": "Perhaps it would be better to do like LogCustomEvent and consume the serialized_proto?",
+      "range": {
+        "startLine": 433,
+        "startChar": 16,
+        "endLine": 433,
+        "endChar": 36
+      },
+      "revId": "f39a2c30d5eef5756db02a9f596cf16f95feff56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "884dc3d5_791464e0",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-03-31T00:02:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83ccbcaa_8818b5f9",
       "range": {
         "startLine": 433,
         "startChar": 16,
