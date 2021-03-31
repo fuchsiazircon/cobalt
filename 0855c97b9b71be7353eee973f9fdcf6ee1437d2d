@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3aad0485_75e5a829",
+        "filename": "src/public/cobalt_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-03-31T20:11:39Z",
+      "side": 1,
+      "message": "You may need to do SystemProfile::BuildType build_type",
+      "parentUuid": "97f8b011_1b1913fc",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 75
+      },
+      "revId": "0855c97b9b71be7353eee973f9fdcf6ee1437d2d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3d23bb0_51147d61",
         "filename": "src/system_data/system_data.cc",
         "patchSetId": 2
