@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b48cd588_00f8d3c7",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-04-01T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f6db9e6_74affc65",
+      "range": {
+        "startLine": 175,
+        "startChar": 54,
+        "endLine": 175,
+        "endChar": 63
+      },
+      "revId": "b792d7cea2b442782655f8f4723ce9735af2e4bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48ba9aca_d3ecd574",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-18T22:46:08Z",
       "side": 1,
       "message": "Other places you have added the comment:\n\n\u003e Cannot cause a loop, since TrackDiskUsage is locally aggregated, and is sent at most once per hour.\n\nCan you include a comment somewhere here warning future developers that only Cobalt 1.1 metrics can be used in this method?",
+      "range": {
+        "startLine": 180,
+        "startChar": 36,
+        "endLine": 180,
+        "endChar": 55
+      },
+      "revId": "b792d7cea2b442782655f8f4723ce9735af2e4bd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8e2476_a814bba6",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-04-01T21:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ba9aca_d3ecd574",
       "range": {
         "startLine": 180,
         "startChar": 36,
