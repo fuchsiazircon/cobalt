@@ -22,6 +22,30 @@
       },
       "revId": "fcf485952d2af1282238e953d766e8ddb37ef449",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "755ddcdb_0179b680",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-04-06T17:56:38Z",
+      "side": 1,
+      "message": "Good idea, I\u0027ve added a comment.",
+      "parentUuid": "1e90bc21_de44c11e",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 3
+      },
+      "revId": "fcf485952d2af1282238e953d766e8ddb37ef449",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
