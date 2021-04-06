@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33cc6ea_6aa2bd65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-04-06T17:57:39Z",
+      "side": 1,
+      "message": "Thanks Jared! LGTM.",
+      "revId": "613eab589bd14f6f514d95dafa40d235ab49d35d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
