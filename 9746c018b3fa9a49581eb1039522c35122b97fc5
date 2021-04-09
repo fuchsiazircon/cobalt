@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1e38b7_b9a13f65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 52734
+      },
+      "writtenOn": "2021-04-09T17:41:15Z",
+      "side": 1,
+      "message": "related cls: https://critique-ng.corp.google.com/cl/367658380",
+      "revId": "9746c018b3fa9a49581eb1039522c35122b97fc5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
