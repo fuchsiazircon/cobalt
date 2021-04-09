@@ -54,6 +54,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc09f689_2e45442a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-04-09T22:11:39Z",
+      "side": 1,
+      "message": "I ran this on my local device, and there was no apparent looping or deadlocks. The metrics update shortly after any other metrics are logged, and but quickly stops.",
+      "parentUuid": "4953cdaa_c63aa405",
+      "revId": "a2e44219e7ec9570c1549afba4af499d3a199574",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "791ebccf_6f2e28d1",
