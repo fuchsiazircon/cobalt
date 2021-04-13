@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf2f08c_c6918267",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-04-13T18:27:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the implications of calling this in GenerateAggregatedObservations are and would rather Zach figure it out.",
+      "revId": "ef14584c9ea251da73d21155fe8fbf61a349d618",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
