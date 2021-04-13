@@ -444,4 +444,9 @@ void FileObservationStore::DeleteData() {
   }
 }
 
+void FileObservationStore::ReleaseData() {
+  auto fields = protected_fields_.lock();
+  FinalizeActiveFile(&fields);
+}
+
 }  // namespace cobalt::observation_store

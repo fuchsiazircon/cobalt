@@ -151,4 +151,6 @@ void MemoryObservationStore::DeleteData() {
   finalized_envelopes_size_ = 0;
 }
 
+void MemoryObservationStore::ReleaseData() {}
+
 }  // namespace cobalt::observation_store

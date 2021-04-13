@@ -219,6 +219,9 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // to Size() or TakeNextEnvelopeHolder() will return 0 and nullptr respectively.
   virtual void DeleteData() = 0;
 
+  // ReleaseData releases all locked resources.
+  virtual void ReleaseData() = 0;
+
  protected:
   // NOLINTNEXTLINE misc-non-private-member-variables-in-classes
   const size_t max_bytes_per_observation_;
