@@ -240,6 +240,7 @@ logger::Status CobaltService::GenerateAggregatedObservations() {
     return logger::kOther;
   }
 
+  observation_store_->ReleaseData();
   return logger::kOK;
 }
 
