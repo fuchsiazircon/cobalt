@@ -14,13 +14,18 @@
 #include "src/lib/util/datetime_util.h"
 #include "src/lib/util/testing/test_with_files.h"
 #include "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.h"
+#include "src/local_aggregation_1_1/backfill_manager.h"
 #include "src/local_aggregation_1_1/local_aggregate_storage/immediate_local_aggregate_storage.h"
 #include "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h"
 #include "src/local_aggregation_1_1/local_aggregation.pb.h"
 #include "src/local_aggregation_1_1/testing/test_registry.cb.h"
+#include "src/logger/internal_metrics_config.cb.h"
 #include "src/logger/observation_writer.h"
 #include "src/logger/privacy_encoder.h"
 #include "src/logger/project_context_factory.h"
+#include "src/logger/status.h"
+#include "src/logger/types.h"
+#include "src/observation_store/file_observation_store.h"
 #include "src/observation_store/observation_store.h"
 #include "src/observation_store/observation_store_internal.pb.h"
 #include "src/pb/metadata_builder.h"
@@ -120,7 +125,9 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
     return observation_generator_->GenerateObservationsOnce(utc, local);
   }
 
- private:
+  friend class BasicLogger;
+
+ protected:
   system_data::FakeSystemData system_data_;
 
   std::unique_ptr<MetadataBuilder> metadata_builder_;
@@ -281,6 +288,111 @@ TEST_F(ObservationGeneratorTest, GeneratesPrivateObservations) {
   EXPECT_EQ(observations.size(), kNumPrivateObs);
   for (const auto& obs : observations) {
     EXPECT_EQ(obs.random_id().size(), kRandomIdSize);
+  }
+}
+
+class BasicLogger : public logger::LoggerInterface {
+ public:
+  explicit BasicLogger(ObservationGeneratorTest* test) : test_(test) {}
+
+  logger::Status LogEvent(uint32_t /* metric_id */, uint32_t /* event_code */) override {
+    return logger::Status::kOK;
+  }
+  logger::Status LogEventCount(uint32_t /* metric_id */,
+                               const std::vector<uint32_t>& /* event_codes */,
+                               const std::string& /* component */,
+                               int64_t /* period_duration_micros */,
+                               uint32_t /* count */) override {
+    return logger::Status::kOK;
+  }
+  logger::Status LogElapsedTime(uint32_t /* metric_id */,
+                                const std::vector<uint32_t>& /* event_codes */,
+                                const std::string& /* component */,
+                                int64_t /* elapsed_micros */) override {
+    return logger::Status::kOK;
+  }
+  logger::Status LogFrameRate(uint32_t /* metric_id */,
+                              const std::vector<uint32_t>& /* event_codes */,
+                              const std::string& /* component */, float /* fps */) override {
+    return logger::Status::kOK;
+  }
+  logger::Status LogMemoryUsage(uint32_t /* metric_id */,
+                                const std::vector<uint32_t>& /* event_codes */,
+                                const std::string& /* component */, int64_t /* bytes */) override {
+    return logger::Status::kOK;
+  }
+  logger::Status LogIntHistogram(uint32_t /* metric_id */,
+                                 const std::vector<uint32_t>& /* event_codes */,
+                                 const std::string& /* component */,
+                                 logger::HistogramPtr /* histogram */) override {
+    return logger::Status::kOK;
+  }
+  logger::Status LogOccurrence(uint32_t /* metric_id */, uint64_t /* count */,
+                               const std::vector<uint32_t>& /* event_codes */) override {
+    return logger::Status::kOK;
+  }
+  logger::Status LogIntegerHistogram(uint32_t /* metric_id */, logger::HistogramPtr /* histogram */,
+                                     const std::vector<uint32_t>& /* event_codes */) override {
+    return logger::Status::kOK;
+  }
+  logger::Status LogString(uint32_t /* metric_id */, const std::string& /* string_value */,
+                           const std::vector<uint32_t>& /* event_codes */) override {
+    return logger::Status::kOK;
+  }
+  logger::Status LogCustomEvent(uint32_t /* metric_id */,
+                                logger::EventValuesPtr /* event_values */) override {
+    return logger::Status::kOK;
+  }
+  logger::Status LogSerializedCustomEvent(
+      uint32_t /* metric_id */, std::unique_ptr<std::string> /* serialized_proto */) override {
+    return logger::Status::kOK;
+  }
+  void RecordLoggerCall(
+      logger::PerProjectLoggerCallsMadeMetricDimensionLoggerMethod /* method */) override {}
+  void PauseInternalLogging() override {}
+  void ResumeInternalLogging() override {}
+
+  logger::Status LogInteger(uint32_t /* metric_id */, int64_t /* value */,
+                            const std::vector<uint32_t>& /* event_codes */) override {
+    // Lock the aggregate store to simulate actually performing log.
+    test_->aggregate_storage_->GetMetricAggregate(1, 1, 1);
+    return logger::Status::kOK;
+  }
+
+ private:
+  ObservationGeneratorTest* test_;
+};
+
+TEST_F(ObservationGeneratorTest, DoesNotDeadlock) {
+  aggregate_storage_ =
+      LocalAggregateStorage::New(LocalAggregateStorage::StorageStrategy::Delayed, test_folder(),
+                                 fs(), project_context_factory_.get());
+  observation_store::FileObservationStore obs_store(10000, 10000, 10000, fs(),
+                                                    test_folder() + "/obs_store");
+  BasicLogger logger(this);
+  obs_store.ResetInternalMetrics(&logger);
+
+  const uint32_t kMaxHourId = 101;
+
+  {
+    MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricMetricId);
+    ReportAggregate* report =
+        &(*aggregate.aggregate()
+               ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
+    for (uint32_t i = 1; i <= kMaxHourId; i += 2) {
+      (*report->mutable_hourly()->mutable_by_hour_id())[i]
+          .add_by_event_code()
+          ->mutable_data()
+          ->set_count(i * 100);
+    }
+    ASSERT_TRUE(aggregate.Save().ok());
+  }
+
+  logger::ObservationWriter observation_writer(&obs_store, nullptr);
+  ConstructObservationGenerator(&observation_writer, std::make_unique<FakePrivacyEncoder>(false));
+
+  for (uint32_t i = 1; i <= kMaxHourId; i += 4) {
+    GenerateObservationsOnce(TimeInfo::FromHourId(i), TimeInfo::FromHourId(i));
   }
 }
 
