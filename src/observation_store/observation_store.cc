@@ -75,4 +75,13 @@ void ObservationStore::Disable(bool is_disabled) {
   is_disabled_ = is_disabled;
 }
 
+ObservationStore::StoreStatus ObservationStore::StoreObservation(
+    std::unique_ptr<StoredObservation> observation, std::unique_ptr<ObservationMetadata> metadata) {
+  if (IsDisabled()) {
+    return kOk;
+  }
+
+  return writer_->StoreObservation(std::move(observation), std::move(metadata));
+}
+
 }  // namespace cobalt::observation_store

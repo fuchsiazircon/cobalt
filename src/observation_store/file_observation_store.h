@@ -24,6 +24,8 @@
 
 namespace cobalt::observation_store {
 
+// class FileObservationStoreWriter : public ObservationStoreWriterInterface { };
+
 // FileObservationStore is an implementation of ObservationStore that persists
 // observations to a file system.
 //

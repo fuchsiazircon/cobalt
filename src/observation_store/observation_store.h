@@ -165,7 +165,7 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // N.B. If the store has been disabled (IsDisabled() returns true) this method will always return
   // kOk, even though the observation has not been stored.
   StoreStatus StoreObservation(std::unique_ptr<StoredObservation> observation,
-                               std::unique_ptr<ObservationMetadata> metadata) override = 0;
+                               std::unique_ptr<ObservationMetadata> metadata) override;
 
   // Returns the next EnvelopeHolder from the list of EnvelopeHolders in the
   // store. If there are no more EnvelopeHolders available, this will return
@@ -233,6 +233,7 @@ class ObservationStore : public ObservationStoreWriterInterface {
 
  private:
   bool is_disabled_ = false;
+  std::unique_ptr<ObservationStoreWriterInterface> writer_;
 };
 
 }  // namespace observation_store
