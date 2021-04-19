@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052d8d23_152ae2fd",
+        "filename": "src/algorithms/rappor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-04-19T17:16:02Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be wrapped in is_fuchsia_tree, we have the same build config rule in this repo. For example: https://fuchsia.googlesource.com/cobalt/+/master/src/lib/util/BUILD.gn#41",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 11
+      },
+      "revId": "c7ed3cab23ef2b89943152bf915d60999200dc26",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
