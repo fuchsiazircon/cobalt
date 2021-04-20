@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87dde88e_918ca09e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-04-20T21:59:42Z",
+      "side": 1,
+      "message": "I\u0027ve modified the size tracking in observation store to not track metric every time an observation is added to the store. Instead, we track the size each time an EnvelopeHolder is taken out of the store, and each time an EnvelopeHolder is deleted. With this change, we no longer time out the cobalt_testapp_no_network test.",
+      "revId": "49a70a6be0909044f6a439c61af8b637d56f797d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
