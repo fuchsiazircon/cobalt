@@ -16,6 +16,24 @@
       "message": "I\u0027ve modified the size tracking in observation store to not track metric every time an observation is added to the store. Instead, we track the size each time an EnvelopeHolder is taken out of the store, and each time an EnvelopeHolder is deleted. With this change, we no longer time out the cobalt_testapp_no_network test.",
       "revId": "49a70a6be0909044f6a439c61af8b637d56f797d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d4b14b_695d3742",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-04-21T16:58:12Z",
+      "side": 1,
+      "message": "Were the only changes from the previous CL made in the file_observation_store.cc?\n\nHow did you determine that it was the adding to the store that caused the timeouts? Was there a deadlock or infinite loop there? Why didn\u0027t this get caught in previous testing?\n\nI assume from this comment that you tested this in the Fuchsia tree by running cobalt_testapp_no_network. Can you also test the roll into our internal repo to make sure that the tests that timed out there now work with this updated change?",
+      "parentUuid": "87dde88e_918ca09e",
+      "revId": "49a70a6be0909044f6a439c61af8b637d56f797d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
