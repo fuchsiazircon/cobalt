@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure what the implications of calling this in GenerateAggregatedObservations are and would rather Zach figure it out.",
       "revId": "ef14584c9ea251da73d21155fe8fbf61a349d618",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64da56a2_731e19cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-04-21T18:29:55Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be called in GenerateAggregatedObservations. If we can\u0027t figure out why in_progress files can\u0027t be deleted, then we should at least call this method directly in Android to make it clear that something special is happening to support that platform.",
+      "parentUuid": "ddf2f08c_c6918267",
+      "revId": "ef14584c9ea251da73d21155fe8fbf61a349d618",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
