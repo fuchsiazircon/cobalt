@@ -70,6 +70,24 @@
       "parentUuid": "ce04eb0e_01b205c0",
       "revId": "49a70a6be0909044f6a439c61af8b637d56f797d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cae6ca1_3db9a81e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-04-26T21:16:39Z",
+      "side": 1,
+      "message": "I\u0027ve tracked down the root cause, and added a test to detect it.",
+      "parentUuid": "6c932b8c_5eb3ec93",
+      "revId": "49a70a6be0909044f6a439c61af8b637d56f797d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
