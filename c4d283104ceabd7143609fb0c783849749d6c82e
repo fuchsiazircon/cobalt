@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd931704_183b94d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-04-30T00:50:51Z",
+      "side": 1,
+      "message": "Why use the specific 3.8 instead of just 3?\n\nWill this break when we are forced to roll to 3.9, as we seem to soon be?\n\nhttps://groups.google.com/a/google.com/d/msgid/fuchsia-smart-products-developers/CA%2BBKUdkr0S2-JBh%3DBmYNm4aymBs5RpKcp3Gb05ZOEV5Du-eo_A%40mail.gmail.com?utm_medium\u003demail\u0026utm_source\u003dfooter",
+      "revId": "c4d283104ceabd7143609fb0c783849749d6c82e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
