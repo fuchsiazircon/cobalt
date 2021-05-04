@@ -452,6 +452,17 @@ func getCountMinSketchDimensionsForReport(report *config.ReportDefinition) (numC
 	return numCellsPerHash, numHashes, nil
 }
 
+func (calc *PrivacyEncodingParamsCalculator) GetStringSketchParameters(report *config.ReportDefinition) (params *config.StringSketchParameters, err error) {
+	numCellsPerHash, numHashes, err := getCountMinSketchDimensionsForReport(report)
+	if err != nil {
+		return nil, err
+	}
+
+	params.NumCellsPerHash = uint32(numCellsPerHash)
+	params.NumHashes = uint32(numHashes)
+	return params, nil
+}
+
 // Returns the paramsMapKey{e, p, s} with the following properties:
 // - |e| is the greatest mapped epsilon value which is *less than or equal* to |epsilon|
 // - |p| is the greatest mapped population value which is *less than or equal to* |population|

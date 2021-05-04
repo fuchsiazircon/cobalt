@@ -60,5 +60,10 @@ func populateParamsForReport(calc *privacy.PrivacyEncodingParamsCalculator, metr
 	report.ProbBitFlip = params.ProbBitFlip
 	report.NumIndexPoints = params.NumIndexPoints
 
-	return nil
+	return populateParamsForStringReport(calc, report)
+}
+
+func populateParamsForStringReport(calc *privacy.PrivacyEncodingParamsCalculator, report *config.ReportDefinition) (err error) {
+	report.StringSketchParams, err = calc.GetStringSketchParameters(report)
+	return err
 }
