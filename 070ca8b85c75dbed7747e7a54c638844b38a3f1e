@@ -16,6 +16,69 @@
       "message": "ptal\n\nI think I fixed the CQ errors.",
       "revId": "070ca8b85c75dbed7747e7a54c638844b38a3f1e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d377acc_032ffee0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-05-04T21:59:51Z",
+      "side": 1,
+      "message": "Hey Alex, unfortunately one of the server-side tests uses the hard-coded values and is going to break if they don\u0027t match the output of the privacy encoder\u0027s GetNumCountMinHashes() and GetNumCountMinCellsPerHash(). How about moving the changes to those functions into a separate CL? Once you submit the other changes here, I can change that test to read the values from a ReportDefinition instead.",
+      "revId": "070ca8b85c75dbed7747e7a54c638844b38a3f1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fddb246a_a0d5bbab",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-05-04T21:59:51Z",
+      "side": 1,
+      "message": "What do you think about using signed ints for these? The server-side proto uses int64s for both.",
+      "range": {
+        "startLine": 968,
+        "startChar": 2,
+        "endLine": 968,
+        "endChar": 8
+      },
+      "revId": "070ca8b85c75dbed7747e7a54c638844b38a3f1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e235c1_4a1ecc2d",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-05-04T21:59:51Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 970,
+        "startChar": 25,
+        "endLine": 970,
+        "endChar": 28
+      },
+      "revId": "070ca8b85c75dbed7747e7a54c638844b38a3f1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
