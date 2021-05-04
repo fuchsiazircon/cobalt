@@ -12,10 +12,6 @@
 namespace cobalt::logger {
 namespace {
 
-// The dimensions of a CountMin sketch for a report of type StringCounts.
-const size_t kNumCountMinCellsPerHash = 10;
-const size_t kNumCountMinHashes = 5;
-
 // Returns the number of histogram buckets associated to an IntegerBuckets, including the underflow
 // and overflow buckets.
 lib::statusor::StatusOr<uint32_t> GetNumIntegerBuckets(const IntegerBuckets &int_buckets) {
@@ -139,7 +135,7 @@ lib::statusor::StatusOr<size_t> PrivacyEncoder::GetNumCountMinCellsPerHash(
   if (report_def.report_type() != ReportDefinition::STRING_COUNTS) {
     return util::Status(util::INVALID_ARGUMENT, "report must have type StringCounts");
   }
-  return kNumCountMinCellsPerHash;
+  return report_def.string_sketch_params().num_cells_per_hash();
 }
 
 lib::statusor::StatusOr<size_t> PrivacyEncoder::GetNumCountMinHashes(
@@ -147,7 +143,7 @@ lib::statusor::StatusOr<size_t> PrivacyEncoder::GetNumCountMinHashes(
   if (report_def.report_type() != ReportDefinition::STRING_COUNTS) {
     return util::Status(util::INVALID_ARGUMENT, "report must have type StringCounts");
   }
-  return kNumCountMinHashes;
+  return report_def.string_sketch_params().num_hashes();
 }
 
 lib::statusor::StatusOr<std::vector<uint64_t>> PrivacyEncoder::PrepareIndexVector(

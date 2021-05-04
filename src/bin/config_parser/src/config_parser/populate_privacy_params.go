@@ -59,6 +59,8 @@ func populateParamsForReport(calc *privacy.PrivacyEncodingParamsCalculator, metr
 
 	report.ProbBitFlip = params.ProbBitFlip
 	report.NumIndexPoints = params.NumIndexPoints
+	report.StringSketchParams.NumCellsPerHash = 10
+	report.StringSketchParams.NumHashes = 5
 
 	return nil
 }
