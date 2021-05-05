@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a4b99e_b079b6d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-05-05T18:13:48Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t ask this on the previous CL. Is there any way for the OWNERS list in the cobalt repo to be the source of truth, rather than the OWNERS file in fuchsia/src/cobalt?",
+      "revId": "c0a4648128128473d01089bff8bcccb182662c03",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
