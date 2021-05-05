@@ -216,6 +216,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6769c25_d432e93a",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-05-05T18:25:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure there\u0027s a perfect solution here, but especially since this field isn\u0027t set by users, I\u0027ll vote in favor of signed ints. I\u0027m a little worried about differences in signedness between ints in this file and on the server, and it\u0027s easier to prevent than to fix.",
+      "parentUuid": "8495a337_b067fced",
+      "range": {
+        "startLine": 968,
+        "startChar": 2,
+        "endLine": 968,
+        "endChar": 8
+      },
+      "revId": "070ca8b85c75dbed7747e7a54c638844b38a3f1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49e235c1_4a1ecc2d",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 3
