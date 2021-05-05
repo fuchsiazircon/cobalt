@@ -16,6 +16,24 @@
       "message": "Why use the specific 3.8 instead of just 3?\n\nWill this break when we are forced to roll to 3.9, as we seem to soon be?\n\nhttps://groups.google.com/a/google.com/d/msgid/fuchsia-smart-products-developers/CA%2BBKUdkr0S2-JBh%3DBmYNm4aymBs5RpKcp3Gb05ZOEV5Du-eo_A%40mail.gmail.com?utm_medium\u003demail\u0026utm_source\u003dfooter",
       "revId": "c4d283104ceabd7143609fb0c783849749d6c82e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5685dc8_e2b6316a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-05-05T17:37:01Z",
+      "side": 1,
+      "message": "I was copying what was done in the Fuchsia tree. All their scripts refer to python3.8 specifically. \n\nI don\u0027t see why using python3 instead should be a problem.",
+      "parentUuid": "bd931704_183b94d1",
+      "revId": "c4d283104ceabd7143609fb0c783849749d6c82e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
