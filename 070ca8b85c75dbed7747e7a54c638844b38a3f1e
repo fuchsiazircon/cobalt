@@ -192,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8495a337_b067fced",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-05-05T18:12:20Z",
+      "side": 1,
+      "message": "I just checked and it looks like every signed integer in this file has valid negative values. I\u0027m leaning on the side of sticking with uint32 for the sake of consistency in what is arguably an interface. However, I could go either way, so if you think the C++ style guide is more persuasive than the consistency argument, then I\u0027ll happily switch to signed integers.",
+      "parentUuid": "8076ab77_cfbebff1",
+      "range": {
+        "startLine": 968,
+        "startChar": 2,
+        "endLine": 968,
+        "endChar": 8
+      },
+      "revId": "070ca8b85c75dbed7747e7a54c638844b38a3f1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49e235c1_4a1ecc2d",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 3
