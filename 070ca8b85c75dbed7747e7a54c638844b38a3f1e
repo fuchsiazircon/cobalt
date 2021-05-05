@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f660110_dc978ea1",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-05-05T16:38:07Z",
+      "side": 1,
+      "message": "That\u0027s a good question. In the past, report generators needed only a few fields from the ReportDefinition and MetricDefinition and those fields were copied into a separate proto (I guess to avoid passing a lot of extraneous information around). At this point, it might make sense to pass the full Metric+ReportDefinitions to the report generators.",
+      "parentUuid": "311ee700_7d727553",
+      "range": {
+        "startLine": 968,
+        "startChar": 2,
+        "endLine": 968,
+        "endChar": 8
+      },
+      "revId": "070ca8b85c75dbed7747e7a54c638844b38a3f1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49e235c1_4a1ecc2d",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 3
