@@ -34,6 +34,24 @@
       "parentUuid": "87a4b99e_b079b6d1",
       "revId": "c0a4648128128473d01089bff8bcccb182662c03",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3c0eb5_b7b1b834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-05-05T18:18:35Z",
+      "side": 1,
+      "message": "Let\u0027s just go ahead with using /src/cobalt/OWNERS. We can always change it later if we decide we really would rather have //third_party/cobalt/OWNERS be the source of truth.",
+      "parentUuid": "ad69c839_267a8830",
+      "revId": "c0a4648128128473d01089bff8bcccb182662c03",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
