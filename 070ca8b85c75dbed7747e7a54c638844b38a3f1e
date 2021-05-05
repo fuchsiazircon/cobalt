@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22fc9d55_1b117871",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-05-05T17:19:23Z",
+      "side": 1,
+      "message": "Sure. Can you send me a link to that test?",
+      "parentUuid": "8d377acc_032ffee0",
+      "revId": "070ca8b85c75dbed7747e7a54c638844b38a3f1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fddb246a_a0d5bbab",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 3
@@ -108,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4049a7c5_23c7c24f",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-05-05T17:19:23Z",
+      "side": 1,
+      "message": "What\u0027s the rational behind using signed int?",
+      "parentUuid": "fddb246a_a0d5bbab",
+      "range": {
+        "startLine": 968,
+        "startChar": 2,
+        "endLine": 968,
+        "endChar": 8
+      },
+      "revId": "070ca8b85c75dbed7747e7a54c638844b38a3f1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49e235c1_4a1ecc2d",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 3
@@ -119,6 +161,30 @@
       "writtenOn": "2021-05-04T21:59:51Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 970,
+        "startChar": 25,
+        "endLine": 970,
+        "endChar": 28
+      },
+      "revId": "070ca8b85c75dbed7747e7a54c638844b38a3f1e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d524b2e4_ee33df74",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-05-05T17:19:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49e235c1_4a1ecc2d",
       "range": {
         "startLine": 970,
         "startChar": 25,
