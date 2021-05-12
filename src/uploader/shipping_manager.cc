@@ -85,6 +85,7 @@ void ShippingManager::Start() {
 }
 
 void ShippingManager::NotifyObservationsAdded() {
+  LOG(INFO) << "Locking protected_fields_ in NotifyObservationsAdded";
   auto locked = protected_fields_.lock();
 
   if (locked->observation_store->IsAlmostFull()) {
@@ -100,6 +101,7 @@ void ShippingManager::NotifyObservationsAdded() {
     locked->idle = false;
     locked->add_observation_notifier.notify_all();
   }
+  LOG(INFO) << "Done with NotifyObservationsAdded";
 }
 
 // The caller must hold a lock on mutex_.
@@ -316,7 +318,9 @@ void ShippingManager::SendAllEnvelopes() {
   size_t failures_without_success = 0;
   // Loop through all envelopes in the ObservationStore.
   while (true) {
+    LOG(INFO) << "Taking next envelope holder in SendAllEnvelopes";
     auto holder = protected_fields_.lock()->observation_store->TakeNextEnvelopeHolder();
+    LOG(INFO) << "NextEnvelopeHolder taken";
     if (holder == nullptr) {
       // No more envelopes in the store, we can exit the loop.
       break;

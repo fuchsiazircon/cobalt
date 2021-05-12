@@ -11,7 +11,9 @@
 #include "src/lib/util/file_system.h"
 #include "src/lib/util/status.h"
 #include "src/local_aggregation_1_1/local_aggregation.pb.h"
+#include "src/logger/logger_interface.h"
 #include "src/logger/project_context_factory.h"
+#include "src/logging.h"
 
 namespace cobalt::local_aggregation {
 
@@ -42,7 +44,9 @@ class LocalAggregateStorage {
           metric_id_(metric_id),
           aggregate_(aggregate),
           self_(self),
-          lock_(mutex) {}
+          lock_(mutex) {
+      LOG(INFO) << "Made MetricAggregateRef with mutex";
+    }
 
     MetricAggregateRef(uint32_t customer_id, uint32_t project_id, uint32_t metric_id,
                        MetricAggregate *aggregate, LocalAggregateStorage *self,
@@ -52,7 +56,13 @@ class LocalAggregateStorage {
           metric_id_(metric_id),
           aggregate_(aggregate),
           self_(self),
-          lock_(std::move(mutex_lock)) {}
+          lock_(std::move(mutex_lock)) {
+      LOG(INFO) << "Made MetricAggregateRef with mutex_lock";
+    }
+
+    MetricAggregateRef(MetricAggregateRef &&) = default;
+
+    ~MetricAggregateRef() { LOG(INFO) << "Dropping MetricAggregateRef"; }
 
     // Returns the pointer to the contained MetricAggregate
     MetricAggregate *aggregate() { return aggregate_; }
@@ -90,6 +100,8 @@ class LocalAggregateStorage {
   // When DeleteData is called, all aggregated data should be deleted and written to disk
   // immediately.
   virtual void DeleteData() = 0;
+
+  virtual void ResetInternalMetrics(logger::LoggerInterface *internal_logger) = 0;
 
   virtual ~LocalAggregateStorage() = default;
 

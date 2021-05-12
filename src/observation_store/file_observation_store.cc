@@ -9,6 +9,8 @@
 #include <regex>
 #include <utility>
 
+#include "src/logger/internal_metrics.h"
+#include "src/logger/internal_metrics_config.cb.h"
 #include "src/logger/logger_interface.h"
 #include "src/logging.h"
 #include "src/observation_store/observation_store_internal.pb.h"
@@ -84,9 +86,11 @@ ObservationStore::StoreStatus FileObservationStore::StoreObservation(
   TRACE_DURATION("cobalt_core", "FileObservationStore::StoreObservation");
   auto fields = protected_fields_.lock();
 
+  LOG(INFO) << "Doing BytesStored";
   size_t obs_size = observation->ByteSizeLong();
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Attempted,
                                  obs_size, metadata->customer_id(), metadata->project_id());
+  LOG(INFO) << "BytesStored Done";
 
   auto active_file = GetActiveFile(&fields);
   if (active_file == nullptr) {
@@ -127,7 +131,7 @@ ObservationStore::StoreStatus FileObservationStore::StoreObservation(
     fields->metadata_written = true;
     fields->last_written_metadata = metadata_str;
   }
-
+  LOG(INFO) << "Writing data to disk";
   FileObservationStoreRecord stored_message;
   if (observation->has_encrypted()) {
     stored_message.mutable_encrypted_observation()->Swap(observation->mutable_encrypted());
@@ -156,8 +160,15 @@ ObservationStore::StoreStatus FileObservationStore::StoreObservation(
                        .project_id = metadata->project_id(),
                        .metric_id = metadata->metric_id(),
                        .report_id = report_id}]++;
+  LOG(INFO) << "Reporting BytesStored";
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Succeeded,
                                  obs_size, metadata->customer_id(), metadata->project_id());
+  // Cannot cause a loop, since AsyncTrackDiskUsage doesn't actually do anything.
+  internal_metrics_->AsyncTrackDiskUsage(logger::InternalMetrics::StorageClass::ObservationStore,
+                                         static_cast<int64_t>(estimated_new_byte_count),
+                                         static_cast<int64_t>(max_bytes_total_));
+  LOG(INFO) << "BytesStored is donezo";
+
   return kOk;
 }
 
@@ -330,6 +341,7 @@ FileObservationStore::FileEnvelopeHolder::~FileEnvelopeHolder() {
     fields->finalized_bytes -= fs_->FileSize(FullPath(file_name)).ConsumeValueOr(0);
     fs_->Delete(FullPath(file_name));
   }
+  fields.unlock();
 }
 
 void FileObservationStore::FileEnvelopeHolder::MergeWith(

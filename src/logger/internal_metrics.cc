@@ -8,6 +8,7 @@
 #include <string>
 #include <utility>
 
+#include "src/logger/internal_metrics_config.cb.h"
 #include "src/logging.h"
 
 namespace cobalt::logger {
@@ -168,6 +169,54 @@ void InternalMetricsImpl::SetSoftwareDistributionInfoCalled(
                "status="
             << status;
   }
-}  // namespace cobalt::logger
+}
+
+void InternalMetricsImpl::AsyncTrackDiskUsage(StorageClass storage_class, int64_t bytes,
+                                              int64_t max_bytes) {
+  if (paused_) {
+    return;
+  }
+
+  queued_track_disk_usage_.emplace(std::make_tuple(storage_class, bytes, max_bytes));
+}
+
+const float kPerMilleMultiplier = 1000.0;
+void InternalMetricsImpl::TrackDiskUsage(StorageClass storage_class, int64_t bytes,
+                                         int64_t max_bytes) {
+  LOG(INFO) << "Tracking disk usage " << storage_class << " <- " << bytes;
+  if (paused_) {
+    return;
+  }
+
+  LOG(INFO) << "Handling async track disk usages";
+  if (!queued_track_disk_usage_.empty()) {
+    auto [sc, b, mb] = queued_track_disk_usage_.front();
+    queued_track_disk_usage_.pop();
+
+    TrackDiskUsage(sc, b, mb);
+  }
+
+  LOG(INFO) << "Not paused, calling LogInteger";
+  // N.B. This method may only include Cobalt 1.1 metrics. Using Cobalt 1.0 metrics here have the
+  // potential to cause logging loops.
+  auto status = logger_->LogInteger(kStoreUsageMetricId, bytes, {storage_class});
+  if (status != kOK) {
+    VLOG(1) << "InternalMetricsImpl::TrackDiskUsage: LogInteger(disk_usage) returned status="
+            << status;
+  }
+  LOG(INFO) << "LogInteger done!";
+
+  if (max_bytes >= 0) {
+    LOG(INFO) << "Starting LogInteger for fullness";
+    auto fullness_per_mille = static_cast<uint32_t>(
+        (static_cast<float>(bytes) / static_cast<float>(max_bytes)) * kPerMilleMultiplier);
+    status = logger_->LogInteger(kStoreFullnessMetricId, fullness_per_mille, {storage_class});
+    if (status != kOK) {
+      VLOG(1) << "InternalMetricsImpl::TrackDiskUsage: LogInteger(disk_fullness) returned status="
+              << status;
+    }
+    LOG(INFO) << "LogInteger done";
+  }
+}
 
 }  // namespace cobalt::logger
