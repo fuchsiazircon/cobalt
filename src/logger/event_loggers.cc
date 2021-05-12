@@ -868,7 +868,9 @@ Status IntegerEventLogger::MaybeUpdateLocalAggregation(const ReportDefinition& r
     case ReportDefinition::FLEETWIDE_MEANS:
     case ReportDefinition::UNIQUE_DEVICE_NUMERIC_STATS:
     case ReportDefinition::HOURLY_VALUE_NUMERIC_STATS: {
+      LOG(INFO) << "Adding event to local_aggregation";
       const cobalt::util::Status status = local_aggregation()->AddEvent(event_record);
+      LOG(INFO) << "Event added!";
       if (!status.ok()) {
         LOG(ERROR) << "Error occurred while locally aggregating Integer event: "
                    << status.error_message();

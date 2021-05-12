@@ -36,12 +36,15 @@ util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record)
     return util::Status::OK;
   }
 
+  LOG(INFO) << "Getting metric aggregate";
   CB_ASSIGN_OR_RETURN(
       LocalAggregateStorage::MetricAggregateRef aggregate,
       aggregate_storage_->GetMetricAggregate(
           event_record.project_context()->project().customer_id(),
           event_record.project_context()->project().project_id(), event_record.metric()->id()));
+  LOG(INFO) << "Metric aggregate gotted";
 
+  LOG(INFO) << "Doing aggregation for reports";
   for (const auto &report : event_record.metric()->reports()) {
     auto procedure = AggregationProcedure::Get(*event_record.metric(), report);
     if (procedure) {
@@ -51,8 +54,12 @@ util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record)
       procedure->UpdateAggregate(event_record, &report_aggregate);
     }
   }
+  LOG(INFO) << "Aggregation done. Saving...";
 
-  return aggregate.Save();
+  auto ret = aggregate.Save();
+  LOG(INFO) << "Aggregate saved...";
+
+  return ret;
 }
 
 void LocalAggregation::Start(std::unique_ptr<util::SystemClockInterface> clock) {

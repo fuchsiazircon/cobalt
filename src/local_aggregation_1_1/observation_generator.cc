@@ -108,9 +108,11 @@ util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
 
     for (uint32_t metric_id : project->ListMetrics()) {
       const MetricDefinition* metric = project->GetMetric(metric_id);
+      LOG(INFO) << "Getting metric aggregate in GenerateObservationsOnce";
       CB_ASSIGN_OR_RETURN(
           LocalAggregateStorage::MetricAggregateRef aggregate,
           aggregate_storage_->GetMetricAggregate(customer_id, project_id, metric_id));
+      LOG(INFO) << "Metric Aggregate got in GenerateObservationsOnce";
       logger::MetricRef metric_ref = project->RefMetric(metric);
 
       util::TimeInfo end_time_info = utc;
@@ -119,15 +121,18 @@ util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
       }
 
       for (const ReportDefinition& report : metric->reports()) {
+        LOG(INFO) << "Looping through reports (" << report.report_name() << ")";
         std::unique_ptr<AggregationProcedure> procedure =
             AggregationProcedure::Get(*metric, report);
 
         if (procedure && aggregate.aggregate()->mutable_by_report_id()->count(report.id())) {
           ReportAggregate* report_aggregate =
               &aggregate.aggregate()->mutable_by_report_id()->at(report.id());
+          LOG(INFO) << "Calculating backfill!";
           for (util::TimeInfo time_info : backfill_manager_.CalculateBackfill(
                    procedure->GetLastTimeInfo(*report_aggregate), end_time_info,
                    metric->time_zone_policy(), procedure->IsDaily())) {
+            LOG(INFO) << "Doing backfill at " << time_info.hour_id << ".";
             CB_ASSIGN_OR_RETURN(std::unique_ptr<Observation> observation,
                                 procedure->GenerateObservation(time_info, report_aggregate));
 
@@ -153,13 +158,18 @@ util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
         }
       }
 
+      LOG(INFO) << "Saving aggregate in GenerateObservationsOnce";
       aggregate.Save();
+      LOG(INFO) << "About to drop metric aggregate";
     }
+    LOG(INFO) << "Done with project";
   }
+  LOG(INFO) << "Finished generating observations. Cleaning up";
 
   metadata_builder_->CleanupBefore(kOneDay * kBackfillManagerDays + kOneDay * WindowSize_MAX +
                                    kOneDay);
 
+  LOG(INFO) << "Cleanup done!";
   return util::Status::OK;
 }
 

@@ -470,7 +470,6 @@ Status Logger::Log(uint32_t metric_id, MetricDefinition::MetricType metric_type,
       return Status::kOther;
     }
   }
-
   return event_logger->Log(std::move(event_record), *now);
 }
 
