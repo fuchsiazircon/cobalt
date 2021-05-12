@@ -108,9 +108,11 @@ util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
 
     for (uint32_t metric_id : project->ListMetrics()) {
       const MetricDefinition* metric = project->GetMetric(metric_id);
+      LOG(INFO) << "Getting metric aggregate in GenerateObservationsOnce";
       CB_ASSIGN_OR_RETURN(
           LocalAggregateStorage::MetricAggregateRef aggregate,
           aggregate_storage_->GetMetricAggregate(customer_id, project_id, metric_id));
+      LOG(INFO) << "Metric Aggregate got in GenerateObservationsOnce";
       logger::MetricRef metric_ref = project->RefMetric(metric);
 
       util::TimeInfo end_time_info = utc;

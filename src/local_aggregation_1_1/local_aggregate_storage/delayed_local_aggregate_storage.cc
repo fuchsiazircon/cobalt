@@ -11,6 +11,7 @@
 #include "src/lib/util/file_system.h"
 #include "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h"
 #include "src/local_aggregation_1_1/local_aggregation.pb.h"
+#include "src/logger/internal_metrics.h"
 #include "src/logger/project_context.h"
 #include "src/logger/project_context_factory.h"
 #include "src/logging.h"
@@ -26,6 +27,7 @@ DelayedLocalAggregateStorage::DelayedLocalAggregateStorage(
     std::chrono::milliseconds writeback_frequency)
     : proto_store_(std::move(base_directory), fs),
       global_project_context_factory_(global_project_context_factory),
+      internal_metrics_(logger::InternalMetrics::NewWithLogger(nullptr)),
       writeback_frequency_(writeback_frequency) {
   ReadPersistentStore();
   DeleteOutdatedMetrics();
@@ -147,8 +149,25 @@ void DelayedLocalAggregateStorage::Run() {
       // Here, we unlock locked_state before attempting to acquire data_mutex_ so that this codepath
       // acquires the two locks in the same order, thus avoiding any potential of deadlock.
       locked_state.unlock();
+
+      // While everything is unlocked, track the current storage usage.
+      // This cannot cause an infinite loop, since we are already in the 'data_modified' state,
+      // which will be reset to false at the end of this block.
+      int64_t size;
+      {
+        // Take the data lock briefly so we can measure the size of aggregates_ without it being
+        // modified.
+        LOG(INFO) << "Taking data lock to check aggregate size";
+        std::scoped_lock<std::mutex> data_lock(data_mutex_);
+        size = static_cast<int64_t>(aggregates_.ByteSizeLong());
+      }
+      LOG(INFO) << "Tracking data before writing local aggregate storage to disk";
+      internal_metrics_->TrackDiskUsage(
+          logger::InternalMetrics::StorageClass::LocalAggregateStorage, size);
+
       // Lock the class so no new calls to GetMetricAggregate will return until the data has
       // written.
+      LOG(INFO) << "Trying to take the data lock to write data";
       std::scoped_lock<std::mutex> data_lock(data_mutex_);
       locked_state.lock();
 
@@ -181,7 +200,9 @@ bool DelayedLocalAggregateStorage::HasMetricAggregate(uint32_t customer_id, uint
 lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef>
 DelayedLocalAggregateStorage::GetMetricAggregate(uint32_t customer_id, uint32_t project_id,
                                                  uint32_t metric_id) {
+  LOG(INFO) << "Trying to take data lock in GetMetricAggregate";
   std::unique_lock<std::mutex> data_lock(data_mutex_);
+  LOG(INFO) << "Data lock taken in GetMetricAggregate";
 
   if (HasMetricAggregate(customer_id, project_id, metric_id)) {
     return MetricAggregateRef(customer_id, project_id, metric_id,
