@@ -393,6 +393,7 @@ Status Logger::LogInteger(uint32_t metric_id, int64_t value,
   IntegerEvent* integer_event = event_record->event()->mutable_integer_event();
   CopyEventCodes(event_codes, integer_event);
   integer_event->set_value(value);
+  LOG(INFO) << "Calling down to Log()";
   return Log(metric_id, MetricDefinition::INTEGER, std::move(event_record));
 }
 
@@ -470,7 +471,7 @@ Status Logger::Log(uint32_t metric_id, MetricDefinition::MetricType metric_type,
       return Status::kOther;
     }
   }
-
+  LOG(INFO) << "Calling down to event_logger->Log";
   return event_logger->Log(std::move(event_record), *now);
 }
 
