@@ -130,7 +130,6 @@ util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
                    metric->time_zone_policy(), procedure->IsDaily())) {
             CB_ASSIGN_OR_RETURN(std::unique_ptr<Observation> observation,
                                 procedure->GenerateObservation(time_info, report_aggregate));
-
             CB_ASSIGN_OR_RETURN(std::vector<std::unique_ptr<Observation>> observations,
                                 privacy_encoder_->MaybeMakePrivateObservations(
                                     std::move(observation), *metric, report));
@@ -147,7 +146,6 @@ util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
                                     absl::StrCat("Unable to write observation: ", status));
               }
             }
-
             procedure->SetLastTimeInfo(report_aggregate, time_info);
           }
         }
