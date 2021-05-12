@@ -9,6 +9,7 @@
 #include <regex>
 #include <utility>
 
+#include "src/logger/internal_metrics_config.cb.h"
 #include "src/logger/logger_interface.h"
 #include "src/logging.h"
 #include "src/observation_store/observation_store_internal.pb.h"
@@ -84,9 +85,11 @@ ObservationStore::StoreStatus FileObservationStore::StoreObservation(
   TRACE_DURATION("cobalt_core", "FileObservationStore::StoreObservation");
   auto fields = protected_fields_.lock();
 
+  LOG(INFO) << "Doing BytesStored";
   size_t obs_size = observation->ByteSizeLong();
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Attempted,
                                  obs_size, metadata->customer_id(), metadata->project_id());
+  LOG(INFO) << "BytesStored Done";
 
   auto active_file = GetActiveFile(&fields);
   if (active_file == nullptr) {
@@ -127,7 +130,7 @@ ObservationStore::StoreStatus FileObservationStore::StoreObservation(
     fields->metadata_written = true;
     fields->last_written_metadata = metadata_str;
   }
-
+  LOG(INFO) << "Writing data to disk";
   FileObservationStoreRecord stored_message;
   if (observation->has_encrypted()) {
     stored_message.mutable_encrypted_observation()->Swap(observation->mutable_encrypted());
@@ -156,8 +159,11 @@ ObservationStore::StoreStatus FileObservationStore::StoreObservation(
                        .project_id = metadata->project_id(),
                        .metric_id = metadata->metric_id(),
                        .report_id = report_id}]++;
+  LOG(INFO) << "Reporting BytesStored";
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Succeeded,
                                  obs_size, metadata->customer_id(), metadata->project_id());
+  LOG(INFO) << "BytesStored is donezo";
+
   return kOk;
 }
 
@@ -274,6 +280,14 @@ StatusOr<std::string> FileObservationStore::GetOldestFinalizedFile(
 }
 
 std::unique_ptr<ObservationStore::EnvelopeHolder> FileObservationStore::TakeNextEnvelopeHolder() {
+  LOG(INFO) << "Tracking disk usage from TakeNextEnvelopeHolder()";
+  // Cannot cause a loop, since TrackDiskUsage is locally aggregated, and is sent at most once per
+  // hour.
+  internal_metrics_->TrackDiskUsage(logger::InternalMetrics::StorageClass::ObservationStore,
+                                    static_cast<int64_t>(Size()),
+                                    static_cast<int64_t>(max_bytes_total_));
+
+  LOG(INFO) << "Disk usage tracked from TakeNextEnvelopeHolder()";
   auto fields = protected_fields_.lock();
 
   auto oldest_file_name_or = GetOldestFinalizedFile(&fields);
@@ -330,6 +344,14 @@ FileObservationStore::FileEnvelopeHolder::~FileEnvelopeHolder() {
     fields->finalized_bytes -= fs_->FileSize(FullPath(file_name)).ConsumeValueOr(0);
     fs_->Delete(FullPath(file_name));
   }
+  fields.unlock();
+
+  LOG(INFO) << "Tracking disk usage from ~FileEnvelopeHolder()";
+  // Cannot cause a loop, since TrackDiskUsage is locally aggregated, and is sent at most once per
+  // hour.
+  store_->internal_metrics_->TrackDiskUsage(logger::InternalMetrics::StorageClass::ObservationStore,
+                                            static_cast<int64_t>(store_->Size()),
+                                            static_cast<int64_t>(store_->max_bytes_total_));
 }
 
 void FileObservationStore::FileEnvelopeHolder::MergeWith(

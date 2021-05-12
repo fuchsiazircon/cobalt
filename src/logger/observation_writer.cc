@@ -29,6 +29,7 @@ Status ObservationWriter::WriteObservation(const std::unique_ptr<Observation>& o
 
   AddRandomId(observation.get());
 
+  LOG(INFO) << "StoreObservation!!!!!";
   ObservationStore::StoreStatus store_status;
   if (observation_encrypter_) {
     auto encrypted_observation = std::make_unique<EncryptedMessage>();
@@ -48,6 +49,7 @@ Status ObservationWriter::WriteObservation(const std::unique_ptr<Observation>& o
                            << store_status;
     return kOther;
   }
+  LOG(INFO) << "NotifyObservationsAdded!!!";
   if (update_recipient_) {
     update_recipient_->NotifyObservationsAdded();
   }
