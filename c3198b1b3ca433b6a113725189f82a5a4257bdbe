@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a98fe2fd_1a0d4c58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-05-12T18:19:39Z",
+      "side": 1,
+      "message": "With the \u0027track data stored per class\u0027 change, the cobalt_testapp_no_network occasionally hangs. When it\u0027s reverted, it does not hang anymore. I\u0027m going to revert it again, and try once more to resolve the hanging issues.",
+      "revId": "c3198b1b3ca433b6a113725189f82a5a4257bdbe",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
