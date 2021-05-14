@@ -5,6 +5,7 @@ import (
 	"flag"
 	"fmt"
 	"privacy"
+	"time"
 )
 
 var privacyEncodingParamsFile = flag.String("privacy_encoding_params_file", "", "File containing precomputed privacy encoding parameters.")
@@ -48,6 +49,7 @@ func populateParamsForConfig(calc *privacy.PrivacyEncodingParamsCalculator, c *P
 }
 
 func populateParamsForReport(calc *privacy.PrivacyEncodingParamsCalculator, metric *config.MetricDefinition, report *config.ReportDefinition) (err error) {
+	time.Sleep(50 * time.Millisecond)
 	if report.PrivacyLevel <= config.ReportDefinition_NO_ADDED_PRIVACY {
 		return nil
 	}
