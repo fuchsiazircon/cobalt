@@ -101,6 +101,7 @@ func TestMakeJSONReport(t *testing.T) {
 	candidate_list := []string{"candidate1", "candidate2"}
 	system_profile := []config.SystemProfileField{config.SystemProfileField_OS, config.SystemProfileField_ARCH}
 	aggregation_percentile := uint32(80)
+	event_vector_buffer_max := uint64(10)
 
 	r := config.ReportDefinition{
 		ReportName:                           name,
@@ -110,6 +111,7 @@ func TestMakeJSONReport(t *testing.T) {
 		PrivacyLevel:                         config.ReportDefinition_LOW_PRIVACY,
 		CandidateFile:                        candidate_file,
 		CandidateList:                        candidate_list,
+		EventVectorBufferMax:                 event_vector_buffer_max,
 		SystemProfileField:                   system_profile,
 		AggregationType:                      config.ReportDefinition_SUM,
 		WindowSize:                           []config.WindowSize{config.WindowSize_WINDOW_7_DAYS},
@@ -133,6 +135,7 @@ func TestMakeJSONReport(t *testing.T) {
 		ErrorEstimates:                       nil,
 		CandidateFile:                        candidate_file,
 		CandidateList:                        candidate_list,
+		EventVectorBufferMax:                 event_vector_buffer_max,
 		SystemProfileField:                   []string{"OS", "ARCH"},
 		AggregationType:                      "SUM",
 		WindowSize:                           []string{"WINDOW_7_DAYS"},
@@ -164,7 +167,6 @@ func TestMakeJSONMetric(t *testing.T) {
 			MaxEventCode: 3,
 		},
 	}
-	eventCode := uint32(987654321)
 	metricUnitOther := "test_metric_unit"
 	candidateFile := "test_candidate_file_string"
 	stringBufferMax := uint32(1234)
@@ -183,7 +185,6 @@ func TestMakeJSONMetric(t *testing.T) {
 		},
 		MetricUnits:         config.MetricUnits_NANOSECONDS,
 		MetricUnitsOther:    metricUnitOther,
-		EventCodeBufferMax:  uint64(eventCode),
 		StringCandidateFile: candidateFile,
 		StringBufferMax:     stringBufferMax,
 		ProtoName:           protoName,
@@ -203,7 +204,6 @@ func TestMakeJSONMetric(t *testing.T) {
 		Semantics:           []string{"CPU", "DATA_SIZE"},
 		Units:               "NANOSECONDS",
 		UnitsOther:          metricUnitOther,
-		EventCodeBufferMax:  uint64(eventCode),
 		StringCandidateFile: candidateFile,
 		StringBufferMax:     stringBufferMax,
 		ProtoName:           protoName,
