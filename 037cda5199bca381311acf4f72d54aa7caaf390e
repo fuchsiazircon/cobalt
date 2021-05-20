@@ -16,6 +16,29 @@
       "message": "Hi Alex, ptal.",
       "revId": "037cda5199bca381311acf4f72d54aa7caaf390e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e000bfd3_dd95d872",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-05-20T22:20:10Z",
+      "side": 1,
+      "message": "Should we test more than one value?",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "037cda5199bca381311acf4f72d54aa7caaf390e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
