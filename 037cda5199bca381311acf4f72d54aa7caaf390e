@@ -39,6 +39,30 @@
       },
       "revId": "037cda5199bca381311acf4f72d54aa7caaf390e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4948259_8245f587",
+        "filename": "src/bin/config_parser/src/privacy/error_calculator_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-05-20T23:32:53Z",
+      "side": 1,
+      "message": "Discussed and decided to leave as is (the main point is to check that the sparsity depends on the max buffer size, and two different values are tested, default / custom)",
+      "parentUuid": "e000bfd3_dd95d872",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "037cda5199bca381311acf4f72d54aa7caaf390e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
