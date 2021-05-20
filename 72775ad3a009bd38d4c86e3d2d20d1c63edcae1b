@@ -16,6 +16,75 @@
       "message": "See https://fuchsia-review.googlesource.com/c/cobalt/+/528844/1..15 for what has changed. \n\nBasically, I\u0027ve made it so that internal metrics logging within file observation store is done asynchronously, since the interactions between the locks in FileObservationStore and DelegatedLocalAggregateStore are very hard to predict. \n\nSee: http://tqr/365216",
       "revId": "72775ad3a009bd38d4c86e3d2d20d1c63edcae1b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c030209_f7676728",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-05-20T22:54:36Z",
+      "side": 1,
+      "message": "I think this means that the async disk usages are only flushed when a non-async call is made (more comments are needed to clarify that). Are there any guarantees that the non-async call will be made reasonably frequently?",
+      "range": {
+        "startLine": 192,
+        "startChar": 45,
+        "endLine": 192,
+        "endChar": 69
+      },
+      "revId": "72775ad3a009bd38d4c86e3d2d20d1c63edcae1b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6904755a_13de8c28",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-05-20T22:54:36Z",
+      "side": 1,
+      "message": "Add comments indicating the difference between the Async* and others.",
+      "range": {
+        "startLine": 80,
+        "startChar": 15,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "72775ad3a009bd38d4c86e3d2d20d1c63edcae1b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e40920d1_e035a24d",
+        "filename": "src/observation_store/file_observation_store.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-05-20T22:54:36Z",
+      "side": 1,
+      "message": "Is this needed? I thought the unlock would occur when the fields object goes out of scope at the end of the method.",
+      "range": {
+        "startLine": 339,
+        "startChar": 9,
+        "endLine": 339,
+        "endChar": 15
+      },
+      "revId": "72775ad3a009bd38d4c86e3d2d20d1c63edcae1b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
