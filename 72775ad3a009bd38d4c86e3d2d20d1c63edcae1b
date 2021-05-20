@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04fe7ced_1c6a3d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-05-20T20:32:03Z",
+      "side": 1,
+      "message": "See https://fuchsia-review.googlesource.com/c/cobalt/+/528844/1..15 for what has changed. \n\nBasically, I\u0027ve made it so that internal metrics logging within file observation store is done asynchronously, since the interactions between the locks in FileObservationStore and DelegatedLocalAggregateStore are very hard to predict. \n\nSee: http://tqr/365216",
+      "revId": "72775ad3a009bd38d4c86e3d2d20d1c63edcae1b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
