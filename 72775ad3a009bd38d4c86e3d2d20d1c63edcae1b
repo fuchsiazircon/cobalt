@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ceed629_5161af9e",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-05-21T00:06:18Z",
+      "side": 1,
+      "message": "The non-async call will be made every time the DelayedLocalAggregateStore is flushed to disk, which happens roughly five seconds after a metric is logged, so it should be pretty frequent.",
+      "parentUuid": "3c030209_f7676728",
+      "range": {
+        "startLine": 192,
+        "startChar": 45,
+        "endLine": 192,
+        "endChar": 69
+      },
+      "revId": "72775ad3a009bd38d4c86e3d2d20d1c63edcae1b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6904755a_13de8c28",
@@ -64,6 +88,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0d201c_7b4d1df4",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-05-21T00:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6904755a_13de8c28",
+      "range": {
+        "startLine": 80,
+        "startChar": 15,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "72775ad3a009bd38d4c86e3d2d20d1c63edcae1b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e40920d1_e035a24d",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-05-20T22:54:36Z",
       "side": 1,
       "message": "Is this needed? I thought the unlock would occur when the fields object goes out of scope at the end of the method.",
+      "range": {
+        "startLine": 339,
+        "startChar": 9,
+        "endLine": 339,
+        "endChar": 15
+      },
+      "revId": "72775ad3a009bd38d4c86e3d2d20d1c63edcae1b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff75bf47_354853e3",
+        "filename": "src/observation_store/file_observation_store.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-05-21T00:06:18Z",
+      "side": 1,
+      "message": "Good call. Yes, this is no longer needed. It was added when the TrackDiskUsage call was added, but I forgot to remove it.",
+      "parentUuid": "e40920d1_e035a24d",
       "range": {
         "startLine": 339,
         "startChar": 9,
