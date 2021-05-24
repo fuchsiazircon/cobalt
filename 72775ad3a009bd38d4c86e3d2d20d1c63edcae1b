@@ -89,6 +89,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "359edf33_f5a5f039",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-05-24T18:09:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85adc375_c34bcd2a",
+      "range": {
+        "startLine": 192,
+        "startChar": 45,
+        "endLine": 192,
+        "endChar": 69
+      },
+      "revId": "72775ad3a009bd38d4c86e3d2d20d1c63edcae1b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6904755a_13de8c28",
