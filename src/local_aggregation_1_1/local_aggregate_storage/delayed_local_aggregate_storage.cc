@@ -27,7 +27,6 @@ DelayedLocalAggregateStorage::DelayedLocalAggregateStorage(
     std::chrono::milliseconds writeback_frequency)
     : proto_store_(std::move(base_directory), fs),
       global_project_context_factory_(global_project_context_factory),
-      internal_metrics_(logger::InternalMetrics::NewWithLogger(nullptr)),
       writeback_frequency_(writeback_frequency) {
   ReadPersistentStore();
   DeleteOutdatedMetrics();
@@ -153,13 +152,7 @@ void DelayedLocalAggregateStorage::Run() {
       // While everything is unlocked, track the current storage usage.
       // This cannot cause an infinite loop, since we are already in the 'data_modified' state,
       // which will be reset to false at the end of this block.
-      int64_t size;
-      {
-        // Take the data lock briefly so we can measure the size of aggregates_ without it being
-        // modified.
-        std::scoped_lock<std::mutex> data_lock(data_mutex_);
-        size = static_cast<int64_t>(aggregates_.ByteSizeLong());
-      }
+      auto size = static_cast<int64_t>(aggregates_.ByteSizeLong());
       internal_metrics_->TrackDiskUsage(
           logger::InternalMetrics::StorageClass::LocalAggregateStorage, size);
 

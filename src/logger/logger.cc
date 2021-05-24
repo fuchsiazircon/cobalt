@@ -45,10 +45,10 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
                EventAggregator* event_aggregator,
                local_aggregation::LocalAggregation* local_aggregation,
                ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
-               bool enable_replacement_metrics, LoggerInterface* internal_logger)
+               bool enable_replacement_metrics, InternalMetrics* internal_metrics)
     : Logger(std::move(project_context), encoder, event_aggregator, local_aggregation,
              observation_writer, system_data, nullptr, std::weak_ptr<UndatedEventManager>(),
-             enable_replacement_metrics, internal_logger) {}
+             enable_replacement_metrics, internal_metrics) {}
 
 Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* encoder,
                EventAggregator* event_aggregator,
@@ -56,7 +56,7 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
                ObservationWriter* observation_writer, system_data::SystemDataInterface* system_data,
                util::ValidatedClockInterface* validated_clock,
                std::weak_ptr<UndatedEventManager> undated_event_manager,
-               bool enable_replacement_metrics, LoggerInterface* internal_logger)
+               bool enable_replacement_metrics, InternalMetrics* internal_metrics)
     : project_context_(std::move(project_context)),
       encoder_(encoder),
       event_aggregator_(event_aggregator),
@@ -76,14 +76,14 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
         std::make_unique<util::AlwaysAccurateClock>(std::make_unique<util::SystemClock>());
     validated_clock_ = local_validated_clock_.get();
   }
-  if (internal_logger) {
+  if (internal_metrics) {
     // If we were passed an internal Logger then we are not an internal Logger.
     is_internal_logger_ = false;
-    internal_metrics_ = std::make_unique<InternalMetricsImpl>(internal_logger);
+    internal_metrics_ = std::make_unique<PausableInternalMetricsImpl>(internal_metrics);
   } else {
     // If we were not passed an internal Logger then we are an internal Logger.
     is_internal_logger_ = true;
-    internal_metrics_ = std::make_unique<NoOpInternalMetrics>();
+    internal_metrics_ = std::make_unique<PausableInternalMetricsImpl>(&noop_internal_metrics_);
   }
   if (event_aggregator_->UpdateAggregationConfigs(*project_context_) != kOK) {
     LOG(ERROR) << "Failed to provide aggregation configurations to the "
@@ -471,7 +471,11 @@ Status Logger::Log(uint32_t metric_id, MetricDefinition::MetricType metric_type,
     }
   }
 
-  return event_logger->Log(std::move(event_record), *now);
+  Status result = event_logger->Log(std::move(event_record), *now);
+
+  // Flush queued internal metrics.
+  internal_metrics_->Flush();
+  return result;
 }
 
 void Logger::PauseInternalLogging() { internal_metrics_->PauseLogging(); }
