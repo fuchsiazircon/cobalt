@@ -20,7 +20,7 @@ class MemoryObservationStore : public ObservationStore {
  public:
   MemoryObservationStore(size_t max_bytes_per_observation, size_t max_bytes_per_envelope,
                          size_t max_bytes_total,
-                         logger::LoggerInterface* internal_logger = nullptr);
+                         logger::InternalMetrics* internal_metrics = nullptr);
 
   using ObservationStore::StoreObservation;
   StoreStatus StoreObservation(std::unique_ptr<StoredObservation> observation,
@@ -33,13 +33,15 @@ class MemoryObservationStore : public ObservationStore {
 
   void DeleteData() override;
 
-  void ResetInternalMetrics(logger::LoggerInterface* internal_logger) override {
-    internal_metrics_ = logger::InternalMetrics::NewWithLogger(internal_logger);
+  void ResetInternalMetrics(logger::InternalMetrics* internal_metrics) override {
+    if (internal_metrics) {
+      internal_metrics_ = internal_metrics;
+    } else {
+      internal_metrics_ = &noop_internal_metrics_;
+    }
   }
 
-  const logger::InternalMetrics* internal_metrics() const override {
-    return internal_metrics_.get();
-  };
+  const logger::InternalMetrics* internal_metrics() const override { return internal_metrics_; };
 
  private:
   std::unique_ptr<EnvelopeMaker> NewEnvelopeMaker();
@@ -56,7 +58,8 @@ class MemoryObservationStore : public ObservationStore {
   std::deque<std::unique_ptr<EnvelopeHolder>> finalized_envelopes_;
   size_t finalized_envelopes_size_;
 
-  std::unique_ptr<logger::InternalMetrics> internal_metrics_;
+  logger::NoOpInternalMetrics noop_internal_metrics_;
+  logger::InternalMetrics* internal_metrics_;
 };
 
 }  // namespace observation_store
