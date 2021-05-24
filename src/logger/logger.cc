@@ -471,7 +471,11 @@ Status Logger::Log(uint32_t metric_id, MetricDefinition::MetricType metric_type,
     }
   }
 
-  return event_logger->Log(std::move(event_record), *now);
+  Status result = event_logger->Log(std::move(event_record), *now);
+
+  // Flush queued internal metrics.
+  internal_metrics_->Flush();
+  return result;
 }
 
 void Logger::PauseInternalLogging() { internal_metrics_->PauseLogging(); }

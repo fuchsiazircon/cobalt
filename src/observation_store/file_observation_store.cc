@@ -159,10 +159,10 @@ ObservationStore::StoreStatus FileObservationStore::StoreObservation(
                        .report_id = report_id}]++;
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Succeeded,
                                  obs_size, metadata->customer_id(), metadata->project_id());
-  // Cannot cause a loop, since AsyncTrackDiskUsage doesn't actually do anything.
-  internal_metrics_->AsyncTrackDiskUsage(logger::InternalMetrics::StorageClass::ObservationStore,
-                                         static_cast<int64_t>(estimated_new_byte_count),
-                                         static_cast<int64_t>(max_bytes_total_));
+  // Cannot cause a loop, since TrackDiskUsage is handled asynchronously.
+  internal_metrics_->TrackDiskUsage(logger::InternalMetrics::StorageClass::ObservationStore,
+                                    static_cast<int64_t>(estimated_new_byte_count),
+                                    static_cast<int64_t>(max_bytes_total_));
 
   return kOk;
 }
