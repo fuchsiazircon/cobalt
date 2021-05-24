@@ -9,6 +9,7 @@
 #include <queue>
 #include <string>
 
+#include "src/lib/util/protected_fields.h"
 #include "src/logger/internal_metrics_config.cb.h"
 #include "src/logger/logger_interface.h"
 #include "src/registry/project.pb.h"
@@ -81,16 +82,6 @@ class InternalMetrics {
   void TrackDiskUsage(StorageClass storage_class, int64_t bytes) {
     TrackDiskUsage(storage_class, bytes, -1);
   }
-  // The Async version of this method is used in cases where locks are held to avoid deadlocks.
-  // The event logged in AsyncTrackDiskUsage will be flushed the next time TrackDiskUsage is called.
-  //
-  // TrackDiskUsage is expected to be called fairly frequently, as it is called every time
-  // DelayedLocalAggregateStore is flushed to disk.
-  virtual void AsyncTrackDiskUsage(StorageClass storage_class, int64_t bytes,
-                                   int64_t max_bytes) = 0;
-  void AsyncTrackDiskUsage(StorageClass storage_class, int64_t bytes) {
-    AsyncTrackDiskUsage(storage_class, bytes, -1);
-  }
 
   // After PauseLogging is called, all calls to log internal metrics will be
   // ignored.
@@ -99,6 +90,9 @@ class InternalMetrics {
   // Once ResumeLogging is called, calls to log internal metrics are will no
   // longer be ignored.
   virtual void ResumeLogging() = 0;
+
+  // Flush queued internal metrics.
+  virtual void Flush() = 0;
 
   // Returns true if this is an instance of the real implementation of
   // InternalMetrics that will really do internal logging and false if this
@@ -137,11 +131,11 @@ class NoOpInternalMetrics : public InternalMetrics {
   void SetSoftwareDistributionInfoCalled(
       SetSoftwareDistributionInfoCalledEventCodes event_codes) override {}
 
-  void AsyncTrackDiskUsage(StorageClass storage_class, int64_t bytes, int64_t max_bytes) override {}
   void TrackDiskUsage(StorageClass storage_class, int64_t bytes, int64_t max_bytes) override {}
 
   void PauseLogging() override {}
   void ResumeLogging() override {}
+  void Flush() override {}
 
   [[nodiscard]] bool IsRealImpl() const override { return false; }
 
@@ -178,11 +172,11 @@ class InternalMetricsImpl : public InternalMetrics {
   void SetSoftwareDistributionInfoCalled(
       SetSoftwareDistributionInfoCalledEventCodes event_codes) override;
 
-  void AsyncTrackDiskUsage(StorageClass storage_class, int64_t bytes, int64_t max_bytes) override;
   void TrackDiskUsage(StorageClass storage_class, int64_t bytes, int64_t max_bytes) override;
 
   void PauseLogging() override { paused_ = true; }
   void ResumeLogging() override { paused_ = false; }
+  void Flush() override;
 
   [[nodiscard]] bool IsRealImpl() const override { return true; }
 
@@ -190,7 +184,10 @@ class InternalMetricsImpl : public InternalMetrics {
 
  private:
   bool paused_;
-  std::queue<std::tuple<StorageClass, int64_t, int64_t>> queued_track_disk_usage_;
+  struct Protected {
+    std::vector<std::function<void()>> queued_lambdas;
+  };
+  util::ProtectedFields<Protected> fields_;
   LoggerInterface* logger_;  // not owned
 };
 
