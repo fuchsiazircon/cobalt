@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85adc375_c34bcd2a",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-05-24T18:00:41Z",
+      "side": 1,
+      "message": "Needs more comments, as noted in my previous comment.",
+      "parentUuid": "4ceed629_5161af9e",
+      "range": {
+        "startLine": 192,
+        "startChar": 45,
+        "endLine": 192,
+        "endChar": 69
+      },
+      "revId": "72775ad3a009bd38d4c86e3d2d20d1c63edcae1b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6904755a_13de8c28",
         "filename": "src/logger/internal_metrics.h",
         "patchSetId": 15
