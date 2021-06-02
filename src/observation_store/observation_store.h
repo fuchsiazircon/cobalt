@@ -67,18 +67,20 @@ class ObservationStoreWriterInterface {
                                std::unique_ptr<ObservationMetadata> metadata) {
     auto obs = std::make_unique<StoredObservation>();
     obs->set_allocated_encrypted(observation.release());
-    return StoreObservation(std::move(obs), std::move(metadata));
+    return StoreObservation(std::move(obs), std::move(metadata), std::string());
   }
 
   StoreStatus StoreObservation(std::unique_ptr<Observation> observation,
-                               std::unique_ptr<ObservationMetadata> metadata) {
+                               std::unique_ptr<ObservationMetadata> metadata,
+                               const std::string& contributionId) {
     auto obs = std::make_unique<StoredObservation>();
     obs->set_allocated_unencrypted(observation.release());
-    return StoreObservation(std::move(obs), std::move(metadata));
+    return StoreObservation(std::move(obs), std::move(metadata), contributionId);
   }
 
   virtual StoreStatus StoreObservation(std::unique_ptr<StoredObservation> observation,
-                                       std::unique_ptr<ObservationMetadata> metadata) = 0;
+                                       std::unique_ptr<ObservationMetadata> metadata,
+                                       const std::string& contributionId) = 0;
 };
 
 // ObservationStore is an abstract interface to an underlying store of encrypted observations and
@@ -165,7 +167,8 @@ class ObservationStore : public ObservationStoreWriterInterface {
   // N.B. If the store has been disabled (IsDisabled() returns true) this method will always return
   // kOk, even though the observation has not been stored.
   StoreStatus StoreObservation(std::unique_ptr<StoredObservation> observation,
-                               std::unique_ptr<ObservationMetadata> metadata) override = 0;
+                               std::unique_ptr<ObservationMetadata> metadata,
+                               const std::string& /*unused*/) override = 0;
 
   // Returns the next EnvelopeHolder from the list of EnvelopeHolders in the
   // store. If there are no more EnvelopeHolders available, this will return

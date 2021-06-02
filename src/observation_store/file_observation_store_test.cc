@@ -406,7 +406,7 @@ TEST_F(FileObservationStoreTest, CanWriteUnencrypted) {
   metadata->set_metric_id(10);
 
   ASSERT_EQ(ObservationStore::kOk,
-            store_->StoreObservation(std::move(observation), std::move(metadata)));
+            store_->StoreObservation(std::move(observation), std::move(metadata), std::string()));
 }
 
 TEST_F(FileObservationStoreTest, CanReadUnencrypted) {
@@ -426,7 +426,7 @@ TEST_F(FileObservationStoreTest, CanReadUnencrypted) {
   metadata->set_metric_id(10);
 
   ASSERT_EQ(ObservationStore::kOk,
-            store_->StoreObservation(std::move(observation), std::move(metadata)));
+            store_->StoreObservation(std::move(observation), std::move(metadata), std::string()));
 
   auto envelope = store_->TakeNextEnvelopeHolder();
   ASSERT_NE(envelope, nullptr);

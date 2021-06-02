@@ -77,7 +77,8 @@ FileObservationStore::FileObservationStore(size_t max_bytes_per_observation,
 }
 
 ObservationStore::StoreStatus FileObservationStore::StoreObservation(
-    std::unique_ptr<StoredObservation> observation, std::unique_ptr<ObservationMetadata> metadata) {
+    std::unique_ptr<StoredObservation> observation, std::unique_ptr<ObservationMetadata> metadata,
+    const std::string &contributionId) {
   if (IsDisabled()) {
     return kOk;
   }

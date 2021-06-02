@@ -49,13 +49,12 @@ class ObservationWriter {
   // with the unencrypted metadata to the Observation Store, and notifies the UpdateRecipient that
   // an Observation has been added to the store.
   [[nodiscard]] Status WriteObservation(const std::unique_ptr<Observation>& observation,
-                                        std::unique_ptr<ObservationMetadata> metadata) const;
+                                        std::unique_ptr<ObservationMetadata> metadata,
+                                        bool isContribution) const;
 
  private:
-  // Generates a random ID and populates the |random_id| field of |observation|. Currently we use an
-  // 8-byte ID but the ID size may change in the future. The ID is (approximately) distinct for each
-  // observation and is used to deduplicate observations on the server.
-  void AddRandomId(Observation* observation) const;
+  // Generates a cryptographically secure 8-byte identifier.
+  std::string GenerateId() const;
 
   observation_store::ObservationStoreWriterInterface* observation_store_;
   observation_store::ObservationStoreUpdateRecipient* update_recipient_;

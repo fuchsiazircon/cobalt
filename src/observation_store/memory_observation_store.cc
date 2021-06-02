@@ -28,7 +28,8 @@ MemoryObservationStore::MemoryObservationStore(size_t max_bytes_per_observation,
       internal_metrics_(logger::InternalMetrics::NewWithLogger(internal_logger)) {}
 
 ObservationStore::StoreStatus MemoryObservationStore::StoreObservation(
-    std::unique_ptr<StoredObservation> observation, std::unique_ptr<ObservationMetadata> metadata) {
+    std::unique_ptr<StoredObservation> observation, std::unique_ptr<ObservationMetadata> metadata,
+    const std::string& /*unused*/) {
   if (IsDisabled()) {
     return kOk;
   }

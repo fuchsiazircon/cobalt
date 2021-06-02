@@ -17,17 +17,21 @@ namespace cobalt::logger {
 using ::cobalt::observation_store::ObservationStoreWriterInterface;
 using observation_store::ObservationStore;
 
-void ObservationWriter::AddRandomId(Observation* observation) const {
+std::string ObservationWriter::GenerateId() const {
   static const size_t kNumRandomBytes = 8;
-  observation->set_allocated_random_id(new std::string(kNumRandomBytes, 0));
-  random_.RandomString(observation->mutable_random_id());
+  auto id = std::make_unique<std::string>(kNumRandomBytes, 0);
+  // TODO(jaredweinstein) confirm that this is WAI. No tests break when
+  // the same random string is used each time.
+  random_.RandomString(id.get());
+  return *id;
 }
 
 Status ObservationWriter::WriteObservation(const std::unique_ptr<Observation>& observation,
-                                           std::unique_ptr<ObservationMetadata> metadata) const {
+                                           std::unique_ptr<ObservationMetadata> metadata,
+                                           bool isContribution) const {
   TRACE_DURATION("cobalt_core", "ObservationWriter::WriteObservation");
 
-  AddRandomId(observation.get());
+  observation->set_random_id(GenerateId());
 
   ObservationStore::StoreStatus store_status;
   if (observation_encrypter_) {
@@ -36,12 +40,19 @@ Status ObservationWriter::WriteObservation(const std::unique_ptr<Observation>& o
       LOG(ERROR) << "Encryption of an Observation failed.";
       return kOther;
     }
+    if (isContribution) {
+      // encrypted_observation->set_contribution_id(GenerateId())
+    }
     store_status =
         observation_store_->StoreObservation(std::move(encrypted_observation), std::move(metadata));
   } else {
     // Make a copy of |observation| to add to the store.
+    std::string contributionId;
+    if (isContribution) {
+      contributionId = GenerateId();
+    }
     store_status = observation_store_->StoreObservation(std::make_unique<Observation>(*observation),
-                                                        std::move(metadata));
+                                                        std::move(metadata), contributionId);
   }
   if (store_status != ObservationStoreWriterInterface::kOk) {
     LOG_FIRST_N(ERROR, 10) << "ObservationStore::StoreObservation() failed with status "

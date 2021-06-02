@@ -96,7 +96,7 @@ class FakeObservationStore : public ::cobalt::observation_store::ObservationStor
 
   StoreStatus StoreObservation(
       std::unique_ptr<::cobalt::observation_store::StoredObservation> message,
-      std::unique_ptr<ObservationMetadata> metadata) override {
+      std::unique_ptr<ObservationMetadata> metadata, const std::string& /*unused*/) override {
     messages_received.emplace_back(std::move(message));
     metadata_received.emplace_back(std::move(metadata));
     num_observations_added_++;

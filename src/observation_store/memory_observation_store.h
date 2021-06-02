@@ -24,7 +24,8 @@ class MemoryObservationStore : public ObservationStore {
 
   using ObservationStore::StoreObservation;
   StoreStatus StoreObservation(std::unique_ptr<StoredObservation> observation,
-                               std::unique_ptr<ObservationMetadata> metadata) override;
+                               std::unique_ptr<ObservationMetadata> metadata,
+                               const std::string& /*unused*/) override;
   std::unique_ptr<EnvelopeHolder> TakeNextEnvelopeHolder() override;
   void ReturnEnvelopeHolder(std::unique_ptr<EnvelopeHolder> envelopes) override;
 
