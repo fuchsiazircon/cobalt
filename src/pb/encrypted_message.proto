@@ -65,4 +65,6 @@ message EncryptedMessage {
   //   EncryptedMessages of this type. ObservationBatches are output from the
   //   Shuffler.
   bytes ciphertext = 3;
+
+  bytes contribution_id = 5;
 }
