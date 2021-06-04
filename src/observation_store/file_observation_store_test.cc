@@ -75,7 +75,7 @@ class FileObservationStoreTest : public ::testing::Test {
     metadata->set_customer_id(kCustomerId);
     metadata->set_project_id(kProjectId);
     metadata->set_metric_id(metric_id);
-    return store_->StoreObservation(std::move(message), std::move(metadata));
+    return store_->StoreObservation(std::move(message), std::move(metadata), false);
   }
 
  protected:
@@ -406,7 +406,7 @@ TEST_F(FileObservationStoreTest, CanWriteUnencrypted) {
   metadata->set_metric_id(10);
 
   ASSERT_EQ(ObservationStore::kOk,
-            store_->StoreObservation(std::move(observation), std::move(metadata)));
+            store_->StoreObservation(std::move(observation), std::move(metadata), false));
 }
 
 TEST_F(FileObservationStoreTest, CanReadUnencrypted) {
@@ -426,7 +426,7 @@ TEST_F(FileObservationStoreTest, CanReadUnencrypted) {
   metadata->set_metric_id(10);
 
   ASSERT_EQ(ObservationStore::kOk,
-            store_->StoreObservation(std::move(observation), std::move(metadata)));
+            store_->StoreObservation(std::move(observation), std::move(metadata), false));
 
   auto envelope = store_->TakeNextEnvelopeHolder();
   ASSERT_NE(envelope, nullptr);
