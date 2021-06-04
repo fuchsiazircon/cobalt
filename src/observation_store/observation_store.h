@@ -11,6 +11,7 @@
 #include <string>
 #include <vector>
 
+#include "src/lib/crypto_util/random.h"
 #include "src/lib/util/encrypted_message_util.h"
 #include "src/logger/internal_metrics.h"
 #include "src/logger/logger_interface.h"
@@ -64,21 +65,34 @@ class ObservationStoreWriterInterface {
   // The first two are convenience methods that wrap around the third.
 
   StoreStatus StoreObservation(std::unique_ptr<EncryptedMessage> observation,
-                               std::unique_ptr<ObservationMetadata> metadata) {
+                               std::unique_ptr<ObservationMetadata> metadata, bool isContribution) {
     auto obs = std::make_unique<StoredObservation>();
     obs->set_allocated_encrypted(observation.release());
+    if (isContribution) {
+      static const size_t kNumRandomBytes = 8;
+      obs->set_allocated_contribution_id(new std::string(kNumRandomBytes, 0));
+      random_.RandomString(obs->mutable_contribution_id());
+    }
     return StoreObservation(std::move(obs), std::move(metadata));
   }
 
   StoreStatus StoreObservation(std::unique_ptr<Observation> observation,
-                               std::unique_ptr<ObservationMetadata> metadata) {
+                               std::unique_ptr<ObservationMetadata> metadata, bool isContribution) {
     auto obs = std::make_unique<StoredObservation>();
     obs->set_allocated_unencrypted(observation.release());
+    if (isContribution) {
+      static const size_t kNumRandomBytes = 8;
+      obs->set_allocated_contribution_id(new std::string(kNumRandomBytes, 0));
+      random_.RandomString(obs->mutable_contribution_id());
+    }
     return StoreObservation(std::move(obs), std::move(metadata));
   }
 
   virtual StoreStatus StoreObservation(std::unique_ptr<StoredObservation> observation,
                                        std::unique_ptr<ObservationMetadata> metadata) = 0;
+
+ private:
+  mutable crypto::Random random_;
 };
 
 // ObservationStore is an abstract interface to an underlying store of encrypted observations and

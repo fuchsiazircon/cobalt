@@ -18,6 +18,9 @@ const size_t kMaxBytesPerObservation = 100;
 const size_t kMaxBytesPerEnvelope = 400;
 const size_t kMaxBytesTotal = 10000;
 
+// The expected size in bytes of an EncryptedMessage's |contribution_id| field.
+constexpr size_t kContributionIdSize = 8u;
+
 class MemoryObservationStoreTest : public ::testing::Test {
  public:
   MemoryObservationStoreTest() : encrypt_(util::EncryptedMessageMaker::MakeUnencrypted()) {
@@ -32,7 +35,8 @@ class MemoryObservationStoreTest : public ::testing::Test {
   // Adds an Observation to the MemoryObservationStore with the given |metric_id|
   // and such that MemoryObservationStore will consider the size of the
   // Observation to be equal to  |num_bytes|.
-  ObservationStore::StoreStatus AddObservation(size_t num_bytes, uint32_t metric_id = kMetricId) {
+  ObservationStore::StoreStatus AddObservation(size_t num_bytes, uint32_t metric_id = kMetricId,
+                                               bool isContribution = false) {
     auto message = std::make_unique<EncryptedMessage>();
     // We subtract 1 from |num_bytes| because MemoryObservationStore adds one
     // to its definition of size.
@@ -42,7 +46,7 @@ class MemoryObservationStoreTest : public ::testing::Test {
     metadata->set_customer_id(kCustomerId);
     metadata->set_project_id(kProjectId);
     metadata->set_metric_id(metric_id);
-    return store_->StoreObservation(std::move(message), std::move(metadata));
+    return store_->StoreObservation(std::move(message), std::move(metadata), isContribution);
   }
 
  protected:
@@ -73,6 +77,14 @@ TEST_F(MemoryObservationStoreTest, Disable) {
   envelope = store_->TakeNextEnvelopeHolder();
   // There should now be data stored.
   EXPECT_NE(envelope, nullptr);
+}
+
+TEST_F(MemoryObservationStoreTest, SetsContributionId) {
+  EXPECT_EQ(ObservationStore::kOk, AddObservation(50, kMetricId, true));
+  auto envelope = store_->TakeNextEnvelopeHolder();
+  auto contents = envelope->GetEnvelope(encrypt_.get());
+  EXPECT_EQ(contents.batch(0).encrypted_observation(0).contribution_id().size(),
+            kContributionIdSize);
 }
 
 TEST_F(MemoryObservationStoreTest, DeleteData) {
