@@ -24,7 +24,8 @@ void ObservationWriter::AddRandomId(Observation* observation) const {
 }
 
 Status ObservationWriter::WriteObservation(const std::unique_ptr<Observation>& observation,
-                                           std::unique_ptr<ObservationMetadata> metadata) const {
+                                           std::unique_ptr<ObservationMetadata> metadata,
+                                           bool isContribution) const {
   TRACE_DURATION("cobalt_core", "ObservationWriter::WriteObservation");
 
   AddRandomId(observation.get());
@@ -36,12 +37,12 @@ Status ObservationWriter::WriteObservation(const std::unique_ptr<Observation>& o
       LOG(ERROR) << "Encryption of an Observation failed.";
       return kOther;
     }
-    store_status =
-        observation_store_->StoreObservation(std::move(encrypted_observation), std::move(metadata));
+    store_status = observation_store_->StoreObservation(std::move(encrypted_observation),
+                                                        std::move(metadata), isContribution);
   } else {
     // Make a copy of |observation| to add to the store.
     store_status = observation_store_->StoreObservation(std::make_unique<Observation>(*observation),
-                                                        std::move(metadata));
+                                                        std::move(metadata), isContribution);
   }
   if (store_status != ObservationStoreWriterInterface::kOk) {
     LOG_FIRST_N(ERROR, 10) << "ObservationStore::StoreObservation() failed with status "

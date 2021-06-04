@@ -32,6 +32,7 @@ const uint32_t kMetricId = 13;
 const size_t kMaxBytesPerObservation = 100;
 const size_t kMaxBytesPerEnvelope = 400;
 const size_t kMaxBytesTotal = 10000;
+const size_t kContributionIdSize = 8u;
 
 constexpr char test_dir_base[] = "/tmp/fos_test";
 
@@ -75,7 +76,7 @@ class FileObservationStoreTest : public ::testing::Test {
     metadata->set_customer_id(kCustomerId);
     metadata->set_project_id(kProjectId);
     metadata->set_metric_id(metric_id);
-    return store_->StoreObservation(std::move(message), std::move(metadata));
+    return store_->StoreObservation(std::move(message), std::move(metadata), false);
   }
 
  protected:
@@ -406,7 +407,7 @@ TEST_F(FileObservationStoreTest, CanWriteUnencrypted) {
   metadata->set_metric_id(10);
 
   ASSERT_EQ(ObservationStore::kOk,
-            store_->StoreObservation(std::move(observation), std::move(metadata)));
+            store_->StoreObservation(std::move(observation), std::move(metadata), true));
 }
 
 TEST_F(FileObservationStoreTest, CanReadUnencrypted) {
@@ -426,7 +427,7 @@ TEST_F(FileObservationStoreTest, CanReadUnencrypted) {
   metadata->set_metric_id(10);
 
   ASSERT_EQ(ObservationStore::kOk,
-            store_->StoreObservation(std::move(observation), std::move(metadata)));
+            store_->StoreObservation(std::move(observation), std::move(metadata), true));
 
   auto envelope = store_->TakeNextEnvelopeHolder();
   ASSERT_NE(envelope, nullptr);
@@ -436,6 +437,8 @@ TEST_F(FileObservationStoreTest, CanReadUnencrypted) {
 
   // Verify that we got the observation we expected.
   ASSERT_EQ(read_env.batch(0).encrypted_observation(0).ciphertext(), encrypted_obs->ciphertext());
+  ASSERT_EQ(read_env.batch(0).encrypted_observation(0).contribution_id().size(),
+            kContributionIdSize);
 }
 
 TEST_F(FileObservationStoreTest, CanReadWriteUnencrypted) {
