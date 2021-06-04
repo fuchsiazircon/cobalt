@@ -42,7 +42,7 @@ class MemoryObservationStoreTest : public ::testing::Test {
     metadata->set_customer_id(kCustomerId);
     metadata->set_project_id(kProjectId);
     metadata->set_metric_id(metric_id);
-    return store_->StoreObservation(std::move(message), std::move(metadata));
+    return store_->StoreObservation(std::move(message), std::move(metadata), false);
   }
 
  protected:
