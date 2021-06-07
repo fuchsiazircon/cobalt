@@ -22,6 +22,30 @@
       },
       "revId": "8010f42c1f21679a565acd34331270c7f9a14618",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f81ea5_89905f55",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-06-07T17:32:27Z",
+      "side": 1,
+      "message": "That is correct, all Cobalt 1.1 metrics use local aggregation.",
+      "parentUuid": "859e71bd_f0a568b1",
+      "range": {
+        "startLine": 438,
+        "startChar": 83,
+        "endLine": 438,
+        "endChar": 88
+      },
+      "revId": "8010f42c1f21679a565acd34331270c7f9a14618",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

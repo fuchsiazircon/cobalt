@@ -16,6 +16,144 @@
       "message": "PTAL with extra focus to make sure that all code paths are handled correctly.",
       "revId": "61cfa6be3481e8df4ca14926fb6a07b10089d72c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f955285b_8ce2783a",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-06-07T17:32:27Z",
+      "side": 1,
+      "message": "This should be count_contributions. Actually, I think this should probably just be is_contribution to match the method signature.\n\nhttps://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "range": {
+        "startLine": 138,
+        "startChar": 17,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "revId": "61cfa6be3481e8df4ca14926fb6a07b10089d72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2283530c_3f50b09c",
+        "filename": "src/logger/observation_writer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-06-07T17:32:27Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "range": {
+        "startLine": 28,
+        "startChar": 48,
+        "endLine": 28,
+        "endChar": 62
+      },
+      "revId": "61cfa6be3481e8df4ca14926fb6a07b10089d72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cfcbb81_2d70a9d7",
+        "filename": "src/logger/observation_writer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-06-07T17:32:27Z",
+      "side": 1,
+      "message": "Variable names should be snake_case: https://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "range": {
+        "startLine": 54,
+        "startChar": 45,
+        "endLine": 54,
+        "endChar": 59
+      },
+      "revId": "61cfa6be3481e8df4ca14926fb6a07b10089d72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "695707dc_0e730a71",
+        "filename": "src/observation_store/memory_observation_store_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-06-07T17:32:27Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "range": {
+        "startLine": 36,
+        "startChar": 52,
+        "endLine": 36,
+        "endChar": 66
+      },
+      "revId": "61cfa6be3481e8df4ca14926fb6a07b10089d72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d32f1e6_177d2f29",
+        "filename": "src/observation_store/observation_store.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-06-07T17:32:27Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "range": {
+        "startLine": 71,
+        "startChar": 83,
+        "endLine": 71,
+        "endChar": 97
+      },
+      "revId": "61cfa6be3481e8df4ca14926fb6a07b10089d72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1301d9c_ca7a7888",
+        "filename": "src/observation_store/observation_store_internal.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-06-07T17:32:27Z",
+      "side": 1,
+      "message": "All this reformatting makes this change harder to read. If you want to do reformatting, can you please do it in its own CL?",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "61cfa6be3481e8df4ca14926fb6a07b10089d72c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
