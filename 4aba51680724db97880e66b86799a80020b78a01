@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "736a7aba_11baa992",
+        "filename": "src/logger/internal_metrics.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-06-07T19:27:22Z",
+      "side": 1,
+      "message": "The way I understand lambdas is they essentially create a class. So what we\u0027re storing here is an instance of the class with the associated data. The amount of overhead then is relatively small.\n\nI decided against encoding the data to be logged like I did in AsyncTrackDiskUsage, is that I would either need to create a proto message definition for the various variants, mess around with c++ structs/unions to make it work, or have a separate queue for each internal metrics type. The lambda option seemed much cleaner to me. If you\u0027d still prefer me to store them as data directly, I\u0027ll look into it again.",
+      "parentUuid": "2db74da6_ae289681",
+      "range": {
+        "startLine": 29,
+        "startChar": 18,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "4aba51680724db97880e66b86799a80020b78a01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31c0c4c7_c5b492cd",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-03T00:17:21Z",
       "side": 1,
       "message": "It\u0027s really subtle why this class is needed, and how it needs to be handled differently from the InternalMetricsImpl. It took me a while to realize that while there is only one InternalMetricsImpl, there are many of these PausableInternalMetricsImpl wrapping them. If there were also only one PausableInternalMetricsImpl then one Logger call could unpause another\u0027s logging. Perhaps through naming or comments you could make it more clear that is the case.",
+      "range": {
+        "startLine": 182,
+        "startChar": 3,
+        "endLine": 182,
+        "endChar": 10
+      },
+      "revId": "4aba51680724db97880e66b86799a80020b78a01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "868f85ff_b659e294",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-06-07T19:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31c0c4c7_c5b492cd",
       "range": {
         "startLine": 182,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0e8d5a_1993af41",
+        "filename": "src/logger/internal_metrics.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-06-07T19:27:22Z",
+      "side": 1,
+      "message": "I\u0027ve made it clearer by making InternalMetricsPauseWrapper contain an InternalMetricsPtr.",
+      "parentUuid": "5d082f21_90bb85b0",
+      "range": {
+        "startLine": 268,
+        "startChar": 6,
+        "endLine": 268,
+        "endChar": 24
+      },
+      "revId": "4aba51680724db97880e66b86799a80020b78a01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07be114c_6d819952",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-06-03T00:17:21Z",
       "side": 1,
       "message": "I can\u0027t tell if this works the same way it did before. I think the pause will only have effect on the PausableInternalMetricsImpl wrapper that this class contains. So the LoggerCalled internal metrics will no longer be logged. But all the other internal metrics will continue to be logged by the calls from the other classes, as they all contain non-PausableInternalMetricsImpl wrapped implementations of the InternalMetrics. I could be wrong though, as the naming is making it very difficult to track down what is happening (everything is called internal_metrics, and there are pointers everywhere). Please clarify.",
+      "range": {
+        "startLine": 481,
+        "startChar": 13,
+        "endLine": 481,
+        "endChar": 33
+      },
+      "revId": "4aba51680724db97880e66b86799a80020b78a01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ef0606_14a5b774",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-06-07T19:27:22Z",
+      "side": 1,
+      "message": "So, I think the new way this will work is going to be subtly different as you said. However, the new way this works is more in line with what I originally intended this feature to be. Basically, this makes it so that the LoggerCalled metric isn\u0027t logged while batch logging, which is still the case in this change.",
+      "parentUuid": "07be114c_6d819952",
       "range": {
         "startLine": 481,
         "startChar": 13,
