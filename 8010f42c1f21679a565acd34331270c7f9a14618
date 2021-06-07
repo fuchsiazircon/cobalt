@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "859e71bd_f0a568b1",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-06-07T16:43:01Z",
+      "side": 1,
+      "message": "To the best of my understanding observations encoded immediately should not receive a contribution id since this only pertains to 1.0 report types. All 1.1 types use local aggregation. \n\nCan someone confirm that this is correct?",
+      "range": {
+        "startLine": 438,
+        "startChar": 83,
+        "endLine": 438,
+        "endChar": 88
+      },
+      "revId": "8010f42c1f21679a565acd34331270c7f9a14618",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
