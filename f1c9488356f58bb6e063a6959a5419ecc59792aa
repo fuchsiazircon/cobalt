@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "353ecaf9_2a56ff8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 46375
+      },
+      "writtenOn": "2021-06-07T20:31:30Z",
+      "side": 1,
+      "message": "azani PTAL. The issue of reassigned contribution_ids has already been addressed because every observation is stored with an id. If an observation is pulled multiple times from the store it will always receive the same id. ",
+      "revId": "f1c9488356f58bb6e063a6959a5419ecc59792aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
