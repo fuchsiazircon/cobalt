@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb0154a_81800657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-06-09T18:47:22Z",
+      "side": 1,
+      "message": "Sorry, realized that I needed to roll the config version at the same time - added now.",
+      "revId": "63f847bde7a408e1f40847d69163ca840f9398d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
