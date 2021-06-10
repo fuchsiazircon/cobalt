@@ -16,6 +16,23 @@
       "message": "Sorry, realized that I needed to roll the config version at the same time - added now.",
       "revId": "63f847bde7a408e1f40847d69163ca840f9398d4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f839e818_9dc7ccdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-06-10T19:31:24Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "revId": "63f847bde7a408e1f40847d69163ca840f9398d4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
