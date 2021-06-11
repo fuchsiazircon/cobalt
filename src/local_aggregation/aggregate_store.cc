@@ -687,7 +687,7 @@ Status AggregateStore::GenerateSingleUniqueActivesObservation(
   }
 
   auto writer_status = observation_writer_->WriteObservation(
-      encoder_result.observation, std::move(encoder_result.metadata), false);
+      encoder_result.observation, std::move(encoder_result.metadata), true);
   if (writer_status != kOK) {
     return writer_status;
   }
@@ -863,7 +863,7 @@ Status AggregateStore::GenerateSinglePerDeviceNumericObservation(
   }
 
   const auto& writer_status = observation_writer_->WriteObservation(
-      encoder_result.observation, std::move(encoder_result.metadata), false);
+      encoder_result.observation, std::move(encoder_result.metadata), true);
   if (writer_status != kOK) {
     return writer_status;
   }
@@ -887,7 +887,7 @@ Status AggregateStore::GenerateSinglePerDeviceHistogramObservation(
   }
 
   const auto& writer_status = observation_writer_->WriteObservation(
-      encoder_result.observation, std::move(encoder_result.metadata), false);
+      encoder_result.observation, std::move(encoder_result.metadata), true);
   if (writer_status != kOK) {
     return writer_status;
   }
@@ -908,7 +908,7 @@ Status AggregateStore::GenerateSingleReportParticipationObservation(const Metric
   }
 
   const auto& writer_status = observation_writer_->WriteObservation(
-      encoder_result.observation, std::move(encoder_result.metadata), false);
+      encoder_result.observation, std::move(encoder_result.metadata), true);
   if (writer_status != kOK) {
     return writer_status;
   }
