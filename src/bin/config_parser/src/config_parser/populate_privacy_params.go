@@ -7,7 +7,10 @@ import (
 	"privacy"
 )
 
-var privacyEncodingParamsFile = flag.String("privacy_encoding_params_file", "", "File containing precomputed privacy encoding parameters.")
+var (
+	privacyEncodingParamsFile      = flag.String("privacy_encoding_params_file", "", "File containing precomputed privacy encoding parameters.")
+	recomputePrivacyEncodingParams = flag.Bool("recompute_privacy_encoding_params", false, "Recompute more precise privacy encoding parameters instead of reading from precomputed table.")
+)
 
 func PopulatePrivacyParams(configs []ProjectConfig) error {
 	if *privacyEncodingParamsFile == "" {
