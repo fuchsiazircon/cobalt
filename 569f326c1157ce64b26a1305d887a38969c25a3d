@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "842f03fe_eeb2b1ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-06-15T21:33:36Z",
+      "side": 1,
+      "message": "Hey folks, I need your help unblocking this LSC please. Thanks!",
+      "revId": "569f326c1157ce64b26a1305d887a38969c25a3d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
