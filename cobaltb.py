@@ -26,6 +26,7 @@ import tools.gitfmt as gitfmt
 import tools.lint_visibility as lint_visibility
 import tools.update_submodules as update_submodules
 import tools.error_calculator as error_calculator
+import src.bin.config_parser.test_source_generator_for_all_projects as test_source_generator_for_all_projects
 
 THIS_DIR = os.path.abspath(os.path.dirname(__file__))
 SYSROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, 'sysroot'))
@@ -377,6 +378,10 @@ def _test(args):
         break
     if this_failure_list:
       failure_list.append('%s (%s)' % (test_dir, this_failure_list))
+
+  print('')
+  print('***** Testing Source Generator for all Projects *****')
+  failure_list.extend(test_source_generator_for_all_projects.main())
 
   print('')
   if failure_list:
