@@ -81,6 +81,11 @@ def main():
             src.write(out1)
             src.flush()
             compile = subprocess.Popen([GO_BIN, 'build', '-a', src.name])
+          elif format == 'dart':
+            src = tempfile.NamedTemporaryFile(suffix='.dart')
+            src.write(out1)
+            src.flush()
+            compile = subprocess.Popen([DART, "analyze", src.name], stdout=subprocess.DEVNULL)
           if compile:
             running_compiles.append((customer['customer_name'], project['project_name'], format, src, tmpdir, compile))
 
