@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e7104c_e8716cbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-06-23T01:25:13Z",
+      "side": 1,
+      "message": "Hi Alex, ptal. I\u0027ll try to finish up this move soon, since I think it\u0027ll be easier to do it before you update the registry parser to read string sketch parameters from the table.",
+      "revId": "730d68c22e45e194dfcc3e50e659e51e76ad30b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
