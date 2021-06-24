@@ -101,12 +101,14 @@ go_library("privacy") {
   sources = [
     "error_calculator.go",
     "privacy_encoding_params.go",
+    "accounting.go",
   ]
 
   # Add test files
   sources += [
     "error_calculator_test.go",
     "privacy_encoding_params_test.go",
+    "accounting_test.go",
   ]
 
   deps = [
