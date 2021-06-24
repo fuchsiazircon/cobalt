@@ -1,0 +1,363 @@
+// Copyright 2021 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package privacy
+
+import (
+	"fmt"
+	"gonum.org/v1/gonum/dsp/fourier"
+	"math"
+	"math/cmplx"
+)
+
+type ProbabilityMassFunction map[float64]float64
+
+type PrivacyLossDistribution struct {
+	PMF                   ProbabilityMassFunction
+	InfiniteMass          float64
+	discretization        float64
+	pessimisticEstimation bool
+}
+
+// computeTruncationValueBounds for an input array and truncation bound computes indices of the arrays
+// that correspond to tail-values in a distribution with a mass that sum up to truncationBound value divided by 2
+// for both distribution tails.
+// This truncation computation is used in a computation of convolution of a pair of distributions.
+func computeTruncationValueBounds(distrArray []float64, truncatedMass float64) (int, int) {
+	var maxBound int
+	sum := 0.0
+	minBound := 0
+	for i, value := range distrArray {
+		if (sum + value) <= (truncatedMass / 2) {
+			minBound = i + 1
+			sum += value
+		} else {
+			break
+		}
+	}
+
+	sum = 0
+	for maxBound = len(distrArray) - 1; maxBound >= 0; maxBound-- {
+		if (sum + distrArray[maxBound]) <= (truncatedMass / 2) {
+			sum += distrArray[maxBound]
+		} else {
+			break
+		}
+	}
+	return minBound, maxBound
+}
+
+// maxkeyValue for an input PMF finds maximal value in the support of the distribution.
+func maxKeyValue(distr ProbabilityMassFunction) float64 {
+	var max float64 = 0.0
+	for key := range distr {
+		if key > max {
+			max = key
+		}
+	}
+	return max
+}
+
+// minKeyValue for an input PMF finds minimal value in the support of the distribution.
+func minKeyValue(distr ProbabilityMassFunction) float64 {
+	var min float64 = math.MaxFloat64
+	for key := range distr {
+		if key < min {
+			min = key
+		}
+	}
+	return min
+}
+
+// rescaleDistribution for an input array and scaling parameter divides all values in the array by the scale
+// Required for post-processing of FFT computations, as forward FFT followed by reverse FFT returns values multiplied by the size of the distribution (# elements in it)
+func rescaleFFTArray(array []float64, scale float64) []float64 {
+	result := make([]float64, len(array))
+	for i, value := range array {
+		result[i] = value / scale
+	}
+	return result
+}
+
+// convertMapToShiftedArray for an input PMS discretized key-value pairs to integer keys and shift them so the minimal value has 0 index in the array.
+// If we have a distribution with only positive values, then this shifting makes the array smaller, hence makes the computation faster
+func convertMapToShiftedArray(distr ProbabilityMassFunction, discretization float64, size int64) ([]float64, float64, error) {
+	result := make([]float64, size)
+	minKey := minKeyValue(distr)
+	for key := range distr {
+		index := int64((key - minKey) / discretization)
+		if index >= size {
+			return nil, 0, fmt.Errorf("Incorrect initial size extimation for converting distribution map to array, expected size %d, got index %d", size, index)
+		}
+		result[index] = distr[key]
+	}
+	return result, minKey, nil
+}
+
+// ConvolvePair computes a convolution of two discrete distributions ((mu1 * mu2)(g) = \sum_{h in G} mu1(h)mu2(g-h)). Computed using FFT
+// Convolution computation is required for PLD computations: first we construct two PLDs, then, by the properties that PLD of a product is a convolution of PLDs
+// compute a final PLD as a convolution of two PLDs
+func ConvolvePair(distr1, distr2 ProbabilityMassFunction, discretization, truncatedMass float64) (ProbabilityMassFunction, error) {
+	// Compute final array length, so it will contain enough space for all coefficients for target discretization
+	finalArrayLength := int64(math.Ceil((maxKeyValue(distr1) + maxKeyValue(distr2) + 1 - minKeyValue(distr1) - minKeyValue(distr2)) / discretization))
+
+	// As our input disctribution is given as a map with float64 keys, and for applying FFT we need an array with integer indices
+	// we discretize all keys and convert map to an array.
+	// To get a smaller array we shift all values to the smallest value in each array.
+	distrArray1, shift1, err := convertMapToShiftedArray(distr1, discretization, finalArrayLength)
+	if err != nil {
+		return nil, err
+	}
+
+	distrArray2, shift2, err := convertMapToShiftedArray(distr2, discretization, finalArrayLength)
+	if err != nil {
+		return nil, err
+	}
+
+	fft := fourier.NewFFT(int(finalArrayLength))
+
+	// fourier library will panic if the size of the input array doesn't match the initial size NewFFT initiated with.
+	if len(distrArray1) != fft.Len() {
+		return nil, fmt.Errorf("Incorrect size of the input array for the forward Fourier transform computation, it should equal the size set with NewFFT method.")
+	}
+	coeff1 := fft.Coefficients(nil, distrArray1)
+
+	if len(distrArray2) != fft.Len() {
+		return nil, fmt.Errorf("Incorrect size of the input array for the forward Fourier transform computation, it should equal the size set with NewFFT method.")
+	}
+	coeff2 := fft.Coefficients(nil, distrArray2)
+
+	// Compute convolution using Convolution Theorem
+	for i := range coeff1 {
+		coeff1[i] = coeff1[i] * coeff2[i]
+	}
+
+	// fourier library will panic if the size of the input array doesn't match the initial allocated size / 2 + 1.
+	if len(coeff1) != int(fft.Len()/2+1) {
+		return nil, fmt.Errorf("Incorrect size of the input array for the inverse Fourier transform computation, it should equal the size set with NewFFT method.")
+	}
+	inverseFft := fft.Sequence(nil, coeff1)
+	rescaledResultArray := rescaleFFTArray(inverseFft, float64(len(inverseFft)))
+
+	// Compute distribution tails and then truncate corresponding values from the final distribution.
+	minNotTruncatedValue, maxNotTruncatedValue := computeTruncationValueBounds(rescaledResultArray, truncatedMass)
+
+	// Convert shofted discretized array to the original map
+	resultDistr := make(ProbabilityMassFunction)
+	for i := minNotTruncatedValue; i <= maxNotTruncatedValue; i++ {
+		if rescaledResultArray[i] > 0 {
+			resultDistr[float64(i)*discretization+shift1+shift2] = rescaledResultArray[i]
+		}
+	}
+	return resultDistr, nil
+}
+
+// computeTruncationValueBoundsForKConvolution for an input array and truncation bound computes indices of the array
+// that correspond to tail-values in a distribution we get after convolving distrArray degree times.
+// Tail mass we truncate for any of two tails is expected to be truncationBound value divided by 2 with high probability.
+// We use the bound (5) from the supplementary materials to compute these truncation bounds:
+// https://github.com/google/differential-privacy/blob/main/common_docs/Privacy_Loss_Distributions.pdf
+func computeTruncationValueBoundsForKConvolution(distrArray []float64, degree int64, truncatedMass float64) (int64, int64) {
+	arraySize := len(distrArray)
+	upperBound := (float64(arraySize) - 1) * float64(degree)
+	lowerBound := 0.0
+	// TODO: clarify why we use such order values
+	for order := -20; order <= 20; order++ {
+		if order == 0 {
+			continue
+		}
+		rescaledOrder := float64(order) / float64(arraySize)
+		// to compute moment-generating function we compute corresponding moment (expectation of e^{o*t})
+		momentValue := 0.0
+		for value, prob := range distrArray {
+			momentValue += math.Exp(float64(value)*rescaledOrder) * prob
+		}
+
+		// compute bound from (5) in the supplementary material
+		bound := (float64(degree)*math.Log(momentValue) + math.Log(2.0/truncatedMass)) / rescaledOrder
+		if order > 0 {
+			upperBound = math.Min(upperBound, math.Ceil(bound))
+		} else if order < 0 {
+			lowerBound = math.Max(lowerBound, math.Floor(bound))
+		}
+	}
+	return int64(lowerBound), int64(upperBound)
+}
+
+// ConvolveKTimes for PMF ans degree computes a convolution of this PMF with itself degree-1 times. Computed using FFT.
+// Used to compute a PLD of mu^k, as it is a k-degree convolution of PLD of mu.
+func ConvolveKTimes(distr ProbabilityMassFunction, degree int64, discretization, truncatedMass float64) (ProbabilityMassFunction, error) {
+	tempArrayLength := int64(math.Ceil((maxKeyValue(distr) - minKeyValue(distr) + 1)) * float64(degree) / discretization)
+
+	// As our input disctribution is given as a map with float64 keys, and for applying FFT we need an array with integer indices
+	// we discretize all keys and convert map to an array.
+	// Temporal array is used only to compute truncation bounds.
+	tempDistrArray, _, _ := convertMapToShiftedArray(distr, discretization, tempArrayLength)
+
+	// K-times convolution can give us very large array, so, to avoid truncation in a postprocessing, we precompute truncation bounds
+	// and compute values of FFT for part of the array
+	minBound, maxBound := computeTruncationValueBoundsForKConvolution(tempDistrArray, degree, truncatedMass)
+
+	// Final array length defines how many Fourier coefficients we will compute.
+	// It should be large enough to store distrArray (the initial array).
+	finalArrayLength := int64(math.Max(float64(maxBound-minBound+1), float64(maxKeyValue(distr)-minKeyValue(distr)+1)*float64(degree)/discretization))
+
+	// As our input distribution is given as a map with float64 keys, and for applying FFT we need an array with integer indices,
+	// we discretize all keys and convert map to an array.
+	distrArray, shift, err := convertMapToShiftedArray(distr, discretization, finalArrayLength)
+	if err != nil {
+		return nil, err
+	}
+
+	fft := fourier.NewFFT(len(distrArray))
+	// fourier library will panic if the size of the input array doesn't match the initial size NewFFT initiated with.
+	if len(distrArray) != fft.Len() {
+		return nil, fmt.Errorf("Incorrect size of the input array for the forward Fourier transform computation, it should equal the size set with NewFFT method.")
+	}
+	coeff := fft.Coefficients(nil, distrArray)
+
+	for i := range coeff {
+		coeff[i] = cmplx.Pow(coeff[i], complex(float64(degree), 0))
+	}
+
+	// fourier library will panic if the size of the input array doesn't match the initial allocated size / 2 + 1.
+	if len(coeff) != int(fft.Len()/2+1) {
+		return nil, fmt.Errorf("Incorrect size of the input array for the inverse Fourier transform computation, it should equal the size set with NewFFT method.")
+	}
+	inverseFft := fft.Sequence(nil, coeff)
+	// To normalize values after forward and inverse FFT we rescale all values by the length of the array
+	rescaledResultArray := rescaleFFTArray(inverseFft, float64(len(inverseFft)))
+
+	// As before FFT we transformed map to shifted discretized array, now, to return a map, we do reverse transformations
+	resultDistr := make(ProbabilityMassFunction)
+	for i := minBound; i <= maxBound; i++ {
+		if rescaledResultArray[i] > 0 {
+			resultDistr[float64(i)*discretization+float64(degree)*shift] = rescaledResultArray[i-minBound]
+		}
+	}
+	return resultDistr, nil
+}
+
+// GeneratePLD for two PMFs generates a new privacy loss distribution (PLD) of two distributions
+// Computed using a formula PLD_{D1/D2}(y) = \sum_{o: y = ln{D1(o)/D2(o)} D1(o). We compute the probability of the significant difference between
+// the probabilities of the same outputs in the distributions.
+// We refer to upperDistr to be distribution in the numerator, and lowerDistr is distribution in the denominator.
+func GeneratePLD(upperDistr, lowerDistr ProbabilityMassFunction, truncatedMass, discretization float64, pessimistic bool) (*PrivacyLossDistribution, error) {
+	var infMass float64 = 0.0
+	var roundedValue float64
+	// If for output O probability of output of upper_distr is non-zero,
+	// but it is zero for the lower distribution, then log(upper_dist(O)/lower_distr(O))=inf.
+	// Hence we need to add mass of upper_dist(O) to the infinite mass.
+	pmf := make(ProbabilityMassFunction)
+	for value, prob := range upperDistr {
+		if prob > 0 && lowerDistr[value] == 0 {
+			infMass += upperDistr[value]
+		}
+	}
+
+	// Compute probability of non-infinite values in PLD.
+	// discretization is important here, so we will not have problems with keys
+	for value := range lowerDistr {
+		if upperDistr[value] != 0 {
+			// Values in the support of PLD are of the form ln{upperDistr(o)/lowerDistr(o)} for output o in support of upperDistr
+			loggedLowerMass := math.Log(lowerDistr[value])
+			loggedUpperMass := math.Log(upperDistr[value])
+			// Check that this value is large enough, so we should care about it in current estimation
+			// If it is small, but we compute pessimistic bound, we do not ignore this mass and add it to infinity_mass
+			if loggedUpperMass > truncatedMass {
+				plsValue := loggedUpperMass - loggedLowerMass
+				pmf[plsValue] += upperDistr[value]
+			} else if pessimistic {
+				infMass += upperDistr[value]
+			}
+		}
+		// when we increase an infinity mass by probability of the truncated outcome
+	}
+
+	// As now we have floating numbers as keys, we have discretization problem, so we do some rounding
+	roundedPmf := make(ProbabilityMassFunction)
+	for value, prob := range pmf {
+		// Depending on the optimistic or pessimistic estimate we round to floor or ceiling
+		// When we round the probability up, we overestimate a mass of values in PLD
+		// otherwise we underestimate it.
+		if pessimistic {
+			roundedValue = math.Ceil(value / float64(discretization))
+		} else {
+			roundedValue = math.Floor(value / float64(discretization))
+		}
+		roundedPmf[roundedValue] += prob
+	}
+
+	pld := &PrivacyLossDistribution{
+		discretization:        discretization,
+		InfiniteMass:          infMass,
+		PMF:                   roundedPmf,
+		pessimisticEstimation: pessimistic}
+
+	return pld, nil
+}
+
+// ComputePLDSelfComposition computes PLD of a cross product of two distributions based on PLDs of each of the distributions
+func ComputePLDSelfComposition(pld PrivacyLossDistribution, degree int64, truncatedTailMass float64) (*PrivacyLossDistribution, error) {
+	var pmf ProbabilityMassFunction
+	var err error
+
+	newInfiniteMass := 1 - math.Pow(1-pld.InfiniteMass, float64(degree))
+
+	// Currently truncation supported only for pessimistic bound computation
+	if pld.pessimisticEstimation {
+		pmf, err = ConvolveKTimes(pld.PMF, degree, pld.discretization, truncatedTailMass)
+		newInfiniteMass += truncatedTailMass
+	} else {
+		if truncatedTailMass != 0 {
+			return nil, fmt.Errorf("Currently truncation for optimistic estimation is not supported")
+		}
+		pmf, err = ConvolveKTimes(pld.PMF, degree, pld.discretization, 0.0)
+	}
+
+	if err != nil {
+		return nil, err
+	}
+
+	resultPld := &PrivacyLossDistribution{
+		discretization:        pld.discretization,
+		InfiniteMass:          newInfiniteMass,
+		PMF:                   pmf,
+		pessimisticEstimation: pld.pessimisticEstimation}
+
+	return resultPld, nil
+}
+
+// Compute PLS of a cross product of two distributions based on PLDs of each of the distributions
+func ComputePLDCompositionOfPair(pld1, pld2 PrivacyLossDistribution, truncatedTailMass float64) (*PrivacyLossDistribution, error) {
+	var pmf ProbabilityMassFunction
+	var err error
+
+	if pld1.discretization != pld2.discretization {
+		return nil, fmt.Errorf("Composing PLDs with distinct discretization is not supported")
+	}
+
+	if pld1.pessimisticEstimation != pld2.pessimisticEstimation {
+		return nil, fmt.Errorf("Composing PLDs with mixed estimation types (one is optimistic, other is pessimistic) is not supported")
+	}
+
+	// to compute a new infinite mass use a formula of a probability of two non-independent events
+	newInfiniteMass := pld1.InfiniteMass + pld2.InfiniteMass - pld1.InfiniteMass*pld2.InfiniteMass
+	if pld1.pessimisticEstimation {
+		newInfiniteMass += truncatedTailMass
+	}
+
+	pmf, err = ConvolvePair(pld1.PMF, pld2.PMF, pld1.discretization, truncatedTailMass)
+
+	if err != nil {
+		return nil, err
+	}
+
+	resultPld := &PrivacyLossDistribution{
+		discretization:        pld1.discretization,
+		InfiniteMass:          newInfiniteMass,
+		PMF:                   pmf,
+		pessimisticEstimation: pld1.pessimisticEstimation}
+	return resultPld, nil
+}
