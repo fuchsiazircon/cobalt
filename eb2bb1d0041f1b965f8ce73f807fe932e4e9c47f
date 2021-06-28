@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae226e1_24b1ff37",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-06-28T16:53:08Z",
+      "side": 1,
+      "message": "go style requires that your function comments be of the form \"$functionName does blah...\"",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "eb2bb1d0041f1b965f8ce73f807fe932e4e9c47f",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
