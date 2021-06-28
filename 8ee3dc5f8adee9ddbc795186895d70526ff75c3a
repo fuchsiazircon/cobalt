@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73e18f8_a12d09ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-06-28T16:31:04Z",
+      "side": 1,
+      "message": "Looks like this breaks the build in Fuchsia:\n\nFAILED: obj/third_party/cobalt/cobalt_core_tests_component_check_includes.gn_stamp \n../../prebuilt/third_party/python3/linux-x64/bin/python3.8 -S ../../build/tracer/action_tracer.py --fsatrace-path ../../prebuilt/fsatrace/fsatrace --label //third_party/cobalt:cobalt_core_tests_component_check_includes\\(//build/toolchain/fuchsia:x64\\) --trace-output .traces/gen/third_party/cobalt/cobalt_core_tests_component_check_includes_trace.txt --failed-check-status\u003d1 --inputs ../../third_party/cobalt/meta/cobalt_core_tests.cmx obj/third_party/cobalt/cobalt_core_tests_component_check_includes_expected_includes_expected_includes host_x64/cmc ../../build/gn_run_binary.sh ../../prebuilt/fsatrace/fsatrace ../../build/tracer/action_tracer.py --outputs obj/third_party/cobalt/cobalt_core_tests_component_check_includes.gn_stamp --depfile gen/third_party/cobalt/cobalt_core_tests_component_check_includes.d -- ../../build/gn_run_binary.sh ../../prebuilt/third_party/clang/linux-x64/bin host_x64/cmc --stamp obj/third_party/cobalt/cobalt_core_tests_component_check_includes.gn_stamp check-includes ../../third_party/cobalt/meta/cobalt_core_tests.cmx --fromfile obj/third_party/cobalt/cobalt_core_tests_component_check_includes_expected_includes_expected_includes --depfile gen/third_party/cobalt/cobalt_core_tests_component_check_includes.d --includeroot ../../ --includepath ../../sdk/lib/\nError: Error at ../../third_party/cobalt/meta/cobalt_core_tests.cmx: \"../../third_party/cobalt/meta/cobalt_core_tests.cmx\" must include \"../../sdk/lib/diagnostics/syslog/client.shard.cmx\".\nSee: https://fuchsia.dev/fuchsia-src/development/components/build#component-manifest-includes\n",
+      "revId": "8ee3dc5f8adee9ddbc795186895d70526ff75c3a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
