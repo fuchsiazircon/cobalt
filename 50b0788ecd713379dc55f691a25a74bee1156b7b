@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af9b87a_1136fe7a",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/count_aggregation_procedure.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-07-07T22:07:54Z",
+      "side": 1,
+      "message": "See https://source.corp.google.com/fuchsia/third_party/cobalt/src/local_aggregation_1_1/aggregation_procedures/numeric_stat_aggregation_procedure.cc for a class that implements a similar interface.\n\nI see little benefit in implementing two separate classes that do essentially the same thing.",
+      "parentUuid": "fea40c8b_dbbbe9b1",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "50b0788ecd713379dc55f691a25a74bee1156b7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8771be5c_cd08ae3a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-07T20:19:08Z",
       "side": 1,
       "message": "Don\u0027t use auto just to save writing out the type names.",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "50b0788ecd713379dc55f691a25a74bee1156b7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b413230_e426536d",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/count_aggregation_procedure.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-07-07T22:07:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8771be5c_cd08ae3a",
       "range": {
         "startLine": 47,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e964f2f2_0920c709",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/count_aggregation_procedure.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-07-07T22:07:54Z",
+      "side": 1,
+      "message": "\"Daily\" in this context means day-based. As in, not hourly.",
+      "parentUuid": "284f9b87_a9b24f9d",
+      "range": {
+        "startLine": 20,
+        "startChar": 21,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "50b0788ecd713379dc55f691a25a74bee1156b7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56dd427a_0d3c8862",
@@ -93,6 +165,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc46fa8_a7934ebb",
+        "filename": "src/local_aggregation_1_1/local_aggregation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-07-07T22:07:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56dd427a_0d3c8862",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 74
+      },
+      "revId": "50b0788ecd713379dc55f691a25a74bee1156b7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a526e640_ea937c89",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-07-07T20:19:08Z",
       "side": 1,
       "message": "Why choose this solution instead of the alternative from the doc where the AddEvent method takes a report and only records the event for that report? I thought that would be cleaner, as it is consistent with the way local aggregation works in 1.0.",
+      "range": {
+        "startLine": 293,
+        "startChar": 47,
+        "endLine": 293,
+        "endChar": 64
+      },
+      "revId": "50b0788ecd713379dc55f691a25a74bee1156b7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e005b1f_af0dcddc",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-07-07T22:07:54Z",
+      "side": 1,
+      "message": "The only reason that this is the way it is in 1.0 is because it\u0027s non-trivial to determine whether a report will log to local aggregation or directly to ObservationStore. In 1.1 all metrics go through local aggregation, so it\u0027s simpler to just let the local aggregation system handle it.",
+      "parentUuid": "a526e640_ea937c89",
       "range": {
         "startLine": 293,
         "startChar": 47,
