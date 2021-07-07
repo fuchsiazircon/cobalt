@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea40c8b_dbbbe9b1",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/count_aggregation_procedure.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-07-07T20:19:08Z",
+      "side": 1,
+      "message": "Perhaps there should be a HourlyCountAggregationProcedure and a different one for non-hourly? That seems to be more in the spirit of the other procedures that use inheritance and centralize all the switching on report type in the AggregationProcedure::Get method.",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "50b0788ecd713379dc55f691a25a74bee1156b7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8771be5c_cd08ae3a",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/count_aggregation_procedure.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-07-07T20:19:08Z",
+      "side": 1,
+      "message": "Don\u0027t use auto just to save writing out the type names.",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "50b0788ecd713379dc55f691a25a74bee1156b7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "284f9b87_a9b24f9d",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/count_aggregation_procedure.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-07-07T20:19:08Z",
+      "side": 1,
+      "message": "The non-hourly report types aren\u0027t necessarily daily. They can have different aggregation periods from 1 to 30 days. How is that handled?",
+      "range": {
+        "startLine": 20,
+        "startChar": 21,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "50b0788ecd713379dc55f691a25a74bee1156b7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56dd427a_0d3c8862",
+        "filename": "src/local_aggregation_1_1/local_aggregation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-07-07T20:19:08Z",
+      "side": 1,
+      "message": "go/totw/135 suggests that this is not the right way to test this. I think the recommendation in this scenario is to augment the public API or to create a test peer.",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 74
+      },
+      "revId": "50b0788ecd713379dc55f691a25a74bee1156b7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a526e640_ea937c89",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-07-07T20:19:08Z",
+      "side": 1,
+      "message": "Why choose this solution instead of the alternative from the doc where the AddEvent method takes a report and only records the event for that report? I thought that would be cleaner, as it is consistent with the way local aggregation works in 1.0.",
+      "range": {
+        "startLine": 293,
+        "startChar": 47,
+        "endLine": 293,
+        "endChar": 64
+      },
+      "revId": "50b0788ecd713379dc55f691a25a74bee1156b7b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
