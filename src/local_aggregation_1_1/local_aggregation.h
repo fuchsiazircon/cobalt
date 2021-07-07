@@ -19,6 +19,9 @@
 #include "src/public/cobalt_config.h"
 #include "src/system_data/system_data.h"
 
+namespace cobalt::logger::internal {
+class EventLoggersLocalAggregationTest;
+};
 namespace cobalt::local_aggregation {
 
 // LocalAggregation is the top-level object responsible for scheduling and managing the current
@@ -74,7 +77,14 @@ class LocalAggregation {
     aggregate_storage_->ResetInternalMetrics(internal_metrics);
   }
 
+  friend class cobalt::logger::internal::EventLoggersLocalAggregationTest;
+
  private:
+  lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef> GetMetricAggregate(
+      uint32_t customer_id, uint32_t project_id, uint32_t metric_id) {
+    return aggregate_storage_->GetMetricAggregate(customer_id, project_id, metric_id);
+  }
+
   std::unique_ptr<LocalAggregateStorage> aggregate_storage_;
   MetadataBuilder *metadata_builder_;
   ObservationGenerator observation_generator_;

@@ -25,6 +25,7 @@
 #include "src/logger/logger_test_utils.h"
 #include "src/logger/project_context.h"
 #include "src/logger/status.h"
+#include "src/logger/test_registries/cobalt1.1_test_registry.cb.h"
 #include "src/logger/testing_constants.h"
 #include "src/pb/metadata_builder.h"
 #include "src/pb/observation.pb.h"
@@ -1610,7 +1611,7 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
     cfg.local_aggregation_backfill_days = 0;
     cfg.local_aggregate_proto_store_path = aggregate_store_path();
     cfg.obs_history_proto_store_path = obs_history_path();
-    cfg.local_aggregate_store_dir = test_folder() + "/local_aggregation_store_dir";
+    cfg.local_aggregate_store_dir = local_aggregation_store_path();
 
     event_aggregator_mgr_ = std::make_unique<TestEventAggregatorManager>(cfg, fs(), encoder_.get(),
                                                                          observation_writer_.get());
@@ -1618,6 +1619,11 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
     local_aggregation_ = std::make_unique<LocalAggregation>(cfg, project_context_factory_.get(),
                                                             metadata_builder_.get(), fs(),
                                                             observation_writer_.get());
+  }
+
+  lib::statusor::StatusOr<local_aggregation::LocalAggregateStorage::MetricAggregateRef>
+  GetMetricAggregate(uint32_t customer_id, uint32_t project_id, uint32_t metric_id) {
+    return local_aggregation_->GetMetricAggregate(customer_id, project_id, metric_id);
   }
 
   std::unique_ptr<EventLogger> GetEventLoggerForMetricType(
@@ -1714,14 +1720,21 @@ TEST_F(EventLoggersLocalAggregationTest, OccurrenceUniqueDeviceHistograms) {
       ReportDefinition::UNIQUE_DEVICE_HISTOGRAMS);
   auto event_record = GetEventRecordWithMetricType(testing::cobalt_new::kSettingsChangedMetricId,
                                                    MetricDefinition::OCCURRENCE);
-
   auto event_logger = GetEventLoggerForMetricType(MetricDefinition::OCCURRENCE);
-  auto status = MaybeUpdateLocalAggregation(event_logger.get(), report, *event_record);
+  EXPECT_EQ(kOK, event_logger->Log(std::move(event_record), std::chrono::system_clock::now()));
 
-  EXPECT_EQ(kOK, status);
-  // TODO(camrdale): once local_aggregation_1_1 supports testing like the event aggregator does,
-  // add something like this check for the new local aggregation:
-  // EXPECT_EQ(1, event_aggregator_mgr_->NumPerDeviceNumericAggregatesInStore());
+  event_record = GetEventRecordWithMetricType(testing::cobalt_new::kSettingsChangedMetricId,
+                                              MetricDefinition::OCCURRENCE);
+  auto aggregate = GetMetricAggregate(event_record->project_context()->project().customer_id(),
+                                      event_record->project_context()->project().project_id(),
+                                      event_record->metric()->id())
+                       .ConsumeValueOrDie();
+  auto report_aggregate = aggregate.aggregate()->by_report_id().at(
+      testing::cobalt_new::kSettingsChangedSettingsChangedUniqueDeviceHistogramsReportId);
+  ASSERT_TRUE(report_aggregate.has_daily());
+  auto daily_aggregate = report_aggregate.daily().by_day_index().begin()->second;
+  auto data = daily_aggregate.by_event_code().at(0).data();
+  EXPECT_EQ(data.count(), 1);
 }
 
 TEST_F(EventLoggersLocalAggregationTest, IntegerFleetwideMeansValidation) {
@@ -1750,12 +1763,21 @@ TEST_F(EventLoggersLocalAggregationTest, IntegerFleetwideMeans) {
                                                    MetricDefinition::INTEGER);
 
   auto event_logger = GetEventLoggerForMetricType(MetricDefinition::INTEGER);
-  auto status = MaybeUpdateLocalAggregation(event_logger.get(), report, *event_record);
+  EXPECT_EQ(kOK, event_logger->Log(std::move(event_record), std::chrono::system_clock::now()));
 
-  EXPECT_EQ(kOK, status);
-  // TODO(camrdale): once local_aggregation_1_1 supports testing like the event aggregator does,
-  // add something like this check for the new local aggregation:
-  // EXPECT_EQ(1, event_aggregator_mgr_->NumPerDeviceNumericAggregatesInStore());
+  event_record = GetEventRecordWithMetricType(testing::cobalt_new::kStreamingTimeMetricId,
+                                              MetricDefinition::INTEGER);
+  auto aggregate = GetMetricAggregate(event_record->project_context()->project().customer_id(),
+                                      event_record->project_context()->project().project_id(),
+                                      event_record->metric()->id())
+                       .ConsumeValueOrDie();
+  auto report_aggregate = aggregate.aggregate()->by_report_id().at(
+      testing::cobalt_new::kStreamingTimeStreamingTimeAggregationReportId);
+  ASSERT_TRUE(report_aggregate.has_hourly());
+  auto daily_aggregate = report_aggregate.hourly().by_hour_id().begin()->second;
+  auto data = daily_aggregate.by_event_code().at(0).data();
+  ASSERT_TRUE(data.has_sum_and_count());
+  EXPECT_EQ(data.sum_and_count().sum(), 10);
 }
 
 TEST_F(EventLoggersLocalAggregationTest, IntegerHistogramFleetwideHistogramsValidation) {
@@ -1799,12 +1821,25 @@ TEST_F(EventLoggersLocalAggregationTest, IntegerHistogramFleetwideHistograms) {
       testing::cobalt_new::kFileSystemWriteTimesMetricId, MetricDefinition::INTEGER_HISTOGRAM);
 
   auto event_logger = GetEventLoggerForMetricType(MetricDefinition::INTEGER_HISTOGRAM);
-  auto status = MaybeUpdateLocalAggregation(event_logger.get(), report, *event_record);
+  EXPECT_EQ(kOK, event_logger->Log(std::move(event_record), std::chrono::system_clock::now()));
 
-  EXPECT_EQ(kOK, status);
-  // TODO(camrdale): once local_aggregation_1_1 supports testing like the event aggregator does,
-  // add something like this check for the new local aggregation:
-  // EXPECT_EQ(1, event_aggregator_mgr_->NumPerDeviceNumericAggregatesInStore());
+  event_record = GetEventRecordWithMetricType(testing::cobalt_new::kFileSystemWriteTimesMetricId,
+                                              MetricDefinition::INTEGER_HISTOGRAM);
+  auto aggregate = GetMetricAggregate(event_record->project_context()->project().customer_id(),
+                                      event_record->project_context()->project().project_id(),
+                                      event_record->metric()->id())
+                       .ConsumeValueOrDie();
+  auto report_aggregate = aggregate.aggregate()->by_report_id().at(
+      testing::cobalt_new::kFileSystemWriteTimesFileSystemWriteTimesHistogramReportId);
+  ASSERT_TRUE(report_aggregate.has_hourly());
+  auto daily_aggregate = report_aggregate.hourly().by_hour_id().begin()->second;
+  auto data = daily_aggregate.by_event_code().at(0).data();
+  ASSERT_TRUE(data.has_integer_histogram());
+  const auto& histogram = data.integer_histogram();
+  EXPECT_EQ(histogram.histogram().at(0), 100);
+  EXPECT_EQ(histogram.histogram().at(1), 101);
+  EXPECT_EQ(histogram.histogram().at(2), 102);
+  EXPECT_EQ(histogram.histogram().at(3), 103);
 }
 
 TEST_F(EventLoggersLocalAggregationTest, StringStringHistogramsValidation) {
@@ -1832,12 +1867,22 @@ TEST_F(EventLoggersLocalAggregationTest, StringStringHistograms) {
                                                    MetricDefinition::STRING);
 
   auto event_logger = GetEventLoggerForMetricType(MetricDefinition::STRING);
-  auto status = MaybeUpdateLocalAggregation(event_logger.get(), report, *event_record);
+  EXPECT_EQ(kOK, event_logger->Log(std::move(event_record), std::chrono::system_clock::now()));
 
-  EXPECT_EQ(kOK, status);
-  // TODO(camrdale): once local_aggregation_1_1 supports testing like the event aggregator does,
-  // add something like this check for the new local aggregation:
-  // EXPECT_EQ(1, event_aggregator_mgr_->NumPerDeviceNumericAggregatesInStore());
+  event_record = GetEventRecordWithMetricType(testing::cobalt_new::kComponentMetricId,
+                                              MetricDefinition::STRING);
+  auto aggregate = GetMetricAggregate(event_record->project_context()->project().customer_id(),
+                                      event_record->project_context()->project().project_id(),
+                                      event_record->metric()->id())
+                       .ConsumeValueOrDie();
+  auto report_aggregate = aggregate.aggregate()->by_report_id().at(
+      testing::cobalt_new::kComponentComponentHistogramReportId);
+  ASSERT_TRUE(report_aggregate.has_hourly());
+  auto daily_aggregate = report_aggregate.hourly().by_hour_id().begin()->second;
+  auto data = daily_aggregate.by_event_code().at(0).data();
+  ASSERT_TRUE(data.has_string_histogram());
+  const auto& histogram = data.string_histogram();
+  EXPECT_EQ(histogram.histogram().at(0), 1);
 }
 
 }  // namespace internal
