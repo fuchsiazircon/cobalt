@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d456e5cd_61463df7",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-07-07T20:10:56Z",
+      "side": 0,
+      "message": "Maybe change the default implementation so it returns Status::kOther or some other error condition. It doesn\u0027t seem right that MaybeUpdateLocalAggregation would return kOk for the Cobalt 1.1 metrics given that it\u0027s not implemented and would always be an error.",
+      "range": {
+        "startLine": 862,
+        "startChar": 27,
+        "endLine": 862,
+        "endChar": 54
+      },
+      "revId": "58601f7c645f31f61d7cae93ac8146fa2cc8a6df",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
