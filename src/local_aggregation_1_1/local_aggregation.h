@@ -19,6 +19,9 @@
 #include "src/public/cobalt_config.h"
 #include "src/system_data/system_data.h"
 
+namespace cobalt::logger::internal {
+class EventLoggersLocalAggregationTest;
+};
 namespace cobalt::local_aggregation {
 
 // LocalAggregation is the top-level object responsible for scheduling and managing the current
