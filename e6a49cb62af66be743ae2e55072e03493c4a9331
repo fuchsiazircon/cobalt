@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5529932d_710e9eb6",
+        "filename": "tools/lint_visibility.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2021-07-10T04:45:46Z",
+      "side": 1,
+      "message": "I\u0027m not really familiar with what this lint check is doing.  But this new build target I think is used similar to the `cobalt_registry_proto` one, so I added it to the allowlist.  This new gn target is generated when using the proto imports gn function, as of https://fxrev.dev/519842 which will now be included in the build/secondary/third_party/protobuf submodule update.  Let me know if theres a different way to fix the lint check that is preferred.",
+      "revId": "e6a49cb62af66be743ae2e55072e03493c4a9331",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
