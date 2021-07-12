@@ -16,6 +16,24 @@
       "message": "Can you rebase to remove the flag? I don\u0027t think we should add the flag before it is implemented.",
       "revId": "b0ba40cb2b25d8748cbf84e4ec2c4b14ce597cb4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c506d41f_ac215e75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-07-12T17:57:36Z",
+      "side": 1,
+      "message": "Sure, I rebased this branch.",
+      "parentUuid": "e49f18e3_ad864589",
+      "revId": "b0ba40cb2b25d8748cbf84e4ec2c4b14ce597cb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
