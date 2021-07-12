@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49f18e3_ad864589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-07-12T16:45:47Z",
+      "side": 1,
+      "message": "Can you rebase to remove the flag? I don\u0027t think we should add the flag before it is implemented.",
+      "revId": "b0ba40cb2b25d8748cbf84e4ec2c4b14ce597cb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
