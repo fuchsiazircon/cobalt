@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca9a10b_c0190b07",
+        "filename": "src/registry/cobalt_registry.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 60844
+      },
+      "writtenOn": "2021-07-13T07:54:23Z",
+      "side": 1,
+      "message": "Would it be possible to make this field repeated to support projects with multiple experiment_config_packages?\n\nAlternatively, we could of course just pass these experiment_config_packages as a list within a single string but that would be a bit more awkward as an interface I think.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "2d5ac5599b39a5fda1958414dd9dff2c71138997",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
