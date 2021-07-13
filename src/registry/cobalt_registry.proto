@@ -32,6 +32,9 @@ message ProjectConfig {
   uint32 project_id = 2;
   repeated MetricDefinition metrics = 3;
   string project_contact = 4;
+
+  // Experiment namespaces supported for experiment ids in this project.
+  repeated string experiments_namespaces = 5;
 }
 
 // CobaltRegistry holds a set of metrics and reports registered with Cobalt.
