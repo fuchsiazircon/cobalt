@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f31da70_99c4b9ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31860
+      },
+      "writtenOn": "2021-07-15T22:13:58Z",
+      "side": 1,
+      "message": "Ah, thanks!  I was briefly looking into how to call that script with python3 and/or update the sysroot\u0027s goma version, before I got sidetracked with some other work.",
+      "revId": "fc092998b78a0c3d31c70bb79cf3ba58fcf99bf6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
