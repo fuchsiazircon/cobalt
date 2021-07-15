@@ -834,7 +834,6 @@ message ReportDefinition {
   // small number, say 20.
   uint32 string_buffer_max = 28;
 
-
   ///////////////////  Fields used by all report types ///////////////////
   // Next id: 103
 
@@ -866,6 +865,9 @@ enum SystemProfileSelectionPolicy {
 
   // Always report the first SystemProfile seen in the aggregation_window.
   SELECT_FIRST = 2;
+
+  // Report all system profiles in the aggregation_window.
+  REPORT_ALL = 3;
 }
 
 message DifferentialPrivacyConfig {
