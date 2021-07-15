@@ -31,9 +31,14 @@ class MetadataBuilder {
                                                            const ReportDefinition &report,
                                                            uint32_t day_index,
                                                            uint32_t hour_id) const;
+  static std::unique_ptr<ObservationMetadata> BuildFromProfile(const logger::MetricRef &metric,
+                                                               const ReportDefinition &report,
+                                                               uint32_t day_index,
+                                                               const SystemProfile &profile);
 
   void SnapshotSystemData();
   void CleanupBefore(std::chrono::hours hours_ago);
+  SystemProfile CurrentSystemProfile(const ReportDefinition &report) const;
 
  private:
   void FilteredSystemProfile(const ReportDefinition &report, SystemProfile *profile_out) const;
