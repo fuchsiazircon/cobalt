@@ -127,10 +127,9 @@ std::optional<const SystemProfile*> FindProfileForSelectLast(
 
 }  // namespace
 
-std::unique_ptr<ObservationMetadata> MetadataBuilder::Build(const logger::MetricRef& metric,
-                                                            const ReportDefinition& report,
-                                                            uint32_t day_index,
-                                                            uint32_t hour_id) const {
+std::unique_ptr<ObservationMetadata> MetadataBuilder::BuildFromProfile(
+    const logger::MetricRef& metric, const ReportDefinition& report, uint32_t day_index,
+    const SystemProfile& profile) {
   auto metadata = std::make_unique<ObservationMetadata>();
 
   metadata->set_customer_id(metric.project().customer_id());
@@ -139,6 +138,15 @@ std::unique_ptr<ObservationMetadata> MetadataBuilder::Build(const logger::Metric
   metadata->set_report_id(report.id());
   metadata->set_day_index(day_index);
 
+  FilteredSystemProfile(report, profile, metadata->mutable_system_profile());
+
+  return metadata;
+}
+
+std::unique_ptr<ObservationMetadata> MetadataBuilder::Build(const logger::MetricRef& metric,
+                                                            const ReportDefinition& report,
+                                                            uint32_t day_index,
+                                                            uint32_t hour_id) const {
   std::optional<const SystemProfile*> profile = std::nullopt;
 
   switch (report.system_profile_selection()) {
@@ -165,15 +173,25 @@ std::unique_ptr<ObservationMetadata> MetadataBuilder::Build(const logger::Metric
       break;
   }
 
+  SystemProfile resolved_profile;
   if (profile) {
-    FilteredSystemProfile(report, *profile.value(), metadata->mutable_system_profile());
+    resolved_profile = *profile.value();
+  } else if (system_data_) {
+    resolved_profile = system_data_->system_profile();
   } else {
-    // No snapshots made (problem?)
-    FilteredSystemProfile(report, metadata->mutable_system_profile());
+    LOG(FATAL) << "No profile found!";
   }
 
-  return metadata;
-}  // namespace cobalt
+  return BuildFromProfile(metric, report, day_index, resolved_profile);
+}
+
+SystemProfile MetadataBuilder::CurrentSystemProfile(const ReportDefinition& report) const {
+  SystemProfile result;
+  if (system_data_) {
+    FilteredSystemProfile(report, system_data_->system_profile(), &result);
+  }
+  return result;
+}
 
 void MetadataBuilder::FilteredSystemProfile(const ReportDefinition& report,
                                             SystemProfile* profile_out) const {
