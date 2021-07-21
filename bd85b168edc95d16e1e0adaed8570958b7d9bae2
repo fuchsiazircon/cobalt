@@ -114,6 +114,29 @@
       },
       "revId": "bd85b168edc95d16e1e0adaed8570958b7d9bae2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faff1d3b_ef6c8c4f",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-07-21T21:06:37Z",
+      "side": 1,
+      "message": "Perhaps some more description on this field would help. Does setting this mean that only data from that clients that have ALL of the experiment IDs in this field turned on, make it into the final report row? Or if ANY of these experiment IDs appear in the data from the clients, then it is included? Or only if EXACTLY these experiment IDs is in the data does it get included? Does it matter which namespace they are found in? Are experiment IDs in different namespaces disjoint, or is it possible that both namespace A and B have an experiment ID of 123 defined in it?",
+      "range": {
+        "startLine": 846,
+        "startChar": 17,
+        "endLine": 846,
+        "endChar": 30
+      },
+      "revId": "bd85b168edc95d16e1e0adaed8570958b7d9bae2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
