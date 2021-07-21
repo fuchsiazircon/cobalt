@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7afaec71_d2ab9060",
+        "filename": "src/registry/cobalt_registry.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-07-21T16:04:14Z",
+      "side": 1,
+      "message": "Do we want to add the experiments_namespaces here as well like we discussed?",
+      "revId": "bd85b168edc95d16e1e0adaed8570958b7d9bae2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "008e3876_e402b905",
         "filename": "src/registry/report_definition.proto",
         "patchSetId": 3
@@ -65,6 +82,30 @@
       "writtenOn": "2021-07-21T13:18:26Z",
       "side": 1,
       "message": "any reason why we skip 103?",
+      "range": {
+        "startLine": 846,
+        "startChar": 33,
+        "endLine": 846,
+        "endChar": 36
+      },
+      "revId": "bd85b168edc95d16e1e0adaed8570958b7d9bae2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1607157_2109ebea",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-07-21T16:04:14Z",
+      "side": 1,
+      "message": "I forgot to increment the Next Id value when I added system_profile_selection below.",
+      "parentUuid": "008e3876_e402b905",
       "range": {
         "startLine": 846,
         "startChar": 33,
