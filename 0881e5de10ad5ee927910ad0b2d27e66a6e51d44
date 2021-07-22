@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42bbe608_454d208c",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-07-22T18:58:35Z",
+      "side": 1,
+      "message": "Could you quickly explain why max \u003d 0 and min \u003d 0 are the values you want in this exceptional case?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 9
+      },
+      "revId": "0881e5de10ad5ee927910ad0b2d27e66a6e51d44",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640ace85_3a5ab54f",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-07-22T18:58:35Z",
+      "side": 1,
+      "message": "Double-checking that this is the error message you want? The condition is different from the conditions on line 128 and 133.",
+      "range": {
+        "startLine": 144,
+        "startChar": 25,
+        "endLine": 144,
+        "endChar": 156
+      },
+      "revId": "0881e5de10ad5ee927910ad0b2d27e66a6e51d44",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7abc508_e7b75647",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-07-22T18:58:35Z",
+      "side": 1,
+      "message": "Not sure I understand this - could you try phrasing this comment in a different way? Is the point that the two distributions need to be discretized in the same way?",
+      "range": {
+        "startLine": 266,
+        "startChar": 1,
+        "endLine": 266,
+        "endChar": 76
+      },
+      "revId": "0881e5de10ad5ee927910ad0b2d27e66a6e51d44",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
