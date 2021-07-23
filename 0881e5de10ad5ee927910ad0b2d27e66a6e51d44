@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e8df337_57124aed",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-07-23T23:58:53Z",
+      "side": 1,
+      "message": "Originally it was an incorrect check whether there is at least one element in the distribution. Changed it to checking whether len of distribution is 0.",
+      "parentUuid": "42bbe608_454d208c",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 9
+      },
+      "revId": "0881e5de10ad5ee927910ad0b2d27e66a6e51d44",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "640ace85_3a5ab54f",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6d57dd_a1d2d3ee",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-07-23T23:58:53Z",
+      "side": 1,
+      "message": "Yes, for the inverse FFT we have different bound on the length of an array. I am following FFT library documentation here: https://pkg.go.dev/gonum.org/v1/gonum/dsp/fourier#FFT.Sequence.",
+      "parentUuid": "640ace85_3a5ab54f",
+      "range": {
+        "startLine": 144,
+        "startChar": 25,
+        "endLine": 144,
+        "endChar": 156
+      },
+      "revId": "0881e5de10ad5ee927910ad0b2d27e66a6e51d44",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7abc508_e7b75647",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-07-22T18:58:35Z",
       "side": 1,
       "message": "Not sure I understand this - could you try phrasing this comment in a different way? Is the point that the two distributions need to be discretized in the same way?",
+      "range": {
+        "startLine": 266,
+        "startChar": 1,
+        "endLine": 266,
+        "endChar": 76
+      },
+      "revId": "0881e5de10ad5ee927910ad0b2d27e66a6e51d44",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b71ecc64_7f4551bd",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-07-23T23:58:53Z",
+      "side": 1,
+      "message": "I changed the phrasing and moved this comment to line 304 (right before the definition of roundedPmf). We transform all float values to integers (divide by discretization parameter and round), so we can use these values as indices in an array + to avoid situations when we have many floating point values that are essentially equal, but due to binary encoding were mapped to a slightly different float numbers. \n\nIf two distributions have different discretizations we cannot compose them without changing discretization of one of them. For example, let distribution A have all mass on value 0.5 and B have all mass on value 0.6. Then, if for A discretization param is 0.1, and for B it is 0.01, then we will store in a distr map values (5,1) for A and (60,1) for B. Then distribution of their sum (S \u003d A + B) in such form will have all mass on value 65, and reverse discretization gives us 65*0.1 or 65*0.01, that is not equal to 1.1 that we\u0027d compute for S without discretization.",
+      "parentUuid": "e7abc508_e7b75647",
       "range": {
         "startLine": 266,
         "startChar": 1,

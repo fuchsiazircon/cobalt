@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab22b31_7017d601",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-07-23T23:58:53Z",
+      "side": 1,
+      "message": "Thank you, Laura!\nI cleared up my code and got rid of unnecessary discretization as part of convolution computations, as well as resolved the issues that you pointed out.\n\nI still need to change a visibility of methods in the library, and add more accurate checks of upper bounds on the maximal length of the slice. And I will be grateful for any other suggestions or questions about these computations!",
+      "revId": "77fdd6daa96957128082d3ea0a4fd86f66b6db99",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
