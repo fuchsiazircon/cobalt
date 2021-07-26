@@ -337,3 +337,21 @@ func TestPLDSelfComposition(t *testing.T) {
 		t.Errorf("Incorrect result of PLD self-composition: expected infinite mass %f got %f", 0.3439, result.infiniteMass)
 	}
 }
+
+func TestGetDeltaForPrivacyLossDistribution(t *testing.T) {
+	pmf := make(ProbabilityMassFunction)
+	pmf[1824] = 0.6
+	pmf[-2231] = 0.4
+	infMass := 0.0
+
+	pld := PrivacyLossDistribution{
+		discretization:        0.0001,
+		infiniteMass:          infMass,
+		pmf:                   pmf,
+		pessimisticEstimation: false}
+
+	divergence := pld.getDeltaForPrivacyLossDistribution(0.0)
+	if !equalWithError(0.1, divergence, 0.0001) {
+		t.Errorf("Incorrect result of getDeltaForPrivacyLossDistribution: expected divergence value to be %f got %f", 0.1, divergence)
+	}
+}

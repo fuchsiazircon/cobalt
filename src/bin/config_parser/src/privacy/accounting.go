@@ -426,3 +426,19 @@ func composeHeterogeneousPLD(pld1, pld2 *PrivacyLossDistribution, truncatedTailM
 		pessimisticEstimation: pld1.pessimisticEstimation}
 	return resultPld, nil
 }
+
+// getDeltaForPrivacyLossDistribution computes a lower bound on a delta, such that all deltas greater than
+// this bound + truncatedMass guarantee the corresponding algorithm satisfies (epsilon,delta)-DP.
+// These computations are based on Observation 2 in supplementary material
+// https://github.com/google/differential-privacy/blob/main/common_docs/Privacy_Loss_Distributions.pdf
+func (pld *PrivacyLossDistribution) getDeltaForPrivacyLossDistribution(epsilon float64) float64 {
+	divergence := pld.infiniteMass
+	for value, prob := range pld.pmf {
+		undiscrValue := value * pld.discretization
+		// Following Observation 2 we consider only positive values of (1-e^{epsilon-undiscrValue})
+		if undiscrValue > epsilon && prob > 0 {
+			divergence += (1 - math.Exp(epsilon-undiscrValue)) * prob
+		}
+	}
+	return divergence
+}
