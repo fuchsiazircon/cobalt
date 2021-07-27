@@ -365,6 +365,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc5b7c42_659da0bb",
+        "filename": "src/bin/config_parser/src/privacy/accounting_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-07-27T15:29:38Z",
+      "side": 1,
+      "message": "I think the standard solution for float comparison in tests is cmp.Equal() (example: https://pkg.go.dev/github.com/google/go-cmp/cmp#example-Option-ApproximateFloats) with the cmpopts.EquateApprox() option. That is, the cmp.Equal() example shows how to formulate the comparison, but you can use the standard comparator cmpopts.EquateApprox() instead of the custom comparator there.",
+      "parentUuid": "cad0a0e8_1d3af3bc",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "e81c86af3876e7cf297f9b5c8edda4d7a6d77ee3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9220d13_77a85256",
         "filename": "src/bin/config_parser/src/privacy/accounting_test.go",
         "patchSetId": 17
