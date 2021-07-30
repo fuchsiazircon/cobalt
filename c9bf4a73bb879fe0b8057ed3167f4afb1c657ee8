@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0343679_7677572d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-07-30T14:54:42Z",
+      "side": 1,
+      "message": "Thank you, Pasin and Laura for all your comments!\nI added a few more tests and got rid of testing rounded distributions.\nCould you, please, take a look at my CL one more time?",
+      "revId": "c9bf4a73bb879fe0b8057ed3167f4afb1c657ee8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
