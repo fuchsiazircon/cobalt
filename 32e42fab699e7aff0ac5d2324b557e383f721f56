@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e47a82_c53e74eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-07-31T16:48:51Z",
+      "side": 1,
+      "message": "Thanks Luda for all the changes! This LGTM; I\u0027m giving a few more comments/suggestions below. Please feel free to incorporate or discard as you see fit.",
+      "revId": "32e42fab699e7aff0ac5d2324b557e383f721f56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5656bfd_580621c7",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-07-31T16:48:51Z",
+      "side": 1,
+      "message": "Not sure if this is needed; in some sense array representation is needed since we can\u0027t just run FFT directly on map[float64]float64.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 134
+      },
+      "revId": "32e42fab699e7aff0ac5d2324b557e383f721f56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6034a31f_315174f5",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-07-31T16:48:51Z",
+      "side": 1,
+      "message": "Maybe this phrase is not necessary?",
+      "range": {
+        "startLine": 336,
+        "startChar": 40,
+        "endLine": 336,
+        "endChar": 72
+      },
+      "revId": "32e42fab699e7aff0ac5d2324b557e383f721f56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8692ccdd_56d5ed03",
+        "filename": "src/bin/config_parser/src/privacy/accounting_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-07-31T16:48:51Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with Go but can we just do\n\nreturn math.Abs(value1 - value2) \u003c\u003d error\n\nhere?",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "32e42fab699e7aff0ac5d2324b557e383f721f56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
