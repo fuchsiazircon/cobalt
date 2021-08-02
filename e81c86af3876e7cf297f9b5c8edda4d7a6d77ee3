@@ -254,6 +254,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c92cfdc_b48da511",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-02T16:15:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da010a7b_ba47cab6",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 26
+      },
+      "revId": "e81c86af3876e7cf297f9b5c8edda4d7a6d77ee3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1043c3c_2a5ab983",
@@ -362,6 +386,30 @@
       "side": 1,
       "message": "You\u0027re right; my suggestion wouldn\u0027t work.\n\nHow about switching the order of the two, i.e. have if len(distr) \u003d\u003d 0 first before max :\u003d math.Inf(-1), so that it\u0027s clearer that max doesn\u0027t kick in for this case?",
       "parentUuid": "46a8bfd7_9ff04318",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 2
+      },
+      "revId": "e81c86af3876e7cf297f9b5c8edda4d7a6d77ee3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac11ac2_ad4deac5",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-02T16:15:45Z",
+      "side": 1,
+      "message": "Yes, thanks, I changed it (and for minKeyValue as well).",
+      "parentUuid": "2a215040_5d94c882",
       "range": {
         "startLine": 74,
         "startChar": 1,
@@ -668,6 +716,30 @@
       "side": 1,
       "message": "The new one is better, although as you said it\u0027s still somewhat ambiguous because the \"with which probability \" part doesn\u0027t tell whether it\u0027s for D1 or D2. I\u0027m fine keeping it this way but if you have any ideas on how to rewording this; please feel free to do so.",
       "parentUuid": "56b79b1a_f7b74599",
+      "range": {
+        "startLine": 289,
+        "startChar": 81,
+        "endLine": 290,
+        "endChar": 62
+      },
+      "revId": "e81c86af3876e7cf297f9b5c8edda4d7a6d77ee3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b75d45_63990f46",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-02T16:15:45Z",
+      "side": 1,
+      "message": "I agree that it is still confusing. For now I am keeping it this way, but happy to change if we find a better phrasing, or delete, as formula explains the way we compute PLD much better.",
+      "parentUuid": "4fc635d7_ace40f79",
       "range": {
         "startLine": 289,
         "startChar": 81,
@@ -999,6 +1071,30 @@
       "side": 1,
       "message": "For 3, I was thinking of using generatePLD(...) with discretization that is not 1e-4 (since in all tests we\u0027re using 1e-4 now).\n\n(For 1, 2, those LGTM; the error test for different discretizations is also good to have for sure.)",
       "parentUuid": "3c72c5d2_b194a035",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 132,
+        "endChar": 2
+      },
+      "revId": "e81c86af3876e7cf297f9b5c8edda4d7a6d77ee3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d841f07_e9c7e35c",
+        "filename": "src/bin/config_parser/src/privacy/accounting_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-02T16:15:45Z",
+      "side": 1,
+      "message": "Ah, thanks, I added it for the discretization 1e-6 and 1e-2 now.",
+      "parentUuid": "779a197d_bfe2b479",
       "range": {
         "startLine": 132,
         "startChar": 1,

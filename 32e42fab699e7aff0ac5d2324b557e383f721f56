@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f84e7ef7_173e1fa3",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-02T16:15:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5656bfd_580621c7",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 134
+      },
+      "revId": "32e42fab699e7aff0ac5d2324b557e383f721f56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6034a31f_315174f5",
@@ -64,6 +88,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b391aa4_0bef201e",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-02T16:15:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6034a31f_315174f5",
+      "range": {
+        "startLine": 336,
+        "startChar": 40,
+        "endLine": 336,
+        "endChar": 72
+      },
+      "revId": "32e42fab699e7aff0ac5d2324b557e383f721f56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8692ccdd_56d5ed03",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-07-31T16:48:51Z",
       "side": 1,
       "message": "I\u0027m not familiar with Go but can we just do\n\nreturn math.Abs(value1 - value2) \u003c\u003d error\n\nhere?",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "32e42fab699e7aff0ac5d2324b557e383f721f56",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3125adb2_aa7e217d",
+        "filename": "src/bin/config_parser/src/privacy/accounting_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-02T16:15:45Z",
+      "side": 1,
+      "message": "Yes, thanks, changed it.",
+      "parentUuid": "8692ccdd_56d5ed03",
       "range": {
         "startLine": 14,
         "startChar": 1,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17165980_da77e683",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-02T16:15:45Z",
+      "side": 1,
+      "message": "Thank you, Pasin! I added the changes you suggested. I am still not sure about the better phrasing for explaining the intuition behind the PLD definition. I left it as it is, but happy to delete it, as it can be more confusing than the formula of PLD.  ",
+      "revId": "b30c66b14d2177afc1292253b8e1bf9551e6d721",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
