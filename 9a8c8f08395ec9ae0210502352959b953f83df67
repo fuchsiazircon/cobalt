@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f383bd_39405d7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-02T21:55:02Z",
+      "side": 1,
+      "message": "Hi Luda, looks good! Just some minor changes (mostly to comments) to consider.",
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0427eea_9c929f76",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-02T21:55:02Z",
+      "side": 1,
+      "message": "Style nit: I\u0027d probably remove these comments on the getters since the method names say it all.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 97
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df01c987_c76b17ec",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-02T21:55:02Z",
+      "side": 1,
+      "message": "I think \"for each\" would make it a bit clearer that the full bound is applied to each end of the distribution.",
+      "range": {
+        "startLine": 50,
+        "startChar": 104,
+        "endLine": 50,
+        "endChar": 112
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d53b512_719496e8",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-02T21:55:02Z",
+      "side": 1,
+      "message": "--\u003e Update to `truncatedMass`. (There are a few other comments that use the old name too.)",
+      "range": {
+        "startLine": 50,
+        "startChar": 82,
+        "endLine": 50,
+        "endChar": 97
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e2e1ea_2e0974e5",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-02T21:55:02Z",
+      "side": 1,
+      "message": "How about \"...for an input PMF *converts* discretized key-value pairs...\"?\n(and \"shift\" --\u003e \"shifts\" later in the sentence.)",
+      "range": {
+        "startLine": 120,
+        "startChar": 3,
+        "endLine": 120,
+        "endChar": 72
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f0f409_259ec543",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-02T21:55:02Z",
+      "side": 1,
+      "message": "It looks like we may not need this condition - is `if len(distr) \u003d\u003d 0` enough?",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 23
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2651e2a7_411b3621",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-02T21:55:02Z",
+      "side": 1,
+      "message": "How about \"convolveHeterogeneousDistributions uses FFT to compute a convolution...\"?",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 158
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "104b75b0_f358ca03",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-02T21:55:02Z",
+      "side": 1,
+      "message": "This would still be a nice comment to add, either in this file or in some linked documentation. If you\u0027d rather add it in a follow-up, could you file a quick bug and update this to \"TODO(\u003cbug link\u003e)\" so it\u0027s easy to find later?",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 46
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1efe79_db331a0d",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-02T21:55:02Z",
+      "side": 1,
+      "message": "How about \"...we reverse the transformation.\"",
+      "range": {
+        "startLine": 291,
+        "startChar": 93,
+        "endLine": 291,
+        "endChar": 129
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d5ec90_22860f9a",
+        "filename": "src/bin/config_parser/src/privacy/accounting_test.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-02T21:55:02Z",
+      "side": 1,
+      "message": "--\u003e two",
+      "range": {
+        "startLine": 12,
+        "startChar": 35,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
