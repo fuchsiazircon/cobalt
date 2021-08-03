@@ -16,6 +16,523 @@
       "message": "Hi Alex, Laura, and Pasin! I finished working on the methods for computing optimal bit-flip-probability.\nCould you, please, take a look at the changes? I will be grateful for any feedback!",
       "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "825e49ea_31f40bc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Thanks Luda. Overall this looks good. Please find a few comments below.",
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7106b44_ccb5959f",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "I think it might be clearer to do the check on n, p themselves and making sure that p is in (0, 1) and n a positive integer.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7489c4ed_57eb5814",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Not sure if we need to check for this if we already check the inputs.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 3
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e7b54e0_9be9c24d",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Given that this is essentially repeated below for getPMFShiftedBinomialDistribution. Maybe we should separate this as a function by itself. Wdyt?",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2efddb10_0bb7e660",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Would it be cleaner to just do for i \u003d minBound to maxBound and just assign pmfDistr there?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e447fad_2b4eabd1",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Note that the computation here is linear time whereas convolving via FFT would have been O(n log n) time.",
+      "range": {
+        "startLine": 41,
+        "startChar": 63,
+        "endLine": 41,
+        "endChar": 120
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8dc81b6_4aa1ebff",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Might be good to check that n \u003e\u003d 1 here.",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd707bfe_0d7709cf",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Similar to above, we probably don\u0027t need this if we already check p, n are in correct ranges.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5dc34c_6e312964",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Is this if needed? It seems like pmfBinomial[n] would just be zero?",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b80c488f_c78a2bc2",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Similar to above, we probably don\u0027t need this if we already check p, n are in correct ranges.",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 3
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3f4bee7_16a5ead5",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 2
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6741dce8_3b4d345d",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "-\u003e And",
+      "range": {
+        "startLine": 80,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 6
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632447d2_6aea4fcc",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "We might need to set this smaller if we want smaller delta (e.g. delta \u003d 1e-8 itself).",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 34
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483bac4b_7fddf9a7",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "-\u003e PrivacyLossDistribution",
+      "range": {
+        "startLine": 122,
+        "startChar": 47,
+        "endLine": 122,
+        "endChar": 63
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc51d92_fcf5c822",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "I\u0027d also suggest moving this to the accounting.go file since it\u0027s a general purpose function for PLD.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 0
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dbbca78_bf774b9d",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "-\u003e guarantees",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 18
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97da97e6_1072af50",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "-\u003e is set?",
+      "range": {
+        "startLine": 155,
+        "startChar": 12,
+        "endLine": 155,
+        "endChar": 15
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2331584_a18e1f2e",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Can you also say a bit in the comment what increment should be set to?",
+      "range": {
+        "startLine": 156,
+        "startChar": 99,
+        "endLine": 156,
+        "endChar": 108
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c881d5d9_22264c48",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Maybe we should also spot check a few points similar to in TestGetPMFBinomialDistributionHardWithTruncation?",
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cecd0af3_6867dbaa",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Maybe the simple tests should be above the hard tests? :)",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2db51d_59bbc0ad",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "-\u003e Sort",
+      "range": {
+        "startLine": 154,
+        "startChar": 9,
+        "endLine": 154,
+        "endChar": 13
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ea0d62_88fe4438",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Sort",
+      "range": {
+        "startLine": 159,
+        "startChar": 17,
+        "endLine": 159,
+        "endChar": 21
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50bcdfe4_41334243",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-03T18:27:06Z",
+      "side": 1,
+      "message": "Can you also add a direct test for getDeltaForLossDistribution (the one that we can specify PLD and not the one specific for the flipping RAPPOR algorithm)?",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 0
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
