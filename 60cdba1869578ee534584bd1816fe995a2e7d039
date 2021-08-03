@@ -22,6 +22,30 @@
       },
       "revId": "60cdba1869578ee534584bd1816fe995a2e7d039",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ce847c_9497e3d8",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-03T21:48:17Z",
+      "side": 1,
+      "message": "Sure, thanks! I added the link to the supplementary material.",
+      "parentUuid": "7c865692_416ff9eb",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 140
+      },
+      "revId": "60cdba1869578ee534584bd1816fe995a2e7d039",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
