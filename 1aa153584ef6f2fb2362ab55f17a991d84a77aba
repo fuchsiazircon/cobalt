@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6857f349_6a91a58f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-03T15:16:36Z",
+      "side": 1,
+      "message": "One tiny new comment -- other than that, it looks like the open comments have been addressed. Is this ready to submit?",
+      "revId": "1aa153584ef6f2fb2362ab55f17a991d84a77aba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668ad0c2_77985bec",
+        "filename": "src/registry/cobalt_registry.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-03T15:16:36Z",
+      "side": 1,
+      "message": "I think you want id \u003d 4 here.",
+      "range": {
+        "startLine": 30,
+        "startChar": 43,
+        "endLine": 30,
+        "endChar": 44
+      },
+      "revId": "1aa153584ef6f2fb2362ab55f17a991d84a77aba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
