@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20265b9b_4b1ee7c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-03T13:26:56Z",
+      "side": 1,
+      "message": "Huge thank you, Laura and Pasin! I added a link to the definition of PLD in the supplementary material and fixed other comments as you suggested.",
+      "revId": "6bae41a8185bcc9e2a69cf3de4ac54b1f3bba441",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

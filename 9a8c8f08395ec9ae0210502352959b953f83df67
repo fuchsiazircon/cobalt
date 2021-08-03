@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abd89e9_480990f1",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-03T13:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0427eea_9c929f76",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 97
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df01c987_c76b17ec",
@@ -87,6 +111,54 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1f5bad_443f3b35",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-03T13:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d53b512_719496e8",
+      "range": {
+        "startLine": 50,
+        "startChar": 82,
+        "endLine": 50,
+        "endChar": 97
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaaab931_bf9fb5ef",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-03T13:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df01c987_c76b17ec",
+      "range": {
+        "startLine": 50,
+        "startChar": 104,
+        "endLine": 50,
+        "endChar": 112
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1e2e1ea_2e0974e5",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-02T21:55:02Z",
       "side": 1,
       "message": "How about \"...for an input PMF *converts* discretized key-value pairs...\"?\n(and \"shift\" --\u003e \"shifts\" later in the sentence.)",
+      "range": {
+        "startLine": 120,
+        "startChar": 3,
+        "endLine": 120,
+        "endChar": 72
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca6f867c_efdd5a76",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-03T13:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1e2e1ea_2e0974e5",
       "range": {
         "startLine": 120,
         "startChar": 3,
@@ -133,6 +229,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "172cc2c6_08b27d7c",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-03T13:26:56Z",
+      "side": 1,
+      "message": "Yes, you are right, thank you, I deleted extra check.",
+      "parentUuid": "d9f0f409_259ec543",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 23
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2651e2a7_411b3621",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-08-02T21:55:02Z",
       "side": 1,
       "message": "How about \"convolveHeterogeneousDistributions uses FFT to compute a convolution...\"?",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 158
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed37e24_3ebc85a7",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-03T13:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2651e2a7_411b3621",
       "range": {
         "startLine": 145,
         "startChar": 2,
@@ -179,6 +323,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4966da71_dffd9052",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-03T13:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "104b75b0_f358ca03",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 46
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e1efe79_db331a0d",
@@ -202,6 +370,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6177f9c_d6e86a27",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-03T13:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e1efe79_db331a0d",
+      "range": {
+        "startLine": 291,
+        "startChar": 93,
+        "endLine": 291,
+        "endChar": 129
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1d5ec90_22860f9a",
@@ -215,6 +407,30 @@
       "writtenOn": "2021-08-02T21:55:02Z",
       "side": 1,
       "message": "--\u003e two",
+      "range": {
+        "startLine": 12,
+        "startChar": 35,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "9a8c8f08395ec9ae0210502352959b953f83df67",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b612742_fb88c8b0",
+        "filename": "src/bin/config_parser/src/privacy/accounting_test.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-03T13:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1d5ec90_22860f9a",
       "range": {
         "startLine": 12,
         "startChar": 35,
