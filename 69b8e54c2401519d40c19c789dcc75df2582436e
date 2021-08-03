@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b41d06e5_91a0f681",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-03T15:06:07Z",
+      "side": 1,
+      "message": "Hi Alex, Laura, and Pasin! I finished working on the methods for computing optimal bit-flip-probability.\nCould you, please, take a look at the changes? I will be grateful for any feedback!",
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
