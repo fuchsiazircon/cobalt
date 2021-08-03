@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c865692_416ff9eb",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-03T21:36:17Z",
+      "side": 1,
+      "message": "Could this part of the comment be removed? It\u0027s a bit confusing and I think the first part is enough. (You might also link to discussion in the supplementary material here, if there\u0027s an appropriate section.)",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 140
+      },
+      "revId": "60cdba1869578ee534584bd1816fe995a2e7d039",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
