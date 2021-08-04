@@ -39,6 +39,30 @@
       },
       "revId": "1aa153584ef6f2fb2362ab55f17a991d84a77aba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5113d2e9_a7bacb4f",
+        "filename": "src/registry/cobalt_registry.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-08-04T17:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "668ad0c2_77985bec",
+      "range": {
+        "startLine": 30,
+        "startChar": 43,
+        "endLine": 30,
+        "endChar": 44
+      },
+      "revId": "1aa153584ef6f2fb2362ab55f17a991d84a77aba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
