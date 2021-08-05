@@ -176,6 +176,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d469c8cc_7565b6a0",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-05T17:28:08Z",
+      "side": 1,
+      "message": "The new code LGTM. Thanks.",
+      "parentUuid": "abcfb0a7_685cd564",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2efddb10_0bb7e660",

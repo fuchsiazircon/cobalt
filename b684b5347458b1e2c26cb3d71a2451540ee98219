@@ -16,6 +16,46 @@
       "message": "Thank you, Pasin, for all your comments! I applied changes that you suggested. Could you, please, take a look at my CL one more time?",
       "revId": "b684b5347458b1e2c26cb3d71a2451540ee98219",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be2058a_37ca80fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-05T17:28:08Z",
+      "side": 1,
+      "message": "Thanks Luda. This LGTM!",
+      "revId": "b684b5347458b1e2c26cb3d71a2451540ee98219",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d1ca6e_c2d5a6ce",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-05T17:28:08Z",
+      "side": 1,
+      "message": "Since this is now in accounting.go, maybe this can be changed to something more general like \"guarantee the corresponding algorithm\"?",
+      "range": {
+        "startLine": 431,
+        "startChar": 13,
+        "endLine": 431,
+        "endChar": 85
+      },
+      "revId": "b684b5347458b1e2c26cb3d71a2451540ee98219",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
