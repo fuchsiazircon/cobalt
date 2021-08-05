@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde502de_4759f271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Thank you, Pasin, for all your comments! I applied changes that you suggested. Could you, please, take a look at my CL one more time?",
+      "revId": "b684b5347458b1e2c26cb3d71a2451540ee98219",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

@@ -58,6 +58,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed06f26_d715b726",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7106b44_ccb5959f",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7489c4ed_57eb5814",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-08-03T18:27:06Z",
       "side": 1,
       "message": "Not sure if we need to check for this if we already check the inputs.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 3
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f01b02_a7055c2a",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7489c4ed_57eb5814",
       "range": {
         "startLine": 24,
         "startChar": 2,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abcfb0a7_685cd564",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Now I call this function in getPMFShiftedBinomialDistribution to get values of Binomial distribution (though now they are stored in a float64 map, so I need to convert types of indices). Is it okay, or do you think that separate function that computes an array with Bin distr values would be even better?",
+      "parentUuid": "1e7b54e0_9be9c24d",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2efddb10_0bb7e660",
         "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
         "patchSetId": 10
@@ -117,6 +189,30 @@
       "writtenOn": "2021-08-03T18:27:06Z",
       "side": 1,
       "message": "Would it be cleaner to just do for i \u003d minBound to maxBound and just assign pmfDistr there?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b08c119_69078358",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2efddb10_0bb7e660",
       "range": {
         "startLine": 30,
         "startChar": 1,
@@ -150,6 +246,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af247e1_5782ae7a",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e447fad_2b4eabd1",
+      "range": {
+        "startLine": 41,
+        "startChar": 63,
+        "endLine": 41,
+        "endChar": 120
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8dc81b6_4aa1ebff",
@@ -163,6 +283,30 @@
       "writtenOn": "2021-08-03T18:27:06Z",
       "side": 1,
       "message": "Might be good to check that n \u003e\u003d 1 here.",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "455e1620_a0eb389c",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8dc81b6_4aa1ebff",
       "range": {
         "startLine": 47,
         "startChar": 1,
@@ -196,6 +340,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e7d7d6_ed006bb0",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd707bfe_0d7709cf",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c5dc34c_6e312964",
@@ -209,6 +377,30 @@
       "writtenOn": "2021-08-03T18:27:06Z",
       "side": 1,
       "message": "Is this if needed? It seems like pmfBinomial[n] would just be zero?",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc62186_c35276ef",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "You are right, thank you, I deleted this if.",
+      "parentUuid": "2c5dc34c_6e312964",
       "range": {
         "startLine": 56,
         "startChar": 2,
@@ -242,6 +434,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7a10739_1c2bacc0",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b80c488f_c78a2bc2",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 3
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3f4bee7_16a5ead5",
@@ -255,6 +471,30 @@
       "writtenOn": "2021-08-03T18:27:06Z",
       "side": 1,
       "message": "Same comment as above.",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 2
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e03e67_761206c0",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3f4bee7_16a5ead5",
       "range": {
         "startLine": 64,
         "startChar": 1,
@@ -288,6 +528,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "157b4932_e4d055a2",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6741dce8_3b4d345d",
+      "range": {
+        "startLine": 80,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 6
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "632447d2_6aea4fcc",
@@ -301,6 +565,30 @@
       "writtenOn": "2021-08-03T18:27:06Z",
       "side": 1,
       "message": "We might need to set this smaller if we want smaller delta (e.g. delta \u003d 1e-8 itself).",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 34
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56ad966_2e4ed40a",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Set to 1e-15",
+      "parentUuid": "632447d2_6aea4fcc",
       "range": {
         "startLine": 104,
         "startChar": 1,
@@ -334,6 +622,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "331b39f3_6a2e929b",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "483bac4b_7fddf9a7",
+      "range": {
+        "startLine": 122,
+        "startChar": 47,
+        "endLine": 122,
+        "endChar": 63
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bc51d92_fcf5c822",
@@ -347,6 +659,30 @@
       "writtenOn": "2021-08-03T18:27:06Z",
       "side": 1,
       "message": "I\u0027d also suggest moving this to the accounting.go file since it\u0027s a general purpose function for PLD.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 0
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e44107_e4e94b83",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bc51d92_fcf5c822",
       "range": {
         "startLine": 118,
         "startChar": 0,
@@ -380,6 +716,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a4e99b_f80a2948",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dbbca78_bf774b9d",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 18
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97da97e6_1072af50",
@@ -393,6 +753,30 @@
       "writtenOn": "2021-08-03T18:27:06Z",
       "side": 1,
       "message": "-\u003e is set?",
+      "range": {
+        "startLine": 155,
+        "startChar": 12,
+        "endLine": 155,
+        "endChar": 15
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78499e87_efcb3e1a",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97da97e6_1072af50",
       "range": {
         "startLine": 155,
         "startChar": 12,
@@ -426,6 +810,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6898b6c0_140b943a",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2331584_a18e1f2e",
+      "range": {
+        "startLine": 156,
+        "startChar": 99,
+        "endLine": 156,
+        "endChar": 108
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c881d5d9_22264c48",
@@ -443,6 +851,42 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95807361_737a8541",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c881d5d9_22264c48",
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "789a8ee0_5892ffb4",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c881d5d9_22264c48",
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cecd0af3_6867dbaa",
@@ -456,6 +900,30 @@
       "writtenOn": "2021-08-03T18:27:06Z",
       "side": 1,
       "message": "Maybe the simple tests should be above the hard tests? :)",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "037d6297_78f2c5a3",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cecd0af3_6867dbaa",
       "range": {
         "startLine": 51,
         "startChar": 5,
@@ -489,6 +957,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2d057e_c6e69d01",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b2db51d_59bbc0ad",
+      "range": {
+        "startLine": 154,
+        "startChar": 9,
+        "endLine": 154,
+        "endChar": 13
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3ea0d62_88fe4438",
@@ -512,6 +1004,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c2635a_e3c66b93",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3ea0d62_88fe4438",
+      "range": {
+        "startLine": 159,
+        "startChar": 17,
+        "endLine": 159,
+        "endChar": 21
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50bcdfe4_41334243",
@@ -525,6 +1041,30 @@
       "writtenOn": "2021-08-03T18:27:06Z",
       "side": 1,
       "message": "Can you also add a direct test for getDeltaForLossDistribution (the one that we can specify PLD and not the one specific for the flipping RAPPOR algorithm)?",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 0
+      },
+      "revId": "69b8e54c2401519d40c19c789dcc75df2582436e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b1478e_0f3d1b61",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T13:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50bcdfe4_41334243",
       "range": {
         "startLine": 172,
         "startChar": 0,
