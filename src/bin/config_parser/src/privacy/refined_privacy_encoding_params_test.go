@@ -158,10 +158,10 @@ func TestFindOptimalBitFlipProbability(t *testing.T) {
 
 func TestSortednessOfCheckPrivacyResults(t *testing.T) {
 	wasTrue := false
-	for i := 0.0; i <= 0.5; i += 0.05 {
+	for i := 0.0; i <= 0.5; i += 0.09 {
 		isPrivate, err := checkPrivacy(1.0, 15, 3, 0.01, i)
 		if err != nil {
-			t.Errorf("TestSortednessOfCheckPrivacyResults returned error: %s", err.Error())
+			t.Errorf("CheckPrivacy returned error: %s", err.Error())
 			return
 		}
 		if isPrivate {
@@ -175,17 +175,75 @@ func TestSortednessOfCheckPrivacyResults(t *testing.T) {
 	}
 }
 
-func TestgetDeltaForPrivacyLossDistributionDecreasingValues(t *testing.T) {
+func TestGetDeltaForPrivacyLossDistributionDecreasingValues(t *testing.T) {
 	prevDivergence := math.Inf(+1)
-	for i := 0.01; i <= 0.5; i += 0.05 {
+	for i := 0.01; i <= 0.5; i += 0.09 {
 		pld, err := getPrivacyLossDistribution(5, 3, i, 0.001*0.01, 0.01)
 		if err != nil {
-			t.Errorf("TestgetDeltaForPrivacyLossDistributionDecreasingValues on p=%f returned error: %s", i, err.Error())
+			t.Errorf("GetDeltaForPrivacyLossDistributionDecreasingValues on p=%f returned error: %s", i, err.Error())
 			return
 		}
 		divergence := pld.getDeltaForPrivacyLossDistribution(1.0)
 		if divergence > prevDivergence {
 			t.Errorf("Divergence should decrease, but it increased with growing p from: %f to %f:", prevDivergence, divergence)
 		}
+	}
+}
+
+func TestRootMeanSquaredError(t *testing.T) {
+	rmse := rootMeanSquaredError(0.4, 30, 6)
+	if !equalWithError(127.9843, rmse, 0.001) {
+		t.Errorf("Incorrect result of rootMeanSquaredError: expected error to be %f got %f", 127.9843, rmse)
+	}
+	rmse = rootMeanSquaredError(0.3, 100, 4)
+	if !equalWithError(62.7495, rmse, 0.001) {
+		t.Errorf("Incorrect result of rootMeanSquaredError: expected error to be %f got %f", 62.7495, rmse)
+	}
+}
+
+func TestRealSumRMSE(t *testing.T) {
+	rmse := realSumRMSE(0.4, 35, 5)
+	if !equalWithError(21.5023, rmse, 0.001) {
+		t.Errorf("Incorrect result of realSumRMSE: expected error to be %f got %f", 21.5023, rmse)
+	}
+	rmse = realSumRMSE(0.2, 150, 9)
+	if !equalWithError(15.3307, rmse, 0.001) {
+		t.Errorf("Incorrect result of realSumRMSE: expected error to be %f got %f", 15.3307, rmse)
+	}
+}
+
+func TestPyramidNumber(t *testing.T) {
+	number := pyramidNumber(5)
+	if !equalWithError(55.0, float64(number), 0.001) {
+		t.Errorf("Incorrect result of pyramidNumber: expected to get %d got %d", 55, number)
+	}
+	number = pyramidNumber(0)
+	if !equalWithError(0.0, float64(number), 0.001) {
+		t.Errorf("Incorrect result of pyramidNumber: expected to get %d got %d", 0, number)
+	}
+}
+
+func TestFindOptimalDiscretization(t *testing.T) {
+	discretization := findOptimalDiscretization(0.1, 1000)
+	if !equalWithError(2.0, float64(discretization), 0.001) {
+		t.Errorf("Incorrect result of findOptimalDiscretization: expected discretization to be %d got %d", 2, discretization)
+	}
+	discretization = findOptimalDiscretization(0.01, 1000)
+	if !equalWithError(5.0, float64(discretization), 0.001) {
+		t.Errorf("Incorrect result of findOptimalDiscretization: expected discretization to be %d got %d", 5, discretization)
+	}
+}
+
+func TestFindPrivacyEncodingParameters(t *testing.T) {
+	p, discretization, err := FindPrivacyEncodingParameters(1.0, 50, 5)
+	if err != nil {
+		t.Errorf("FindPrivacyEncodingParameters returned error: %s", err.Error())
+		return
+	}
+	if !equalWithError(p, 0.223, 0.001) {
+		t.Errorf("Incorrectly computed optimal bit-flip probability: expected %f, got %f", 0.223, p)
+	}
+	if !equalWithError(float64(discretization), 2, 0.001) {
+		t.Errorf("Incorrectly computed optimal discretization: expected %d, got %d", 2, discretization)
 	}
 }
