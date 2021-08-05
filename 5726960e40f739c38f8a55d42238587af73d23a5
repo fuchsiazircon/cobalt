@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8e0af35_79d82be9",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-05T23:48:50Z",
+      "side": 1,
+      "message": "--\u003e Observation",
+      "range": {
+        "startLine": 432,
+        "startChar": 35,
+        "endLine": 432,
+        "endChar": 47
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a91665a_b642984b",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-05T23:48:50Z",
+      "side": 1,
+      "message": "n is a unsigned int so this is always false. Do you want to change this to `n \u003c 1` since the caller applies that check as well?",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 9
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "715701ef_42f98558",
         "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
         "patchSetId": 19
@@ -36,6 +82,29 @@
         "startChar": 3,
         "endLine": 36,
         "endChar": 36
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88cf37a4_372a9cfe",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-05T23:48:50Z",
+      "side": 1,
+      "message": "Would it be possible to replace the go link with a summary in this comment (since the go link won\u0027t resolve off-corp)? It\u0027s OK if it\u0027s not detailed for now, just \"the distribution giving the worst-case privacy loss for Cobalt\u0027s fragmented RAPPOR encoding scheme\" for example. We can update it later with more details (and maybe a new implementation depending on the Algo Privacy team\u0027s results).",
+      "range": {
+        "startLine": 64,
+        "startChar": 70,
+        "endLine": 64,
+        "endChar": 136
       },
       "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
@@ -66,6 +135,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37de0a27_b15d8fb2",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-05T23:48:50Z",
+      "side": 1,
+      "message": "I like the `checkPrivacy` name, but I second the suggestion of updating the comment to talk about how you\u0027ll use this rather than the details of what it does. For example \"Checks whether the fragmented RAPPOR encoding with bit-flip probability p gives (epsilon, delta)-differentially private output for a report with parameters (population, sparsity).\"",
+      "parentUuid": "41be5c40_3ea0653f",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 81
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0b9d0b9_82dfd5bc",
         "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
         "patchSetId": 19
@@ -82,6 +175,75 @@
         "startChar": 18,
         "endLine": 107,
         "endChar": 21
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84dffa07_f00b1010",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-05T23:48:50Z",
+      "side": 1,
+      "message": "Would it make sense to make this a parameter to the function as well? (Or to make this function a method on a struct with a `discretization` field?) If I remember correctly, we might want to set a different discretization value depending on the expected population size as well as epsilon.\n\nThis is totally optional for now as I\u0027m not sure how much we will want to vary it in practice.",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 24
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17ab23a_69468641",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-05T23:48:50Z",
+      "side": 1,
+      "message": "Maybe rephrase as \"delta should be positive; otherwise, the function uses the default value...\"",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 34
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46654853_549c8f65",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-05T23:48:50Z",
+      "side": 1,
+      "message": "--\u003e `TestGet...` (and search/replace in this file)",
+      "range": {
+        "startLine": 178,
+        "startChar": 9,
+        "endLine": 178,
+        "endChar": 12
       },
       "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
