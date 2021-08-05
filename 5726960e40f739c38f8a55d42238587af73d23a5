@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dab0986_b0808795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-08-05T22:28:03Z",
+      "side": 1,
+      "message": "Just a few comments relating to documentation and naming.",
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715701ef_42f98558",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-08-05T22:28:03Z",
+      "side": 1,
+      "message": "go style recommends only capitalizing the first letter of an acronym. So getPmfShiftedBinomialDistribution.",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 36
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41be5c40_3ea0653f",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-08-05T22:28:03Z",
+      "side": 1,
+      "message": "It\u0027s unclear which two distributions you\u0027re looking at the divergence of here. Can you update the comment to describe that? Also, maybe rename the function to something related to the divergence of two distributions.",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 81
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b9d0b9_82dfd5bc",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 7020
+      },
+      "writtenOn": "2021-08-05T22:28:03Z",
+      "side": 1,
+      "message": "Can you either rename eps to epsilon here and elsewhere, or document that that\u0027s what it is?",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
