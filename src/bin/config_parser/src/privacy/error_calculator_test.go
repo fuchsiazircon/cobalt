@@ -228,3 +228,25 @@ func TestEstimateWithEpsilon(t *testing.T) {
 		}
 	}
 }
+
+func TestRootMeanSquaredError(t *testing.T) {
+	rmse := rootMeanSquaredError(0.4, 30, 6)
+	if !equalWithError(127.9843, rmse, 0.001) {
+		t.Errorf("Incorrect result of rootMeanSquaredError: expected discretization to be %f got %f", 127.9843, rmse)
+	}
+	rmse := rootMeanSquaredError(0.4, 100, 1)
+	if !equalWithError(62.7495, rmse, 0.001) {
+		t.Errorf("Incorrect result of rootMeanSquaredError: expected discretization to be %f got %f", 62.7495, rmse)
+	}
+}
+
+func TestFindOptimalDiscretization(t *testing.T) {
+	discretization := findOptimalDiscretization(0.1, 1000)
+	if !equalWithError(2.0, float64(discretization), 0.001) {
+		t.Errorf("Incorrect result of findOptimalDiscretization: expected discretization to be %d got %d", 2, discretization)
+	}
+	discretization = findOptimalDiscretization(0.01, 1000)
+	if !equalWithError(5.0, float64(discretization), 0.001) {
+		t.Errorf("Incorrect result of findOptimalDiscretization: expected discretization to be %d got %d", 5, discretization)
+	}
+}

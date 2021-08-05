@@ -238,3 +238,45 @@ func meanReportConfigurationError(report *config.ReportDefinition, minDenominato
 	}
 	return nil
 }
+
+func pyramidNumber(n uint64) uint64 {
+	if n < 1 {
+		return 0
+	}
+	// the number in the numerator is always divisible by 6
+	return (n * (n + 1) * (2*n + 1)) / 6
+}
+
+func rootMeanSquaredError(p float64, population uint64, discretization uint64) float64 {
+	rmsePer2dBucket := math.Sqrt(float64(population)*p*(1.0-p)) / (1.0 - 2.0*p)
+	return math.Sqrt(float64(pyramidNumber(discretization))) * rmsePer2dBucket
+}
+
+func realSumRMSE(p float64, population uint64, discretization uint64) float64 {
+	return math.Sqrt(math.Pow(rootMeanSquaredError(p, population, discretization), 2.0)+float64(population)/4.0) / float64(discretization)
+}
+
+func findOptimalDiscretization(p float64, population uint64) uint64 {
+	var discretization uint64 = 1
+	minDiscretization := discretization
+	scaledPerBucketRMSE := rootMeanSquaredError(p, population, discretization) / float64(discretization)
+	minRealSumRMSE := realSumRMSE(p, population, discretization)
+
+	for discretization = 2; scaledPerBucketRMSE <= minRealSumRMSE; discretization++ {
+		realSumRMSE := realSumRMSE(p, population, discretization)
+		if realSumRMSE < minRealSumRMSE {
+			minRealSumRMSE = realSumRMSE
+			minDiscretization = discretization
+		}
+		scaledPerBucketRMSE = rootMeanSquaredError(p, population, discretization) / float64(discretization)
+	}
+
+	return minDiscretization
+}
+
+// WIP
+func FindPrivacyParameters(eps float64, population uint64, sparsity uint64) (float64, uint64, error) {
+	bitFlipProbability, err := findOptimalBitFlipProbability(eps, -1, population, sparsity, 0.001)
+	discretization := findOptimalDiscretization(bitFlipProbability, population)
+	return bitFlipProbability, discretization, err
+}
