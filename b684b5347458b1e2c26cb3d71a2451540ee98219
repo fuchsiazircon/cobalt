@@ -56,6 +56,30 @@
       },
       "revId": "b684b5347458b1e2c26cb3d71a2451540ee98219",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24542b79_31c17e86",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T18:17:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7d1ca6e_c2d5a6ce",
+      "range": {
+        "startLine": 431,
+        "startChar": 13,
+        "endLine": 431,
+        "endChar": 85
+      },
+      "revId": "b684b5347458b1e2c26cb3d71a2451540ee98219",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

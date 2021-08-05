@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99d23eac_da5f35bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T18:17:00Z",
+      "side": 1,
+      "message": "Thank you, Pasin, for a very quick review! I changed the comment for getDeltaForPrivacyLossDistribution method, as you suggested. ",
+      "revId": "1ae855b18dfeb5b184eed4ba9895495a23fbae05",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
