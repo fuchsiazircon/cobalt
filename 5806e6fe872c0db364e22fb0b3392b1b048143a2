@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3049542b_00264a8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-05T20:22:47Z",
+      "side": 1,
+      "message": "Hi Pasin and Laura,\n\nI apologize for sending the third (but the last!) CL in one week. I will be very grateful for any comments and suggestions.\n\nIn this CL I add two methods for computing errors that probably would fit better in error_calculator.go. But, as for now they are called only from the params computations methods, I put them in the refined_privacy_encoding_params.go.",
+      "revId": "5806e6fe872c0db364e22fb0b3392b1b048143a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
