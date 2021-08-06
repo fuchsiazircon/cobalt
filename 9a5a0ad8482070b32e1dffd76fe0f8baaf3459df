@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5ac2b1_a7330a90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-06T14:33:47Z",
+      "side": 1,
+      "message": "Thank you, Laura and Pasin, for all your comments and a very quick review!\nI fixed the code as you suggested.",
+      "revId": "9a5a0ad8482070b32e1dffd76fe0f8baaf3459df",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
