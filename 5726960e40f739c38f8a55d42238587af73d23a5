@@ -245,6 +245,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57040082_11c543b1",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-06T00:42:21Z",
+      "side": 1,
+      "message": "It\u0027s clearer if this is the name of the function you\u0027re testing, `checkPrivacy` (same for the test below). Tiny nit, but you might also want to replace `i` with `p` here since that\u0027s the name you use for the bit flip parameter in the code.\n\nAlso, it looks like you changed the set of `p` values you\u0027re testing between this CL and the follow-up discretization CL; do you want to include that change here?",
+      "range": {
+        "startLine": 164,
+        "startChar": 13,
+        "endLine": 164,
+        "endChar": 48
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46654853_549c8f65",
         "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
         "patchSetId": 19
