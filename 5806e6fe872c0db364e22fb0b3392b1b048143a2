@@ -35,6 +35,46 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2e5df1_89cc713f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-06T04:40:13Z",
+      "side": 1,
+      "message": "Thanks Luda. Overall LGTM. Just a few minor comments.",
+      "revId": "5806e6fe872c0db364e22fb0b3392b1b048143a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ed18d6_d4c2e9bd",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-06T04:40:13Z",
+      "side": 1,
+      "message": "We might need to make n a float here because the upper end of the values of n (e.g. \u003e10M) might cause overflow for uint64.",
+      "range": {
+        "startLine": 159,
+        "startChar": 19,
+        "endLine": 159,
+        "endChar": 35
+      },
+      "revId": "5806e6fe872c0db364e22fb0b3392b1b048143a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e922773_275c8c79",
@@ -99,6 +139,52 @@
         "startChar": 0,
         "endLine": 159,
         "endChar": 40
+      },
+      "revId": "5806e6fe872c0db364e22fb0b3392b1b048143a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097e1144_2b698032",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-06T04:40:13Z",
+      "side": 1,
+      "message": "Let\u0027s compare \"discretization !\u003d 2\" directly here, since discretization is an integer?",
+      "range": {
+        "startLine": 228,
+        "startChar": 4,
+        "endLine": 228,
+        "endChar": 56
+      },
+      "revId": "5806e6fe872c0db364e22fb0b3392b1b048143a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76faa438_b7e1be2f",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 47848
+      },
+      "writtenOn": "2021-08-06T04:40:13Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 56
       },
       "revId": "5806e6fe872c0db364e22fb0b3392b1b048143a2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
