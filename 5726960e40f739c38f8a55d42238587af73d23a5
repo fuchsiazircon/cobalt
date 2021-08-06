@@ -58,6 +58,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca839170_68cbf2b8",
+        "filename": "src/bin/config_parser/src/privacy/accounting.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-06T13:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e0af35_79d82be9",
+      "range": {
+        "startLine": 432,
+        "startChar": 35,
+        "endLine": 432,
+        "endChar": 47
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a91665a_b642984b",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-08-05T23:48:50Z",
       "side": 1,
       "message": "n is a unsigned int so this is always false. Do you want to change this to `n \u003c 1` since the caller applies that check as well?",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 9
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "527720bd_b4b5407f",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-06T13:44:06Z",
+      "side": 1,
+      "message": "Thanks, I agree that this check is unnecessary here, as n is unsigned already, and on n\u003d0 we should get a correct distribution with all mass on 0. I deleted this condition.",
+      "parentUuid": "3a91665a_b642984b",
       "range": {
         "startLine": 16,
         "startChar": 4,
@@ -104,6 +152,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c767a1_575127f2",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-06T13:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "715701ef_42f98558",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 36
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88cf37a4_372a9cfe",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-08-05T23:48:50Z",
       "side": 1,
       "message": "Would it be possible to replace the go link with a summary in this comment (since the go link won\u0027t resolve off-corp)? It\u0027s OK if it\u0027s not detailed for now, just \"the distribution giving the worst-case privacy loss for Cobalt\u0027s fragmented RAPPOR encoding scheme\" for example. We can update it later with more details (and maybe a new implementation depending on the Algo Privacy team\u0027s results).",
+      "range": {
+        "startLine": 64,
+        "startChar": 70,
+        "endLine": 64,
+        "endChar": 136
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177197b7_252936be",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-06T13:44:06Z",
+      "side": 1,
+      "message": "I agree, thanks, I changed the comment and removed the go-link.",
+      "parentUuid": "88cf37a4_372a9cfe",
       "range": {
         "startLine": 64,
         "startChar": 70,
@@ -174,6 +270,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "247ee417_4a268ebd",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-06T13:44:06Z",
+      "side": 1,
+      "message": "Thank you for suggesting a better description! I added it.",
+      "parentUuid": "37de0a27_b15d8fb2",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 81
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0b9d0b9_82dfd5bc",
@@ -187,6 +307,30 @@
       "writtenOn": "2021-08-05T22:28:03Z",
       "side": 1,
       "message": "Can you either rename eps to epsilon here and elsewhere, or document that that\u0027s what it is?",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec54bab4_89a5615c",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-06T13:44:06Z",
+      "side": 1,
+      "message": "Sure, thanks, I renamed it to epsilon.",
+      "parentUuid": "b0b9d0b9_82dfd5bc",
       "range": {
         "startLine": 107,
         "startChar": 18,
@@ -220,6 +364,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf3a7ef_b525a0c3",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-06T13:44:06Z",
+      "side": 1,
+      "message": "I agree, and it is easier to make it as a parameter. I set the default value of 0.001 for cases where discretization is set to be \u003c\u003d 0.",
+      "parentUuid": "84dffa07_f00b1010",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 24
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f17ab23a_69468641",
@@ -233,6 +401,30 @@
       "writtenOn": "2021-08-05T23:48:50Z",
       "side": 1,
       "message": "Maybe rephrase as \"delta should be positive; otherwise, the function uses the default value...\"",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 34
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e236a6_52de94fe",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-06T13:44:06Z",
+      "side": 1,
+      "message": "Rephrased it as you suggested, thanks!",
+      "parentUuid": "f17ab23a_69468641",
       "range": {
         "startLine": 129,
         "startChar": 3,
@@ -266,6 +458,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0216802_ae4efea8",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-06T13:44:06Z",
+      "side": 1,
+      "message": "Thanks! I renamed the variable, changed the error message, and changed the increment, as in the follow-up CL.",
+      "parentUuid": "57040082_11c543b1",
+      "range": {
+        "startLine": 164,
+        "startChar": 13,
+        "endLine": 164,
+        "endChar": 48
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46654853_549c8f65",
@@ -279,6 +495,30 @@
       "writtenOn": "2021-08-05T23:48:50Z",
       "side": 1,
       "message": "--\u003e `TestGet...` (and search/replace in this file)",
+      "range": {
+        "startLine": 178,
+        "startChar": 9,
+        "endLine": 178,
+        "endChar": 12
+      },
+      "revId": "5726960e40f739c38f8a55d42238587af73d23a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89779d7b_876a6dad",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-06T13:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46654853_549c8f65",
       "range": {
         "startLine": 178,
         "startChar": 9,

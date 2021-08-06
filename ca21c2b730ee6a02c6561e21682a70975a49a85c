@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa30cbe6_746b7642",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60509
+      },
+      "writtenOn": "2021-08-06T13:44:06Z",
+      "side": 1,
+      "message": "Thank you Laura and Alex for your comments! I added changes that you suggested.\n\nI also found a bug with computations on large population and large (\u003e50) sparsity: we get bit-flip-probability that is ~10 times smaller than the one in the pre-computed table. I suspect this bug comes from the homogeneous convolution computations, but I am still working on locating the bug.",
+      "revId": "ca21c2b730ee6a02c6561e21682a70975a49a85c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
