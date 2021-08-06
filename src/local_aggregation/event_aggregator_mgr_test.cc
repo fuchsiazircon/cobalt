@@ -15,6 +15,7 @@
 #include "src/pb/event.pb.h"
 #include "src/registry/packed_event_codes.h"
 #include "src/registry/project_configs.h"
+#include "src/system_data/fake_system_data.h"
 
 namespace cobalt::local_aggregation {
 
@@ -61,7 +62,7 @@ class EventAggregatorManagerTest : public util::testing::TestWithFiles {
     observation_writer_ = std::make_unique<ObservationWriter>(
         observation_store_.get(), update_recipient_.get(), observation_encrypter_.get());
     metadata_builder_ =
-        std::make_unique<MetadataBuilder>(system_data_.get(), system_data_cache_path(), fs());
+        std::make_unique<MetadataBuilder>(&system_data_, system_data_cache_path(), fs());
     encoder_ =
         std::make_unique<Encoder>(ClientSecret::GenerateNewSecret(), metadata_builder_.get());
   }
@@ -245,7 +246,7 @@ class EventAggregatorManagerTest : public util::testing::TestWithFiles {
   std::unique_ptr<EncryptedMessageMaker> observation_encrypter_;
   std::unique_ptr<TestUpdateRecipient> update_recipient_;
   std::unique_ptr<FakeObservationStore> observation_store_;
-  std::unique_ptr<SystemDataInterface> system_data_;
+  system_data::FakeSystemData system_data_;
 };
 
 TEST_F(EventAggregatorManagerTest, StartWorkerThread) {
