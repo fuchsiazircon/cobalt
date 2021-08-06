@@ -16,6 +16,92 @@
       "message": "Hi Pasin and Laura,\n\nI apologize for sending the third (but the last!) CL in one week. I will be very grateful for any comments and suggestions.\n\nIn this CL I add two methods for computing errors that probably would fit better in error_calculator.go. But, as for now they are called only from the params computations methods, I put them in the refined_privacy_encoding_params.go.",
       "revId": "5806e6fe872c0db364e22fb0b3392b1b048143a2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "481ee8ce_c39a8e83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-06T00:45:39Z",
+      "side": 1,
+      "message": "LGTM with just a few nits.",
+      "revId": "5806e6fe872c0db364e22fb0b3392b1b048143a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e922773_275c8c79",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-06T00:45:39Z",
+      "side": 1,
+      "message": "Let\u0027s return this error right away if it\u0027s non-nil.",
+      "range": {
+        "startLine": 202,
+        "startChar": 21,
+        "endLine": 202,
+        "endChar": 24
+      },
+      "revId": "5806e6fe872c0db364e22fb0b3392b1b048143a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb99ae41_54d83875",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-06T00:45:39Z",
+      "side": 1,
+      "message": "Maybe personal preference, but I\u0027d rather specify delta \u003d 1/population explicitly here rather than using -1 to indirectly invoking the default value.",
+      "range": {
+        "startLine": 202,
+        "startChar": 63,
+        "endLine": 202,
+        "endChar": 65
+      },
+      "revId": "5806e6fe872c0db364e22fb0b3392b1b048143a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe9c1a29_2a06e3ab",
+        "filename": "src/bin/config_parser/src/privacy/refined_privacy_encoding_params_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-06T00:45:39Z",
+      "side": 1,
+      "message": "You probably want to make any changes to this test + the next test in your previous CL; just double check that the diffs in these tests disappear after you rebase on the final version of your bit flip CL.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 40
+      },
+      "revId": "5806e6fe872c0db364e22fb0b3392b1b048143a2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
