@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892b0f71_233f9578",
+        "filename": "src/pb/metadata_builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-08-13T00:29:40Z",
+      "side": 0,
+      "message": "What is this case supposed to be? Is there a problem? Add comments.",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 35
+      },
+      "revId": "cefc2b64fec9440c438a48e9b3fb4dada78e04bc",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
