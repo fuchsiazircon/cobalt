@@ -18,7 +18,7 @@ namespace cobalt::system_data {
 
 namespace {
 
-#if defined(__x86_64__)
+#if !defined(__Android__) && defined(__x86_64__)
 
 // This identifies board names for x86 Systems.
 // If the signature of the CPU matches a known signature, then we use the name,
@@ -77,7 +77,7 @@ void PopulateBoardName(SystemProfile* profile) {
   }
 }
 
-#elif defined(__aarch64__) || defined(__arm__)
+#elif defined(__x86_64__) || defined(__aarch64__) || defined(__arm__) || defined(__i386__)
 
 void PopulateBoardName(SystemProfile* profile) {
   if (profile->board_name() == "") {
