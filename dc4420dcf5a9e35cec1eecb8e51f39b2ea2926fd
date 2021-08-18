@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec9e5cc_8e1a7e8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-18T19:44:47Z",
+      "side": 1,
+      "message": "I\u0027ll fix the build errors and re-run the CQ dry run this afternoon.",
+      "revId": "dc4420dcf5a9e35cec1eecb8e51f39b2ea2926fd",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
