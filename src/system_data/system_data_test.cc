@@ -21,7 +21,17 @@
 namespace cobalt::system_data {
 
 TEST(SystemDataTest, BasicTest) {
-  SystemData system_data("test_product", "", GA, "test_version", SystemProfile::ENG);
+  std::vector<int64> experiment_ids;
+  experiment_ids.push_back(1);
+  experiment_ids.push_back(2);
+
+  ExperimentToken test_experiment_token;
+  test_experiment_token.set_ns("test");
+  test_experiment_token.set_token("123");
+  std::vector<ExperimentToken> experiment_tokens;
+  experiment_tokens.push_back(test_experiment_token);
+
+  SystemData system_data("test_product", "", GA, "test_version", SystemProfile::ENG, experiment_ids, experiment_tokens);
   EXPECT_NE(SystemProfile::UNKNOWN_OS, system_data.system_profile().os());
   EXPECT_NE(SystemProfile::UNKNOWN_ARCH, system_data.system_profile().arch());
   EXPECT_EQ(ReleaseStage::GA, system_data.release_stage());
@@ -29,6 +39,9 @@ TEST(SystemDataTest, BasicTest) {
   EXPECT_EQ(system_data.system_profile().product_name(), "test_product");
   EXPECT_EQ(system_data.system_profile().system_version(), "test_version");
   EXPECT_EQ(system_data.system_profile().build_type(), SystemProfile::ENG);
+  EXPECT_EQ(system_data.system_profile().experiment_ids(0), 1);
+  EXPECT_EQ(system_data.system_profile().experiment_ids(1), 2);
+  EXPECT_EQ(system_data.system_profile().experiment_tokens(0), test_experiment_token);
 
   // Board names we expect to see.
   std::set<std::string> expected_board_names = {"Eve", "Generic ARM"};

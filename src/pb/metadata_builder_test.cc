@@ -92,6 +92,8 @@ TEST_F(MetadataBuilderTest, FiltersAsExpected) {
   report.add_system_profile_field(SystemProfileField::BOARD_NAME);
   report.add_system_profile_field(SystemProfileField::PRODUCT_NAME);
   report.add_system_profile_field(SystemProfileField::CHANNEL);
+  report.add_system_profile_field(SystemProfileField::EXPERIMENT_IDS);
+  report.add_system_profile_field(SystemProfileField::EXPERIMENT_TOKENS);
 
   logger::MetricRef metric_ref(&proj, &metric);
   auto metadata = BuildForDay(metric_ref, report, 0);
@@ -105,6 +107,8 @@ TEST_F(MetadataBuilderTest, FiltersAsExpected) {
   ASSERT_EQ(metadata->system_profile().product_name(),
             system_data_->system_profile().product_name());
   ASSERT_EQ(metadata->system_profile().channel(), system_data_->channel());
+  ASSERT_EQ(metadata->system_profile().experiment_ids(), system_data_->system_profile().experiment_ids());
+  ASSERT_EQ(metadata->system_profile().experiment_tokens(), system_data_->system_profile().experiment_tokens());
 
   // These fields should not match.
   ASSERT_NE(metadata->system_profile().os(), system_data_->system_profile().os());

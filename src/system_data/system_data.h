@@ -87,9 +87,15 @@ class SystemData : public SystemDataInterface {
   // |version|: The version of the running system. The use of this field is
   // system-specific. For example on Fuchsia a possible value for |version| is
   // "20190220_01_RC00".
+  //
+  // |experiment_tokens|: A  experiment tokens which the shuffler can convert to experiment ids.
+  //
+  // |experiment_ids|: A list of experiments that are active on the device.
   SystemData(const std::string& product_name, const std::string& board_name_suggestion,
              ReleaseStage release_stage, const std::string& version = "",
-             SystemProfile::BuildType build_type = SystemProfile::UNKNOWN_TYPE);
+             SystemProfile::BuildType build_type = SystemProfile::UNKNOWN_TYPE,
+             std::vector<ExperimentToken> experiment_tokens = std::vector<ExperimentToken>(),
+             std::vector<int64> experiment_ids = std::vector<int64>());
 
   ~SystemData() override = default;
 
