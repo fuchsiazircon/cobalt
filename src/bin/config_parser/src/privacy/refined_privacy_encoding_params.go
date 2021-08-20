@@ -4,29 +4,57 @@
 
 package privacy
 
-import "math"
-import "fmt"
-import "sort"
+import (
+	"fmt"
+	"math"
+	"math/big"
+	"sort"
+)
+
+func floatPow(base big.Float, exp uint) big.Float {
+	result := big.NewFloat(1)
+	for exp > 0 {
+		if exp%2 == 1 {
+			result.Mul(result, &base)
+		}
+		exp = exp >> 1
+		base.Mul(&base, &base)
+	}
+	return *result
+}
 
 // getPmfBinomialDistribution computes a PMF of a Binomial distribution with a truncation of a tail mass
 // We compute the probability of each outcome using the recurrent formula for computing probability of each outcome k as follows:
-// Bin(n,k) := Bin(n,k-1) * p * (n+1-k) / k(1-p)
+// Bin(n,i) := Bin(n,i-1) * p * (n+1-i) / (i*(1-p))
 // Bin(n,0) := (1-p)^n
 func getPmfBinomialDistribution(n uint, p float64, truncatedTailMass float64) (ProbabilityMassFunction, error) {
 	if p > 1 || p < 0 {
 		return nil, fmt.Errorf("Invalid value of input parameters for Binomial distribution. Expected number of trials to be non-negative, and probability within [0,1] range, got: n=%d and p=%f", n, p)
 	}
-	pmf := make([]float64, n+1)
-	pmfDistr := make(ProbabilityMassFunction)
-	pmf[0] = math.Pow(1-p, float64(n))
+	pFloat := *big.NewFloat(p)
+	pComplement := *big.NewFloat(float64(1) - p)
+	pmfFloat := make([]big.Float, n+1)
+	pmfFloat[0] = floatPow(pComplement, n)
 	for i := 1; i <= int(n); i++ {
-		pmf[i] = pmf[i-1] * p * (float64(n) + float64(1-i)) / (float64(i) * (1 - p))
+		upper := pmfFloat[i-1]
+		upper.Mul(&upper, &pFloat)
+		upper.Mul(&upper, big.NewFloat(float64(n)+1-float64(i)))
+
+		lower := pComplement
+		lower.Mul(&lower, big.NewFloat(float64(i)))
+
+		pmfFloat[i].Quo(&upper, &lower)
+	}
+	pmf := make([]float64, n+1)
+	for i := range pmfFloat {
+		pmf[i], _ = pmfFloat[i].Float64()
 	}
 
 	minBound, maxBound := computeTruncationValueBounds(pmf, truncatedTailMass)
+	pmfDistr := make(ProbabilityMassFunction)
 	for i := range pmf {
 		if i >= minBound && i <= maxBound {
-			pmfDistr[float64(i)] = pmf[i]
+			pmfDistr[float64(i)] = float64(pmf[i])
 		}
 	}
 

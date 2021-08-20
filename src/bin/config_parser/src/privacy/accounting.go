@@ -7,9 +7,10 @@ package privacy
 
 import (
 	"fmt"
-	"gonum.org/v1/gonum/dsp/fourier"
 	"math"
 	"math/cmplx"
+
+	"gonum.org/v1/gonum/dsp/fourier"
 )
 
 // ProbabilityMassFunction represents a mass function of a discrete probability distribution
@@ -76,6 +77,35 @@ func computeTruncationValueBounds(distrArray []float64, truncatedMass float64) (
 	}
 	return minBound, maxBound
 }
+
+// func truncateBigDistribution(bigDistrArray []big.Float) []float64 {
+// 	truncatedMass := new(big.Float)
+// 	truncatedMass.SetMantExp(big.NewFloat(1.0), -4)
+
+// 	var maxBound int
+// 	sum := big.NewFloat(0.0)
+// 	minBound := 0
+// 	for minBound = 0; minBound < len(bigDistrArray); minBound++ {
+// 		tst := new(big.Float)
+// 		tst.Add(sum, &bigDistrArray[minBound])
+// 		// True if `sum + distArray[minBound]` <= `truncatedMass`.
+// 		if tst.Cmp(truncatedMass) < 1 {
+// 			sum.Set(tst)
+// 		} else {
+// 			break
+// 		}
+// 	}
+
+// 	sum = 0
+// 	for maxBound = len(distrArray) - 1; maxBound >= 0; maxBound-- {
+// 		if (sum + distrArray[maxBound]) <= truncatedMass {
+// 			sum += distrArray[maxBound]
+// 		} else {
+// 			break
+// 		}
+// 	}
+// 	return minBound, maxBound
+// }
 
 // maxKeyValue for an input PMF finds maximal value in the support of the distribution.
 // The function returns 0 if the distribution is empty.
