@@ -90,13 +90,10 @@ class SystemData : public SystemDataInterface {
   //
   // |experiment_tokens|: A list of experiment tokens which the shuffler can convert to experiment
   // ids.
-  //
-  // |experiment_ids|: A list of experiments that are active on the device.
   SystemData(const std::string& product_name, const std::string& board_name_suggestion,
              ReleaseStage release_stage, const std::string& version = "",
              SystemProfile::BuildType build_type = SystemProfile::UNKNOWN_TYPE,
-             const std::vector<ExperimentToken>& experiment_tokens = {},
-             const std::vector<int64_t>& experiment_ids = {});
+             const std::vector<ExperimentToken>& experiment_tokens = {});
 
   ~SystemData() override = default;
 

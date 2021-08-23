@@ -96,8 +96,7 @@ void PopulateBoardName(SystemProfile* profile) {}
 SystemData::SystemData(const std::string& product_name, const std::string& board_name_suggestion,
                        ReleaseStage release_stage, const std::string& version,
                        SystemProfile::BuildType build_type,
-                       const std::vector<ExperimentToken>& experiment_tokens,
-                       const std::vector<int64_t>& experiment_ids)
+                       const std::vector<ExperimentToken>& experiment_tokens)
     : release_stage_(release_stage) {
   system_profile_.set_product_name(product_name);
   system_profile_.set_board_name(board_name_suggestion);
@@ -109,11 +108,7 @@ SystemData::SystemData(const std::string& product_name, const std::string& board
   for (const auto& experiment_token : experiment_tokens) {
     system_profile_.add_experiment_tokens()->CopyFrom(experiment_token);
   }
-
-  for (const auto& experiment_id : experiment_ids) {
-    system_profile_.add_experiment_ids(experiment_id);
-  }
-
+  
   PopulateSystemProfile();
 }
 

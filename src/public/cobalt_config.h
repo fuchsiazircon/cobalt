@@ -276,9 +276,6 @@ struct CobaltConfig {
   // |experiment_tokens|:  A list of experiment tokens which the shuffler can convert to experiment
   // ids.
   std::vector<cobalt::ExperimentToken> experiment_tokens;
-
-  // |experiment_ids|: A list of experiments that are active on the device.
-  std::vector<int64_t> experiment_ids;
 };
 
 }  // namespace cobalt
