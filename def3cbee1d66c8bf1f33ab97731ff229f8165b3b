@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e33a4fd_53ef8f26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 26812
+      },
+      "writtenOn": "2021-08-23T15:42:31Z",
+      "side": 1,
+      "message": "Hey Maria, the original change with both fields still LGTM. From talking to Alex about this, the idea was to support clients with either obfuscated or non-obfuscated experiment IDs. So one of the two fields might be left empty, depending on the client, but Cobalt should support either of them.\n\n(Let me know if I\u0027m missing something and this was causing a problem, though!)",
+      "revId": "def3cbee1d66c8bf1f33ab97731ff229f8165b3b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
