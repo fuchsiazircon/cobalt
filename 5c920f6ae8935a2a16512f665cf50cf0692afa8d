@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b192fb_6a3439b6",
+        "filename": "src/local_aggregation_1_1/local_aggregation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-01T17:00:24Z",
+      "side": 1,
+      "message": "Not that I\u0027m aware of. The only thing that may be a problem is if the SystemProfileFields change for a given report during the data collection period, but I don\u0027t think there\u0027s a good way around that.",
+      "parentUuid": "994c9e00_20b51b19",
+      "range": {
+        "startLine": 54,
+        "startChar": 59,
+        "endLine": 54,
+        "endChar": 79
+      },
+      "revId": "5c920f6ae8935a2a16512f665cf50cf0692afa8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebe94148_50692761",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-13T00:29:40Z",
       "side": 1,
       "message": "How do old aggregates get removed once they are no longer needed? Is that also happening for the new by_system_profile report aggregates?",
+      "range": {
+        "startLine": 128,
+        "startChar": 13,
+        "endLine": 129,
+        "endChar": 80
+      },
+      "revId": "5c920f6ae8935a2a16512f665cf50cf0692afa8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "356a6f4e_8c24e53f",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-01T17:00:24Z",
+      "side": 1,
+      "message": "Old aggregates get removed by `AggregationProcedure::GenerateObservation`.",
+      "parentUuid": "ebe94148_50692761",
       "range": {
         "startLine": 128,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3711b1a4_2d667f99",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-01T17:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "353d890e_3b3ce2d8",
+      "range": {
+        "startLine": 138,
+        "startChar": 10,
+        "endLine": 138,
+        "endChar": 13
+      },
+      "revId": "5c920f6ae8935a2a16512f665cf50cf0692afa8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04eb628e_210baa2d",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-13T00:29:40Z",
       "side": 1,
       "message": "I don\u0027t think the code here should be able to modify the SystemProfile. But I think you are using the \"mutable\" method to avoid having to copy the protos. Instead, can you use const refs to the system profile to avoid copying it, to make sure the profile is not modified in this process?",
+      "range": {
+        "startLine": 139,
+        "startChar": 39,
+        "endLine": 139,
+        "endChar": 64
+      },
+      "revId": "5c920f6ae8935a2a16512f665cf50cf0692afa8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4efb96e0_558f32c7",
+        "filename": "src/local_aggregation_1_1/observation_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-01T17:00:24Z",
+      "side": 1,
+      "message": "This needs to be mutable because GenerateObservationsForReport aggregate needs a mutable pointer to the report_aggregate. part of generating observations is to delete obsolete data from the ReportAggregate.",
+      "parentUuid": "04eb628e_210baa2d",
       "range": {
         "startLine": 139,
         "startChar": 39,
@@ -116,6 +212,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "762784d0_1481e575",
+        "filename": "src/local_aggregation_1_1/testing/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-01T17:00:24Z",
+      "side": 1,
+      "message": "Renamed to make it clearer.",
+      "parentUuid": "66f51a00_181147bd",
+      "range": {
+        "startLine": 30,
+        "startChar": 33,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "5c920f6ae8935a2a16512f665cf50cf0692afa8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b565dc6_86f32ee1",
@@ -139,6 +259,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "279cacdb_c9a3679e",
+        "filename": "src/pb/metadata_builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-01T17:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b565dc6_86f32ee1",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 11
+      },
+      "revId": "5c920f6ae8935a2a16512f665cf50cf0692afa8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdab2adf_ea3f06d6",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-08-13T00:29:40Z",
       "side": 1,
       "message": "None of these methods are documented. Can you add comments for them? Just a description of the purpose of the method is fine in most cases, as it is not always clear (e.g. what is being filtered in FilteredSystemProfile?).",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "5c920f6ae8935a2a16512f665cf50cf0692afa8d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf99008_62ab011e",
+        "filename": "src/pb/metadata_builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-01T17:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdab2adf_ea3f06d6",
       "range": {
         "startLine": 41,
         "startChar": 16,
