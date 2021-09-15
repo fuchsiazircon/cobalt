@@ -290,8 +290,8 @@ func MergeConfigs(l []ProjectConfig) (s config.CobaltRegistry) {
 
 		if _, ok := customers[c.CustomerId]; !ok {
 			customer := &config.CustomerConfig{
-				CustomerName: c.CustomerName,
-				CustomerId: c.CustomerId,
+				CustomerName:          c.CustomerName,
+				CustomerId:            c.CustomerId,
 				ExperimentsNamespaces: make([]string, len(c.CustomerExperimentsNamespaces)),
 			}
 
@@ -330,7 +330,7 @@ func v1ProjectConfig(c ProjectConfig) *config.ProjectConfig {
 		p.Metrics = c.ProjectConfig.MetricDefinitions
 	}
 
-    p.ExperimentsNamespaces = make([]string, len(c.ProjectExperimentsNamespaces))
+	p.ExperimentsNamespaces = make([]string, len(c.ProjectExperimentsNamespaces))
 	for i, n := range c.ProjectExperimentsNamespaces {
 		p.ExperimentsNamespaces[i] = n.(string)
 	}

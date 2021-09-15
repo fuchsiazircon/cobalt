@@ -29,7 +29,7 @@ func parseCustomerList(content string, l *[]ProjectConfig) (err error) {
 
 	customerNames := map[string]bool{}
 	customerIds := map[int]bool{}
-    experimentsNamespaces := []interface{}{}
+	experimentsNamespaces := []interface{}{}
 
 	for i, customer := range y {
 		v, ok := customer["customer_name"]
@@ -67,11 +67,11 @@ func parseCustomerList(content string, l *[]ProjectConfig) (err error) {
 		}
 		customerIds[customerId] = true
 
-        v, ok = customer["experiments_namespaces"]
+		v, ok = customer["experiments_namespaces"]
 		experimentsNamespaces = []interface{}{}
 		if ok {
 			experimentsNamespaces, ok = v.([]interface{})
-			if (!ok) {
+			if !ok {
 				return fmt.Errorf("CustomerExperimentsNamespaces '%v' for customer %v is not a []interface{}].", v, customerName)
 			}
 		}
@@ -95,7 +95,7 @@ func parseCustomerList(content string, l *[]ProjectConfig) (err error) {
 		for i := range c {
 			c[i].CustomerId = uint32(customerId)
 			c[i].CustomerName = customerName
-            c[i].CustomerExperimentsNamespaces = experimentsNamespaces
+			c[i].CustomerExperimentsNamespaces = experimentsNamespaces
 		}
 		*l = append(*l, c...)
 	}
@@ -202,15 +202,15 @@ func populateProjectConfig(p map[string]interface{}, c *ProjectConfig) (err erro
 		return fmt.Errorf("Contact '%v' for project %v is not a string.", v, c.ProjectName)
 	}
 
-    v, ok = p["experiments_namespaces"]
+	v, ok = p["experiments_namespaces"]
 	c.ProjectExperimentsNamespaces = []interface{}{}
 	if ok {
 		c.ProjectExperimentsNamespaces, ok = v.([]interface{})
-		if (!ok) {
+		if !ok {
 			return fmt.Errorf("ProjectExperimentsNamespaces '%v' for project %v is not a []interface{}].", v, c.ProjectName)
 		}
 	}
-    
+
 	return nil
 }
 
