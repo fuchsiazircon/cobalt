@@ -32,6 +32,8 @@ type ProjectConfig struct {
 	ProjectId     uint32
 	Contact       string
 	CobaltVersion CobaltVersion
+    CustomerExperimentsNamespaces []interface{}
+    ProjectExperimentsNamespaces  []interface{}
 	ProjectConfig *config.ProjectConfigFile
 }
 
