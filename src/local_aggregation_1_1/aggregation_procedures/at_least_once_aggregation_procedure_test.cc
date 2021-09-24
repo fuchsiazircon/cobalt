@@ -21,8 +21,8 @@ namespace cobalt::local_aggregation {
 
 class AtLeastOnceAggregationProcedureTest : public testing::TestAggregationProcedure {
  protected:
-  logger::EventRecord GetEventRecord(uint32_t metric_id) {
-    return logger::EventRecord(GetProjectContext(), metric_id);
+  std::unique_ptr<logger::EventRecord> GetEventRecord(uint32_t metric_id) {
+    return logger::EventRecord::MakeEventRecord(GetProjectContext(), metric_id).ValueOrDie();
   }
 
   std::unique_ptr<AggregationProcedure> GetProcedure(uint32_t metric_id, uint32_t report_index) {
@@ -177,7 +177,7 @@ TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservationNoAggregates) {
   lib::statusor::StatusOr<std::unique_ptr<Observation>> status_or_observation =
       procedure->GenerateObservation(time_info, &report_aggregate);
   ASSERT_TRUE(status_or_observation.ok());
-  std::unique_ptr<Observation> observation = status_or_observation.ConsumeValueOrDie();
+  std::unique_ptr<Observation> observation = status_or_observation.ValueOrDie();
 
   EXPECT_EQ(observation, nullptr);
 }
