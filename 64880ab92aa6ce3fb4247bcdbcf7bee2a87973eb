@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636adf71_1a63eb15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-27T23:33:57Z",
+      "side": 1,
+      "message": "I can\u0027t access the bug assigned to this. What\u0027s the motivation for this change?",
+      "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c54a3b93_3f3a5932",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-27T23:33:57Z",
+      "side": 1,
+      "message": "Abseil removed support for ConsumeValueOrDie: go/consume_value_must_die\n\nThey\u0027re also planning to remove ValueOrDie(): https://screenshot.googleplex.com/3B2g4vQTx69hYeu.png\n\nSee also: go/totw/181",
+      "range": {
+        "startLine": 25,
+        "startChar": 80,
+        "endLine": 25,
+        "endChar": 97
+      },
+      "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609d778c_d70975bb",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-27T23:33:57Z",
+      "side": 1,
+      "message": "Add an include for this?",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5959ee_0e4a362d",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-27T23:33:57Z",
+      "side": 1,
+      "message": "Macros are to be avoided: go/cstyle#Preprocessor_Macros\n\nIs there any reason why they are needed here? Seems an inline function would serve the same purpose.",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 7
+      },
+      "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
