@@ -149,6 +149,7 @@ class EventLoggersTest : public util::testing::TestWithFiles {
     update_recipient_->invocation_count = 0;
   }
 
+  // TODO(http://fxbug.dev/85571) NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
   Status LogEvent(uint32_t metric_id, uint32_t event_code) {
     auto event_record = EventRecord::MakeEventRecord(project_context_, metric_id).ValueOrDie();
     event_record->event()->mutable_event_occurred_event()->set_event_code(event_code);
@@ -160,10 +161,18 @@ class EventLoggersTest : public util::testing::TestWithFiles {
     return logger_->Log(std::move(event_record), mock_clock_->now());
   }
 
+<<<<<<< HEAD
   Status LogEventCount(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
                        const std::string& component, int64_t period_duration_micros,
                        uint32_t count) {
     auto event_record = EventRecord::MakeEventRecord(project_context_, metric_id).ValueOrDie();
+=======
+  Status LogEventCount(
+      uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+      // TODO(http://fxbug.dev/85571) NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
+      const std::string& component, int64_t period_duration_micros, uint32_t count) {
+    auto event_record = std::make_unique<EventRecord>(project_context_, metric_id);
+>>>>>>> 6721db28 ([clang-tidy] Re-enable bugprone-easily-swappable-parameters)
     auto* event_count_event = event_record->event()->mutable_event_count_event();
     event_count_event->set_component(component);
     event_count_event->set_period_duration_micros(period_duration_micros);

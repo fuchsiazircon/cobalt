@@ -35,10 +35,6 @@ Checks: >
   -readability-identifier-length,
   -readability-named-parameter,
 
-
-
-  -bugprone-easily-swappable-parameters,
-
 WarningsAsErrors: '*'
 AnalyzeTemporaryDtors: false
 FormatStyle:     file
