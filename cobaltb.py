@@ -23,6 +23,7 @@ import tools.golint as golint
 import tools.gnlint as gnlint
 import tools.test_runner as test_runner
 import tools.gitfmt as gitfmt
+import tools.lint_absl_usage as lint_absl_usage
 import tools.lint_visibility as lint_visibility
 import tools.update_submodules as update_submodules
 import tools.error_calculator as error_calculator
@@ -312,6 +313,10 @@ def _lint(args):
 
   result = lint_visibility.main()
   failure_list.append(('lint_visibility', result))
+  status += result
+
+  result = lint_absl_usage.main()
+  failure_list.append(('lint_absl_usage', result))
   status += result
 
   if status > 0:
