@@ -16,7 +16,7 @@ namespace cobalt::local_aggregation {
 class CountAggregationProcedureTest : public testing::TestAggregationProcedure {};
 
 TEST_F(CountAggregationProcedureTest, UpdateAggregateWorks) {
-  uint32_t metric_id = kOccurrenceMetricMetricId;
+  int32_t metric_id = kOccurrenceMetricMetricId;
   auto procedure =
       GetProcedureFor(metric_id, kOccurrenceMetricFleetwideOccurrenceCountsReportReportIndex);
 
@@ -33,7 +33,7 @@ TEST_F(CountAggregationProcedureTest, UpdateAggregateWorks) {
 }
 
 TEST_F(CountAggregationProcedureTest, UpdateAggregateWorksCountAsInt) {
-  uint32_t metric_id = kOccurrenceMetricMetricId;
+  int32_t metric_id = kOccurrenceMetricMetricId;
   auto procedure = GetProcedureFor(metric_id, kOccurrenceMetricHourlyDeviceHistogramsReportIndex);
 
   ReportAggregate aggregate;
@@ -50,8 +50,8 @@ TEST_F(CountAggregationProcedureTest, UpdateAggregateWorksCountAsInt) {
 }
 
 TEST_F(CountAggregationProcedureTest, GenerateObservationWorks) {
-  uint32_t metric_id = kOccurrenceMetricMetricId;
-  uint32_t report_index = kOccurrenceMetricFleetwideOccurrenceCountsReportReportIndex;
+  int32_t metric_id = kOccurrenceMetricMetricId;
+  int32_t report_index = kOccurrenceMetricFleetwideOccurrenceCountsReportReportIndex;
   auto procedure = GetProcedureFor(metric_id, report_index);
 
   ReportAggregate aggregate;
@@ -81,8 +81,8 @@ TEST_F(CountAggregationProcedureTest, GenerateObservationWorks) {
 }
 
 TEST_F(CountAggregationProcedureTest, GenerateObservationWorksCountAsInt) {
-  uint32_t metric_id = kOccurrenceMetricMetricId;
-  uint32_t report_index = kOccurrenceMetricHourlyDeviceHistogramsReportIndex;
+  int32_t metric_id = kOccurrenceMetricMetricId;
+  int32_t report_index = kOccurrenceMetricHourlyDeviceHistogramsReportIndex;
   auto procedure = GetProcedureFor(metric_id, report_index);
 
   ReportAggregate aggregate;

@@ -520,7 +520,7 @@ TEST_F(PrivacyEncoderTest, StringCountsEnforceMaxCount) {
   // Use a 1x1 CountMin sketch so that all strings hash to the same cell.
   size_t num_cells_per_hash = 1;
   size_t num_hashes = 1;
-  uint32_t max_count = 2;
+  int64_t max_count = 2;
   uint32_t num_index_points = max_count + 1;
   uint32_t max_event_code = 1;
 
@@ -771,7 +771,7 @@ TEST_F(PrivacyEncoderTest, MaxIndexForReportFleetwideHistogramsIntegerHistogramM
 }
 
 TEST_F(PrivacyEncoderTest, MaxIndexForReportStringCounts) {
-  uint32_t max_event_code = 9;
+  uint64_t max_event_code = 9;
   uint32_t num_index_points = 6;
 
   // |metric_def| has 10 valid event vectors.

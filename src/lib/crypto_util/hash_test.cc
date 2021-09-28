@@ -22,7 +22,7 @@ TEST(HashTest, TestHash) {
 
   // Hash the data into digest.
   byte digest[DIGEST_SIZE];
-  EXPECT_TRUE(Hash(reinterpret_cast<byte*>(&data[0]), data.size(), digest));
+  EXPECT_TRUE(Hash(reinterpret_cast<byte*>(data.data()), data.size(), digest));
 
   // Generate a human-readable string representing the bytes of digest.
   std::ostringstream stream;

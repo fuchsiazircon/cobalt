@@ -493,7 +493,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
     auto frame_rate_event = event_record->event()->mutable_frame_rate_event();
     frame_rate_event->set_component(component);
     frame_rate_event->add_event_code(event_code);
-    int64_t frames_per_1000_seconds = std::round(fps * 1000.0);
+    int64_t frames_per_1000_seconds = std::lround(fps * 1000.0);
     frame_rate_event->set_frames_per_1000_seconds(frames_per_1000_seconds);
     auto status = event_aggregator_mgr_->GetEventAggregator()->AddFrameRateEvent(
         metric_report_id.second, *event_record);
@@ -1087,7 +1087,7 @@ TEST_F(AggregateStoreTest, MaybeUpgradeLocalAggregateStoreUnsupported) {
 // should be moved to aggregation_window, preserving their order.
 TEST_F(AggregateStoreTest, MaybeUpgradeLocalAggregateStoreFromV0) {
   const uint32_t kVersionZero = 0;
-  const std::vector<uint32_t> kWindowSizes = {1, 7, 30};
+  const std::vector<int32_t> kWindowSizes = {1, 7, 30};
   const std::string kKey = "some_report_key";
 
   // Make a v0 LocalAggregateStore with one report.
@@ -1101,7 +1101,7 @@ TEST_F(AggregateStoreTest, MaybeUpgradeLocalAggregateStoreFromV0) {
   // Make the expected upgraded store.
   auto expected_store = MakeNewLocalAggregateStore(kCurrentLocalAggregateStoreVersion);
   ReportAggregates expected_report_aggregates;
-  for (auto window_size : kWindowSizes) {
+  for (int32_t window_size : kWindowSizes) {
     *expected_report_aggregates.mutable_aggregation_config()->add_aggregation_window() =
         MakeDayWindow(window_size);
   }

@@ -286,7 +286,7 @@ class EventAggregatorTest : public util::testing::TestWithFiles {
     auto frame_rate_event = event_record->event()->mutable_frame_rate_event();
     frame_rate_event->set_component(component);
     frame_rate_event->add_event_code(event_code);
-    int64_t frames_per_1000_seconds = std::round(fps * 1000.0);
+    int64_t frames_per_1000_seconds = std::lround(fps * 1000.0);
     frame_rate_event->set_frames_per_1000_seconds(frames_per_1000_seconds);
     auto status = event_aggregator_mgr_->GetEventAggregator()->AddFrameRateEvent(
         metric_report_id.second, *event_record);

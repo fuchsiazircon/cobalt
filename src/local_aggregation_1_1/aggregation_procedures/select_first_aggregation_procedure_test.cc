@@ -19,19 +19,19 @@ namespace cobalt::local_aggregation {
 
 class SelectFirstAggregationProcedureTest : public testing::TestAggregationProcedure {
  protected:
-  std::unique_ptr<logger::EventRecord> GetEventRecord(uint32_t metric_id) {
+  std::unique_ptr<logger::EventRecord> GetEventRecord(int32_t metric_id) {
     return logger::EventRecord::MakeEventRecord(GetProjectContext(), metric_id).ValueOrDie();
   }
 
-  std::unique_ptr<AggregationProcedure> GetProcedure(uint32_t metric_id, uint32_t report_index) {
+  std::unique_ptr<AggregationProcedure> GetProcedure(int32_t metric_id, int32_t report_index) {
     return std::make_unique<SelectFirstAggregationProcedure>(GetMetricDef(metric_id),
                                                              GetReportDef(metric_id, report_index));
   }
 };
 
 TEST_F(SelectFirstAggregationProcedureTest, UpdateAggregate1DayReport) {
-  uint32_t metric_id = kOccurrenceMetricMetricId;
-  uint32_t report_index = kOccurrenceMetricUniqueDeviceCountsSelectFirstReport1DayReportIndex;
+  int32_t metric_id = kOccurrenceMetricMetricId;
+  int32_t report_index = kOccurrenceMetricUniqueDeviceCountsSelectFirstReport1DayReportIndex;
 
   auto procedure = GetProcedure(metric_id, report_index);
 
@@ -53,8 +53,8 @@ TEST_F(SelectFirstAggregationProcedureTest, UpdateAggregate1DayReport) {
 }
 
 TEST_F(SelectFirstAggregationProcedureTest, GenerateObservation1DayReport) {
-  uint32_t metric_id = kOccurrenceMetricMetricId;
-  uint32_t report_index = kOccurrenceMetricUniqueDeviceCountsSelectFirstReport1DayReportIndex;
+  int32_t metric_id = kOccurrenceMetricMetricId;
+  int32_t report_index = kOccurrenceMetricUniqueDeviceCountsSelectFirstReport1DayReportIndex;
   auto procedure = GetProcedure(metric_id, report_index);
 
   const uint32_t kDayIndex = 10000;
@@ -82,8 +82,8 @@ TEST_F(SelectFirstAggregationProcedureTest, GenerateObservation1DayReport) {
 }
 
 TEST_F(SelectFirstAggregationProcedureTest, GenerateObservation7DaysReport) {
-  uint32_t metric_id = kOccurrenceMetricMetricId;
-  uint32_t report_index = kOccurrenceMetricUniqueDeviceCountsSelectFirstReport7DaysReportIndex;
+  int32_t metric_id = kOccurrenceMetricMetricId;
+  int32_t report_index = kOccurrenceMetricUniqueDeviceCountsSelectFirstReport7DaysReportIndex;
   auto procedure = GetProcedure(metric_id, report_index);
 
   const uint32_t kDayIndex = 10000;

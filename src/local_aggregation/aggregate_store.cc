@@ -64,9 +64,9 @@ bool GetSortedAggregationWindowsFromReport(const ReportDefinition& report,
     LOG(ERROR) << "Report must have at least one window size or aggregation window.";
     return false;
   }
-  std::vector<uint32_t> aggregation_days;
-  std::vector<uint32_t> aggregation_hours;
-  for (const uint32_t window_size : report.window_size()) {
+  std::vector<int32_t> aggregation_days;
+  std::vector<int32_t> aggregation_hours;
+  for (const int32_t window_size : report.window_size()) {
     if (window_size == 0 || window_size > kMaxAllowedAggregationDays) {
       LOG(ERROR) << "Window size must be positive and cannot exceed " << kMaxAllowedAggregationDays;
       return false;
@@ -76,7 +76,7 @@ bool GetSortedAggregationWindowsFromReport(const ReportDefinition& report,
   for (const auto& window : report.aggregation_window()) {
     switch (window.units_case()) {
       case OnDeviceAggregationWindow::kDays: {
-        uint32_t num_days = window.days();
+        int32_t num_days = window.days();
         if (num_days == 0 || num_days > kMaxAllowedAggregationDays) {
           LOG(ERROR) << "Daily windows must contain at least 1 and no more than "
                      << kMaxAllowedAggregationDays << " days";
@@ -86,7 +86,7 @@ bool GetSortedAggregationWindowsFromReport(const ReportDefinition& report,
         break;
       }
       case OnDeviceAggregationWindow::kHours: {
-        uint32_t num_hours = window.hours();
+        int32_t num_hours = window.hours();
         if (num_hours == 0 || num_hours > kMaxAllowedAggregationHours) {
           LOG(ERROR) << "Hourly windows must contain at least 1 and no more than "
                      << kMaxAllowedAggregationHours << " hours";
@@ -157,7 +157,7 @@ void ConvertWindowSizesToAggregationDays(LocalAggregateStore* store) {
       config->clear_aggregation_window();
     }
     for (auto window_size : config->window_size()) {
-      *config->add_aggregation_window() = MakeDayWindow(window_size);
+      *config->add_aggregation_window() = MakeDayWindow(static_cast<int>(window_size));
     }
     config->clear_window_size();
   }
