@@ -36,6 +36,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8850255_fa385534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-28T16:13:35Z",
+      "side": 1,
+      "message": "Basically there was a bug where nothing validated that the EventRecord referred to a real metric_id, and caused a crash under fuzz. This ensures that an EventRecord cannot be created with an invalid metric_id.",
+      "parentUuid": "be854872_b7246c24",
+      "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c54a3b93_3f3a5932",
@@ -49,6 +67,54 @@
       "writtenOn": "2021-09-27T23:33:57Z",
       "side": 1,
       "message": "Abseil removed support for ConsumeValueOrDie: go/consume_value_must_die\n\nThey\u0027re also planning to remove ValueOrDie(): https://screenshot.googleplex.com/3B2g4vQTx69hYeu.png\n\nSee also: go/totw/181",
+      "range": {
+        "startLine": 25,
+        "startChar": 80,
+        "endLine": 25,
+        "endChar": 97
+      },
+      "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7b306f_8c9e682d",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-28T16:13:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54a3b93_3f3a5932",
+      "range": {
+        "startLine": 25,
+        "startChar": 80,
+        "endLine": 25,
+        "endChar": 97
+      },
+      "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80345e91_8690ced0",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-28T16:13:35Z",
+      "side": 1,
+      "message": "I\u0027ve switched to ValueOrDie(). Removing cases of ValueOrDie can be done in another CL.",
+      "parentUuid": "c54a3b93_3f3a5932",
       "range": {
         "startLine": 25,
         "startChar": 80,
@@ -82,6 +148,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0edacd_df2af3a5",
+        "filename": "src/logger/event_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-28T16:13:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "609d778c_d70975bb",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b5959ee_0e4a362d",
@@ -95,6 +185,30 @@
       "writtenOn": "2021-09-27T23:33:57Z",
       "side": 1,
       "message": "Macros are to be avoided: go/cstyle#Preprocessor_Macros\n\nIs there any reason why they are needed here? Seems an inline function would serve the same purpose.",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 7
+      },
+      "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894b4f48_703455cf",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-28T16:13:35Z",
+      "side": 1,
+      "message": "An inline function can\u0027t return early.",
+      "parentUuid": "3b5959ee_0e4a362d",
       "range": {
         "startLine": 89,
         "startChar": 1,
