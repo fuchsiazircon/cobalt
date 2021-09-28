@@ -9,11 +9,7 @@
 
 #include "src/lib/crypto_util/types.h"
 
-namespace cobalt {
-
-namespace crypto {
-
-namespace hash {
+namespace cobalt::crypto::hash {
 
 static const size_t DIGEST_SIZE = 32;  // SHA-256 outputs 32 bytes.
 
@@ -23,9 +19,5 @@ static const size_t DIGEST_SIZE = 32;  // SHA-256 outputs 32 bytes.
 // Returns true for success or false for failure.
 bool Hash(const byte *data, size_t data_len, byte out[DIGEST_SIZE]);
 
-}  // namespace hash
-
-}  // namespace crypto
-
-}  // namespace cobalt
+}  // namespace cobalt::crypto::hash
 #endif  // COBALT_SRC_LIB_CRYPTO_UTIL_HASH_H_

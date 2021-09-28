@@ -54,7 +54,7 @@ class ArchivedTwoDimRapporHistogramSumEstimator {
   // histograms.
   std::vector<double> ComputeSum(
       const std::vector<std::vector<std::pair<uint32_t, uint64_t>>>& encoded_histograms,
-      uint64_t num_participants);
+      uint64_t num_participants) const;
 
  private:
   uint32_t num_buckets_;

@@ -411,7 +411,8 @@ util::Status ClearcutV1ShippingManager::SendEnvelopeToClearcutDestination(const 
     const auto& metadata = observation_batch.meta_data();
     internal_metrics_->BytesUploaded(
         logger::PerProjectBytesUploadedMetricDimensionStatus::Attempted,
-        observation_batch.ByteSizeLong(), metadata.customer_id(), metadata.project_id());
+        static_cast<int64_t>(observation_batch.ByteSizeLong()), metadata.customer_id(),
+        metadata.project_id());
   }
 
   VLOG(5) << name() << " worker: Sending Envelope of size " << envelope_size
@@ -424,7 +425,7 @@ util::Status ClearcutV1ShippingManager::SendEnvelopeToClearcutDestination(const 
   util::Status status;
   {
     std::lock_guard<std::mutex> lock(clearcut_mutex_);
-    status = clearcut_->UploadEvents(&request, max_attempts_per_upload_);
+    status = clearcut_->UploadEvents(&request, static_cast<int32_t>(max_attempts_per_upload_));
   }
   {
     auto locked = protected_fields_.lock();

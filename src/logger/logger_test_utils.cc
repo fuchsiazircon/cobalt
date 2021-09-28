@@ -89,7 +89,7 @@ AggregationConfig MakeAggregationConfig(const ProjectContext& project_context,
       *config.mutable_project() = project_context.project();
       *config.mutable_metric() = *metric;
       *config.mutable_report() = report;
-      std::vector<uint32_t> aggregation_days;
+      std::vector<int32_t> aggregation_days;
       for (const auto& window_size : report.window_size()) {
         aggregation_days.push_back(window_size);
       }
@@ -104,7 +104,7 @@ AggregationConfig MakeAggregationConfig(const ProjectContext& project_context,
         }
       }
       std::sort(aggregation_days.begin(), aggregation_days.end());
-      for (const auto& num_days : aggregation_days) {
+      for (const int32_t& num_days : aggregation_days) {
         *config.add_aggregation_window() = MakeDayWindow(num_days);
       }
       break;

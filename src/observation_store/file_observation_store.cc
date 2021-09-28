@@ -89,7 +89,8 @@ ObservationStore::StoreStatus FileObservationStore::StoreObservation(
 
   size_t obs_size = observation->ByteSizeLong();
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Attempted,
-                                 obs_size, metadata->customer_id(), metadata->project_id());
+                                 static_cast<int64_t>(obs_size), metadata->customer_id(),
+                                 metadata->project_id());
 
   auto active_file = GetActiveFile(&fields);
   if (active_file == nullptr) {
@@ -166,7 +167,8 @@ ObservationStore::StoreStatus FileObservationStore::StoreObservation(
                        .metric_id = metadata->metric_id(),
                        .report_id = report_id}]++;
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Succeeded,
-                                 obs_size, metadata->customer_id(), metadata->project_id());
+                                 static_cast<int64_t>(obs_size), metadata->customer_id(),
+                                 metadata->project_id());
   // Cannot cause a loop, since TrackDiskUsage is handled asynchronously.
   internal_metrics_->TrackDiskUsage(logger::InternalMetrics::StorageClass::ObservationStore,
                                     static_cast<int64_t>(estimated_new_byte_count),
@@ -259,7 +261,7 @@ std::vector<std::string> FileObservationStore::ListFinalizedFiles() const {
 }
 
 StatusOr<std::string> FileObservationStore::GetOldestFinalizedFile(
-    util::ProtectedFields<Fields>::LockedFieldsPtr *fields) {
+    util::ProtectedFields<Fields>::LockedFieldsPtr *fields) const {
   auto &f = *fields;
 
   std::string found_file_name;
