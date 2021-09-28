@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e287c52_81fd3838",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-28T18:52:29Z",
+      "side": 1,
+      "message": "Note: This file is copied verbatim from: https://fuchsia.googlesource.com/fuchsia/+/refs/heads/main/third_party/googletest/BUILD.gn",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 58
+      },
+      "revId": "c877c2b2beb8279f4c709bcf4fcc596a4ffaefe6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
