@@ -612,7 +612,7 @@ TEST_F(IntHistogramEventLoggerTest, Log) {
   EXPECT_EQ(47u, histogram_observation.event_code());
   EXPECT_EQ(histogram_observation.component_name_hash().size(), 32u);
   EXPECT_EQ(static_cast<size_t>(histogram_observation.buckets_size()), indices.size());
-  for (auto i = 0u; i < indices.size(); i++) {
+  for (int i = 0; i < indices.size(); i++) {
     const auto& bucket = histogram_observation.buckets(i);
     EXPECT_EQ(bucket.index(), indices[i]);
     EXPECT_EQ(bucket.count(), counts[i]);

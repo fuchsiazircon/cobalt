@@ -26,7 +26,7 @@ using TimeInfo = util::TimeInfo;
 class NumericStatAggregationProcedureTest
     : public testing::TestAggregationProcedure,
       public ::testing::WithParamInterface<
-          std::tuple<std::string, int64_t, int64_t, std::vector<int64_t>, int64_t>> {
+          std::tuple<std::string, int32_t, int32_t, std::vector<int64_t>, int64_t>> {
  public:
   void LogIntegerSequence(const std::vector<int64_t> &values, util::TimeInfo time_info,
                           AggregationProcedure *procedure, ReportAggregate *aggregate) {
@@ -149,17 +149,17 @@ void CheckDebugString(int64_t daily_report_type, AggregationProcedure *procedure
 TEST_P(NumericStatAggregationProcedureTest, Generate7DayObservations) {
   auto [_, daily_report_type, hourly_report_type, integer_sequence, expected_value] = GetParam();
 
-  uint32_t metric_id = kIntegerMetricMetricId;
+  int32_t metric_id = kIntegerMetricMetricId;
   auto procedure = GetProcedureFor(metric_id, daily_report_type);
 
   CheckDebugString(daily_report_type, procedure.get());
 
   ReportAggregate report_aggregate;
-  const uint32_t kDayIndex = 7;
+  const int64_t kDayIndex = 7;
 
-  uint32_t window_size = integer_sequence.size() / kDayIndex;
+  int64_t window_size = static_cast<int64_t>(integer_sequence.size()) / kDayIndex;
   std::vector<int64_t> window;
-  for (uint32_t day = 0; day < kDayIndex; day++) {
+  for (int64_t day = 0; day < kDayIndex; day++) {
     if (day != kDayIndex - 1) {
       window.assign(integer_sequence.begin() + (window_size * day),
                     integer_sequence.begin() + (window_size * (day + 1)));
@@ -189,7 +189,7 @@ TEST_P(NumericStatAggregationProcedureTest, Generate7DayObservations) {
 TEST_P(NumericStatAggregationProcedureTest, GenerateHourlyObservations) {
   auto [_, daily_report_type, hourly_report_type, integer_sequence, expected_value] = GetParam();
 
-  uint32_t metric_id = kIntegerMetricMetricId;
+  int32_t metric_id = kIntegerMetricMetricId;
   auto procedure = GetProcedureFor(metric_id, hourly_report_type);
 
   CheckDebugString(daily_report_type, procedure.get());

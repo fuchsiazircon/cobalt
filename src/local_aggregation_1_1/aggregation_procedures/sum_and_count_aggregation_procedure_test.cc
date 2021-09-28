@@ -14,8 +14,8 @@ namespace cobalt::local_aggregation {
 class SumAndCountAggregationProcedureTest : public testing::TestAggregationProcedure {};
 
 TEST_F(SumAndCountAggregationProcedureTest, UpdateAggregateWorks) {
-  uint32_t metric_id = kIntegerMetricMetricId;
-  uint32_t report_index = kIntegerMetricFleetwideMeansReportReportIndex;
+  int32_t metric_id = kIntegerMetricMetricId;
+  int32_t report_index = kIntegerMetricFleetwideMeansReportReportIndex;
   std::unique_ptr<AggregationProcedure> procedure = GetProcedureFor(metric_id, report_index);
 
   ReportAggregate aggregate;
@@ -40,8 +40,8 @@ TEST_F(SumAndCountAggregationProcedureTest, UpdateAggregateWorks) {
 }
 
 TEST_F(SumAndCountAggregationProcedureTest, GenerateObservationWorks) {
-  uint32_t metric_id = kIntegerMetricMetricId;
-  uint32_t report_index = kIntegerMetricFleetwideMeansReportReportIndex;
+  int32_t metric_id = kIntegerMetricMetricId;
+  int32_t report_index = kIntegerMetricFleetwideMeansReportReportIndex;
   std::unique_ptr<AggregationProcedure> procedure = GetProcedureFor(metric_id, report_index);
 
   ReportAggregate aggregate;

@@ -32,7 +32,7 @@ std::string ReportNameForId(uint32_t id) { return NameForId("Report-", id); }
 std::string MetricNameForId(uint32_t id) { return NameForId("Metric-", id); }
 
 // We create 3n projects for customer n.
-size_t NumProjectsForCustomer(uint32_t customer_id) { return 3 * customer_id; }
+size_t NumProjectsForCustomer(uint32_t customer_id) { return 3ul * customer_id; }
 
 void SetupReport(uint32_t report_id, ReportDefinition* report) {
   report->set_id(report_id);

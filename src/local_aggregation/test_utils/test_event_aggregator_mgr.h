@@ -32,7 +32,7 @@ class TestEventAggregatorManager : public EventAggregatorManager {
 
   // Returns the number of aggregates of type per_device_numeric_aggregates.
   uint32_t NumPerDeviceNumericAggregatesInStore() {
-    int count = 0;
+    uint32_t count = 0;
     for (const auto& aggregates :
          EventAggregatorManager::aggregate_store_->protected_aggregate_store_.lock()
              ->local_aggregate_store.by_report_key()) {

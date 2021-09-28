@@ -91,9 +91,9 @@ DEFINE_string(aggregated_obs_history_backup_file, "",
 
 namespace {
 
-constexpr size_t kMaxBytesPerObservation = 100 * 1024;
-constexpr size_t kMaxBytesPerEnvelope = 1024 * 1024;
-constexpr size_t kMaxBytesTotal = 10 * 1024 * 1024;
+constexpr size_t kMaxBytesPerObservation = 100ul * 1024;
+constexpr size_t kMaxBytesPerEnvelope = 1024ul * 1024;
+constexpr size_t kMaxBytesTotal = 10ul * 1024 * 1024;
 const std::chrono::seconds kDeadlinePerSendAttempt(60);
 
 // Prints help for the interactive mode.
