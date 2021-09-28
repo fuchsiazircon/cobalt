@@ -269,10 +269,12 @@ class EventAggregatorTest : public util::testing::TestWithFiles {
   // code, logs a FrameRateEvent to the EventAggregator for that report, day
   // index, component, and event code. If a non-null LoggedValues map is
   // provided, updates the map with information about the logged Event.
-  Status AddPerDeviceFrameRateEvent(std::shared_ptr<const ProjectContext> project_context,
-                                    const MetricReportId& metric_report_id, uint32_t day_index,
-                                    const std::string& component, uint32_t event_code, float fps,
-                                    LoggedValues* logged_values = nullptr) {
+  Status AddPerDeviceFrameRateEvent(
+      std::shared_ptr<const ProjectContext> project_context, const MetricReportId& metric_report_id,
+      uint32_t day_index,
+      // TODO(http://fxbug.dev/85571) NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
+      const std::string& component, uint32_t event_code, float fps,
+      LoggedValues* logged_values = nullptr) {
     EventRecord event_record(std::move(project_context), metric_report_id.first);
     event_record.event()->set_day_index(day_index);
     auto frame_rate_event = event_record.event()->mutable_frame_rate_event();

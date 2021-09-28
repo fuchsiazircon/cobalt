@@ -85,6 +85,7 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
   }
 }
 
+// TODO(http://fxbug.dev/85571) NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
 Status Logger::LogEvent(uint32_t metric_id, uint32_t event_code) {
   auto event_record = std::make_unique<EventRecord>(project_context_, metric_id);
   Status replacement_status = kOK;
@@ -121,9 +122,10 @@ Status Logger::LogEvent(uint32_t metric_id, uint32_t event_code) {
   return status;
 }
 
-Status Logger::LogEventCount(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                             const std::string& component, int64_t period_duration_micros,
-                             uint32_t count) {
+Status Logger::LogEventCount(
+    uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+    // TODO(http://fxbug.dev/85571) NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
+    const std::string& component, int64_t period_duration_micros, uint32_t count) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogEventCount, project_context_->project());
   auto event_record = std::make_unique<EventRecord>(project_context_, metric_id);
   Status replacement_status = kOK;
@@ -370,6 +372,7 @@ Status Logger::LogIntHistogram(uint32_t metric_id, const std::vector<uint32_t>& 
   return status;
 }
 
+// TODO(http://fxbug.dev/85571) NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
 Status Logger::LogOccurrence(uint32_t metric_id, uint64_t count,
                              const std::vector<uint32_t>& event_codes) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogOccurrence, project_context_->project());
@@ -380,6 +383,7 @@ Status Logger::LogOccurrence(uint32_t metric_id, uint64_t count,
   return Log(metric_id, MetricDefinition::OCCURRENCE, std::move(event_record));
 }
 
+// TODO(http://fxbug.dev/85571) NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
 Status Logger::LogInteger(uint32_t metric_id, int64_t value,
                           const std::vector<uint32_t>& event_codes) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogInteger, project_context_->project());
