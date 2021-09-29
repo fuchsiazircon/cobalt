@@ -36,6 +36,7 @@ go_library("config_parser") {
     "populate_privacy_params.go",
     "project_config.go",
     "project_list.go",
+    "expand_defaults.go",
   ]
 
   # Add test files
@@ -45,6 +46,7 @@ go_library("config_parser") {
     "populate_privacy_params_test.go",
     "project_config_test.go",
     "project_list_test.go",
+    "expand_defaults_test.go",
   ]
 
   deps = [
