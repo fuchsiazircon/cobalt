@@ -217,6 +217,30 @@
       },
       "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9708198c_a5fe00d8",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-29T23:47:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure that\u0027s a good enough reason to use a specialized macro here. I don\u0027t see any good uses of specialized macros in Cobalt Core, so I don\u0027t think we should start using them now. I think there are a couple of other options:\n\n1. Inline the macro code. Use if statements in the methods to check the return value and return if not ok.\n\n2. Use the existing generalized status macros from src/lib/statusor/status_macros.h. This may require some other changes, ideally to return the better Status object (fxb/82358), or to massage the value back into the current Status enum.",
+      "parentUuid": "894b4f48_703455cf",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 7
+      },
+      "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

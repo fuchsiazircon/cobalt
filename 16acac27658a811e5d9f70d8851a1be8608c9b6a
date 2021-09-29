@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b2968f6_5dbde91d",
+        "filename": "third_party/cobalt_config",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-29T23:47:51Z",
+      "side": 1,
+      "message": "Is this change supposed to be in this CL?",
+      "range": {
+        "startLine": 1,
+        "startChar": 18,
+        "endLine": 1,
+        "endChar": 58
+      },
+      "revId": "16acac27658a811e5d9f70d8851a1be8608c9b6a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
