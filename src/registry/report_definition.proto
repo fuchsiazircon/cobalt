@@ -242,6 +242,7 @@ message ReportDefinition {
     // Local aggregation: COUNT
     // Local aggregation period: 1 hour
     // Global aggregation: OCCURRENCE_COUNTS
+    // System Profile Selection Policy: REPORT_ALL
     //
     // Output report row type: OccurrenceCountReportRow
     // (See report_row.proto)
@@ -282,6 +283,8 @@ message ReportDefinition {
     // ReportDefinition fields particular to this type:
     //   - local_aggregation_procedure
     //   - local_aggregation_period
+    //   - system_profile_selection (SELECT_FIRST and SELECT LAST will maintain
+    //     uniqueness, REPORT_ALL may be useful in some cases)
     UNIQUE_DEVICE_COUNTS = 12;
 
     // For each system_profile SP and each event_vector EV, produces an
@@ -321,6 +324,8 @@ message ReportDefinition {
     //   - int_buckets (this is used only on the server for reports without
     //     added privacy, but is used on the client for reports with added
     //     privacy)
+    //   - system_profile_selection (SELECT_FIRST and SELECT LAST will maintain
+    //     uniqueness, REPORT_ALL may be useful in some cases)
     UNIQUE_DEVICE_HISTOGRAMS = 13;
 
     // For each system_profile SP and each event_vector EV, produces an
@@ -364,6 +369,8 @@ message ReportDefinition {
     //   - int_buckets (this is used only on the server for reports without
     //     added privacy, but is used on the client for reports with added
     //     privacy)
+    //   - system_profile_selection (SELECT_FIRST and SELECT LAST will maintain
+    //     uniqueness, REPORT_ALL may be useful in some cases)
     HOURLY_VALUE_HISTOGRAMS = 14;
 
     // For each system_profile SP and each event_vector EV, produces an
@@ -384,6 +391,7 @@ message ReportDefinition {
     // Local aggregation: INTEGER_HISTOGRAM
     // Local aggregation period: one hour
     // Global aggregation: INTEGER_HISTOGRAMS
+    // System Profile Selection Policy: REPORT_ALL
     //
     // Output report row type: IntegerHistogramReportRow
     // (See report_row.proto)
@@ -407,6 +415,7 @@ message ReportDefinition {
     // Local aggregation: SUM_AND_COUNT
     // Local aggregation period: one hour
     // Global aggregation: SUM_AND_COUNTS
+    // System Profile Selection Policy: REPORT_ALL
     //
     // Output report row type: SumAndCountReportRow
     // (See report_row.proto)
@@ -440,6 +449,7 @@ message ReportDefinition {
     //                    NUMERIC_STAT (used with INTEGER metrics)
     // Local aggregation period: DAYS_1, DAYS_7 or DAYS_30.
     // Global aggregation: NUMERIC_STATS
+    // System Profile Selection Policy: REPORT_ALL
     //
     // Output report row type: NumericStatsReportRow
     // (See report_row.proto)
@@ -478,6 +488,7 @@ message ReportDefinition {
     //                    NUMERIC_STAT (used with INTEGER metrics)
     // Local aggregation period: 1 hour
     // Global aggregation: NUMERIC_STATS
+    // System Profile Selection Policy: REPORT_ALL
     //
     // Output report row type: NumericStatsReportRow
     // (See report_row.proto)
@@ -496,6 +507,7 @@ message ReportDefinition {
     // Local aggregation: STRING_HISTOGRAM
     // Local aggregation period: 1 hour
     // Global aggregation: STRING_HISTOGRAMS
+    // System Profile Selection Policy: REPORT_ALL
     //
     // Output report row type: StringCountReportRow
     // (See report_row.proto)
