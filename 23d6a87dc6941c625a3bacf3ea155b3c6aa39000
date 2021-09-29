@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e0d957_d98a2cf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-29T23:58:12Z",
+      "side": 1,
+      "message": "Is there a plan documented for removing absl from Cobalt? As I recall there were other options, such as building Cobalt in google3 instead of in-tree. And removing absl would require all Cobalt\u0027s dependencies to stop using absl, which seems hard to accomplish. I\u0027m not sure we should start with inconveniencing developers by blocking absl\u0027s use in Cobalt, if we don\u0027t have an agreed to and feasible plan to get to a good end state.",
+      "revId": "23d6a87dc6941c625a3bacf3ea155b3c6aa39000",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f26bb9a_bb7d1f23",
+        "filename": "tools/lint_absl_usage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-29T23:58:12Z",
+      "side": 1,
+      "message": "Update comment.",
+      "range": {
+        "startLine": 5,
+        "startChar": 14,
+        "endLine": 5,
+        "endChar": 24
+      },
+      "revId": "23d6a87dc6941c625a3bacf3ea155b3c6aa39000",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
