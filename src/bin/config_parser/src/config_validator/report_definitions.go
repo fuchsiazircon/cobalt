@@ -109,6 +109,12 @@ func validateReportDefinitions(m config.MetricDefinition) error {
 			reportErrors.addError(r.ReportName, err)
 			continue
 		}
+
+		if !reportTypeDeprecatedInCobalt11(r.ReportType) {
+			if r.SystemProfileSelection == config.SystemProfileSelectionPolicy_SELECT_DEFAULT {
+				reportErrors.addError(r.ReportName, fmt.Errorf("you must manually specify the system_profile_selection for this report"))
+			}
+		}
 	}
 
 	return reportErrors.err()
