@@ -87,6 +87,19 @@ func reportTypeDeprecatedInCobalt11(r config.ReportDefinition_ReportType) bool {
 	}
 }
 
+var SuggestedSystemProfileSelectionPolicy = map[config.ReportDefinition_ReportType]config.SystemProfileSelectionPolicy{
+	config.ReportDefinition_FLEETWIDE_OCCURRENCE_COUNTS: config.SystemProfileSelectionPolicy_REPORT_ALL,
+	config.ReportDefinition_FLEETWIDE_HISTOGRAMS:        config.SystemProfileSelectionPolicy_REPORT_ALL,
+	config.ReportDefinition_FLEETWIDE_MEANS:             config.SystemProfileSelectionPolicy_REPORT_ALL,
+	config.ReportDefinition_UNIQUE_DEVICE_NUMERIC_STATS: config.SystemProfileSelectionPolicy_REPORT_ALL,
+	config.ReportDefinition_HOURLY_VALUE_NUMERIC_STATS:  config.SystemProfileSelectionPolicy_REPORT_ALL,
+	config.ReportDefinition_STRING_COUNTS:               config.SystemProfileSelectionPolicy_REPORT_ALL,
+
+	config.ReportDefinition_UNIQUE_DEVICE_COUNTS:     config.SystemProfileSelectionPolicy_SELECT_LAST,
+	config.ReportDefinition_UNIQUE_DEVICE_HISTOGRAMS: config.SystemProfileSelectionPolicy_SELECT_LAST,
+	config.ReportDefinition_HOURLY_VALUE_HISTOGRAMS:  config.SystemProfileSelectionPolicy_SELECT_LAST,
+}
+
 func validateReportDefinitions(m config.MetricDefinition) error {
 	reportErrors := newValidationErrors("report")
 
@@ -108,6 +121,12 @@ func validateReportDefinitions(m config.MetricDefinition) error {
 		if err := validateReportDefinitionForMetric(m, *r); err != nil {
 			reportErrors.addError(r.ReportName, err)
 			continue
+		}
+
+		if !reportTypeDeprecatedInCobalt11(r.ReportType) && r.ReportType != config.ReportDefinition_CUSTOM_RAW_DUMP {
+			if r.SystemProfileSelection == config.SystemProfileSelectionPolicy_SELECT_DEFAULT {
+				reportErrors.addError(r.ReportName, fmt.Errorf("you must manually specify the system_profile_selection for this report (%v may be a good choice)", SuggestedSystemProfileSelectionPolicy[r.ReportType]))
+			}
 		}
 	}
 
