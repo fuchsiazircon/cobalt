@@ -144,14 +144,15 @@ TEST_F(UndatedEventManagerTest, DeletedProjectContext) {
   // Drop the ProjectContext. If no one else has retained a copy, it will be deleted.
   project_context.reset();
 
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_TRUE(undated_event_manager_->Save(std::move(event_record)).ok());
 
   // Check that no immediate Observations were generated.
   EXPECT_EQ(0, observation_store_->num_observations_added());
   EXPECT_EQ(1, undated_event_manager_->NumSavedEvents());
 
   // Flush the saved events, this will generate immediate observations.
-  ASSERT_EQ(kOK, undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get()));
+  ASSERT_TRUE(
+      undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get()).ok());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
 
   // Now there should be an observation.
@@ -175,14 +176,15 @@ TEST_F(UndatedEventManagerTest, OneImmediatelyFlushedEvent) {
                           .ValueOrDie();
   event_record->event()->mutable_event_occurred_event()->set_event_code(42);
   ASSERT_NE(nullptr, event_record->metric());
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_TRUE(undated_event_manager_->Save(std::move(event_record)).ok());
 
   // Check that no immediate Observations were generated.
   EXPECT_EQ(0, observation_store_->num_observations_added());
   EXPECT_EQ(1, undated_event_manager_->NumSavedEvents());
 
   // Flush the saved events, this will generate immediate observations.
-  ASSERT_EQ(kOK, undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get()));
+  ASSERT_TRUE(
+      undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get()).ok());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
 
   // Now there should be an observation.
@@ -206,7 +208,7 @@ TEST_F(UndatedEventManagerTest, OneDayDelayInSystemClockAccuracy) {
                           .ValueOrDie();
   event_record->event()->mutable_event_occurred_event()->set_event_code(42);
   ASSERT_NE(nullptr, event_record->metric());
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_TRUE(undated_event_manager_->Save(std::move(event_record)).ok());
 
   // Check that no immediate Observations were generated.
   EXPECT_EQ(0, observation_store_->num_observations_added());
@@ -215,7 +217,8 @@ TEST_F(UndatedEventManagerTest, OneDayDelayInSystemClockAccuracy) {
   // One day later, the clock is finally accurate, flush the saved events, this will generate
   // observations.
   mock_steady_clock_->increment_by(std::chrono::hours(24));
-  ASSERT_EQ(kOK, undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get()));
+  ASSERT_TRUE(
+      undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get()).ok());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
 
   // Now there should be an observation.
@@ -239,25 +242,25 @@ TEST_F(UndatedEventManagerTest, TooManyEventsToStore) {
           .ValueOrDie();
   event_record->event()->mutable_event_occurred_event()->set_event_code(1);
   ASSERT_NE(nullptr, event_record->metric());
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_TRUE(undated_event_manager_->Save(std::move(event_record)).ok());
   event_record = EventRecord::MakeEventRecord(project_context,
                                               testing::all_report_types::kErrorOccurredMetricId)
                      .ValueOrDie();
   event_record->event()->mutable_event_occurred_event()->set_event_code(99);
   ASSERT_NE(nullptr, event_record->metric());
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_TRUE(undated_event_manager_->Save(std::move(event_record)).ok());
   event_record = EventRecord::MakeEventRecord(project_context,
                                               testing::all_report_types::kFeaturesActiveMetricId)
                      .ValueOrDie();
   event_record->event()->mutable_event_occurred_event()->set_event_code(98);
   ASSERT_NE(nullptr, event_record->metric());
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_TRUE(undated_event_manager_->Save(std::move(event_record)).ok());
   event_record = EventRecord::MakeEventRecord(project_context,
                                               testing::all_report_types::kErrorOccurredMetricId)
                      .ValueOrDie();
   event_record->event()->mutable_event_occurred_event()->set_event_code(97);
   ASSERT_NE(nullptr, event_record->metric());
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_TRUE(undated_event_manager_->Save(std::move(event_record)).ok());
 
   // Save events beyond the max size of the cache. Only 10 events should fit in memory.
   // Each event is on a different day.
@@ -268,7 +271,7 @@ TEST_F(UndatedEventManagerTest, TooManyEventsToStore) {
                        .ValueOrDie();
     event_record->event()->mutable_event_occurred_event()->set_event_code(i);
     ASSERT_NE(nullptr, event_record->metric());
-    ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+    ASSERT_TRUE(undated_event_manager_->Save(std::move(event_record)).ok());
   }
 
   // Check that no immediate Observations were generated and only the max were saved.
@@ -276,7 +279,8 @@ TEST_F(UndatedEventManagerTest, TooManyEventsToStore) {
   EXPECT_EQ(kMaxSavedEvents, undated_event_manager_->NumSavedEvents());
 
   // Flush the saved events, this will generate immediate observations.
-  ASSERT_EQ(kOK, undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get()));
+  ASSERT_TRUE(
+      undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get()).ok());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
 
   // Now there should be the maximum cache size of observation.
@@ -301,7 +305,8 @@ TEST_F(UndatedEventManagerTest, SaveAfterFlush) {
       GetTestProject(testing::all_report_types::kCobaltRegistryBase64);
 
   // Flush the empty manager, this will not generate any observations.
-  ASSERT_EQ(kOK, undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get()));
+  ASSERT_TRUE(
+      undated_event_manager_->Flush(mock_system_clock_.get(), internal_metrics_.get()).ok());
   EXPECT_EQ(0, observation_store_->num_observations_added());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
 
@@ -317,7 +322,7 @@ TEST_F(UndatedEventManagerTest, SaveAfterFlush) {
   // same time as the flush, but this allows us to verify the steady clock time being after the
   // flush time results in a correct date setting.)
   mock_steady_clock_->increment_by(std::chrono::hours(24));
-  ASSERT_EQ(kOK, undated_event_manager_->Save(std::move(event_record)));
+  ASSERT_TRUE(undated_event_manager_->Save(std::move(event_record)).ok());
   EXPECT_EQ(0, undated_event_manager_->NumSavedEvents());
   // Now there should be an observation.
   EXPECT_EQ(1, observation_store_->num_observations_added());
