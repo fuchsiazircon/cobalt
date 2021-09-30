@@ -46,6 +46,30 @@
       },
       "revId": "30f6dea93589120cba296f136761893bc989735c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85e913b_0a5e7a9f",
+        "filename": "src/bin/config_change_validator/src/validator/reports.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T23:10:39Z",
+      "side": 1,
+      "message": "We should probably document COBALT_BACKWARDS_INCOMPATIBLE_CHANGE_DATA_CORRUPTION_POSSIBLE somewhere. Also, no one uses DEBUG in practice, so I don\u0027t think it solves anything.",
+      "parentUuid": "ee3c0c6d_d449047a",
+      "range": {
+        "startLine": 16,
+        "startChar": 38,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "30f6dea93589120cba296f136761893bc989735c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
