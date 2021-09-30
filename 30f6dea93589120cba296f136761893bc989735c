@@ -22,6 +22,30 @@
       },
       "revId": "30f6dea93589120cba296f136761893bc989735c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3c0c6d_d449047a",
+        "filename": "src/bin/config_change_validator/src/validator/reports.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-30T22:58:09Z",
+      "side": 1,
+      "message": "The standard escape hatch still applies: https://fuchsia.googlesource.com/cobalt/+/refs/heads/main/src/bin/config_change_validator/src/validator/escape_hatch.go\n\nAdditionally, these validations are only performed on non \u0027DEBUG\u0027 metrics. New metrics under test that change frequently should be DEBUG anyway and shouldn\u0027t have to worry about the validator.",
+      "parentUuid": "ed0b4ebe_d3c719cd",
+      "range": {
+        "startLine": 16,
+        "startChar": 38,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "30f6dea93589120cba296f136761893bc989735c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
