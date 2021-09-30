@@ -22,6 +22,168 @@
       },
       "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35dd5f49_99b1273b",
+        "filename": ".clang-tidy",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T00:17:41Z",
+      "side": 1,
+      "message": "Why are they needed, and how will that need be removed? I\u0027m also not sure why the other changes in this file are needed just to roll some submodules.",
+      "parentUuid": "99e83077_94633ca3",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd3f99a_189e2472",
+        "filename": "cobalt.ensure",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T00:17:41Z",
+      "side": 1,
+      "message": "Why are these changes included? What do they do?",
+      "range": {
+        "startLine": 7,
+        "startChar": 34,
+        "endLine": 7,
+        "endChar": 87
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cedf591f_dc033346",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T00:17:41Z",
+      "side": 1,
+      "message": "Is this file identical to the one in Fuchsia?\n\nIs there a way we can avoid creating a copy of it?",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15bb34d_e970494c",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T00:17:41Z",
+      "side": 1,
+      "message": "Are these checks needed? Seems they would never be true in the Cobalt repo.",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 14
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5359d194_97ce6c0a",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T00:17:41Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem to be needed.",
+      "range": {
+        "startLine": 94,
+        "startChar": 12,
+        "endLine": 94,
+        "endChar": 22
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e01bed8_0aabbdd4",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T00:17:41Z",
+      "side": 1,
+      "message": "I don\u0027t think we run the unit tests for googletest in any of our Cobalt builds. So can we remove all testing targets from this file?",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1dab9b2_57e1705b",
+        "filename": "tools/clang_tidy.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T00:17:41Z",
+      "side": 1,
+      "message": "Is this related to the submodule roll?",
+      "range": {
+        "startLine": 57,
+        "startChar": 71,
+        "endLine": 57,
+        "endChar": 75
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
