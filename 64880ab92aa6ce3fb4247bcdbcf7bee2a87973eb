@@ -265,6 +265,30 @@
       },
       "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb42f875_09741084",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-30T19:57:53Z",
+      "side": 1,
+      "message": "Additionally, I\u0027ve made sure that this macro follows as many of the guidelines as possible.\n\n- It is not defined in a header file.\n- It is undefed after it is no longer used. \n- It does not define an interface.\n- It does something that can *only* be accomplished with a macro.",
+      "parentUuid": "c23ef968_cb2c73d4",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 7
+      },
+      "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
