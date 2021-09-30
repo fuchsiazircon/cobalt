@@ -30,40 +30,40 @@ namespace cobalt::logger::testing {
 // collected properly.
 class FakeLogger : public LoggerInterface {
  public:
-  Status LogEvent(uint32_t metric_id, uint32_t event_code) override;
+  util::Status LogEvent2(MetricId metric_id, uint32_t event_code) override;
 
-  Status LogEventCount(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                       const std::string& component, int64_t period_duration_micros,
-                       uint32_t count) override;
+  util::Status LogEventCount2(MetricId metric_id, const std::vector<uint32_t>& event_codes,
+                              const std::string& component, int64_t period_duration_micros,
+                              uint32_t count) override;
 
-  Status LogElapsedTime(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                        const std::string& component, int64_t elapsed_micros) override;
+  util::Status LogElapsedTime2(MetricId metric_id, const std::vector<uint32_t>& event_codes,
+                               const std::string& component, int64_t elapsed_micros) override;
 
-  Status LogFrameRate(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                      const std::string& component, float fps) override;
+  util::Status LogFrameRate2(MetricId metric_id, const std::vector<uint32_t>& event_codes,
+                             const std::string& component, float fps) override;
 
-  Status LogMemoryUsage(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                        const std::string& component, int64_t bytes) override;
+  util::Status LogMemoryUsage2(MetricId metric_id, const std::vector<uint32_t>& event_codes,
+                               const std::string& component, int64_t bytes) override;
 
-  Status LogIntHistogram(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
-                         const std::string& component, HistogramPtr histogram) override;
+  util::Status LogIntHistogram2(MetricId metric_id, const std::vector<uint32_t>& event_codes,
+                                const std::string& component, HistogramPtr histogram) override;
 
-  Status LogOccurrence(uint32_t metric_id, uint64_t count,
-                       const std::vector<uint32_t>& event_codes) override;
+  util::Status LogOccurrence2(MetricId metric_id, uint64_t count,
+                              const std::vector<uint32_t>& event_codes) override;
 
-  Status LogInteger(uint32_t metric_id, int64_t value,
-                    const std::vector<uint32_t>& event_codes) override;
+  util::Status LogInteger2(MetricId metric_id, int64_t value,
+                           const std::vector<uint32_t>& event_codes) override;
 
-  Status LogIntegerHistogram(uint32_t metric_id, HistogramPtr histogram,
-                             const std::vector<uint32_t>& event_codes) override;
+  util::Status LogIntegerHistogram2(MetricId metric_id, HistogramPtr histogram,
+                                    const std::vector<uint32_t>& event_codes) override;
 
-  Status LogString(uint32_t metric_id, const std::string& string_value,
-                   const std::vector<uint32_t>& event_codes) override;
+  util::Status LogString2(MetricId metric_id, const std::string& string_value,
+                          const std::vector<uint32_t>& event_codes) override;
 
-  Status LogCustomEvent(uint32_t metric_id, EventValuesPtr event_values) override;
+  util::Status LogCustomEvent2(MetricId metric_id, EventValuesPtr event_values) override;
 
-  Status LogSerializedCustomEvent(uint32_t metric_id,
-                                  std::unique_ptr<std::string> serialized_proto) override;
+  util::Status LogSerializedCustomEvent2(MetricId metric_id,
+                                         std::unique_ptr<std::string> serialized_proto) override;
 
   void RecordLoggerCall(PerProjectLoggerCallsMadeMetricDimensionLoggerMethod method) override {
     if (!internal_logging_paused_) {
