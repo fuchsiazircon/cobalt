@@ -241,6 +241,30 @@
       },
       "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23ef968_cb2c73d4",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-30T19:54:47Z",
+      "side": 1,
+      "message": "Switching logger to use util::Status is a much bigger change. I\u0027ve added a TODO to switch to CB_ASSIGN_OR_RETURN once logger uses util::Status. I hope that\u0027s sufficient.",
+      "parentUuid": "9708198c_a5fe00d8",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 7
+      },
+      "revId": "64880ab92aa6ce3fb4247bcdbcf7bee2a87973eb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
