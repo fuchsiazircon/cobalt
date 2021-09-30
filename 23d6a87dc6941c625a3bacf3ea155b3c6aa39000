@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f2a634f_7197cb56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T22:32:04Z",
+      "side": 1,
+      "message": "Unless there\u0027s a plan for how we get Tink to not depend on absl, or how we can stop depending on Tink, I don\u0027t think that it\u0027s a good idea to make decisions that assume we will be able to stay in-tree without absl. I think there are 4 possible scenarios:\n\n1. We continue to use absl in-tree indefinitely (possibly absl becomes acceptable to Fuchsia, or the desire to remove absl never gets acted on). This is probably most likely.\n\n2. We figure out how to build out-of-tree (could be google3, could be elsewhere) with absl and Tink. This is increasingly likely, due to our builds now working in google3, and our increasing support for other platforms.\n\n3. We figure out how to remove Tink, and thus absl, from our code. This seems unlikely, and increasingly unlikely as we have launched and I think would need to continue to support Tink on all launched devices.\n\n4. We get Tink to stop using absl, then stop using it ourselves. This seems extremely unlikely, as they use it a lot, are increasing their use of it (b/122292096), and for a lot more than just Status: https://source.corp.google.com/search?q\u003dabsl::%20package:%5Efuchsia$%20file:third_party%2Ftink%2F\n\nSince it seems to me the most likely outcomes result in us continuing to use absl, I believe inconveniencing developers with this change is not the right solution at this time.",
+      "parentUuid": "c7d26dd4_4937472a",
+      "revId": "23d6a87dc6941c625a3bacf3ea155b3c6aa39000",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f26bb9a_bb7d1f23",
         "filename": "tools/lint_absl_usage.py",
         "patchSetId": 3
