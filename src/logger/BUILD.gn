@@ -147,6 +147,8 @@ source_set("logger_interface") {
     "$cobalt_root/src/pb",
     "$cobalt_root/src/registry:cobalt_registry_proto",
     "$cobalt_root/src/registry:packed_event_codes",
+    "$cobalt_root/src/lib/client/cpp:strong_types",
+    "$cobalt_root/src/lib/util:status",
   ]
 }
 
