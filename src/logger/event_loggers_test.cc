@@ -1770,7 +1770,7 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
                                                   const ReportDefinition& report,
                                                   const EventRecord& event_record) {
     return event_logger->MaybeUpdateLocalAggregation(report, event_record);
-  }
+  };
 
  protected:
   std::unique_ptr<ObservationWriter> observation_writer_;
