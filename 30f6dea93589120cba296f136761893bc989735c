@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0b4ebe_d3c719cd",
+        "filename": "src/bin/config_change_validator/src/validator/reports.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:42:47Z",
+      "side": 1,
+      "message": "It\u0027s not well supported, but I think it is possible. If a customer wanted to take the risk, how would they submit the change?\n\nAnother case might be someone who creates a new metric but forgets to override the system_profile_selection, so it defaults to REPORT_ALL, but then they come back to the report and want to change it.",
+      "range": {
+        "startLine": 16,
+        "startChar": 38,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "30f6dea93589120cba296f136761893bc989735c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
