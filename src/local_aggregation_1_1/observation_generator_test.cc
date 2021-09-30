@@ -313,12 +313,17 @@ class BasicLogger : public logger::testing::FakeLogger {
  public:
   explicit BasicLogger(ObservationGeneratorTest* test) : test_(test) {}
 
-  logger::Status LogInteger(uint32_t metric_id, int64_t value,
-                            const std::vector<uint32_t>& event_codes) override {
+  ::cobalt::Status LogInteger(MetricId metric_id, int64_t value,
+                              const std::vector<uint32_t>& event_codes) override {
     // Lock the aggregate store to simulate actually performing log.
+<<<<<<< HEAD
     test_->aggregate_storage_->GetMetricAggregate(
         lib::CustomerIdentifier(1).WithProject(1).WithMetric(1));
     return logger::testing::FakeLogger::LogInteger(metric_id, value, event_codes);
+=======
+    test_->aggregate_storage_->GetMetricAggregate(1, 1, 1);
+    return logger::testing::FakeLogger::LogInteger(MetricId(metric_id), value, event_codes);
+>>>>>>> ec726026d0a ([Status] Switch logger to use util::Status)
   }
 
  private:
