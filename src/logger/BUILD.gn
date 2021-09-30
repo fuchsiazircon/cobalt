@@ -20,6 +20,7 @@ metrics_registry("internal_metrics_config") {
 
 source_set("status") {
   sources = [ "status.h" ]
+  deps = ["$cobalt_root/src/lib/util:status"]
 }
 
 source_set("event_record") {
@@ -142,6 +143,7 @@ source_set("logger_interface") {
     "$cobalt_root/src/pb",
     "$cobalt_root/src/registry:cobalt_registry_proto",
     "$cobalt_root/src/registry:packed_event_codes",
+    "$cobalt_root/src/lib/util:status",
   ]
 }
 
