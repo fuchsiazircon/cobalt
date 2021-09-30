@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c8eafec_3c11e0f3",
+        "filename": ".clang-tidy",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T22:41:51Z",
+      "side": 1,
+      "message": "So these are new lint checks that come with the new version of clang, and that we need to disable until we can fix our code to not violate them?",
+      "parentUuid": "35fe2f43_b94fc4d7",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fd3f99a_189e2472",
         "filename": "cobalt.ensure",
         "patchSetId": 4
@@ -121,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0332e74_2f13750a",
+        "filename": "cobalt.ensure",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T22:41:51Z",
+      "side": 1,
+      "message": "Document this in the change description.",
+      "parentUuid": "883751d2_39200beb",
+      "range": {
+        "startLine": 7,
+        "startChar": 34,
+        "endLine": 7,
+        "endChar": 87
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cedf591f_dc033346",
         "filename": "third_party/googletest/BUILD.gn",
         "patchSetId": 4
@@ -156,6 +204,30 @@
       "side": 1,
       "message": "It\u0027s copied verbatim from the fuchsia repo. I don\u0027t think there\u0027s a way to avoid copying it, since it\u0027s just a file in the fuchsia repo, not a \u0027googletest-gn\u0027 git repo.",
       "parentUuid": "cedf591f_dc033346",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af516c62_5c438dc4",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T22:41:51Z",
+      "side": 1,
+      "message": "Can you have the update_submodules command do a special checkout of the fuchsia BUILD.gn file and overwrite this? Otherwise I think it is difficult to keep in sync the updating of the googletest submodule and this file.",
+      "parentUuid": "5c32f45f_0a8b7208",
       "range": {
         "startLine": 1,
         "startChar": 2,
