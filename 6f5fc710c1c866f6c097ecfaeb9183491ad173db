@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7501b476_d6cbeb84",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:48:21Z",
+      "side": 1,
+      "message": "Need to consider what to do for CUSTOM_RAW_DUMP, which is why the builds are failing.",
+      "range": {
+        "startLine": 126,
+        "startChar": 6,
+        "endLine": 126,
+        "endChar": 36
+      },
+      "revId": "6f5fc710c1c866f6c097ecfaeb9183491ad173db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115c1d0b_98ed9be1",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:48:21Z",
+      "side": 1,
+      "message": "I think we agreed that we didn\u0027t want users to have to specify the system profile selection for types where there is an obvious choice. I think those are FLEETWIDE_OCCURRENCE_COUNTS, FLEETWIDE_HISTOGRAMS, FLEETWIDE_MEANS, and STRING_COUNTS, all of which should just use REPORT_ALL. In fact, another way to go would be to say that for these types, we don\u0027t allow the change from REPORT_ALL (i.e. we don\u0027t allow setting system profile selection) as there are no known cases where it is correct to use something other than REPORT_ALL.",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 30
+      },
+      "revId": "6f5fc710c1c866f6c097ecfaeb9183491ad173db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
