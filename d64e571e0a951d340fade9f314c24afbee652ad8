@@ -48,6 +48,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35fe2f43_b94fc4d7",
+        "filename": ".clang-tidy",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-30T20:11:02Z",
+      "side": 1,
+      "message": "The next CL in this chain removes these lints.\n\nThe rest of this file changed, since I synced it with the current fuchsia .clang-tidy file.",
+      "parentUuid": "35dd5f49_99b1273b",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fd3f99a_189e2472",
@@ -61,6 +85,30 @@
       "writtenOn": "2021-09-30T00:17:41Z",
       "side": 1,
       "message": "Why are these changes included? What do they do?",
+      "range": {
+        "startLine": 7,
+        "startChar": 34,
+        "endLine": 7,
+        "endChar": 87
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "883751d2_39200beb",
+        "filename": "cobalt.ensure",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-30T20:11:02Z",
+      "side": 1,
+      "message": "These changes upgrade clang to a newer version that is required by the abseil-cpp build.",
+      "parentUuid": "8fd3f99a_189e2472",
       "range": {
         "startLine": 7,
         "startChar": 34,
@@ -94,6 +142,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c32f45f_0a8b7208",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-30T20:11:02Z",
+      "side": 1,
+      "message": "It\u0027s copied verbatim from the fuchsia repo. I don\u0027t think there\u0027s a way to avoid copying it, since it\u0027s just a file in the fuchsia repo, not a \u0027googletest-gn\u0027 git repo.",
+      "parentUuid": "cedf591f_dc033346",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a15bb34d_e970494c",
@@ -107,6 +179,30 @@
       "writtenOn": "2021-09-30T00:17:41Z",
       "side": 1,
       "message": "Are these checks needed? Seems they would never be true in the Cobalt repo.",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 14
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b19e56c_29a301e1",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-30T20:11:02Z",
+      "side": 1,
+      "message": "I\u0027d rather not modify this file, since it works and it is a verbatim copy from the fuchsia version. Much easier to keep it in sync if we don\u0027t make any cobalt-specific changes.",
+      "parentUuid": "a15bb34d_e970494c",
       "range": {
         "startLine": 5,
         "startChar": 4,
@@ -140,6 +236,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bed8545_1b32ddfb",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-30T20:11:02Z",
+      "side": 1,
+      "message": "Same answer as above.",
+      "parentUuid": "5359d194_97ce6c0a",
+      "range": {
+        "startLine": 94,
+        "startChar": 12,
+        "endLine": 94,
+        "endChar": 22
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e01bed8_0aabbdd4",
@@ -163,6 +283,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a80538d9_dd21d19c",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-30T20:11:02Z",
+      "side": 1,
+      "message": "Same answer as above.",
+      "parentUuid": "6e01bed8_0aabbdd4",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1dab9b2_57e1705b",
@@ -176,6 +320,30 @@
       "writtenOn": "2021-09-30T00:17:41Z",
       "side": 1,
       "message": "Is this related to the submodule roll?",
+      "range": {
+        "startLine": 57,
+        "startChar": 71,
+        "endLine": 57,
+        "endChar": 75
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "158ea857_6ed179d1",
+        "filename": "tools/clang_tidy.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-30T20:11:02Z",
+      "side": 1,
+      "message": "Yes, the submodule roll required an upgrade of clang, which changes the name and arguments of \u0027run-clang-tidy\u0027.",
+      "parentUuid": "d1dab9b2_57e1705b",
       "range": {
         "startLine": 57,
         "startChar": 71,
