@@ -217,7 +217,7 @@ std::string EventLogger::TraceEvent(const EventRecord& event_record) {
   return ss.str();
 }
 
-void EventLogger::TraceLogFailure(const Status& status, const EventRecord& event_record,
+void EventLogger::TraceLogFailure(const util::Status& status, const EventRecord& event_record,
                                   const std::string& trace, const ReportDefinition& report) {
   if (!event_record.metric()->meta_data().also_log_locally()) {
     return;
@@ -225,7 +225,8 @@ void EventLogger::TraceLogFailure(const Status& status, const EventRecord& event
 
   LOG(INFO) << TRACE_PREFIX << "("
             << event_record.project_context()->RefMetric(event_record.metric()).FullyQualifiedName()
-            << "): Error (" << status << ")" << std::endl
+            << "): Error (" << status.error_code() << ": " << status.error_message() << ")"
+            << std::endl
             << trace << "While trying to send report: " << report.report_name() << std::endl;
 }
 
@@ -275,11 +276,9 @@ util::Status EventLogger::Log(std::unique_ptr<EventRecord> event_record,
 
   util::Status status;
   if (IsOnePointOne()) {
-    const cobalt::util::Status cobalt_status = local_aggregation()->AddEvent(*event_record);
-    status = FromStatus(cobalt_status);
-    if (!cobalt_status.ok()) {
-      LOG(ERROR) << "Error occurred while locally aggregating event: "
-                 << cobalt_status.error_message();
+    status = local_aggregation()->AddEvent(*event_record);
+    if (!status.ok()) {
+      LOG(ERROR) << "Error occurred while locally aggregating event: " << status.error_message();
       TraceLogFailure(status, *event_record, trace, event_record->metric()->reports(0));
       return status;
     }
@@ -316,16 +315,17 @@ util::Status EventLogger::PrepareAndValidateEvent(uint32_t metric_id,
                                                   MetricDefinition::MetricType expected_type,
                                                   EventRecord* event_record) {
   if (event_record->metric() == nullptr) {
-    LOG(ERROR) << "There is no metric with ID '" << metric_id << "' registered "
-               << "in project '" << event_record->project_context()->FullyQualifiedName() << "'.";
-    return kInvalidArguments;
+    return util::Status(util::StatusCode::INVALID_ARGUMENT,
+                        "There is no metric with ID '" + std::to_string(metric_id) +
+                            "' registered in project '" +
+                            event_record->project_context()->FullyQualifiedName() + "'.");
   }
   if (event_record->metric()->metric_type() != expected_type) {
-    LOG(ERROR) << "Metric "
-               << event_record->project_context()->FullMetricName(*event_record->metric())
-               << " is not of type " << expected_type << " instead it is of type "
-               << event_record->metric()->metric_type() << ".";
-    return kInvalidArguments;
+    return util::Status(
+        util::StatusCode::INVALID_ARGUMENT,
+        +"Metric " + event_record->project_context()->FullMetricName(*event_record->metric()) +
+            " is not of type " + std::to_string(expected_type) + " instead it is of type " +
+            std::to_string(event_record->metric()->metric_type()) + ".");
   }
   return ValidateEvent(*event_record);
 }
