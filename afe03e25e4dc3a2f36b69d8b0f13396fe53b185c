@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc121be_4c2988f1",
+        "filename": "src/logger/logger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:53:03Z",
+      "side": 1,
+      "message": "I think there\u0027s a colon missing after the close bracket (not sure if it is significant in Fuchsia, but I know it is in other places).",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 7
+      },
+      "revId": "afe03e25e4dc3a2f36b69d8b0f13396fe53b185c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
