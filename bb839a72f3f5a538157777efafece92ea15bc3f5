@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5074ff6_38cc5623",
+        "filename": "src/bin/test_app/test_app.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:37:33Z",
+      "side": 1,
+      "message": "I think this assumes what type size_t has. In doing some searching, I found out that C++23 will have a dedicated literal suffix for size_t literals. But until then, this recommendation of using brace initialization \"std::size_t{ 42 }\" to create a size_t constant seems relevant:\n\nhttps://stackoverflow.com/a/22346540",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 16
+      },
+      "revId": "bb839a72f3f5a538157777efafece92ea15bc3f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dae8473_4027c822",
+        "filename": "src/lib/client/cpp/buckets_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:37:33Z",
+      "side": 1,
+      "message": "Can this variable type be changed to int64_t instead?",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "bb839a72f3f5a538157777efafece92ea15bc3f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0e77531_ef13b223",
+        "filename": "src/lib/crypto_util/hash_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:37:33Z",
+      "side": 1,
+      "message": "I think this Hash() method is so hard to use due to its signature being incorrect. Everywhere that calls it has to do these string manipulations and casts. It should instead be updated to make these calls easier. Perhaps it should take a string as input? Or at least the need for callers to cast the inputs should be removed.",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "bb839a72f3f5a538157777efafece92ea15bc3f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22926cb0_fc1cab1e",
+        "filename": "src/local_aggregation/test_utils/test_event_aggregator_mgr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:37:33Z",
+      "side": 1,
+      "message": "I think it is the method\u0027s return type that is wrong in this case.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "bb839a72f3f5a538157777efafece92ea15bc3f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e0df8d_bf060aab",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/at_least_once_aggregation_procedure_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:37:33Z",
+      "side": 1,
+      "message": "These changes don\u0027t seem right. Metric IDs are uint32\u0027s, so I don\u0027t think you should be using int32 to represent them.\n\nIt looks like report_index is used to get the indexed value from a repeated field, and so should be an int: https://developers.google.com/protocol-buffers/docs/reference/cpp-generated#repeatednumeric",
+      "range": {
+        "startLine": 24,
+        "startChar": 37,
+        "endLine": 24,
+        "endChar": 44
+      },
+      "revId": "bb839a72f3f5a538157777efafece92ea15bc3f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8bab82d_19837680",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/integer_histogram_aggregation_procedure_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:37:33Z",
+      "side": 1,
+      "message": "I think the _size() methods return an int, perhaps use that type?",
+      "range": {
+        "startLine": 139,
+        "startChar": 9,
+        "endLine": 139,
+        "endChar": 16
+      },
+      "revId": "bb839a72f3f5a538157777efafece92ea15bc3f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02fee7b4_9b656ea9",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/numeric_stat_aggregation_procedure_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:37:33Z",
+      "side": 1,
+      "message": "These also seem like they should be int as they are the report_index values.",
+      "range": {
+        "startLine": 29,
+        "startChar": 34,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "revId": "bb839a72f3f5a538157777efafece92ea15bc3f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c37a570_99918c7b",
+        "filename": "src/local_aggregation_1_1/aggregation_procedures/numeric_stat_aggregation_procedure_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:37:33Z",
+      "side": 1,
+      "message": "Something doesn\u0027t seem right here. day indexes are uint32s, and the FromDayIndex method expects a uint32. Why use int64s?",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 15
+      },
+      "revId": "bb839a72f3f5a538157777efafece92ea15bc3f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a210314e_a9ca7820",
+        "filename": "src/logger/event_vector_index.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:37:33Z",
+      "side": 1,
+      "message": "This one looks better than the for loop above. Why use int here and size_t+static_cast above?",
+      "range": {
+        "startLine": 111,
+        "startChar": 11,
+        "endLine": 111,
+        "endChar": 12
+      },
+      "revId": "bb839a72f3f5a538157777efafece92ea15bc3f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a22c225e_74ef4949",
+        "filename": "src/logger/logger_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:37:33Z",
+      "side": 1,
+      "message": "size_t perhaps? or int? I\u0027m not sure why int32_t is used.",
+      "range": {
+        "startLine": 403,
+        "startChar": 7,
+        "endLine": 403,
+        "endChar": 14
+      },
+      "revId": "bb839a72f3f5a538157777efafece92ea15bc3f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b526add_63e51252",
+        "filename": "src/logger/privacy_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:37:33Z",
+      "side": 1,
+      "message": "Should be \"int\" I think.",
+      "range": {
+        "startLine": 375,
+        "startChar": 22,
+        "endLine": 375,
+        "endChar": 29
+      },
+      "revId": "bb839a72f3f5a538157777efafece92ea15bc3f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f8a095_9f2f10df",
+        "filename": "src/observation_store/envelope_maker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:37:33Z",
+      "side": 1,
+      "message": "This method takes an int, can we just use int for this variable?",
+      "range": {
+        "startLine": 61,
+        "startChar": 52,
+        "endLine": 61,
+        "endChar": 65
+      },
+      "revId": "bb839a72f3f5a538157777efafece92ea15bc3f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11084985_3042678f",
+        "filename": "src/observation_store/file_observation_store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:37:33Z",
+      "side": 1,
+      "message": "Perhaps BytesStored should take a size_t instead, and do the cast itself?",
+      "range": {
+        "startLine": 169,
+        "startChar": 21,
+        "endLine": 169,
+        "endChar": 32
+      },
+      "revId": "bb839a72f3f5a538157777efafece92ea15bc3f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513f6450_87b504e7",
+        "filename": "src/registry/project_configs_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-09-30T21:37:33Z",
+      "side": 1,
+      "message": "Another case of a size_t literal.",
+      "range": {
+        "startLine": 35,
+        "startChar": 61,
+        "endLine": 35,
+        "endChar": 64
+      },
+      "revId": "bb839a72f3f5a538157777efafece92ea15bc3f5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
