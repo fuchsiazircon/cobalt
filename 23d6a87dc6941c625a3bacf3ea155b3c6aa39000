@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7d26dd4_4937472a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-09-30T20:07:23Z",
+      "side": 1,
+      "message": "There is currently no plan, but I would like to avoid moving out of tree if at all possible. I think the only dependency of cobalt\u0027s that uses absl is Tink, and last I checked, they mostly only use it for absl::Status.\n\nUnless cobalt is moved into google3, I do not believe we should add any more uses of absl.",
+      "parentUuid": "b3e0d957_d98a2cf3",
+      "revId": "23d6a87dc6941c625a3bacf3ea155b3c6aa39000",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f26bb9a_bb7d1f23",
         "filename": "tools/lint_absl_usage.py",
         "patchSetId": 3
