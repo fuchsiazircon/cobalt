@@ -93,6 +93,30 @@
       },
       "revId": "6f5fc710c1c866f6c097ecfaeb9183491ad173db",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f7f3df_d691ce3d",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-01T22:00:05Z",
+      "side": 1,
+      "message": "Whoops, I misremembered, that\u0027s actually step 4. I\u0027ve made the change you requested, and now this change technically takes care of steps 3 and 4.",
+      "parentUuid": "ffe6d48a_ffdf9e1e",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 30
+      },
+      "revId": "6f5fc710c1c866f6c097ecfaeb9183491ad173db",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
