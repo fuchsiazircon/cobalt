@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46da8e4e_c5398166",
+        "filename": "src/bin/config_parser/src/config_parser/expand_defaults.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-01T00:01:22Z",
+      "side": 1,
+      "message": "Perhaps this should be renamed to capture that it is only for new Cobalt 1.1 reports. This file seems like it could equally be used to expand the defaults for any report.",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "c19a7042c64b7a802d2da5bb64617098558ad53e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
