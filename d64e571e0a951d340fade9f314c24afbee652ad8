@@ -96,6 +96,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "102f6c6e_95c7bc6f",
+        "filename": ".clang-tidy",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-01T17:21:42Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "7c8eafec_3c11e0f3",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fd3f99a_189e2472",
@@ -167,6 +191,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87d9b34_1b9e76ad",
+        "filename": "cobalt.ensure",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-01T17:21:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0332e74_2f13750a",
+      "range": {
+        "startLine": 7,
+        "startChar": 34,
+        "endLine": 7,
+        "endChar": 87
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cedf591f_dc033346",
@@ -228,6 +276,30 @@
       "side": 1,
       "message": "Can you have the update_submodules command do a special checkout of the fuchsia BUILD.gn file and overwrite this? Otherwise I think it is difficult to keep in sync the updating of the googletest submodule and this file.",
       "parentUuid": "5c32f45f_0a8b7208",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "d64e571e0a951d340fade9f314c24afbee652ad8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d6507d_e6d39f2f",
+        "filename": "third_party/googletest/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-01T17:21:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af516c62_5c438dc4",
       "range": {
         "startLine": 1,
         "startChar": 2,
