@@ -347,7 +347,7 @@ Encoder::Result Encoder::NewObservationWithMetadata(MetricRef metric,
   result.status = kOK;
   result.observation = std::make_unique<Observation>();
   result.metadata =
-      metadata_builder_->Build(metric, *report, day_index, util::DayIndexToHourId(day_index));
+      metadata_builder_->Build(metric, *report, util::TimeInfo::FromDayIndex(day_index));
 
   return result;
 }

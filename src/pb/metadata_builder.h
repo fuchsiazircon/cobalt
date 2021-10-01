@@ -7,6 +7,7 @@
 
 #include "src/lib/util/clock.h"
 #include "src/lib/util/consistent_proto_store.h"
+#include "src/lib/util/datetime_util.h"
 #include "src/lib/util/protected_fields.h"
 #include "src/logger/project_context.h"
 #include "src/pb/observation_batch.pb.h"
@@ -34,8 +35,7 @@ class MetadataBuilder {
   // REPORT_ALL will panic.
   [[nodiscard]] std::unique_ptr<ObservationMetadata> Build(const logger::MetricRef &metric,
                                                            const ReportDefinition &report,
-                                                           uint32_t day_index,
-                                                           uint32_t hour_id) const;
+                                                           util::TimeInfo time_info) const;
 
   // BuildFromProfile constructs an ObservationMetadata instance based on the provided
   // SystemProfile.

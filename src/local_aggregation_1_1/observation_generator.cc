@@ -184,8 +184,7 @@ util::Status ObservationGenerator::GenerateObservationsForReportAggregate(
           observation,
           profile ? MetadataBuilder::BuildFromProfile(metric_ref, report, time_info.day_index,
                                                       *profile.value())
-                  : metadata_builder_->Build(metric_ref, report, time_info.day_index,
-                                             time_info.hour_id),
+                  : metadata_builder_->Build(metric_ref, report, time_info),
           is_contribution);
       if (status != logger::kOK) {
         return util::Status(util::StatusCode::INTERNAL,
