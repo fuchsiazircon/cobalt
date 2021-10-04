@@ -80,6 +80,30 @@
       },
       "revId": "0f65e2fbbe78055c3c2852285b60d73d4f02a532",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "844f263d_5a65f1ef",
+        "filename": "build/config/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-04T22:38:33Z",
+      "side": 1,
+      "message": "These are the default_warning flags copied verbatim from fuchsia: https://fuchsia.googlesource.com/fuchsia/+/main/build/config/BUILD.gn#533\n\nIs the -Wsign-conversion flag turned on somewhere else in the Fuchsia build?",
+      "parentUuid": "2751abf8_b313521e",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 27
+      },
+      "revId": "0f65e2fbbe78055c3c2852285b60d73d4f02a532",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
