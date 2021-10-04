@@ -22,6 +22,30 @@
       },
       "revId": "ec36a901ed790de44ae76d0012ddcdca45012781",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffdad07_55ecceaa",
+        "filename": "src/lib/crypto_util/hash.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-04T20:56:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb12289d_b04c0491",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 9
+      },
+      "revId": "ec36a901ed790de44ae76d0012ddcdca45012781",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
