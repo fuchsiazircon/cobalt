@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6174a8c4_83ff7377",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-04T21:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd8f344f_846f9eb1",
+      "range": {
+        "startLine": 875,
+        "startChar": 31,
+        "endLine": 875,
+        "endChar": 55
+      },
+      "revId": "db3d7ae0b669f51181e379748760575e3a4e6397",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd8f7176_d84d849a",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d09f76_784f3cbe",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-04T21:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd8f7176_d84d849a",
+      "range": {
+        "startLine": 880,
+        "startChar": 17,
+        "endLine": 880,
+        "endChar": 31
+      },
+      "revId": "db3d7ae0b669f51181e379748760575e3a4e6397",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b79f8c58_835d5976",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-04T19:20:06Z",
       "side": 1,
       "message": "Somewhere it needs to be documented the pitfalls of choosing REPORT_ALL for the UNIQUE_DEVICE report types. Something about the device counts no longer being summable across system profiles. Perhaps it should be documented here. The comments above seem to suggest that it is a good thing: \"REPORT_ALL may be useful in some cases\".",
+      "range": {
+        "startLine": 890,
+        "startChar": 2,
+        "endLine": 890,
+        "endChar": 12
+      },
+      "revId": "db3d7ae0b669f51181e379748760575e3a4e6397",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f44eebd_37316ae8",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-04T21:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b79f8c58_835d5976",
       "range": {
         "startLine": 890,
         "startChar": 2,
