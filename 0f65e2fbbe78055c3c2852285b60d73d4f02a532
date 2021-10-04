@@ -170,6 +170,30 @@
       },
       "revId": "0f65e2fbbe78055c3c2852285b60d73d4f02a532",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0508ab9d_6108045b",
+        "filename": "build/config/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-04T23:11:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30eb9f84_5990b4fb",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 27
+      },
+      "revId": "0f65e2fbbe78055c3c2852285b60d73d4f02a532",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
