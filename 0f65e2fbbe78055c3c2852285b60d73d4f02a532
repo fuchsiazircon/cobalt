@@ -128,6 +128,30 @@
       },
       "revId": "0f65e2fbbe78055c3c2852285b60d73d4f02a532",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30eb9f84_5990b4fb",
+        "filename": "build/config/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-04T23:05:02Z",
+      "side": 1,
+      "message": "Should add that information to the CL description.",
+      "parentUuid": "bdad8e30_f565f6a6",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 27
+      },
+      "revId": "0f65e2fbbe78055c3c2852285b60d73d4f02a532",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
