@@ -16,6 +16,46 @@
       "message": "😮",
       "revId": "0f65e2fbbe78055c3c2852285b60d73d4f02a532",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24503bdc_4a498c3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-04T22:33:45Z",
+      "side": 1,
+      "message": "You may want to try running an fx build with these changes to make sure it also succeeds after the removal of the no-conversion configs.",
+      "revId": "0f65e2fbbe78055c3c2852285b60d73d4f02a532",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32558e8e_5ba53343",
+        "filename": "build/config/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-04T22:33:45Z",
+      "side": 1,
+      "message": "Why the other flags? Is this the same as the fuchsia build?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 27
+      },
+      "revId": "0f65e2fbbe78055c3c2852285b60d73d4f02a532",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
