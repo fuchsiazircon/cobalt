@@ -27,7 +27,6 @@ source_set("private_index_decoding") {
 
   public_configs = [
     "$cobalt_root:cobalt_config",
-    "//build/config:Wno-conversion",
   ]
 }
 
@@ -44,6 +43,5 @@ source_set("private_index_decoding_test") {
 
   public_configs = [
     "$cobalt_root:cobalt_config",
-    "//build/config:Wno-conversion",
   ]
 }
