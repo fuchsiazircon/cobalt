@@ -104,6 +104,30 @@
       },
       "revId": "0f65e2fbbe78055c3c2852285b60d73d4f02a532",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdad8e30_f565f6a6",
+        "filename": "build/config/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-10-04T22:39:25Z",
+      "side": 1,
+      "message": "I\u0027m sorry, Zach is right, disregard my comment. I was thinking of something else.",
+      "parentUuid": "844f263d_5a65f1ef",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 27
+      },
+      "revId": "0f65e2fbbe78055c3c2852285b60d73d4f02a532",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
