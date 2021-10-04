@@ -56,6 +56,30 @@
       },
       "revId": "0f65e2fbbe78055c3c2852285b60d73d4f02a532",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2751abf8_b313521e",
+        "filename": "build/config/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2021-10-04T22:35:02Z",
+      "side": 1,
+      "message": "No, Fuchsia enforces -Wsign-conversion",
+      "parentUuid": "32558e8e_5ba53343",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 27
+      },
+      "revId": "0f65e2fbbe78055c3c2852285b60d73d4f02a532",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
