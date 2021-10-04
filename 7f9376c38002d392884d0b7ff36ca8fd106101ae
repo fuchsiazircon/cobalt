@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "440c8adf_c813a24c",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-04T18:32:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b3feca1_0512095a",
+      "range": {
+        "startLine": 97,
+        "startChar": 3,
+        "endLine": 97,
+        "endChar": 88
+      },
+      "revId": "7f9376c38002d392884d0b7ff36ca8fd106101ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4333fef6_3e0ff0d9",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-04T17:35:41Z",
       "side": 1,
       "message": "This information should also be in the protos. Can you update the proto file\u0027s comments for this field to indicate when it is appropriate to set it, and what should be used for the various report types?",
+      "range": {
+        "startLine": 138,
+        "startChar": 52,
+        "endLine": 138,
+        "endChar": 156
+      },
+      "revId": "7f9376c38002d392884d0b7ff36ca8fd106101ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3140b4b_3e1c239d",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-04T18:32:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4333fef6_3e0ff0d9",
       "range": {
         "startLine": 138,
         "startChar": 52,
