@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8f344f_846f9eb1",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-04T19:20:06Z",
+      "side": 1,
+      "message": "Add information here about which types should set this field, similar to other fields like local_aggregation_procedure are documented.\n\nAlso not clear from the comments above what to do for the Cobalt 1.0 types.",
+      "range": {
+        "startLine": 875,
+        "startChar": 31,
+        "endLine": 875,
+        "endChar": 55
+      },
+      "revId": "db3d7ae0b669f51181e379748760575e3a4e6397",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd8f7176_d84d849a",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-04T19:20:06Z",
+      "side": 1,
+      "message": "Perhaps something here about the default being type dependent.",
+      "range": {
+        "startLine": 880,
+        "startChar": 17,
+        "endLine": 880,
+        "endChar": 31
+      },
+      "revId": "db3d7ae0b669f51181e379748760575e3a4e6397",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b79f8c58_835d5976",
+        "filename": "src/registry/report_definition.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-04T19:20:06Z",
+      "side": 1,
+      "message": "Somewhere it needs to be documented the pitfalls of choosing REPORT_ALL for the UNIQUE_DEVICE report types. Something about the device counts no longer being summable across system profiles. Perhaps it should be documented here. The comments above seem to suggest that it is a good thing: \"REPORT_ALL may be useful in some cases\".",
+      "range": {
+        "startLine": 890,
+        "startChar": 2,
+        "endLine": 890,
+        "endChar": 12
+      },
+      "revId": "db3d7ae0b669f51181e379748760575e3a4e6397",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
