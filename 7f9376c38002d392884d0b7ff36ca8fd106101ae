@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3feca1_0512095a",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-04T17:35:41Z",
+      "side": 1,
+      "message": "This statement sounds like it\u0027s saying that the field must be set in the registry. I think we should be clear that the field should NOT be set in the registry, and instead get the default value (perhaps also a link to where that default value comes from).",
+      "range": {
+        "startLine": 97,
+        "startChar": 3,
+        "endLine": 97,
+        "endChar": 88
+      },
+      "revId": "7f9376c38002d392884d0b7ff36ca8fd106101ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4333fef6_3e0ff0d9",
+        "filename": "src/bin/config_parser/src/config_validator/report_definitions.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-04T17:35:41Z",
+      "side": 1,
+      "message": "This information should also be in the protos. Can you update the proto file\u0027s comments for this field to indicate when it is appropriate to set it, and what should be used for the various report types?",
+      "range": {
+        "startLine": 138,
+        "startChar": 52,
+        "endLine": 138,
+        "endChar": 156
+      },
+      "revId": "7f9376c38002d392884d0b7ff36ca8fd106101ae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
