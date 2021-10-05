@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d8f44a_2e7e9d94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-05T23:46:59Z",
+      "side": 1,
+      "message": "This is to make the diffs in https://fuchsia-review.googlesource.com/c/cobalt/+/590421 easier to read. This is a no-op.",
+      "revId": "7bca566fa127fc8b3ee0f710b177d4eb76c759c0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
