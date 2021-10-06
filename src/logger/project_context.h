@@ -177,6 +177,17 @@ class ContextFormatter<logger::MetricRef> {
   const logger::MetricRef& v_;
 };
 
+template <>
+class ContextFormatter<logger::ProjectContext> {
+ public:
+  explicit ContextFormatter(const logger::ProjectContext& v) : v_(v) {}
+  static std::string default_key() { return "Project"; }
+  void write_value(std::ostream& stream) { stream << v_.FullyQualifiedName(); }
+
+ private:
+  const logger::ProjectContext& v_;
+};
+
 }  // namespace cobalt::util
 
 #endif  // COBALT_SRC_LOGGER_PROJECT_CONTEXT_H_
