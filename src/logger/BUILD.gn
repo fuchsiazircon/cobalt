@@ -96,6 +96,7 @@ source_set("encoder") {
     "$cobalt_root/src/algorithms/rappor:rappor_encoder",
     "$cobalt_root/src/lib/util:datetime_util",
     "$cobalt_root/src/pb:metadata_builder",
+    "$cobalt_root/src/lib/util:status_builder",
   ]
   public_deps = [
     ":logger_interface",
