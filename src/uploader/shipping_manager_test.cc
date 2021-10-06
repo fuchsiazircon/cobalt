@@ -151,7 +151,7 @@ class ShippingManagerTest : public ::testing::Test {
     shipping_manager_->Start();
   }
 
-  ObservationStore::StoreStatus AddObservation(size_t num_bytes) {
+  util::Status AddObservation(size_t num_bytes) {
     auto retval = observation_store_.StoreObservation(CreateObservationMessage(num_bytes),
                                                       CreateObservationMetadata(), false);
     shipping_manager_->NotifyObservationsAdded();
@@ -190,7 +190,7 @@ TEST_F(ShippingManagerTest, ConstructAndDestruct) { Init(kMaxSeconds, kMaxSecond
 // succeeds.
 TEST_F(ShippingManagerTest, AddOneObservationAndDestruct) {
   Init(kMaxSeconds, kMaxSeconds);
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
 }
 
 // We construct a ShippingManager and add one Observation. While the ShippingManager is trying to
@@ -198,7 +198,7 @@ TEST_F(ShippingManagerTest, AddOneObservationAndDestruct) {
 TEST_F(ShippingManagerTest, DestructWhileSendingEnvelope) {
   for (int i = 0; i < 100; i++) {
     Init(std::chrono::seconds::zero(), std::chrono::seconds::zero());
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+    EXPECT_TRUE(AddObservation(40).ok());
     DestroyShippingManager();
 
     // Empty the ObservationStore so it doesn't fill up.
@@ -214,7 +214,7 @@ TEST_F(ShippingManagerTest, SendOne) {
   // zero for the minimum interval so the test doesn't have to wait.
   Init(kMaxSeconds, std::chrono::seconds::zero());
   // Add one Observation().
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
 
   // Confirm it has not been sent yet.
   CheckCallCount(0, 0);
@@ -240,7 +240,7 @@ TEST_F(ShippingManagerTest, DisallowUploading) {
   shipping_manager_->Disable(true);
 
   // Add one Observation().
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
 
   // Confirm it has not been sent yet.
   CheckCallCount(0, 0);
@@ -280,7 +280,7 @@ TEST_F(ShippingManagerTest, SendOneLoggedMetrics) {
   auto metrics = logger::InternalMetrics::NewWithLogger(&logger);
   shipping_manager_->ResetInternalMetrics(metrics.get());
 
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
   shipping_manager_->RequestSendSoon();
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
 
@@ -312,8 +312,8 @@ TEST_F(ShippingManagerTest, SendTwo) {
   // zero for the minimum interval so the test doesn't have to wait.
   Init(kMaxSeconds, std::chrono::seconds::zero());
 
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
+  EXPECT_TRUE(AddObservation(40).ok());
 
   CheckCallCount(0, 0);
 
@@ -339,8 +339,8 @@ TEST_F(ShippingManagerTest, SendTwoLoggedMetrics) {
   auto metrics = logger::InternalMetrics::NewWithLogger(&logger);
   shipping_manager_->ResetInternalMetrics(metrics.get());
 
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
+  EXPECT_TRUE(AddObservation(40).ok());
 
   CheckCallCount(0, 0);
   shipping_manager_->RequestSendSoon();
@@ -374,7 +374,7 @@ TEST_F(ShippingManagerTest, ObservationTooBig) {
   Init(kMaxSeconds, std::chrono::seconds::zero());
 
   // Add one observation that is too big.
-  EXPECT_EQ(ObservationStore::kObservationTooBig, AddObservation(60));
+  EXPECT_EQ(util::StatusCode::FAILED_PRECONDITION, AddObservation(60).error_code());
 }
 
 // Add multiple Observations and allow them to be sent on the regular
@@ -387,7 +387,7 @@ TEST_F(ShippingManagerTest, ScheduledSend) {
   // Add two Observations but do not invoke RequestSendSoon() and do
   // not add enough Observations to exceed envelope_send_threshold_size_.
   for (int i = 0; i < 2; i++) {
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+    EXPECT_TRUE(AddObservation(40).ok());
   }
   // Wait for the scheduled send
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
@@ -419,7 +419,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   // We can add 15 observations without the ObservationStore reporting that
   // it is almost full.
   for (int i = 0; i < 15; i++) {  // NOLINT readability-magic-numbers
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+    EXPECT_TRUE(AddObservation(40).ok());
     shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
   }
 
@@ -430,7 +430,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
 
   // The sixteenth Observation causes the ObservationStore to become almost
   // full and that causes the ShippingManager to attempt a send.
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
 
   shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
 
@@ -442,7 +442,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   // We can add 10 more Observations bringing the total to 26,
   // without the ObservationStore being full.
   for (int i = 0; i < 10; i++) {
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+    EXPECT_TRUE(AddObservation(40).ok());
   }
   shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
 
@@ -454,7 +454,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   EXPECT_EQ(util::UNKNOWN, shipping_manager_->last_send_status().error_code());
 
   // The 27th Observation will be rejected with kStoreFull.
-  EXPECT_EQ(ObservationStore::kStoreFull, AddObservation(40));
+  EXPECT_EQ(util::StatusCode::RESOURCE_EXHAUSTED, AddObservation(40).error_code());
 
   // Now configure the HttpClient to start succeeding,
   // and reset the counts.
@@ -479,7 +479,7 @@ TEST_F(ShippingManagerTest, ExceedMaxBytesTotal) {
   EXPECT_EQ(util::OK, shipping_manager_->last_send_status().error_code());
 
   // Now we can add a 27th Observation and send it.
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
   shipping_manager_->RequestSendSoon();
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
   CheckCallCount(7, 27);  // NOLINT readability-magic-numbers
@@ -511,7 +511,7 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   // between invocations of AddObservtion() the worker thread will complete
   // one execution of SendAllEnvelopes().
   for (int i = 0; i < 15; i++) {  // NOLINT readability-magic-numbers
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+    EXPECT_TRUE(AddObservation(40).ok());
     if (i < 15) {  // NOLINT readability-magic-numbers
       // After having added 15 observations we have exceeded the
       // ObservationStore's almost_full_threshold_ and this means that each
@@ -556,7 +556,7 @@ TEST_F(ShippingManagerTest, TotalBytesSendThreshold) {
   // Now we send the 16th Observattion. But notice that we do *not* invoke
   // RequestSendSoon() this time. So the reason the Observations get sent
   // now is because we are exceeding total_bytes_send_threshold_.
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
 
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
 
@@ -591,7 +591,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
 
   // Add an Observation, invoke RequestSendSoon() with a callback.
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(31));
+  EXPECT_TRUE(AddObservation(31).ok());
   shipping_manager_->RequestSendSoon(
       [&captured_success_arg](bool success) { captured_success_arg = success; });
   shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
@@ -628,7 +628,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
 
   // Invoke RequestSendSoon without a callback just so that there is an
   // Observation cached in the inner EnvelopeMaker.
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(31));
+  EXPECT_TRUE(AddObservation(31).ok());
   shipping_manager_->RequestSendSoon();
   shipping_manager_->WaitUntilWorkerWaiting(kMaxSeconds);
   CheckCallCount(7, 7);  // NOLINT readability-magic-numbers
@@ -642,7 +642,7 @@ TEST_F(ShippingManagerTest, RequestSendSoonWithCallback) {
   }
 
   // Add an Observation, invoke RequestSendSoon() with a callback.
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(31));
+  EXPECT_TRUE(AddObservation(31).ok());
   shipping_manager_->RequestSendSoon(
       [&captured_success_arg](bool success) { captured_success_arg = success; });
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
@@ -661,7 +661,7 @@ TEST_F(ShippingManagerTest, NoDelayWhenDeviceStateIdle) {
   // We set both schedule_interval_ and min_interval_ to zero so the test
   // does not have to wait.
   Init(std::chrono::seconds::zero(), std::chrono::seconds::zero(), std::move(listener));
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
 
   // Wait for the scheduled send
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
@@ -677,7 +677,7 @@ TEST_F(ShippingManagerTest, NoDelayWhenDeviceStateUnknown) {
   // We set both schedule_interval_ and min_interval_ to zero so the test
   // does not have to wait.
   Init(std::chrono::seconds::zero(), std::chrono::seconds::zero(), std::move(listener));
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
 
   // Wait for the scheduled send
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
@@ -701,7 +701,7 @@ TEST_F(ShippingManagerTest, DelaysUntilDeviceStateIdle) {
   {
     std::unique_lock<std::mutex> lock(http_client_->mutex);
 
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+    EXPECT_TRUE(AddObservation(40).ok());
     shipping_manager_->WaitUntilWorkerWaitingIdleDevice(kMaxSeconds);
 
     EXPECT_EQ(1u, shipping_manager_->num_delayed_sends());
@@ -731,7 +731,7 @@ TEST_F(ShippingManagerTest, DelaysUntilDeviceStateUnknown) {
   {
     std::unique_lock<std::mutex> lock(http_client_->mutex);
 
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+    EXPECT_TRUE(AddObservation(40).ok());
     shipping_manager_->WaitUntilWorkerWaitingIdleDevice(kMaxSeconds);
 
     EXPECT_EQ(1u, shipping_manager_->num_delayed_sends());
@@ -753,7 +753,7 @@ TEST_F(ShippingManagerTest, DelaysOnceAtMost) {
   // We set both schedule_interval_ and min_interval_ to zero so the test
   // does not have to wait.
   Init(std::chrono::seconds::zero(), std::chrono::seconds::zero(), std::move(listener));
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
 
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
 
@@ -769,7 +769,7 @@ TEST_F(ShippingManagerTest, DestructWhileWaitingForIdleDevice) {
   // We set both schedule_interval_ and min_interval_ to zero so the test
   // does not have to wait.
   Init(std::chrono::seconds::zero(), std::chrono::seconds::zero(), std::move(listener));
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
   shipping_manager_->WaitUntilWorkerWaitingIdleDevice(kMaxSeconds);
 }
 
@@ -798,7 +798,7 @@ class LocalShippingManagerTest : public ::testing::Test {
     shipping_manager_->Start();
   }
 
-  ObservationStore::StoreStatus AddObservation(size_t num_bytes) {
+  util::Status AddObservation(size_t num_bytes) {
     auto retval = observation_store_.StoreObservation(CreateObservationMessage(num_bytes),
                                                       CreateObservationMetadata(), false);
     shipping_manager_->NotifyObservationsAdded();
@@ -836,7 +836,7 @@ TEST_F(LocalShippingManagerTest, ScheduledSave) {
   // Add two Observations but do not invoke RequestSendSoon() and do
   // not add enough Observations to exceed envelope_send_threshold_size_.
   for (int i = 0; i < 2; i++) {
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+    EXPECT_TRUE(AddObservation(40).ok());
   }
   // Wait for the save to disk.
   shipping_manager_->WaitUntilIdle(kMaxSeconds);
