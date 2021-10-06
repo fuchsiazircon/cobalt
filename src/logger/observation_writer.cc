@@ -23,19 +23,18 @@ void ObservationWriter::AddRandomId(Observation* observation) const {
   random_.RandomString(observation->mutable_random_id());
 }
 
-Status ObservationWriter::WriteObservation(const std::unique_ptr<Observation>& observation,
-                                           std::unique_ptr<ObservationMetadata> metadata,
-                                           bool is_contribution) const {
+util::Status ObservationWriter::WriteObservation(const std::unique_ptr<Observation>& observation,
+                                                 std::unique_ptr<ObservationMetadata> metadata,
+                                                 bool is_contribution) const {
   TRACE_DURATION("cobalt_core", "ObservationWriter::WriteObservation");
 
   AddRandomId(observation.get());
 
-  ObservationStore::StoreStatus store_status;
+  util::Status store_status;
   if (observation_encrypter_) {
     auto encrypted_observation = std::make_unique<EncryptedMessage>();
     if (!observation_encrypter_->Encrypt(*observation, encrypted_observation.get())) {
-      LOG(ERROR) << "Encryption of an Observation failed.";
-      return kOther;
+      return util::Status(util::StatusCode::INTERNAL, "Encryption of an Observation failed.");
     }
     store_status = observation_store_->StoreObservation(std::move(encrypted_observation),
                                                         std::move(metadata), is_contribution);
@@ -44,15 +43,16 @@ Status ObservationWriter::WriteObservation(const std::unique_ptr<Observation>& o
     store_status = observation_store_->StoreObservation(std::make_unique<Observation>(*observation),
                                                         std::move(metadata), is_contribution);
   }
-  if (store_status != ObservationStoreWriterInterface::kOk) {
-    LOG_FIRST_N(ERROR, 10) << "ObservationStore::StoreObservation() failed with status "
-                           << store_status;
-    return kOther;
+  if (!store_status.ok()) {
+    return util::Status(
+        store_status.error_code(),
+        "ObservationStore::StoreObservation() failed with status " + store_status.error_message(),
+        store_status.error_details());
   }
   if (update_recipient_) {
     update_recipient_->NotifyObservationsAdded();
   }
-  return kOK;
+  return util::Status::OK;
 }
 
 }  // namespace cobalt::logger
