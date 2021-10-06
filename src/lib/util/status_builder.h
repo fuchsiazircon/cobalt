@@ -131,7 +131,14 @@ class [[nodiscard]] StatusBuilder {
     if (error_details_.tellp() != std::streampos(0)) {
       error_details_ << ", ";
     }
-    error_details_ << key << "=" << value;
+    error_details_ << key << "=";
+    if constexpr (!std::is_abstract<StatusValueFormatter<V>>::value) {
+      // With a non-abstract implementation of StatusValueFormatter, we should use that.
+      StatusValueFormatter<V>(value).write(error_details_);
+    } else {
+      // Otherwise use the default ostream formatter.
+      error_details_ << value;
+    }
     return *this;
   }
   // "Owned" (rvalue) version of WithContext that doesn't convert the StatusBuilder into a reference
@@ -154,16 +161,16 @@ class [[nodiscard]] StatusBuilder {
   }
 
   template <typename P>
-  using DoesNotImplementContextProvider =
-      typename std::enable_if<!std::is_base_of<ContextProvider, P>::value>::type;
+  using HasContextExtractor =
+      typename std::enable_if<!std::is_abstract<ContextExtractor<P, StatusBuilder>>::value>::type;
 
-  template <typename P, typename = DoesNotImplementContextProvider<P>>
+  template <typename P, typename = HasContextExtractor<P>>
   inline StatusBuilder& WithContext(const P& p) & {
     ContextExtractor<P, StatusBuilder> extractor(p);
     extractor.ExtractContext(*this);
     return *this;
   }
-  template <typename P, typename = DoesNotImplementContextProvider<P>>
+  template <typename P, typename = HasContextExtractor<P>>
   inline StatusBuilder&& WithContext(const P& p) && {
     return std::move(WithContext(p));
   }

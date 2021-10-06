@@ -55,7 +55,11 @@ class EventRecord : public util::StatusBuilder::ContextProvider {
   }
 
   void AddContext(util::StatusBuilder& builder) const override {
-    builder.WithContext("Metric", this->FullMetricName());
+    if (metric_) {
+      builder.WithContext("Metric", FullMetricName());
+    } else {
+      builder.WithContext("Project", project_context_->FullyQualifiedName());
+    }
   }
 
  private:
