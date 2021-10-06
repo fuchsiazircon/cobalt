@@ -1480,7 +1480,7 @@ TEST_F(EventLoggersAddEventTest, EventCountPerDeviceHistogramNoImmediateObservat
   auto event_logger = GetEventLoggerForMetricType(MetricDefinition::EVENT_COUNT);
   auto result = MaybeEncodeImmediateObservation(event_logger.get(), report, event_record.get());
 
-  EXPECT_EQ(kOK, result.status);
+  EXPECT_EQ(util::StatusCode::OK, result.status.error_code());
   EXPECT_EQ(nullptr, result.observation);
   EXPECT_EQ(nullptr, result.metadata);
   EXPECT_EQ(0, event_aggregator_mgr_->NumPerDeviceNumericAggregatesInStore());
@@ -1510,7 +1510,7 @@ TEST_F(EventLoggersAddEventTest, ElapsedTimePerDeviceHistogramNoImmediateObserva
   auto event_logger = GetEventLoggerForMetricType(MetricDefinition::ELAPSED_TIME);
   auto result = MaybeEncodeImmediateObservation(event_logger.get(), report, event_record.get());
 
-  EXPECT_EQ(kOK, result.status);
+  EXPECT_EQ(util::StatusCode::OK, result.status.error_code());
   EXPECT_EQ(nullptr, result.observation);
   EXPECT_EQ(nullptr, result.metadata);
   EXPECT_EQ(0, event_aggregator_mgr_->NumPerDeviceNumericAggregatesInStore());
@@ -1540,7 +1540,7 @@ TEST_F(EventLoggersAddEventTest, FrameRatePerDeviceHistogramNoImmediateObservati
   auto event_logger = GetEventLoggerForMetricType(MetricDefinition::FRAME_RATE);
   auto result = MaybeEncodeImmediateObservation(event_logger.get(), report, event_record.get());
 
-  EXPECT_EQ(kOK, result.status);
+  EXPECT_EQ(util::StatusCode::OK, result.status.error_code());
   EXPECT_EQ(nullptr, result.observation);
   EXPECT_EQ(nullptr, result.metadata);
   EXPECT_EQ(0, event_aggregator_mgr_->NumPerDeviceNumericAggregatesInStore());
@@ -1570,7 +1570,7 @@ TEST_F(EventLoggersAddEventTest, MemoryUsagePerDeviceHistogramNoImmediateObserva
   auto event_logger = GetEventLoggerForMetricType(MetricDefinition::MEMORY_USAGE);
   auto result = MaybeEncodeImmediateObservation(event_logger.get(), report, event_record.get());
 
-  EXPECT_EQ(kOK, result.status);
+  EXPECT_EQ(util::StatusCode::OK, result.status.error_code());
   EXPECT_EQ(nullptr, result.observation);
   EXPECT_EQ(nullptr, result.metadata);
   EXPECT_EQ(0, event_aggregator_mgr_->NumPerDeviceNumericAggregatesInStore());
