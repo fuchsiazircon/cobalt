@@ -686,8 +686,8 @@ Status AggregateStore::GenerateSingleUniqueActivesObservation(
     uint32_t event_code, const OnDeviceAggregationWindow& window, bool was_active) const {
   auto encoder_result = encoder_->EncodeUniqueActivesObservation(metric_ref, report, obs_day_index,
                                                                  event_code, was_active, window);
-  if (encoder_result.status != kOK) {
-    return encoder_result.status;
+  if (!encoder_result.status.ok()) {
+    return logger::StatusFromUtilStatus(encoder_result.status);
   }
   if (encoder_result.observation == nullptr || encoder_result.metadata == nullptr) {
     LOG(ERROR) << "Failed to encode UniqueActivesObservation";
@@ -862,8 +862,8 @@ Status AggregateStore::GenerateSinglePerDeviceNumericObservation(
   Encoder::Result encoder_result =
       encoder_->EncodePerDeviceNumericObservation(metric_ref, report, obs_day_index, component,
                                                   UnpackEventCodesProto(event_code), value, window);
-  if (encoder_result.status != kOK) {
-    return encoder_result.status;
+  if (!encoder_result.status.ok()) {
+    return logger::StatusFromUtilStatus(encoder_result.status);
   }
   if (encoder_result.observation == nullptr || encoder_result.metadata == nullptr) {
     LOG(ERROR) << "Failed to encode PerDeviceNumericObservation";
@@ -886,8 +886,8 @@ Status AggregateStore::GenerateSinglePerDeviceHistogramObservation(
       metric_ref, report, obs_day_index, component, UnpackEventCodesProto(event_code), value,
       window);
 
-  if (encoder_result.status != kOK) {
-    return encoder_result.status;
+  if (!encoder_result.status.ok()) {
+    return logger::StatusFromUtilStatus(encoder_result.status);
   }
   if (encoder_result.observation == nullptr || encoder_result.metadata == nullptr) {
     LOG(ERROR) << "Failed to encode PerDeviceNumericObservation";
@@ -907,8 +907,8 @@ Status AggregateStore::GenerateSingleReportParticipationObservation(const Metric
                                                                     uint32_t obs_day_index) const {
   auto encoder_result =
       encoder_->EncodeReportParticipationObservation(metric_ref, report, obs_day_index);
-  if (encoder_result.status != kOK) {
-    return encoder_result.status;
+  if (!encoder_result.status.ok()) {
+    return logger::StatusFromUtilStatus(encoder_result.status);
   }
   if (encoder_result.observation == nullptr || encoder_result.metadata == nullptr) {
     LOG(ERROR) << "Failed to encode ReportParticipationObservation";
