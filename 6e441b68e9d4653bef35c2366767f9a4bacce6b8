@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a039b6c7_43d1cf90",
+        "filename": "cobalt.ensure",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-06T21:16:41Z",
+      "side": 0,
+      "message": "Is this no longer needed? Perhaps mention in the CL description why it is being removed.",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 12
+      },
+      "revId": "6e441b68e9d4653bef35c2366767f9a4bacce6b8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
