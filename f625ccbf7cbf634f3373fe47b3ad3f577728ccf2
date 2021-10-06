@@ -48,6 +48,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0746b65_c0010627",
+        "filename": "cobalt.ensure",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-06T23:17:09Z",
+      "side": 1,
+      "message": "There\u0027s also the issue of sync_with_fuchsia being pretty slow to run, since it needs to check out the fuchsia repo, so even then I don\u0027t think it should be part of setup.sh",
+      "parentUuid": "ad396e97_c9c0a192",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 29
+      },
+      "revId": "f625ccbf7cbf634f3373fe47b3ad3f577728ccf2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b65788bd_f7a3925c",
