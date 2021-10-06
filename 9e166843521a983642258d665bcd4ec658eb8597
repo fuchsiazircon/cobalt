@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8343fd_f0b2ccd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-06T22:11:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure that adding 99 TODOs to the code to disable these is the best solution. Unless you\u0027re planning to address them yourself sometime soon, most of these look like instances that we will never fix.\n\nOther possible solutions:\n1. keep the check disabled\n2. move the check to a warning instead of an error, and remove TODOs\n3. perhaps with a larger minimum length, the number of errors becomes smaller and we can address these worst offenders: https://clang.llvm.org/extra/clang-tidy/checks/bugprone-easily-swappable-parameters.html#cmdoption-arg-minimumlength",
+      "revId": "9e166843521a983642258d665bcd4ec658eb8597",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
