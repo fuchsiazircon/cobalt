@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d92cdf79_49b9d8a8",
+        "filename": "cobalt.ensure",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-06T21:43:52Z",
+      "side": 1,
+      "message": "Any chance this could be generated automatically at run time, instead of having to check in the generated version? Perhaps setup.sh could be responsible for this generation, before it calls cipd.",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 29
+      },
+      "revId": "f625ccbf7cbf634f3373fe47b3ad3f577728ccf2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65788bd_f7a3925c",
+        "filename": "cobaltb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-06T21:43:52Z",
+      "side": 1,
+      "message": "Unlike the other things this command does, I think syncing the prebuilts will not have any effect until cipd is called again (as it is in setup.sh). Should running sync_with_fuchsia also include a call to cipd, either directly or via calling setup.sh?",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 22
+      },
+      "revId": "f625ccbf7cbf634f3373fe47b3ad3f577728ccf2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9de2948_5036286b",
+        "filename": "tools/cobalt.ensure.exceptions",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-06T21:43:52Z",
+      "side": 1,
+      "message": "Perhaps file a bug for this and add a TODO here? I think anything needed in this exceptions file should be tracked as a bug.",
+      "range": {
+        "startLine": 7,
+        "startChar": 2,
+        "endLine": 7,
+        "endChar": 79
+      },
+      "revId": "f625ccbf7cbf634f3373fe47b3ad3f577728ccf2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c3e184a_764018c2",
+        "filename": "tools/cobalt.ensure.exceptions",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-06T21:43:52Z",
+      "side": 1,
+      "message": "Why is this exception needed?",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "f625ccbf7cbf634f3373fe47b3ad3f577728ccf2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
