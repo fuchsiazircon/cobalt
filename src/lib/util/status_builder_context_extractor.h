@@ -8,7 +8,6 @@
 #include "src/registry/report_definition.pb.h"
 
 namespace cobalt::util {
-
 // ContextExtractor is used for types that cannot (for whatever reason) implement
 // StatusBuilder::ContextProvider.
 template <typename T, typename B>
