@@ -17,18 +17,15 @@
 namespace cobalt::local_aggregation {
 
 using logger::EventRecord;
-using logger::kInvalidArguments;
-using logger::kOK;
 using logger::ProjectContext;
-using logger::Status;
 
 EventAggregator::EventAggregator(AggregateStore* aggregate_store)
     : aggregate_store_(aggregate_store) {}
 
 // TODO(pesk): update the EventAggregator's view of a Metric
 // or ReportDefinition when appropriate.
-Status EventAggregator::UpdateAggregationConfigs(const ProjectContext& project_context) {
-  Status status;
+util::Status EventAggregator::UpdateAggregationConfigs(const ProjectContext& project_context) {
+  util::Status status;
   for (const auto& metric : project_context.metrics()) {
     switch (metric.metric_type()) {
       case MetricDefinition::EVENT_OCCURRED: {
@@ -36,7 +33,7 @@ Status EventAggregator::UpdateAggregationConfigs(const ProjectContext& project_c
           switch (report.report_type()) {
             case ReportDefinition::UNIQUE_N_DAY_ACTIVES: {
               status = aggregate_store_->MaybeInsertReportConfig(project_context, metric, report);
-              if (status != kOK) {
+              if (!status.ok()) {
                 return status;
               }
             } break;
@@ -54,7 +51,7 @@ Status EventAggregator::UpdateAggregationConfigs(const ProjectContext& project_c
             case ReportDefinition::PER_DEVICE_NUMERIC_STATS:
             case ReportDefinition::PER_DEVICE_HISTOGRAM: {
               status = aggregate_store_->MaybeInsertReportConfig(project_context, metric, report);
-              if (status != kOK) {
+              if (!status.ok()) {
                 return status;
               }
             } break;
@@ -67,7 +64,7 @@ Status EventAggregator::UpdateAggregationConfigs(const ProjectContext& project_c
         continue;
     }
   }
-  return kOK;
+  return util::Status::OK;
 }
 
 // Helper functions for the Log*Event() methods.
@@ -86,10 +83,13 @@ bool ValidateEventType(Event::TypeCase expected_event_type, const Event& event) 
 
 }  // namespace
 
-Status EventAggregator::AddUniqueActivesEvent(uint32_t report_id, const EventRecord& event_record) {
+util::Status EventAggregator::AddUniqueActivesEvent(uint32_t report_id,
+                                                    const EventRecord& event_record) {
   Event* event = event_record.event();
   if (!ValidateEventType(Event::kEventOccurredEvent, *event)) {
-    return kInvalidArguments;
+    return util::Status(util::StatusCode::INVALID_ARGUMENT, "Failed to validate arguments")
+        .WithContext("ReportId", report_id)
+        .WithContext("Metric", event_record.FullMetricName());
   }
   const MetricDefinition* metric = event_record.metric();
   return aggregate_store_->SetActive(metric->customer_id(), metric->project_id(), metric->id(),
@@ -97,10 +97,13 @@ Status EventAggregator::AddUniqueActivesEvent(uint32_t report_id, const EventRec
                                      event->day_index());
 }
 
-Status EventAggregator::AddEventCountEvent(uint32_t report_id, const EventRecord& event_record) {
+util::Status EventAggregator::AddEventCountEvent(uint32_t report_id,
+                                                 const EventRecord& event_record) {
   Event* event = event_record.event();
   if (!ValidateEventType(Event::kEventCountEvent, *event)) {
-    return kInvalidArguments;
+    return util::Status(util::StatusCode::INVALID_ARGUMENT, "Failed to validate arguments")
+        .WithContext("ReportId", report_id)
+        .WithContext("Metric", event_record.FullMetricName());
   }
 
   const MetricDefinition* metric = event_record.metric();
@@ -112,10 +115,13 @@ Status EventAggregator::AddEventCountEvent(uint32_t report_id, const EventRecord
       event->day_index(), event_count_event.count());
 }
 
-Status EventAggregator::AddElapsedTimeEvent(uint32_t report_id, const EventRecord& event_record) {
+util::Status EventAggregator::AddElapsedTimeEvent(uint32_t report_id,
+                                                  const EventRecord& event_record) {
   Event* event = event_record.event();
   if (!ValidateEventType(Event::kElapsedTimeEvent, *event)) {
-    return kInvalidArguments;
+    return util::Status(util::StatusCode::INVALID_ARGUMENT, "Failed to validate arguments")
+        .WithContext("ReportId", report_id)
+        .WithContext("Metric", event_record.FullMetricName());
   }
 
   const MetricDefinition* metric = event_record.metric();
@@ -127,10 +133,13 @@ Status EventAggregator::AddElapsedTimeEvent(uint32_t report_id, const EventRecor
       event->day_index(), elapsed_time_event.elapsed_micros());
 }
 
-Status EventAggregator::AddFrameRateEvent(uint32_t report_id, const EventRecord& event_record) {
+util::Status EventAggregator::AddFrameRateEvent(uint32_t report_id,
+                                                const EventRecord& event_record) {
   Event* event = event_record.event();
   if (!ValidateEventType(Event::kFrameRateEvent, *event)) {
-    return kInvalidArguments;
+    return util::Status(util::StatusCode::INVALID_ARGUMENT, "Failed to validate arguments")
+        .WithContext("ReportId", report_id)
+        .WithContext("Metric", event_record.FullMetricName());
   }
   const MetricDefinition* metric = event_record.metric();
   const FrameRateEvent& frame_rate_event = event->frame_rate_event();
@@ -141,10 +150,13 @@ Status EventAggregator::AddFrameRateEvent(uint32_t report_id, const EventRecord&
       event->day_index(), frame_rate_event.frames_per_1000_seconds());
 }
 
-Status EventAggregator::AddMemoryUsageEvent(uint32_t report_id, const EventRecord& event_record) {
+util::Status EventAggregator::AddMemoryUsageEvent(uint32_t report_id,
+                                                  const EventRecord& event_record) {
   Event* event = event_record.event();
   if (!ValidateEventType(Event::kMemoryUsageEvent, *event)) {
-    return kInvalidArguments;
+    return util::Status(util::StatusCode::INVALID_ARGUMENT, "Failed to validate arguments")
+        .WithContext("ReportId", report_id)
+        .WithContext("Metric", event_record.FullMetricName());
   }
 
   const MetricDefinition* metric = event_record.metric();
