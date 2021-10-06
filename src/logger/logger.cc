@@ -80,7 +80,7 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
   }
   // If we were passed an internal Logger then we are not an internal Logger.
   is_internal_logger_ = !internal_metrics;
-  if (event_aggregator_->UpdateAggregationConfigs(*project_context_) != kOK) {
+  if (!event_aggregator_->UpdateAggregationConfigs(*project_context_).ok()) {
     LOG(ERROR) << "Failed to provide aggregation configurations to the "
                   "EventAggregator.";
   }
