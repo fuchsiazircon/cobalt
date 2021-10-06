@@ -22,6 +22,30 @@
       },
       "revId": "5060e7ee941c8b0942528b2263f3603f7bd93bd8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf62a2f_b5e685ca",
+        "filename": "cobaltb.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-06T23:32:41Z",
+      "side": 1,
+      "message": "sync_with_fuchsia automatically checks out new versions of the submodules. We explicitly do not want the \u0027git submodule *\u0027 commands to be run here, since if \u0027make_commit\u003dFalse\u0027, the changes made by sync_with_fuchsia will be clobbered.",
+      "parentUuid": "227c9997_eec721c9",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 12
+      },
+      "revId": "5060e7ee941c8b0942528b2263f3603f7bd93bd8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
