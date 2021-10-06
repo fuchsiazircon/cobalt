@@ -43,29 +43,6 @@ bool HashComponentNameIfNotEmpty(const std::string& component, std::string* hash
   return cobalt::crypto::hash::Hash(component, hash_out);
 }
 
-// Translates a rappor::Status |status| into a logger::Status and prints a debug
-// message if |status| is not kOK.
-Status TranslateBasicRapporEncoderStatus(MetricRef metric, const ReportDefinition* report,
-                                         const util::Status& status) {
-  switch (status.error_code()) {
-    case util::StatusCode::OK:
-      return kOK;
-    case util::StatusCode::OUT_OF_RANGE:
-      LOG(ERROR) << "BasicRapporEncoder returned OUT_OF_RANGE for: Report " << report->report_name()
-                 << " for metric " << metric.metric_name() << " in project "
-                 << metric.ProjectDebugString() << ".";
-      return kInvalidConfig;
-    case util::StatusCode::INVALID_ARGUMENT:
-      LOG(ERROR) << "BasicRapporEncoder returned INVALID_ARGUMENT for: Report "
-                 << report->report_name() << " for metric " << metric.metric_name()
-                 << " in project " << metric.ProjectDebugString() << ".";
-      return kInvalidArguments;
-    default:
-      LOG(ERROR) << "Saw unexpected error " << status.error_code() << " " << status.error_message();
-      return kOther;
-  }
-}
-
 }  // namespace
 
 Encoder::Encoder(ClientSecret client_secret, MetadataBuilder* metadata_builder)
@@ -93,8 +70,11 @@ Encoder::Result Encoder::EncodeBasicRapporObservation(
   BasicRapporEncoder basic_rappor_encoder(basic_rappor_config, client_secret_);
   ValuePart index_value;
   index_value.set_index_value(value_index);
-  result.status = TranslateBasicRapporEncoderStatus(
-      metric, report, basic_rappor_encoder.Encode(index_value, basic_rappor_observation));
+  result.status = basic_rappor_encoder.Encode(index_value, basic_rappor_observation)
+                      .WithContext("Report", report->report_name())
+                      .WithContext("Metric", metric.metric_name())
+                      .WithContext("Project", metric.ProjectDebugString());
+  LOG(ERROR) << result.status;
   return result;
 }
 
@@ -107,10 +87,12 @@ Encoder::Result Encoder::EncodeIntegerEventObservation(
   integer_event_observation->set_event_code(config::PackEventCodes(event_codes));
   if (!HashComponentNameIfNotEmpty(component,
                                    integer_event_observation->mutable_component_name_hash())) {
-    LOG(ERROR) << "Hashing the component name failed for: Report " << report->report_name()
-               << " for metric " << metric.metric_name() << " in project "
-               << metric.ProjectDebugString() << ".";
-    result.status = kOther;
+    std::stringstream err;
+    err << "Hashing the component name failed for: Report " << report->report_name()
+        << " for metric " << metric.metric_name() << " in project " << metric.ProjectDebugString()
+        << ".";
+    LOG(ERROR) << err.str();
+    result.status = util::Status(util::StatusCode::INTERNAL, err.str());
   }
   integer_event_observation->set_value(value);
   return result;
@@ -128,10 +110,12 @@ Encoder::Result Encoder::EncodeHistogramObservation(MetricRef metric,
   histogram_observation->set_event_code(config::PackEventCodes(event_codes));
   if (!HashComponentNameIfNotEmpty(component,
                                    histogram_observation->mutable_component_name_hash())) {
-    LOG(ERROR) << "Hashing the component name failed for: Report " << report->report_name()
-               << " for metric " << metric.metric_name() << " in project "
-               << metric.ProjectDebugString() << ".";
-    result.status = kOther;
+    std::stringstream err;
+    err << "Hashing the component name failed for: Report " << report->report_name()
+        << " for metric " << metric.metric_name() << " in project " << metric.ProjectDebugString()
+        << ".";
+    LOG(ERROR) << err.str();
+    result.status = util::Status(util::StatusCode::INTERNAL, err.str());
   }
   histogram_observation->mutable_buckets()->Swap(histogram.get());
   return result;
@@ -170,7 +154,7 @@ Encoder::Result Encoder::EncodeUniqueActivesObservation(
     // Encode a single 0 bit
     basic_rappor_result = EncodeNullBasicRapporObservation(metric, report, day_index, 1u);
   }
-  if (basic_rappor_result.status != kOK) {
+  if (!basic_rappor_result.status.ok()) {
     result.status = basic_rappor_result.status;
     return result;
   }
@@ -207,17 +191,21 @@ Encoder::Result Encoder::EncodePerDeviceHistogramObservation(
   histogram_observation->set_event_code(config::PackEventCodes(event_codes));
   if (!HashComponentNameIfNotEmpty(component,
                                    histogram_observation->mutable_component_name_hash())) {
-    LOG(ERROR) << "Hashing the component name failed for: Report " << report->report_name()
-               << " for metric " << metric.metric_name() << " in project "
-               << metric.ProjectDebugString() << ".";
-    result.status = kOther;
+    result.status = util::Status(util::StatusCode::INTERNAL, "Hashing the component name failed")
+                        .WithContext("Report", report->report_name())
+                        .WithContext("Metric", metric.metric_name())
+                        .WithContext("Project", metric.ProjectDebugString());
+    LOG(ERROR) << result.status;
+    return result;
   }
 
   auto integer_bucket_config = IntegerBucketConfig::CreateFromProto(report->int_buckets());
   if (integer_bucket_config == nullptr) {
-    LOG(ERROR) << "Invalid IntBucketConfig for: Report " << report->report_name() << " for metric "
-               << metric.metric_name() << " in project " << metric.ProjectDebugString() << ".";
-    result.status = kOther;
+    std::stringstream err;
+    err << "Invalid IntBucketConfig for: Report " << report->report_name() << " for metric "
+        << metric.metric_name() << " in project " << metric.ProjectDebugString() << ".";
+    LOG(ERROR) << err.str();
+    result.status = util::Status(util::StatusCode::INVALID_ARGUMENT, err.str());
     return result;
   }
   HistogramBucket* bucket = histogram_observation->add_buckets();
@@ -338,8 +326,11 @@ Encoder::Result Encoder::EncodeNullBasicRapporObservation(
   // TODO(rudominer) Stop copying the client_secret_ on each Encode*()
   // operation.
   BasicRapporEncoder basic_rappor_encoder(basic_rappor_config, client_secret_);
-  result.status = TranslateBasicRapporEncoderStatus(
-      metric, report, basic_rappor_encoder.EncodeNullObservation(basic_rappor_observation));
+  result.status = basic_rappor_encoder.EncodeNullObservation(basic_rappor_observation)
+                      .WithContext("Report", report->report_name())
+                      .WithContext("Metric", metric.metric_name())
+                      .WithContext("Project", metric.ProjectDebugString());
+  LOG(ERROR) << result.status;
   return result;
 }
 
@@ -347,7 +338,7 @@ Encoder::Result Encoder::NewObservationWithMetadata(MetricRef metric,
                                                     const ReportDefinition* report,
                                                     uint32_t day_index) const {
   Result result;
-  result.status = kOK;
+  result.status = util::Status::OK;
   result.observation = std::make_unique<Observation>();
   // MetadataBuilder::Build should always return a valid metadata for Cobalt 1.0 metrics.
   result.metadata =
