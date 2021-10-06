@@ -9,6 +9,7 @@
 
 #include "src/lib/util/status.h"
 #include "src/lib/util/status_codes.h"
+#include "src/pb/event.pb.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
 
@@ -251,6 +252,47 @@ class ContextFormatter<MetricDefinition> {
 
 PB_ENUM_FORMATTER(ReportDefinition::ReportType);
 PB_ENUM_FORMATTER(ReportDefinition::OnDeviceAggregationType);
+
+#undef PB_ENUM_FORMATTER
+
+template <>
+class ContextFormatter<Event::TypeCase> {
+ public:
+  explicit ContextFormatter(const Event::TypeCase& v) : v_(v) {}
+  static std::string default_key() { return "Event::TypeCase"; }
+  std::string v() {
+    switch (v_) {
+      case Event::kEventOccurredEvent:
+        return "EVENT_OCCURRED";
+      case Event::kEventCountEvent:
+        return "EVENT_COUNT";
+      case Event::kElapsedTimeEvent:
+        return "ELAPSED_TIME";
+      case Event::kFrameRateEvent:
+        return "FRAME_RATE";
+      case Event::kMemoryUsageEvent:
+        return "MEMORY_USAGE";
+      case Event::kIntHistogramEvent:
+        return "INT_HISTOGRAM";
+      case Event::kOccurrenceEvent:
+        return "OCCURRENCE";
+      case Event::kIntegerEvent:
+        return "INTEGER";
+      case Event::kIntegerHistogramEvent:
+        return "INTEGER_HISTOGRAM";
+      case Event::kStringEvent:
+        return "STRING";
+      case Event::kCustomEvent:
+        return "CUSTOM";
+      default:
+        return "UNKNOWN_CASE";
+    }
+  }
+  void write_value(std::ostream& stream) { stream << v(); }
+
+ private:
+  const Event::TypeCase& v_;
+};
 
 }  // namespace cobalt::util
 

@@ -73,8 +73,19 @@ template <>
 class ContextFormatter<logger::EventRecord> {
  public:
   explicit ContextFormatter(const logger::EventRecord& v) : v_(v) {}
-  static std::string default_key() { return "Metric"; }
-  void write_value(std::ostream& stream) { stream << v_.FullMetricName(); }
+  std::string default_key() {
+    if (v_.metric()) {
+      return "Metric";
+    }
+    return "Project";
+  }
+  void write_value(std::ostream& stream) {
+    if (v_.metric()) {
+      stream << v_.FullMetricName();
+    } else {
+      stream << v_.project_context()->FullyQualifiedName();
+    }
+  }
 
  private:
   const logger::EventRecord& v_;
