@@ -9,6 +9,7 @@
 
 #include "src/lib/util/status.h"
 #include "src/lib/util/status_codes.h"
+#include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
 
 namespace cobalt::util {
@@ -224,6 +225,32 @@ class ContextFormatter<ReportDefinition> {
  private:
   const ReportDefinition& v_;
 };
+
+template <>
+class ContextFormatter<MetricDefinition> {
+ public:
+  explicit ContextFormatter(const MetricDefinition& v) : v_(v) {}
+  static std::string default_key() { return "Metric"; }
+  void write_value(std::ostream& stream) { stream << v_.metric_name(); }
+
+ private:
+  const MetricDefinition& v_;
+};
+
+#define PB_ENUM_FORMATTER(ty)                                           \
+  template <>                                                           \
+  class ContextFormatter<ty> {                                          \
+   public:                                                              \
+    explicit ContextFormatter(const ty& v) : v_(v) {}                   \
+    static std::string default_key() { return #ty; }                    \
+    void write_value(std::ostream& stream) { stream << ty##_Name(v_); } \
+                                                                        \
+   private:                                                             \
+    const ty& v_;                                                       \
+  }
+
+PB_ENUM_FORMATTER(ReportDefinition::ReportType);
+PB_ENUM_FORMATTER(ReportDefinition::OnDeviceAggregationType);
 
 }  // namespace cobalt::util
 
