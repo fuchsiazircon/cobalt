@@ -5,6 +5,8 @@
 #ifndef COBALT_SRC_LOGGER_STATUS_H_
 #define COBALT_SRC_LOGGER_STATUS_H_
 
+#include "src/lib/util/status.h"
+
 namespace cobalt::logger {
 
 // Status codes returned by various methods in the logger package.
@@ -27,6 +29,8 @@ enum Status {
   // Other error.
   kOther = 5
 };
+
+Status StatusFromUtilStatus(const util::Status &s);
 
 }  // namespace cobalt::logger
 
