@@ -12,9 +12,6 @@
 
 namespace cobalt::local_aggregation {
 
-using logger::kOK;
-using logger::kOther;
-using logger::Status;
 using util::ConsistentProtoStore;
 using util::SteadyClock;
 using util::TimeToDayIndex;
@@ -122,11 +119,12 @@ void EventAggregatorManager::DoScheduledTasks(std::chrono::system_clock::time_po
       LOG_FIRST_N(ERROR, 10) << "EventAggregator is skipping Observation generation because the "
                                 "current day index is too small.";
     } else {
-      auto obs_status = aggregate_store_->GenerateObservations(yesterday_utc, yesterday_local_time);
-      if (obs_status == kOK) {
+      util::Status obs_status =
+          aggregate_store_->GenerateObservations(yesterday_utc, yesterday_local_time);
+      if (obs_status.ok()) {
         aggregate_store_->BackUpObservationHistory();
       } else {
-        LOG(ERROR) << "GenerateObservations failed with status: " << obs_status;
+        LOG(ERROR) << "GenerateObservations failed with status: " << obs_status.error_message();
       }
     }
   }
@@ -136,22 +134,25 @@ void EventAggregatorManager::DoScheduledTasks(std::chrono::system_clock::time_po
       LOG_FIRST_N(ERROR, 10) << "EventAggregator is skipping garbage collection because the "
                                 "current day index is too small.";
     } else {
-      auto gc_status = aggregate_store_->GarbageCollect(yesterday_utc, yesterday_local_time);
-      if (gc_status == kOK) {
+      util::Status gc_status =
+          aggregate_store_->GarbageCollect(yesterday_utc, yesterday_local_time);
+      if (gc_status.ok()) {
         aggregate_store_->BackUpLocalAggregateStore();
       } else {
-        LOG(ERROR) << "GarbageCollect failed with status: " << gc_status;
+        LOG(ERROR) << "GarbageCollect failed with status: " << gc_status.error_message();
       }
     }
   }
 }
 
-logger::Status EventAggregatorManager::GenerateObservationsNoWorker(
-    uint32_t final_day_index_utc, uint32_t final_day_index_local) {
+util::Status EventAggregatorManager::GenerateObservationsNoWorker(uint32_t final_day_index_utc,
+                                                                  uint32_t final_day_index_local) {
   if (worker_thread_.joinable()) {
-    LOG(ERROR) << "GenerateObservationsNoWorker() was called while "
-                  "worker thread was running.";
-    return kOther;
+    std::stringstream err;
+    err << "GenerateObservationsNoWorker() was called while "
+           "worker thread was running.";
+    LOG(ERROR) << err.str();
+    return util::Status(util::StatusCode::ABORTED, err.str());
   }
   return aggregate_store_->GenerateObservations(final_day_index_utc, final_day_index_local);
 }
