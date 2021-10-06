@@ -664,7 +664,8 @@ TEST_F(CustomEventLoggerTest, LogSerializedCustomEvent) {
 TEST_F(UniqueActivesLoggerTest, CheckUniqueActivesObsValuesNoEvents) {
   const auto current_day_index = CurrentDayIndex(MetricDefinition::UTC);
   // Generate locally aggregated Observations without logging any events.
-  ASSERT_EQ(kOK, event_aggregator_mgr_->GenerateObservations((current_day_index)));
+  ASSERT_EQ(util::StatusCode::OK,
+            event_aggregator_mgr_->GenerateObservations((current_day_index)).error_code());
   // Check that all generated Observations are of non-activity.
   auto expected_obs =
       MakeNullExpectedUniqueActivesObservations(expected_aggregation_params_, current_day_index);
@@ -686,7 +687,8 @@ TEST_F(UniqueActivesLoggerTest, CheckUniqueActivesObsValuesSingleDay) {
   ASSERT_EQ(kOK, LogEvent(testing::unique_actives_noise_free::kFeaturesActiveMetricId, 0));
   ASSERT_EQ(kOK, LogEvent(testing::unique_actives_noise_free::kFeaturesActiveMetricId, 1));
   // Generate locally aggregated observations for the current day index.
-  ASSERT_EQ(kOK, event_aggregator_mgr_->GenerateObservations((current_day_index)));
+  ASSERT_EQ(util::StatusCode::OK,
+            event_aggregator_mgr_->GenerateObservations((current_day_index)).error_code());
   // Form the expected observations for the current day index.
   auto expected_obs =
       MakeNullExpectedUniqueActivesObservations(expected_aggregation_params_, current_day_index);
@@ -791,13 +793,17 @@ TEST_F(UniqueActivesLoggerTest, CheckUniqueActivesObsValuesMultiDay) {
     AdvanceDay(1);
     // Generate locally aggregated Observations for the previous day
     // index.
-    ASSERT_EQ(kOK, event_aggregator_mgr_->GenerateObservations(
-                       (CurrentDayIndex(MetricDefinition::UTC) - 1)));
+    ASSERT_EQ(
+        util::StatusCode::OK,
+        event_aggregator_mgr_->GenerateObservations((CurrentDayIndex(MetricDefinition::UTC) - 1))
+            .error_code());
     // Check the generated Observations against the expectation.
     EXPECT_TRUE(CheckUniqueActivesObservations(expected_obs[i], observation_store_.get(),
                                                update_recipient_.get()));
     // Garbage-collect the LocalAggregateStore for the current day index.
-    ASSERT_EQ(kOK, event_aggregator_mgr_->GarbageCollect(CurrentDayIndex(MetricDefinition::UTC)));
+    ASSERT_EQ(
+        util::StatusCode::OK,
+        event_aggregator_mgr_->GarbageCollect(CurrentDayIndex(MetricDefinition::UTC)).error_code());
   }
 }
 
@@ -807,7 +813,8 @@ TEST_F(UniqueActivesLoggerTest, CheckUniqueActivesObsValuesMultiDay) {
 // PerDeviceNumericObservations.
 TEST_F(PerDeviceNumericEventCountEventLoggerTest, CheckPerDeviceNumericObsValuesNoEvents) {
   const auto day_index = CurrentDayIndex(MetricDefinition::UTC);
-  EXPECT_EQ(kOK, event_aggregator_mgr_->GenerateObservations((day_index)));
+  EXPECT_EQ(util::StatusCode::OK,
+            event_aggregator_mgr_->GenerateObservations((day_index)).error_code());
   const auto& expected_report_participation_obs = MakeExpectedReportParticipationObservations(
       testing::per_device_numeric_stats::kExpectedAggregationParams, day_index);
   EXPECT_TRUE(CheckPerDeviceNumericObservations({}, expected_report_participation_obs,
@@ -846,7 +853,8 @@ TEST_F(PerDeviceNumericEventCountEventLoggerTest, CheckPerDeviceNumericObsValues
   // Clear the FakeObservationStore.
   ResetObservationStore();
   // Generate locally aggregated Observations for |day_index|.
-  EXPECT_EQ(kOK, event_aggregator_mgr_->GenerateObservations((day_index)));
+  EXPECT_EQ(util::StatusCode::OK,
+            event_aggregator_mgr_->GenerateObservations((day_index)).error_code());
   // Form the expected locally aggregated Observations.
   auto expected_report_participation_obs = MakeExpectedReportParticipationObservations(
       testing::per_device_numeric_stats::kExpectedAggregationParams, day_index);
@@ -902,7 +910,8 @@ TEST_F(PerDeviceNumericFrameRateEventLoggerTest, CheckPerDeviceNumericObsValuesF
   // Clear the FakeObservationStore.
   ResetObservationStore();
   // Generate locally aggregated Observations for |day_index|.
-  EXPECT_EQ(kOK, event_aggregator_mgr_->GenerateObservations((day_index)));
+  EXPECT_EQ(util::StatusCode::OK,
+            event_aggregator_mgr_->GenerateObservations((day_index)).error_code());
   // Form the expected locally aggregated Observations.
   auto expected_report_participation_obs = MakeExpectedReportParticipationObservations(
       testing::per_device_numeric_stats::kExpectedAggregationParams, day_index);
@@ -955,7 +964,8 @@ TEST_F(PerDeviceNumericMemoryUsageEventLoggerTest,
   // Clear the FakeObservationStore.
   ResetObservationStore();
   // Generate locally aggregated Observations for |day_index|.
-  EXPECT_EQ(kOK, event_aggregator_mgr_->GenerateObservations((day_index)));
+  EXPECT_EQ(util::StatusCode::OK,
+            event_aggregator_mgr_->GenerateObservations((day_index)).error_code());
   // Form the expected locally aggregated Observations.
   auto expected_report_participation_obs = MakeExpectedReportParticipationObservations(
       testing::per_device_numeric_stats::kExpectedAggregationParams, day_index);
@@ -1083,7 +1093,8 @@ TEST_F(PerDeviceNumericEventCountEventLoggerTest, CheckPerDeviceNumericObsValues
     // Clear the FakeObservationStore.
     ResetObservationStore();
     // Generate locally aggregated Observations.
-    EXPECT_EQ(kOK, event_aggregator_mgr_->GenerateObservations((day_index)));
+    EXPECT_EQ(util::StatusCode::OK,
+              event_aggregator_mgr_->GenerateObservations((day_index)).error_code());
     EXPECT_TRUE(CheckPerDeviceNumericObservations(
         expected_per_device_numeric_obs[offset], expected_report_participation_obs[offset],
         observation_store_.get(), update_recipient_.get()))
@@ -1284,7 +1295,8 @@ TEST_F(PerDeviceNumericElapsedTimeEventLoggerTest, ElapsedTimeCheckObservationVa
     // Clear the FakeObservationStore.
     ResetObservationStore();
     // Generate locally aggregated Observations.
-    EXPECT_EQ(kOK, event_aggregator_mgr_->GenerateObservations((day_index)));
+    EXPECT_EQ(util::StatusCode::OK,
+              event_aggregator_mgr_->GenerateObservations((day_index)).error_code());
     EXPECT_TRUE(CheckPerDeviceNumericObservations(
         expected_per_device_numeric_obs[offset], expected_report_participation_obs[offset],
         observation_store_.get(), update_recipient_.get()))
@@ -1296,8 +1308,9 @@ TEST_F(PerDeviceNumericElapsedTimeEventLoggerTest, ElapsedTimeCheckObservationVa
 // Tests that the expected number of locally aggregated Observations are
 // generated when no events have been logged.
 TEST_F(EventOccurredEventLoggerTest, CheckNumAggregatedObsNoEvents) {
-  ASSERT_EQ(kOK,
-            event_aggregator_mgr_->GenerateObservations((CurrentDayIndex(MetricDefinition::UTC))));
+  ASSERT_EQ(util::StatusCode::OK,
+            event_aggregator_mgr_->GenerateObservations((CurrentDayIndex(MetricDefinition::UTC)))
+                .error_code());
   std::vector<Observation> observations(0);
   EXPECT_TRUE(FetchAggregatedObservations(&observations, expected_aggregation_params_,
                                           observation_store_.get(), update_recipient_.get()));
@@ -1315,8 +1328,9 @@ TEST_F(EventOccurredEventLoggerTest, CheckNumAggregatedObsOneEvent) {
   ASSERT_TRUE(FetchObservations(&immediate_observations, expected_immediate_report_ids,
                                 observation_store_.get(), update_recipient_.get()));
   // Generate locally aggregated observations for the current day index.
-  ASSERT_EQ(kOK,
-            event_aggregator_mgr_->GenerateObservations((CurrentDayIndex(MetricDefinition::UTC))));
+  ASSERT_EQ(util::StatusCode::OK,
+            event_aggregator_mgr_->GenerateObservations((CurrentDayIndex(MetricDefinition::UTC)))
+                .error_code());
   // Check that the expected numbers of aggregated observations were generated.
   std::vector<Observation> aggregated_observations;
   EXPECT_TRUE(FetchAggregatedObservations(&aggregated_observations, expected_aggregation_params_,
@@ -1342,8 +1356,9 @@ TEST_F(EventOccurredEventLoggerTest, CheckNumAggregatedObsImmediateAndAggregated
   // Clear the FakeObservationStore.
   ResetObservationStore();
   // Generate locally aggregated observations for the current day index.
-  ASSERT_EQ(kOK,
-            event_aggregator_mgr_->GenerateObservations((CurrentDayIndex(MetricDefinition::UTC))));
+  ASSERT_EQ(util::StatusCode::OK,
+            event_aggregator_mgr_->GenerateObservations((CurrentDayIndex(MetricDefinition::UTC)))
+                .error_code());
   // Check that the expected aggregated observations were generated.
   std::vector<Observation> observations;
   EXPECT_TRUE(FetchAggregatedObservations(&observations, expected_aggregation_params_,
