@@ -6,7 +6,11 @@
 
 namespace cobalt::util {
 
-const Status& Status::OK = Status();
-const Status& Status::CANCELLED = Status(StatusCode::CANCELLED, "");
+const Status &Status::OK = Status();
+const Status &Status::CANCELLED = Status(StatusCode::CANCELLED, "");
 
+std::ostream &operator<<(std::ostream &os, const Status &x) {
+  os << x.ToString();
+  return os;
+}
 }  // namespace cobalt::util

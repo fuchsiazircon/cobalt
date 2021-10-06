@@ -5,6 +5,7 @@
 #ifndef COBALT_SRC_LIB_UTIL_STATUS_H_
 #define COBALT_SRC_LIB_UTIL_STATUS_H_
 
+#include <sstream>
 #include <string>
 
 #include "src/lib/util/status_codes.h"
@@ -23,6 +24,13 @@ class Status {
         error_message_(std::move(error_message)),
         error_details_(std::move(error_details)) {}
 
+  template <typename V>
+  Status WithContext(const std::string &key, V value) {
+    std::stringstream error_details;
+    error_details << key << "=" << value << ", " << this->error_details_;
+    return Status(this->code_, this->error_message_, error_details.str());
+  }
+
   // Pre-defined special status objects.
   static const Status &OK;
   static const Status &CANCELLED;
@@ -38,11 +46,25 @@ class Status {
   // the floor.
   void IgnoreError() {}
 
+  [[nodiscard]] inline std::string ToString() const {
+    if (ok()) {
+      return "OK";
+    }
+    std::stringstream err;
+    err << code_ << ": " << error_message_;
+    if (!error_details_.empty()) {
+      err << " (" << error_details_ << ")";
+    }
+    return err.str();
+  }
+
  private:
   StatusCode code_ = StatusCode::OK;
   std::string error_message_;
   std::string error_details_;
 };
+
+std::ostream &operator<<(std::ostream &os, const Status &x);
 
 }  // namespace cobalt::util
 
