@@ -5,6 +5,7 @@
 #ifndef COBALT_SRC_LIB_UTIL_STATUS_BUILDER_CONTEXT_EXTRACTOR_H_
 #define COBALT_SRC_LIB_UTIL_STATUS_BUILDER_CONTEXT_EXTRACTOR_H_
 
+#include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
 
 namespace cobalt::util {
@@ -27,7 +28,32 @@ class ContextExtractor<ReportDefinition, B> {
   const ReportDefinition& v_;
 };
 
-#undef EXTRACTOR
+template <typename B>
+class ContextExtractor<MetricDefinition, B> {
+ public:
+  explicit ContextExtractor(const MetricDefinition& v) : v_(v) {}
+  void ExtractContext(B& builder) { builder.WithContext("Metric", v_.metric_name()); }
+
+ private:
+  const MetricDefinition& v_;
+};
+
+#define PB_ENUM_EXTRACTOR(ty)                                                    \
+  template <typename B>                                                          \
+  class ContextExtractor<ty, B> {                                                \
+   public:                                                                       \
+    explicit ContextExtractor(const ty& v) : v_(v) {}                            \
+    void ExtractContext(B& builder) { builder.WithContext(#ty, ty##_Name(v_)); } \
+                                                                                 \
+   private:                                                                      \
+    const ty& v_;                                                                \
+  }
+
+PB_ENUM_EXTRACTOR(MetricDefinition::MetricType);
+PB_ENUM_EXTRACTOR(ReportDefinition::ReportType);
+PB_ENUM_EXTRACTOR(ReportDefinition::OnDeviceAggregationType);
+
+#undef BASIC_EXTRACTOR
 
 }  // namespace cobalt::util
 

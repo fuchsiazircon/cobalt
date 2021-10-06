@@ -145,4 +145,8 @@ std::vector<uint32_t> ProjectContext::ListMetrics() const {
   return out;
 }
 
+void ProjectContext::AddContext(util::StatusBuilder& builder) const {
+  builder.WithContext("Project", this->FullyQualifiedName());
+}
+
 }  // namespace cobalt::logger

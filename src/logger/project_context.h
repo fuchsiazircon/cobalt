@@ -65,7 +65,7 @@ class MetricRef : public util::StatusBuilder::ContextProvider {
 // maintains a pointer to an instance of |ProjectConfig|. An instance of
 // ProjectContext may or may not own its underlying |ProjectConfig|, depending
 // on which constructor is used.
-class ProjectContext {
+class ProjectContext : public util::StatusBuilder::ContextProvider {
  public:
   // Constructs an instance of ProjectContext that does own the
   // underlying |ProjectConfig|.
@@ -129,6 +129,8 @@ class ProjectContext {
 
   // ListMetrics returns a list of metric_ids that are present in this project.
   std::vector<uint32_t> ListMetrics() const;
+
+  void AddContext(util::StatusBuilder& builder) const override;
 
  private:
   // Constructs an instance of ProjectContext that may or may not own the

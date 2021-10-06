@@ -10,6 +10,7 @@
 #include <third_party/abseil-cpp/absl/strings/str_cat.h>
 
 #include "src/lib/statusor/statusor.h"
+#include "src/lib/util/status_builder.h"
 #include "src/logger/project_context.h"
 #include "src/logging.h"
 #include "src/pb/event.pb.h"
@@ -19,7 +20,7 @@ namespace cobalt::logger {
 
 // A container for an Event proto message and the ProjectContext and the metric within it for which
 // that Event should be logged.
-class EventRecord {
+class EventRecord : public util::StatusBuilder::ContextProvider {
  public:
   static lib::statusor::StatusOr<std::unique_ptr<EventRecord>> MakeEventRecord(
       std::shared_ptr<const ProjectContext> project_context, uint32_t metric_id) {
@@ -51,6 +52,10 @@ class EventRecord {
 
   [[nodiscard]] std::string FullMetricName() const {
     return project_context_->FullMetricName(*metric_);
+  }
+
+  void AddContext(util::StatusBuilder& builder) const override {
+    builder.WithContext("Metric", this->FullMetricName());
   }
 
  private:
