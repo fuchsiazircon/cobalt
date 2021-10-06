@@ -33,8 +33,8 @@ class MemoryObservationStoreTest : public ::testing::Test {
   // and such that MemoryObservationStore will consider the size of the
   // Observation to be equal to  |num_bytes|.
   // TODO(http://fxbug.dev/85571) NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-  ObservationStore::StoreStatus AddObservation(size_t num_bytes, uint32_t metric_id = kMetricId,
-                                               bool is_contribution = false) {
+  util::Status AddObservation(size_t num_bytes, uint32_t metric_id = kMetricId,
+                              bool is_contribution = false) {
     auto message = std::make_unique<EncryptedMessage>();
     // We subtract 1 from |num_bytes| because MemoryObservationStore adds one
     // to its definition of size.
@@ -55,13 +55,13 @@ class MemoryObservationStoreTest : public ::testing::Test {
 }  // namespace
 
 TEST_F(MemoryObservationStoreTest, Disable) {
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(50));
+  EXPECT_TRUE(AddObservation(50).ok());
   store_->Disable(true);
   auto envelope = store_->TakeNextEnvelopeHolder();
   // The observation that was added before the store started ignoring, should still be returned.
   EXPECT_NE(envelope, nullptr);
 
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(50));
+  EXPECT_TRUE(AddObservation(50).ok());
   envelope = store_->TakeNextEnvelopeHolder();
   // Since the observation was ignored, there should be no envelope to return.
   EXPECT_EQ(envelope, nullptr);
@@ -70,7 +70,7 @@ TEST_F(MemoryObservationStoreTest, Disable) {
   // This should still be null, even though the observation store accepts data again.
   EXPECT_EQ(envelope, nullptr);
 
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(50));
+  EXPECT_TRUE(AddObservation(50).ok());
 
   envelope = store_->TakeNextEnvelopeHolder();
   // There should now be data stored.
@@ -78,7 +78,7 @@ TEST_F(MemoryObservationStoreTest, Disable) {
 }
 
 TEST_F(MemoryObservationStoreTest, SetsContributionId) {
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(50, kMetricId, true));
+  EXPECT_TRUE(AddObservation(50, kMetricId, true).ok());
   auto envelope = store_->TakeNextEnvelopeHolder();
   auto contents = envelope->GetEnvelope(encrypt_.get());
   EXPECT_EQ(contents.batch(0).encrypted_observation(0).contribution_id().size(),
@@ -90,7 +90,7 @@ TEST_F(MemoryObservationStoreTest, DeleteData) {
   //
   // This will add enough to finalize one envelope, and have another in progress.
   for (int i = 0; i < 6; i++) {
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(kMaxBytesPerObservation));
+    EXPECT_TRUE(AddObservation(kMaxBytesPerObservation).ok());
   }
 
   EXPECT_NE(store_->Size(), 0);

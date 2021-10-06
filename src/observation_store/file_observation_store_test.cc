@@ -66,7 +66,7 @@ class FileObservationStoreTest : public ::testing::Test {
   // and such that FileObservationStore will consider the size of the
   // Observation to be equal to  |num_bytes|.
   // TODO(http://fxbug.dev/85571) NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-  ObservationStore::StoreStatus AddObservation(size_t num_bytes, uint32_t metric_id = kMetricId) {
+  util::Status AddObservation(size_t num_bytes, uint32_t metric_id = kMetricId) {
     auto message = std::make_unique<EncryptedMessage>();
     // We subtract 1 from |num_bytes| because FileObservationStore adds one
     // to its definition of size.
@@ -93,13 +93,14 @@ class FileObservationStoreTest : public ::testing::Test {
 // zeros the count.
 TEST_F(FileObservationStoreTest, UpdateObservationCount) {
   EXPECT_EQ(store_->num_observations_added(), 0u);
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
   EXPECT_EQ(store_->num_observations_added(), 1u);
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(40));
+  EXPECT_TRUE(AddObservation(40).ok());
   EXPECT_EQ(store_->num_observations_added(), 2u);
   store_->ResetObservationCounter();
   EXPECT_EQ(store_->num_observations_added(), 0u);
-  EXPECT_EQ(ObservationStore::kObservationTooBig, AddObservation(kMaxBytesPerObservation + 1));
+  EXPECT_EQ(util::StatusCode::FAILED_PRECONDITION,
+            AddObservation(kMaxBytesPerObservation + 1).error_code());
   EXPECT_EQ(store_->num_observations_added(), 0u);
 }
 
@@ -107,12 +108,13 @@ TEST_F(FileObservationStoreTest, UpdateObservationCount) {
 // returned and that the count of received Observations is not incremented.
 TEST_F(FileObservationStoreTest, UpdateObservationCountTooBig) {
   ASSERT_EQ(store_->num_observations_added(), 0u);
-  EXPECT_EQ(ObservationStore::kObservationTooBig, AddObservation(kMaxBytesPerObservation + 1));
+  EXPECT_EQ(util::StatusCode::FAILED_PRECONDITION,
+            AddObservation(kMaxBytesPerObservation + 1).error_code());
   EXPECT_EQ(store_->num_observations_added(), 0u);
 }
 
 TEST_F(FileObservationStoreTest, AddRetrieveSingleObservation) {
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(50));
+  EXPECT_TRUE(AddObservation(50).ok());
   auto envelope = store_->TakeNextEnvelopeHolder();
   // Since we haven't written kMaxBytesPerEnvelope yet, there are no finalized
   // envelopes, TakeNextEnvelopeHolder should force the active file to finalize.
@@ -120,13 +122,13 @@ TEST_F(FileObservationStoreTest, AddRetrieveSingleObservation) {
 }
 
 TEST_F(FileObservationStoreTest, Disable) {
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(50));
+  EXPECT_TRUE(AddObservation(50).ok());
   store_->Disable(true);
   auto envelope = store_->TakeNextEnvelopeHolder();
   // The observation that was added before the store started ignoring, should still be returned.
   EXPECT_NE(envelope, nullptr);
 
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(50));
+  EXPECT_TRUE(AddObservation(50).ok());
   envelope = store_->TakeNextEnvelopeHolder();
   // Since the observation was ignored, there should be no envelope to return.
   EXPECT_EQ(envelope, nullptr);
@@ -135,7 +137,7 @@ TEST_F(FileObservationStoreTest, Disable) {
   // This should still be null, even though the observation store accepts data again.
   EXPECT_EQ(envelope, nullptr);
 
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(50));
+  EXPECT_TRUE(AddObservation(50).ok());
 
   envelope = store_->TakeNextEnvelopeHolder();
   // There should now be data stored.
@@ -147,7 +149,7 @@ TEST_F(FileObservationStoreTest, DeleteData) {
   //
   // This will add enough to finalize one envelope, and have another in progress.
   for (int i = 0; i < 6; i++) {
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(kMaxBytesPerObservation));
+    EXPECT_TRUE(AddObservation(kMaxBytesPerObservation).ok());
   }
 
   EXPECT_NE(store_->Size(), 0);
@@ -161,7 +163,7 @@ TEST_F(FileObservationStoreTest, DeleteData) {
 TEST_F(FileObservationStoreTest, AddRetrieveFullEnvelope) {
   // Note that kMaxBytesPerObservation = 100 and kMaxBytesPerEnvelope = 400.
   for (int i = 0; i < 4; i++) {
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(kMaxBytesPerObservation));
+    EXPECT_TRUE(AddObservation(kMaxBytesPerObservation).ok());
   }
 
   auto envelope = store_->TakeNextEnvelopeHolder();
@@ -175,7 +177,7 @@ TEST_F(FileObservationStoreTest, AddRetrieveMultipleFullEnvelopes) {
   static const int num_envelopes = 5;
   static const int envelope_size = 4;
   for (int i = 0; i < num_envelopes * envelope_size; i++) {
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(100)) << "i=" << i;
+    EXPECT_TRUE(AddObservation(100).ok()) << "i=" << i;
   }
 
   for (int i = 0; i < num_envelopes; i++) {
@@ -189,7 +191,7 @@ TEST_F(FileObservationStoreTest, AddRetrieveMultipleFullEnvelopes) {
 
 TEST_F(FileObservationStoreTest, Add2FullAndReturn1) {
   for (int i = 0; i < 2 * 4; i++) {
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(100));
+    EXPECT_TRUE(AddObservation(100).ok());
   }
 
   auto first_envelope = store_->TakeNextEnvelopeHolder();
@@ -224,12 +226,13 @@ TEST_F(FileObservationStoreTest, AddWhileEnvelopeTaken) {
 
   // Fill the store until its full.
   for (int i = 0; i < kNumObservationsThatWillFit; i++) {
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(kObservationSize)) << "i=" << i;
+    EXPECT_TRUE(AddObservation(kObservationSize).ok()) << "i=" << i;
   }
 
   // Check that kStoreFull is returned repeatedly.
   for (int i = 0; i < 100; i++) {
-    EXPECT_EQ(ObservationStore::kStoreFull, AddObservation(kObservationSize)) << "i=" << i;
+    EXPECT_EQ(util::StatusCode::RESOURCE_EXHAUSTED, AddObservation(kObservationSize).error_code())
+        << "i=" << i;
   }
 
   // Now, we take an envelope_holder from the store.
@@ -237,14 +240,15 @@ TEST_F(FileObservationStoreTest, AddWhileEnvelopeTaken) {
 
   // The store should still be considered full.
   for (int i = 0; i < 100; i++) {
-    EXPECT_EQ(ObservationStore::kStoreFull, AddObservation(kObservationSize)) << "i=" << i;
+    EXPECT_EQ(util::StatusCode::RESOURCE_EXHAUSTED, AddObservation(kObservationSize).error_code())
+        << "i=" << i;
   }
 
   // Now we drop the envelope.
   envelope = nullptr;
 
   // We should be able to add observations again.
-  EXPECT_EQ(ObservationStore::kOk, AddObservation(kObservationSize));
+  EXPECT_TRUE(AddObservation(kObservationSize).ok());
 }
 
 // Tests that kStoreFull is returned when the store becomes full.
@@ -258,12 +262,13 @@ TEST_F(FileObservationStoreTest, StoreFull) {
 
   // Fill the store until its full.
   for (int i = 0; i < kNumObservationsThatWillFit; i++) {
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(kObservationSize)) << "i=" << i;
+    EXPECT_TRUE(AddObservation(kObservationSize).ok()) << "i=" << i;
   }
 
   // Check that kStoreFull is returned repeatedly.
   for (int i = 0; i < 100; i++) {
-    EXPECT_EQ(ObservationStore::kStoreFull, AddObservation(kObservationSize)) << "i=" << i;
+    EXPECT_EQ(util::StatusCode::RESOURCE_EXHAUSTED, AddObservation(kObservationSize).error_code())
+        << "i=" << i;
   }
 
   // Now let's empty the store
@@ -293,7 +298,7 @@ TEST_F(FileObservationStoreTest, StoreFull) {
     if (step == kExpectedFullStep && iteration == kExpectedFullIteration) {
       break;
     }
-    ASSERT_EQ(ObservationStore::kOk, AddObservation(kObservationSize))
+    ASSERT_TRUE(AddObservation(kObservationSize).ok())
         << "iteration=" << iteration << " step=" << step;
     if (++step == kNumStepsPerIteration - 1) {
       step = 0;
@@ -304,7 +309,8 @@ TEST_F(FileObservationStoreTest, StoreFull) {
 
   // Check that kStoreFull is returned repeatedly.
   for (int i = 0; i < 100; i++) {
-    EXPECT_EQ(ObservationStore::kStoreFull, AddObservation(kObservationSize)) << "i=" << i;
+    EXPECT_EQ(util::StatusCode::RESOURCE_EXHAUSTED, AddObservation(kObservationSize).error_code())
+        << "i=" << i;
   }
 }
 
@@ -324,7 +330,7 @@ TEST_F(FileObservationStoreTest, RecoverAfterCrashWithNoObservations) {
 TEST_F(FileObservationStoreTest, RecoverAfterCrash) {
   // Add some observations, but not enough to finalize.
   for (int i = 0; i < 3; i++) {
-    EXPECT_EQ(ObservationStore::kOk, AddObservation(100));
+    EXPECT_TRUE(AddObservation(100).ok());
     EXPECT_EQ(store_->ListFinalizedFiles().size(), 0u);
   }
 
@@ -374,7 +380,7 @@ TEST_F(FileObservationStoreTest, StressTest) {
     // Between 50-100 bytes per observation.
     auto size = (rd() % 50) + 50;  // NOLINT
     for (auto j = 0u; j < observations; j++) {
-      EXPECT_EQ(ObservationStore::kOk, AddObservation(size));
+      EXPECT_TRUE(AddObservation(size).ok());
     }
 
     while (true) {
@@ -406,8 +412,7 @@ TEST_F(FileObservationStoreTest, CanWriteUnencrypted) {
   metadata->set_project_id(kProjectId);
   metadata->set_metric_id(10);
 
-  ASSERT_EQ(ObservationStore::kOk,
-            store_->StoreObservation(std::move(observation), std::move(metadata), true));
+  ASSERT_TRUE(store_->StoreObservation(std::move(observation), std::move(metadata), true).ok());
 }
 
 TEST_F(FileObservationStoreTest, CanReadUnencrypted) {
@@ -426,8 +431,7 @@ TEST_F(FileObservationStoreTest, CanReadUnencrypted) {
   metadata->set_project_id(kProjectId);
   metadata->set_metric_id(10);
 
-  ASSERT_EQ(ObservationStore::kOk,
-            store_->StoreObservation(std::move(observation), std::move(metadata), true));
+  ASSERT_TRUE(store_->StoreObservation(std::move(observation), std::move(metadata), true).ok());
 
   auto envelope = store_->TakeNextEnvelopeHolder();
   ASSERT_NE(envelope, nullptr);
