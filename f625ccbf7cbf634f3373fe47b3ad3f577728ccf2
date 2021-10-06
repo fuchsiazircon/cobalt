@@ -72,6 +72,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8855e1b7_a7a665d6",
+        "filename": "cobalt.ensure",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-06T23:24:41Z",
+      "side": 1,
+      "message": "Good points. I agree with both.",
+      "parentUuid": "d0746b65_c0010627",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 29
+      },
+      "revId": "f625ccbf7cbf634f3373fe47b3ad3f577728ccf2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b65788bd_f7a3925c",

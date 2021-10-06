@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227c9997_eec721c9",
+        "filename": "cobaltb.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-06T23:24:41Z",
+      "side": 1,
+      "message": "Should any of the git submodule commands also be run? I\u0027m not sure what changes the sync_with_fuchsia script does will apply automatically, and which might need an \u0027update\u0027 command?",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 12
+      },
+      "revId": "5060e7ee941c8b0942528b2263f3603f7bd93bd8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
