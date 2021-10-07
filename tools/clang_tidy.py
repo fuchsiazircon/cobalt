@@ -24,8 +24,9 @@ CHECK_HEADER_GUARDS = os.path.join(SRC_ROOT_DIR, 'tools', 'style',
 
 TEST_FILE_REGEX = re.compile('.*_(unit)?tests?.cc$')
 TEST_FILE_CLANG_TIDY_CHECKS = [
+    '-bugprone-easily-swappable-parameters',
+    '-misc-non-private-member-variables-in-classes',
     '-readability-magic-numbers',
-    '-misc-non-private-member-variables-in-classes'
 ]
 
 
