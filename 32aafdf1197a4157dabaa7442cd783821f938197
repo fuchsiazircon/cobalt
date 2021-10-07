@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "436395b0_817b86d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-07T23:56:29Z",
+      "side": 1,
+      "message": "You might want the generated CLs to say something about the prebuilts that changed too.",
+      "revId": "32aafdf1197a4157dabaa7442cd783821f938197",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
