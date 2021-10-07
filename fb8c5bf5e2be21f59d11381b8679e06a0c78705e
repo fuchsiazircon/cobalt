@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6af70d_3b7bdfc1",
+        "filename": "src/algorithms/rappor/rappor_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-07T23:52:33Z",
+      "side": 1,
+      "message": "Needs a better string. Perhaps \"Data size exceeds maximum supported for bit flipping\".",
+      "range": {
+        "startLine": 60,
+        "startChar": 61,
+        "endLine": 60,
+        "endChar": 74
+      },
+      "revId": "fb8c5bf5e2be21f59d11381b8679e06a0c78705e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e90546_a65a20f4",
+        "filename": "src/algorithms/rappor/rappor_encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-07T23:52:33Z",
+      "side": 1,
+      "message": "Paragraph needs reflowing.",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "fb8c5bf5e2be21f59d11381b8679e06a0c78705e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc6cbdc_60ba95ee",
+        "filename": "src/algorithms/rappor/rappor_encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-07T23:52:33Z",
+      "side": 1,
+      "message": "Rename variable to expected_code?",
+      "range": {
+        "startLine": 24,
+        "startChar": 77,
+        "endLine": 24,
+        "endChar": 92
+      },
+      "revId": "fb8c5bf5e2be21f59d11381b8679e06a0c78705e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380b643e_894e0652",
+        "filename": "src/algorithms/rappor/rappor_encoder_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-07T23:52:33Z",
+      "side": 1,
+      "message": "I think you should use EXPECT_EQ for all of these. If the test fails, it will be better to know what the error code was, instead of just that it was not OK.\n\ngo/c-readability-advice#expect-that-vs-other-expect-",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 13
+      },
+      "revId": "fb8c5bf5e2be21f59d11381b8679e06a0c78705e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a702fa_2121aaa2",
+        "filename": "src/logger/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-07T23:52:33Z",
+      "side": 1,
+      "message": "OUT_OF_RANGE",
+      "range": {
+        "startLine": 54,
+        "startChar": 49,
+        "endLine": 54,
+        "endChar": 63
+      },
+      "revId": "fb8c5bf5e2be21f59d11381b8679e06a0c78705e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1be456_4aedbad3",
+        "filename": "src/logger/encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-07T23:52:33Z",
+      "side": 1,
+      "message": "INVALID_ARGUMENT",
+      "range": {
+        "startLine": 59,
+        "startChar": 49,
+        "endLine": 59,
+        "endChar": 62
+      },
+      "revId": "fb8c5bf5e2be21f59d11381b8679e06a0c78705e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
