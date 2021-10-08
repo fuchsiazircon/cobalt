@@ -30,6 +30,18 @@ source_set("buckets_config_test") {
   configs += [ "$cobalt_root:cobalt_config" ]
 }
 
+source_set("strong_types") {
+  sources = [ "strong_types.h" ]
+  deps = [
+    "$cobalt_root/src/lib/util:named_type",
+    "$cobalt_root/src/lib/util:status_builder",
+  ]
+
+  # Make public
+  visibility = []
+  visibility = [ "*" ]
+}
+
 group("tests") {
   testonly = true
 

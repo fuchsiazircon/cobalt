@@ -3,3 +3,4 @@
 // found in the LICENSE file.
 
 pub mod traits;
+pub mod types;
