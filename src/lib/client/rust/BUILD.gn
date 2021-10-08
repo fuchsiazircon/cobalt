@@ -51,6 +51,7 @@ rustc_library("cobalt-client") {
     sources = [
       "src/lib.rs",
       "src/traits.rs",
+      "src/types.rs",
     ]
   }
 
