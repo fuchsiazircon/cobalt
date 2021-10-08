@@ -20,6 +20,7 @@ import (
 type outputLanguage interface {
 	getCommentPrefix() string
 	supportsTypeAlias() bool
+	supportsStrongTypes() bool
 
 	writeExtraHeader(so *sourceOutputter, projectName, customerName string, namespaces []string)
 	writeExtraFooter(so *sourceOutputter, projectName, customerName string, namespaces []string)
@@ -34,6 +35,7 @@ type outputLanguage interface {
 	writeNamespacesEnd(so *sourceOutputter, namespaces []string, outputFilename string)
 	writeConstUint32(so *sourceOutputter, value uint32, name ...string)
 	writeConstInt64(so *sourceOutputter, value int64, name ...string)
+	writeConstStrongType(so *sourceOutputter, typeName string, value int64, name ...string)
 	writeStringConstant(so *sourceOutputter, value string, name ...string)
 	writeStructBegin(so *sourceOutputter, name ...string)
 	writeStructField(so *sourceOutputter, name, typeName []string)
@@ -62,6 +64,10 @@ func (f *generatorFeatures) isForTesting() bool {
 
 func (f *generatorFeatures) shouldGenerateConfigBase64() bool {
 	return f.enabledFeatures["generate-config-base64"]
+}
+
+func (f *generatorFeatures) shouldGenerateStrongMetricIDTypes() bool {
+	return f.enabledFeatures["strong-metric-id-types"]
 }
 
 type sourceOutputter struct {
@@ -144,7 +150,11 @@ func (so *sourceOutputter) writeIdConstants(constType string, entries map[string
 	for _, name := range keys {
 		id := entries[name].id
 		so.writeComment(name)
-		so.language.writeConstUint32(so, id, name, constType, "id")
+		if so.language.supportsStrongTypes() && so.features.shouldGenerateStrongMetricIDTypes() && constType == "Metric" {
+			so.language.writeConstStrongType(so, "MetricId", int64(id), name, constType, "id")
+		} else {
+			so.language.writeConstUint32(so, id, name, constType, "id")
+		}
 	}
 
 	if so.features.isForTesting() {
