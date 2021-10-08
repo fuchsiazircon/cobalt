@@ -7,8 +7,9 @@ package source_generator
 
 type Dart struct{}
 
-func (_ Dart) getCommentPrefix() string { return "//" }
-func (_ Dart) supportsTypeAlias() bool  { return false }
+func (_ Dart) getCommentPrefix() string  { return "//" }
+func (_ Dart) supportsTypeAlias() bool   { return false }
+func (_ Dart) supportsStrongTypes() bool { return false }
 
 func (_ Dart) writeExtraHeader(so *sourceOutputter, projectName, customerName string, namespaces []string) {
 }
@@ -43,6 +44,8 @@ func (_ Dart) writeEnumExport(so *sourceOutputter, enumName, name []string) {
 func (_ Dart) writeTypeAlias(so *sourceOutputter, from, to []string)                                {}
 func (_ Dart) writeNamespacesBegin(so *sourceOutputter, namespaces []string, outputFilename string) {}
 func (_ Dart) writeNamespacesEnd(so *sourceOutputter, namespaces []string, outputFilename string)   {}
+func (_ Dart) writeConstStrongType(so *sourceOutputter, typeName string, value int64, name ...string) {
+}
 
 func (_ Dart) writeConstUint32(so *sourceOutputter, value uint32, name ...string) {
 	so.writeComment("ignore: constant_identifier_names")
