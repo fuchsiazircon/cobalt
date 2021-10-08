@@ -305,6 +305,8 @@ template("metrics_registry") {
 
       sources = [ cc_source_file ]
 
+      deps = ["$cobalt_root/src/lib/client/cpp:strong_types"]
+
       public_deps = [ ":$gen_target_name" ]
     }
   }

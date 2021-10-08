@@ -24,6 +24,7 @@ func getHeaderGuard(projectName, customerName string, namespaces []string) strin
 
 func (_ CPP) getCommentPrefix() string { return "//" }
 func (_ CPP) supportsTypeAlias() bool  { return true }
+func (_ CPP) supportsStrongTypes() bool { return true }
 
 func (_ CPP) writeExtraHeader(so *sourceOutputter, projectName, customerName string, namespaces []string) {
 	if projectName == "" || customerName == "" {
@@ -37,6 +38,10 @@ func (_ CPP) writeExtraHeader(so *sourceOutputter, projectName, customerName str
 	so.writeLine("#include <cstdint>")
 	so.writeLine("#include <vector>")
 	so.writeLine("")
+	if so.features.shouldGenerateStrongMetricIDTypes() {
+		so.writeLine("#include \"src/lib/client/cpp/strong_types.h\"")
+		so.writeLine("")
+	}
 }
 
 func (_ CPP) writeExtraFooter(so *sourceOutputter, projectName, customerName string, namespaces []string) {
@@ -108,6 +113,11 @@ func (_ CPP) writeNamespacesEnd(so *sourceOutputter, namespaces []string, output
 func (_ CPP) writeConstUint32(so *sourceOutputter, value uint32, name ...string) {
 	name = append([]string{"k"}, name...)
 	so.writeLineFmt("const uint32_t %s = %d;", toCamelCase(name...), value)
+}
+
+func (_ CPP) writeConstStrongType(so *sourceOutputter, typeName string, value int64, name ...string) {
+	name = append([]string{"k"}, name...)
+	so.writeLineFmt("const %s %s = %s(%d);", typeName, toCamelCase(name...), typeName, value)
 }
 
 func (_ CPP) writeConstInt64(so *sourceOutputter, value int64, name ...string) {
