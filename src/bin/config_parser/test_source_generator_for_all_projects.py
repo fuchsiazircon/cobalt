@@ -46,7 +46,7 @@ def main():
             '-privacy_encoding_params_file', PRIVACY_ENCODING_PARAMS_FILE,
             '-customer_id',
             str(customer_id), '-project_id',
-            str(project_id)
+            str(project_id), '-features=use-strong-types'
         ]
         if format == 'go':
           cmd.append('-go_package')
@@ -60,7 +60,13 @@ def main():
           src = tempfile.NamedTemporaryFile(suffix='.hpp')
           src.write(out1)
           src.flush()
-          compile = subprocess.Popen([CLANG, src.name])
+          cpp_cmd = [CLANG, src.name, '-std=c++17', '-stdlib=libc++']
+          cpp_cmd.extend(['-I', os.path.join(SRC_ROOT_DIR)])
+          cpp_cmd.extend(['-I', os.path.join(SRC_ROOT_DIR, 'out/gen')])
+          cpp_cmd.extend(
+              ['-I',
+               os.path.join(SRC_ROOT_DIR, 'third_party/protobuf/src')])
+          compile = subprocess.Popen(cpp_cmd)
         elif format == 'rust':
           src = tempfile.NamedTemporaryFile(
               prefix=project['project_name'], suffix='.rs')
