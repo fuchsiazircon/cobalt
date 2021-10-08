@@ -10,8 +10,9 @@ type Go struct {
 	currentEnum string
 }
 
-func (_ *Go) getCommentPrefix() string { return "//" }
-func (_ *Go) supportsTypeAlias() bool  { return true }
+func (_ *Go) getCommentPrefix() string  { return "//" }
+func (_ *Go) supportsTypeAlias() bool   { return true }
+func (_ *Go) supportsStrongTypes() bool { return false }
 
 func (g *Go) writeExtraHeader(so *sourceOutputter, projectName, customerName string, namespaces []string) {
 	so.writeLineFmt("package %s", g.packageName)
@@ -51,6 +52,9 @@ func (_ *Go) writeNamespacesEnd(so *sourceOutputter, namespaces []string, output
 
 func (_ *Go) writeConstUint32(so *sourceOutputter, value uint32, name ...string) {
 	so.writeLineFmt("const %s uint32 = %d;", toPascalCase(name...), value)
+}
+
+func (_ *Go) writeConstStrongType(so *sourceOutputter, typeName string, value int64, name ...string) {
 }
 
 func (_ *Go) writeConstInt64(so *sourceOutputter, value int64, name ...string) {
