@@ -11,8 +11,9 @@ import (
 
 type Java struct{}
 
-func (_ Java) getCommentPrefix() string { return "  //" }
-func (_ Java) supportsTypeAlias() bool  { return false }
+func (_ Java) getCommentPrefix() string  { return "  //" }
+func (_ Java) supportsTypeAlias() bool   { return false }
+func (_ Java) supportsStrongTypes() bool { return false }
 
 func getPackageName(namespaces []string) string {
 	ns := make([]string, len(namespaces))
@@ -82,6 +83,9 @@ func (_ Java) writeNamespacesEnd(so *sourceOutputter, namespaces []string, outpu
 
 func (_ Java) writeConstUint32(so *sourceOutputter, value uint32, name ...string) {
 	so.writeLineFmt("  public static final long %s = %dL;", toUpperSnakeCase(name...), value)
+}
+
+func (_ Java) writeConstStrongType(so *sourceOutputter, typeName string, value int64, name ...string) {
 }
 
 func (_ Java) writeConstInt64(so *sourceOutputter, value int64, name ...string) {
