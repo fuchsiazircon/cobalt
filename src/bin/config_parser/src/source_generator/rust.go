@@ -13,6 +13,7 @@ type Rust struct{}
 
 func (_ Rust) getCommentPrefix() string { return "//" }
 func (_ Rust) supportsTypeAlias() bool  { return true }
+func (_ Rust) supportsStrongTypes() bool { return true }
 
 func (_ Rust) writeExtraHeader(so *sourceOutputter, projectName, customerName string, namespaces []string) {
 }
@@ -93,6 +94,10 @@ func (_ Rust) writeNamespacesEnd(so *sourceOutputter, namespaces []string, outpu
 
 func (_ Rust) writeConstUint32(so *sourceOutputter, value uint32, name ...string) {
 	so.writeLineFmt("pub const %s: u32 = %d;", toUpperSnakeCase(name...), value)
+}
+
+func (_ Rust) writeConstStrongType(so *sourceOutputter, typeName string, value int64, name ...string){
+	so.writeLineFmt("pub const %s: cobalt_client::types::%s = cobalt_client::types::%s(%d);", toUpperSnakeCase(name...), typeName, typeName, value)
 }
 
 func (_ Rust) writeConstInt64(so *sourceOutputter, value int64, name ...string) {
