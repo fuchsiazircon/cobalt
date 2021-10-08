@@ -480,11 +480,7 @@ Encoder::Result EventLogger::BadReportType(const std::string& full_metric_name,
           .WithContext("Report", report.report_name())
           .WithContext("Metric", full_metric_name)
           .LogError()
-<<<<<<< HEAD
       << "Invalid Cobalt config: Report is not of an appropriate type for the metric type.";
-=======
-      << "Invalid cobalt config. Report is not an appropriate type for the metric type.";
->>>>>>> dca3c1a8 ([status] Switch EventLoggers to util::Status)
   return encoder_result;
 }
 
