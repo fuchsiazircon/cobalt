@@ -196,6 +196,9 @@ var cfgTests = []struct {
 	{"golden_for_testing.cb.go", GoOutputFactory("config", "package", []string{"testing"}), false},
 	{"GoldenForTesting.java", JavaOutputFactory("config", []string{}, []string{"testing"}, "golden_for_testing"), false},
 
+	{"golden_with_strong_types.cb.h", CppOutputFactory("config", []string{}, []string{"use-strong-types", "testing"}), false},
+	{"golden_with_strong_types.cb.rs", RustOutputFactory("config", []string{}, []string{"use-strong-types", "testing"}), false},
+
 	// JSONOutput() ignores hideOnClients so we only test once
 	{"golden.cb.json", JSONOutputFactory(nil), true},
 }
