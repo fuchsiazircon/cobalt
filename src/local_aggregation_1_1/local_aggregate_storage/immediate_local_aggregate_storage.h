@@ -49,15 +49,12 @@ class ImmediateLocalAggregateStorage : public LocalAggregateStorage {
       const logger::ProjectContextFactory *global_project_context_factory);
 
   ~ImmediateLocalAggregateStorage() override = default;
-  lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(uint32_t customer_id,
-                                                                 uint32_t project_id,
-                                                                 uint32_t metric_id) override;
+  lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(MetricAggregateKey key) override;
 
   void DeleteData() override;
 
  protected:
-  util::Status SaveMetricAggregate(uint32_t customer_id, uint32_t project_id,
-                                   uint32_t metric_id) override;
+  util::Status SaveMetricAggregate(MetricAggregateKey key) override;
 
   void ResetInternalMetrics(logger::InternalMetrics *internal_metrics) override {}
 
