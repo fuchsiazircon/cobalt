@@ -386,7 +386,8 @@ class TestAppPipeline : public TargetPipelineInterface {
       return std::nullopt;
     }
     VLOG(2) << "Reading analyzer keyset file at " << FLAGS_analyzer_tink_keyset_file;
-    return cobalt::util::ReadNonEmptyTextFile(FLAGS_analyzer_tink_keyset_file).ValueOrDie();
+    return cobalt::util::ReadNonEmptyTextFile(util::Path(FLAGS_analyzer_tink_keyset_file))
+        .ValueOrDie();
   }
 
   [[nodiscard]] std::optional<std::string> shuffler_encryption_key() const override {
@@ -396,7 +397,8 @@ class TestAppPipeline : public TargetPipelineInterface {
       return std::nullopt;
     }
     VLOG(2) << "Reading shuffler keyset file at " << FLAGS_shuffler_tink_keyset_file;
-    return cobalt::util::ReadNonEmptyTextFile(FLAGS_shuffler_tink_keyset_file).ValueOrDie();
+    return cobalt::util::ReadNonEmptyTextFile(util::Path(FLAGS_shuffler_tink_keyset_file))
+        .ValueOrDie();
   }
 
   [[nodiscard]] std::unique_ptr<lib::HTTPClient> TakeHttpClient() override {
