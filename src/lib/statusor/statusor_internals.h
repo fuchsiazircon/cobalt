@@ -8,10 +8,12 @@
 #include <utility>
 
 #include "src/lib/util/status.h"
+#include "src/lib/util/status_builder.h"
 
 namespace cobalt::lib::statusor::internal_statusor {
 
 using cobalt::util::Status;
+using cobalt::util::StatusBuilder;
 
 class Helper {
  public:
@@ -88,6 +90,11 @@ class StatusOrData {
   // NOLINTNEXTLINE(modernize-pass-by-value)
   explicit StatusOrData(const Status& status) : status_(status) { EnsureNotOk(); }
   explicit StatusOrData(Status&& status) : status_(std::move(status)) { EnsureNotOk(); }
+
+  explicit StatusOrData(StatusBuilder&& status_builder)
+      : status_(Status(std::move(status_builder))) {
+    EnsureNotOk();
+  }
 
   StatusOrData& operator=(const StatusOrData& other) {
     if (this == &other) {

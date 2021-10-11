@@ -64,10 +64,12 @@
 
 #include "src/lib/statusor/statusor_internals.h"
 #include "src/lib/util/status.h"
+#include "src/lib/util/status_builder.h"
 
 namespace cobalt::lib::statusor {
 
 using cobalt::util::Status;
+using cobalt::util::StatusBuilder;
 
 template <typename T>
 class StatusOr : private internal_statusor::StatusOrData<T>,
@@ -134,6 +136,8 @@ class StatusOr : private internal_statusor::StatusOrData<T>,
   // of passing tensorflow::error::INTERNAL as a fallback.
   StatusOr(const Status& status);  // NOLINT(google-explicit-constructor)
   StatusOr& operator=(const Status& status);
+  StatusOr(StatusBuilder&& status_builder);  // NOLINT(google-explicit-constructor)
+  StatusOr& operator=(StatusBuilder&& status);
 
   // TODO(b/62186997): Add operator=(T) overloads.
 
@@ -216,6 +220,15 @@ StatusOr<T>::StatusOr(const Status& status) : Base(status) {}
 template <typename T>
 StatusOr<T>& StatusOr<T>::operator=(const Status& status) {
   this->Assign(status);
+  return *this;
+}
+
+template <typename T>
+StatusOr<T>::StatusOr(StatusBuilder&& status_builder) : Base(std::move(status_builder)) {}
+
+template <typename T>
+StatusOr<T>& StatusOr<T>::operator=(StatusBuilder&& status_builder) {
+  this->Assign(Status(std::move(status_builder)));
   return *this;
 }
 
