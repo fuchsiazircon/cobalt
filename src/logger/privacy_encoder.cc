@@ -228,7 +228,7 @@ lib::statusor::StatusOr<std::vector<uint64_t>> PrivacyEncoder::AddNoise(
     }
   }
 
-  return ApplyRapporNoise(indices, max_index, p, secure_gen_.get());
+  return ApplyRapporNoise(indices, max_index, PValue(p), secure_gen_.get());
 }
 
 lib::statusor::StatusOr<std::vector<uint64_t>>
