@@ -113,52 +113,48 @@ void ImmediateLocalAggregateStorage::InitializePersistentStore() {
 }
 
 lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef>
-ImmediateLocalAggregateStorage::GetMetricAggregate(const uint32_t customer_id,
-                                                   const uint32_t project_id,
-                                                   const uint32_t metric_id) {
+ImmediateLocalAggregateStorage::GetMetricAggregate(MetricAggregateKey key) {
   // Check if the file has already been read
-  auto tuple = std::make_tuple(customer_id, project_id, metric_id);
+  auto tuple = std::make_tuple(key.customer_id, key.project_id, key.metric_id);
   auto aggregate = aggregates_.find(tuple);
   if (aggregate != aggregates_.end()) {
-    return MetricAggregateRef(customer_id, project_id, metric_id, &aggregate->second, this, mutex_);
+    return MetricAggregateRef(key, &aggregate->second, this, mutex_);
   }
 
-  // Try to read the file (if the customer_id/project_id/metric_id tuple actually exists in the
+  // Try to read the file (if the customer_id/key.project_id/metric_id tuple actually exists in the
   // registry)
-  auto ctx = global_project_context_factory_->NewProjectContext(customer_id, project_id);
+  auto ctx = global_project_context_factory_->NewProjectContext(key.customer_id, key.project_id);
   if (ctx) {
-    if (ctx->GetMetric(metric_id)) {
-      auto status = proto_store_.Read(
-          absl::StrCat(base_directory_, "/", customer_id, "/", project_id, "/", metric_id),
-          &aggregates_[tuple]);
+    if (ctx->GetMetric(key.metric_id)) {
+      auto status = proto_store_.Read(absl::StrCat(base_directory_, "/", key.customer_id, "/",
+                                                   key.project_id, "/", key.metric_id),
+                                      &aggregates_[tuple]);
 
       if (!status.ok()) {
-        LOG(WARNING) << "Failed to load aggregate file: " << customer_id << "/" << project_id << "/"
-                     << metric_id << ": " << status.error_message();
+        LOG(WARNING) << "Failed to load aggregate file: " << key.customer_id << "/"
+                     << key.project_id << "/" << key.metric_id << ": " << status.error_message();
       }
 
-      return MetricAggregateRef(customer_id, project_id, metric_id, &aggregates_[tuple], this,
-                                mutex_);
+      return MetricAggregateRef(key, &aggregates_[tuple], this, mutex_);
     }
     return util::Status(
         util::StatusCode::NOT_FOUND,
-        absl::StrCat("Metric id `", metric_id, "` not found in registry for project (", customer_id,
-                     ", ", project_id, ")"));
+        absl::StrCat("Metric id `", key.metric_id, "` not found in registry for project (",
+                     key.customer_id, ", ", key.project_id, ")"));
   }
 
   return util::Status(
       util::StatusCode::NOT_FOUND,
-      absl::StrCat("Project (", customer_id, ", ", project_id, ") not found in registry"));
+      absl::StrCat("Project (", key.customer_id, ", ", key.project_id, ") not found in registry"));
 }
 
-util::Status ImmediateLocalAggregateStorage::SaveMetricAggregate(const uint32_t customer_id,
-                                                                 const uint32_t project_id,
-                                                                 const uint32_t metric_id) {
-  auto aggregate = aggregates_.find(std::make_tuple(customer_id, project_id, metric_id));
+util::Status ImmediateLocalAggregateStorage::SaveMetricAggregate(MetricAggregateKey key) {
+  auto aggregate =
+      aggregates_.find(std::make_tuple(key.customer_id, key.project_id, key.metric_id));
   if (aggregate != aggregates_.end()) {
-    return proto_store_.Write(
-        absl::StrCat(base_directory_, "/", customer_id, "/", project_id, "/", metric_id),
-        aggregate->second);
+    return proto_store_.Write(absl::StrCat(base_directory_, "/", key.customer_id, "/",
+                                           key.project_id, "/", key.metric_id),
+                              aggregate->second);
   }
   return util::Status(util::StatusCode::NOT_FOUND, "No matching metric aggregate found");
 }
