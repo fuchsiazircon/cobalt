@@ -111,7 +111,8 @@ util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
       const MetricDefinition* metric = project->GetMetric(metric_id);
       CB_ASSIGN_OR_RETURN(
           LocalAggregateStorage::MetricAggregateRef aggregate,
-          aggregate_storage_->GetMetricAggregate(customer_id, project_id, metric_id));
+          aggregate_storage_->GetMetricAggregate(
+              {.customer_id = customer_id, .project_id = project_id, .metric_id = metric_id}));
       logger::MetricRef metric_ref = project->RefMetric(metric);
 
       util::TimeInfo end_time_info = utc;
