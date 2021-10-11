@@ -113,6 +113,7 @@ static_library("file_util") {
   configs += [ "$cobalt_root:cobalt_config" ]
   deps = [
     ":status",
+    ":named_type",
     "$cobalt_root/src:logging",
     "$cobalt_root/src/lib/crypto_util",
     "$cobalt_root/src/lib/statusor",
