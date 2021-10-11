@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d0261a_9662d5f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-11T18:31:32Z",
+      "side": 1,
+      "message": "Here\u0027s the CL creating \u0027NamedType\u0027 class that I mentioned. There\u0027s a couple CLs in the relation chain that add the \u0027PValue\u0027 named type, as well as some strong types for rappor config values. LMK what you think about the implementation/ergonomics of this solution.",
+      "revId": "e6c3c15cc84d063e3820a2b00ea1d989d88ee06d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
