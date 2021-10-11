@@ -7,16 +7,19 @@
 #include <string>
 
 #include "src/lib/statusor/statusor.h"
+#include "src/lib/util/named_type.h"
 
 namespace cobalt::util {
 
-lib::statusor::StatusOr<std::string> ReadTextFile(const std::string& file_path);
+using Path = util::NamedType<std::string, struct PathTag>;
 
-lib::statusor::StatusOr<std::string> ReadNonEmptyTextFile(const std::string& file_path);
+lib::statusor::StatusOr<std::string> ReadTextFile(const Path& file_path);
 
-lib::statusor::StatusOr<std::string> ReadHexFile(const std::string& file_path);
+lib::statusor::StatusOr<std::string> ReadNonEmptyTextFile(const Path& file_path);
 
-std::string ReadHexFileOrDefault(const std::string& file_path, const std::string& default_string);
+lib::statusor::StatusOr<std::string> ReadHexFile(const Path& file_path);
+
+std::string ReadHexFileOrDefault(const Path& file_path, const std::string& default_string);
 
 }  // namespace cobalt::util
 #endif  // COBALT_SRC_LIB_UTIL_FILE_UTIL_H_
