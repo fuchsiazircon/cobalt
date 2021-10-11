@@ -108,7 +108,8 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
 
   MetricAggregateRef GetMetricAggregate(uint32_t metric_id) {
     lib::statusor::StatusOr<MetricAggregateRef> metric_aggregate_or =
-        aggregate_storage_->GetMetricAggregate(kCustomerId, kProjectId, metric_id);
+        aggregate_storage_->GetMetricAggregate(
+            {.customer_id = kCustomerId, .project_id = kProjectId, .metric_id = metric_id});
     EXPECT_TRUE(metric_aggregate_or.ok());
 
     return metric_aggregate_or.ConsumeValueOrDie();
@@ -366,7 +367,7 @@ class BasicLogger : public logger::testing::FakeLogger {
   logger::Status LogInteger(uint32_t metric_id, int64_t value,
                             const std::vector<uint32_t>& event_codes) override {
     // Lock the aggregate store to simulate actually performing log.
-    test_->aggregate_storage_->GetMetricAggregate(1, 1, 1);
+    test_->aggregate_storage_->GetMetricAggregate({1, 1, 1});
     return logger::testing::FakeLogger::LogInteger(metric_id, value, event_codes);
   }
 
