@@ -1,0 +1,46 @@
+// Copyright 2021 The Fuchsia Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef COBALT_SRC_LIB_UTIL_NAMED_TYPE_H_
+#define COBALT_SRC_LIB_UTIL_NAMED_TYPE_H_
+
+#include <type_traits>
+#include <utility>
+
+namespace cobalt::util {
+
+template <typename T>
+using IsNotReference = typename std::enable_if<!std::is_reference<T>::value, void>::type;
+
+// NamedType is used to wrap types (such as uint32_t) to allow them to be
+// disambiguated from other instances of the same type.
+//
+// Example:
+//   int height = 10;
+//   int width = 10;
+//   do_something(width, height); // Wrong order, but it still compiles!
+//
+//   using Height = NamedType<int, struct HeightTag>;
+//   using Width = NamedType<int, struct WidthTag>;
+//   Height height(10);
+//   Width width(10);
+//   do_something(width, height); // Wrong order, but compile error!
+template <typename T, typename Tag>
+class NamedType {
+ public:
+  explicit constexpr NamedType(T const& value) : value_(value) {}
+
+  template <typename T_ = T, typename = IsNotReference<T_>>
+  explicit constexpr NamedType(T&& value) : value_(std::move(value)) {}
+
+  [[nodiscard]] constexpr T& get() { return value_; }
+  [[nodiscard]] constexpr std::remove_reference_t<T> const& get() const { return value_; }
+
+ private:
+  T value_;
+};
+
+}  // namespace cobalt::util
+
+#endif  // COBALT_SRC_LIB_UTIL_NAMED_TYPE_H_
