@@ -34,6 +34,26 @@ class NamedType : public Traits<NamedType<T, Tag, Traits...>>... {
   [[nodiscard]] constexpr T& get() { return value_; }
   [[nodiscard]] constexpr std::remove_reference_t<T> const& get() const { return value_; }
 
+  // Addition
+  constexpr NamedType operator+(NamedType const& other) const {
+    return NamedType(this->value_ + other.value_);
+  }
+  NamedType& operator+=(NamedType const& other) {
+    this->value_ += other.value_;
+    return this->value_;
+  }
+  constexpr NamedType operator+() const { return NamedType(+this->value_); }
+
+  // Subtraction
+  constexpr NamedType operator-(NamedType const& other) const {
+    return NamedType(this->value_ - other.value_);
+  }
+  NamedType& operator-=(NamedType const& other) {
+    this->value_ -= other.value_;
+    return this->value_;
+  }
+  constexpr NamedType operator-() const { return NamedType(-this->value_); }
+
  private:
   T value_;
 };
