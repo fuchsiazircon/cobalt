@@ -1637,9 +1637,10 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
         GetEventRecordWithMetricType(metric_id, metric_type);
     local_aggregation::LocalAggregateStorage::MetricAggregateRef aggregate =
         store
-            ->GetMetricAggregate(event_record->project_context()->project().customer_id(),
-                                 event_record->project_context()->project().project_id(),
-                                 event_record->metric()->id())
+            ->GetMetricAggregate(
+                {.customer_id = event_record->project_context()->project().customer_id(),
+                 .project_id = event_record->project_context()->project().project_id(),
+                 .metric_id = event_record->metric()->id()})
             .ConsumeValueOrDie();
     return aggregate.aggregate()->by_report_id().at(report_id);
   }

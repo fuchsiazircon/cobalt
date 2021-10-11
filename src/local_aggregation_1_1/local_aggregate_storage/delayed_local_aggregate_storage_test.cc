@@ -69,7 +69,7 @@ class DelayedLocalAggregateStorageTest : public util::testing::TestWithFiles {
 
 TEST_F(DelayedLocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
   {
-    StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(123, 100, 1);
+    StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate({123, 100, 1});
     ASSERT_TRUE(agg_or.ok());
 
     MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
@@ -80,7 +80,7 @@ TEST_F(DelayedLocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
 
   ReplaceRegistry();
   {
-    StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(123, 100, 1);
+    StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate({123, 100, 1});
     ASSERT_TRUE(agg_or.ok());
 
     MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
@@ -92,7 +92,7 @@ TEST_F(DelayedLocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
 
 TEST_F(DelayedLocalAggregateStorageTest, CleansUpOldMetrics) {
   {
-    StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(123, 100, 1);
+    StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate({123, 100, 1});
     ASSERT_TRUE(agg_or.ok());
     MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
 
@@ -107,12 +107,12 @@ TEST_F(DelayedLocalAggregateStorageTest, CleansUpOldMetrics) {
   metrics->erase(metrics->begin() + kOccurrenceMetricMetricIndex);
   ReplaceRegistry(std::move(registry));
 
-  ASSERT_FALSE(storage_->GetMetricAggregate(123, 100, 1).ok());
+  ASSERT_FALSE(storage_->GetMetricAggregate({123, 100, 1}).ok());
 }
 
 TEST_F(DelayedLocalAggregateStorageTest, CleansUpOldProjects) {
   {
-    StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(123, 100, 1);
+    StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate({123, 100, 1});
     ASSERT_TRUE(agg_or.ok());
     MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
 
@@ -125,12 +125,12 @@ TEST_F(DelayedLocalAggregateStorageTest, CleansUpOldProjects) {
   registry->mutable_customers(0)->mutable_projects()->RemoveLast();
   ReplaceRegistry(std::move(registry));
 
-  ASSERT_FALSE(storage_->GetMetricAggregate(123, 100, 1).ok());
+  ASSERT_FALSE(storage_->GetMetricAggregate({123, 100, 1}).ok());
 }
 
 TEST_F(DelayedLocalAggregateStorageTest, DeleteDataWorks) {
   {
-    StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate(123, 100, 1);
+    StatusOr<MetricAggregateRef> agg_or = storage_->GetMetricAggregate({123, 100, 1});
     ASSERT_TRUE(agg_or.ok());
     MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
 
@@ -141,7 +141,7 @@ TEST_F(DelayedLocalAggregateStorageTest, DeleteDataWorks) {
 
   storage_->DeleteData();
 
-  ASSERT_FALSE(storage_->HasMetricAggregate(123, 100, 1));
+  ASSERT_FALSE(storage_->HasMetricAggregate({123, 100, 1}));
 }
 
 class DelayedLocalAggregateStorageTestDeadlock : public util::testing::TestWithFiles {};
@@ -153,7 +153,7 @@ TEST_F(DelayedLocalAggregateStorageTestDeadlock, NoDeadlock) {
     DelayedLocalAggregateStorage storage(test_folder(), fs(), &global_project_context_factory,
                                          std::chrono::milliseconds(100));
 
-    StatusOr<MetricAggregateRef> agg_or = storage.GetMetricAggregate(123, 100, 1);
+    StatusOr<MetricAggregateRef> agg_or = storage.GetMetricAggregate({123, 100, 1});
     ASSERT_TRUE(agg_or.ok());
     MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
 
