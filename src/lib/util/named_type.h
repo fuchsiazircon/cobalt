@@ -64,6 +64,13 @@ class NamedType {
   }
   constexpr NamedType operator-() const { return NamedType(-this->value_); }
 
+  // Printing
+  void print(std::ostream& os) const { os << this->value_; }
+  friend std::ostream& operator<<(std::ostream& os, const NamedType& other) {
+    other.print(os);
+    return os;
+  }
+
  private:
   T value_;
 };
