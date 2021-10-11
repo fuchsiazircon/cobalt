@@ -23,6 +23,15 @@ namespace cobalt::local_aggregation {
 // embedder to chose which StorageStrategy is best.
 class LocalAggregateStorage {
  public:
+  struct MetricAggregateKey {
+    // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
+    MetricAggregateKey(uint32_t customer_id, uint32_t project_id, uint32_t metric_id)
+        : customer_id(customer_id), project_id(project_id), metric_id(metric_id) {}
+    uint32_t customer_id;
+    uint32_t project_id;
+    uint32_t metric_id;
+  };
+
   enum class StorageStrategy {
     // Use the ImmediateLocalAggregateStorage implementation. This method writes to disk
     // synchronously after each call to SaveMetricAggregate.
@@ -37,39 +46,22 @@ class LocalAggregateStorage {
   // that holds the mutex for the LocalAggregateStorage it came from.
   class MetricAggregateRef {
    public:
-    // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-    MetricAggregateRef(uint32_t customer_id, uint32_t project_id, uint32_t metric_id,
-                       MetricAggregate *aggregate, LocalAggregateStorage *self, std::mutex &mutex)
-        : customer_id_(customer_id),
-          project_id_(project_id),
-          metric_id_(metric_id),
-          aggregate_(aggregate),
-          self_(self),
-          lock_(mutex) {}
+    MetricAggregateRef(MetricAggregateKey key, MetricAggregate *aggregate,
+                       LocalAggregateStorage *self, std::mutex &mutex)
+        : key_(key), aggregate_(aggregate), self_(self), lock_(mutex) {}
 
-    // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-    MetricAggregateRef(uint32_t customer_id, uint32_t project_id, uint32_t metric_id,
-                       MetricAggregate *aggregate, LocalAggregateStorage *self,
-                       std::unique_lock<std::mutex> mutex_lock)
-        : customer_id_(customer_id),
-          project_id_(project_id),
-          metric_id_(metric_id),
-          aggregate_(aggregate),
-          self_(self),
-          lock_(std::move(mutex_lock)) {}
+    MetricAggregateRef(MetricAggregateKey key, MetricAggregate *aggregate,
+                       LocalAggregateStorage *self, std::unique_lock<std::mutex> mutex_lock)
+        : key_(key), aggregate_(aggregate), self_(self), lock_(std::move(mutex_lock)) {}
 
     // Returns the pointer to the contained MetricAggregate
     MetricAggregate *aggregate() { return aggregate_; }
 
     // Triggers the source LocalAggregateStorage to save the given MetricAggregate.
-    util::Status Save() {
-      return self_->SaveMetricAggregate(customer_id_, project_id_, metric_id_);
-    }
+    util::Status Save() { return self_->SaveMetricAggregate(key_); }
 
    private:
-    uint32_t customer_id_;
-    uint32_t project_id_;
-    uint32_t metric_id_;
+    MetricAggregateKey key_;
 
     MetricAggregate *aggregate_;
     LocalAggregateStorage *self_;
@@ -87,9 +79,8 @@ class LocalAggregateStorage {
   //
   // Note: After modifying the MetricAggregate returned by this function, the user is expected to
   // call 'SaveMetricAggregate' so that the modified values can be persisted to disk.
-  virtual lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(uint32_t customer_id,
-                                                                         uint32_t project_id,
-                                                                         uint32_t metric_id) = 0;
+  virtual lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(
+      MetricAggregateKey key) = 0;
 
   // When DeleteData is called, all aggregated data should be deleted and written to disk
   // immediately.
@@ -104,8 +95,7 @@ class LocalAggregateStorage {
   // (customer, project, metric) tuple to disk.
   //
   // Note: This should be called after modifying the MetricAggregate returned by GetMetricAggregate.
-  virtual util::Status SaveMetricAggregate(uint32_t customer_id, uint32_t project_id,
-                                           uint32_t metric_id) = 0;
+  virtual util::Status SaveMetricAggregate(MetricAggregateKey key) = 0;
 };
 
 }  // namespace cobalt::local_aggregation

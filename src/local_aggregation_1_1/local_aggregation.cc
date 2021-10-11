@@ -39,9 +39,9 @@ util::Status LocalAggregation::AddEvent(const logger::EventRecord &event_record)
 
   CB_ASSIGN_OR_RETURN(
       LocalAggregateStorage::MetricAggregateRef aggregate,
-      aggregate_storage_->GetMetricAggregate(
+      aggregate_storage_->GetMetricAggregate(LocalAggregateStorage::MetricAggregateKey(
           event_record.project_context()->project().customer_id(),
-          event_record.project_context()->project().project_id(), event_record.metric()->id()));
+          event_record.project_context()->project().project_id(), event_record.metric()->id())));
 
   for (const auto &report : event_record.metric()->reports()) {
     auto procedure = AggregationProcedure::Get(*event_record.metric(), report);
