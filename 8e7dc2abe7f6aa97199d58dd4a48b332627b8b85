@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de10152a_3509c6d5",
+        "filename": "src/lib/util/named_type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-11T23:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b9d6b0c_2c35f435",
+      "range": {
+        "startLine": 30,
+        "startChar": 41,
+        "endLine": 30,
+        "endChar": 49
+      },
+      "revId": "8e7dc2abe7f6aa97199d58dd4a48b332627b8b85",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4940a436_987cca73",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-11T22:55:01Z",
       "side": 1,
       "message": "Maybe add a comment to each of these (4) methods to help future editors understand the purpose of each one.",
+      "range": {
+        "startLine": 45,
+        "startChar": 31,
+        "endLine": 45,
+        "endChar": 49
+      },
+      "revId": "8e7dc2abe7f6aa97199d58dd4a48b332627b8b85",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a12960ad_4f4bba4d",
+        "filename": "src/lib/util/named_type.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-11T23:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4940a436_987cca73",
       "range": {
         "startLine": 45,
         "startChar": 31,
