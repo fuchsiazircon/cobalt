@@ -34,12 +34,12 @@ std::string MetricNameForId(uint32_t id) { return NameForId("Metric-", id); }
 // We create 3n projects for customer n.
 size_t NumProjectsForCustomer(uint32_t customer_id) { return size_t{3} * customer_id; }
 
-void SetupReport(uint32_t report_id, ReportDefinition* report) {
+void SetupReport(ReportId report_id, ReportDefinition* report) {
   report->set_id(report_id);
   report->set_report_name(ReportNameForId(report_id));
 }
 
-void SetupMetric(uint32_t metric_id, MetricDefinition* metric) {
+void SetupMetric(MetricId metric_id, MetricDefinition* metric) {
   metric->set_id(metric_id);
   metric->set_metric_name(MetricNameForId(metric_id));
   for (size_t i = 1u; i < kNumReportsPerMetric; i++) {

@@ -70,14 +70,14 @@ class ProjectConfigs {
   // (customer_id, project_id, metric_id), or nullptr if no such metric exists.
   [[nodiscard]] const MetricDefinition* GetMetricDefinition(uint32_t customer_id,
                                                             uint32_t project_id,
-                                                            uint32_t metric_id) const;
+                                                            MetricId metric_id) const;
 
   // Returns the ReportDefinition for the metric with the given
   // (customer_id, project_id, metric_id, report_id), or nullptr if no such
   // report exists.
   [[nodiscard]] const ReportDefinition* GetReportDefinition(uint32_t customer_id,
-                                                            uint32_t project_id, uint32_t metric_id,
-                                                            uint32_t report_id) const;
+                                                            uint32_t project_id, MetricId metric_id,
+                                                            ReportId report_id) const;
 
   // Returns whether or not this instance of ProjectConfigs contains data for
   // exactly one project.
