@@ -65,7 +65,7 @@ class EventLogger {
                    const std::chrono::system_clock::time_point& event_timestamp);
 
   // Prepare an event for logging, and validate that it is suitable.
-  util::Status PrepareAndValidateEvent(uint32_t metric_id,
+  util::Status PrepareAndValidateEvent(MetricId metric_id,
                                        MetricDefinition::MetricType expected_type,
                                        EventRecord* event_record);
 

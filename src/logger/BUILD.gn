@@ -53,6 +53,10 @@ source_set("project_context") {
     "$cobalt_root/src/registry:proto_config",
   ]
 
+  deps = [
+    "$cobalt_root/src/lib/client/cpp:strong_types",
+  ]
+
   public_deps = [
     ":status",
     "$cobalt_root/src:logging",
