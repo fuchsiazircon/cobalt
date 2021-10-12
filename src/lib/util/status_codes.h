@@ -33,6 +33,12 @@ enum StatusCode {
   DO_NOT_USE = -1,
 };
 
+// Maps a StatusCode to a human-readable string.
+std::string StatusCodeToString(StatusCode code);
+
+// Implementation of the steam operator for printing StatusCodes.
+std::ostream& operator<<(std::ostream& os, StatusCode code);
+
 // Tries to map a unix errno to a StatusCode.
 //
 // If the errno is 0, this will return StatusCode::OK. If there is no known mapping for the provided
