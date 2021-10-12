@@ -48,7 +48,7 @@ class IntegerHistogramAggregationProcedureTest : public testing::TestAggregation
 };
 
 TEST_F(IntegerHistogramAggregationProcedureTest, UpdateAggregateWorksInteger) {
-  uint32_t metric_id = kIntegerMetricMetricId;
+  MetricId metric_id = kIntegerMetricMetricId;
   int report_index = kIntegerMetricFleetwideHistogramsReportIndex;
   auto procedure = GetProcedureFor(metric_id, report_index);
 
@@ -64,7 +64,7 @@ TEST_F(IntegerHistogramAggregationProcedureTest, UpdateAggregateWorksInteger) {
 }
 
 TEST_F(IntegerHistogramAggregationProcedureTest, UpdateAggregateWorksIntegerHistogram) {
-  uint32_t metric_id = kIntegerHistogramMetricMetricId;
+  MetricId metric_id = kIntegerHistogramMetricMetricId;
   int report_index = kIntegerHistogramMetricFleetwideHistogramsReportIndex;
   auto procedure = GetProcedureFor(metric_id, report_index);
 
@@ -81,7 +81,7 @@ TEST_F(IntegerHistogramAggregationProcedureTest, UpdateAggregateWorksIntegerHist
 }
 
 TEST_F(IntegerHistogramAggregationProcedureTest, GenerateObservationWorksInteger) {
-  uint32_t metric_id = kIntegerMetricMetricId;
+  MetricId metric_id = kIntegerMetricMetricId;
   int report_index = kIntegerMetricFleetwideHistogramsReportIndex;
   auto procedure = GetProcedureFor(metric_id, report_index);
 
@@ -112,7 +112,7 @@ TEST_F(IntegerHistogramAggregationProcedureTest, GenerateObservationWorksInteger
 }
 
 TEST_F(IntegerHistogramAggregationProcedureTest, GenerateObservationWorksIntegerHistogram) {
-  uint32_t metric_id = kIntegerHistogramMetricMetricId;
+  MetricId metric_id = kIntegerHistogramMetricMetricId;
   int report_index = kIntegerHistogramMetricFleetwideHistogramsReportIndex;
   auto procedure = GetProcedureFor(metric_id, report_index);
 

@@ -310,7 +310,7 @@ util::Status EventLogger::Log(std::unique_ptr<EventRecord> event_record,
   return util::Status::OK;
 }
 
-util::Status EventLogger::PrepareAndValidateEvent(uint32_t metric_id,
+util::Status EventLogger::PrepareAndValidateEvent(MetricId metric_id,
                                                   MetricDefinition::MetricType expected_type,
                                                   EventRecord* event_record) {
   if (event_record->metric() == nullptr) {

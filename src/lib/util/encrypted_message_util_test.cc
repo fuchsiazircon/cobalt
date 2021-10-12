@@ -147,7 +147,7 @@ TEST_F(EncryptedMessageMakerTest, EncryptEnvelope) {
   auto maker = std::move(encrypted_message_maker_or_status.ValueOrDie());
 
   // Build an envelope proto.
-  uint32_t metric_id = 25;
+  MetricId metric_id = 25;
   Envelope envelope;
   envelope.add_batch()->mutable_meta_data()->set_metric_id(metric_id);
 
