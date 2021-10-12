@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105a54fb_e364819b",
+        "filename": "src/logger/observation_writer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-12T17:59:52Z",
+      "side": 0,
+      "message": "I don\u0027t think logging should be removed, unless you are certain that the error message is logged higher up the stack.",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "4ad629b8dc55f6d0406e1212224bf69bc382228c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f769381_0b90ee9b",
+        "filename": "src/logger/observation_writer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-12T17:59:52Z",
+      "side": 0,
+      "message": "Same here.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "4ad629b8dc55f6d0406e1212224bf69bc382228c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
