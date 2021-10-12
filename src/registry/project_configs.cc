@@ -105,7 +105,7 @@ const ProjectConfig* ProjectConfigs::GetProjectConfig(uint32_t customer_id,
 
 const MetricDefinition* ProjectConfigs::GetMetricDefinition(uint32_t customer_id,
                                                             uint32_t project_id,
-                                                            uint32_t metric_id) const {
+                                                            MetricId metric_id) const {
   auto iter = metrics_by_id_.find(std::make_tuple(customer_id, project_id, metric_id));
   if (iter == metrics_by_id_.end()) {
     return nullptr;
@@ -114,8 +114,8 @@ const MetricDefinition* ProjectConfigs::GetMetricDefinition(uint32_t customer_id
 }
 
 const ReportDefinition* ProjectConfigs::GetReportDefinition(uint32_t customer_id,
-                                                            uint32_t project_id, uint32_t metric_id,
-                                                            uint32_t report_id) const {
+                                                            uint32_t project_id, MetricId metric_id,
+                                                            ReportId report_id) const {
   auto iter = reports_by_id_.find(std::make_tuple(customer_id, project_id, metric_id, report_id));
   if (iter == reports_by_id_.end()) {
     return nullptr;

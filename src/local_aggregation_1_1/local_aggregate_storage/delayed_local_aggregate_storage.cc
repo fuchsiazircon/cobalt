@@ -180,7 +180,7 @@ void DelayedLocalAggregateStorage::Run() {
 
 // TODO(http://fxbug.dev/85571) NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
 bool DelayedLocalAggregateStorage::HasMetricAggregate(uint32_t customer_id, uint32_t project_id,
-                                                      uint32_t metric_id) {
+                                                      MetricId metric_id) {
   if (aggregates_.by_customer_id().count(customer_id)) {
     CustomerAggregates &customer = aggregates_.mutable_by_customer_id()->at(customer_id);
     if (customer.by_project_id().count(project_id)) {
@@ -196,7 +196,7 @@ bool DelayedLocalAggregateStorage::HasMetricAggregate(uint32_t customer_id, uint
 
 lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef>
 DelayedLocalAggregateStorage::GetMetricAggregate(uint32_t customer_id, uint32_t project_id,
-                                                 uint32_t metric_id) {
+                                                 MetricId metric_id) {
   std::unique_lock<std::mutex> data_lock(data_mutex_);
 
   if (HasMetricAggregate(customer_id, project_id, metric_id)) {

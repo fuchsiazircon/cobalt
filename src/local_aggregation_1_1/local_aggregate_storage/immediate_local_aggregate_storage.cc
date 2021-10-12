@@ -66,7 +66,7 @@ void ImmediateLocalAggregateStorage::DeleteOutdatedMetrics() {
       for (const auto &metric_file : fs_->ListFiles(project_dir).ConsumeValueOr({})) {
         auto metric_filename = absl::StrCat(project_dir, "/", metric_file);
 
-        uint32_t metric_id;
+        MetricId metric_id;
         if (!absl::SimpleAtoi(metric_file, &metric_id)) {
           LOG(WARNING) << "Unable to parse metric file name `" << metric_file << "` as an integer";
           continue;
@@ -115,7 +115,7 @@ void ImmediateLocalAggregateStorage::InitializePersistentStore() {
 lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef>
 ImmediateLocalAggregateStorage::GetMetricAggregate(const uint32_t customer_id,
                                                    const uint32_t project_id,
-                                                   const uint32_t metric_id) {
+                                                   const MetricId metric_id) {
   // Check if the file has already been read
   auto tuple = std::make_tuple(customer_id, project_id, metric_id);
   auto aggregate = aggregates_.find(tuple);
@@ -153,7 +153,7 @@ ImmediateLocalAggregateStorage::GetMetricAggregate(const uint32_t customer_id,
 
 util::Status ImmediateLocalAggregateStorage::SaveMetricAggregate(const uint32_t customer_id,
                                                                  const uint32_t project_id,
-                                                                 const uint32_t metric_id) {
+                                                                 const MetricId metric_id) {
   auto aggregate = aggregates_.find(std::make_tuple(customer_id, project_id, metric_id));
   if (aggregate != aggregates_.end()) {
     return proto_store_.Write(
