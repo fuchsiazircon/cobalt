@@ -106,7 +106,7 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
                                    fs(), project_context_factory_.get());
   }
 
-  MetricAggregateRef GetMetricAggregate(uint32_t metric_id) {
+  MetricAggregateRef GetMetricAggregate(MetricId metric_id) {
     lib::statusor::StatusOr<MetricAggregateRef> metric_aggregate_or =
         aggregate_storage_->GetMetricAggregate(kCustomerId, kProjectId, metric_id);
     EXPECT_TRUE(metric_aggregate_or.ok());
