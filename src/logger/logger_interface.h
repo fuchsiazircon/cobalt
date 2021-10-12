@@ -41,7 +41,7 @@ class LoggerInterface {
   // if there is no natural notion of event type.
   //
   virtual util::Status LogEvent2(MetricId metric_id, uint32_t event_code) = 0;
-  Status LogEvent(uint32_t metric_id, uint32_t event_code) {
+  Status LogEvent(MetricId metric_id, uint32_t event_code) {
     return StatusFromUtilStatus(LogEvent2(MetricId(metric_id), event_code));
   }
 
@@ -70,7 +70,7 @@ class LoggerInterface {
   virtual util::Status LogEventCount2(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                                       const std::string& component, int64_t period_duration_micros,
                                       uint32_t count) = 0;
-  Status LogEventCount(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+  Status LogEventCount(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                        const std::string& component, int64_t period_duration_micros,
                        uint32_t count) {
     return StatusFromUtilStatus(
@@ -78,7 +78,7 @@ class LoggerInterface {
   }
 
   // DEPRECATED. TODO(zmbush): Remove
-  Status LogEventCount(uint32_t metric_id, uint32_t event_code, const std::string& component,
+  Status LogEventCount(MetricId metric_id, uint32_t event_code, const std::string& component,
                        int64_t period_duration_micros, uint32_t count) {
     return LogEventCount(metric_id, (std::vector<uint32_t>){event_code}, component,
                          period_duration_micros, count);
@@ -101,14 +101,14 @@ class LoggerInterface {
   // of microseconds.
   virtual util::Status LogElapsedTime2(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                                        const std::string& component, int64_t elapsed_micros) = 0;
-  Status LogElapsedTime(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+  Status LogElapsedTime(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                         const std::string& component, int64_t elapsed_micros) {
     return StatusFromUtilStatus(
         LogElapsedTime2(MetricId(metric_id), event_codes, component, elapsed_micros));
   }
 
   // DEPRECATED. TODO(zmbush): Remove
-  Status LogElapsedTime(uint32_t metric_id, uint32_t event_code, const std::string& component,
+  Status LogElapsedTime(MetricId metric_id, uint32_t event_code, const std::string& component,
                         int64_t elapsed_micros) {
     return LogElapsedTime(metric_id, (std::vector<uint32_t>){event_code}, component,
                           elapsed_micros);
@@ -130,13 +130,13 @@ class LoggerInterface {
   // |fps| The average-frame rate in frames-per-second.
   virtual util::Status LogFrameRate2(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                                      const std::string& component, float fps) = 0;
-  Status LogFrameRate(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+  Status LogFrameRate(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                       const std::string& component, float fps) {
     return StatusFromUtilStatus(LogFrameRate2(MetricId(metric_id), event_codes, component, fps));
   }
 
   // DEPRECATED. TODO(zmbush): Remove
-  Status LogFrameRate(uint32_t metric_id, uint32_t event_code, const std::string& component,
+  Status LogFrameRate(MetricId metric_id, uint32_t event_code, const std::string& component,
                       float fps) {
     return LogFrameRate(metric_id, (std::vector<uint32_t>){event_code}, component, fps);
   }
@@ -157,14 +157,14 @@ class LoggerInterface {
   // |bytes| The memory used, in bytes.
   virtual util::Status LogMemoryUsage2(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                                        const std::string& component, int64_t bytes) = 0;
-  Status LogMemoryUsage(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+  Status LogMemoryUsage(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                         const std::string& component, int64_t bytes) {
     return StatusFromUtilStatus(
         LogMemoryUsage2(MetricId(metric_id), event_codes, component, bytes));
   }
 
   // DEPRECATED. TODO(zmbush): Remove
-  Status LogMemoryUsage(uint32_t metric_id, uint32_t event_code, const std::string& component,
+  Status LogMemoryUsage(MetricId metric_id, uint32_t event_code, const std::string& component,
                         int64_t bytes) {
     return LogMemoryUsage(metric_id, (std::vector<uint32_t>){event_code}, component, bytes);
   }
@@ -189,14 +189,14 @@ class LoggerInterface {
   virtual util::Status LogIntHistogram2(MetricId metric_id,
                                         const std::vector<uint32_t>& event_codes,
                                         const std::string& component, HistogramPtr histogram) = 0;
-  Status LogIntHistogram(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+  Status LogIntHistogram(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                          const std::string& component, HistogramPtr histogram) {
     return StatusFromUtilStatus(
         LogIntHistogram2(MetricId(metric_id), event_codes, component, std::move(histogram)));
   }
 
   // DEPRECATED. TODO(zmbush): Remove
-  Status LogIntHistogram(uint32_t metric_id, uint32_t event_code, const std::string& component,
+  Status LogIntHistogram(MetricId metric_id, uint32_t event_code, const std::string& component,
                          HistogramPtr histogram) {
     return LogIntHistogram(metric_id, (std::vector<uint32_t>){event_code}, component,
                            std::move(histogram));
@@ -218,7 +218,7 @@ class LoggerInterface {
   // empty vector if no metric dimensions have been defined.
   virtual util::Status LogOccurrence2(MetricId metric_id, uint64_t count,
                                       const std::vector<uint32_t>& event_codes) = 0;
-  Status LogOccurrence(uint32_t metric_id, uint64_t count,
+  Status LogOccurrence(MetricId metric_id, uint64_t count,
                        const std::vector<uint32_t>& event_codes) {
     return StatusFromUtilStatus(LogOccurrence2(MetricId(metric_id), count, event_codes));
   }
@@ -236,7 +236,7 @@ class LoggerInterface {
   // empty vector if no metric dimensions have been defined.
   virtual util::Status LogInteger2(MetricId metric_id, int64_t value,
                                    const std::vector<uint32_t>& event_codes) = 0;
-  Status LogInteger(uint32_t metric_id, int64_t value, const std::vector<uint32_t>& event_codes) {
+  Status LogInteger(MetricId metric_id, int64_t value, const std::vector<uint32_t>& event_codes) {
     return StatusFromUtilStatus(LogInteger2(MetricId(metric_id), value, event_codes));
   }
 
@@ -256,7 +256,7 @@ class LoggerInterface {
   // empty vector if no metric dimensions have been defined.
   virtual util::Status LogIntegerHistogram2(MetricId metric_id, HistogramPtr histogram,
                                             const std::vector<uint32_t>& event_codes) = 0;
-  Status LogIntegerHistogram(uint32_t metric_id, HistogramPtr histogram,
+  Status LogIntegerHistogram(MetricId metric_id, HistogramPtr histogram,
                              const std::vector<uint32_t>& event_codes) {
     return StatusFromUtilStatus(
         LogIntegerHistogram2(MetricId(metric_id), std::move(histogram), event_codes));
@@ -275,7 +275,7 @@ class LoggerInterface {
   // empty vector if no metric dimensions have been defined.
   virtual util::Status LogString2(MetricId metric_id, const std::string& string_value,
                                   const std::vector<uint32_t>& event_codes) = 0;
-  Status LogString(uint32_t metric_id, const std::string& string_value,
+  Status LogString(MetricId metric_id, const std::string& string_value,
                    const std::vector<uint32_t>& event_codes) {
     return StatusFromUtilStatus(LogString2(MetricId(metric_id), string_value, event_codes));
   }
@@ -293,7 +293,7 @@ class LoggerInterface {
   // therefore it is the client's responsibility to make sure the EventValues
   // contents match the proto defined.
   virtual util::Status LogCustomEvent2(MetricId metric_id, EventValuesPtr event_values) = 0;
-  Status LogCustomEvent(uint32_t metric_id, EventValuesPtr event_values) {
+  Status LogCustomEvent(MetricId metric_id, EventValuesPtr event_values) {
     return StatusFromUtilStatus(LogCustomEvent2(MetricId(metric_id), std::move(event_values)));
   }
 
@@ -309,7 +309,7 @@ class LoggerInterface {
   // serialized proto matches the defined proto.
   virtual util::Status LogSerializedCustomEvent2(MetricId metric_id,
                                                  std::unique_ptr<std::string> serialized_proto) = 0;
-  Status LogSerializedCustomEvent(uint32_t metric_id,
+  Status LogSerializedCustomEvent(MetricId metric_id,
                                   std::unique_ptr<std::string> serialized_proto) {
     return StatusFromUtilStatus(
         LogSerializedCustomEvent2(MetricId(metric_id), std::move(serialized_proto)));

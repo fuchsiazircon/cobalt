@@ -12,10 +12,9 @@
 namespace cobalt {
 
 using CustomerId = util::NamedType<uint32_t, struct CustomerIdTag>;
-using CustomerName = util::NamedType<std::string, struct CustomerNameTag>;
 using ProjectId = util::NamedType<uint32_t, struct ProjectIdTag>;
-using ProjectName = util::NamedType<std::string, struct ProjectNameTag>;
 using MetricId = util::NamedType<uint32_t, struct MetricIdTag>;
+using ReportId = util::NamedType<uint32_t, struct ReportIdTag>;
 
 }  // namespace cobalt
 
