@@ -32,7 +32,7 @@ class MemoryObservationStoreTest : public ::testing::Test {
   // Adds an Observation to the MemoryObservationStore with the given |metric_id|
   // and such that MemoryObservationStore will consider the size of the
   // Observation to be equal to  |num_bytes|.
-  util::Status AddObservation(size_t num_bytes, uint32_t metric_id = kMetricId,
+  util::Status AddObservation(size_t num_bytes, MetricId metric_id = kMetricId,
                               bool is_contribution = false) {
     auto message = std::make_unique<EncryptedMessage>();
     // We subtract 1 from |num_bytes| because MemoryObservationStore adds one

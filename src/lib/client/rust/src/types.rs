@@ -10,7 +10,7 @@ macro_rules! make_types {
 
     ($($name:ident: $ty:ty),+) => {
         $(
-            #[derive(Clone, Hash, Eq, PartialEq, Ord, PartialOrd)]
+            #[derive(Copy, Clone, Hash, Eq, PartialEq, Ord, PartialOrd)]
             pub struct $name(pub $ty);
 
             impl From<$ty> for $name {
@@ -30,8 +30,7 @@ macro_rules! make_types {
 
 make_types! {
     CustomerId: u32,
-    CustomerName: String,
     ProjectId: u32,
-    ProjectName: String,
     MetricId: u32,
+    ReportId: u32,
 }
