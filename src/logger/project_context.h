@@ -12,6 +12,7 @@
 
 #include <google/protobuf/repeated_field.h>
 
+#include "src/lib/client/cpp/strong_types.h"
 #include "src/lib/statusor/statusor.h"
 #include "src/logger/status.h"
 #include "src/registry/cobalt_registry.pb.h"
@@ -22,7 +23,7 @@
 namespace cobalt::logger {
 
 // A pair (metric ID, report ID).
-using MetricReportId = std::pair<uint32_t, uint32_t>;
+using MetricReportId = std::pair<MetricId, ReportId>;
 
 // A reference object that gives access to the names and IDs of a Metric and
 // its owning Project and Customer. One way to obtain a MetricRef is the method
@@ -38,7 +39,7 @@ class MetricRef {
 
   [[nodiscard]] std::string ProjectDebugString() const;
 
-  [[nodiscard]] uint32_t metric_id() const;
+  [[nodiscard]] MetricId metric_id() const;
 
   [[nodiscard]] const MetricDefinition* metric_definition() const;
 
@@ -92,7 +93,7 @@ class ProjectContext {
 
   // Returns the MetricDefinition for the metric with the given ID, or
   // nullptr if there is no such metric.
-  const MetricDefinition* GetMetric(uint32_t metric_id) const;
+  const MetricDefinition* GetMetric(MetricId metric_id) const;
 
   // Makes a MetricRef that wraps this ProjectContext's Project and the given
   // metric_definition (which should have been obtained via GetMetric()).

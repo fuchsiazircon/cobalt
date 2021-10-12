@@ -60,8 +60,8 @@ util::Status MemoryObservationStore::StoreObservation(
 
   uint32_t customer_id = metadata->customer_id();
   uint32_t project_id = metadata->project_id();
-  uint32_t metric_id = metadata->metric_id();
-  uint32_t report_id = metadata->report_id();
+  MetricId metric_id = metadata->metric_id();
+  ReportId report_id = metadata->report_id();
 
   util::Status status =
       current_envelope_->StoreObservation(std::move(observation), std::move(metadata));
