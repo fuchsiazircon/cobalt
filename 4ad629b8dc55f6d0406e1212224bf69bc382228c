@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "857885dc_535ba1f0",
+        "filename": "src/logger/observation_writer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-12T19:27:07Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "105a54fb_e364819b",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "4ad629b8dc55f6d0406e1212224bf69bc382228c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f769381_0b90ee9b",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-12T17:59:52Z",
       "side": 0,
       "message": "Same here.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "4ad629b8dc55f6d0406e1212224bf69bc382228c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "574ba11d_4d611ae3",
+        "filename": "src/logger/observation_writer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-12T19:27:07Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "8f769381_0b90ee9b",
       "range": {
         "startLine": 48,
         "startChar": 4,
