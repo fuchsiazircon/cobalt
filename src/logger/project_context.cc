@@ -82,7 +82,7 @@ ProjectContext::ProjectContext(uint32_t customer_id, const std::string& customer
   }
 }
 
-const MetricDefinition* ProjectContext::GetMetric(const uint32_t metric_id) const {
+const MetricDefinition* ProjectContext::GetMetric(const MetricId metric_id) const {
   auto iter = metrics_by_id_.find(metric_id);
   if (iter == metrics_by_id_.end()) {
     return nullptr;

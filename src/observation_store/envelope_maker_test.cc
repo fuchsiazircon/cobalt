@@ -54,7 +54,7 @@ class EnvelopeMakerTest : public ::testing::Test {
   //
   // |expected_this_batch_size| The expected number of Observations in the
   // batch, including the new Observation.
-  void AddObservation(size_t num_bytes, uint32_t metric_id, int expected_num_batches,
+  void AddObservation(size_t num_bytes, MetricId metric_id, int expected_num_batches,
                       int expected_this_batch_index, int expected_this_batch_size,
                       util::StatusCode expected_status_code,
                       const std::string& contribution_id = std::string()) {
@@ -117,7 +117,7 @@ class EnvelopeMakerTest : public ::testing::Test {
   //
   // expected_this_batch_size: What is the expected number of Observations in
   //  the current batch *before* the first add.
-  void AddManyObservations(int first, int limit, uint32_t metric_id, int expected_num_batches,
+  void AddManyObservations(int first, int limit, MetricId metric_id, int expected_num_batches,
                            int expected_this_batch_index, int expected_this_batch_size) {
     for (int i = first; i < limit; i++) {
       AddObservation(10 + i, metric_id, expected_num_batches, expected_this_batch_index,
@@ -205,7 +205,7 @@ TEST_F(EnvelopeMakerTest, TestThrice) {
 // Tests the MergeWith() method.
 TEST_F(EnvelopeMakerTest, MergeWith) {
   // Add metric 1 batch to EnvelopeMaker 1 with strings 0..9
-  uint32_t metric_id = kFirstMetricId;
+  MetricId metric_id = kFirstMetricId;
   int expected_num_batches = 1;
   int expected_this_batch_index = 0;
   int expected_this_batch_size = 0;

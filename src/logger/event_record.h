@@ -22,7 +22,7 @@ namespace cobalt::logger {
 class EventRecord {
  public:
   static lib::statusor::StatusOr<std::unique_ptr<EventRecord>> MakeEventRecord(
-      std::shared_ptr<const ProjectContext> project_context, uint32_t metric_id) {
+      std::shared_ptr<const ProjectContext> project_context, MetricId metric_id) {
     std::unique_ptr<EventRecord> record(new EventRecord(std::move(project_context), metric_id));
 
     if (record->metric_) {
@@ -54,7 +54,7 @@ class EventRecord {
   }
 
  private:
-  EventRecord(std::shared_ptr<const ProjectContext> project_context, uint32_t metric_id)
+  EventRecord(std::shared_ptr<const ProjectContext> project_context, MetricId metric_id)
       : project_context_(std::move(project_context)), event_(std::make_unique<Event>()) {
     metric_ = project_context_->GetMetric(metric_id);
   }

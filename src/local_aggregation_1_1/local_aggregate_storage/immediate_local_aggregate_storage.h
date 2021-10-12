@@ -51,13 +51,13 @@ class ImmediateLocalAggregateStorage : public LocalAggregateStorage {
   ~ImmediateLocalAggregateStorage() override = default;
   lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(uint32_t customer_id,
                                                                  uint32_t project_id,
-                                                                 uint32_t metric_id) override;
+                                                                 MetricId metric_id) override;
 
   void DeleteData() override;
 
  protected:
   util::Status SaveMetricAggregate(uint32_t customer_id, uint32_t project_id,
-                                   uint32_t metric_id) override;
+                                   MetricId metric_id) override;
 
   void ResetInternalMetrics(logger::InternalMetrics *internal_metrics) override {}
 
