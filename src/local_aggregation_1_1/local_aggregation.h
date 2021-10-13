@@ -7,7 +7,6 @@
 
 #include "src/lib/util/clock.h"
 #include "src/lib/util/file_system.h"
-#include "src/lib/util/status.h"
 #include "src/local_aggregation_1_1/aggregation_procedures/aggregation_procedure.h"
 #include "src/local_aggregation_1_1/local_aggregate_storage/local_aggregate_storage.h"
 #include "src/local_aggregation_1_1/observation_generator.h"
@@ -17,6 +16,7 @@
 #include "src/logger/project_context_factory.h"
 #include "src/pb/metadata_builder.h"
 #include "src/public/cobalt_config.h"
+#include "src/public/lib/util/status.h"
 #include "src/system_data/system_data.h"
 
 namespace cobalt::local_aggregation {
