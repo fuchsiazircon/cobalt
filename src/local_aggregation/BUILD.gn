@@ -111,6 +111,7 @@ source_set("aggregate_store") {
     "$cobalt_root/src/logger:observation_writer",
     "$cobalt_root/src/logger:status",
     "$cobalt_root/src/pb",
+    "$cobalt_root/src/public/lib/util:status",
     "$cobalt_root/src/registry:cobalt_registry_proto",
     "$cobalt_root/src/registry:packed_event_codes",
   ]
