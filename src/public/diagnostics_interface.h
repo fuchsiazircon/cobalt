@@ -5,8 +5,8 @@
 #ifndef COBALT_SRC_PUBLIC_DIAGNOSTICS_INTERFACE_H_
 #define COBALT_SRC_PUBLIC_DIAGNOSTICS_INTERFACE_H_
 
-#include "src/lib/util/status.h"
 #include "src/public/cobalt_service_interface.h"
+#include "src/public/lib/util/status.h"
 
 namespace cobalt {
 
