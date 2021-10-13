@@ -13,11 +13,11 @@
 #include "src/algorithms/rappor/rappor_config_helper.h"
 #include "src/lib/util/datetime_util.h"
 #include "src/lib/util/proto_util.h"
-#include "src/lib/util/status.h"
 #include "src/lib/util/status_builder.h"
 #include "src/local_aggregation/aggregation_utils.h"
 #include "src/logger/internal_metrics.h"
 #include "src/logger/status.h"
+#include "src/public/lib/util/status.h"
 #include "src/registry/aggregation_window.pb.h"
 #include "src/registry/packed_event_codes.h"
 
