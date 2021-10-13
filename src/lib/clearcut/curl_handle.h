@@ -13,8 +13,8 @@
 
 #include "src/lib/statusor/status_macros.h"
 #include "src/lib/statusor/statusor.h"
-#include "src/lib/util/status.h"
 #include "src/public/lib/http_client.h"
+#include "src/public/lib/util/status.h"
 
 namespace cobalt::lib::clearcut {
 
