@@ -11,8 +11,8 @@
 
 #include "src/algorithms/rappor/rappor_config_validator.h"
 #include "src/lib/crypto_util/random.h"
-#include "src/lib/util/status.h"
 #include "src/pb/observation.pb.h"
+#include "src/public/lib/util/status.h"
 #include "src/system_data/client_secret.h"
 
 namespace cobalt::rappor {

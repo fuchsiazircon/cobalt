@@ -7,8 +7,8 @@
 
 #include <string>
 
-#include "src/lib/util/status.h"
-#include "src/lib/util/status_codes.h"
+#include "src/public/lib/util/status.h"
+#include "src/public/lib/util/status_codes.h"
 
 namespace cobalt::util {
 

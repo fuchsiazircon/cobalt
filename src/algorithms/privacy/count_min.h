@@ -11,7 +11,7 @@
 
 #include "src/algorithms/privacy/hash.h"
 #include "src/lib/statusor/statusor.h"
-#include "src/lib/util/status.h"
+#include "src/public/lib/util/status.h"
 
 namespace cobalt {
 
