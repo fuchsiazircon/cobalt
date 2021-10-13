@@ -183,7 +183,7 @@ class UnimplementedAggregationProcedure : public AggregationProcedure {
       const std::set<std::vector<uint32_t>> & /*event_vectors*/) override {
     LOG(ERROR) << "GenerateSingleObservation is UNIMPLEMENTED for " << DebugString();
 
-    return util::Status(util::StatusCode::CANCELLED, "");
+    return Status(StatusCode::CANCELLED, "");
   }
 
   [[nodiscard]] std::string DebugString() const override {
