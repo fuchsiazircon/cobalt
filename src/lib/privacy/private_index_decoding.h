@@ -7,7 +7,7 @@
 
 #include <google/protobuf/repeated_field.h>
 
-#include "src/lib/util/status.h"
+#include "src/public/lib/util/status.h"
 #include "src/registry/metric_definition.pb.h"
 
 namespace cobalt {
