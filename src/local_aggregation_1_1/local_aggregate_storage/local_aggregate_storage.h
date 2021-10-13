@@ -9,11 +9,11 @@
 
 #include "src/lib/statusor/statusor.h"
 #include "src/lib/util/file_system.h"
-#include "src/lib/util/status.h"
 #include "src/local_aggregation_1_1/local_aggregation.pb.h"
 #include "src/logger/internal_metrics.h"
 #include "src/logger/logger_interface.h"
 #include "src/logger/project_context_factory.h"
+#include "src/public/lib/util/status.h"
 
 namespace cobalt::local_aggregation {
 
