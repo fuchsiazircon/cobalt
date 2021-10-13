@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df0e31c4_b3c3f44a",
+        "filename": "src/lib/util/status.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-13T18:41:22Z",
+      "side": 1,
+      "message": "Why is this method needed? Add some comments to it as well.",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "11638a644bd5658ce0ed0719d67108fc4c0ac6fb",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
