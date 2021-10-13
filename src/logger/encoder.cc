@@ -93,10 +93,10 @@ Encoder::Result Encoder::EncodeIntegerEventObservation(
   integer_event_observation->set_event_code(config::PackEventCodes(event_codes));
   if (!HashComponentNameIfNotEmpty(component,
                                    integer_event_observation->mutable_component_name_hash())) {
-    result.status = EncoderError(util::StatusBuilder(util::StatusCode::INTERNAL,
-                                                     "Hashing the component name failed"),
-                                 metric, report)
-                        .Build();
+    result.status =
+        EncoderError(util::StatusBuilder(StatusCode::INTERNAL, "Hashing the component name failed"),
+                     metric, report)
+            .Build();
   }
   integer_event_observation->set_value(value);
   return result;
@@ -114,10 +114,10 @@ Encoder::Result Encoder::EncodeHistogramObservation(MetricRef metric,
   histogram_observation->set_event_code(config::PackEventCodes(event_codes));
   if (!HashComponentNameIfNotEmpty(component,
                                    histogram_observation->mutable_component_name_hash())) {
-    result.status = EncoderError(util::StatusBuilder(util::StatusCode::INTERNAL,
-                                                     "Hashing the component name failed"),
-                                 metric, report)
-                        .Build();
+    result.status =
+        EncoderError(util::StatusBuilder(StatusCode::INTERNAL, "Hashing the component name failed"),
+                     metric, report)
+            .Build();
   }
   histogram_observation->mutable_buckets()->Swap(histogram.get());
   return result;
@@ -193,19 +193,19 @@ Encoder::Result Encoder::EncodePerDeviceHistogramObservation(
   histogram_observation->set_event_code(config::PackEventCodes(event_codes));
   if (!HashComponentNameIfNotEmpty(component,
                                    histogram_observation->mutable_component_name_hash())) {
-    result.status = EncoderError(util::StatusBuilder(util::StatusCode::INTERNAL,
-                                                     "Hashing the component name failed"),
-                                 metric, report)
-                        .Build();
+    result.status =
+        EncoderError(util::StatusBuilder(StatusCode::INTERNAL, "Hashing the component name failed"),
+                     metric, report)
+            .Build();
     return result;
   }
 
   auto integer_bucket_config = IntegerBucketConfig::CreateFromProto(report->int_buckets());
   if (integer_bucket_config == nullptr) {
-    result.status = EncoderError(util::StatusBuilder(util::StatusCode::INVALID_ARGUMENT,
-                                                     "Invalid IntBucketConfig"),
-                                 metric, report)
-                        .Build();
+    result.status =
+        EncoderError(util::StatusBuilder(StatusCode::INVALID_ARGUMENT, "Invalid IntBucketConfig"),
+                     metric, report)
+            .Build();
     return result;
   }
   HistogramBucket* bucket = histogram_observation->add_buckets();
@@ -338,7 +338,7 @@ Encoder::Result Encoder::NewObservationWithMetadata(MetricRef metric,
                                                     const ReportDefinition* report,
                                                     uint32_t day_index) const {
   Result result;
-  result.status = util::Status::OkStatus();
+  result.status = ::cobalt::Status::OkStatus();
   result.observation = std::make_unique<Observation>();
   result.metadata =
       metadata_builder_->Build(metric, *report, util::TimeInfo::FromDayIndex(day_index));
