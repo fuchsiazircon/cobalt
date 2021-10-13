@@ -1,11 +1,19 @@
 source_set("http_client") {
   sources = [ "http_client.h" ]
-  public_deps = [
-    "$cobalt_root/src/lib/statusor",
-    "$cobalt_root/src/lib/util:status",
-  ]
+  public_deps = [ "$cobalt_root/src/lib/statusor" ]
+  deps = [ ":status" ]
 }
 
 source_set("clock_interfaces") {
   sources = [ "clock_interfaces.h" ]
+}
+
+static_library("status") {
+  sources = [
+    "status.cc",
+    "status.h",
+    "status_codes.cc",
+    "status_codes.h",
+  ]
+  configs += [ "$cobalt_root:cobalt_config" ]
 }
