@@ -1,67 +1,10 @@
-// Copyright 2018 The Fuchsia Authors. All rights reserved.
+// Copyright 2021 The Fuchsia Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
 #ifndef COBALT_SRC_LIB_UTIL_STATUS_H_
 #define COBALT_SRC_LIB_UTIL_STATUS_H_
 
-#include <ostream>
-#include <sstream>
-#include <string>
-
-#include "src/lib/util/status_codes.h"
-
-namespace cobalt::util {
-
-class Status {
- public:
-  Status() = default;
-
-  Status(StatusCode code, std::string error_message)
-      : code_(code), error_message_(std::move(error_message)) {}
-
-  Status(StatusCode code, std::string error_message, std::string error_details)
-      : code_(code),
-        error_message_(std::move(error_message)),
-        error_details_(std::move(error_details)) {}
-
-  template <typename V>
-  Status WithContext(const std::string &key, V value) {
-    std::stringstream error_details;
-    error_details << key << "=" << value;
-    if (!this->error_details_.empty()) {
-      error_details << ", " << this->error_details_;
-    }
-    return Status(this->code_, this->error_message_, error_details.str());
-  }
-
-  // ToString converts the Status to a human-readable string.
-  [[nodiscard]] inline std::string ToString() const;
-
-  // Pre-defined special status objects.
-  static const Status &OK;
-  static const Status &CANCELLED;
-
-  [[nodiscard]] StatusCode error_code() const { return code_; }
-  [[nodiscard]] std::string error_message() const { return error_message_; }
-  [[nodiscard]] std::string error_details() const { return error_details_; }
-
-  [[nodiscard]] bool ok() const { return code_ == StatusCode::OK; }
-
-  // Ignores any errors. This method does nothing except potentially suppress
-  // complaints from any tools that are checking that errors are not dropped on
-  // the floor.
-  void IgnoreError() {}
-
- private:
-  StatusCode code_ = StatusCode::OK;
-  std::string error_message_;
-  std::string error_details_;
-};
-
-// Implementation of the steam operator for printing StatusCodes.
-std::ostream &operator<<(std::ostream &os, const Status &status);
-
-}  // namespace cobalt::util
+#include "src/public/lib/util/status.h"
 
 #endif  // COBALT_SRC_LIB_UTIL_STATUS_H_
