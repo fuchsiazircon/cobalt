@@ -173,6 +173,18 @@ static_library("status") {
   configs += [ "$cobalt_root:cobalt_config" ]
 }
 
+static_library("status_builder") {
+  sources = [
+    "status_builder.cc",
+    "status_builder.h",
+  ]
+  deps = [
+    ":status",
+    "$cobalt_root/src:logging",
+  ]
+  configs += [ "$cobalt_root:cobalt_config" ]
+}
+
 source_set("file_system") {
   sources = [
     "file_system.cc",
