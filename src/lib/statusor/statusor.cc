@@ -5,7 +5,7 @@
 #include "src/lib/statusor/statusor.h"
 
 #include "glog/logging.h"
-#include "src/lib/util/status.h"
+#include "src/public/lib/util/status.h"
 
 namespace cobalt::lib::statusor::internal_statusor {
 
