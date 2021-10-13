@@ -8,11 +8,11 @@
 #include <vector>
 
 #include "google/protobuf/message_lite.h"
-#include "src/lib/util/status.h"
-#include "src/lib/util/status_codes.h"
 #include "src/logging.h"
 #include "src/pb/encrypted_message.pb.h"
 #include "src/pb/key.pb.h"
+#include "src/public/lib/util/status.h"
+#include "src/public/lib/util/status_codes.h"
 #include "src/tracing.h"
 
 #if TQ_COBALT_USE_TINK

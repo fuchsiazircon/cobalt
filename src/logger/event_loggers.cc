@@ -11,12 +11,12 @@
 
 #include "src/algorithms/rappor/rappor_config_helper.h"
 #include "src/lib/util/datetime_util.h"
-#include "src/lib/util/status.h"
 #include "src/lib/util/status_builder.h"
 #include "src/logger/event_record.h"
 #include "src/logging.h"
 #include "src/pb/event.pb.h"
 #include "src/pb/observation.pb.h"
+#include "src/public/lib/util/status.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
 #include "src/tracing.h"

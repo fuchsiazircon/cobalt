@@ -9,7 +9,7 @@
 #include <google/protobuf/stubs/strutil.h>
 
 #include "glog/logging.h"
-#include "src/lib/util/status.h"
+#include "src/public/lib/util/status.h"
 
 namespace cobalt::lib::statusor::status_macros {
 
