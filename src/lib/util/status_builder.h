@@ -8,9 +8,9 @@
 #include <string>
 
 #include "src/lib/util/source_location.h"
-#include "src/lib/util/status.h"
-#include "src/lib/util/status_codes.h"
 #include "src/pb/event.pb.h"
+#include "src/public/lib/util/status.h"
+#include "src/public/lib/util/status_codes.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
 
