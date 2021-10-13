@@ -5,7 +5,7 @@
 #ifndef COBALT_SRC_LOGGER_STATUS_H_
 #define COBALT_SRC_LOGGER_STATUS_H_
 
-#include "src/lib/util/status.h"
+#include "src/public/lib/util/status.h"
 
 namespace cobalt::logger {
 
