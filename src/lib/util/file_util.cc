@@ -7,9 +7,9 @@
 #include <streambuf>
 #include <string>
 
-#include "src/lib/util/status.h"
-#include "src/lib/util/status_codes.h"
 #include "src/logging.h"
+#include "src/public/lib/util/status.h"
+#include "src/public/lib/util/status_codes.h"
 #include "third_party/abseil-cpp/absl/strings/ascii.h"
 #include "third_party/abseil-cpp/absl/strings/escaping.h"
 
