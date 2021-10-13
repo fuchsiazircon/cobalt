@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_SRC_LIB_UTIL_STATUS_CODES_H_
-#define COBALT_SRC_LIB_UTIL_STATUS_CODES_H_
+#ifndef COBALT_SRC_PUBLIC_LIB_UTIL_STATUS_CODES_H_
+#define COBALT_SRC_PUBLIC_LIB_UTIL_STATUS_CODES_H_
 
 #include <errno.h>
 
@@ -11,9 +11,9 @@
 #include <ostream>
 #include <string>
 
-namespace cobalt::util {
+namespace cobalt {
 
-enum StatusCode {
+enum class StatusCode {
   OK = 0,
   CANCELLED = 1,
   UNKNOWN = 2,
@@ -47,6 +47,6 @@ std::ostream& operator<<(std::ostream& os, StatusCode code);
 // errno, std::nullopt will be returned.
 std::optional<StatusCode> ErrnoToStatusCode(int error_number);
 
-}  // namespace cobalt::util
+}  // namespace cobalt
 
-#endif  // COBALT_SRC_LIB_UTIL_STATUS_CODES_H_
+#endif  // COBALT_SRC_PUBLIC_LIB_UTIL_STATUS_CODES_H_
