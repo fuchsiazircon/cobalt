@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef COBALT_SRC_LIB_UTIL_STATUS_CODES_H_
-#define COBALT_SRC_LIB_UTIL_STATUS_CODES_H_
+#ifndef COBALT_SRC_PUBLIC_LIB_UTIL_STATUS_CODES_H_
+#define COBALT_SRC_PUBLIC_LIB_UTIL_STATUS_CODES_H_
 
 #include <errno.h>
 
@@ -49,4 +49,4 @@ std::optional<StatusCode> ErrnoToStatusCode(int error_number);
 
 }  // namespace cobalt::util
 
-#endif  // COBALT_SRC_LIB_UTIL_STATUS_CODES_H_
+#endif  // COBALT_SRC_PUBLIC_LIB_UTIL_STATUS_CODES_H_
