@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9110bd3_13189280",
+        "filename": "src/logger/encoder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-14T22:20:34Z",
+      "side": 1,
+      "message": "I see your point. I like the way it looks personally, but I have no strong feelings about how it should be. I\u0027ll change it to the way you asked.",
+      "parentUuid": "d1cb758f_406ad71d",
+      "range": {
+        "startLine": 99,
+        "startChar": 20,
+        "endLine": 99,
+        "endChar": 59
+      },
+      "revId": "fbaa0e6aae720ac1c76c85214d6bb3706ec00814",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f81bedf_6176ecad",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-14T21:40:56Z",
       "side": 1,
       "message": "unused?",
+      "range": {
+        "startLine": 201,
+        "startChar": 22,
+        "endLine": 201,
+        "endChar": 25
+      },
+      "revId": "fbaa0e6aae720ac1c76c85214d6bb3706ec00814",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "479f16fa_acd21a6d",
+        "filename": "src/logger/encoder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-14T22:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f81bedf_6176ecad",
       "range": {
         "startLine": 201,
         "startChar": 22,
