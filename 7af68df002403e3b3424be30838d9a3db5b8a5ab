@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1ac152_dbd66a02",
+        "filename": "src/logging.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-14T23:39:07Z",
+      "side": 1,
+      "message": "What is this?",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "7af68df002403e3b3424be30838d9a3db5b8a5ab",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
