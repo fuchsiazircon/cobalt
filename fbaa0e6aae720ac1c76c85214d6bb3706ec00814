@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1cb758f_406ad71d",
+        "filename": "src/logger/encoder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-14T21:40:56Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem like the best use of \u003c\u003c. Why not just pass the string to the method, and have the method return the Status initialized with that string? I think that would be much more clear. In this code, I can\u0027t tell when the Status is even built.",
+      "range": {
+        "startLine": 99,
+        "startChar": 20,
+        "endLine": 99,
+        "endChar": 59
+      },
+      "revId": "fbaa0e6aae720ac1c76c85214d6bb3706ec00814",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f81bedf_6176ecad",
+        "filename": "src/logger/encoder.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-14T21:40:56Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 201,
+        "startChar": 22,
+        "endLine": 201,
+        "endChar": 25
+      },
+      "revId": "fbaa0e6aae720ac1c76c85214d6bb3706ec00814",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "831b591b_d715ff89",
+        "filename": "src/logger/encoder_test.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-14T21:40:56Z",
+      "side": 1,
+      "message": "use EXPECT_EQ",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "fbaa0e6aae720ac1c76c85214d6bb3706ec00814",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3e43cf_d06d1ed4",
+        "filename": "src/logger/event_loggers.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-14T21:40:56Z",
+      "side": 1,
+      "message": "Same here. Why mix the builder pattern with the use of stream operators? I think it would be clearer to just stick to the builder pattern.",
+      "range": {
+        "startLine": 482,
+        "startChar": 6,
+        "endLine": 482,
+        "endChar": 9
+      },
+      "revId": "fbaa0e6aae720ac1c76c85214d6bb3706ec00814",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
