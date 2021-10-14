@@ -22,6 +22,30 @@
       },
       "revId": "a5989ba4eb5c91590043b7175776f6557ec962ba",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc81cf4_46e8e3bf",
+        "filename": "src/lib/util/status_builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-14T22:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9824b998_7542a9a9",
+      "range": {
+        "startLine": 51,
+        "startChar": 23,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "a5989ba4eb5c91590043b7175776f6557ec962ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
