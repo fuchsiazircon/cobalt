@@ -95,6 +95,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07875e22_0096d023",
+        "filename": "src/lib/util/status_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-14T22:09:49Z",
+      "side": 1,
+      "message": "I\u0027ve looked into how it\u0027s done elsewhere, and I\u0027ve added \u0027SourceLocation\u0027 to track the logging location.",
+      "parentUuid": "23d92124_68fc6fc3",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "dca349f5f4aaf381ad6a2a72dc53f51b16bfeeda",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41786ed7_58acc441",
