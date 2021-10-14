@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3bf9f9f_8bac11d5",
+        "filename": "src/lib/util/status_builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-14T21:28:48Z",
+      "side": 1,
+      "message": "maybe return Status::OK so it is clear?",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "dca349f5f4aaf381ad6a2a72dc53f51b16bfeeda",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474fb3de_fc5ce377",
+        "filename": "src/lib/util/status_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-14T21:28:48Z",
+      "side": 1,
+      "message": "I don\u0027t think automatically logging a Status is a good idea. It will result in a lot of log lines attributed to the status_builder.cc file below. This seems much less useful than where the LOG lines usually are. I think it should be sufficient to make it easy to log a status, e.g. using a stream operator, and leave it to the creator of the status to log it in the right context.",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "dca349f5f4aaf381ad6a2a72dc53f51b16bfeeda",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41786ed7_58acc441",
+        "filename": "src/lib/util/status_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-14T21:28:48Z",
+      "side": 1,
+      "message": "Why wrap these in an optional? The Status will get empty strings for these either way. It seems like you\u0027re deciding whether the Status should be OK or not depending on these. Can\u0027 you just check the code against OK to determine that?",
+      "range": {
+        "startLine": 143,
+        "startChar": 7,
+        "endLine": 143,
+        "endChar": 15
+      },
+      "revId": "dca349f5f4aaf381ad6a2a72dc53f51b16bfeeda",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
