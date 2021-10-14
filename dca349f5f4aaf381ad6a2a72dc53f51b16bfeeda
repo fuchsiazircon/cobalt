@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "add2a8e3_7e2792df",
+        "filename": "src/lib/util/status_builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-14T21:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3bf9f9f_8bac11d5",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "dca349f5f4aaf381ad6a2a72dc53f51b16bfeeda",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "474fb3de_fc5ce377",
@@ -47,6 +71,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d92124_68fc6fc3",
+        "filename": "src/lib/util/status_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-14T21:43:50Z",
+      "side": 1,
+      "message": "Oh right, that\u0027s true. We\u0027d have to track the __LINE__ and __FILE__ when constructing a StatusBuilder... I\u0027ll delete these for now while I figure out if there\u0027s a better way to do this.",
+      "parentUuid": "474fb3de_fc5ce377",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "dca349f5f4aaf381ad6a2a72dc53f51b16bfeeda",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41786ed7_58acc441",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-14T21:28:48Z",
       "side": 1,
       "message": "Why wrap these in an optional? The Status will get empty strings for these either way. It seems like you\u0027re deciding whether the Status should be OK or not depending on these. Can\u0027 you just check the code against OK to determine that?",
+      "range": {
+        "startLine": 143,
+        "startChar": 7,
+        "endLine": 143,
+        "endChar": 15
+      },
+      "revId": "dca349f5f4aaf381ad6a2a72dc53f51b16bfeeda",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1db6b4_da5d20b3",
+        "filename": "src/lib/util/status_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-14T21:43:50Z",
+      "side": 1,
+      "message": "In my mind, the advantage of doing things this way is that the stringstreams will never be created for StatusBuilder with a status of OK. I think making the OK case (ideally the most common) as fast as possible is important.",
+      "parentUuid": "41786ed7_58acc441",
       "range": {
         "startLine": 143,
         "startChar": 7,
