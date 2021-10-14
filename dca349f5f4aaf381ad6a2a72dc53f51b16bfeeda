@@ -140,6 +140,30 @@
       },
       "revId": "dca349f5f4aaf381ad6a2a72dc53f51b16bfeeda",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617c7765_d4fa3c09",
+        "filename": "src/lib/util/status_builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-14T22:04:32Z",
+      "side": 1,
+      "message": "Are stringstreams particularly large/slow to create? Also, if you\u0027re returning OK, why are you using StatusBuilder? I think it\u0027s main use case is for non-OK.\n\nI think this can lead to some surprising behavior. Like calling SetCode(OK) causes the message and details to be blanked (I would expect they are still set, but won\u0027t be copied to the Status when it is created if the code is still OK at that time).\n\nFor example, I might be tempted to do this:\n\nStatusBuilder builder(OK); // OK is used because we don\u0027t know the code yet.\nbuilder.WithContext(\"Common param\", common_param);\nswitch (result) {\n  case 1:\n    builder.SetCode(INVALID);\n    break;\n  case 2:\n    builder.SetCode(FAILED);\n    break;\n}",
+      "parentUuid": "6f1db6b4_da5d20b3",
+      "range": {
+        "startLine": 143,
+        "startChar": 7,
+        "endLine": 143,
+        "endChar": 15
+      },
+      "revId": "dca349f5f4aaf381ad6a2a72dc53f51b16bfeeda",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
