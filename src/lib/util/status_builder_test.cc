@@ -46,11 +46,22 @@ TEST(StatusBuilder, WithContextWorks) {
   ASSERT_THAT(status.error_details(), HasSubstr("bool=1"));
 }
 
-TEST(StatusBuilder, AppendMsgWarks) {
+TEST(StatusBuilder, AppendMsgWorks) {
   util::Status status =
       util::StatusBuilder(util::StatusCode::UNIMPLEMENTED, "Base msg").AppendMsg(" more message");
   ASSERT_EQ(util::StatusCode::UNIMPLEMENTED, status.error_code());
   ASSERT_EQ(status.error_message(), "Base msg more message");
+}
+
+TEST(StatusBuilder, ContextFormatterWorks) {
+  ReportDefinition rd;
+  rd.set_report_name("Report name");
+  util::Status status = util::StatusBuilder(util::StatusCode::UNIMPLEMENTED)
+                            .WithContext(rd)
+                            .WithContext("CustomName", rd);
+  ASSERT_EQ(util::StatusCode::UNIMPLEMENTED, status.error_code());
+  ASSERT_THAT(status.error_details(), HasSubstr("Report=Report name"));
+  ASSERT_THAT(status.error_details(), HasSubstr("CustomName=Report name"));
 }
 
 // Testing the logging code. Currently only runs on platforms with GLOG.
