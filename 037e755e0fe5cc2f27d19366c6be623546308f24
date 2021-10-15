@@ -16,6 +16,24 @@
       "message": "+2 with the caveat that tests are needed.",
       "revId": "037e755e0fe5cc2f27d19366c6be623546308f24",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0fe0dd_0129cc2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-15T01:00:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc1d8dfc_2fcd348f",
+      "revId": "037e755e0fe5cc2f27d19366c6be623546308f24",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
