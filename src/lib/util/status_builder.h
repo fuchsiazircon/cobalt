@@ -8,6 +8,7 @@
 #include <string>
 
 #include "src/lib/util/status.h"
+#include "src/lib/util/status_builder_context_extractor.h"
 #include "src/lib/util/status_codes.h"
 
 namespace cobalt::util {
@@ -138,6 +139,33 @@ class [[nodiscard]] StatusBuilder {
   template <typename V>
   inline StatusBuilder&& WithContext(const std::string& key, const V& value) && {
     return std::move(WithContext(key, value));
+  }
+  class ContextProvider {
+   public:
+    virtual ~ContextProvider() = default;
+    virtual void AddContext(StatusBuilder& builder) const = 0;
+  };
+  inline StatusBuilder& WithContext(const ContextProvider& p) & {
+    p.AddContext(*this);
+    return *this;
+  }
+  inline StatusBuilder&& WithContext(const ContextProvider& p) && {
+    return std::move(WithContext(p));
+  }
+
+  template <typename P>
+  using DoesNotImplementContextProvider =
+      typename std::enable_if<!std::is_base_of<ContextProvider, P>::value>::type;
+
+  template <typename P, typename = DoesNotImplementContextProvider<P>>
+  inline StatusBuilder& WithContext(const P& p) & {
+    ContextExtractor<P, StatusBuilder> extractor(p);
+    extractor.ExtractContext(*this);
+    return *this;
+  }
+  template <typename P, typename = DoesNotImplementContextProvider<P>>
+  inline StatusBuilder&& WithContext(const P& p) && {
+    return std::move(WithContext(p));
   }
 
   // AppendMsg appends the value to the error_message;

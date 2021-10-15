@@ -47,6 +47,11 @@ std::string MetricRef::FullyQualifiedName() const {
   return ProjectContext::FullMetricName(*project_, *metric_definition_);
 }
 
+void MetricRef::AddContext(util::StatusBuilder& builder) const {
+  builder.WithContext("Metric", this->metric_name())
+      .WithContext("Project", this->ProjectDebugString());
+}
+
 ProjectContext::ProjectContext(uint32_t customer_id, const std::string& customer_name,
                                std::unique_ptr<ProjectConfig> project_config)
     : ProjectContext(customer_id, customer_name, nullptr, std::move(project_config)) {}

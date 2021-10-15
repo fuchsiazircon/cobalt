@@ -46,11 +46,31 @@ TEST(StatusBuilder, WithContextWorks) {
   ASSERT_THAT(status.error_details(), HasSubstr("bool=1"));
 }
 
-TEST(StatusBuilder, AppendMsgWarks) {
+TEST(StatusBuilder, AppendMsgWorks) {
   util::Status status =
       util::StatusBuilder(util::StatusCode::UNIMPLEMENTED, "Base msg").AppendMsg(" more message");
   ASSERT_EQ(util::StatusCode::UNIMPLEMENTED, status.error_code());
   ASSERT_EQ(status.error_message(), "Base msg more message");
+}
+
+TEST(StatusBuilder, ContextProviderWorks) {
+  class Obj : public util::StatusBuilder::ContextProvider {
+    void AddContext(util::StatusBuilder &builder) const override {
+      builder.WithContext("Key", "value");
+    }
+  };
+  Obj o;
+  util::Status status = util::StatusBuilder(util::StatusCode::OUT_OF_RANGE).WithContext(o);
+  ASSERT_EQ(util::StatusCode::OUT_OF_RANGE, status.error_code());
+  ASSERT_THAT(status.error_details(), HasSubstr("Key=value"));
+}
+
+TEST(StatusBuilder, ContextExtractorWorks) {
+  ReportDefinition rd;
+  rd.set_report_name("Report name");
+  util::Status status = util::StatusBuilder(util::StatusCode::UNIMPLEMENTED).WithContext(rd);
+  ASSERT_EQ(util::StatusCode::UNIMPLEMENTED, status.error_code());
+  ASSERT_THAT(status.error_details(), HasSubstr("Report=Report name"));
 }
 
 // Testing the logging code. Currently only runs on platforms with GLOG.

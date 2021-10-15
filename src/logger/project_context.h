@@ -13,6 +13,7 @@
 #include <google/protobuf/repeated_field.h>
 
 #include "src/lib/statusor/statusor.h"
+#include "src/lib/util/status_builder.h"
 #include "src/logger/status.h"
 #include "src/registry/cobalt_registry.pb.h"
 #include "src/registry/metric_definition.pb.h"
@@ -27,7 +28,7 @@ using MetricReportId = std::pair<uint32_t, uint32_t>;
 // A reference object that gives access to the names and IDs of a Metric and
 // its owning Project and Customer. One way to obtain a MetricRef is the method
 // ProjectContext::RefMetric().
-class MetricRef {
+class MetricRef : public util::StatusBuilder::ContextProvider {
  public:
   // A MetricRef is constructed from a Project and a MetricDefinition. The
   // Project and MetricDefinition must remain valid as long as the MetricRef is
@@ -46,6 +47,8 @@ class MetricRef {
 
   // Returns the string <customer_name>.<project_name>.<metric_name>
   [[nodiscard]] std::string FullyQualifiedName() const;
+
+  void AddContext(util::StatusBuilder& builder) const override;
 
  private:
   friend class ProjectContext;

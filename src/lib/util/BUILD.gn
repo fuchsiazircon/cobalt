@@ -173,6 +173,17 @@ static_library("status") {
   configs += [ "$cobalt_root:cobalt_config" ]
 }
 
+source_set("status_builder_context_extractor") {
+  sources = [ "status_builder_context_extractor.h" ]
+  deps = [
+    "$cobalt_root/src/pb",
+    "$cobalt_root/src/registry:cobalt_registry_proto",
+  ]
+  visibility = []
+  visibility = [ ":status_builder" ]
+  public_deps = [ "//third_party/protobuf:protobuf_lite" ]
+}
+
 source_set("status_builder") {
   sources = [
     "status_builder.cc",
@@ -180,9 +191,11 @@ source_set("status_builder") {
   ]
   deps = [
     ":status",
+    ":status_builder_context_extractor",
     "$cobalt_root/src:logging",
   ]
   configs += [ "$cobalt_root:cobalt_config" ]
+  public_deps = [ "//third_party/protobuf:protobuf_lite" ]
 }
 
 source_set("status_builder_test") {
