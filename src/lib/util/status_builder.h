@@ -42,6 +42,12 @@ class SourceLocation {
   const char* file_name_;
 };
 
+template <typename T>
+class ContextFormatter {
+  virtual std::string default_key() = 0;
+  virtual void write_value(std::ostream& stream) = 0;
+};
+
 class [[nodiscard]] StatusBuilder {
  public:
   explicit StatusBuilder() = delete;
@@ -130,7 +136,13 @@ class [[nodiscard]] StatusBuilder {
     if (error_details_.tellp() != std::streampos(0)) {
       error_details_ << ", ";
     }
-    error_details_ << key << "=" << value;
+    error_details_ << key << "=";
+    if constexpr (std::is_constructible<ContextFormatter<V>, V>::value) {
+      // Use the custom ContextFormatter for the value.
+      ContextFormatter<V>(value).write_value(error_details_);
+    } else {
+      error_details_ << value;
+    }
     return *this;
   }
   // "Owned" (rvalue) version of WithContext that doesn't convert the StatusBuilder into a reference
@@ -138,6 +150,34 @@ class [[nodiscard]] StatusBuilder {
   template <typename V>
   inline StatusBuilder&& WithContext(const std::string& key, const V& value) && {
     return std::move(WithContext(key, value));
+  }
+
+  // Single argument version of WithContext for types where there is a ContextFormatter defined.
+  template <typename V>
+  inline StatusBuilder& WithContexts(const V& v) & {
+    static_assert(std::is_constructible<ContextFormatter<V>, V>::value,
+                  "All arguments to StatusBuilder::WithContext *must* have a ContextFormatter "
+                  "implementation");
+    return WithContext(ContextFormatter<V>(v).default_key(), v);
+  }
+  // "Owned" (rvalue) version of the above method that doesn't convert StatusBuilder into reference
+  // (lvalue).
+  template <typename V>
+  inline StatusBuilder&& WithContexts(const V& v) && {
+    return std::move(WithContexts(v));
+  }
+
+  // Variadic version of WithContexts.
+  template <typename V, typename... ContextValues>
+  inline StatusBuilder& WithContexts(const V& v, ContextValues&&... args) & {
+    WithContexts(v);
+    return WithContexts(std::forward<ContextValues>(args)...);
+  }
+  // "Owned" (rvalue) version of the above method that doesn't convert StatusBuilder into reference
+  // (lvalue).
+  template <typename V, typename... ContextValues>
+  inline StatusBuilder&& WithContexts(const V& v, ContextValues&&... args) && {
+    return std::move(WithContexts(v, std::forward<ContextValues>(args)...));
   }
 
   // AppendMsg appends the value to the error_message;
@@ -168,5 +208,7 @@ class [[nodiscard]] StatusBuilder {
 inline StatusBuilder::operator Status() && { return std::move(*this).CreateStatus(); }
 
 }  // namespace cobalt::util
+
+#include "src/lib/util/status_builder_impl.h"
 
 #endif  // COBALT_SRC_LIB_UTIL_STATUS_BUILDER_H_
