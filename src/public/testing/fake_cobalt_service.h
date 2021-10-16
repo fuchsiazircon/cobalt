@@ -44,8 +44,8 @@ class FakeCobaltService : public CobaltServiceInterface {
     return NewLogger(0, 0);
   }
 
-  std::unique_ptr<logger::LoggerInterface> NewLogger(uint32_t customer_id,
-                                                     uint32_t project_id) override {
+  std::unique_ptr<logger::LoggerInterface> NewLogger(CustomerId customer_id,
+                                                     ProjectId project_id) override {
     if (fail_next_new_logger_) {
       fail_next_new_logger_ = false;
       return nullptr;
@@ -79,9 +79,7 @@ class FakeCobaltService : public CobaltServiceInterface {
     return logger::Status::kOK;
   }
 
-  logger::Status GenerateAggregatedObservations() override {
-    return logger::Status::kOK;
-  }
+  logger::Status GenerateAggregatedObservations() override { return logger::Status::kOK; }
 
   [[nodiscard]] uint64_t num_aggregator_runs() const override { return 0; }
 
