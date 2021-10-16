@@ -38,6 +38,7 @@ class LocalAggregateStorage {
   // that holds the mutex for the LocalAggregateStorage it came from.
   class MetricAggregateRef {
    public:
+<<<<<<< HEAD
     // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
     MetricAggregateRef(const lib::MetricIdentifier &metric, MetricAggregate *aggregate,
                        LocalAggregateStorage *self, std::mutex &mutex)
@@ -47,6 +48,26 @@ class LocalAggregateStorage {
     MetricAggregateRef(const lib::MetricIdentifier &metric, MetricAggregate *aggregate,
                        LocalAggregateStorage *self, std::unique_lock<std::mutex> mutex_lock)
         : metric_(metric), aggregate_(aggregate), self_(self), lock_(std::move(mutex_lock)) {}
+=======
+    MetricAggregateRef(CustomerId customer_id, ProjectId project_id, MetricId metric_id,
+                       MetricAggregate *aggregate, LocalAggregateStorage *self, std::mutex &mutex)
+        : customer_id_(customer_id),
+          project_id_(project_id),
+          metric_id_(metric_id),
+          aggregate_(aggregate),
+          self_(self),
+          lock_(mutex) {}
+
+    MetricAggregateRef(CustomerId customer_id, ProjectId project_id, MetricId metric_id,
+                       MetricAggregate *aggregate, LocalAggregateStorage *self,
+                       std::unique_lock<std::mutex> mutex_lock)
+        : customer_id_(customer_id),
+          project_id_(project_id),
+          metric_id_(metric_id),
+          aggregate_(aggregate),
+          self_(self),
+          lock_(std::move(mutex_lock)) {}
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
     // Returns the pointer to the contained MetricAggregate
     MetricAggregate *aggregate() { return aggregate_; }
@@ -55,7 +76,14 @@ class LocalAggregateStorage {
     Status Save() { return self_->SaveMetricAggregate(metric_); }
 
    private:
+<<<<<<< HEAD
     lib::MetricIdentifier metric_;
+=======
+    CustomerId customer_id_;
+    ProjectId project_id_;
+    MetricId metric_id_;
+
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
     MetricAggregate *aggregate_;
     LocalAggregateStorage *self_;
     std::unique_lock<std::mutex> lock_;
@@ -72,8 +100,14 @@ class LocalAggregateStorage {
   //
   // Note: After modifying the MetricAggregate returned by this function, the user is expected to
   // call 'SaveMetricAggregate' so that the modified values can be persisted to disk.
+<<<<<<< HEAD
   virtual lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(
       const lib::MetricIdentifier &metric) = 0;
+=======
+  virtual lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(CustomerId customer_id,
+                                                                         ProjectId project_id,
+                                                                         MetricId metric_id) = 0;
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
   // When DeleteData is called, all aggregated data should be deleted and written to disk
   // immediately.
@@ -91,7 +125,12 @@ class LocalAggregateStorage {
   // (customer, project, metric) tuple to disk.
   //
   // Note: This should be called after modifying the MetricAggregate returned by GetMetricAggregate.
+<<<<<<< HEAD
   virtual Status SaveMetricAggregate(const lib::MetricIdentifier &metric) = 0;
+=======
+  virtual Status SaveMetricAggregate(CustomerId customer_id, ProjectId project_id,
+                                     MetricId metric_id) = 0;
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 };
 
 }  // namespace cobalt::local_aggregation

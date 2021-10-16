@@ -38,7 +38,14 @@ Status LocalAggregation::AddEvent(const logger::EventRecord &event_record) {
   }
 
   CB_ASSIGN_OR_RETURN(LocalAggregateStorage::MetricAggregateRef aggregate,
+<<<<<<< HEAD
                       aggregate_storage_->GetMetricAggregate(event_record.Identifier()));
+=======
+                      aggregate_storage_->GetMetricAggregate(
+                          CustomerId(event_record.project_context()->project().customer_id()),
+                          ProjectId(event_record.project_context()->project().project_id()),
+                          MetricId(event_record.metric()->id())));
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
   for (const auto &report : event_record.metric()->reports()) {
     // NOTE(fxbug.dev/87271): This is needed to clean up excess by_system_profiles in the aggregate

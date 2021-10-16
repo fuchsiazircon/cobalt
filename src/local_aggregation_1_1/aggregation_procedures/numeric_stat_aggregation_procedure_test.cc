@@ -151,7 +151,7 @@ void CheckDebugString(int64_t daily_report_type, AggregationProcedure *procedure
 TEST_P(NumericStatAggregationProcedureTest, Generate7DayObservations) {
   auto [_, daily_report_type, hourly_report_type, integer_sequence, expected_value] = GetParam();
 
-  uint32_t metric_id = kIntegerMetricMetricId;
+  MetricId metric_id = kIntegerMetricMetricId;
   auto procedure = GetProcedureFor(metric_id, daily_report_type);
 
   CheckDebugString(daily_report_type, procedure.get());
@@ -191,7 +191,7 @@ TEST_P(NumericStatAggregationProcedureTest, Generate7DayObservations) {
 TEST_P(NumericStatAggregationProcedureTest, GenerateHourlyObservations) {
   auto [_, daily_report_type, hourly_report_type, integer_sequence, expected_value] = GetParam();
 
-  uint32_t metric_id = kIntegerMetricMetricId;
+  MetricId metric_id = kIntegerMetricMetricId;
   auto procedure = GetProcedureFor(metric_id, hourly_report_type);
 
   CheckDebugString(daily_report_type, procedure.get());

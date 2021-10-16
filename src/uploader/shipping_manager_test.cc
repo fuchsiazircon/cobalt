@@ -36,9 +36,9 @@ using util::EncryptedMessageMaker;
 
 namespace {
 
-constexpr uint32_t kCustomerId = 11;
-constexpr uint32_t kProjectId = 12;
-constexpr uint32_t kMetricId = 13;
+constexpr CustomerId kCustomerId(11);
+constexpr ProjectId kProjectId(12);
+constexpr MetricId kMetricId(13);
 
 constexpr size_t kMaxBytesPerObservation = 50;
 constexpr size_t kMaxBytesPerEnvelope = 200;
@@ -64,7 +64,7 @@ class FakeHTTPClient : public lib::HTTPClient {
       EXPECT_TRUE(
           recovered_envelope.ParseFromString(log_event.cobalt_encrypted_envelope().ciphertext()));
       EXPECT_EQ(1, recovered_envelope.batch_size());
-      EXPECT_EQ(kMetricId, recovered_envelope.batch(0).meta_data().metric_id());
+      EXPECT_EQ(kMetricId.get(), recovered_envelope.batch(0).meta_data().metric_id());
       observation_count += recovered_envelope.batch(0).encrypted_observation_size();
     }
     send_call_count++;
@@ -119,9 +119,9 @@ std::unique_ptr<EncryptedMessage> CreateObservationMessage(size_t num_bytes) {
 
 std::unique_ptr<ObservationMetadata> CreateObservationMetadata() {
   auto metadata = std::make_unique<ObservationMetadata>();
-  metadata->set_customer_id(kCustomerId);
-  metadata->set_project_id(kProjectId);
-  metadata->set_metric_id(kMetricId);
+  metadata->set_customer_id(kCustomerId.get());
+  metadata->set_project_id(kProjectId.get());
+  metadata->set_metric_id(kMetricId.get());
   return metadata;
 }
 }  // namespace
@@ -299,7 +299,8 @@ TEST_F(ShippingManagerTest, SendOneLoggedMetrics) {
   EXPECT_TRUE(event.has_event_count_event());
   EXPECT_EQ(1, event.event_count_event().event_code_size());
   EXPECT_EQ(Succeeded, event.event_count_event().event_code(0));
-  EXPECT_EQ(absl::StrCat(kCustomerId, "/", kProjectId), event.event_count_event().component());
+  EXPECT_EQ(absl::StrCat(kCustomerId.get(), "/", kProjectId.get()),
+            event.event_count_event().component());
   EXPECT_LE(40, event.event_count_event().count());  // This is an estimate.
 }
 
@@ -361,7 +362,8 @@ TEST_F(ShippingManagerTest, SendTwoLoggedMetrics) {
   EXPECT_TRUE(event.has_event_count_event());
   EXPECT_EQ(1, event.event_count_event().event_code_size());
   EXPECT_EQ(Succeeded, event.event_count_event().event_code(0));
-  EXPECT_EQ(absl::StrCat(kCustomerId, "/", kProjectId), event.event_count_event().component());
+  EXPECT_EQ(absl::StrCat(kCustomerId.get(), "/", kProjectId.get()),
+            event.event_count_event().component());
   EXPECT_LE(2 * 40, event.event_count_event().count());  // This is an estimate.
 }
 

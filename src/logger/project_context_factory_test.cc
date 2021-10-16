@@ -52,8 +52,13 @@ TEST(ProjectContextFactoryTest, InvalidBytes) {
   ProjectContextFactory factory("Invalid bytes");
   EXPECT_FALSE(factory.is_valid());
   EXPECT_FALSE(factory.is_single_project());
+<<<<<<< HEAD
   EXPECT_EQ(nullptr, factory.NewProjectContext(lib::CustomerIdentifier(11).WithProject(1)));
   EXPECT_EQ(nullptr, factory.NewProjectContext(lib::CustomerIdentifier(22).WithProject(1)));
+=======
+  EXPECT_EQ(nullptr, factory.NewProjectContext(CustomerId(11), ProjectId(1)));
+  EXPECT_EQ(nullptr, factory.NewProjectContext(CustomerId(22), ProjectId(1)));
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
   EXPECT_EQ(nullptr, factory.TakeSingleProjectContext());
 }
 
@@ -69,8 +74,13 @@ TEST(ProjectContextFactoryTest, RegistryA) {
   EXPECT_TRUE(factory.is_single_project());
 
   // Registry A contains Cobalt 1.0 project 11, but no project 22
+<<<<<<< HEAD
   EXPECT_NE(nullptr, factory.NewProjectContext(lib::CustomerIdentifier(11).WithProject(1)).get());
   EXPECT_EQ(nullptr, factory.NewProjectContext(lib::CustomerIdentifier(22).WithProject(1)).get());
+=======
+  EXPECT_NE(nullptr, factory.NewProjectContext(CustomerId(11), ProjectId(1)).get());
+  EXPECT_EQ(nullptr, factory.NewProjectContext(CustomerId(22), ProjectId(1)).get());
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
 
   // Registry A does contain a single Cobalt 1.0 project.
   auto context = factory.TakeSingleProjectContext();
@@ -81,7 +91,11 @@ TEST(ProjectContextFactoryTest, RegistryA) {
   EXPECT_EQ(nullptr, context->GetMetric("Metric22"));
 
   // The data has been removed from the factory.
+<<<<<<< HEAD
   EXPECT_EQ(nullptr, factory.NewProjectContext(lib::CustomerIdentifier(11).WithProject(1)));
+=======
+  EXPECT_EQ(nullptr, factory.NewProjectContext(CustomerId(11), ProjectId(1)));
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
   EXPECT_FALSE(factory.is_valid());
 }
 
@@ -95,8 +109,13 @@ TEST(ProjectContextFactoryTest, RegistryB) {
   EXPECT_TRUE(factory.is_single_project());
 
   // Registry B contains Cobalt 1.0 project 22, but no project 11
+<<<<<<< HEAD
   EXPECT_EQ(nullptr, factory.NewProjectContext(lib::CustomerIdentifier(11).WithProject(1)).get());
   EXPECT_NE(nullptr, factory.NewProjectContext(lib::CustomerIdentifier(22).WithProject(1)).get());
+=======
+  EXPECT_EQ(nullptr, factory.NewProjectContext(CustomerId(11), ProjectId(1)).get());
+  EXPECT_NE(nullptr, factory.NewProjectContext(CustomerId(22), ProjectId(1)).get());
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
 
   // Registry B does contain a single Cobalt 1.0 project.
   auto context = factory.TakeSingleProjectContext();
@@ -107,7 +126,11 @@ TEST(ProjectContextFactoryTest, RegistryB) {
   EXPECT_NE(nullptr, context->GetMetric("Metric22"));
 
   // The data has been removed from the factory.
+<<<<<<< HEAD
   EXPECT_EQ(nullptr, factory.NewProjectContext(lib::CustomerIdentifier(22).WithProject(1)));
+=======
+  EXPECT_EQ(nullptr, factory.NewProjectContext(CustomerId(22), ProjectId(1)));
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
   EXPECT_FALSE(factory.is_valid());
 }
 
@@ -121,8 +144,13 @@ TEST(ProjectContextFactoryTest, RegistryC) {
   EXPECT_FALSE(factory.is_single_project());
 
   // Registry C contains Cobalt 1.0 projects 11 and 22.
+<<<<<<< HEAD
   auto context1 = factory.NewProjectContext(lib::CustomerIdentifier(11).WithProject(1));
   auto context2 = factory.NewProjectContext(lib::CustomerIdentifier(22).WithProject(1));
+=======
+  auto context1 = factory.NewProjectContext(CustomerId(11), ProjectId(1));
+  auto context2 = factory.NewProjectContext(CustomerId(22), ProjectId(1));
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
   EXPECT_NE(nullptr, context1.get());
   EXPECT_NE(nullptr, context2.get());
 

@@ -15,10 +15,10 @@ namespace cobalt::logger {
 namespace {
 
 // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-void PopulateProject(uint32_t customer_id, uint32_t project_id, const std::string& customer_name,
+void PopulateProject(CustomerId customer_id, ProjectId project_id, const std::string& customer_name,
                      const std::string& project_name, Project* project) {
-  project->set_customer_id(customer_id);
-  project->set_project_id(project_id);
+  project->set_customer_id(customer_id.get());
+  project->set_project_id(project_id.get());
   project->set_customer_name(customer_name);
   project->set_project_name(project_name);
 }
@@ -38,7 +38,7 @@ std::string MetricRef::ProjectDebugString() const {
 #endif
 }
 
-uint32_t MetricRef::metric_id() const { return metric_definition_->id(); }
+MetricId MetricRef::metric_id() const { return MetricId(metric_definition_->id()); }
 
 const MetricDefinition* MetricRef::metric_definition() const { return metric_definition_; }
 
@@ -48,19 +48,23 @@ std::string MetricRef::FullyQualifiedName() const {
   return ProjectContext::FullMetricName(*project_, *metric_definition_);
 }
 
+<<<<<<< HEAD
 [[nodiscard]] lib::MetricIdentifier MetricRef::Identifier() const {
   return lib::MetricIdentifier(*metric_definition_);
 };
 
 ProjectContext::ProjectContext(uint32_t customer_id, const std::string& customer_name,
+=======
+ProjectContext::ProjectContext(CustomerId customer_id, const std::string& customer_name,
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
                                std::unique_ptr<ProjectConfig> project_config)
     : ProjectContext(customer_id, customer_name, nullptr, std::move(project_config)) {}
 
-ProjectContext::ProjectContext(uint32_t customer_id, const std::string& customer_name,
+ProjectContext::ProjectContext(CustomerId customer_id, const std::string& customer_name,
                                const ProjectConfig* project_config)
     : ProjectContext(customer_id, customer_name, project_config, nullptr) {}
 
-ProjectContext::ProjectContext(uint32_t customer_id, const std::string& customer_name,
+ProjectContext::ProjectContext(CustomerId customer_id, const std::string& customer_name,
                                const ProjectConfig* project_config,
                                std::unique_ptr<ProjectConfig> owned_project_config)
     : project_config_(project_config), maybe_null_project_config_(std::move(owned_project_config)) {
@@ -69,13 +73,13 @@ ProjectContext::ProjectContext(uint32_t customer_id, const std::string& customer
   if (!project_config_) {
     project_config_ = maybe_null_project_config_.get();
   }
-  PopulateProject(customer_id, project_config_->project_id(), customer_name,
+  PopulateProject(customer_id, ProjectId(project_config_->project_id()), customer_name,
                   project_config_->project_name(), &project_);
   for (const auto& metric : project_config_->metrics()) {
     if (metric.customer_id() == project_.customer_id() &&
         metric.project_id() == project_.project_id()) {
       metrics_by_name_[metric.metric_name()] = &metric;
-      metrics_by_id_[metric.id()] = &metric;
+      metrics_by_id_[MetricId(metric.id())] = &metric;
     } else {
       LOG(ERROR) << "ProjectContext constructor found a MetricDefinition "
                     "for the wrong project. Expected customer "
@@ -87,7 +91,7 @@ ProjectContext::ProjectContext(uint32_t customer_id, const std::string& customer
   }
 }
 
-const MetricDefinition* ProjectContext::GetMetric(const uint32_t metric_id) const {
+const MetricDefinition* ProjectContext::GetMetric(const MetricId metric_id) const {
   auto iter = metrics_by_id_.find(metric_id);
   if (iter == metrics_by_id_.end()) {
     return nullptr;
@@ -134,8 +138,8 @@ std::string ProjectContext::FullMetricName(const MetricDefinition& metric_defini
   return FullMetricName(project_, metric_definition);
 }
 
-std::vector<uint32_t> ProjectContext::ListMetrics() const {
-  std::vector<uint32_t> out;
+std::vector<MetricId> ProjectContext::ListMetrics() const {
+  std::vector<MetricId> out;
   out.reserve(metrics_by_id_.size());
 
   for (const auto& metric : metrics_by_id_) {
