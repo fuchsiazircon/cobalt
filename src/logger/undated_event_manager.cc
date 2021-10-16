@@ -38,8 +38,8 @@ UndatedEventManager::UndatedEventManager(const Encoder* encoder, EventAggregator
 }
 
 ::cobalt::Status UndatedEventManager::Save(std::unique_ptr<EventRecord> event_record) {
-  auto id =
-      std::make_pair(event_record->metric()->customer_id(), event_record->metric()->project_id());
+  auto id = std::make_pair(CustomerId(event_record->metric()->customer_id()),
+                           ProjectId(event_record->metric()->project_id()));
   std::unique_ptr<SavedEventRecord> saved_record = std::make_unique<SavedEventRecord>(
       SavedEventRecord{steady_clock_->now(), std::move(event_record)});
 
@@ -57,8 +57,8 @@ UndatedEventManager::UndatedEventManager(const Encoder* encoder, EventAggregator
     auto dropped_record = std::move(lock->saved_records_.front());
     lock->saved_records_.pop_front();
     ++lock->num_events_dropped_[std::make_pair(
-        dropped_record->event_record->metric()->customer_id(),
-        dropped_record->event_record->metric()->project_id())];
+        CustomerId(dropped_record->event_record->metric()->customer_id()),
+        ProjectId(dropped_record->event_record->metric()->project_id()))];
   }
   lock->saved_records_.emplace_back(std::move(saved_record));
   lock->num_events_cached_[id] += 1;

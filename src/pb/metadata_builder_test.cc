@@ -74,21 +74,21 @@ TEST(MetadataBuilder, CanBeConstructedWithEmptySystemDataCachePath) {
 }
 
 TEST_F(MetadataBuilderTest, FiltersAsExpected) {
-  const auto kCustomerId = 12;
-  const auto kProjectId = 34;
-  const auto kMetricId = 56;
-  const auto kReportId = 78;
+  const CustomerId kCustomerId(12);
+  const ProjectId kProjectId(34);
+  const MetricId kMetricId(56);
+  const ReportId kReportId(78);
 
   Project proj;
-  proj.set_customer_id(kCustomerId);
-  proj.set_project_id(kProjectId);
+  proj.set_customer_id(kCustomerId.get());
+  proj.set_project_id(kProjectId.get());
 
   MetricDefinition metric;
-  metric.set_id(kMetricId);
+  metric.set_id(kMetricId.get());
   metric.set_time_zone_policy(MetricDefinition::UTC);
 
   ReportDefinition report;
-  report.set_id(kReportId);
+  report.set_id(kReportId.get());
   report.add_system_profile_field(SystemProfileField::BOARD_NAME);
   report.add_system_profile_field(SystemProfileField::PRODUCT_NAME);
   report.add_system_profile_field(SystemProfileField::CHANNEL);
@@ -97,10 +97,10 @@ TEST_F(MetadataBuilderTest, FiltersAsExpected) {
 
   logger::MetricRef metric_ref(&proj, &metric);
   auto metadata = BuildForDay(metric_ref, report, 0);
-  ASSERT_EQ(metadata->customer_id(), kCustomerId);
-  ASSERT_EQ(metadata->project_id(), kProjectId);
-  ASSERT_EQ(metadata->metric_id(), kMetricId);
-  ASSERT_EQ(metadata->report_id(), kReportId);
+  ASSERT_EQ(metadata->customer_id(), kCustomerId.get());
+  ASSERT_EQ(metadata->project_id(), kProjectId.get());
+  ASSERT_EQ(metadata->metric_id(), kMetricId.get());
+  ASSERT_EQ(metadata->report_id(), kReportId.get());
 
   // These fields should match, since they were selcted.
   ASSERT_EQ(metadata->system_profile().board_name(), system_data_->system_profile().board_name());
