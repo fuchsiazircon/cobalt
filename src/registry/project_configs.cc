@@ -51,19 +51,29 @@ ProjectConfigs::ProjectConfigs(std::unique_ptr<CobaltRegistry> cobalt_registry)
     }
   }
   for (const auto& customer : cobalt_registry_->customers()) {
-    customers_by_id_[customer.customer_id()] = &customer;
+    CustomerId cid(customer.customer_id());
+    customers_by_id_[cid] = &customer;
     customers_by_name_[customer.customer_name()] = &customer;
     for (const auto& project : customer.projects()) {
-      projects_by_id_[std::make_tuple(customer.customer_id(), project.project_id())] = &project;
+      ProjectId pid(project.project_id());
+      projects_by_id_[std::make_tuple(cid, pid)] = &project;
       projects_by_name_[std::make_tuple(customer.customer_name(), project.project_name())] =
           &project;
       for (const auto& metric : project.metrics()) {
+<<<<<<< HEAD
         lib::MetricIdentifier metric_identifier = lib::CustomerIdentifier(customer.customer_id())
                                                       .WithProject(project.project_id())
                                                       .WithMetric(metric.id());
         metrics_by_id_[metric_identifier] = &metric;
         for (const auto& report : metric.reports()) {
           reports_by_id_[metric_identifier.WithReport(report.id())] = &report;
+=======
+        MetricId mid(metric.id());
+        metrics_by_id_[std::make_tuple(cid, pid, mid)] = &metric;
+        for (const auto& report : metric.reports()) {
+          ReportId rid(report.id());
+          reports_by_id_[std::make_tuple(cid, pid, mid, rid)] = &report;
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
         }
       }
     }
@@ -88,7 +98,7 @@ std::unique_ptr<ProjectConfig> ProjectConfigs::TakeSingleProjectConfig() {
   return project_config;
 }
 
-const CustomerConfig* ProjectConfigs::GetCustomerConfig(uint32_t customer_id) const {
+const CustomerConfig* ProjectConfigs::GetCustomerConfig(CustomerId customer_id) const {
   auto iter = customers_by_id_.find(customer_id);
   if (iter == customers_by_id_.end()) {
     return nullptr;
@@ -96,8 +106,8 @@ const CustomerConfig* ProjectConfigs::GetCustomerConfig(uint32_t customer_id) co
   return iter->second;
 }
 
-const ProjectConfig* ProjectConfigs::GetProjectConfig(uint32_t customer_id,
-                                                      uint32_t project_id) const {
+const ProjectConfig* ProjectConfigs::GetProjectConfig(CustomerId customer_id,
+                                                      ProjectId project_id) const {
   auto iter = projects_by_id_.find(std::make_tuple(customer_id, project_id));
   if (iter == projects_by_id_.end()) {
     return nullptr;
@@ -105,26 +115,41 @@ const ProjectConfig* ProjectConfigs::GetProjectConfig(uint32_t customer_id,
   return iter->second;
 }
 
+<<<<<<< HEAD
 const MetricDefinition* ProjectConfigs::GetMetricDefinition(
     const lib::MetricIdentifier& metric) const {
   auto iter = metrics_by_id_.find(metric);
+=======
+const MetricDefinition* ProjectConfigs::GetMetricDefinition(CustomerId customer_id,
+                                                            ProjectId project_id,
+                                                            MetricId metric_id) const {
+  auto iter = metrics_by_id_.find(std::make_tuple(customer_id, project_id, metric_id));
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
   if (iter == metrics_by_id_.end()) {
     return nullptr;
   }
   return iter->second;
 }
 
+<<<<<<< HEAD
 const ReportDefinition* ProjectConfigs::GetReportDefinition(
     const lib::ReportIdentifier& report) const {
   auto iter = reports_by_id_.find(report);
+=======
+const ReportDefinition* ProjectConfigs::GetReportDefinition(CustomerId customer_id,
+                                                            ProjectId project_id,
+                                                            MetricId metric_id,
+                                                            ReportId report_id) const {
+  auto iter = reports_by_id_.find(std::make_tuple(customer_id, project_id, metric_id, report_id));
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
   if (iter == reports_by_id_.end()) {
     return nullptr;
   }
   return iter->second;
 }
 
-std::vector<std::tuple<uint32_t, uint32_t>> ProjectConfigs::ListProjects() {
-  std::vector<std::tuple<uint32_t, uint32_t>> out;
+std::vector<std::tuple<CustomerId, ProjectId>> ProjectConfigs::ListProjects() {
+  std::vector<std::tuple<CustomerId, ProjectId>> out;
   out.reserve(projects_by_id_.size());
 
   for (auto& project : projects_by_id_) {

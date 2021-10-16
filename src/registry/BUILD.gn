@@ -66,7 +66,11 @@ source_set("project_configs") {
     "$cobalt_root/src/registry:proto_config",
   ]
 
+<<<<<<< HEAD
   deps = [ "$cobalt_root/src/public/lib:identifiers" ]
+=======
+  deps = [ "$cobalt_root/src/lib/client/cpp:strong_types" ]
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
   public_deps = [
     "$cobalt_root/src:logging",
     "$cobalt_root/src/registry:cobalt_registry_proto",

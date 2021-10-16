@@ -12,6 +12,7 @@
 
 #include <google/protobuf/repeated_field.h>
 
+#include "src/lib/client/cpp/strong_types.h"
 #include "src/lib/statusor/statusor.h"
 #include "src/lib/util/status_builder.h"
 #include "src/logger/status.h"
@@ -24,7 +25,7 @@
 namespace cobalt::logger {
 
 // A pair (metric ID, report ID).
-using MetricReportId = std::pair<uint32_t, uint32_t>;
+using MetricReportId = std::pair<MetricId, ReportId>;
 
 // A reference object that gives access to the names and IDs of a Metric and
 // its owning Project and Customer. One way to obtain a MetricRef is the method
@@ -40,7 +41,7 @@ class MetricRef {
 
   [[nodiscard]] std::string ProjectDebugString() const;
 
-  [[nodiscard]] uint32_t metric_id() const;
+  [[nodiscard]] MetricId metric_id() const;
 
   [[nodiscard]] const MetricDefinition* metric_definition() const;
 
@@ -76,7 +77,7 @@ class ProjectContext {
   // |customer_name| The name of the customer this project is for.
   //
   // |project_config| The |ProjectConfig| containing the project data.
-  ProjectContext(uint32_t customer_id, const std::string& customer_name,
+  ProjectContext(CustomerId customer_id, const std::string& customer_name,
                  std::unique_ptr<ProjectConfig> project_config);
 
   // Constructs an instance of ProjectContext that does not own the
@@ -87,7 +88,7 @@ class ProjectContext {
   // |customer_name| The name of the customer this project is for.
   //
   // |project_config| The |ProjectConfig| containing the project data.
-  ProjectContext(uint32_t customer_id, const std::string& customer_name,
+  ProjectContext(CustomerId customer_id, const std::string& customer_name,
                  const ProjectConfig* project_config);
 
   // Returns the MetricDefinition for the metric with the given name, or
@@ -96,10 +97,14 @@ class ProjectContext {
 
   // Returns the MetricDefinition for the metric with the given ID, or
   // nullptr if there is no such metric.
+<<<<<<< HEAD
   const MetricDefinition* GetMetric(uint32_t metric_id) const;
   const MetricDefinition* GetMetric(const lib::MetricIdentifier& metric) const {
     return GetMetric(metric.metric_id());
   }
+=======
+  const MetricDefinition* GetMetric(MetricId metric_id) const;
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
   // Makes a MetricRef that wraps this ProjectContext's Project and the given
   // metric_definition (which should have been obtained via GetMetric()).
@@ -132,7 +137,7 @@ class ProjectContext {
   std::string FullMetricName(const MetricDefinition& metric_definition) const;
 
   // ListMetrics returns a list of metric_ids that are present in this project.
-  std::vector<uint32_t> ListMetrics() const;
+  std::vector<MetricId> ListMetrics() const;
 
   [[nodiscard]] lib::ProjectIdentifier Identifier() const;
 
@@ -149,7 +154,7 @@ class ProjectContext {
   //
   // |project_config| Exactly one of |owned_project_config| or
   // |project_config| must be not null or we will CHECK fail.
-  ProjectContext(uint32_t customer_id, const std::string& customer_name,
+  ProjectContext(CustomerId customer_id, const std::string& customer_name,
                  const ProjectConfig* project_config,
                  std::unique_ptr<ProjectConfig> owned_project_config);
 
@@ -168,7 +173,7 @@ class ProjectContext {
   const std::unique_ptr<ProjectConfig> maybe_null_project_config_;
 
   std::map<const std::string, const MetricDefinition*> metrics_by_name_;
-  std::map<const uint32_t, const MetricDefinition*> metrics_by_id_;
+  std::map<const MetricId, const MetricDefinition*> metrics_by_id_;
 };
 
 }  // namespace cobalt::logger

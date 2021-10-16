@@ -53,8 +53,8 @@ void ImmediateLocalAggregateStorage::DeleteOutdatedMetrics() {
         continue;
       }
 
-      auto project_context =
-          global_project_context_factory_->NewProjectContext(customer_id, project_id);
+      auto project_context = global_project_context_factory_->NewProjectContext(
+          CustomerId(customer_id), ProjectId(project_id));
       if (!project_context) {
         LOG(WARNING) << "Found customer/project that is not present in the registry: ("
                      << customer_id << ", " << project_id << "): Deleting it.";
@@ -73,7 +73,7 @@ void ImmediateLocalAggregateStorage::DeleteOutdatedMetrics() {
           continue;
         }
 
-        if (!project_context->GetMetric(metric_id)) {
+        if (!project_context->GetMetric(MetricId(metric_id))) {
           LOG(WARNING) << "Found metric that is not present in the registry: (" << customer_id
                        << ", " << project_id << ", " << metric_id << "): Deleting it.";
           if (!fs_->Delete(metric_filename)) {
@@ -93,12 +93,12 @@ void ImmediateLocalAggregateStorage::InitializePersistentStore() {
     auto customer_id = std::get<0>(project);
     auto project_id = std::get<1>(project);
 
-    auto customer_dir = absl::StrCat(base_directory_, "/", customer_id);
+    auto customer_dir = absl::StrCat(base_directory_, "/", customer_id.get());
     if (!fs_->FileExists(customer_dir)) {
       fs_->MakeDirectory(customer_dir);
     }
 
-    auto project_dir = absl::StrCat(customer_dir, "/", project_id);
+    auto project_dir = absl::StrCat(customer_dir, "/", project_id.get());
     if (!fs_->FileExists(project_dir)) {
       fs_->MakeDirectory(project_dir);
     }
@@ -107,7 +107,7 @@ void ImmediateLocalAggregateStorage::InitializePersistentStore() {
     lib::ProjectIdentifier project_identifier =
         lib::CustomerIdentifier(customer_id).WithProject(project_id);
     for (const auto &metric_id : ctx->ListMetrics()) {
-      auto metric_file = absl::StrCat(project_dir, "/", metric_id);
+      auto metric_file = absl::StrCat(project_dir, "/", metric_id.get());
       if (!fs_->FileExists(metric_file)) {
         aggregates_[project_identifier.WithMetric(metric_id)] = MetricAggregate();
       }
@@ -116,7 +116,13 @@ void ImmediateLocalAggregateStorage::InitializePersistentStore() {
 }
 
 lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef>
+<<<<<<< HEAD
 ImmediateLocalAggregateStorage::GetMetricAggregate(const lib::MetricIdentifier &metric) {
+=======
+ImmediateLocalAggregateStorage::GetMetricAggregate(const CustomerId customer_id,
+                                                   const ProjectId project_id,
+                                                   const MetricId metric_id) {
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
   // Check if the file has already been read
   auto aggregate = aggregates_.find(metric);
   if (aggregate != aggregates_.end()) {
@@ -127,10 +133,17 @@ ImmediateLocalAggregateStorage::GetMetricAggregate(const lib::MetricIdentifier &
   // registry)
   auto ctx = global_project_context_factory_->NewProjectContext(metric);
   if (ctx) {
+<<<<<<< HEAD
     if (ctx->GetMetric(metric)) {
       auto status = proto_store_.Read(absl::StrCat(base_directory_, "/", metric.customer_id(), "/",
                                                    metric.project_id(), "/", metric.metric_id()),
                                       &aggregates_[metric]);
+=======
+    if (ctx->GetMetric(metric_id)) {
+      auto status = proto_store_.Read(absl::StrCat(base_directory_, "/", customer_id.get(), "/",
+                                                   project_id.get(), "/", metric_id.get()),
+                                      &aggregates_[tuple]);
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
       if (!status.ok()) {
         LOG(WARNING) << "Failed to load aggregate file: " << metric.customer_id() << "/"
@@ -142,6 +155,7 @@ ImmediateLocalAggregateStorage::GetMetricAggregate(const lib::MetricIdentifier &
     }
     return Status(
         StatusCode::NOT_FOUND,
+<<<<<<< HEAD
         absl::StrCat("Metric id `", metric.metric_id(), "` not found in registry for project (",
                      metric.customer_id(), ", ", metric.project_id(), ")"));
   }
@@ -156,6 +170,23 @@ Status ImmediateLocalAggregateStorage::SaveMetricAggregate(const lib::MetricIden
   if (aggregate != aggregates_.end()) {
     return proto_store_.Write(absl::StrCat(base_directory_, "/", metric.customer_id(), "/",
                                            metric.project_id(), "/", metric.metric_id()),
+=======
+        absl::StrCat("Metric id `", metric_id.get(), "` not found in registry for project (",
+                     customer_id.get(), ", ", project_id.get(), ")"));
+  }
+
+  return Status(StatusCode::NOT_FOUND, absl::StrCat("Project (", customer_id.get(), ", ",
+                                                    project_id.get(), ") not found in registry"));
+}
+
+Status ImmediateLocalAggregateStorage::SaveMetricAggregate(const CustomerId customer_id,
+                                                           const ProjectId project_id,
+                                                           const MetricId metric_id) {
+  auto aggregate = aggregates_.find(std::make_tuple(customer_id, project_id, metric_id));
+  if (aggregate != aggregates_.end()) {
+    return proto_store_.Write(absl::StrCat(base_directory_, "/", customer_id.get(), "/",
+                                           project_id.get(), "/", metric_id.get()),
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
                               aggregate->second);
   }
   return Status(StatusCode::NOT_FOUND, "No matching metric aggregate found");

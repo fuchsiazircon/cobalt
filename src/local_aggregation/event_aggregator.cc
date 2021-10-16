@@ -83,7 +83,7 @@ bool ValidateEventType(Event::TypeCase expected_event_type, const Event& event) 
 
 }  // namespace
 
-Status EventAggregator::AddUniqueActivesEvent(uint32_t report_id, const EventRecord& event_record) {
+Status EventAggregator::AddUniqueActivesEvent(ReportId report_id, const EventRecord& event_record) {
   Event* event = event_record.event();
   if (!ValidateEventType(Event::kEventOccurredEvent, *event)) {
     return util::StatusBuilder(StatusCode::INVALID_ARGUMENT, "Failed to validate arguments")
@@ -92,12 +92,18 @@ Status EventAggregator::AddUniqueActivesEvent(uint32_t report_id, const EventRec
         .Build();
   }
   const MetricDefinition* metric = event_record.metric();
+<<<<<<< HEAD
   return aggregate_store_->SetActive(lib::MetricIdentifier(*metric).WithReport(report_id),
                                      event->event_occurred_event().event_code(),
                                      event->day_index());
+=======
+  return aggregate_store_->SetActive(
+      CustomerId(metric->customer_id()), ProjectId(metric->project_id()), MetricId(metric->id()),
+      report_id, event->event_occurred_event().event_code(), event->day_index());
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 }
 
-Status EventAggregator::AddEventCountEvent(uint32_t report_id, const EventRecord& event_record) {
+Status EventAggregator::AddEventCountEvent(ReportId report_id, const EventRecord& event_record) {
   Event* event = event_record.event();
   if (!ValidateEventType(Event::kEventCountEvent, *event)) {
     return util::StatusBuilder(StatusCode::INVALID_ARGUMENT, "Failed to validate arguments")
@@ -110,12 +116,17 @@ Status EventAggregator::AddEventCountEvent(uint32_t report_id, const EventRecord
   const EventCountEvent& event_count_event = event->event_count_event();
 
   return aggregate_store_->UpdateNumericAggregate(
+<<<<<<< HEAD
       lib::MetricIdentifier(*metric).WithReport(report_id), event_count_event.component(),
+=======
+      CustomerId(metric->customer_id()), ProjectId(metric->project_id()), MetricId(metric->id()),
+      report_id, event_count_event.component(),
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
       config::PackEventCodes(event_count_event.event_code()), event->day_index(),
       event_count_event.count());
 }
 
-Status EventAggregator::AddElapsedTimeEvent(uint32_t report_id, const EventRecord& event_record) {
+Status EventAggregator::AddElapsedTimeEvent(ReportId report_id, const EventRecord& event_record) {
   Event* event = event_record.event();
   if (!ValidateEventType(Event::kElapsedTimeEvent, *event)) {
     return util::StatusBuilder(StatusCode::INVALID_ARGUMENT, "Failed to validate arguments")
@@ -128,12 +139,17 @@ Status EventAggregator::AddElapsedTimeEvent(uint32_t report_id, const EventRecor
   const ElapsedTimeEvent& elapsed_time_event = event->elapsed_time_event();
 
   return aggregate_store_->UpdateNumericAggregate(
+<<<<<<< HEAD
       lib::MetricIdentifier(*metric).WithReport(report_id), elapsed_time_event.component(),
+=======
+      CustomerId(metric->customer_id()), ProjectId(metric->project_id()), MetricId(metric->id()),
+      report_id, elapsed_time_event.component(),
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
       config::PackEventCodes(elapsed_time_event.event_code()), event->day_index(),
       elapsed_time_event.elapsed_micros());
 }
 
-Status EventAggregator::AddFrameRateEvent(uint32_t report_id, const EventRecord& event_record) {
+Status EventAggregator::AddFrameRateEvent(ReportId report_id, const EventRecord& event_record) {
   Event* event = event_record.event();
   if (!ValidateEventType(Event::kFrameRateEvent, *event)) {
     return util::StatusBuilder(StatusCode::INVALID_ARGUMENT, "Failed to validate arguments")
@@ -145,12 +161,17 @@ Status EventAggregator::AddFrameRateEvent(uint32_t report_id, const EventRecord&
   const FrameRateEvent& frame_rate_event = event->frame_rate_event();
 
   return aggregate_store_->UpdateNumericAggregate(
+<<<<<<< HEAD
       lib::MetricIdentifier(*metric).WithReport(report_id), frame_rate_event.component(),
+=======
+      CustomerId(metric->customer_id()), ProjectId(metric->project_id()), MetricId(metric->id()),
+      report_id, frame_rate_event.component(),
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
       config::PackEventCodes(frame_rate_event.event_code()), event->day_index(),
       frame_rate_event.frames_per_1000_seconds());
 }
 
-Status EventAggregator::AddMemoryUsageEvent(uint32_t report_id, const EventRecord& event_record) {
+Status EventAggregator::AddMemoryUsageEvent(ReportId report_id, const EventRecord& event_record) {
   Event* event = event_record.event();
   if (!ValidateEventType(Event::kMemoryUsageEvent, *event)) {
     return util::StatusBuilder(StatusCode::INVALID_ARGUMENT, "Failed to validate arguments")
@@ -163,7 +184,12 @@ Status EventAggregator::AddMemoryUsageEvent(uint32_t report_id, const EventRecor
   const MemoryUsageEvent& memory_usage_event = event->memory_usage_event();
 
   return aggregate_store_->UpdateNumericAggregate(
+<<<<<<< HEAD
       lib::MetricIdentifier(*metric).WithReport(report_id), memory_usage_event.component(),
+=======
+      CustomerId(metric->customer_id()), ProjectId(metric->project_id()), MetricId(metric->id()),
+      report_id, memory_usage_event.component(),
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
       config::PackEventCodes(memory_usage_event.event_code()), event->day_index(),
       memory_usage_event.bytes());
 }

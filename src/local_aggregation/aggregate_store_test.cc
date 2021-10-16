@@ -79,6 +79,7 @@ std::string SerializeAsStringDeterministic(const T& message) {
   return s;
 }
 
+<<<<<<< HEAD
 constexpr uint32_t kTestCustomerId = 34;
 constexpr uint32_t kTestProjectId = 123;
 constexpr uint32_t kTestMetricId = 1;
@@ -89,6 +90,14 @@ const lib::ReportIdentifier kTestReportIdentifier = lib::CustomerIdentifier(kTes
                                                         .WithReport(kTestReportId);
 constexpr uint64_t kTestEventCode = 1;
 constexpr uint32_t kTestDayIndex = 56;
+=======
+constexpr CustomerId kTestCustomerId(34);
+constexpr ProjectId kTestProjectId(123);
+constexpr MetricId kTestMetricId(1);
+constexpr ReportId kTestReportId(3);
+constexpr uint64_t kTestEventCode(1);
+constexpr uint32_t kTestDayIndex(56);
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
 // A map keyed by base64-encoded, serialized ReportAggregationKeys. The value at
 // a key is a map of event codes to sets of day indices. Used in tests as
@@ -110,10 +119,11 @@ std::unique_ptr<ProjectContext> GetProjectContextFor(const MetricDefinition& met
   project_config->set_project_name("test_project");
   project_config->set_project_id(metric.project_id());
   *project_config->add_metrics() = metric;
-  return std::make_unique<ProjectContext>(metric.customer_id(), "test_customer",
+  return std::make_unique<ProjectContext>(CustomerId(metric.customer_id()), "test_customer",
                                           std::move(project_config));
 }
 
+<<<<<<< HEAD
 MetricDefinition GetMetricWithId(lib::MetricIdentifier metric) {
   MetricDefinition metric_definition;
   metric_definition.set_metric_name("test_metric");
@@ -125,21 +135,48 @@ MetricDefinition GetMetricWithId(lib::MetricIdentifier metric) {
 
 MetricDefinition GetEventOccurredMetric(lib::MetricIdentifier metric_id) {
   MetricDefinition metric_definition = GetMetricWithId(metric_id);
+=======
+MetricDefinition GetMetricWithId(CustomerId customer_id, ProjectId project_id, MetricId metric_id) {
+  MetricDefinition metric_definition;
+  metric_definition.set_metric_name("test_metric");
+  metric_definition.set_id(metric_id.get());
+  metric_definition.set_customer_id(customer_id.get());
+  metric_definition.set_project_id(project_id.get());
+  return metric_definition;
+}
+
+MetricDefinition GetEventOccurredMetric(CustomerId customer_id, ProjectId project_id,
+                                        MetricId metric_id) {
+  MetricDefinition metric_definition = GetMetricWithId(customer_id, project_id, metric_id);
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
   metric_definition.set_metric_type(MetricDefinition::EVENT_OCCURRED);
   return metric_definition;
 }
 
+<<<<<<< HEAD
 MetricDefinition GetEventCountMetric(lib::MetricIdentifier metric_id) {
   MetricDefinition metric_definition = GetMetricWithId(metric_id);
+=======
+MetricDefinition GetEventCountMetric(CustomerId customer_id, ProjectId project_id,
+                                     MetricId metric_id) {
+  MetricDefinition metric_definition = GetMetricWithId(customer_id, project_id, metric_id);
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
   metric_definition.set_metric_type(MetricDefinition::EVENT_COUNT);
   return metric_definition;
 }
 
 std::tuple<MetricDefinition, ReportDefinition> GetUniqueActivesMetricAndReport(
+<<<<<<< HEAD
     lib::ReportIdentifier report_id) {
   ReportDefinition report_definition;
   report_definition.set_report_name("test_unique_actives_report");
   report_definition.set_id(report_id.report_id());
+=======
+    CustomerId customer_id, ProjectId project_id, MetricId metric_id, ReportId report_id) {
+  ReportDefinition report_definition;
+  report_definition.set_report_name("test_unique_actives_report");
+  report_definition.set_id(report_id.get());
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
   report_definition.set_report_type(ReportDefinition::UNIQUE_N_DAY_ACTIVES);
   *report_definition.add_aggregation_window() = MakeDayWindow(1);
 
@@ -150,10 +187,18 @@ std::tuple<MetricDefinition, ReportDefinition> GetUniqueActivesMetricAndReport(
 }
 
 std::tuple<MetricDefinition, ReportDefinition> GetPerDeviceNumericStatsMetricAndReport(
+<<<<<<< HEAD
     lib::ReportIdentifier report_id, ReportDefinition::OnDeviceAggregationType aggregation_type) {
   ReportDefinition report_definition;
   report_definition.set_report_name("test_per_device_numeric_stats_report");
   report_definition.set_id(report_id.report_id());
+=======
+    CustomerId customer_id, ProjectId project_id, MetricId metric_id, ReportId report_id,
+    ReportDefinition::OnDeviceAggregationType aggregation_type) {
+  ReportDefinition report_definition;
+  report_definition.set_report_name("test_per_device_numeric_stats_report");
+  report_definition.set_id(report_id.get());
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
   report_definition.set_report_type(ReportDefinition::PER_DEVICE_NUMERIC_STATS);
   report_definition.set_aggregation_type(aggregation_type);
   *report_definition.add_aggregation_window() = MakeDayWindow(1);
@@ -165,10 +210,17 @@ std::tuple<MetricDefinition, ReportDefinition> GetPerDeviceNumericStatsMetricAnd
 }
 
 std::tuple<MetricDefinition, ReportDefinition> GetNotLocallyAggregatedMetricAndReport(
+<<<<<<< HEAD
     lib::ReportIdentifier report) {
   ReportDefinition report_definition;
   report_definition.set_report_name("test_report");
   report_definition.set_id(report.report_id());
+=======
+    CustomerId customer_id, ProjectId project_id, MetricId metric_id, ReportId report_id) {
+  ReportDefinition report_definition;
+  report_definition.set_report_name("test_report");
+  report_definition.set_id(report_id.get());
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
   report_definition.set_report_type(ReportDefinition::SIMPLE_OCCURRENCE_COUNT);
   *report_definition.add_aggregation_window() = MakeDayWindow(1);
 
@@ -278,6 +330,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
                                                                          final_day_index_local);
   }
 
+<<<<<<< HEAD
   bool IsReportInStore(lib::ReportIdentifier report) {
     std::string key;
     ReportAggregationKey key_data;
@@ -285,12 +338,23 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
     key_data.set_project_id(report.project_id());
     key_data.set_metric_id(report.metric_id());
     key_data.set_report_id(report.report_id());
+=======
+  bool IsReportInStore(CustomerId customer_id, ProjectId project_id, MetricId metric_id,
+                       ReportId report_id) {
+    std::string key;
+    ReportAggregationKey key_data;
+    key_data.set_customer_id(customer_id.get());
+    key_data.set_project_id(project_id.get());
+    key_data.set_metric_id(metric_id.get());
+    key_data.set_report_id(report_id.get());
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
     SerializeToBase64(key_data, &key);
 
     auto locked = event_aggregator_mgr_->aggregate_store_->protected_aggregate_store_.lock();
     return locked->local_aggregate_store.by_report_key().count(key) > 0;
   }
 
+<<<<<<< HEAD
   bool IsActive(lib::ReportIdentifier report, uint64_t event_code, uint32_t day_index) {
     std::string key;
     ReportAggregationKey key_data;
@@ -298,6 +362,16 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
     key_data.set_project_id(report.project_id());
     key_data.set_metric_id(report.metric_id());
     key_data.set_report_id(report.report_id());
+=======
+  bool IsActive(CustomerId customer_id, ProjectId project_id, MetricId metric_id,
+                ReportId report_id, uint64_t event_code, uint32_t day_index) {
+    std::string key;
+    ReportAggregationKey key_data;
+    key_data.set_customer_id(customer_id.get());
+    key_data.set_project_id(project_id.get());
+    key_data.set_metric_id(metric_id.get());
+    key_data.set_report_id(report_id.get());
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
     SerializeToBase64(key_data, &key);
 
     auto locked = event_aggregator_mgr_->aggregate_store_->protected_aggregate_store_.lock();
@@ -321,6 +395,7 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
     return by_day_index->second.activity_daily_aggregate().activity_indicator();
   }
 
+<<<<<<< HEAD
   std::optional<int64_t> GetValue(lib::ReportIdentifier report, const std::string& component,
                                   uint64_t event_code, uint32_t day_index) {
     std::string key;
@@ -329,6 +404,17 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
     key_data.set_project_id(report.project_id());
     key_data.set_metric_id(report.metric_id());
     key_data.set_report_id(report.report_id());
+=======
+  std::optional<int64_t> GetValue(CustomerId customer_id, ProjectId project_id, MetricId metric_id,
+                                  ReportId report_id, const std::string& component,
+                                  uint64_t event_code, uint32_t day_index) {
+    std::string key;
+    ReportAggregationKey key_data;
+    key_data.set_customer_id(customer_id.get());
+    key_data.set_project_id(project_id.get());
+    key_data.set_metric_id(metric_id.get());
+    key_data.set_report_id(report_id.get());
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
     SerializeToBase64(key_data, &key);
 
     auto locked = event_aggregator_mgr_->aggregate_store_->protected_aggregate_store_.lock();

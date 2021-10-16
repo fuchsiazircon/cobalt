@@ -80,16 +80,21 @@ class ProjectContextFactory {
   // Important: The returned ProjectContext contains a pointer into this
   // factory's CobaltRegistry. This ProjectContextFactory must remain alive as
   // long as the returned ProjectContext is being used.
+<<<<<<< HEAD
   [[nodiscard]] std::unique_ptr<ProjectContext> NewProjectContext(
       const lib::ProjectIdentifier& project) const {
     return NewProjectContext(project.customer_id(), project.project_id());
   }
   [[nodiscard]] std::unique_ptr<ProjectContext> NewProjectContext(uint32_t customer_id,
                                                                   uint32_t project_id) const;
+=======
+  [[nodiscard]] std::unique_ptr<ProjectContext> NewProjectContext(CustomerId customer_id,
+                                                                  ProjectId project_id) const;
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
   // ListProjects returns a list of tuples of the form (customer_id, project_id) for all of the
   // projects in the registry.
-  [[nodiscard]] std::vector<std::tuple<uint32_t, uint32_t>> ListProjects() const;
+  [[nodiscard]] std::vector<std::tuple<CustomerId, ProjectId>> ListProjects() const;
 
   // If is_single_project() is true, then this returns a
   // ProjectContext for the unique Cobalt 1.0 project contained in the factory's

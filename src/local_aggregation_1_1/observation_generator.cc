@@ -110,7 +110,7 @@ Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc, util::
     lib::ProjectIdentifier project_identifier =
         lib::CustomerIdentifier(customer_id).WithProject(project_id);
 
-    for (uint32_t metric_id : project->ListMetrics()) {
+    for (MetricId metric_id : project->ListMetrics()) {
       const MetricDefinition* metric = project->GetMetric(metric_id);
       CB_ASSIGN_OR_RETURN(
           LocalAggregateStorage::MetricAggregateRef aggregate,

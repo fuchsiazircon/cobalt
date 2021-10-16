@@ -11,7 +11,11 @@
 #include <tuple>
 #include <utility>
 
+<<<<<<< HEAD
 #include "src/public/lib/identifiers.h"
+=======
+#include "src/lib/client/cpp/strong_types.h"
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 #include "src/registry/cobalt_registry.pb.h"
 #include "src/registry/metric_definition.pb.h"
 #include "src/registry/report_definition.pb.h"
@@ -60,23 +64,36 @@ class ProjectConfigs {
 
   // Returns the CustomerConfig for the customer with the given ID, or
   // nullptr if there is no such customer.
-  [[nodiscard]] const CustomerConfig* GetCustomerConfig(uint32_t customer_id) const;
+  [[nodiscard]] const CustomerConfig* GetCustomerConfig(CustomerId customer_id) const;
 
   // Returns the ProjectConfig for the project with the given
   // (customer_id, project_id), or nullptr if there is no such project.
-  [[nodiscard]] const ProjectConfig* GetProjectConfig(uint32_t customer_id,
-                                                      uint32_t project_id) const;
+  [[nodiscard]] const ProjectConfig* GetProjectConfig(CustomerId customer_id,
+                                                      ProjectId project_id) const;
 
   // Returns the MetricDefinition for the metric with the given
   // (customer_id, project_id, metric_id), or nullptr if no such metric exists.
+<<<<<<< HEAD
   [[nodiscard]] const MetricDefinition* GetMetricDefinition(
       const lib::MetricIdentifier& metric) const;
+=======
+  [[nodiscard]] const MetricDefinition* GetMetricDefinition(CustomerId customer_id,
+                                                            ProjectId project_id,
+                                                            MetricId metric_id) const;
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
   // Returns the ReportDefinition for the metric with the given
   // (customer_id, project_id, metric_id, report_id), or nullptr if no such
   // report exists.
+<<<<<<< HEAD
   [[nodiscard]] const ReportDefinition* GetReportDefinition(
       const lib::ReportIdentifier& report) const;
+=======
+  [[nodiscard]] const ReportDefinition* GetReportDefinition(CustomerId customer_id,
+                                                            ProjectId project_id,
+                                                            MetricId metric_id,
+                                                            ReportId report_id) const;
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
   // Returns whether or not this instance of ProjectConfigs contains data for
   // exactly one project.
@@ -109,22 +126,29 @@ class ProjectConfigs {
 
   // ListProjects returns a list of tuples of the form (customer_id, project_id) for all of the
   // projects in the registry.
-  std::vector<std::tuple<uint32_t, uint32_t>> ListProjects();
+  std::vector<std::tuple<CustomerId, ProjectId>> ListProjects();
 
  private:
   std::unique_ptr<CobaltRegistry> cobalt_registry_;
 
   std::map<std::string, const CustomerConfig*> customers_by_name_;
 
-  std::map<uint32_t, const CustomerConfig*> customers_by_id_;
+  std::map<CustomerId, const CustomerConfig*> customers_by_id_;
 
   std::map<std::tuple<std::string, std::string>, const ProjectConfig*> projects_by_name_;
 
-  std::map<std::tuple<uint32_t, uint32_t>, const ProjectConfig*> projects_by_id_;
+  std::map<std::tuple<CustomerId, ProjectId>, const ProjectConfig*> projects_by_id_;
 
+<<<<<<< HEAD
   std::map<lib::MetricIdentifier, const MetricDefinition*> metrics_by_id_;
 
   std::map<lib::ReportIdentifier, const ReportDefinition*> reports_by_id_;
+=======
+  std::map<std::tuple<CustomerId, ProjectId, MetricId>, const MetricDefinition*> metrics_by_id_;
+
+  std::map<std::tuple<CustomerId, ProjectId, MetricId, ReportId>, const ReportDefinition*>
+      reports_by_id_;
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
   bool is_single_project_;
   bool is_empty_;

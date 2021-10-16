@@ -291,7 +291,7 @@ TEST_F(UndatedEventManagerTest, TooManyEventsToStore) {
   EXPECT_EQ(kMaxSavedEvents, observation_store_->num_observations_added());
 
   for (int i = 0; i < kMaxSavedEvents; i++) {
-    EXPECT_EQ(testing::all_report_types::kErrorOccurredMetricId,
+    EXPECT_EQ(testing::all_report_types::kErrorOccurredMetricId.get(),
               observation_store_->metadata_received[i]->metric_id());
     // Day index starts from 9 days ago and ends at today.
     EXPECT_EQ(kDayIndex - (kMaxSavedEvents - 1) + i,
