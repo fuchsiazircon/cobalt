@@ -163,7 +163,7 @@ TEST_F(UndatedEventManagerTest, DeletedProjectContext) {
   // One internal metric call for the number of cached events.
   internal_metrics_->Flush();
   EXPECT_EQ(1, internal_logger_->call_count());
-  EXPECT_EQ(kInaccurateClockEventsCachedMetricId,
+  EXPECT_EQ(kInaccurateClockEventsCachedMetricId.get(),
             internal_logger_->last_event_logged().metric_id());
 }
 
@@ -196,7 +196,7 @@ TEST_F(UndatedEventManagerTest, OneImmediatelyFlushedEvent) {
   // One internal metric call for the number of cached events.
   internal_metrics_->Flush();
   EXPECT_EQ(1, internal_logger_->call_count());
-  EXPECT_EQ(kInaccurateClockEventsCachedMetricId,
+  EXPECT_EQ(kInaccurateClockEventsCachedMetricId.get(),
             internal_logger_->last_event_logged().metric_id());
 }
 
@@ -231,7 +231,7 @@ TEST_F(UndatedEventManagerTest, OneDayDelayInSystemClockAccuracy) {
   // One internal metric call for the number of cached events.
   internal_metrics_->Flush();
   EXPECT_EQ(1, internal_logger_->call_count());
-  EXPECT_EQ(kInaccurateClockEventsCachedMetricId,
+  EXPECT_EQ(kInaccurateClockEventsCachedMetricId.get(),
             internal_logger_->last_event_logged().metric_id());
 }
 
@@ -291,7 +291,7 @@ TEST_F(UndatedEventManagerTest, TooManyEventsToStore) {
   EXPECT_EQ(kMaxSavedEvents, observation_store_->num_observations_added());
 
   for (int i = 0; i < kMaxSavedEvents; i++) {
-    EXPECT_EQ(testing::all_report_types::kErrorOccurredMetricId,
+    EXPECT_EQ(testing::all_report_types::kErrorOccurredMetricId.get(),
               observation_store_->metadata_received[i]->metric_id());
     // Day index starts from 9 days ago and ends at today.
     EXPECT_EQ(kDayIndex - (kMaxSavedEvents - 1) + i,
@@ -300,7 +300,7 @@ TEST_F(UndatedEventManagerTest, TooManyEventsToStore) {
   internal_metrics_->Flush();
   // Two internal metric calls for the number of cached and dropped events.
   EXPECT_EQ(2, internal_logger_->call_count());
-  EXPECT_EQ(kInaccurateClockEventsDroppedMetricId,
+  EXPECT_EQ(kInaccurateClockEventsDroppedMetricId.get(),
             internal_logger_->last_event_logged().metric_id());
 }
 

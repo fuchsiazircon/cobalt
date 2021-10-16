@@ -84,6 +84,14 @@ class NamedType {
     return os;
   }
 
+  // Comparisons
+  constexpr bool operator>(NamedType const& other) const { return this->value_ > other.value_; }
+  constexpr bool operator<(NamedType const& other) const { return this->value_ < other.value_; }
+  constexpr bool operator>=(NamedType const& other) const { return this->value_ >= other.value_; }
+  constexpr bool operator<=(NamedType const& other) const { return this->value_ <= other.value_; }
+  constexpr bool operator==(NamedType const& other) const { return this->value_ == other.value_; }
+  constexpr bool operator!=(NamedType const& other) const { return this->value_ != other.value_; }
+
  private:
   T value_;
 };
