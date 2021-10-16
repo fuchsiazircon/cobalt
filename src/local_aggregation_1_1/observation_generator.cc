@@ -107,7 +107,7 @@ util::Status ObservationGenerator::GenerateObservationsOnce(util::TimeInfo utc,
     std::unique_ptr<logger::ProjectContext> project =
         global_project_context_factory_->NewProjectContext(customer_id, project_id);
 
-    for (uint32_t metric_id : project->ListMetrics()) {
+    for (MetricId metric_id : project->ListMetrics()) {
       const MetricDefinition* metric = project->GetMetric(metric_id);
       CB_ASSIGN_OR_RETURN(
           LocalAggregateStorage::MetricAggregateRef aggregate,

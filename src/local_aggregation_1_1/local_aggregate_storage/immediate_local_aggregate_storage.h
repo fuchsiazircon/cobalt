@@ -49,15 +49,15 @@ class ImmediateLocalAggregateStorage : public LocalAggregateStorage {
       const logger::ProjectContextFactory *global_project_context_factory);
 
   ~ImmediateLocalAggregateStorage() override = default;
-  lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(uint32_t customer_id,
-                                                                 uint32_t project_id,
-                                                                 uint32_t metric_id) override;
+  lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(CustomerId customer_id,
+                                                                 ProjectId project_id,
+                                                                 MetricId metric_id) override;
 
   void DeleteData() override;
 
  protected:
-  util::Status SaveMetricAggregate(uint32_t customer_id, uint32_t project_id,
-                                   uint32_t metric_id) override;
+  util::Status SaveMetricAggregate(CustomerId customer_id, ProjectId project_id,
+                                   MetricId metric_id) override;
 
   void ResetInternalMetrics(logger::InternalMetrics *internal_metrics) override {}
 
@@ -79,7 +79,7 @@ class ImmediateLocalAggregateStorage : public LocalAggregateStorage {
   util::FileSystem *fs_;
   util::ConsistentProtoStore proto_store_;
   const logger::ProjectContextFactory *global_project_context_factory_;
-  std::map<std::tuple<uint32_t, uint32_t, uint32_t>, MetricAggregate> aggregates_;
+  std::map<std::tuple<CustomerId, ProjectId, MetricId>, MetricAggregate> aggregates_;
   std::mutex mutex_;
 };
 
