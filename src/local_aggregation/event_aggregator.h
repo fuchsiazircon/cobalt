@@ -67,7 +67,7 @@ class EventAggregator {
   // aggregates associated with invalid event codes will be garbage-collected
   // together with valid aggregates when EventAggregator::GarbageCollect() is
   // called.
-  Status AddUniqueActivesEvent(uint32_t report_id, const logger::EventRecord& event_record);
+  Status AddUniqueActivesEvent(ReportId report_id, const logger::EventRecord& event_record);
 
   // AddEventCountEvent,AddElapsedTimeEvent:
   //
@@ -85,13 +85,13 @@ class EventAggregator {
   // EventRecord is not of the expected type.
   //
   // AddEventCountEvent: |event_record| should wrap a EventCountEvent.
-  Status AddEventCountEvent(uint32_t report_id, const logger::EventRecord& event_record);
+  Status AddEventCountEvent(ReportId report_id, const logger::EventRecord& event_record);
   // AddElapsedTimeEvent: |event_record| should wrap an ElapsedTimeEvent.
-  Status AddElapsedTimeEvent(uint32_t report_id, const logger::EventRecord& event_record);
+  Status AddElapsedTimeEvent(ReportId report_id, const logger::EventRecord& event_record);
   // AddFrameRateEvent: |event_record| should wrap a FrameRateEvent.
-  Status AddFrameRateEvent(uint32_t report_id, const logger::EventRecord& event_record);
+  Status AddFrameRateEvent(ReportId report_id, const logger::EventRecord& event_record);
   // AddMemoryUsageEvent: |event_record| should wrap a MemoryUsageEvent.
-  Status AddMemoryUsageEvent(uint32_t report_id, const logger::EventRecord& event_record);
+  Status AddMemoryUsageEvent(ReportId report_id, const logger::EventRecord& event_record);
 
  private:
   AggregateStore* aggregate_store_;  // not owned

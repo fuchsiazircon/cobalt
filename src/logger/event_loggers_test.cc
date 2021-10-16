@@ -149,7 +149,7 @@ class EventLoggersTest : public util::testing::TestWithFiles {
     update_recipient_->invocation_count = 0;
   }
 
-  ::cobalt::Status LogEvent(uint32_t metric_id, uint32_t event_code) {
+  ::cobalt::Status LogEvent(MetricId metric_id, uint32_t event_code) {
     auto event_record = EventRecord::MakeEventRecord(project_context_, metric_id).ValueOrDie();
     event_record->event()->mutable_event_occurred_event()->set_event_code(event_code);
     ::cobalt::Status valid;
@@ -161,7 +161,7 @@ class EventLoggersTest : public util::testing::TestWithFiles {
     return logger_->Log(std::move(event_record), mock_clock_->now());
   }
 
-  ::cobalt::Status LogEventCount(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+  ::cobalt::Status LogEventCount(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                                  const std::string& component, int64_t period_duration_micros,
                                  uint32_t count) {
     auto event_record = EventRecord::MakeEventRecord(project_context_, metric_id).ValueOrDie();
@@ -180,7 +180,7 @@ class EventLoggersTest : public util::testing::TestWithFiles {
     return logger_->Log(std::move(event_record), mock_clock_->now());
   }
 
-  ::cobalt::Status LogElapsedTime(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+  ::cobalt::Status LogElapsedTime(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                                   const std::string& component, int64_t elapsed_micros) {
     auto event_record = EventRecord::MakeEventRecord(project_context_, metric_id).ValueOrDie();
     auto* elapsed_time_event = event_record->event()->mutable_elapsed_time_event();
@@ -197,7 +197,7 @@ class EventLoggersTest : public util::testing::TestWithFiles {
     return logger_->Log(std::move(event_record), mock_clock_->now());
   }
 
-  ::cobalt::Status LogFrameRate(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+  ::cobalt::Status LogFrameRate(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                                 const std::string& component, int64_t frames_per_1000_seconds) {
     auto event_record = EventRecord::MakeEventRecord(project_context_, metric_id).ValueOrDie();
     auto* frame_rate_event = event_record->event()->mutable_frame_rate_event();
@@ -214,7 +214,7 @@ class EventLoggersTest : public util::testing::TestWithFiles {
     return logger_->Log(std::move(event_record), mock_clock_->now());
   }
 
-  ::cobalt::Status LogMemoryUsage(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+  ::cobalt::Status LogMemoryUsage(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                                   const std::string& component, int64_t bytes) {
     auto event_record = EventRecord::MakeEventRecord(project_context_, metric_id).ValueOrDie();
     auto* memory_usage_event = event_record->event()->mutable_memory_usage_event();
@@ -231,7 +231,7 @@ class EventLoggersTest : public util::testing::TestWithFiles {
     return logger_->Log(std::move(event_record), mock_clock_->now());
   }
 
-  ::cobalt::Status LogIntHistogram(uint32_t metric_id, const std::vector<uint32_t>& event_codes,
+  ::cobalt::Status LogIntHistogram(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                                    const std::string& component,
                                    const std::vector<uint32_t>& indices,
                                    const std::vector<uint32_t>& counts) {
@@ -250,7 +250,7 @@ class EventLoggersTest : public util::testing::TestWithFiles {
     return logger_->Log(std::move(event_record), mock_clock_->now());
   }
 
-  ::cobalt::Status LogCustomEvent(uint32_t metric_id,
+  ::cobalt::Status LogCustomEvent(MetricId metric_id,
                                   const std::vector<std::string>& dimension_names,
                                   const std::vector<CustomDimensionValue>& values) {
     auto event_record = EventRecord::MakeEventRecord(project_context_, metric_id).ValueOrDie();
@@ -265,7 +265,7 @@ class EventLoggersTest : public util::testing::TestWithFiles {
     return logger_->Log(std::move(event_record), mock_clock_->now());
   }
 
-  ::cobalt::Status LogSerializedCustomEvent(uint32_t metric_id,
+  ::cobalt::Status LogSerializedCustomEvent(MetricId metric_id,
                                             const std::string& serialized_proto) {
     auto event_record = EventRecord::MakeEventRecord(project_context_, metric_id).ValueOrDie();
     auto* custom_event = event_record->event()->mutable_custom_event();
@@ -371,7 +371,7 @@ TEST_F(EventOccurredEventLoggerTest, Log) {
   ASSERT_EQ(StatusCode::OK,
             LogEvent(testing::all_report_types::kErrorOccurredMetricId, 42).error_code());
   Observation observation;
-  uint32_t expected_report_id = testing::all_report_types::kErrorOccurredErrorCountsByCodeReportId;
+  ReportId expected_report_id = testing::all_report_types::kErrorOccurredErrorCountsByCodeReportId;
   ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id, observation_store_.get(),
                                      update_recipient_.get()));
   ASSERT_TRUE(observation.has_basic_rappor());
@@ -380,7 +380,7 @@ TEST_F(EventOccurredEventLoggerTest, Log) {
 
 // Tests the EventCountEventLogger.
 TEST_F(EventCountEventLoggerTest, Log) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kReadCacheHitsReadCacheHitCountsReportId,
       testing::all_report_types::kReadCacheHitsReadCacheHitHistogramsReportId,
       testing::all_report_types::kReadCacheHitsReadCacheHitStatsReportId};
@@ -411,7 +411,7 @@ TEST_F(EventCountEventLoggerTest, Log) {
 
 // Tests the EventCountEventLogger with multiple event codes.
 TEST_F(EventCountEventLoggerTest, LogMultiDimension) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kReadCacheHitsReadCacheHitCountsReportId,
       testing::all_report_types::kReadCacheHitsReadCacheHitHistogramsReportId,
       testing::all_report_types::kReadCacheHitsReadCacheHitStatsReportId};
@@ -452,7 +452,7 @@ TEST_F(EventCountEventLoggerTest, LogMultiDimension) {
 
 // Tests the ElapsedTimeEventLogger.
 TEST_F(ElapsedTimeEventLoggerTest, Log) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kModuleLoadTimeModuleLoadTimeAggregatedReportId,
       testing::all_report_types::kModuleLoadTimeModuleLoadTimeHistogramReportId};
 
@@ -475,7 +475,7 @@ TEST_F(ElapsedTimeEventLoggerTest, Log) {
 
 // Tests the ElapsedTimeEventLogger with multiple event codes.
 TEST_F(ElapsedTimeEventLoggerTest, LogMultiDimension) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kModuleLoadTimeModuleLoadTimeAggregatedReportId,
       testing::all_report_types::kModuleLoadTimeModuleLoadTimeHistogramReportId};
 
@@ -505,7 +505,7 @@ TEST_F(ElapsedTimeEventLoggerTest, LogMultiDimension) {
 
 // Tests the FrameRateEventLogger.
 TEST_F(FrameRateEventLoggerTest, Log) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kLoginModuleFrameRateLoginModuleFrameRateAggregatedReportId,
       testing::all_report_types::kLoginModuleFrameRateLoginModuleFrameRateHistogramReportId};
 
@@ -525,7 +525,7 @@ TEST_F(FrameRateEventLoggerTest, Log) {
 
 // Tests the FrameRateEventLogger with multiple event codes.
 TEST_F(FrameRateEventLoggerTest, LogMultiDimension) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kLoginModuleFrameRateLoginModuleFrameRateAggregatedReportId,
       testing::all_report_types::kLoginModuleFrameRateLoginModuleFrameRateHistogramReportId};
 
@@ -565,7 +565,7 @@ TEST_F(FrameRateEventLoggerTest, LogMultiDimension) {
 
 // Tests the MemoryUsageEventLogger.
 TEST_F(MemoryUsageEventLoggerTest, Log) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kLedgerMemoryUsageLedgerMemoryUsageAggregatedReportId,
       testing::all_report_types::kLedgerMemoryUsageLedgerMemoryUsageHistogramReportId};
 
@@ -580,7 +580,7 @@ TEST_F(MemoryUsageEventLoggerTest, Log) {
 
 // Tests the MemoryUsageEventLogger with multiple event codes.
 TEST_F(MemoryUsageEventLoggerTest, LogMultiDimension) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kLedgerMemoryUsageLedgerMemoryUsageAggregatedReportId,
       testing::all_report_types::kLedgerMemoryUsageLedgerMemoryUsageHistogramReportId};
 
@@ -658,7 +658,7 @@ TEST_F(IntHistogramEventLoggerTest, Log) {
                             "component7", indices, counts)
                 .error_code());
   Observation observation;
-  uint32_t expected_report_id =
+  ReportId expected_report_id =
       testing::all_report_types::kFileSystemWriteTimesFileSystemWriteTimesHistogramReportId;
   ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id, observation_store_.get(),
                                      update_recipient_.get()));
@@ -685,7 +685,7 @@ TEST_F(CustomEventLoggerTest, LogCustomEvent) {
                                            dimension_names, values)
                                 .error_code());
   Observation observation;
-  uint32_t expected_report_id =
+  ReportId expected_report_id =
       testing::all_report_types::kModuleInstallsModuleInstallsDetailedDataReportId;
   ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id, observation_store_.get(),
                                      update_recipient_.get()));
@@ -707,7 +707,7 @@ TEST_F(CustomEventLoggerTest, LogSerializedCustomEvent) {
       LogSerializedCustomEvent(testing::all_report_types::kModuleInstallsMetricId, serialized_proto)
           .error_code());
   Observation observation;
-  uint32_t expected_report_id =
+  ReportId expected_report_id =
       testing::all_report_types::kModuleInstallsModuleInstallsDetailedDataReportId;
   ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id, observation_store_.get(),
                                      update_recipient_.get()));
@@ -917,7 +917,7 @@ TEST_F(PerDeviceNumericEventCountEventLoggerTest, CheckPerDeviceNumericObsValues
   // EVENT_COMPONENT_OCCURRENCE_COUNT. Check that 4 immediate Observations were
   // generated for that report.
   std::vector<Observation> immediate_observations(4);
-  std::vector<uint32_t> expected_immediate_report_ids(
+  std::vector<ReportId> expected_immediate_report_ids(
       4,
       testing::per_device_numeric_stats::kConnectionFailuresConnectionFailuresGlobalCountReportId);
   EXPECT_TRUE(FetchObservations(&immediate_observations, expected_immediate_report_ids,
@@ -985,7 +985,7 @@ TEST_F(PerDeviceNumericFrameRateEventLoggerTest, CheckPerDeviceNumericObsValuesF
   // NUMERIC_AGGREGATION. Check that 6 immediate Observations were
   // generated for that report.
   std::vector<Observation> immediate_observations(6);
-  std::vector<uint32_t> expected_immediate_report_ids(
+  std::vector<ReportId> expected_immediate_report_ids(
       6, testing::per_device_numeric_stats::
              kLoginModuleFrameRateLoginModuleFrameRateAggregatedReportId);
   EXPECT_TRUE(FetchObservations(&immediate_observations, expected_immediate_report_ids,
@@ -1051,7 +1051,7 @@ TEST_F(PerDeviceNumericMemoryUsageEventLoggerTest,
   // NUMERIC_AGGREGATION. Check that 6 immediate Observations were
   // generated for that report.
   std::vector<Observation> immediate_observations(6);
-  std::vector<uint32_t> expected_immediate_report_ids(
+  std::vector<ReportId> expected_immediate_report_ids(
       6, testing::per_device_numeric_stats::kLedgerMemoryUsageLedgerMemoryUsageAggregatedReportId);
   EXPECT_TRUE(FetchObservations(&immediate_observations, expected_immediate_report_ids,
                                 observation_store_.get(), update_recipient_.get()));
@@ -1427,7 +1427,7 @@ TEST_F(EventOccurredEventLoggerTest, CheckNumAggregatedObsOneEvent) {
             LogEvent(testing::all_report_types::kDeviceBootsMetricId, 0).error_code());
   // Check that no immediate Observation was generated.
   std::vector<Observation> immediate_observations(0);
-  std::vector<uint32_t> expected_immediate_report_ids = {};
+  std::vector<ReportId> expected_immediate_report_ids = {};
   ASSERT_TRUE(FetchObservations(&immediate_observations, expected_immediate_report_ids,
                                 observation_store_.get(), update_recipient_.get()));
   // Generate locally aggregated observations for the current day index.
@@ -1455,7 +1455,7 @@ TEST_F(EventOccurredEventLoggerTest, CheckNumAggregatedObsImmediateAndAggregated
   // Check that each of the 3 logged events resulted in an immediate
   // Observation.
   std::vector<Observation> immediate_observations(3);
-  std::vector<uint32_t> expected_immediate_report_ids(
+  std::vector<ReportId> expected_immediate_report_ids(
       3, testing::all_report_types::kEventsOccurredEventsOccurredGlobalCountReportId);
   ASSERT_TRUE(FetchObservations(&immediate_observations, expected_immediate_report_ids,
                                 observation_store_.get(), update_recipient_.get()));
@@ -1518,7 +1518,7 @@ class EventLoggersAddEventTest : public util::testing::TestWithFiles {
   }
 
   std::unique_ptr<EventRecord> GetEventRecordWithMetricType(
-      uint32_t metric_id, MetricDefinition::MetricType metric_type) {
+      MetricId metric_id, MetricDefinition::MetricType metric_type) {
     auto event_record = EventRecord::MakeEventRecord(project_context_, metric_id).ValueOrDie();
 
     switch (metric_type) {
@@ -1554,11 +1554,11 @@ class EventLoggersAddEventTest : public util::testing::TestWithFiles {
     return event_record;
   }
 
-  static ReportDefinition ReportDefinitionWithReportType(uint32_t report_id,
+  static ReportDefinition ReportDefinitionWithReportType(ReportId report_id,
                                                          ReportDefinition::ReportType report_type) {
     ReportDefinition report_definition;
     report_definition.set_report_type(report_type);
-    report_definition.set_id(report_id);
+    report_definition.set_id(report_id.get());
     return report_definition;
   }
 
@@ -1752,17 +1752,18 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
   }
 
   local_aggregation::ReportAggregate GetReportAggregate(
-      uint32_t metric_id, MetricDefinition::MetricType metric_type, uint32_t report_id,
+      MetricId metric_id, MetricDefinition::MetricType metric_type, ReportId report_id,
       local_aggregation::LocalAggregateStorage* store) {
     std::unique_ptr<EventRecord> event_record =
         GetEventRecordWithMetricType(metric_id, metric_type);
     local_aggregation::LocalAggregateStorage::MetricAggregateRef aggregate =
         store
-            ->GetMetricAggregate(event_record->project_context()->project().customer_id(),
-                                 event_record->project_context()->project().project_id(),
-                                 event_record->metric()->id())
+            ->GetMetricAggregate(
+                CustomerId(event_record->project_context()->project().customer_id()),
+                ProjectId(event_record->project_context()->project().project_id()),
+                MetricId(event_record->metric()->id()))
             .ConsumeValueOrDie();
-    return aggregate.aggregate()->by_report_id().at(report_id);
+    return aggregate.aggregate()->by_report_id().at(report_id.get());
   }
 
   std::unique_ptr<EventLogger> GetEventLoggerForMetricType(
@@ -1774,7 +1775,7 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
   }
 
   std::unique_ptr<EventRecord> GetEventRecordWithMetricType(
-      uint32_t metric_id, MetricDefinition::MetricType metric_type) {
+      MetricId metric_id, MetricDefinition::MetricType metric_type) {
     auto event_record = EventRecord::MakeEventRecord(project_context_, metric_id).ValueOrDie();
 
     switch (metric_type) {
@@ -1806,11 +1807,11 @@ class EventLoggersLocalAggregationTest : public util::testing::TestWithFiles {
     return event_record;
   }
 
-  static ReportDefinition ReportDefinitionWithReportType(uint32_t report_id,
+  static ReportDefinition ReportDefinitionWithReportType(ReportId report_id,
                                                          ReportDefinition::ReportType report_type) {
     ReportDefinition report_definition;
     report_definition.set_report_type(report_type);
-    report_definition.set_id(report_id);
+    report_definition.set_id(report_id.get());
     return report_definition;
   }
 

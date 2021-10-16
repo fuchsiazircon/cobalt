@@ -60,14 +60,14 @@ class CobaltService : public CobaltServiceInterface {
   std::unique_ptr<logger::LoggerInterface> NewLogger(
       std::unique_ptr<logger::ProjectContext> project_context) override;
 
-  std::unique_ptr<logger::LoggerInterface> NewLogger(uint32_t customer_id,
-                                                     uint32_t project_id) override;
+  std::unique_ptr<logger::LoggerInterface> NewLogger(CustomerId customer_id,
+                                                     ProjectId project_id) override;
 
  private:
   std::unique_ptr<logger::Logger> NewLogger(std::unique_ptr<logger::ProjectContext> project_context,
                                             bool include_internal_logger);
 
-  std::unique_ptr<logger::Logger> NewLogger(uint32_t customer_id, uint32_t project_id,
+  std::unique_ptr<logger::Logger> NewLogger(CustomerId customer_id, ProjectId project_id,
                                             bool include_internal_logger);
 
  public:
