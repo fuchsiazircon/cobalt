@@ -147,7 +147,7 @@ std::unique_ptr<ObservationMetadata> MetadataBuilder::BuildFromProfile(
 
   metadata->set_customer_id(metric.project().customer_id());
   metadata->set_project_id(metric.project().project_id());
-  metadata->set_metric_id(metric.metric_id());
+  metadata->set_metric_id(metric.metric_id().get());
   metadata->set_report_id(report.id());
   metadata->set_day_index(day_index);
 

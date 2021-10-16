@@ -303,7 +303,7 @@ class RealLoggerFactory : public LoggerFactory {
 
   RealLoggerFactory(std::unique_ptr<CobaltService> cobalt_service,
                     std::unique_ptr<ProjectContextFactory> project_context_factory,
-                    uint32_t customer_id, uint32_t project_id);
+                    CustomerId customer_id, ProjectId project_id);
 
   std::unique_ptr<LoggerInterface> NewLogger(uint32_t day_index) override;
   size_t ObservationCount() override;
@@ -316,8 +316,8 @@ class RealLoggerFactory : public LoggerFactory {
  private:
   std::unique_ptr<CobaltService> cobalt_service_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
-  uint32_t customer_id_;
-  uint32_t project_id_;
+  CustomerId customer_id_;
+  ProjectId project_id_;
   std::unique_ptr<ProjectContext> project_context_;
   std::unique_ptr<FakeValidatedClock> validated_clock_;
   std::unique_ptr<SystemClockInterface> mock_clock_;
@@ -327,7 +327,7 @@ RealLoggerFactory::RealLoggerFactory(
     std::unique_ptr<CobaltService> cobalt_service,
     std::unique_ptr<ProjectContextFactory> project_context_factory,
     // TODO(http://fxbug.dev/85571) NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-    uint32_t customer_id, uint32_t project_id)
+    CustomerId customer_id, ProjectId project_id)
     : cobalt_service_(std::move(cobalt_service)),
       project_context_factory_(std::move(project_context_factory)),
       customer_id_(customer_id),
@@ -420,7 +420,8 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(char* argv[]) {
   auto project_context_factory = LoadCobaltRegistry(registry_pb_path);
   // Attempt to create a new ProjetContext here even though we don't need one
   // yet in order to confirm that the customer and project names are good.
-  CHECK(project_context_factory->NewProjectContext(FLAGS_customer_id, FLAGS_project_id))
+  CHECK(project_context_factory->NewProjectContext(CustomerId(FLAGS_customer_id),
+                                                   ProjectId(FLAGS_project_id)))
       << "The Cobalt Registry does not contain a project named: " << FLAGS_customer_id << "."
       << FLAGS_project_id;
 
@@ -464,7 +465,7 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(char* argv[]) {
 
   std::unique_ptr<LoggerFactory> logger_factory(
       new internal::RealLoggerFactory(std::move(cobalt_service), std::move(project_context_factory),
-                                      FLAGS_customer_id, FLAGS_project_id));
+                                      CustomerId(FLAGS_customer_id), ProjectId(FLAGS_project_id)));
 
   std::unique_ptr<TestApp> test_app(
       new TestApp(std::move(logger_factory), FLAGS_metric_name, mode, &std::cout));
