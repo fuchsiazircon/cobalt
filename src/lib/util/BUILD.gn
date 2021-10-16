@@ -77,6 +77,7 @@ source_set("encrypted_message_util_test") {
   configs += [ "$cobalt_root:cobalt_config" ]
   deps = [
     ":encrypted_message_util",
+    "$cobalt_root/src/lib/client/cpp:strong_types",
     "$cobalt_root/src/lib/crypto_util",
     "//third_party/googletest:gtest",
     "//third_party/tink/cc:cleartext_keyset_handle",

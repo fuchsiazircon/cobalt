@@ -106,8 +106,8 @@ class UndatedEventManager {
     std::deque<std::unique_ptr<SavedEventRecord>> saved_records_;
 
     // Mapping of identifiers of ProjectContexts to the stats for them.
-    std::map<std::pair<uint32_t, uint32_t>, int64_t> num_events_cached_;
-    std::map<std::pair<uint32_t, uint32_t>, int64_t> num_events_dropped_;
+    std::map<std::pair<CustomerId, ProjectId>, int64_t> num_events_cached_;
+    std::map<std::pair<CustomerId, ProjectId>, int64_t> num_events_dropped_;
 
     // Whether Flush() has already been called on this object.
     bool flushed = false;

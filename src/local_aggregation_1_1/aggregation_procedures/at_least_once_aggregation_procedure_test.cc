@@ -21,18 +21,18 @@ namespace cobalt::local_aggregation {
 
 class AtLeastOnceAggregationProcedureTest : public testing::TestAggregationProcedure {
  protected:
-  std::unique_ptr<logger::EventRecord> GetEventRecord(uint32_t metric_id) {
+  std::unique_ptr<logger::EventRecord> GetEventRecord(MetricId metric_id) {
     return logger::EventRecord::MakeEventRecord(GetProjectContext(), metric_id).ValueOrDie();
   }
 
-  std::unique_ptr<AggregationProcedure> GetProcedure(uint32_t metric_id, int report_index) {
+  std::unique_ptr<AggregationProcedure> GetProcedure(MetricId metric_id, int report_index) {
     return std::make_unique<AtLeastOnceAggregationProcedure>(GetMetricDef(metric_id),
                                                              GetReportDef(metric_id, report_index));
   }
 };
 
 TEST_F(AtLeastOnceAggregationProcedureTest, UpdateAggregate1DayReport) {
-  uint32_t metric_id = kOccurrenceMetricMetricId;
+  MetricId metric_id = kOccurrenceMetricMetricId;
   int report_index = kOccurrenceMetricUniqueDeviceCountsReport1DayReportIndex;
 
   auto report = GetReportDef(metric_id, report_index);
@@ -55,7 +55,7 @@ TEST_F(AtLeastOnceAggregationProcedureTest, UpdateAggregate1DayReport) {
 }
 
 TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation1DayReport) {
-  uint32_t metric_id = kOccurrenceMetricMetricId;
+  MetricId metric_id = kOccurrenceMetricMetricId;
   int report_index = kOccurrenceMetricUniqueDeviceCountsReport1DayReportIndex;
   auto procedure = GetProcedure(metric_id, report_index);
 
@@ -92,7 +92,7 @@ TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation1DayReport) {
 }
 
 TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation7DaysReport) {
-  uint32_t metric_id = kOccurrenceMetricMetricId;
+  MetricId metric_id = kOccurrenceMetricMetricId;
   int report_index = kOccurrenceMetricUniqueDeviceCountsReport7DaysReportIndex;
   auto procedure = GetProcedure(metric_id, report_index);
 
@@ -133,7 +133,7 @@ TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation7DaysReport) {
 
 // Test the case where a report with a 7 days window does not have daily aggregates for all days.
 TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation7DaysReportSomeDaysMissing) {
-  uint32_t metric_id = kOccurrenceMetricMetricId;
+  MetricId metric_id = kOccurrenceMetricMetricId;
   int report_index = kOccurrenceMetricUniqueDeviceCountsReport7DaysReportIndex;
   auto procedure = GetProcedure(metric_id, report_index);
 
@@ -164,7 +164,7 @@ TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservation7DaysReportSomeDa
 
 // Test the case where no events have been seen for the aggregation period.
 TEST_F(AtLeastOnceAggregationProcedureTest, GenerateObservationNoAggregates) {
-  uint32_t metric_id = kOccurrenceMetricMetricId;
+  MetricId metric_id = kOccurrenceMetricMetricId;
   int report_index = kOccurrenceMetricUniqueDeviceCountsReport1DayReportIndex;
   auto procedure = GetProcedure(metric_id, report_index);
 
