@@ -5,14 +5,15 @@
 #ifndef COBALT_SRC_PUBLIC_LIB_REPORT_SPEC_H_
 #define COBALT_SRC_PUBLIC_LIB_REPORT_SPEC_H_
 
+#include "src/lib/client/cpp/strong_types.h"
 namespace cobalt::lib {
 
 // A specification to identify a single Cobalt report.
 struct ReportSpec {
-  uint32_t customer_id;
-  uint32_t project_id;
-  uint32_t metric_id;
-  uint32_t report_id;
+  CustomerId customer_id;
+  ProjectId project_id;
+  MetricId metric_id;
+  ReportId report_id;
 
   bool operator<(const ReportSpec& o) const {
     return std::tie(customer_id, project_id, metric_id, report_id) <

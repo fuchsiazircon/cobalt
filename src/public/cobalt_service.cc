@@ -117,10 +117,10 @@ CobaltService::CobaltService(CobaltConfig cfg)
           &logger_encoder_, event_aggregator_manager_.GetEventAggregator(), &local_aggregation_,
           &observation_writer_, &system_data_)),
       validated_clock_(cfg.validated_clock),
-      internal_logger_((global_project_context_factory_)
-                           ? NewLogger(cobalt::logger::kCustomerId.get(),
-                                       cobalt::logger::kProjectId.get(), false)
-                           : nullptr),
+      internal_logger_(
+          (global_project_context_factory_)
+              ? NewLogger(cobalt::logger::kCustomerId, cobalt::logger::kProjectId, false)
+              : nullptr),
       internal_metrics_(logger::InternalMetrics::NewWithLogger(internal_logger_.get())),
       start_worker_threads_(cfg.start_worker_threads) {
   if (!internal_logger_) {
@@ -144,12 +144,13 @@ std::unique_ptr<logger::LoggerInterface> CobaltService::NewLogger(
   return NewLogger(std::move(project_context), true);
 }
 
-std::unique_ptr<logger::LoggerInterface> CobaltService::NewLogger(uint32_t customer_id,
-                                                                  uint32_t project_id) {
+std::unique_ptr<logger::LoggerInterface> CobaltService::NewLogger(CustomerId customer_id,
+                                                                  ProjectId project_id) {
   return NewLogger(customer_id, project_id, true);
 }
 
-std::unique_ptr<logger::Logger> CobaltService::NewLogger(uint32_t customer_id, uint32_t project_id,
+std::unique_ptr<logger::Logger> CobaltService::NewLogger(CustomerId customer_id,
+                                                         ProjectId project_id,
                                                          bool include_internal_logger) {
   CHECK(global_project_context_factory_)
       << "No global_registry provided. NewLogger with customer/project id is not supported";

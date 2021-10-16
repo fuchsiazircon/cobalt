@@ -69,7 +69,8 @@ void DelayedLocalAggregateStorage::DeleteOutdatedMetrics() {
   for (auto [customer_id, customer] : aggregates_.by_customer_id()) {
     for (auto [project_id, project] : customer.by_project_id()) {
       std::unique_ptr<logger::ProjectContext> ctx =
-          global_project_context_factory_->NewProjectContext(customer_id, project_id);
+          global_project_context_factory_->NewProjectContext(CustomerId(customer_id),
+                                                             ProjectId(project_id));
       if (!ctx) {
         LOG(WARNING) << "Found customer/project that is not present in the registry: ("
                      << customer_id << ", " << project_id << "): Deleting it.";
@@ -78,7 +79,7 @@ void DelayedLocalAggregateStorage::DeleteOutdatedMetrics() {
       }
 
       for (auto [metric_id, _] : project.by_metric_id()) {
-        if (!ctx->GetMetric(metric_id)) {
+        if (!ctx->GetMetric(MetricId(metric_id))) {
           LOG(WARNING) << "Found metric that is not present in the registry: (" << customer_id
                        << ", " << project_id << ", " << metric_id << "): Deleting it.";
           metrics_to_delete.emplace_back(std::make_tuple(customer_id, project_id, metric_id));
@@ -178,14 +179,13 @@ void DelayedLocalAggregateStorage::Run() {
   }
 }
 
-// TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-bool DelayedLocalAggregateStorage::HasMetricAggregate(uint32_t customer_id, uint32_t project_id,
-                                                      uint32_t metric_id) {
-  if (aggregates_.by_customer_id().count(customer_id)) {
-    CustomerAggregates &customer = aggregates_.mutable_by_customer_id()->at(customer_id);
-    if (customer.by_project_id().count(project_id)) {
-      ProjectAggregates &project = customer.mutable_by_project_id()->at(project_id);
-      if (project.by_metric_id().count(metric_id)) {
+bool DelayedLocalAggregateStorage::HasMetricAggregate(CustomerId customer_id, ProjectId project_id,
+                                                      MetricId metric_id) {
+  if (aggregates_.by_customer_id().count(customer_id.get())) {
+    CustomerAggregates &customer = aggregates_.mutable_by_customer_id()->at(customer_id.get());
+    if (customer.by_project_id().count(project_id.get())) {
+      ProjectAggregates &project = customer.mutable_by_project_id()->at(project_id.get());
+      if (project.by_metric_id().count(metric_id.get())) {
         return true;
       }
     }
@@ -195,43 +195,44 @@ bool DelayedLocalAggregateStorage::HasMetricAggregate(uint32_t customer_id, uint
 }
 
 lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef>
-DelayedLocalAggregateStorage::GetMetricAggregate(uint32_t customer_id, uint32_t project_id,
-                                                 uint32_t metric_id) {
+DelayedLocalAggregateStorage::GetMetricAggregate(CustomerId customer_id, ProjectId project_id,
+                                                 MetricId metric_id) {
   std::unique_lock<std::mutex> data_lock(data_mutex_);
 
   if (HasMetricAggregate(customer_id, project_id, metric_id)) {
     return MetricAggregateRef(customer_id, project_id, metric_id,
                               &aggregates_.mutable_by_customer_id()
-                                   ->at(customer_id)
+                                   ->at(customer_id.get())
                                    .mutable_by_project_id()
-                                   ->at(project_id)
+                                   ->at(project_id.get())
                                    .mutable_by_metric_id()
-                                   ->at(metric_id),
+                                   ->at(metric_id.get()),
                               this, std::move(data_lock));
   }
 
   std::unique_ptr<logger::ProjectContext> ctx =
       global_project_context_factory_->NewProjectContext(customer_id, project_id);
   if (ctx) {
-    CustomerAggregates &customer = (*aggregates_.mutable_by_customer_id())[customer_id];
-    ProjectAggregates &project = (*customer.mutable_by_project_id())[project_id];
+    CustomerAggregates &customer = (*aggregates_.mutable_by_customer_id())[customer_id.get()];
+    ProjectAggregates &project = (*customer.mutable_by_project_id())[project_id.get()];
     if (ctx->GetMetric(metric_id)) {
       return MetricAggregateRef(customer_id, project_id, metric_id,
-                                &(*project.mutable_by_metric_id())[metric_id], this,
+                                &(*project.mutable_by_metric_id())[metric_id.get()], this,
                                 std::move(data_lock));
     }
-    return Status(StatusCode::NOT_FOUND,
-                  absl::StrCat("Metric id `", metric_id, "` not found in registry for project (",
-                               customer_id, ", ", project_id, ")"));
+    return Status(
+        StatusCode::NOT_FOUND,
+        absl::StrCat("Metric id `", metric_id.get(), "` not found in registry for project (",
+                     customer_id.get(), ", ", project_id.get(), ")"));
   }
 
-  return Status(StatusCode::NOT_FOUND, absl::StrCat("Project (", customer_id, ", ", project_id,
-                                                    ") not found in registry"));
+  return Status(StatusCode::NOT_FOUND, absl::StrCat("Project (", customer_id.get(), ", ",
+                                                    project_id.get(), ") not found in registry"));
 }
 
-Status DelayedLocalAggregateStorage::SaveMetricAggregate(uint32_t /* customer_id */,
-                                                         uint32_t /* project_id */,
-                                                         uint32_t /* metric_id */) {
+Status DelayedLocalAggregateStorage::SaveMetricAggregate(CustomerId /* customer_id */,
+                                                         ProjectId /* project_id */,
+                                                         MetricId /* metric_id */) {
   state_.lock()->data_modified = true;
   return Status::OK;
 }

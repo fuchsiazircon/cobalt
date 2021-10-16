@@ -311,7 +311,7 @@ void EventLogger::TraceLogSuccess(const EventRecord& event_record, const std::st
   return ::cobalt::Status::OK;
 }
 
-::cobalt::Status EventLogger::PrepareAndValidateEvent(uint32_t metric_id,
+::cobalt::Status EventLogger::PrepareAndValidateEvent(MetricId metric_id,
                                                       MetricDefinition::MetricType expected_type,
                                                       EventRecord* event_record) {
   if (event_record->metric() == nullptr) {
@@ -553,7 +553,7 @@ Encoder::Result EventOccurredEventLogger::MaybeEncodeImmediateObservation(
     const ReportDefinition& report, const EventRecord& event_record) {
   switch (report.report_type()) {
     case ReportDefinition::UNIQUE_N_DAY_ACTIVES: {
-      return event_aggregator()->AddUniqueActivesEvent(report.id(), event_record);
+      return event_aggregator()->AddUniqueActivesEvent(ReportId(report.id()), event_record);
     }
     default:
       return ::cobalt::Status::OK;
@@ -607,7 +607,7 @@ Encoder::Result EventCountEventLogger::MaybeEncodeImmediateObservation(
   switch (report.report_type()) {
     case ReportDefinition::PER_DEVICE_NUMERIC_STATS:
     case ReportDefinition::PER_DEVICE_HISTOGRAM: {
-      return event_aggregator()->AddEventCountEvent(report.id(), event_record);
+      return event_aggregator()->AddEventCountEvent(ReportId(report.id()), event_record);
     }
     default:
       return ::cobalt::Status::OK;
@@ -675,7 +675,7 @@ int64_t ElapsedTimeEventLogger::IntValue(const Event& event) {
   switch (report.report_type()) {
     case ReportDefinition::PER_DEVICE_NUMERIC_STATS:
     case ReportDefinition::PER_DEVICE_HISTOGRAM: {
-      return event_aggregator()->AddElapsedTimeEvent(report.id(), event_record);
+      return event_aggregator()->AddElapsedTimeEvent(ReportId(report.id()), event_record);
     }
     default:
       return ::cobalt::Status::OK;
@@ -711,7 +711,7 @@ int64_t FrameRateEventLogger::IntValue(const Event& event) {
   switch (report.report_type()) {
     case ReportDefinition::PER_DEVICE_NUMERIC_STATS:
     case ReportDefinition::PER_DEVICE_HISTOGRAM: {
-      return event_aggregator()->AddFrameRateEvent(report.id(), event_record);
+      return event_aggregator()->AddFrameRateEvent(ReportId(report.id()), event_record);
     }
     default:
       return ::cobalt::Status::OK;
@@ -746,7 +746,7 @@ int64_t MemoryUsageEventLogger::IntValue(const Event& event) {
   switch (report.report_type()) {
     case ReportDefinition::PER_DEVICE_NUMERIC_STATS:
     case ReportDefinition::PER_DEVICE_HISTOGRAM: {
-      return event_aggregator()->AddMemoryUsageEvent(report.id(), event_record);
+      return event_aggregator()->AddMemoryUsageEvent(ReportId(report.id()), event_record);
     }
     default:
       return ::cobalt::Status::OK;

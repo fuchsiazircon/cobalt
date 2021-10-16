@@ -10,6 +10,7 @@ source_set("clock_interfaces") {
 
 source_set("report_spec") {
   sources = [ "report_spec.h" ]
+  deps = [ "$cobalt_root/src/lib/client/cpp:strong_types" ]
 }
 
 static_library("status") {
