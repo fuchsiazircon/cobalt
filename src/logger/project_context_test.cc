@@ -20,11 +20,11 @@ namespace cobalt::logger {
 
 namespace {
 constexpr char kCustomerA[] = "CustomerA";
-constexpr uint32_t kCustomerAId = 123;
+constexpr CustomerId kCustomerAId(123);
 constexpr char kProjectA1[] = "ProjectA1";
-constexpr uint32_t kProjectA1Id = 1;
+constexpr ProjectId kProjectA1Id(1);
 constexpr char kMetricA1a[] = "MetricA1a";
-constexpr uint32_t kMetricA1aId = 1;
+constexpr MetricId kMetricA1aId(1);
 
 bool PopulateCobaltRegistry(CobaltRegistry* cobalt_registry) {
   std::string cobalt_registry_bytes;
@@ -51,7 +51,7 @@ class ProjectContextTest : public ::testing::Test {
   // it is supposed to be for MetricA1a.
   static void CheckMetricA1a(const MetricDefinition& metric_definition) {
     EXPECT_EQ(kMetricA1a, metric_definition.metric_name());
-    EXPECT_EQ(kMetricA1aId, metric_definition.id());
+    EXPECT_EQ(kMetricA1aId.get(), metric_definition.id());
   }
 
   // Check that |project_context| contains the correct data given that it is
@@ -75,7 +75,7 @@ class ProjectContextTest : public ::testing::Test {
     EXPECT_TRUE(fully_qualified_name.find(kProjectA1) != std::string::npos);
     EXPECT_TRUE(fully_qualified_name.find(kMetricA1a) != std::string::npos);
     EXPECT_EQ(nullptr, project_context.GetMetric("NoSuchMetric"));
-    EXPECT_EQ(nullptr, project_context.GetMetric(42));
+    EXPECT_EQ(nullptr, project_context.GetMetric(MetricId(42)));
   }
 
   std::shared_ptr<ProjectConfigs> project_configs_;
