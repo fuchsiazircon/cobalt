@@ -57,6 +57,21 @@ class NamedType {
   // return a copy of the contained value).
   [[nodiscard]] constexpr std::remove_reference_t<T> const& get() const { return value_; }
 
+  // Comparisons
+  constexpr bool operator>(NamedType const& other) const { return this->value_ > other.value_; }
+  constexpr bool operator<(NamedType const& other) const { return this->value_ < other.value_; }
+  constexpr bool operator>=(NamedType const& other) const { return this->value_ >= other.value_; }
+  constexpr bool operator<=(NamedType const& other) const { return this->value_ <= other.value_; }
+  constexpr bool operator==(NamedType const& other) const { return this->value_ == other.value_; }
+  constexpr bool operator!=(NamedType const& other) const { return this->value_ != other.value_; }
+
+  // Streams
+  void print(std::ostream& os) const { os << this->value_; }
+  friend std::ostream& operator<<(std::ostream& os, const NamedType& other) {
+    other.print(os);
+    return os;
+  }
+
  private:
   T value_;
 };

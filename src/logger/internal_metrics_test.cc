@@ -13,17 +13,17 @@
 namespace cobalt::logger {
 
 constexpr size_t kNumBytes = 123;
-constexpr uint32_t kTestCustomerId = 1;
-constexpr uint32_t kTestProjectId = 2;
+constexpr CustomerId kTestCustomerId(1);
+constexpr ProjectId kTestProjectId(2);
 constexpr uint32_t kMany = 100;
 
 class InternalMetricsImplTest : public ::testing::Test {
  public:
   static Project GetTestProject() {
     Project project;
-    project.set_customer_id(kTestCustomerId);
+    project.set_customer_id(kTestCustomerId.get());
     project.set_customer_name("test");
-    project.set_project_id(kTestProjectId);
+    project.set_project_id(kTestProjectId.get());
     project.set_project_name("project");
     return project;
   }
@@ -68,7 +68,7 @@ TEST_F(InternalMetricsImplTest, BytesUploaded) {
 
   ASSERT_EQ(logger.call_count(), 2);
   ASSERT_TRUE(logger.last_event_logged().has_occurrence_event());
-  ASSERT_EQ(logger.last_event_logged().metric_id(), kBytesUploadedMetricId);
+  ASSERT_EQ(logger.last_event_logged().metric_id(), kBytesUploadedMetricId.get());
   ASSERT_EQ(logger.last_event_logged().occurrence_event().count(), kNumBytes);
 }
 

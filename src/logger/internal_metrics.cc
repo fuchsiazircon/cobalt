@@ -27,18 +27,18 @@ InternalMetricsImpl::InternalMetricsImpl(LoggerInterface* logger) : logger_(logg
 void InternalMetricsImpl::LoggerCalled(PerProjectLoggerCallsMadeMetricDimensionLoggerMethod method,
                                        const Project& project) {
   fields_.lock()->queued_lambdas.emplace_back([this, method, project] {
-    auto status = logger_->LogEventCount(kLoggerCallsMadeMetricId, method, "", 0, 1);
+    util::Status status = logger_->LogEventCount2(kLoggerCallsMadeMetricId, {method}, "", 0, 1);
 
-    if (status != kOK) {
+    if (!status.ok()) {
       VLOG(1) << "InternalMetricsImpl::LoggerCalled: LogEventCount() returned status=" << status;
     }
 
     std::ostringstream component;
     component << project.customer_name() << '/' << project.project_name();
-    status =
-        logger_->LogEventCount(kPerProjectLoggerCallsMadeMetricId, method, component.str(), 0, 1);
+    status = logger_->LogEventCount2(kPerProjectLoggerCallsMadeMetricId, {method}, component.str(),
+                                     0, 1);
 
-    if (status != kOK) {
+    if (!status.ok()) {
       VLOG(1) << "InternalMetricsImpl::LoggerCalled: LogEventCount() returned status=" << status;
     }
   });
@@ -47,18 +47,18 @@ void InternalMetricsImpl::LoggerCalled(PerProjectLoggerCallsMadeMetricDimensionL
 void InternalMetricsImpl::BytesUploaded(PerDeviceBytesUploadedMetricDimensionStatus upload_status,
                                         size_t byte_count) {
   fields_.lock()->queued_lambdas.emplace_back([this, upload_status, byte_count] {
-    Status status = logger_->LogEventCount(kPerDeviceBytesUploadedMetricId, upload_status, "", 0,
-                                           static_cast<uint32_t>(byte_count));
+    util::Status status = logger_->LogEventCount2(kPerDeviceBytesUploadedMetricId, {upload_status},
+                                                  "", 0, static_cast<uint32_t>(byte_count));
 
-    if (status != kOK) {
+    if (!status.ok()) {
       VLOG(1) << "InternalMetricsImpl::BytesUploaded: LogEventCount() returned "
               << "status=" << status;
     }
 
-    status = logger_->LogOccurrence(kBytesUploadedMetricId, static_cast<uint64_t>(byte_count),
-                                    {upload_status});
+    status = logger_->LogOccurrence2(kBytesUploadedMetricId, static_cast<uint64_t>(byte_count),
+                                     {upload_status});
 
-    if (status != kOK) {
+    if (!status.ok()) {
       VLOG(1) << "InternalMetricsImpl::BytesUploaded: LogOccurrence() returned "
               << "status=" << status;
     }
@@ -66,17 +66,18 @@ void InternalMetricsImpl::BytesUploaded(PerDeviceBytesUploadedMetricDimensionSta
 }
 
 void InternalMetricsImpl::BytesUploaded(PerProjectBytesUploadedMetricDimensionStatus upload_status,
-                                        size_t byte_count, uint32_t customer_id,
-                                        uint32_t project_id) {
+                                        size_t byte_count, CustomerId customer_id,
+                                        ProjectId project_id) {
   fields_.lock()->queued_lambdas.emplace_back(
       [this, upload_status, byte_count, customer_id, project_id] {
         std::ostringstream component;
         component << customer_id << '/' << project_id;
 
-        auto status = logger_->LogEventCount(kPerProjectBytesUploadedMetricId, upload_status,
-                                             component.str(), 0, static_cast<int64_t>(byte_count));
+        util::Status status =
+            logger_->LogEventCount2(kPerProjectBytesUploadedMetricId, {upload_status},
+                                    component.str(), 0, static_cast<int64_t>(byte_count));
 
-        if (status != kOK) {
+        if (!status.ok()) {
           VLOG(1) << "InternalMetricsImpl::BytesUploaded: LogEventCount() returned "
                   << "status=" << status;
         }
@@ -84,17 +85,18 @@ void InternalMetricsImpl::BytesUploaded(PerProjectBytesUploadedMetricDimensionSt
 }
 
 void InternalMetricsImpl::BytesStored(PerProjectBytesStoredMetricDimensionStatus upload_status,
-                                      size_t byte_count, uint32_t customer_id,
-                                      uint32_t project_id) {
+                                      size_t byte_count, CustomerId customer_id,
+                                      ProjectId project_id) {
   fields_.lock()->queued_lambdas.emplace_back([this, upload_status, byte_count, customer_id,
                                                project_id] {
     std::ostringstream component;
     component << customer_id << '/' << project_id;
 
-    auto status = logger_->LogMemoryUsage(kPerProjectBytesStoredMetricId, upload_status,
-                                          component.str(), static_cast<int64_t>(byte_count));
+    util::Status status =
+        logger_->LogMemoryUsage2(kPerProjectBytesStoredMetricId, {upload_status}, component.str(),
+                                 static_cast<int64_t>(byte_count));
 
-    if (status != kOK) {
+    if (!status.ok()) {
       VLOG(1) << "InternalMetricsImpl::BytesStored: LogMemoryUsage() returned status=" << status;
     }
   });
@@ -103,24 +105,25 @@ void InternalMetricsImpl::BytesStored(PerProjectBytesStoredMetricDimensionStatus
 void InternalMetricsImpl::IdleObservationUpload(
     IdleObservationUploadMetricDimensionDeviceState state) {
   fields_.lock()->queued_lambdas.emplace_back([this, state] {
-    auto status = logger_->LogEventCount(kIdleObservationUploadMetricId, state, "", 0, 1);
-    if (status != kOK) {
+    util::Status status =
+        logger_->LogEventCount2(kIdleObservationUploadMetricId, {state}, "", 0, 1);
+    if (!status.ok()) {
       VLOG(1) << "InternalMetricsImpl::IdleObservationUpload: LogEventCount() returned status="
               << status;
     }
   });
 }
 
-void InternalMetricsImpl::InaccurateClockEventsCached(int64_t event_count, uint32_t customer_id,
-                                                      uint32_t project_id) {
+void InternalMetricsImpl::InaccurateClockEventsCached(int64_t event_count, CustomerId customer_id,
+                                                      ProjectId project_id) {
   fields_.lock()->queued_lambdas.emplace_back([this, event_count, customer_id, project_id] {
     std::ostringstream component;
     component << customer_id << '/' << project_id;
 
-    auto status = logger_->LogEventCount(kInaccurateClockEventsCachedMetricId, {}, component.str(),
-                                         0, event_count);
+    util::Status status = logger_->LogEventCount2(kInaccurateClockEventsCachedMetricId, {},
+                                                  component.str(), 0, event_count);
 
-    if (status != kOK) {
+    if (!status.ok()) {
       VLOG(1)
           << "InternalMetricsImpl::InaccurateClockEventsCached: LogEventCount() returned status="
           << status;
@@ -128,16 +131,16 @@ void InternalMetricsImpl::InaccurateClockEventsCached(int64_t event_count, uint3
   });
 }
 
-void InternalMetricsImpl::InaccurateClockEventsDropped(int64_t event_count, uint32_t customer_id,
-                                                       uint32_t project_id) {
+void InternalMetricsImpl::InaccurateClockEventsDropped(int64_t event_count, CustomerId customer_id,
+                                                       ProjectId project_id) {
   fields_.lock()->queued_lambdas.emplace_back([this, event_count, customer_id, project_id] {
     std::ostringstream component;
     component << customer_id << '/' << project_id;
 
-    auto status = logger_->LogEventCount(kInaccurateClockEventsDroppedMetricId, {}, component.str(),
-                                         0, event_count);
+    util::Status status = logger_->LogEventCount2(kInaccurateClockEventsDroppedMetricId, {},
+                                                  component.str(), 0, event_count);
 
-    if (status != kOK) {
+    if (!status.ok()) {
       VLOG(1)
           << "InternalMetricsImpl::InaccurateClockEventsDropped: LogEventCount() returned status="
           << status;
@@ -148,10 +151,10 @@ void InternalMetricsImpl::InaccurateClockEventsDropped(int64_t event_count, uint
 void InternalMetricsImpl::SetSoftwareDistributionInfoCalled(
     SetSoftwareDistributionInfoCalledEventCodes event_codes) {
   fields_.lock()->queued_lambdas.emplace_back([this, event_codes] {
-    auto status = logger_->LogEventCount(kSetSoftwareDistributionInfoCalledMetricId,
-                                         event_codes.ToVector(), "", 0, 1);
+    util::Status status = logger_->LogEventCount2(kSetSoftwareDistributionInfoCalledMetricId,
+                                                  event_codes.ToVector(), "", 0, 1);
 
-    if (status != kOK) {
+    if (!status.ok()) {
       VLOG(1) << "InternalMetricsImpl::SetSoftwareDistributionInfoCalled: LogEventCount() returned "
                  "status="
               << status;
@@ -165,9 +168,9 @@ void InternalMetricsImpl::TrackDiskUsage(StorageClass storage_class, size_t byte
   fields_.lock()->queued_lambdas.emplace_back([this, storage_class, bytes, max_bytes] {
     // N.B. This method may only include Cobalt 1.1 metrics. Using Cobalt 1.0 metrics here have the
     // potential to cause logging loops.
-    auto status =
-        logger_->LogInteger(kStoreUsageMetricId, static_cast<int64_t>(bytes), {storage_class});
-    if (status != kOK) {
+    util::Status status =
+        logger_->LogInteger2(kStoreUsageMetricId, static_cast<int64_t>(bytes), {storage_class});
+    if (!status.ok()) {
       VLOG(1) << "InternalMetricsImpl::TrackDiskUsage: LogInteger(disk_usage) returned status="
               << status;
     }
@@ -175,8 +178,8 @@ void InternalMetricsImpl::TrackDiskUsage(StorageClass storage_class, size_t byte
     if (max_bytes >= 0) {
       auto fullness_per_mille = static_cast<uint32_t>(
           (static_cast<float>(bytes) / static_cast<float>(max_bytes)) * kPerMilleMultiplier);
-      status = logger_->LogInteger(kStoreFullnessMetricId, fullness_per_mille, {storage_class});
-      if (status != kOK) {
+      status = logger_->LogInteger2(kStoreFullnessMetricId, fullness_per_mille, {storage_class});
+      if (!status.ok()) {
         VLOG(1) << "InternalMetricsImpl::TrackDiskUsage: LogInteger(disk_fullness) returned status="
                 << status;
       }

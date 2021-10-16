@@ -17,11 +17,11 @@ namespace cobalt::observation_store {
 
 namespace {
 
-constexpr uint32_t kCustomerId = 1;
-constexpr uint32_t kProjectId = 1;
-constexpr uint32_t kFirstMetricId = 1;
-constexpr uint32_t kSecondMetricId = 2;
-constexpr uint32_t kThirdMetricId = 3;
+constexpr CustomerId kCustomerId(1);
+constexpr ProjectId kProjectId(1);
+constexpr MetricId kFirstMetricId(1);
+constexpr MetricId kSecondMetricId(2);
+constexpr MetricId kThirdMetricId(3);
 
 // This is the day index for Friday Dec 2, 2016
 const uint32_t kUtcDayIndex = 17137;
@@ -54,7 +54,7 @@ class EnvelopeMakerTest : public ::testing::Test {
   //
   // |expected_this_batch_size| The expected number of Observations in the
   // batch, including the new Observation.
-  void AddObservation(size_t num_bytes, uint32_t metric_id, int expected_num_batches,
+  void AddObservation(size_t num_bytes, MetricId metric_id, int expected_num_batches,
                       int expected_this_batch_index, int expected_this_batch_size,
                       util::StatusCode expected_status_code,
                       const std::string& contribution_id = std::string()) {
@@ -65,9 +65,9 @@ class EnvelopeMakerTest : public ::testing::Test {
     CHECK(num_bytes > 4);
     message->set_ciphertext(std::string(num_bytes - 4, 'x'));
     auto metadata = std::make_unique<ObservationMetadata>();
-    metadata->set_customer_id(kCustomerId);
-    metadata->set_project_id(kProjectId);
-    metadata->set_metric_id(metric_id);
+    metadata->set_customer_id(kCustomerId.get());
+    metadata->set_project_id(kProjectId.get());
+    metadata->set_metric_id(metric_id.get());
     metadata->set_day_index(kUtcDayIndex);
 
     ASSERT_NE(nullptr, envelope_maker_);
@@ -92,9 +92,9 @@ class EnvelopeMakerTest : public ::testing::Test {
     // Check the ObservationMetadata of the expected batch.
     const auto& batch =
         envelope_maker_->GetEnvelope(encrypt_.get()).batch(expected_this_batch_index);
-    EXPECT_EQ(kCustomerId, batch.meta_data().customer_id());
-    EXPECT_EQ(kProjectId, batch.meta_data().project_id());
-    EXPECT_EQ(metric_id, batch.meta_data().metric_id());
+    EXPECT_EQ(kCustomerId.get(), batch.meta_data().customer_id());
+    EXPECT_EQ(kProjectId.get(), batch.meta_data().project_id());
+    EXPECT_EQ(metric_id.get(), batch.meta_data().metric_id());
     EXPECT_EQ(kUtcDayIndex, batch.meta_data().day_index());
 
     // Check the size of the expected batch.
@@ -117,7 +117,7 @@ class EnvelopeMakerTest : public ::testing::Test {
   //
   // expected_this_batch_size: What is the expected number of Observations in
   //  the current batch *before* the first add.
-  void AddManyObservations(int first, int limit, uint32_t metric_id, int expected_num_batches,
+  void AddManyObservations(int first, int limit, MetricId metric_id, int expected_num_batches,
                            int expected_this_batch_index, int expected_this_batch_size) {
     for (int i = first; i < limit; i++) {
       AddObservation(10 + i, metric_id, expected_num_batches, expected_this_batch_index,
@@ -205,7 +205,7 @@ TEST_F(EnvelopeMakerTest, TestThrice) {
 // Tests the MergeWith() method.
 TEST_F(EnvelopeMakerTest, MergeWith) {
   // Add metric 1 batch to EnvelopeMaker 1 with strings 0..9
-  uint32_t metric_id = kFirstMetricId;
+  MetricId metric_id = kFirstMetricId;
   int expected_num_batches = 1;
   int expected_this_batch_index = 0;
   int expected_this_batch_size = 0;
@@ -274,8 +274,8 @@ TEST_F(EnvelopeMakerTest, MergeWith) {
     expected_num_batches = 3;
     expected_this_batch_index = metric_id - 1;
     expected_this_batch_size = (metric_id == 2 ? 20 : 10);
-    AddManyObservations(10, 20, metric_id, expected_num_batches, expected_this_batch_index,
-                        expected_this_batch_size);
+    AddManyObservations(10, 20, MetricId(metric_id), expected_num_batches,
+                        expected_this_batch_index, expected_this_batch_size);
   }
 }
 
@@ -353,8 +353,8 @@ TEST_F(EnvelopeMakerTest, CanWriteUnencrypted) {
   observation->set_contribution_id("12345678");
 
   auto metadata = std::make_unique<ObservationMetadata>();
-  metadata->set_customer_id(kCustomerId);
-  metadata->set_project_id(kProjectId);
+  metadata->set_customer_id(kCustomerId.get());
+  metadata->set_project_id(kProjectId.get());
   metadata->set_metric_id(10);
 
   ASSERT_EQ(
@@ -374,8 +374,8 @@ TEST_F(EnvelopeMakerTest, CanReadUnencrypted) {
   ASSERT_GT(encrypted_obs->ciphertext().size(), 0);
 
   auto metadata = std::make_unique<ObservationMetadata>();
-  metadata->set_customer_id(kCustomerId);
-  metadata->set_project_id(kProjectId);
+  metadata->set_customer_id(kCustomerId.get());
+  metadata->set_project_id(kProjectId.get());
   metadata->set_metric_id(10);
 
   GetBatch(std::move(metadata))->add_observation()->mutable_unencrypted()->Swap(observation.get());
@@ -402,8 +402,8 @@ TEST_F(EnvelopeMakerTest, CanReadWriteUnencrypted) {
   ASSERT_GT(encrypted_obs->ciphertext().size(), 0);
 
   auto metadata = std::make_unique<ObservationMetadata>();
-  metadata->set_customer_id(kCustomerId);
-  metadata->set_project_id(kProjectId);
+  metadata->set_customer_id(kCustomerId.get());
+  metadata->set_project_id(kProjectId.get());
   metadata->set_metric_id(10);
 
   ASSERT_EQ(

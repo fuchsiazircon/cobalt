@@ -42,8 +42,8 @@ namespace {
 
 namespace registry = testing::encoder_test_registry;
 
-constexpr uint32_t kCustomerId = 1;
-constexpr uint32_t kProjectId = 1;
+constexpr CustomerId kCustomerId(1);
+constexpr ProjectId kProjectId(1);
 constexpr uint32_t kDayIndex = 111;
 constexpr uint32_t kAggregationDays = 7;
 constexpr uint32_t kValue = 314159;
@@ -91,13 +91,13 @@ void CheckSystemProfile(const Encoder::Result& result, SystemProfile::OS expecte
   EXPECT_EQ(expected_realm, result.metadata->system_profile().realm());
 }
 
-void CheckResult(const Encoder::Result& result, uint32_t expected_metric_id,
-                 uint32_t expected_report_id, uint32_t expected_day_index) {
+void CheckResult(const Encoder::Result& result, MetricId expected_metric_id,
+                 ReportId expected_report_id, uint32_t expected_day_index) {
   EXPECT_EQ(util::StatusCode::OK, result.status.error_code());
-  EXPECT_EQ(kCustomerId, result.metadata->customer_id());
-  EXPECT_EQ(kProjectId, result.metadata->project_id());
-  EXPECT_EQ(expected_metric_id, result.metadata->metric_id());
-  EXPECT_EQ(expected_report_id, result.metadata->report_id());
+  EXPECT_EQ(kCustomerId.get(), result.metadata->customer_id());
+  EXPECT_EQ(kProjectId.get(), result.metadata->project_id());
+  EXPECT_EQ(expected_metric_id.get(), result.metadata->metric_id());
+  EXPECT_EQ(expected_report_id.get(), result.metadata->report_id());
   EXPECT_EQ(expected_day_index, result.metadata->day_index());
 }
 
@@ -146,7 +146,7 @@ class EncoderTest : public util::testing::TestWithFiles {
 TEST_F(EncoderTest, EncodeBasicRapporObservation) {
   const char kMetricName[] = "ErrorOccurred";
   const char kReportName[] = "ErrorCountsByType";
-  const uint32_t kExpectedMetricId = 1;
+  const MetricId kExpectedMetricId(1);
 
   auto pair = GetMetricAndReport(kMetricName, kReportName);
   const uint32_t day_index = 111;
@@ -198,7 +198,7 @@ TEST_F(EncoderTest, EncodeBasicRapporObservation) {
 TEST_F(EncoderTest, EncodeIntegerEventObservation) {
   const char kMetricName[] = "ReadCacheHits";
   const char kReportName[] = "ReadCacheHitCounts";
-  const uint32_t kExpectedMetricId = 2;
+  const MetricId kExpectedMetricId(2);
   const char kComponent[] = "My Component";
   const uint32_t kEventCode = 9;
   google::protobuf::RepeatedField<uint32_t> event_codes;
@@ -222,7 +222,7 @@ TEST_F(EncoderTest, EncodeIntegerEventObservation) {
 TEST_F(EncoderTest, MultipleEventCodes) {
   const char kMetricName[] = "MultiEventCodeTest";
   const char kReportName[] = "MultiEventCodeCounts";
-  const uint32_t kExpectedMetricId = 11;
+  const MetricId kExpectedMetricId(11);
   const char kComponent[] = "My Component";
   const uint32_t kEventCode1 = 7;
   const uint32_t kEventCode2 = 5;
@@ -250,7 +250,7 @@ TEST_F(EncoderTest, MultipleEventCodes) {
 TEST_F(EncoderTest, EncodeHistogramObservation) {
   const char kMetricName[] = "FileSystemWriteTimes";
   const char kReportName[] = "FileSystemWriteTimes_Histogram";
-  const uint32_t kExpectedMetricId = 6;
+  const MetricId kExpectedMetricId(6);
   const std::string kComponent;
   const uint32_t kEventCode = 9;
   google::protobuf::RepeatedField<uint32_t> event_codes;
@@ -282,7 +282,7 @@ TEST_F(EncoderTest, EncodeHistogramObservation) {
 TEST_F(EncoderTest, EncodeCustomObservation) {
   const char kMetricName[] = "ModuleInstalls";
   const char kReportName[] = "ModuleInstalls_DetailedData";
-  const uint32_t kExpectedMetricId = 8;
+  const MetricId kExpectedMetricId(8);
 
   CustomDimensionValue module_value, number_value;
   module_value.set_string_value("gmail");
@@ -309,7 +309,7 @@ TEST_F(EncoderTest, EncodeCustomObservation) {
 TEST_F(EncoderTest, EncodeSerializedCustomObservation) {
   const char kMetricName[] = "ModuleInstalls";
   const char kReportName[] = "ModuleInstalls_DetailedData";
-  const uint32_t kExpectedMetricId = 8;
+  const MetricId kExpectedMetricId(8);
 
   std::string serialized_proto = "serialized proto";
   auto serialized_proto_ptr = std::make_unique<std::string>(serialized_proto);
@@ -330,7 +330,7 @@ TEST_F(EncoderTest, EncodeSerializedCustomObservation) {
 TEST_F(EncoderTest, EncodeUniqueActivesObservation) {
   const char kMetricName[] = "DeviceBoots";
   const char kReportName[] = "DeviceBoots_UniqueDevices";
-  const uint32_t kExpectedMetricId = 9;
+  const MetricId kExpectedMetricId(9);
   const uint32_t kEventCode = 0;
   const int kAggregationHours = 1;
   auto pair = GetMetricAndReport(kMetricName, kReportName);
@@ -372,7 +372,7 @@ TEST_F(EncoderTest, EncodeUniqueActivesObservation) {
 TEST_F(EncoderTest, EncodePerDeviceNumericObservation) {
   const char kMetricName[] = "ConnectionFailures";
   const char kReportName[] = "ConnectionFailures_PerDeviceCount";
-  const uint32_t kExpectedMetricId = 10;
+  const MetricId kExpectedMetricId(10);
   const char kComponent[] = "Some Component";
   const uint32_t kEventCode = 0;
   const int64_t kCount = 1728;
@@ -403,7 +403,7 @@ TEST_F(EncoderTest, EncodePerDeviceNumericObservation) {
 TEST_F(EncoderTest, EncodePerDeviceNumericHistogramObservation) {
   const char kMetricName[] = "ConnectionFailures";
   const char kReportName[] = "ConnectionFailures_PerDeviceHistogram";
-  const uint32_t kExpectedMetricId = 10;
+  const MetricId kExpectedMetricId(10);
   const char kComponent[] = "Some Component";
   const uint32_t kEventCode = 0;
   const int64_t kCount = 41;
@@ -437,7 +437,7 @@ TEST_F(EncoderTest, EncodePerDeviceNumericHistogramObservation) {
 TEST_F(EncoderTest, EncodeReportParticipationObservation) {
   const char kMetricName[] = "ConnectionFailures";
   const char kReportName[] = "ConnectionFailures_PerDeviceCount";
-  const uint32_t kExpectedMetricId = 10;
+  const MetricId kExpectedMetricId(10);
   auto pair = GetMetricAndReport(kMetricName, kReportName);
 
   auto result = encoder_->EncodeReportParticipationObservation(
