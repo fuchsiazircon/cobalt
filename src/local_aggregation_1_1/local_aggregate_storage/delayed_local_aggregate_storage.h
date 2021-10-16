@@ -52,9 +52,16 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
       std::chrono::milliseconds writeback_frequency = kDefaultWritebackFrequency);
 
   ~DelayedLocalAggregateStorage() override;
+<<<<<<< HEAD
   bool HasMetricAggregate(const lib::MetricIdentifier &metric);
   lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(
       const lib::MetricIdentifier &metric) override;
+=======
+  bool HasMetricAggregate(CustomerId customer_id, ProjectId project_id, MetricId metric_id);
+  lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(CustomerId customer_id,
+                                                                 ProjectId project_id,
+                                                                 MetricId metric_id) override;
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
   void DeleteData() override;
 
@@ -74,7 +81,12 @@ class DelayedLocalAggregateStorage : public LocalAggregateStorage {
   void ShutDown() override;
 
  protected:
+<<<<<<< HEAD
   Status SaveMetricAggregate(const lib::MetricIdentifier &metric) override;
+=======
+  Status SaveMetricAggregate(CustomerId customer_id, ProjectId project_id,
+                             MetricId metric_id) override;
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
  private:
   // DeleteOutdatedMetrics walks the filesystem from the |base_directory_| down and deletes

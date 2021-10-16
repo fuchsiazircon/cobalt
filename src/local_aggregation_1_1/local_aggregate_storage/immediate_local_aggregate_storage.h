@@ -49,8 +49,14 @@ class ImmediateLocalAggregateStorage : public LocalAggregateStorage {
       const logger::ProjectContextFactory *global_project_context_factory);
 
   ~ImmediateLocalAggregateStorage() override = default;
+<<<<<<< HEAD
   lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(
       const lib::MetricIdentifier &metric) override;
+=======
+  lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(CustomerId customer_id,
+                                                                 ProjectId project_id,
+                                                                 MetricId metric_id) override;
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
   void DeleteData() override;
 
@@ -58,7 +64,12 @@ class ImmediateLocalAggregateStorage : public LocalAggregateStorage {
   void ShutDown() override {}
 
  protected:
+<<<<<<< HEAD
   Status SaveMetricAggregate(const lib::MetricIdentifier &metric) override;
+=======
+  Status SaveMetricAggregate(CustomerId customer_id, ProjectId project_id,
+                             MetricId metric_id) override;
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
   void ResetInternalMetrics(logger::InternalMetrics *internal_metrics) override {}
 
@@ -80,7 +91,11 @@ class ImmediateLocalAggregateStorage : public LocalAggregateStorage {
   util::FileSystem *fs_;
   util::ConsistentProtoStore proto_store_;
   const logger::ProjectContextFactory *global_project_context_factory_;
+<<<<<<< HEAD
   std::map<lib::MetricIdentifier, MetricAggregate> aggregates_;
+=======
+  std::map<std::tuple<CustomerId, ProjectId, MetricId>, MetricAggregate> aggregates_;
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
   std::mutex mutex_;
 };
 

@@ -110,7 +110,7 @@ class ObservationGeneratorTest : public util::testing::TestWithFiles {
                                    fs(), project_context_factory_.get());
   }
 
-  MetricAggregateRef GetMetricAggregate(uint32_t metric_id) {
+  MetricAggregateRef GetMetricAggregate(MetricId metric_id) {
     lib::statusor::StatusOr<MetricAggregateRef> metric_aggregate_or =
         aggregate_storage_->GetMetricAggregate(kProjectIdentifier.WithMetric(metric_id));
     EXPECT_TRUE(metric_aggregate_or.ok());
@@ -167,9 +167,8 @@ TEST_F(ObservationGeneratorTest, GeneratesHourlyObservationsAsExpected) {
 
   {
     MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricMetricId);
-    ReportAggregate* report =
-        &(*aggregate.aggregate()
-               ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
+    ReportAggregate* report = &(*aggregate.aggregate()->mutable_by_report_id())
+                                  [kOccurrenceMetricFleetwideOccurrenceCountsReportReportId.get()];
     for (uint32_t i = 1; i <= kMaxHourId; i += 2) {
       (*report->mutable_hourly()->mutable_by_hour_id())[i]
           .add_by_event_code()
@@ -186,7 +185,8 @@ TEST_F(ObservationGeneratorTest, GeneratesHourlyObservationsAsExpected) {
       [&last_metadata, &last_observation, &last_contribution_id](
           std::unique_ptr<observation_store::StoredObservation> observation,
           std::unique_ptr<ObservationMetadata> metadata) {
-        if (metadata->report_id() == kOccurrenceMetricFleetwideOccurrenceCountsReportReportId) {
+        if (metadata->report_id() ==
+            kOccurrenceMetricFleetwideOccurrenceCountsReportReportId.get()) {
           last_metadata = std::move(metadata);
           if (observation->has_unencrypted()) {
             last_observation = std::unique_ptr<Observation>(observation->release_unencrypted());
@@ -202,7 +202,7 @@ TEST_F(ObservationGeneratorTest, GeneratesHourlyObservationsAsExpected) {
     GenerateObservationsOnce(TimeInfo::FromHourId(i), TimeInfo::FromHourId(i));
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
-    EXPECT_EQ(last_metadata->customer_id(), kCustomerId);
+    EXPECT_EQ(last_metadata->customer_id(), kCustomerId.get());
     EXPECT_EQ(last_metadata->day_index(), util::HourIdToDayIndex(i)) << "Error for i: " << i;
     ASSERT_TRUE(last_observation);
     EXPECT_EQ(last_observation->random_id().size(), kRandomIdSize);
@@ -217,9 +217,9 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpected) {
 
   {
     MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricMetricId);
-    ReportAggregate* report =
-        &(*aggregate.aggregate()
-               ->mutable_by_report_id())[kOccurrenceMetricUniqueDeviceCountsReport1DayReportId];
+    ReportAggregate* report = &(
+        *aggregate.aggregate()
+             ->mutable_by_report_id())[kOccurrenceMetricUniqueDeviceCountsReport1DayReportId.get()];
     for (uint32_t i = 1; i <= kMaxDayIndex; i += 1) {
       (*report->mutable_daily()->mutable_by_day_index())[i]
           .add_by_event_code()
@@ -236,7 +236,7 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpected) {
       [&last_metadata, &last_observation, &last_contribution_id](
           std::unique_ptr<observation_store::StoredObservation> observation,
           std::unique_ptr<ObservationMetadata> metadata) {
-        if (metadata->report_id() == kOccurrenceMetricUniqueDeviceCountsReport1DayReportId) {
+        if (metadata->report_id() == kOccurrenceMetricUniqueDeviceCountsReport1DayReportId.get()) {
           last_metadata = std::move(metadata);
           if (observation->has_unencrypted()) {
             last_observation = std::unique_ptr<Observation>(observation->release_unencrypted());
@@ -253,7 +253,7 @@ TEST_F(ObservationGeneratorTest, GeneratesDailyObservationsAsExpected) {
 
     EXPECT_EQ(last_contribution_id.size(), kRandomIdSize);
     EXPECT_TRUE(last_metadata);
-    EXPECT_EQ(last_metadata->customer_id(), kCustomerId);
+    EXPECT_EQ(last_metadata->customer_id(), kCustomerId.get());
     EXPECT_EQ(last_metadata->day_index(), i);
     ASSERT_TRUE(last_observation);
     EXPECT_EQ(last_observation->random_id().size(), kRandomIdSize);
@@ -268,9 +268,8 @@ TEST_F(ObservationGeneratorTest, GeneratesPrivateObservations) {
   int kNumPrivateObs = 2;
   {
     MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricMetricId);
-    auto* report =
-        &(*aggregate.aggregate()
-               ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
+    auto* report = &(*aggregate.aggregate()->mutable_by_report_id())
+                       [kOccurrenceMetricFleetwideOccurrenceCountsReportReportId.get()];
     for (uint32_t i = 1; i <= kMaxHourId; i += 2) {
       (*report->mutable_hourly()->mutable_by_hour_id())[i]
           .add_by_event_code()
@@ -287,7 +286,8 @@ TEST_F(ObservationGeneratorTest, GeneratesPrivateObservations) {
       [&observations, &contribution_count](
           std::unique_ptr<observation_store::StoredObservation> observation,
           std::unique_ptr<ObservationMetadata> metadata) {
-        if (metadata->report_id() == kOccurrenceMetricFleetwideOccurrenceCountsReportReportId) {
+        if (metadata->report_id() ==
+            kOccurrenceMetricFleetwideOccurrenceCountsReportReportId.get()) {
           if (observation->has_unencrypted()) {
             observations.push_back(observation->unencrypted());
           }
@@ -317,11 +317,15 @@ class BasicLogger : public logger::testing::FakeLogger {
                               const std::vector<uint32_t>& event_codes) override {
     // Lock the aggregate store to simulate actually performing log.
 <<<<<<< HEAD
+<<<<<<< HEAD
     test_->aggregate_storage_->GetMetricAggregate(
         lib::CustomerIdentifier(1).WithProject(1).WithMetric(1));
     return logger::testing::FakeLogger::LogInteger(metric_id, value, event_codes);
 =======
     test_->aggregate_storage_->GetMetricAggregate(1, 1, 1);
+=======
+    test_->aggregate_storage_->GetMetricAggregate(CustomerId(1), ProjectId(1), MetricId(1));
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
     return logger::testing::FakeLogger::LogInteger(MetricId(metric_id), value, event_codes);
 >>>>>>> ec726026d0a ([Status] Switch logger to use util::Status)
   }
@@ -344,9 +348,8 @@ TEST_F(ObservationGeneratorTest, DoesNotDeadlock) {
 
   {
     MetricAggregateRef aggregate = GetMetricAggregate(kOccurrenceMetricMetricId);
-    ReportAggregate* report =
-        &(*aggregate.aggregate()
-               ->mutable_by_report_id())[kOccurrenceMetricFleetwideOccurrenceCountsReportReportId];
+    ReportAggregate* report = &(*aggregate.aggregate()->mutable_by_report_id())
+                                  [kOccurrenceMetricFleetwideOccurrenceCountsReportReportId.get()];
     for (uint32_t i = 1; i <= kMaxHourId; i += 2) {
       (*report->mutable_hourly()->mutable_by_hour_id())[i]
           .add_by_event_code()

@@ -51,6 +51,7 @@ ProjectConfigs::ProjectConfigs(std::unique_ptr<CobaltRegistry> cobalt_registry)
     }
   }
   for (const auto& customer : cobalt_registry_->customers()) {
+<<<<<<< HEAD
     lib::CustomerIdentifier customer_identifier(customer.customer_id());
     customers_by_id_[customer_identifier] = &customer;
     customers_by_name_[customer.customer_name()] = &customer;
@@ -58,9 +59,18 @@ ProjectConfigs::ProjectConfigs(std::unique_ptr<CobaltRegistry> cobalt_registry)
       lib::ProjectIdentifier project_identifier =
           customer_identifier.WithProject(project.project_id());
       projects_by_id_[project_identifier] = &project;
+=======
+    CustomerId cid(customer.customer_id());
+    customers_by_id_[cid] = &customer;
+    customers_by_name_[customer.customer_name()] = &customer;
+    for (const auto& project : customer.projects()) {
+      ProjectId pid(project.project_id());
+      projects_by_id_[std::make_tuple(cid, pid)] = &project;
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
       projects_by_name_[std::make_tuple(customer.customer_name(), project.project_name())] =
           &project;
       for (const auto& metric : project.metrics()) {
+<<<<<<< HEAD
         lib::MetricIdentifier metric_identifier = project_identifier.WithMetric(metric.id());
         metrics_by_id_[metric_identifier] = &metric;
         for (const auto& report : metric.reports()) {
@@ -68,6 +78,22 @@ ProjectConfigs::ProjectConfigs(std::unique_ptr<CobaltRegistry> cobalt_registry)
                              .WithProject(project.project_id())
                              .WithMetric(metric.id())
                              .WithReport(report.id())] = &report;
+=======
+<<<<<<< HEAD
+        lib::MetricIdentifier metric_identifier = lib::CustomerIdentifier(customer.customer_id())
+                                                      .WithProject(project.project_id())
+                                                      .WithMetric(metric.id());
+        metrics_by_id_[metric_identifier] = &metric;
+        for (const auto& report : metric.reports()) {
+          reports_by_id_[metric_identifier.WithReport(report.id())] = &report;
+=======
+        MetricId mid(metric.id());
+        metrics_by_id_[std::make_tuple(cid, pid, mid)] = &metric;
+        for (const auto& report : metric.reports()) {
+          ReportId rid(report.id());
+          reports_by_id_[std::make_tuple(cid, pid, mid, rid)] = &report;
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
+>>>>>>> 8299f8b41bb ([NamedTypes] Switch registry types to named types)
         }
       }
     }
@@ -92,43 +118,74 @@ std::unique_ptr<ProjectConfig> ProjectConfigs::TakeSingleProjectConfig() {
   return project_config;
 }
 
+<<<<<<< HEAD
 const CustomerConfig* ProjectConfigs::GetCustomerConfig(
     const lib::CustomerIdentifier& customer) const {
   auto iter = customers_by_id_.find(customer);
+=======
+const CustomerConfig* ProjectConfigs::GetCustomerConfig(CustomerId customer_id) const {
+  auto iter = customers_by_id_.find(customer_id);
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
   if (iter == customers_by_id_.end()) {
     return nullptr;
   }
   return iter->second;
 }
 
+<<<<<<< HEAD
 const ProjectConfig* ProjectConfigs::GetProjectConfig(const lib::ProjectIdentifier& project) const {
   auto iter = projects_by_id_.find(project);
+=======
+const ProjectConfig* ProjectConfigs::GetProjectConfig(CustomerId customer_id,
+                                                      ProjectId project_id) const {
+  auto iter = projects_by_id_.find(std::make_tuple(customer_id, project_id));
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
   if (iter == projects_by_id_.end()) {
     return nullptr;
   }
   return iter->second;
 }
 
+<<<<<<< HEAD
 const MetricDefinition* ProjectConfigs::GetMetricDefinition(
     const lib::MetricIdentifier& metric) const {
   auto iter = metrics_by_id_.find(metric);
+=======
+const MetricDefinition* ProjectConfigs::GetMetricDefinition(CustomerId customer_id,
+                                                            ProjectId project_id,
+                                                            MetricId metric_id) const {
+  auto iter = metrics_by_id_.find(std::make_tuple(customer_id, project_id, metric_id));
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
   if (iter == metrics_by_id_.end()) {
     return nullptr;
   }
   return iter->second;
 }
 
+<<<<<<< HEAD
 const ReportDefinition* ProjectConfigs::GetReportDefinition(
     const lib::ReportIdentifier& report) const {
   auto iter = reports_by_id_.find(report);
+=======
+const ReportDefinition* ProjectConfigs::GetReportDefinition(CustomerId customer_id,
+                                                            ProjectId project_id,
+                                                            MetricId metric_id,
+                                                            ReportId report_id) const {
+  auto iter = reports_by_id_.find(std::make_tuple(customer_id, project_id, metric_id, report_id));
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
   if (iter == reports_by_id_.end()) {
     return nullptr;
   }
   return iter->second;
 }
 
+<<<<<<< HEAD
 std::vector<lib::ProjectIdentifier> ProjectConfigs::ListProjects() {
   std::vector<lib::ProjectIdentifier> out;
+=======
+std::vector<std::tuple<CustomerId, ProjectId>> ProjectConfigs::ListProjects() {
+  std::vector<std::tuple<CustomerId, ProjectId>> out;
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
   out.reserve(projects_by_id_.size());
 
   for (auto& project : projects_by_id_) {

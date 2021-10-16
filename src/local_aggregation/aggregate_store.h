@@ -87,7 +87,12 @@ class AggregateStore {
   //
   // N.B. If the AggregateStore has been disabled (is_disabled_ == true), this method will do
   // nothing, and will always return kOK.
+<<<<<<< HEAD
   Status SetActive(lib::ReportIdentifier report, uint64_t event_code, uint32_t day_index);
+=======
+  Status SetActive(CustomerId customer_id, ProjectId project_id, MetricId metric_id,
+                   ReportId report_id, uint64_t event_code, uint32_t day_index);
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 
   // Updates the LocalAggregateStore by adding |value| to the current daily aggregate in the bucket
   // indexed by |customer_id|, |project_id|, |metric_id|, |report_id|, |component|, |event_code| and
@@ -96,7 +101,12 @@ class AggregateStore {
   //
   // N.B. If the AggregateStore has been disabled (is_disabled_ == true), this method will do
   // nothing, and will always return kOK.
+<<<<<<< HEAD
   Status UpdateNumericAggregate(lib::ReportIdentifier report, const std::string& component,
+=======
+  Status UpdateNumericAggregate(CustomerId customer_id, ProjectId project_id, MetricId metric_id,
+                                ReportId report_id, const std::string& component,
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
                                 uint64_t event_code, uint32_t day_index, int64_t value);
 
   // Writes a snapshot of the LocalAggregateStore to

@@ -72,7 +72,11 @@ class DelayedLocalAggregateStorageTest : public util::testing::TestWithFiles {
 TEST_F(DelayedLocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
   {
     StatusOr<MetricAggregateRef> agg_or =
+<<<<<<< HEAD
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).WithProject(100).WithMetric(1));
+=======
+        storage_->GetMetricAggregate(CustomerId(123), ProjectId(100), MetricId(1));
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
     ASSERT_TRUE(agg_or.ok());
 
     MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
@@ -84,7 +88,11 @@ TEST_F(DelayedLocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
   InitStorage();
   {
     StatusOr<MetricAggregateRef> agg_or =
+<<<<<<< HEAD
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).WithProject(100).WithMetric(1));
+=======
+        storage_->GetMetricAggregate(CustomerId(123), ProjectId(100), MetricId(1));
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
     ASSERT_TRUE(agg_or.ok());
 
     MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
@@ -97,7 +105,11 @@ TEST_F(DelayedLocalAggregateStorageTest, CanReadAlreadyWrittenFiles) {
 TEST_F(DelayedLocalAggregateStorageTest, CleansUpOldMetrics) {
   {
     StatusOr<MetricAggregateRef> agg_or =
+<<<<<<< HEAD
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).WithProject(100).WithMetric(1));
+=======
+        storage_->GetMetricAggregate(CustomerId(123), ProjectId(100), MetricId(1));
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
     ASSERT_TRUE(agg_or.ok());
     MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
 
@@ -112,15 +124,23 @@ TEST_F(DelayedLocalAggregateStorageTest, CleansUpOldMetrics) {
   metrics->erase(metrics->begin() + kOccurrenceMetricMetricIndex);
   InitStorage(std::move(registry));
 
+<<<<<<< HEAD
   ASSERT_FALSE(
       storage_->GetMetricAggregate(lib::CustomerIdentifier(123).WithProject(100).WithMetric(1))
           .ok());
+=======
+  ASSERT_FALSE(storage_->GetMetricAggregate(CustomerId(123), ProjectId(100), MetricId(1)).ok());
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 }
 
 TEST_F(DelayedLocalAggregateStorageTest, CleansUpOldProjects) {
   {
     StatusOr<MetricAggregateRef> agg_or =
+<<<<<<< HEAD
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).WithProject(100).WithMetric(1));
+=======
+        storage_->GetMetricAggregate(CustomerId(123), ProjectId(100), MetricId(1));
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
     ASSERT_TRUE(agg_or.ok());
     MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
 
@@ -133,15 +153,23 @@ TEST_F(DelayedLocalAggregateStorageTest, CleansUpOldProjects) {
   registry->mutable_customers(0)->mutable_projects()->RemoveLast();
   InitStorage(std::move(registry));
 
+<<<<<<< HEAD
   ASSERT_FALSE(
       storage_->GetMetricAggregate(lib::CustomerIdentifier(123).WithProject(100).WithMetric(1))
           .ok());
+=======
+  ASSERT_FALSE(storage_->GetMetricAggregate(CustomerId(123), ProjectId(100), MetricId(1)).ok());
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 }
 
 TEST_F(DelayedLocalAggregateStorageTest, DeleteDataWorks) {
   {
     StatusOr<MetricAggregateRef> agg_or =
+<<<<<<< HEAD
         storage_->GetMetricAggregate(lib::CustomerIdentifier(123).WithProject(100).WithMetric(1));
+=======
+        storage_->GetMetricAggregate(CustomerId(123), ProjectId(100), MetricId(1));
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
     ASSERT_TRUE(agg_or.ok());
     MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
 
@@ -152,8 +180,12 @@ TEST_F(DelayedLocalAggregateStorageTest, DeleteDataWorks) {
 
   storage_->DeleteData();
 
+<<<<<<< HEAD
   ASSERT_FALSE(
       storage_->HasMetricAggregate(lib::CustomerIdentifier(123).WithProject(100).WithMetric(1)));
+=======
+  ASSERT_FALSE(storage_->HasMetricAggregate(CustomerId(123), ProjectId(100), MetricId(1)));
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
 }
 
 TEST_F(DelayedLocalAggregateStorageTest, ShutDownIsFast) {
@@ -192,7 +224,11 @@ TEST_F(DelayedLocalAggregateStorageTestDeadlock, NoDeadlock) {
                                          std::chrono::milliseconds(100));
 
     StatusOr<MetricAggregateRef> agg_or =
+<<<<<<< HEAD
         storage.GetMetricAggregate(lib::CustomerIdentifier(123).WithProject(100).WithMetric(1));
+=======
+        storage.GetMetricAggregate(CustomerId(123), ProjectId(100), MetricId(1));
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
     ASSERT_TRUE(agg_or.ok());
     MetricAggregateRef agg = agg_or.ConsumeValueOrDie();
 

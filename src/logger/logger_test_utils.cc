@@ -69,8 +69,8 @@ ReportAggregationKey MakeAggregationKey(const ProjectContext& project_context,
   ReportAggregationKey key;
   key.set_customer_id(project_context.project().customer_id());
   key.set_project_id(project_context.project().project_id());
-  key.set_metric_id(metric_report_id.first);
-  key.set_report_id(metric_report_id.second);
+  key.set_metric_id(metric_report_id.first.get());
+  key.set_report_id(metric_report_id.second.get());
   return key;
 }
 
@@ -80,7 +80,7 @@ AggregationConfig MakeAggregationConfig(const ProjectContext& project_context,
   const auto& metric = project_context.GetMetric(metric_report_id.first);
   bool found_report_id;
   for (const auto& report : metric->reports()) {
-    if (metric_report_id.second == report.id()) {
+    if (metric_report_id.second.get() == report.id()) {
       found_report_id = true;
       *config.mutable_project() = project_context.project();
       *config.mutable_metric() = *metric;
@@ -159,7 +159,7 @@ ExpectedReportParticipationObservations MakeExpectedReportParticipationObservati
 }
 
 bool FetchObservations(std::vector<Observation>* observations,
-                       const std::vector<uint32_t>& expected_report_ids,
+                       const std::vector<ReportId>& expected_report_ids,
                        FakeObservationStore* observation_store,
                        TestUpdateRecipient* update_recipient) {
   CHECK(observations);
@@ -187,7 +187,7 @@ bool FetchObservations(std::vector<Observation>* observations,
     if (isNull) {
       return false;
     }
-    EXPECT_EQ(observation_store->metadata_received[i]->report_id(), expected_report_ids[i])
+    EXPECT_EQ(observation_store->metadata_received[i]->report_id(), expected_report_ids[i].get())
         << "i=" << i;
     isNull = (observation_store->messages_received[i].get() == nullptr);
     EXPECT_FALSE(isNull);
@@ -214,11 +214,11 @@ bool FetchObservations(std::vector<Observation>* observations,
   return true;
 }
 
-bool FetchSingleObservation(Observation* observation, uint32_t expected_report_id,
+bool FetchSingleObservation(Observation* observation, ReportId expected_report_id,
                             FakeObservationStore* observation_store,
                             TestUpdateRecipient* update_recipient) {
   std::vector<Observation> observations(1);
-  std::vector<uint32_t> expected_report_ids;
+  std::vector<ReportId> expected_report_ids;
   expected_report_ids.push_back(expected_report_id);
   if (!FetchObservations(&observations, expected_report_ids, observation_store, update_recipient)) {
     return false;
@@ -289,7 +289,7 @@ bool FetchAggregatedObservations(std::vector<Observation>* observations,
   return true;
 }
 
-bool CheckNumericEventObservations(const std::vector<uint32_t>& expected_report_ids,
+bool CheckNumericEventObservations(const std::vector<ReportId>& expected_report_ids,
                                    uint32_t expected_event_code,
                                    const std::string& expected_component_name,
                                    int64_t expected_int_value,

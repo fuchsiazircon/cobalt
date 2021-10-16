@@ -303,7 +303,11 @@ class RealLoggerFactory : public LoggerFactory {
 
   RealLoggerFactory(std::unique_ptr<CobaltService> cobalt_service,
                     std::unique_ptr<ProjectContextFactory> project_context_factory,
+<<<<<<< HEAD
                     const lib::ProjectIdentifier& project);
+=======
+                    CustomerId customer_id, ProjectId project_id);
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
 
   std::unique_ptr<LoggerInterface> NewLogger(uint32_t day_index) override;
   size_t ObservationCount() override;
@@ -316,9 +320,14 @@ class RealLoggerFactory : public LoggerFactory {
  private:
   std::unique_ptr<CobaltService> cobalt_service_;
   std::unique_ptr<ProjectContextFactory> project_context_factory_;
+<<<<<<< HEAD
   uint32_t customer_id_;
   uint32_t project_id_;
   lib::ProjectIdentifier project_;
+=======
+  CustomerId customer_id_;
+  ProjectId project_id_;
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
   std::unique_ptr<ProjectContext> project_context_;
   std::unique_ptr<FakeValidatedClock> validated_clock_;
   std::unique_ptr<SystemClockInterface> mock_clock_;
@@ -326,7 +335,11 @@ class RealLoggerFactory : public LoggerFactory {
 
 RealLoggerFactory::RealLoggerFactory(std::unique_ptr<CobaltService> cobalt_service,
                                      std::unique_ptr<ProjectContextFactory> project_context_factory,
+<<<<<<< HEAD
                                      const lib::ProjectIdentifier& project)
+=======
+                                     CustomerId customer_id, ProjectId project_id)
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
     : cobalt_service_(std::move(cobalt_service)),
       project_context_factory_(std::move(project_context_factory)),
       customer_id_(project.customer_id()),
@@ -417,8 +430,13 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(char* argv[]) {
   auto project_context_factory = LoadCobaltRegistry(registry_pb_path);
   // Attempt to create a new ProjetContext here even though we don't need one
   // yet in order to confirm that the customer and project names are good.
+<<<<<<< HEAD
   CHECK(project_context_factory->NewProjectContext(
       lib::CustomerIdentifier(FLAGS_customer_id).WithProject(FLAGS_project_id)))
+=======
+  CHECK(project_context_factory->NewProjectContext(CustomerId(FLAGS_customer_id),
+                                                   ProjectId(FLAGS_project_id)))
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
       << "The Cobalt Registry does not contain a project named: " << FLAGS_customer_id << "."
       << FLAGS_project_id;
 
@@ -460,9 +478,15 @@ std::unique_ptr<TestApp> TestApp::CreateFromFlagsOrDie(char* argv[]) {
 
   auto cobalt_service = std::make_unique<CobaltService>(std::move(cfg));
 
+<<<<<<< HEAD
   std::unique_ptr<LoggerFactory> logger_factory(new internal::RealLoggerFactory(
       std::move(cobalt_service), std::move(project_context_factory),
       lib::CustomerIdentifier(FLAGS_customer_id).WithProject(FLAGS_project_id)));
+=======
+  std::unique_ptr<LoggerFactory> logger_factory(
+      new internal::RealLoggerFactory(std::move(cobalt_service), std::move(project_context_factory),
+                                      CustomerId(FLAGS_customer_id), ProjectId(FLAGS_project_id)));
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
 
   std::unique_ptr<TestApp> test_app(
       new TestApp(std::move(logger_factory), FLAGS_metric_name, mode, &std::cout));

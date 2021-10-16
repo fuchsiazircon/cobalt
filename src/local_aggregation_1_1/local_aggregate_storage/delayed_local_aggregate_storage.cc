@@ -75,8 +75,13 @@ void DelayedLocalAggregateStorage::DeleteOutdatedMetrics() {
   for (auto [customer_id, customer] : aggregates_.by_customer_id()) {
     for (auto [project_id, project] : customer.by_project_id()) {
       std::unique_ptr<logger::ProjectContext> ctx =
+<<<<<<< HEAD
           global_project_context_factory_->NewProjectContext(
               lib::CustomerIdentifier(customer_id).WithProject(project_id));
+=======
+          global_project_context_factory_->NewProjectContext(CustomerId(customer_id),
+                                                             ProjectId(project_id));
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
       if (!ctx) {
         LOG(WARNING) << "Found customer/project that is not present in the registry: ("
                      << customer_id << ", " << project_id << "): Deleting it.";
@@ -85,7 +90,7 @@ void DelayedLocalAggregateStorage::DeleteOutdatedMetrics() {
       }
 
       for (auto [metric_id, _] : project.by_metric_id()) {
-        if (!ctx->GetMetric(metric_id)) {
+        if (!ctx->GetMetric(MetricId(metric_id))) {
           LOG(WARNING) << "Found metric that is not present in the registry: (" << customer_id
                        << ", " << project_id << ", " << metric_id << "): Deleting it.";
           metrics_to_delete.emplace_back(std::make_tuple(customer_id, project_id, metric_id));
@@ -185,12 +190,22 @@ void DelayedLocalAggregateStorage::Run() {
   }
 }
 
+<<<<<<< HEAD
 bool DelayedLocalAggregateStorage::HasMetricAggregate(const lib::MetricIdentifier &metric) {
   if (aggregates_.by_customer_id().count(metric.customer_id())) {
     CustomerAggregates &customer = aggregates_.mutable_by_customer_id()->at(metric.customer_id());
     if (customer.by_project_id().count(metric.project_id())) {
       ProjectAggregates &project = customer.mutable_by_project_id()->at(metric.project_id());
       if (project.by_metric_id().count(metric.metric_id())) {
+=======
+bool DelayedLocalAggregateStorage::HasMetricAggregate(CustomerId customer_id, ProjectId project_id,
+                                                      MetricId metric_id) {
+  if (aggregates_.by_customer_id().count(customer_id.get())) {
+    CustomerAggregates &customer = aggregates_.mutable_by_customer_id()->at(customer_id.get());
+    if (customer.by_project_id().count(project_id.get())) {
+      ProjectAggregates &project = customer.mutable_by_project_id()->at(project_id.get());
+      if (project.by_metric_id().count(metric_id.get())) {
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
         return true;
       }
     }
@@ -200,23 +215,37 @@ bool DelayedLocalAggregateStorage::HasMetricAggregate(const lib::MetricIdentifie
 }
 
 lib::statusor::StatusOr<LocalAggregateStorage::MetricAggregateRef>
+<<<<<<< HEAD
 DelayedLocalAggregateStorage::GetMetricAggregate(const lib::MetricIdentifier &metric) {
+=======
+DelayedLocalAggregateStorage::GetMetricAggregate(CustomerId customer_id, ProjectId project_id,
+                                                 MetricId metric_id) {
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
   std::unique_lock<std::mutex> data_lock(data_mutex_);
 
   if (HasMetricAggregate(metric)) {
     return MetricAggregateRef(metric,
                               &aggregates_.mutable_by_customer_id()
+<<<<<<< HEAD
                                    ->at(metric.customer_id())
                                    .mutable_by_project_id()
                                    ->at(metric.project_id())
                                    .mutable_by_metric_id()
                                    ->at(metric.metric_id()),
+=======
+                                   ->at(customer_id.get())
+                                   .mutable_by_project_id()
+                                   ->at(project_id.get())
+                                   .mutable_by_metric_id()
+                                   ->at(metric_id.get()),
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
                               this, std::move(data_lock));
   }
 
   std::unique_ptr<logger::ProjectContext> ctx =
       global_project_context_factory_->NewProjectContext(metric);
   if (ctx) {
+<<<<<<< HEAD
     CustomerAggregates &customer = (*aggregates_.mutable_by_customer_id())[metric.customer_id()];
     ProjectAggregates &project = (*customer.mutable_by_project_id())[metric.project_id()];
     if (ctx->GetMetric(metric)) {
@@ -234,8 +263,34 @@ DelayedLocalAggregateStorage::GetMetricAggregate(const lib::MetricIdentifier &me
                              ") not found in registry"));
 }
 
+<<<<<<< HEAD
 Status DelayedLocalAggregateStorage::SaveMetricAggregate(
     const lib::MetricIdentifier & /* metric */) {
+=======
+Status DelayedLocalAggregateStorage::SaveMetricAggregate(const lib::MetricIdentifier & /*metric*/) {
+=======
+    CustomerAggregates &customer = (*aggregates_.mutable_by_customer_id())[customer_id.get()];
+    ProjectAggregates &project = (*customer.mutable_by_project_id())[project_id.get()];
+    if (ctx->GetMetric(metric_id)) {
+      return MetricAggregateRef(customer_id, project_id, metric_id,
+                                &(*project.mutable_by_metric_id())[metric_id.get()], this,
+                                std::move(data_lock));
+    }
+    return Status(
+        StatusCode::NOT_FOUND,
+        absl::StrCat("Metric id `", metric_id.get(), "` not found in registry for project (",
+                     customer_id.get(), ", ", project_id.get(), ")"));
+  }
+
+  return Status(StatusCode::NOT_FOUND, absl::StrCat("Project (", customer_id.get(), ", ",
+                                                    project_id.get(), ") not found in registry"));
+}
+
+Status DelayedLocalAggregateStorage::SaveMetricAggregate(CustomerId /* customer_id */,
+                                                         ProjectId /* project_id */,
+                                                         MetricId /* metric_id */) {
+>>>>>>> c73e5c7bab2 ([NamedTypes] Switch registry types to named types)
+>>>>>>> 8299f8b41bb ([NamedTypes] Switch registry types to named types)
   state_.lock()->data_modified = true;
   return Status::OkStatus();
 }

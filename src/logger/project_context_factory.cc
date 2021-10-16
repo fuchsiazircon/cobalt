@@ -46,7 +46,11 @@ ProjectContextFactory::ProjectContextFactory(std::unique_ptr<CobaltRegistry> cob
 }
 
 std::unique_ptr<ProjectContext> ProjectContextFactory::NewProjectContext(
+<<<<<<< HEAD
     const lib::ProjectIdentifier& project) const {
+=======
+    CustomerId customer_id, ProjectId project_id) const {
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
   if (project_configs_ == nullptr) {
     return nullptr;
   }
@@ -67,13 +71,17 @@ std::unique_ptr<ProjectContext> ProjectContextFactory::TakeSingleProjectContext(
     return nullptr;
   }
   auto project_context = std::make_unique<ProjectContext>(
-      project_configs_->single_customer_id(), project_configs_->single_customer_name(),
+      CustomerId(project_configs_->single_customer_id()), project_configs_->single_customer_name(),
       project_configs_->TakeSingleProjectConfig());
   project_configs_.reset();
   return project_context;
 }
 
+<<<<<<< HEAD
 std::vector<lib::ProjectIdentifier> ProjectContextFactory::ListProjects() const {
+=======
+std::vector<std::tuple<CustomerId, ProjectId>> ProjectContextFactory::ListProjects() const {
+>>>>>>> 5120d247a7d ([NamedTypes] Switch registry types to named types)
   return project_configs_->ListProjects();
 }
 

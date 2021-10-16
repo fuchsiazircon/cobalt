@@ -93,20 +93,20 @@ TEST_F(LocalAggregationTest, AddEventWorks) {
   logger::ObservationWriter observation_writer(&test_writer, nullptr);
   auto aggregation = MakeLocalAggregation(&observation_writer);
 
-  ASSERT_THAT(fs()->ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId, "/",
-                                           kProjectId))
+  ASSERT_THAT(fs()->ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId.get(),
+                                           "/", kProjectId.get()))
                   .ConsumeValueOrDie(),
-              Not(Contains(absl::StrCat(kOccurrenceMetricMetricId))));
+              Not(Contains(absl::StrCat(kOccurrenceMetricMetricId.get()))));
 
   auto record = logger::EventRecord::MakeEventRecord(GetProjectContext(), kOccurrenceMetricMetricId)
                     .ValueOrDie();
   record->event()->mutable_occurrence_event();
   aggregation->AddEvent(*record);
 
-  ASSERT_THAT(fs()->ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId, "/",
-                                           kProjectId))
+  ASSERT_THAT(fs()->ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId.get(),
+                                           "/", kProjectId.get()))
                   .ConsumeValueOrDie(),
-              Contains(absl::StrCat(kOccurrenceMetricMetricId)));
+              Contains(absl::StrCat(kOccurrenceMetricMetricId.get())));
 }
 
 TEST_F(LocalAggregationTest, DisableWorks) {
@@ -116,10 +116,10 @@ TEST_F(LocalAggregationTest, DisableWorks) {
   aggregation->Disable(true);
 
   // Check that the no data is present.
-  ASSERT_THAT(fs()->ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId, "/",
-                                           kProjectId))
+  ASSERT_THAT(fs()->ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId.get(),
+                                           "/", kProjectId.get()))
                   .ConsumeValueOrDie(),
-              Not(Contains(absl::StrCat(kOccurrenceMetricMetricId))));
+              Not(Contains(absl::StrCat(kOccurrenceMetricMetricId.get()))));
 
   auto record = logger::EventRecord::MakeEventRecord(GetProjectContext(), kOccurrenceMetricMetricId)
                     .ValueOrDie();
@@ -127,10 +127,10 @@ TEST_F(LocalAggregationTest, DisableWorks) {
   aggregation->AddEvent(*record);
 
   // Check that the data still isn't present.
-  ASSERT_THAT(fs()->ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId, "/",
-                                           kProjectId))
+  ASSERT_THAT(fs()->ListFiles(absl::StrCat(local_aggregation_store_path(), "/", kCustomerId.get(),
+                                           "/", kProjectId.get()))
                   .ConsumeValueOrDie(),
-              Not(Contains(absl::StrCat(kOccurrenceMetricMetricId))));
+              Not(Contains(absl::StrCat(kOccurrenceMetricMetricId.get()))));
 }
 
 TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
@@ -158,7 +158,7 @@ TEST_F(LocalAggregationTest, GenerateObservationsWorks) {
   aggregation->GenerateAggregatedObservations(TimeInfo::FromHourId(1), TimeInfo::FromHourId(1));
 
   ASSERT_EQ(test_writer.num_observations_added(), 2);
-  ASSERT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId);
+  ASSERT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId.get());
   std::unique_ptr<observation_store::StoredObservation> last_stored_observation =
       std::move(test_writer.messages_received[0]);
   ASSERT_TRUE(last_stored_observation->has_unencrypted());
@@ -216,7 +216,7 @@ TEST_F(LocalAggregationTest, DISABLED_MigrateToReportAll) {
   aggregation->GenerateAggregatedObservations(TimeInfo::FromDayIndex(1), TimeInfo::FromDayIndex(1));
 
   EXPECT_EQ(test_writer.num_observations_added(), 2);
-  EXPECT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId);
+  EXPECT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId.get());
   size_t i = 0;
   for (const std::unique_ptr<observation_store::StoredObservation>& obs :
        test_writer.messages_received) {
@@ -267,7 +267,7 @@ TEST_F(LocalAggregationTest, DISABLED_ReportAllWorks) {
   aggregation->GenerateAggregatedObservations(TimeInfo::FromDayIndex(1), TimeInfo::FromDayIndex(1));
 
   ASSERT_EQ(test_writer.num_observations_added(), kNumPartitions);
-  ASSERT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId);
+  ASSERT_EQ(test_writer.metadata_received[0]->customer_id(), kCustomerId.get());
   size_t i = 0;
   for (const std::unique_ptr<observation_store::StoredObservation>& obs :
        test_writer.messages_received) {
