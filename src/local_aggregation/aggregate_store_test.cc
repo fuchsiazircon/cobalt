@@ -78,12 +78,12 @@ std::string SerializeAsStringDeterministic(const T& message) {
   return s;
 }
 
-constexpr uint32_t kTestCustomerId = 34;
-constexpr uint32_t kTestProjectId = 123;
-constexpr uint32_t kTestMetricId = 1;
-constexpr uint32_t kTestReportId = 3;
-constexpr uint64_t kTestEventCode = 1;
-constexpr uint32_t kTestDayIndex = 56;
+constexpr CustomerId kTestCustomerId(34);
+constexpr ProjectId kTestProjectId(123);
+constexpr MetricId kTestMetricId(1);
+constexpr ReportId kTestReportId(3);
+constexpr uint64_t kTestEventCode(1);
+constexpr uint32_t kTestDayIndex(56);
 
 // A map keyed by base64-encoded, serialized ReportAggregationKeys. The value at
 // a key is a map of event codes to sets of day indices. Used in tests as
@@ -105,40 +105,38 @@ std::unique_ptr<ProjectContext> GetProjectContextFor(const MetricDefinition& met
   project_config->set_project_name("test_project");
   project_config->set_project_id(metric.project_id());
   *project_config->add_metrics() = metric;
-  return std::make_unique<ProjectContext>(metric.customer_id(), "test_customer",
+  return std::make_unique<ProjectContext>(CustomerId(metric.customer_id()), "test_customer",
                                           std::move(project_config));
 }
 
-MetricDefinition GetMetricWithId(uint32_t customer_id, uint32_t project_id, uint32_t metric_id) {
+MetricDefinition GetMetricWithId(CustomerId customer_id, ProjectId project_id, MetricId metric_id) {
   MetricDefinition metric_definition;
   metric_definition.set_metric_name("test_metric");
-  metric_definition.set_id(metric_id);
-  metric_definition.set_customer_id(customer_id);
-  metric_definition.set_project_id(project_id);
+  metric_definition.set_id(metric_id.get());
+  metric_definition.set_customer_id(customer_id.get());
+  metric_definition.set_project_id(project_id.get());
   return metric_definition;
 }
 
-MetricDefinition GetEventOccurredMetric(uint32_t customer_id, uint32_t project_id,
-                                        uint32_t metric_id) {
+MetricDefinition GetEventOccurredMetric(CustomerId customer_id, ProjectId project_id,
+                                        MetricId metric_id) {
   MetricDefinition metric_definition = GetMetricWithId(customer_id, project_id, metric_id);
   metric_definition.set_metric_type(MetricDefinition::EVENT_OCCURRED);
   return metric_definition;
 }
 
-MetricDefinition GetEventCountMetric(uint32_t customer_id, uint32_t project_id,
-                                     uint32_t metric_id) {
+MetricDefinition GetEventCountMetric(CustomerId customer_id, ProjectId project_id,
+                                     MetricId metric_id) {
   MetricDefinition metric_definition = GetMetricWithId(customer_id, project_id, metric_id);
   metric_definition.set_metric_type(MetricDefinition::EVENT_COUNT);
   return metric_definition;
 }
 
-std::tuple<MetricDefinition, ReportDefinition> GetUniqueActivesMetricAndReport(uint32_t customer_id,
-                                                                               uint32_t project_id,
-                                                                               uint32_t metric_id,
-                                                                               uint32_t report_id) {
+std::tuple<MetricDefinition, ReportDefinition> GetUniqueActivesMetricAndReport(
+    CustomerId customer_id, ProjectId project_id, MetricId metric_id, ReportId report_id) {
   ReportDefinition report_definition;
   report_definition.set_report_name("test_unique_actives_report");
-  report_definition.set_id(report_id);
+  report_definition.set_id(report_id.get());
   report_definition.set_report_type(ReportDefinition::UNIQUE_N_DAY_ACTIVES);
   *report_definition.add_aggregation_window() = MakeDayWindow(1);
 
@@ -149,11 +147,11 @@ std::tuple<MetricDefinition, ReportDefinition> GetUniqueActivesMetricAndReport(u
 }
 
 std::tuple<MetricDefinition, ReportDefinition> GetPerDeviceNumericStatsMetricAndReport(
-    uint32_t customer_id, uint32_t project_id, uint32_t metric_id, uint32_t report_id,
+    CustomerId customer_id, ProjectId project_id, MetricId metric_id, ReportId report_id,
     ReportDefinition::OnDeviceAggregationType aggregation_type) {
   ReportDefinition report_definition;
   report_definition.set_report_name("test_per_device_numeric_stats_report");
-  report_definition.set_id(report_id);
+  report_definition.set_id(report_id.get());
   report_definition.set_report_type(ReportDefinition::PER_DEVICE_NUMERIC_STATS);
   report_definition.set_aggregation_type(aggregation_type);
   *report_definition.add_aggregation_window() = MakeDayWindow(1);
@@ -165,10 +163,10 @@ std::tuple<MetricDefinition, ReportDefinition> GetPerDeviceNumericStatsMetricAnd
 }
 
 std::tuple<MetricDefinition, ReportDefinition> GetNotLocallyAggregatedMetricAndReport(
-    uint32_t customer_id, uint32_t project_id, uint32_t metric_id, uint32_t report_id) {
+    CustomerId customer_id, ProjectId project_id, MetricId metric_id, ReportId report_id) {
   ReportDefinition report_definition;
   report_definition.set_report_name("test_report");
-  report_definition.set_id(report_id);
+  report_definition.set_id(report_id.get());
   report_definition.set_report_type(ReportDefinition::SIMPLE_OCCURRENCE_COUNT);
   *report_definition.add_aggregation_window() = MakeDayWindow(1);
 
@@ -279,28 +277,28 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
                                                                          final_day_index_local);
   }
 
-  bool IsReportInStore(uint32_t customer_id, uint32_t project_id, uint32_t metric_id,
-                       uint32_t report_id) {
+  bool IsReportInStore(CustomerId customer_id, ProjectId project_id, MetricId metric_id,
+                       ReportId report_id) {
     std::string key;
     ReportAggregationKey key_data;
-    key_data.set_customer_id(customer_id);
-    key_data.set_project_id(project_id);
-    key_data.set_metric_id(metric_id);
-    key_data.set_report_id(report_id);
+    key_data.set_customer_id(customer_id.get());
+    key_data.set_project_id(project_id.get());
+    key_data.set_metric_id(metric_id.get());
+    key_data.set_report_id(report_id.get());
     SerializeToBase64(key_data, &key);
 
     auto locked = event_aggregator_mgr_->aggregate_store_->protected_aggregate_store_.lock();
     return locked->local_aggregate_store.by_report_key().count(key) > 0;
   }
 
-  bool IsActive(uint32_t customer_id, uint32_t project_id, uint32_t metric_id, uint32_t report_id,
-                uint64_t event_code, uint32_t day_index) {
+  bool IsActive(CustomerId customer_id, ProjectId project_id, MetricId metric_id,
+                ReportId report_id, uint64_t event_code, uint32_t day_index) {
     std::string key;
     ReportAggregationKey key_data;
-    key_data.set_customer_id(customer_id);
-    key_data.set_project_id(project_id);
-    key_data.set_metric_id(metric_id);
-    key_data.set_report_id(report_id);
+    key_data.set_customer_id(customer_id.get());
+    key_data.set_project_id(project_id.get());
+    key_data.set_metric_id(metric_id.get());
+    key_data.set_report_id(report_id.get());
     SerializeToBase64(key_data, &key);
 
     auto locked = event_aggregator_mgr_->aggregate_store_->protected_aggregate_store_.lock();
@@ -324,15 +322,15 @@ class AggregateStoreTest : public util::testing::TestWithFiles {
     return by_day_index->second.activity_daily_aggregate().activity_indicator();
   }
 
-  std::optional<int64_t> GetValue(uint32_t customer_id, uint32_t project_id, uint32_t metric_id,
-                                  uint32_t report_id, const std::string& component,
+  std::optional<int64_t> GetValue(CustomerId customer_id, ProjectId project_id, MetricId metric_id,
+                                  ReportId report_id, const std::string& component,
                                   uint64_t event_code, uint32_t day_index) {
     std::string key;
     ReportAggregationKey key_data;
-    key_data.set_customer_id(customer_id);
-    key_data.set_project_id(project_id);
-    key_data.set_metric_id(metric_id);
-    key_data.set_report_id(report_id);
+    key_data.set_customer_id(customer_id.get());
+    key_data.set_project_id(project_id.get());
+    key_data.set_metric_id(metric_id.get());
+    key_data.set_report_id(report_id.get());
     SerializeToBase64(key_data, &key);
 
     auto locked = event_aggregator_mgr_->aggregate_store_->protected_aggregate_store_.lock();

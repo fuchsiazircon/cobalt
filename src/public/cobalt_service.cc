@@ -144,12 +144,13 @@ std::unique_ptr<logger::LoggerInterface> CobaltService::NewLogger(
   return NewLogger(std::move(project_context), true);
 }
 
-std::unique_ptr<logger::LoggerInterface> CobaltService::NewLogger(uint32_t customer_id,
-                                                                  uint32_t project_id) {
+std::unique_ptr<logger::LoggerInterface> CobaltService::NewLogger(CustomerId customer_id,
+                                                                  ProjectId project_id) {
   return NewLogger(customer_id, project_id, true);
 }
 
-std::unique_ptr<logger::Logger> CobaltService::NewLogger(uint32_t customer_id, uint32_t project_id,
+std::unique_ptr<logger::Logger> CobaltService::NewLogger(CustomerId customer_id,
+                                                         ProjectId project_id,
                                                          bool include_internal_logger) {
   CHECK(global_project_context_factory_)
       << "No global_registry provided. NewLogger with customer/project id is not supported";
