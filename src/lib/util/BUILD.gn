@@ -79,6 +79,7 @@ source_set("encrypted_message_util_test") {
     ":encrypted_message_util",
     "$cobalt_root/src/lib/crypto_util",
     "//third_party/googletest:gtest",
+    "$cobalt_root/src/lib/client/cpp:strong_types",
     "//third_party/tink/cc:cleartext_keyset_handle",
     "//third_party/tink/cc/hybrid:hybrid_key_templates",
     "//third_party/tink/proto:tink_proto",

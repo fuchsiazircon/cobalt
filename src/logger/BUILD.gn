@@ -13,7 +13,7 @@ metrics_registry("internal_metrics_config") {
   customer_id = 2147483647
   project_id = 205836624
   namespace = "cobalt.logger"
-  features = [ "generate-config-base64" ]
+  features = [ "generate-config-base64", "use-strong-types" ]
 
   generate_cc = true
 }
@@ -35,7 +35,8 @@ source_set("event_record") {
     "$cobalt_root/src/registry:proto_config",
   ]
 
-  deps = [ "$cobalt_root/src/lib/util:status_builder" ]
+  deps = [ "$cobalt_root/src/lib/util:status_builder",
+  "$cobalt_root/src/lib/client/cpp:strong_types"]
   public_deps = [
     ":project_context",
     "$cobalt_root/src/pb",
@@ -54,7 +55,8 @@ source_set("project_context") {
     "$cobalt_root/src/registry:proto_config",
   ]
 
-  deps = [ "$cobalt_root/src/lib/util:status_builder" ]
+  deps = [ "$cobalt_root/src/lib/util:status_builder" ,
+  "$cobalt_root/src/lib/client/cpp:strong_types"]
   public_deps = [
     ":status",
     "$cobalt_root/src:logging",
