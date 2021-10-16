@@ -9,6 +9,7 @@
 
 #include <gtest/gtest.h>
 
+#include "src/lib/client/cpp/strong_types.h"
 #include "src/pb/encrypted_message.pb.h"
 #include "src/pb/envelope.pb.h"
 #include "src/pb/key.pb.h"
@@ -147,9 +148,9 @@ TEST_F(EncryptedMessageMakerTest, EncryptEnvelope) {
   auto maker = std::move(encrypted_message_maker_or_status.ValueOrDie());
 
   // Build an envelope proto.
-  uint32_t metric_id = 25;
+  MetricId metric_id(25);
   Envelope envelope;
-  envelope.add_batch()->mutable_meta_data()->set_metric_id(metric_id);
+  envelope.add_batch()->mutable_meta_data()->set_metric_id(metric_id.get());
 
   // Encrypt the envelope.
   EncryptedMessage encrypted_message;
@@ -166,7 +167,7 @@ TEST_F(EncryptedMessageMakerTest, EncryptEnvelope) {
 
   // Check to see that the envelope rountripped correctly.
   EXPECT_EQ(1, envelope.batch_size());
-  EXPECT_EQ(metric_id, envelope.batch(0).meta_data().metric_id());
+  EXPECT_EQ(metric_id.get(), envelope.batch(0).meta_data().metric_id());
 }
 
 // Expect an error if the key_index field is set to 0 or unset.
