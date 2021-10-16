@@ -413,7 +413,8 @@ util::Status ClearcutV1ShippingManager::SendEnvelopeToClearcutDestination(const 
     const auto& metadata = observation_batch.meta_data();
     internal_metrics_->BytesUploaded(
         logger::PerProjectBytesUploadedMetricDimensionStatus::Attempted,
-        observation_batch.ByteSizeLong(), metadata.customer_id(), metadata.project_id());
+        observation_batch.ByteSizeLong(), CustomerId(metadata.customer_id()),
+        ProjectId(metadata.project_id()));
   }
 
   VLOG(5) << name() << " worker: Sending Envelope of size " << envelope_size
@@ -443,7 +444,8 @@ util::Status ClearcutV1ShippingManager::SendEnvelopeToClearcutDestination(const 
       const auto& metadata = observation_batch.meta_data();
       internal_metrics_->BytesUploaded(
           logger::PerProjectBytesUploadedMetricDimensionStatus::Succeeded,
-          observation_batch.GetCachedSize(), metadata.customer_id(), metadata.project_id());
+          observation_batch.GetCachedSize(), CustomerId(metadata.customer_id()),
+          ProjectId(metadata.project_id()));
     }
   }
   return status;
