@@ -220,14 +220,14 @@ ExpectedReportParticipationObservations MakeExpectedReportParticipationObservati
 // Observations are equal to |expected_report_ids|. Returns true iff all checks
 // pass.
 bool FetchObservations(std::vector<Observation>* observations,
-                       const std::vector<uint32_t>& expected_report_ids,
+                       const std::vector<ReportId>& expected_report_ids,
                        FakeObservationStore* observation_store,
                        TestUpdateRecipient* update_recipient);
 
 // Populates |observation| with the contents of a FakeObservationStore,
 // which is expected to contain a single Observation with a report_id
 // of |expected_report_id|. Returns true iff all checks pass.
-bool FetchSingleObservation(Observation* observation, uint32_t expected_report_id,
+bool FetchSingleObservation(Observation* observation, ReportId expected_report_id,
                             FakeObservationStore* observation_store,
                             TestUpdateRecipient* update_recipient);
 
@@ -246,7 +246,7 @@ bool FetchAggregatedObservations(std::vector<Observation>* observations,
 // Checks that the contents of a FakeObservationStore is a sequence of
 // IntegerEventObservations specified by the various parameters. Returns
 // true if all checks pass.
-bool CheckNumericEventObservations(const std::vector<uint32_t>& expected_report_ids,
+bool CheckNumericEventObservations(const std::vector<ReportId>& expected_report_ids,
                                    uint32_t expected_event_code,
                                    const std::string& expected_component_name,
                                    int64_t expected_int_value,

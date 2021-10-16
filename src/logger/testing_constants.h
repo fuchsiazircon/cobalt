@@ -39,25 +39,25 @@ namespace cobalt::logger::testing {
 namespace all_report_types {
 
 // MetricReportIds of the locally aggregated reports in this registry
-constexpr MetricReportId kDeviceBootsMetricReportId =
+const MetricReportId kDeviceBootsMetricReportId =
     MetricReportId(kDeviceBootsMetricId, kDeviceBootsDeviceBootsUniqueDevicesReportId);
-constexpr MetricReportId kFeaturesActiveMetricReportId =
+const MetricReportId kFeaturesActiveMetricReportId =
     MetricReportId(kFeaturesActiveMetricId, kFeaturesActiveFeaturesActiveUniqueDevicesReportId);
-constexpr MetricReportId kEventsOccurredMetricReportId =
+const MetricReportId kEventsOccurredMetricReportId =
     MetricReportId(kEventsOccurredMetricId, kEventsOccurredEventsOccurredUniqueDevicesReportId);
-constexpr MetricReportId kSettingsChangedMetricReportId =
+const MetricReportId kSettingsChangedMetricReportId =
     MetricReportId(kSettingsChangedMetricId, kSettingsChangedSettingsChangedPerDeviceCountReportId);
-constexpr MetricReportId kConnectionFailuresMetricReportId = MetricReportId(
+const MetricReportId kConnectionFailuresMetricReportId = MetricReportId(
     kConnectionFailuresMetricId, kConnectionFailuresConnectionFailuresPerDeviceCountReportId);
-constexpr MetricReportId kStreamingTimeTotalMetricReportId =
+const MetricReportId kStreamingTimeTotalMetricReportId =
     MetricReportId(kStreamingTimeMetricId, kStreamingTimeStreamingTimePerDeviceTotalReportId);
-constexpr MetricReportId kStreamingTimeMinMetricReportId =
+const MetricReportId kStreamingTimeMinMetricReportId =
     MetricReportId(kStreamingTimeMetricId, kStreamingTimeStreamingTimePerDeviceMinReportId);
-constexpr MetricReportId kStreamingTimeMaxMetricReportId =
+const MetricReportId kStreamingTimeMaxMetricReportId =
     MetricReportId(kStreamingTimeMetricId, kStreamingTimeStreamingTimePerDeviceMaxReportId);
-constexpr MetricReportId kLoginModuleFrameRateMinMetricReportId = MetricReportId(
+const MetricReportId kLoginModuleFrameRateMinMetricReportId = MetricReportId(
     kLoginModuleFrameRateMetricId, kLoginModuleFrameRateLoginModuleFrameRatePerDeviceMinReportId);
-constexpr MetricReportId kLedgerMemoryUsageMaxMetricReportId = MetricReportId(
+const MetricReportId kLedgerMemoryUsageMaxMetricReportId = MetricReportId(
     kLedgerMemoryUsageMetricId, kLedgerMemoryUsageLedgerMemoryUsagePerDeviceMaxReportId);
 
 // Expected parameters of the locally aggregated reports in this registry
@@ -103,9 +103,9 @@ const ExpectedAggregationParams kExpectedAggregationParams = {
 namespace mixed_time_zone {
 
 // MetricReportIds of the locally aggregated reports in this registry
-constexpr MetricReportId kDeviceBootsMetricReportId =
+const MetricReportId kDeviceBootsMetricReportId =
     MetricReportId(kDeviceBootsMetricId, kDeviceBootsDeviceBootsUniqueDevicesReportId);
-constexpr MetricReportId kFeaturesActiveMetricReportId =
+const MetricReportId kFeaturesActiveMetricReportId =
     MetricReportId(kFeaturesActiveMetricId, kFeaturesActiveFeaturesActiveUniqueDevicesReportId);
 
 // Expected parameters of the locally aggregated reports in this registry
@@ -127,13 +127,13 @@ const ExpectedAggregationParams kExpectedAggregationParams = {
 namespace per_device_histogram {
 
 // MetricReportIds of the locally aggregated reports in this registry
-constexpr MetricReportId kSettingsChangedMetricReportId = MetricReportId(
+const MetricReportId kSettingsChangedMetricReportId = MetricReportId(
     kSettingsChangedMetricId, kSettingsChangedSettingsChangedPerDeviceHistogramReportId);
-constexpr MetricReportId kStreamingTimeTotalMetricReportId =
+const MetricReportId kStreamingTimeTotalMetricReportId =
     MetricReportId(kStreamingTimeMetricId, kStreamingTimeStreamingTimePerDeviceTotalReportId);
-constexpr MetricReportId kLoginModuleFrameRateMinMetricReportId = MetricReportId(
+const MetricReportId kLoginModuleFrameRateMinMetricReportId = MetricReportId(
     kLoginModuleFrameRateMetricId, kLoginModuleFrameRateLoginModuleFrameRatePerDeviceMinReportId);
-constexpr MetricReportId kLedgerMemoryUsageMaxMetricReportId = MetricReportId(
+const MetricReportId kLedgerMemoryUsageMaxMetricReportId = MetricReportId(
     kLedgerMemoryUsageMetricId, kLedgerMemoryUsageLedgerMemoryUsagePerDeviceMaxReportId);
 
 // Expected parameters of the locally aggregated reports in this registry
@@ -162,22 +162,22 @@ const ExpectedAggregationParams kExpectedAggregationParams = {
 namespace per_device_numeric_stats {
 
 // MetricReportIds of the locally aggregated reports in this registry
-constexpr MetricReportId kSettingsChangedWindowSizeMetricReportId = MetricReportId(
+const MetricReportId kSettingsChangedWindowSizeMetricReportId = MetricReportId(
     kSettingsChangedMetricId, kSettingsChangedSettingsChangedPerDeviceCountWindowSizeReportId);
-constexpr MetricReportId kSettingsChangedAggregationWindowMetricReportId =
+const MetricReportId kSettingsChangedAggregationWindowMetricReportId =
     MetricReportId(kSettingsChangedMetricId,
                    kSettingsChangedSettingsChangedPerDeviceCountAggregationWindowReportId);
-constexpr MetricReportId kConnectionFailuresMetricReportId = MetricReportId(
+const MetricReportId kConnectionFailuresMetricReportId = MetricReportId(
     kConnectionFailuresMetricId, kConnectionFailuresConnectionFailuresPerDeviceCountReportId);
-constexpr MetricReportId kStreamingTimeTotalMetricReportId =
+const MetricReportId kStreamingTimeTotalMetricReportId =
     MetricReportId(kStreamingTimeMetricId, kStreamingTimeStreamingTimePerDeviceTotalReportId);
-constexpr MetricReportId kStreamingTimeMinMetricReportId =
+const MetricReportId kStreamingTimeMinMetricReportId =
     MetricReportId(kStreamingTimeMetricId, kStreamingTimeStreamingTimePerDeviceMinReportId);
-constexpr MetricReportId kStreamingTimeMaxMetricReportId =
+const MetricReportId kStreamingTimeMaxMetricReportId =
     MetricReportId(kStreamingTimeMetricId, kStreamingTimeStreamingTimePerDeviceMaxReportId);
-constexpr MetricReportId kLoginModuleFrameRateMinMetricReportId = MetricReportId(
+const MetricReportId kLoginModuleFrameRateMinMetricReportId = MetricReportId(
     kLoginModuleFrameRateMetricId, kLoginModuleFrameRateLoginModuleFrameRatePerDeviceMinReportId);
-constexpr MetricReportId kLedgerMemoryUsageMaxMetricReportId = MetricReportId(
+const MetricReportId kLedgerMemoryUsageMaxMetricReportId = MetricReportId(
     kLedgerMemoryUsageMetricId, kLedgerMemoryUsageLedgerMemoryUsagePerDeviceMaxReportId);
 
 // Expected parameters of the locally aggregated reports in this registry
@@ -216,13 +216,13 @@ const ExpectedAggregationParams kExpectedAggregationParams = {
 namespace unique_actives {
 
 // MetricReportIds of the locally aggregated reports in this registry
-constexpr MetricReportId kDeviceBootsMetricReportId =
+const MetricReportId kDeviceBootsMetricReportId =
     MetricReportId(kDeviceBootsMetricId, kDeviceBootsDeviceBootsUniqueDevicesReportId);
-constexpr MetricReportId kFeaturesActiveMetricReportId =
+const MetricReportId kFeaturesActiveMetricReportId =
     MetricReportId(kFeaturesActiveMetricId, kFeaturesActiveFeaturesActiveUniqueDevicesReportId);
-constexpr MetricReportId kNetworkActivityWindowSizeMetricReportId = MetricReportId(
+const MetricReportId kNetworkActivityWindowSizeMetricReportId = MetricReportId(
     kNetworkActivityMetricId, kNetworkActivityNetworkActivityUniqueDevicesWindowSizeReportId);
-constexpr MetricReportId kNetworkActivityAggregationWindowMetricReportId =
+const MetricReportId kNetworkActivityAggregationWindowMetricReportId =
     MetricReportId(kNetworkActivityMetricId,
                    kNetworkActivityNetworkActivityUniqueDevicesAggregationWindowReportId);
 
@@ -255,11 +255,11 @@ const ExpectedAggregationParams kExpectedAggregationParams = {
 namespace unique_actives_noise_free {
 
 // MetricReportIds of the locally aggregated reports in this registry
-constexpr MetricReportId kDeviceBootsMetricReportId =
+const MetricReportId kDeviceBootsMetricReportId =
     MetricReportId(kDeviceBootsMetricId, kDeviceBootsDeviceBootsUniqueDevicesReportId);
-constexpr MetricReportId kFeaturesActiveMetricReportId =
+const MetricReportId kFeaturesActiveMetricReportId =
     MetricReportId(kFeaturesActiveMetricId, kFeaturesActiveFeaturesActiveUniqueDevicesReportId);
-constexpr MetricReportId kEventsOccurredMetricReportId =
+const MetricReportId kEventsOccurredMetricReportId =
     MetricReportId(kEventsOccurredMetricId, kEventsOccurredEventsOccurredUniqueDevicesReportId);
 
 // Expected parameters of the locally aggregated reports in this registry
@@ -287,13 +287,13 @@ const ExpectedAggregationParams kExpectedAggregationParams = {
 namespace cobalt_new {
 
 // MetricReportIds of the locally aggregated reports in this registry
-constexpr MetricReportId kSettingsChangedMetricReportId = MetricReportId(
+const MetricReportId kSettingsChangedMetricReportId = MetricReportId(
     kSettingsChangedMetricId, kSettingsChangedSettingsChangedUniqueDeviceHistogramsReportId);
-constexpr MetricReportId kStreamingTimeMetricReportId =
+const MetricReportId kStreamingTimeMetricReportId =
     MetricReportId(kStreamingTimeMetricId, kStreamingTimeStreamingTimeAggregationReportId);
-constexpr MetricReportId kFileSystemWriteTimesMetricReportId = MetricReportId(
+const MetricReportId kFileSystemWriteTimesMetricReportId = MetricReportId(
     kFileSystemWriteTimesMetricId, kFileSystemWriteTimesFileSystemWriteTimesHistogramReportId);
-constexpr MetricReportId kComponentMetricReportId =
+const MetricReportId kComponentMetricReportId =
     MetricReportId(kComponentMetricId, kComponentComponentHistogramReportId);
 
 }  // namespace cobalt_new

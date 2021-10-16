@@ -27,7 +27,7 @@ class TestAggregationProcedure : public util::testing::TestWithFiles {
     return global_project_context_factory_->NewProjectContext(kCustomerId, kProjectId);
   }
 
-  MetricDefinition GetMetricDef(uint32_t metric_id) {
+  MetricDefinition GetMetricDef(MetricId metric_id) {
     current_metric_id_ = metric_id;
 
     auto project_context =
@@ -35,14 +35,14 @@ class TestAggregationProcedure : public util::testing::TestWithFiles {
     return *project_context->GetMetric(metric_id);
   }
 
-  ReportDefinition GetReportDef(uint32_t metric_id, int report_index) {
+  ReportDefinition GetReportDef(MetricId metric_id, int report_index) {
     current_metric_id_ = metric_id;
     current_report_index_ = report_index;
 
     return GetMetricDef(metric_id).reports(report_index);
   }
 
-  std::unique_ptr<AggregationProcedure> GetProcedureFor(uint32_t metric_id, int report_index) {
+  std::unique_ptr<AggregationProcedure> GetProcedureFor(MetricId metric_id, int report_index) {
     current_metric_id_ = metric_id;
     current_report_index_ = report_index;
 
@@ -133,7 +133,7 @@ class TestAggregationProcedure : public util::testing::TestWithFiles {
 
  private:
   std::unique_ptr<logger::ProjectContextFactory> global_project_context_factory_;
-  uint32_t current_metric_id_;
+  MetricId current_metric_id_ = MetricId(0);
   int current_report_index_;
   uint64_t current_event_vector_buffer_max_;
 };
