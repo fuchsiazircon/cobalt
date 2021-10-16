@@ -88,14 +88,14 @@ Logger::Logger(std::unique_ptr<ProjectContext> project_context, const Encoder* e
 }
 
 util::Status Logger::LogEvent2(MetricId metric_id, uint32_t event_code) {
-  CB_ASSIGN_OR_RETURN(auto event_record,
-                      EventRecord::MakeEventRecord(project_context_, metric_id.get()));
+  CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   util::Status replacement_status = util::Status::OK;
   if (event_record->metric()->replacement_metric_id() != 0 && enable_replacement_metrics_) {
     PauseInternalLogging();
-    CB_ASSIGN_OR_RETURN(auto replacement_event_record,
-                        EventRecord::MakeEventRecord(
-                            project_context_, event_record->metric()->replacement_metric_id()));
+    CB_ASSIGN_OR_RETURN(
+        auto replacement_event_record,
+        EventRecord::MakeEventRecord(project_context_,
+                                     MetricId(event_record->metric()->replacement_metric_id())));
     switch (replacement_event_record->metric()->metric_type()) {
       case MetricDefinition::OCCURRENCE: {
         replacement_status =
@@ -132,14 +132,14 @@ util::Status Logger::LogEventCount2(
     // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
     const std::string& component, int64_t period_duration_micros, uint32_t count) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogEventCount, project_context_->project());
-  CB_ASSIGN_OR_RETURN(auto event_record,
-                      EventRecord::MakeEventRecord(project_context_, metric_id.get()));
+  CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   util::Status replacement_status = util::Status::OK;
   if (event_record->metric()->replacement_metric_id() != 0 && enable_replacement_metrics_) {
     PauseInternalLogging();
-    CB_ASSIGN_OR_RETURN(auto replacement_event_record,
-                        EventRecord::MakeEventRecord(
-                            project_context_, event_record->metric()->replacement_metric_id()));
+    CB_ASSIGN_OR_RETURN(
+        auto replacement_event_record,
+        EventRecord::MakeEventRecord(project_context_,
+                                     MetricId(event_record->metric()->replacement_metric_id())));
     switch (replacement_event_record->metric()->metric_type()) {
       case MetricDefinition::OCCURRENCE: {
         replacement_status =
@@ -203,14 +203,14 @@ const int64_t kMicrosecondsPerMinute = kMicrosecondsPerSecond * 60;
 util::Status Logger::LogElapsedTime2(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                                      const std::string& component, int64_t elapsed_micros) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogElapsedTime, project_context_->project());
-  CB_ASSIGN_OR_RETURN(auto event_record,
-                      EventRecord::MakeEventRecord(project_context_, metric_id.get()));
+  CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   util::Status replacement_status = util::Status::OK;
   if (event_record->metric()->replacement_metric_id() != 0 && enable_replacement_metrics_) {
     PauseInternalLogging();
-    CB_ASSIGN_OR_RETURN(auto replacement_event_record,
-                        EventRecord::MakeEventRecord(
-                            project_context_, event_record->metric()->replacement_metric_id()));
+    CB_ASSIGN_OR_RETURN(
+        auto replacement_event_record,
+        EventRecord::MakeEventRecord(project_context_,
+                                     MetricId(event_record->metric()->replacement_metric_id())));
     switch (replacement_event_record->metric()->metric_type()) {
       case MetricDefinition::INTEGER: {
         int64_t converted_value = 0;
@@ -267,14 +267,14 @@ util::Status Logger::LogElapsedTime2(MetricId metric_id, const std::vector<uint3
 util::Status Logger::LogFrameRate2(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                                    const std::string& component, float fps) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogFrameRate, project_context_->project());
-  CB_ASSIGN_OR_RETURN(auto event_record,
-                      EventRecord::MakeEventRecord(project_context_, metric_id.get()));
+  CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   util::Status replacement_status = util::Status::OK;
   if (event_record->metric()->replacement_metric_id() != 0 && enable_replacement_metrics_) {
     PauseInternalLogging();
-    CB_ASSIGN_OR_RETURN(auto replacement_event_record,
-                        EventRecord::MakeEventRecord(
-                            project_context_, event_record->metric()->replacement_metric_id()));
+    CB_ASSIGN_OR_RETURN(
+        auto replacement_event_record,
+        EventRecord::MakeEventRecord(project_context_,
+                                     MetricId(event_record->metric()->replacement_metric_id())));
     switch (replacement_event_record->metric()->metric_type()) {
       case MetricDefinition::INTEGER: {
         replacement_status = LogInteger2(
@@ -313,14 +313,14 @@ util::Status Logger::LogFrameRate2(MetricId metric_id, const std::vector<uint32_
 util::Status Logger::LogMemoryUsage2(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                                      const std::string& component, int64_t bytes) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogMemoryUsage, project_context_->project());
-  CB_ASSIGN_OR_RETURN(auto event_record,
-                      EventRecord::MakeEventRecord(project_context_, metric_id.get()));
+  CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   util::Status replacement_status = util::Status::OK;
   if (event_record->metric()->replacement_metric_id() != 0 && enable_replacement_metrics_) {
     PauseInternalLogging();
-    CB_ASSIGN_OR_RETURN(auto replacement_event_record,
-                        EventRecord::MakeEventRecord(
-                            project_context_, event_record->metric()->replacement_metric_id()));
+    CB_ASSIGN_OR_RETURN(
+        auto replacement_event_record,
+        EventRecord::MakeEventRecord(project_context_,
+                                     MetricId(event_record->metric()->replacement_metric_id())));
     switch (replacement_event_record->metric()->metric_type()) {
       case MetricDefinition::INTEGER: {
         replacement_status =
@@ -356,14 +356,14 @@ util::Status Logger::LogMemoryUsage2(MetricId metric_id, const std::vector<uint3
 util::Status Logger::LogIntHistogram2(MetricId metric_id, const std::vector<uint32_t>& event_codes,
                                       const std::string& component, HistogramPtr histogram) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogIntHistogram, project_context_->project());
-  CB_ASSIGN_OR_RETURN(auto event_record,
-                      EventRecord::MakeEventRecord(project_context_, metric_id.get()));
+  CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   util::Status replacement_status = util::Status::OK;
   if (event_record->metric()->replacement_metric_id() != 0 && enable_replacement_metrics_) {
     PauseInternalLogging();
-    CB_ASSIGN_OR_RETURN(auto replacement_event_record,
-                        EventRecord::MakeEventRecord(
-                            project_context_, event_record->metric()->replacement_metric_id()));
+    CB_ASSIGN_OR_RETURN(
+        auto replacement_event_record,
+        EventRecord::MakeEventRecord(project_context_,
+                                     MetricId(event_record->metric()->replacement_metric_id())));
     switch (replacement_event_record->metric()->metric_type()) {
       case MetricDefinition::INTEGER_HISTOGRAM: {
         auto histogram_copy =
@@ -403,8 +403,7 @@ util::Status Logger::LogIntHistogram2(MetricId metric_id, const std::vector<uint
 util::Status Logger::LogOccurrence2(MetricId metric_id, uint64_t count,
                                     const std::vector<uint32_t>& event_codes) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogOccurrence, project_context_->project());
-  CB_ASSIGN_OR_RETURN(auto event_record,
-                      EventRecord::MakeEventRecord(project_context_, metric_id.get()));
+  CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   OccurrenceEvent* occurrence_event = event_record->event()->mutable_occurrence_event();
   CopyEventCodes(event_codes, occurrence_event);
   occurrence_event->set_count(count);
@@ -414,8 +413,7 @@ util::Status Logger::LogOccurrence2(MetricId metric_id, uint64_t count,
 util::Status Logger::LogInteger2(MetricId metric_id, int64_t value,
                                  const std::vector<uint32_t>& event_codes) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogInteger, project_context_->project());
-  CB_ASSIGN_OR_RETURN(auto event_record,
-                      EventRecord::MakeEventRecord(project_context_, metric_id.get()));
+  CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   IntegerEvent* integer_event = event_record->event()->mutable_integer_event();
   CopyEventCodes(event_codes, integer_event);
   integer_event->set_value(value);
@@ -425,8 +423,7 @@ util::Status Logger::LogInteger2(MetricId metric_id, int64_t value,
 util::Status Logger::LogIntegerHistogram2(MetricId metric_id, HistogramPtr histogram,
                                           const std::vector<uint32_t>& event_codes) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogIntegerHistogram, project_context_->project());
-  CB_ASSIGN_OR_RETURN(auto event_record,
-                      EventRecord::MakeEventRecord(project_context_, metric_id.get()));
+  CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   IntegerHistogramEvent* integer_histogram_event =
       event_record->event()->mutable_integer_histogram_event();
   CopyEventCodes(event_codes, integer_histogram_event);
@@ -437,8 +434,7 @@ util::Status Logger::LogIntegerHistogram2(MetricId metric_id, HistogramPtr histo
 util::Status Logger::LogString2(MetricId metric_id, const std::string& string_value,
                                 const std::vector<uint32_t>& event_codes) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogString, project_context_->project());
-  CB_ASSIGN_OR_RETURN(auto event_record,
-                      EventRecord::MakeEventRecord(project_context_, metric_id.get()));
+  CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   StringEvent* string_event = event_record->event()->mutable_string_event();
   CopyEventCodes(event_codes, string_event);
   string_event->set_string_value(string_value);
@@ -447,8 +443,7 @@ util::Status Logger::LogString2(MetricId metric_id, const std::string& string_va
 
 util::Status Logger::LogCustomEvent2(MetricId metric_id, EventValuesPtr event_values) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogCustomEvent, project_context_->project());
-  CB_ASSIGN_OR_RETURN(auto event_record,
-                      EventRecord::MakeEventRecord(project_context_, metric_id.get()));
+  CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   auto* custom_event = event_record->event()->mutable_custom_event();
   custom_event->mutable_values()->swap(*event_values);
   return Log(metric_id, MetricDefinition::CUSTOM, std::move(event_record));
@@ -458,8 +453,7 @@ util::Status Logger::LogSerializedCustomEvent2(MetricId metric_id,
                                                std::unique_ptr<std::string> serialized_proto) {
   internal_metrics_.LoggerCalled(LoggerMethod::LogSerializedCustomEvent,
                                  project_context_->project());
-  CB_ASSIGN_OR_RETURN(auto event_record,
-                      EventRecord::MakeEventRecord(project_context_, metric_id.get()));
+  CB_ASSIGN_OR_RETURN(auto event_record, EventRecord::MakeEventRecord(project_context_, metric_id));
   auto* custom_event = event_record->event()->mutable_custom_event();
   custom_event->mutable_serialized_proto()->swap(*serialized_proto);
   return Log(metric_id, MetricDefinition::CUSTOM, std::move(event_record));
@@ -473,7 +467,7 @@ util::Status Logger::Log(MetricId metric_id, MetricDefinition::MetricType metric
       internal::EventLogger::Create(metric_type, encoder_, event_aggregator_, local_aggregation_,
                                     observation_writer_, system_data_);
   util::Status validation_result =
-      event_logger->PrepareAndValidateEvent(metric_id.get(), metric_type, event_record.get());
+      event_logger->PrepareAndValidateEvent(metric_id, metric_type, event_record.get());
   if (!validation_result.ok()) {
     return validation_result;
   }

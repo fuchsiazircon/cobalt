@@ -38,7 +38,8 @@ util::Status MemoryObservationStore::StoreObservation(
   std::unique_lock<std::mutex> lock(envelope_mutex_);
 
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Attempted,
-                                 SizeLocked(), metadata->customer_id(), metadata->project_id());
+                                 SizeLocked(), CustomerId(metadata->customer_id()),
+                                 ProjectId(metadata->project_id()));
 
   if (SizeLocked() > max_bytes_total_) {
     return util::Status(util::StatusCode::RESOURCE_EXHAUSTED,
@@ -58,10 +59,10 @@ util::Status MemoryObservationStore::StoreObservation(
     current_envelope_ = NewEnvelopeMaker();
   }
 
-  uint32_t customer_id = metadata->customer_id();
-  uint32_t project_id = metadata->project_id();
-  uint32_t metric_id = metadata->metric_id();
-  uint32_t report_id = metadata->report_id();
+  CustomerId customer_id(metadata->customer_id());
+  ProjectId project_id(metadata->project_id());
+  MetricId metric_id(metadata->metric_id());
+  ReportId report_id(metadata->report_id());
 
   util::Status status =
       current_envelope_->StoreObservation(std::move(observation), std::move(metadata));

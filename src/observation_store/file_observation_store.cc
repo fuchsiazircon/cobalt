@@ -89,7 +89,8 @@ util::Status FileObservationStore::StoreObservation(std::unique_ptr<StoredObserv
 
   size_t obs_size = observation->ByteSizeLong();
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Attempted,
-                                 obs_size, metadata->customer_id(), metadata->project_id());
+                                 obs_size, CustomerId(metadata->customer_id()),
+                                 ProjectId(metadata->project_id()));
 
   google::protobuf::io::ZeroCopyOutputStream *active_file = GetActiveFile(&fields);
   if (active_file == nullptr) {
@@ -176,12 +177,13 @@ util::Status FileObservationStore::StoreObservation(std::unique_ptr<StoredObserv
                                           static_cast<int64_t>(estimated_new_byte_count),
                                           static_cast<int64_t>(max_bytes_total_));
   }
-  num_obs_per_report_[{.customer_id = metadata->customer_id(),
-                       .project_id = metadata->project_id(),
-                       .metric_id = metadata->metric_id(),
-                       .report_id = report_id}]++;
+  num_obs_per_report_[{.customer_id = CustomerId(metadata->customer_id()),
+                       .project_id = ProjectId(metadata->project_id()),
+                       .metric_id = MetricId(metadata->metric_id()),
+                       .report_id = ReportId(report_id)}]++;
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Succeeded,
-                                 obs_size, metadata->customer_id(), metadata->project_id());
+                                 obs_size, CustomerId(metadata->customer_id()),
+                                 ProjectId(metadata->project_id()));
   // Cannot cause a loop, since TrackDiskUsage is handled asynchronously.
   internal_metrics_->TrackDiskUsage(logger::InternalMetrics::StorageClass::ObservationStore,
                                     static_cast<int64_t>(estimated_new_byte_count),
