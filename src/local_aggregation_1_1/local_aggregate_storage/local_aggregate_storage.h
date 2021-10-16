@@ -37,8 +37,7 @@ class LocalAggregateStorage {
   // that holds the mutex for the LocalAggregateStorage it came from.
   class MetricAggregateRef {
    public:
-    // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-    MetricAggregateRef(uint32_t customer_id, uint32_t project_id, uint32_t metric_id,
+    MetricAggregateRef(CustomerId customer_id, ProjectId project_id, MetricId metric_id,
                        MetricAggregate *aggregate, LocalAggregateStorage *self, std::mutex &mutex)
         : customer_id_(customer_id),
           project_id_(project_id),
@@ -47,8 +46,7 @@ class LocalAggregateStorage {
           self_(self),
           lock_(mutex) {}
 
-    // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-    MetricAggregateRef(uint32_t customer_id, uint32_t project_id, uint32_t metric_id,
+    MetricAggregateRef(CustomerId customer_id, ProjectId project_id, MetricId metric_id,
                        MetricAggregate *aggregate, LocalAggregateStorage *self,
                        std::unique_lock<std::mutex> mutex_lock)
         : customer_id_(customer_id),
@@ -65,9 +63,9 @@ class LocalAggregateStorage {
     Status Save() { return self_->SaveMetricAggregate(customer_id_, project_id_, metric_id_); }
 
    private:
-    uint32_t customer_id_;
-    uint32_t project_id_;
-    uint32_t metric_id_;
+    CustomerId customer_id_;
+    ProjectId project_id_;
+    MetricId metric_id_;
 
     MetricAggregate *aggregate_;
     LocalAggregateStorage *self_;
@@ -85,9 +83,9 @@ class LocalAggregateStorage {
   //
   // Note: After modifying the MetricAggregate returned by this function, the user is expected to
   // call 'SaveMetricAggregate' so that the modified values can be persisted to disk.
-  virtual lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(uint32_t customer_id,
-                                                                         uint32_t project_id,
-                                                                         uint32_t metric_id) = 0;
+  virtual lib::statusor::StatusOr<MetricAggregateRef> GetMetricAggregate(CustomerId customer_id,
+                                                                         ProjectId project_id,
+                                                                         MetricId metric_id) = 0;
 
   // When DeleteData is called, all aggregated data should be deleted and written to disk
   // immediately.
@@ -102,8 +100,8 @@ class LocalAggregateStorage {
   // (customer, project, metric) tuple to disk.
   //
   // Note: This should be called after modifying the MetricAggregate returned by GetMetricAggregate.
-  virtual Status SaveMetricAggregate(uint32_t customer_id, uint32_t project_id,
-                                     uint32_t metric_id) = 0;
+  virtual Status SaveMetricAggregate(CustomerId customer_id, ProjectId project_id,
+                                     MetricId metric_id) = 0;
 };
 
 }  // namespace cobalt::local_aggregation

@@ -18,7 +18,10 @@ namespace {
 constexpr size_t kNumReportsPerMetric = 3;
 constexpr size_t kNumMetricsPerProject = 5;
 constexpr size_t kNumCustomers = 2;
-constexpr uint32_t kNonExistent = 20;
+constexpr CustomerId kNonExistentCustomer(20);
+constexpr ProjectId kNonExistentProject(20);
+constexpr MetricId kNonExistentMetric(20);
+constexpr ReportId kNonExistentReport(20);
 
 std::string NameForId(const std::string& prefix, uint32_t id) {
   std::ostringstream stream;
@@ -26,48 +29,49 @@ std::string NameForId(const std::string& prefix, uint32_t id) {
   return stream.str();
 }
 
-std::string CustomerNameForId(uint32_t id) { return NameForId("Customer-", id); }
-std::string ProjectNameForId(uint32_t id) { return NameForId("Project-", id); }
-std::string ReportNameForId(uint32_t id) { return NameForId("Report-", id); }
-std::string MetricNameForId(uint32_t id) { return NameForId("Metric-", id); }
+std::string CustomerNameForId(CustomerId id) { return NameForId("Customer-", id.get()); }
+std::string ProjectNameForId(ProjectId id) { return NameForId("Project-", id.get()); }
+std::string ReportNameForId(ReportId id) { return NameForId("Report-", id.get()); }
+std::string MetricNameForId(MetricId id) { return NameForId("Metric-", id.get()); }
 
 // We create 3n projects for customer n.
-size_t NumProjectsForCustomer(uint32_t customer_id) { return size_t{3} * customer_id; }
+size_t NumProjectsForCustomer(CustomerId customer_id) { return size_t{3} * customer_id.get(); }
 
-void SetupReport(uint32_t report_id, ReportDefinition* report) {
-  report->set_id(report_id);
+void SetupReport(ReportId report_id, ReportDefinition* report) {
+  report->set_id(report_id.get());
   report->set_report_name(ReportNameForId(report_id));
 }
 
-void SetupMetric(uint32_t metric_id, MetricDefinition* metric) {
-  metric->set_id(metric_id);
+void SetupMetric(MetricId metric_id, MetricDefinition* metric) {
+  metric->set_id(metric_id.get());
   metric->set_metric_name(MetricNameForId(metric_id));
   for (size_t i = 1u; i < kNumReportsPerMetric; i++) {
-    SetupReport(i, metric->add_reports());
+    SetupReport(ReportId(i), metric->add_reports());
   }
 }
 
-void SetupProject(uint32_t project_id, ProjectConfig* project) {
-  project->set_project_id(project_id);
+void SetupProject(ProjectId project_id, ProjectConfig* project) {
+  project->set_project_id(project_id.get());
   project->set_project_name(ProjectNameForId(project_id));
   for (size_t i = 1u; i <= kNumMetricsPerProject; i++) {
-    SetupMetric(i, project->add_metrics());
+    SetupMetric(MetricId(i), project->add_metrics());
   }
 }
 
-void SetupCustomer(uint32_t customer_id, size_t num_projects, CustomerConfig* customer) {
-  customer->set_customer_id(customer_id);
+void SetupCustomer(CustomerId customer_id, size_t num_projects, CustomerConfig* customer) {
+  customer->set_customer_id(customer_id.get());
   customer->set_customer_name(CustomerNameForId(customer_id));
   for (auto i = 1u; i <= num_projects; i++) {
-    SetupProject(i, customer->add_projects());
+    SetupProject(ProjectId(i), customer->add_projects());
   }
 }
 
 std::unique_ptr<CobaltRegistry> NewTestRegistry(
-    size_t num_customers, const std::function<size_t(uint32_t)>& num_projects_for_customer_fn) {
+    size_t num_customers, const std::function<size_t(CustomerId)>& num_projects_for_customer_fn) {
   auto cobalt_registry = std::make_unique<CobaltRegistry>();
   for (size_t i = 1u; i <= num_customers; i++) {
-    SetupCustomer(i, num_projects_for_customer_fn(i), cobalt_registry->add_customers());
+    SetupCustomer(CustomerId(i), num_projects_for_customer_fn(CustomerId(i)),
+                  cobalt_registry->add_customers());
   }
   return cobalt_registry;
 }
@@ -82,7 +86,7 @@ std::unique_ptr<ProjectConfigs> NewProjectConfigs(size_t num_customers,
                                                   size_t num_projects_per_customer) {
   return std::make_unique<ProjectConfigs>(NewTestRegistry(
       num_customers,
-      [num_projects_per_customer](uint32_t /*unused*/) { return num_projects_per_customer; }));
+      [num_projects_per_customer](CustomerId /*unused*/) { return num_projects_per_customer; }));
 }
 
 }  // namespace
@@ -90,13 +94,14 @@ std::unique_ptr<ProjectConfigs> NewProjectConfigs(size_t num_customers,
 class ProjectConfigsTest : public ::testing::Test {
  protected:
   // Checks that |*customer_config| is as expected.
-  static bool CheckCustomer(uint32_t expected_customer_id, const CustomerConfig* customer_config) {
+  static bool CheckCustomer(CustomerId expected_customer_id,
+                            const CustomerConfig* customer_config) {
     EXPECT_NE(nullptr, customer_config);
     if (customer_config == nullptr) {
       return false;
     }
 
-    auto customer_id = customer_config->customer_id();
+    auto customer_id = CustomerId(customer_config->customer_id());
     EXPECT_EQ(expected_customer_id, customer_id);
     if (expected_customer_id != customer_id) {
       return false;
@@ -112,14 +117,14 @@ class ProjectConfigsTest : public ::testing::Test {
   }
 
   // Checks that |*project_config| is as expected.
-  static bool CheckProject(uint32_t expected_project_id, const ProjectConfig* project_config) {
+  static bool CheckProject(ProjectId expected_project_id, const ProjectConfig* project_config) {
     EXPECT_NE(nullptr, project_config);
     if (project_config == nullptr) {
       return false;
     }
 
-    EXPECT_EQ(expected_project_id, project_config->project_id());
-    if (expected_project_id != project_config->project_id()) {
+    EXPECT_EQ(expected_project_id.get(), project_config->project_id());
+    if (expected_project_id.get() != project_config->project_id()) {
       return false;
     }
     EXPECT_EQ(ProjectNameForId(expected_project_id), project_config->project_name());
@@ -134,30 +139,32 @@ class ProjectConfigsTest : public ::testing::Test {
   // Checks that |project_configs| is as expected.
   static bool CheckProjectConfigs(const ProjectConfigs& project_configs) {
     for (uint32_t customer_id = 1; customer_id <= kNumCustomers; customer_id++) {
-      std::string expected_customer_name = CustomerNameForId(customer_id);
-      size_t expected_num_projects = NumProjectsForCustomer(customer_id);
+      std::string expected_customer_name = CustomerNameForId(CustomerId(customer_id));
+      size_t expected_num_projects = NumProjectsForCustomer(CustomerId(customer_id));
 
       // Check getting the customer by ID.
-      bool success = CheckCustomer(customer_id, project_configs.GetCustomerConfig(customer_id));
+      bool success = CheckCustomer(CustomerId(customer_id),
+                                   project_configs.GetCustomerConfig(CustomerId(customer_id)));
       EXPECT_TRUE(success);
       if (!success) {
         return false;
       }
 
       for (uint32_t project_id = 1; project_id <= expected_num_projects; project_id++) {
-        std::string project_name = ProjectNameForId(project_id);
+        std::string project_name = ProjectNameForId(ProjectId(project_id));
 
         // Check getting the project by ID.
-        success =
-            CheckProject(project_id, project_configs.GetProjectConfig(customer_id, project_id));
+        success = CheckProject(
+            ProjectId(project_id),
+            project_configs.GetProjectConfig(CustomerId(customer_id), ProjectId(project_id)));
         EXPECT_TRUE(success);
         if (!success) {
           return false;
         }
 
-        // Check using an invalid project_id.
-        const ProjectConfig* project =
-            project_configs.GetProjectConfig(customer_id, expected_num_projects + project_id);
+        // Check using an invalid ProjectId(project_id).
+        const ProjectConfig* project = project_configs.GetProjectConfig(
+            CustomerId(customer_id), ProjectId(expected_num_projects + project_id));
         EXPECT_EQ(nullptr, project);
         if (project != nullptr) {
           return false;
@@ -173,16 +180,16 @@ TEST_F(ProjectConfigsTest, GetCustomerConfigById) {
   ProjectConfigs project_configs(NewTestRegistry());
   const CustomerConfig* customer;
 
-  customer = project_configs.GetCustomerConfig(1);
+  customer = project_configs.GetCustomerConfig(CustomerId(1));
   EXPECT_NE(customer, nullptr);
   EXPECT_EQ(customer->customer_id(), 1u);
 
-  customer = project_configs.GetCustomerConfig(2);
+  customer = project_configs.GetCustomerConfig(CustomerId(2));
   EXPECT_NE(customer, nullptr);
   EXPECT_EQ(customer->customer_id(), 2u);
 
   // Customer does not exist.
-  customer = project_configs.GetCustomerConfig(kNonExistent);
+  customer = project_configs.GetCustomerConfig(kNonExistentCustomer);
   EXPECT_EQ(customer, nullptr);
 }
 
@@ -191,20 +198,20 @@ TEST_F(ProjectConfigsTest, GetProjectConfigById) {
   ProjectConfigs project_configs(NewTestRegistry());
   const ProjectConfig* project;
 
-  project = project_configs.GetProjectConfig(1, 1);
+  project = project_configs.GetProjectConfig(CustomerId(1), ProjectId(1));
   EXPECT_NE(project, nullptr);
   EXPECT_EQ(project->project_id(), 1u);
 
-  project = project_configs.GetProjectConfig(1, 2);
+  project = project_configs.GetProjectConfig(CustomerId(1), ProjectId(2));
   EXPECT_NE(project, nullptr);
   EXPECT_EQ(project->project_id(), 2u);
 
   // Customer does not exist.
-  project = project_configs.GetProjectConfig(kNonExistent, 2);
+  project = project_configs.GetProjectConfig(kNonExistentCustomer, ProjectId(2));
   EXPECT_EQ(project, nullptr);
 
   // Customer exists, project does not exist.
-  project = project_configs.GetProjectConfig(1, kNonExistent);
+  project = project_configs.GetProjectConfig(CustomerId(1), kNonExistentProject);
   EXPECT_EQ(project, nullptr);
 }
 
@@ -213,24 +220,24 @@ TEST_F(ProjectConfigsTest, GetMetricDefinitionById) {
   ProjectConfigs project_configs(NewTestRegistry());
   const MetricDefinition* metric;
 
-  metric = project_configs.GetMetricDefinition(1, 1, 1);
+  metric = project_configs.GetMetricDefinition(CustomerId(1), ProjectId(1), MetricId(1));
   EXPECT_NE(metric, nullptr);
   EXPECT_EQ(metric->id(), 1u);
 
-  metric = project_configs.GetMetricDefinition(1, 1, 2);
+  metric = project_configs.GetMetricDefinition(CustomerId(1), ProjectId(1), MetricId(2));
   EXPECT_NE(metric, nullptr);
   EXPECT_EQ(metric->id(), 2u);
 
   // Customer does not exist.
-  metric = project_configs.GetMetricDefinition(kNonExistent, 1, 2);
+  metric = project_configs.GetMetricDefinition(kNonExistentCustomer, ProjectId(1), MetricId(2));
   EXPECT_EQ(metric, nullptr);
 
   // Customer exists, project does not exist.
-  metric = project_configs.GetMetricDefinition(1, kNonExistent, 2);
+  metric = project_configs.GetMetricDefinition(CustomerId(1), kNonExistentProject, MetricId(2));
   EXPECT_EQ(metric, nullptr);
 
   // Customer exists, project exists, metric does not exist.
-  metric = project_configs.GetMetricDefinition(1, 1, kNonExistent);
+  metric = project_configs.GetMetricDefinition(CustomerId(1), ProjectId(1), kNonExistentMetric);
   EXPECT_EQ(metric, nullptr);
 }
 
@@ -239,28 +246,34 @@ TEST_F(ProjectConfigsTest, GetReportDefinitionById) {
   ProjectConfigs project_configs(NewTestRegistry());
   const ReportDefinition* report;
 
-  report = project_configs.GetReportDefinition(1, 1, 1, 1);
+  report =
+      project_configs.GetReportDefinition(CustomerId(1), ProjectId(1), MetricId(1), ReportId(1));
   EXPECT_NE(report, nullptr);
   EXPECT_EQ(report->id(), 1u);
 
-  report = project_configs.GetReportDefinition(1, 1, 1, 2);
+  report =
+      project_configs.GetReportDefinition(CustomerId(1), ProjectId(1), MetricId(1), ReportId(2));
   EXPECT_NE(report, nullptr);
   EXPECT_EQ(report->id(), 2u);
 
   // Customer does not exist.
-  report = project_configs.GetReportDefinition(kNonExistent, 1, 2, 2);
+  report = project_configs.GetReportDefinition(kNonExistentCustomer, ProjectId(1), MetricId(2),
+                                               ReportId(2));
   EXPECT_EQ(report, nullptr);
 
   // Customer exists, project does not exist.
-  report = project_configs.GetReportDefinition(1, kNonExistent, 2, 2);
+  report = project_configs.GetReportDefinition(CustomerId(1), kNonExistentProject, MetricId(2),
+                                               ReportId(2));
   EXPECT_EQ(report, nullptr);
 
   // Customer exists, project exists, metric does not exist.
-  report = project_configs.GetReportDefinition(1, 1, kNonExistent, 2);
+  report = project_configs.GetReportDefinition(CustomerId(1), ProjectId(1), kNonExistentMetric,
+                                               ReportId(2));
   EXPECT_EQ(report, nullptr);
 
   // Customer exists, project exists, metric exist, report does not exist.
-  report = project_configs.GetReportDefinition(1, 1, 1, kNonExistent);
+  report = project_configs.GetReportDefinition(CustomerId(1), ProjectId(1), MetricId(1),
+                                               kNonExistentReport);
   EXPECT_EQ(report, nullptr);
 }
 
@@ -318,13 +331,13 @@ TEST_F(ProjectConfigsTest, IsSingleProject) {
   EXPECT_EQ(1u, project_configs->single_project_id());
   EXPECT_EQ("Project-Name1", project_configs->single_project_name());
   // Test TakeSingleProjectConfg() in the case that there is a single project.
-  EXPECT_NE(project_configs->GetProjectConfig(1, 1), nullptr);
+  EXPECT_NE(project_configs->GetProjectConfig(CustomerId(1), ProjectId(1)), nullptr);
   auto project_config = project_configs->TakeSingleProjectConfig();
   EXPECT_TRUE(project_config != nullptr);
   EXPECT_EQ("Project-Name1", project_config->project_name());
   EXPECT_FALSE(project_configs->is_single_project());
   EXPECT_TRUE(project_configs->is_empty());
-  EXPECT_EQ(project_configs->GetProjectConfig(1, 1), nullptr);
+  EXPECT_EQ(project_configs->GetProjectConfig(CustomerId(1), ProjectId(1)), nullptr);
 
   // A ProjectConfigs constructed from a CobaltRegistry with 1 customer with 2
   // projects is not empty and is not a single project.
