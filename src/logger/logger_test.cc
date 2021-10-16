@@ -187,7 +187,7 @@ TEST_F(LoggerTest, LogEvent) {
             logger_->LogEvent(MetricId(testing::all_report_types::kErrorOccurredMetricId), 42)
                 .error_code());
   Observation observation;
-  uint32_t expected_report_id = testing::all_report_types::kErrorOccurredErrorCountsByCodeReportId;
+  ReportId expected_report_id = testing::all_report_types::kErrorOccurredErrorCountsByCodeReportId;
   ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id, observation_store_.get(),
                                      update_recipient_.get()));
   ASSERT_TRUE(observation.has_basic_rappor());
@@ -196,7 +196,7 @@ TEST_F(LoggerTest, LogEvent) {
 
 // Tests the method LogEventCount().
 TEST_F(LoggerTest, LogEventCount) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kReadCacheHitsReadCacheHitCountsReportId,
       testing::all_report_types::kReadCacheHitsReadCacheHitHistogramsReportId,
       testing::all_report_types::kReadCacheHitsReadCacheHitStatsReportId};
@@ -212,7 +212,7 @@ TEST_F(LoggerTest, LogEventCount) {
 
 // Tests the method LogEventCount() can accept large numbers correctly.
 TEST_F(LoggerTest, LogEventCountWithLargeCounts) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kReadCacheHitsReadCacheHitCountsReportId,
       testing::all_report_types::kReadCacheHitsReadCacheHitHistogramsReportId,
       testing::all_report_types::kReadCacheHitsReadCacheHitStatsReportId};
@@ -237,7 +237,7 @@ TEST_F(LoggerTest, LogEventCountMultiDimension) {
                                 std::vector<uint32_t>({}), "", 0, 303)
                 .error_code());
 
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kReadCacheHitsReadCacheHitCountsReportId,
       testing::all_report_types::kReadCacheHitsReadCacheHitHistogramsReportId,
       testing::all_report_types::kReadCacheHitsReadCacheHitStatsReportId};
@@ -269,7 +269,7 @@ TEST_F(LoggerTest, LogEventCountMultiDimension) {
 
 // Tests the method LogElapsedTime().
 TEST_F(LoggerTest, LogElapsedTime) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kModuleLoadTimeModuleLoadTimeAggregatedReportId,
       testing::all_report_types::kModuleLoadTimeModuleLoadTimeHistogramReportId};
 
@@ -288,7 +288,7 @@ TEST_F(LoggerTest, LogElapsedTime) {
 // Tests the version of the method LogElapsedTime() that accepts a vector of
 // event codes.
 TEST_F(LoggerTest, LogElapsedTimeMultiDimension) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kModuleLoadTimeModuleLoadTimeAggregatedReportId,
       testing::all_report_types::kModuleLoadTimeModuleLoadTimeHistogramReportId};
 
@@ -322,7 +322,7 @@ TEST_F(LoggerTest, LogElapsedTimeMultiDimension) {
 
 // Tests the method LogFrameRate().
 TEST_F(LoggerTest, LogFrameRate) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kLoginModuleFrameRateLoginModuleFrameRateAggregatedReportId,
       testing::all_report_types::kLoginModuleFrameRateLoginModuleFrameRateHistogramReportId};
   ASSERT_EQ(StatusCode::OK,
@@ -337,7 +337,7 @@ TEST_F(LoggerTest, LogFrameRate) {
 // Tests the version of the method LogFrameRate() that accepts a vector of
 // event codes.
 TEST_F(LoggerTest, LogFrameRateMultiDimension) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kLoginModuleFrameRateLoginModuleFrameRateAggregatedReportId,
       testing::all_report_types::kLoginModuleFrameRateLoginModuleFrameRateHistogramReportId};
 
@@ -371,7 +371,7 @@ TEST_F(LoggerTest, LogFrameRateMultiDimension) {
 
 // Tests the method LogMemoryUsage().
 TEST_F(LoggerTest, LogMemoryUsage) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kLedgerMemoryUsageLedgerMemoryUsageAggregatedReportId,
       testing::all_report_types::kLedgerMemoryUsageLedgerMemoryUsageHistogramReportId};
 
@@ -388,7 +388,7 @@ TEST_F(LoggerTest, LogMemoryUsage) {
 // Tests the version of the method LogMemoryUsage() that accepts a vector of
 // event codes.
 TEST_F(LoggerTest, LogMemoryUsageMultiDimension) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kLedgerMemoryUsageLedgerMemoryUsageAggregatedReportId,
       testing::all_report_types::kLedgerMemoryUsageLedgerMemoryUsageHistogramReportId};
 
@@ -446,7 +446,7 @@ TEST_F(LoggerTest, LogIntHistogram) {
                             {47}, "component7", std::move(histogram))
           .error_code());
   Observation observation;
-  uint32_t expected_report_id =
+  ReportId expected_report_id =
       testing::all_report_types::kFileSystemWriteTimesFileSystemWriteTimesHistogramReportId;
   ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id, observation_store_.get(),
                                      update_recipient_.get()));
@@ -470,7 +470,7 @@ TEST_F(LoggerTest, LogOccurrence) {
                                 std::vector<uint32_t>({}))
                 .error_code());
 
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kNewReadCacheHitsNewReadCacheHitCountsReportId,
       testing::all_report_types::kNewReadCacheHitsNewReadCacheHitHistogramsReportId,
       testing::all_report_types::kNewReadCacheHitsNewReadCacheHitStatsReportId};
@@ -512,7 +512,7 @@ TEST_F(LoggerTest, LogOccurrenceWithInvalidMetric) {
 }
 
 TEST_F(LoggerTest, LogInteger) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kNewLoginModuleFrameRateNewLoginModuleFrameRateAggregatedReportId,
       testing::all_report_types::kNewLoginModuleFrameRateNewLoginModuleFrameRateHistogramReportId,
       testing::all_report_types::kNewLoginModuleFrameRateNewLoginModuleFrameRatePerDeviceReportId};
@@ -558,7 +558,7 @@ TEST_F(LoggerTest, LogIntegerHistogram) {
                 .error_code());
   // TODO(fxbug.dev/87105): once local_aggregation_1_1 supports testing, enable this.
   // Observation observation;
-  // uint32_t expected_report_id =
+  // ReportId expected_report_id =
   //     testing::all_report_types::kNewFileSystemWriteTimesNewFileSystemWriteTimesHistogramReportId;
   // ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id, observation_store_.get(),
   //                                    update_recipient_.get()));
@@ -575,7 +575,7 @@ TEST_F(LoggerTest, LogIntegerHistogram) {
 }
 
 TEST_F(LoggerTest, LogString) {
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::all_report_types::kNewComponentNewComponentHistogramReportId};
 
   // Use a non-zero event code even though the metric does not have any
@@ -621,7 +621,7 @@ TEST_F(LoggerTest, LogCustomEvent) {
                                  std::move(custom_event))
                 .error_code());
   Observation observation;
-  uint32_t expected_report_id =
+  ReportId expected_report_id =
       testing::all_report_types::kModuleInstallsModuleInstallsDetailedDataReportId;
   ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id, observation_store_.get(),
                                      update_recipient_.get()));
@@ -646,7 +646,7 @@ TEST_F(LoggerTest, LogSerializedCustomEvent) {
                                     std::move(serialized_proto_ptr))
                                 .error_code());
   Observation observation;
-  uint32_t expected_report_id =
+  ReportId expected_report_id =
       testing::all_report_types::kModuleInstallsModuleInstallsDetailedDataReportId;
   ASSERT_TRUE(FetchSingleObservation(&observation, expected_report_id, observation_store_.get(),
                                      update_recipient_.get()));
@@ -674,7 +674,7 @@ TEST_F(LoggerTest, ReplaceEventOccurredWithOccurrence) {
   // Generate just for tomorrow
   GenerateAggregatedObservations(1);
 
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::cobalt_1_1_migration::kEventOccuredNewEventOccurredNew7DayActivesReportId,
   };
   EXPECT_TRUE(CheckNumericEventObservations(
@@ -703,7 +703,7 @@ TEST_F(LoggerTest, ReplaceEventCountWithOccurrence) {
   // Generate just for tomorrow
   GenerateAggregatedObservations(1);
 
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::cobalt_1_1_migration::kEventCountNewEventCountNewNumericStatsReportId,
   };
 
@@ -733,7 +733,7 @@ TEST_F(LoggerTest, ReplaceEventCountWithInteger) {
   // Generate just for tomorrow
   GenerateAggregatedObservations(1);
 
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::cobalt_1_1_migration::kBytesUploadedNewNumericStatsReportId,
   };
 
@@ -763,7 +763,7 @@ TEST_F(LoggerTest, ReplaceEventCountWithString) {
   // Generate just for tomorrow
   GenerateAggregatedObservations(1);
 
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::cobalt_1_1_migration::kEventComponentCountNewStringCounstReportId};
 
   // Check that no immediate Observations were generated.
@@ -806,7 +806,7 @@ TEST_F(LoggerTest, ReplaceElapsedTimeWithInteger) {
   // Generate just for tomorrow
   GenerateAggregatedObservations(1);
 
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::cobalt_1_1_migration::kNewElapsedTimeNumericStatsReportId,
   };
 
@@ -835,7 +835,7 @@ TEST_F(LoggerTest, ReplaceFrameRateWithInteger) {
   // Generate just for tomorrow
   GenerateAggregatedObservations(1);
 
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::cobalt_1_1_migration::kNewFrameRateNumericStatsReportId,
   };
 
@@ -864,7 +864,7 @@ TEST_F(LoggerTest, ReplaceMemoryUsageWithInteger) {
   // Generate just for tomorrow
   GenerateAggregatedObservations(1);
 
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::cobalt_1_1_migration::kNewMemoryUsageNumericStatsReportId,
   };
 
@@ -896,7 +896,7 @@ TEST_F(LoggerTest, ReplaceIntHistogramWithIntegerHistogram) {
   // Generate just for tomorrow
   GenerateAggregatedObservations(1);
 
-  std::vector<uint32_t> expected_report_ids = {
+  std::vector<ReportId> expected_report_ids = {
       testing::cobalt_1_1_migration::kIntegerHistogramFleetwideReportId,
   };
 
@@ -956,7 +956,7 @@ TEST_F(LoggerTest, CheckNumAggregatedObsMultipleEvents) {
                 .error_code());
   // Check that no immediate Observations were generated.
   std::vector<Observation> immediate_observations(0);
-  std::vector<uint32_t> expected_immediate_report_ids = {};
+  std::vector<ReportId> expected_immediate_report_ids = {};
   ASSERT_TRUE(FetchObservations(&immediate_observations, expected_immediate_report_ids,
                                 observation_store_.get(), update_recipient_.get()));
   // Generate locally aggregated observations for the current day index.

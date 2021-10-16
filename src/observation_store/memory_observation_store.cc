@@ -38,7 +38,8 @@ Status MemoryObservationStore::StoreObservation(std::unique_ptr<StoredObservatio
   std::unique_lock<std::mutex> lock(envelope_mutex_);
 
   internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Attempted,
-                                 SizeLocked(), metadata->customer_id(), metadata->project_id());
+                                 SizeLocked(), CustomerId(metadata->customer_id()),
+                                 ProjectId(metadata->project_id()));
 
   if (SizeLocked() > max_bytes_total_) {
     return Status(StatusCode::RESOURCE_EXHAUSTED,
@@ -70,7 +71,7 @@ Status MemoryObservationStore::StoreObservation(std::unique_ptr<StoredObservatio
                          .metric_id = metric_id,
                          .report_id = report_id}]++;
     internal_metrics_->BytesStored(logger::PerProjectBytesStoredMetricDimensionStatus::Succeeded,
-                                   SizeLocked(), customer_id, project_id);
+                                   SizeLocked(), CustomerId(customer_id), ProjectId(project_id));
   }
   return status;
 }
