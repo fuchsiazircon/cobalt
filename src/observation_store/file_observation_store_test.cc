@@ -25,9 +25,9 @@ using util::PosixFileSystem;
 
 namespace {
 
-const uint32_t kCustomerId = 11;
-const uint32_t kProjectId = 12;
-const uint32_t kMetricId = 13;
+const CustomerId kCustomerId(11);
+const ProjectId kProjectId(12);
+const MetricId kMetricId(13);
 
 const size_t kMaxBytesPerObservation = 100;
 const size_t kMaxBytesPerEnvelope = 400;
@@ -65,16 +65,16 @@ class FileObservationStoreTest : public ::testing::Test {
   // Adds an Observation to the FileObservationStore with the given |metric_id|
   // and such that FileObservationStore will consider the size of the
   // Observation to be equal to  |num_bytes|.
-  util::Status AddObservation(size_t num_bytes, uint32_t metric_id = kMetricId) {
+  util::Status AddObservation(size_t num_bytes, MetricId metric_id = kMetricId) {
     auto message = std::make_unique<EncryptedMessage>();
     // We subtract 1 from |num_bytes| because FileObservationStore adds one
     // to its definition of size.
     CHECK(num_bytes > 4);
     message->set_ciphertext(std::string(num_bytes - 4, 'x'));
     auto metadata = std::make_unique<ObservationMetadata>();
-    metadata->set_customer_id(kCustomerId);
-    metadata->set_project_id(kProjectId);
-    metadata->set_metric_id(metric_id);
+    metadata->set_customer_id(kCustomerId.get());
+    metadata->set_project_id(kProjectId.get());
+    metadata->set_metric_id(metric_id.get());
     return store_->StoreObservation(std::move(message), std::move(metadata), false);
   }
 
@@ -407,8 +407,8 @@ TEST_F(FileObservationStoreTest, CanWriteUnencrypted) {
   observation->mutable_basic_rappor()->set_data("test");
 
   auto metadata = std::make_unique<ObservationMetadata>();
-  metadata->set_customer_id(kCustomerId);
-  metadata->set_project_id(kProjectId);
+  metadata->set_customer_id(kCustomerId.get());
+  metadata->set_project_id(kProjectId.get());
   metadata->set_metric_id(10);
 
   ASSERT_EQ(
@@ -428,8 +428,8 @@ TEST_F(FileObservationStoreTest, CanReadUnencrypted) {
   ASSERT_GT(encrypted_obs->ciphertext().size(), 0);
 
   auto metadata = std::make_unique<ObservationMetadata>();
-  metadata->set_customer_id(kCustomerId);
-  metadata->set_project_id(kProjectId);
+  metadata->set_customer_id(kCustomerId.get());
+  metadata->set_project_id(kProjectId.get());
   metadata->set_metric_id(10);
 
   ASSERT_EQ(
@@ -460,8 +460,8 @@ TEST_F(FileObservationStoreTest, CanReadWriteUnencrypted) {
   ASSERT_GT(encrypted_obs->ciphertext().size(), 0);
 
   auto metadata = std::make_unique<ObservationMetadata>();
-  metadata->set_customer_id(kCustomerId);
-  metadata->set_project_id(kProjectId);
+  metadata->set_customer_id(kCustomerId.get());
+  metadata->set_project_id(kProjectId.get());
   metadata->set_metric_id(10);
 
   {
