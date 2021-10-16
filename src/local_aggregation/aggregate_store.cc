@@ -38,14 +38,13 @@ namespace {
 
 // Populates a ReportAggregationKey proto message and then populates a string
 // with the base64 encoding of the serialized proto.
-// TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-bool PopulateReportKey(uint32_t customer_id, uint32_t project_id, uint32_t metric_id,
-                       uint32_t report_id, std::string* key) {
+bool PopulateReportKey(CustomerId customer_id, ProjectId project_id, MetricId metric_id,
+                       ReportId report_id, std::string* key) {
   ReportAggregationKey key_data;
-  key_data.set_customer_id(customer_id);
-  key_data.set_project_id(project_id);
-  key_data.set_metric_id(metric_id);
-  key_data.set_report_id(report_id);
+  key_data.set_customer_id(customer_id.get());
+  key_data.set_project_id(project_id.get());
+  key_data.set_metric_id(metric_id.get());
+  key_data.set_report_id(report_id.get());
   return SerializeToBase64(key_data, key);
 }
 
@@ -119,7 +118,7 @@ bool PopulateReportAggregates(const ProjectContext& project_context, const Metri
   }
   AggregationConfig* aggregation_config = report_aggregates->mutable_aggregation_config();
   *aggregation_config->mutable_project() = project_context.project();
-  *aggregation_config->mutable_metric() = *project_context.GetMetric(metric.id());
+  *aggregation_config->mutable_metric() = *project_context.GetMetric(MetricId(metric.id()));
   *aggregation_config->mutable_report() = report;
   if (!GetSortedAggregationWindowsFromReport(report, aggregation_config)) {
     return false;
@@ -253,8 +252,9 @@ Status AggregateStore::MaybeInsertReportConfig(const ProjectContext& project_con
     return util::StatusBuilder(StatusCode::INVALID_ARGUMENT, msg, location)
         .WithContexts(report, metric, project_context);
   };
-  if (!PopulateReportKey(project_context.project().customer_id(),
-                         project_context.project().project_id(), metric.id(), report.id(), &key)) {
+  if (!PopulateReportKey(CustomerId(project_context.project().customer_id()),
+                         ProjectId(project_context.project().project_id()), MetricId(metric.id()),
+                         ReportId(report.id()), &key)) {
     return err("Could not populate report key").Build();
   }
   ReportAggregates report_aggregates;
@@ -277,9 +277,9 @@ Status AggregateStore::MaybeInsertReportConfig(const ProjectContext& project_con
 }
 
 Status AggregateStore::SetActive(
-    uint32_t customer_id, uint32_t project_id,
+    CustomerId customer_id, ProjectId project_id,
     // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-    uint32_t metric_id, uint32_t report_id, uint64_t event_code, uint32_t day_index) {
+    MetricId metric_id, ReportId report_id, uint64_t event_code, uint32_t day_index) {
   if (is_disabled_) {
     return Status::OK;
   }
@@ -317,7 +317,7 @@ Status AggregateStore::SetActive(
 }
 
 Status AggregateStore::UpdateNumericAggregate(
-    uint32_t customer_id, uint32_t project_id, uint32_t metric_id, uint32_t report_id,
+    CustomerId customer_id, ProjectId project_id, MetricId metric_id, ReportId report_id,
     const std::string& component,
     // TODO(fxbug.dev/85571): NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
     uint64_t event_code, uint32_t day_index, int64_t value) {

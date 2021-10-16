@@ -13,17 +13,17 @@
 namespace cobalt::logger {
 
 constexpr size_t kNumBytes = 123;
-constexpr uint32_t kTestCustomerId = 1;
-constexpr uint32_t kTestProjectId = 2;
+constexpr CustomerId kTestCustomerId(1);
+constexpr ProjectId kTestProjectId(2);
 constexpr uint32_t kMany = 100;
 
 class InternalMetricsImplTest : public ::testing::Test {
  public:
   static Project GetTestProject() {
     Project project;
-    project.set_customer_id(kTestCustomerId);
+    project.set_customer_id(kTestCustomerId.get());
     project.set_customer_name("test");
-    project.set_project_id(kTestProjectId);
+    project.set_project_id(kTestProjectId.get());
     project.set_project_name("project");
     return project;
   }
