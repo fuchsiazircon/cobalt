@@ -14,10 +14,10 @@ namespace cobalt {
 
 // A specification to identify a single Cobalt report.
 struct ReportSpec {
-  uint32_t customer_id;
-  uint32_t project_id;
-  uint32_t metric_id;
-  uint32_t report_id;
+  CustomerId customer_id;
+  ProjectId project_id;
+  MetricId metric_id;
+  ReportId report_id;
 
   bool operator<(const ReportSpec& o) const {
     return std::tie(customer_id, project_id, metric_id, report_id) <
@@ -37,8 +37,8 @@ class CobaltServiceInterface {
   // NewLogger returns a new instance of a Logger object using the customer_id and project_id based
   // on the registry provided in the config. If the project is not found, this will return nullptr.
   // If no registry was provided, this will crash.
-  virtual std::unique_ptr<logger::LoggerInterface> NewLogger(uint32_t customer_id,
-                                                             uint32_t project_id) = 0;
+  virtual std::unique_ptr<logger::LoggerInterface> NewLogger(CustomerId customer_id,
+                                                             ProjectId project_id) = 0;
 
   // SystemClockIsAccurate lets CobaltService know that it no longer needs to maintain an
   // UndatedEventManager, and can flush the data from it into the observation store.
