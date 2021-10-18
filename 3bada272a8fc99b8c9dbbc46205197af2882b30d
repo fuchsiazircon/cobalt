@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3b49dc_0f350429",
+        "filename": "src/algorithms/rappor/strong_types.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 43029
+      },
+      "writtenOn": "2021-10-18T23:38:13Z",
+      "side": 1,
+      "message": "Should there be a BUILD.gn rule for this file?",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 52
+      },
+      "revId": "3bada272a8fc99b8c9dbbc46205197af2882b30d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
