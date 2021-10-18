@@ -16,6 +16,24 @@
       "message": "Could you add a short comment saying what this is (something like \"A probability value\")?\n\nI\u0027d also vote for changing the type name to `Probability` or something like that, since `PValue` has a related but different meaning and I think that could be confusing. I\u0027d probably assume this was a statistical p-value if I were reading this code.",
       "revId": "78d3af9a9e7ca3b81e45ff9baa3c6cb224de4dc3",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "820e8a87_845efd08",
+        "filename": "src/algorithms/random/strong_types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 19094
+      },
+      "writtenOn": "2021-10-18T20:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23a7131a_615634f6",
+      "revId": "78d3af9a9e7ca3b81e45ff9baa3c6cb224de4dc3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
