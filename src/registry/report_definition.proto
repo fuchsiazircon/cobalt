@@ -504,6 +504,8 @@ message ReportDefinition {
     //    candidate_file
     STRING_COUNTS = 20;
 
+    UNIQUE_DEVICE_STRING_COUNTS = 21;
+
     /////////////////////// Custom Raw Dump Report /////////////////////////////
 
     // Gives a raw dump of the Observations for a CustomMetric for a day.
