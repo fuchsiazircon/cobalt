@@ -227,7 +227,7 @@ DEFAULT_FUCHSIA_REPO = 'http://fuchsia.googlesource.com/fuchsia'
 DEFAULT_INTEGRATION_REPO = 'http://fuchsia.googlesource.com/integration'
 DEFAULT_PREBUILTS_FILE = 'prebuilts'
 
-DEFAULT_FUCHSIA_FILES_TO_COPY = [ 'third_party/googletest/BUILD.gn' ]
+DEFAULT_FUCHSIA_FILES_TO_COPY = ['third_party/googletest/BUILD.gn']
 DEFAULT_MANIFEST_FILES = [
     'third_party/flower', 'third_party/boringssl/boringssl'
 ]
