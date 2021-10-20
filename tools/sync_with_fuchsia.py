@@ -19,13 +19,16 @@ If you omit the '--make_commit' flag, then the commit will not be generated, but
 a suggested commit message will be printed out at the end of the command.
 """
 
+import sys
+import os
+# Ensure that this file can import from cobalt root even if run as a script.
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import tempfile
 import xml.etree.ElementTree as ElementTree
 import subprocess
-import os
 import re
 import shutil
-import sys
 
 THIS_DIR = os.path.abspath(os.path.dirname(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(THIS_DIR, '..'))
