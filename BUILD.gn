@@ -84,7 +84,13 @@ group("default") {
     "$cobalt_root/src/bin/config_change_validator/src:bin",
     "$cobalt_root/src/bin/error_calculator/src:bin",
     "$cobalt_root/src/bin/test_app",
+    "$cobalt_root/src/public/testing:fake_cobalt_service",
   ]
+
+  if (!is_fuchsia_tree) {
+    # This dep is not part of the cobalt binary, and fuchsia does not have the needed dependencies. (namely //third_party/eigen)
+    deps += [ "$cobalt_root/src/lib/lossmin/minimizers" ]
+  }
 
   deps += extra_package_labels
 }
